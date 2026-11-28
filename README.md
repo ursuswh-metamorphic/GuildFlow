@@ -1,5 +1,7 @@
 # GuildFlow
 
+GitHub repository: [ursuswh-metamorphic/GuildFlow](https://github.com/ursuswh-metamorphic/GuildFlow).
+
 Testnet collaboration infrastructure: **Agreement → Task → Evidence → Acceptance → Settlement**.
 Phase 0 foundation only. No production financial service, mainnet, fees or real funds. The full app is not implemented.
 
@@ -83,10 +85,10 @@ Set `GUILDFLOW_TEST_DATABASE_URL` to the local database URL from .env.example to
 
 `npm run smoke:aevum` is read-only: official RPC chain/code/decimals and current block, no private keys or transaction methods. Actual Aevum deployment/funding/anchor/payout/dispute remain open until a dedicated test wallet and test tokens are available.
 
-Schema/fixture generation order: [shared artifact plan](docs/architecture/SHARED_ARTIFACTS.md). No hand-written duplicate API types; test-only ABI comes from Solidity artifacts. CI config is local and has not run on GitHub; no remote was created.
+Schema/fixture generation order: [shared artifact plan](docs/architecture/SHARED_ARTIFACTS.md). No hand-written duplicate API types; test-only ABI comes from Solidity artifacts. CI config is local and has not run on GitHub. The user-supplied repository is configured as `origin`; no code has been pushed.
 
 ## Scope and limitations
 
 No login, project API, signatures, registries, escrow, evidence ingestion/indexer, disputes or AI features are implemented. Frozen agreement-candidate uniqueness has an unresolved spec conflict. Tests cover foundation formats/plumbing only; TC01–21 are not satisfied by these counts. No proof of authorship/quality, guaranteed fairness, legal enforceability or production security is claimed. See the full [01–13 specs](docs) and [AGENTS.md](AGENTS.md).
 
-No public GitHub repository, registration, deployment, submission or source license has been created on the owner's behalf. Third-party notices: [NOTICE.md](NOTICE.md).
+The existing GitHub repository was supplied by the owner. No registration, deployment, submission or source license has been created on the owner's behalf. Third-party notices: [NOTICE.md](NOTICE.md).

@@ -2,7 +2,9 @@
 
 **Phase 0 foundation and design review package delivered. G0 remains partial; G-DESIGN and G1 are open.** No production UI, complete application, Aevum transaction, registration or publication is claimed.
 
-Local review branch: `foundation/phase-0`. Verified implementation commit: `fdc1e108c8b3a4f6b797ac2342e3245c80646494`; baseline specs commit `f1108c7`. No remote configured. A subsequent docs-only commit records the tested implementation revision.
+Local review branch: `foundation/phase-0`. Verified implementation commit: `fdc1e108c8b3a4f6b797ac2342e3245c80646494`; baseline specs commit `f1108c7`. User-supplied remote `origin`: https://github.com/ursuswh-metamorphic/GuildFlow.git. A subsequent docs-only commit records the tested implementation revision. No code has been pushed.
+
+GitHub configuration follow-up: `git remote -v` confirms the supplied URL for fetch/push. `git ls-remote --symref ... HEAD 'refs/heads/*'` succeeded with no refs returned (remote currently has no commits/branches). Only remote configuration and documentation changed; application tests were not rerun.
 
 ## Completed
 
