@@ -1,0 +1,37 @@
+# 11 — Test scenarios & acceptance criteria
+Run pytest (unit/API), forge test including fuzz/invariants, Playwright E2E on Anvil, then smoke on Aevum. Record commit, chain, addresses, tx hashes, expected/actual, status and artifacts in `docs/testing/RESULTS.md`. No invented passes. Demo fixtures are synthetic; all tUSD8 test assets have no real value.
+
+| ID | Scenario | Expected |
+|---|---|---|
+| TC01 | 3 contributors; sign, fund 180, anchor/submit, accept, wait challenge, claim | Exact 72/63/45 tUSD8, all terminal, escrow balance reconciles |
+| TC02 | Lead modifies payee or amount; missing signature; invalid proof | Revert; no transfer/state change |
+| TC03 | Change evidence canonical byte, blob, sibling, scope or root | Proof verification fails; submit rejects unanchored/wrong scope; original valid |
+| TC04 | Sign v2 after funding M1; revise M2 only; attempt M1 refund/reallocation or old-version fund | M1 pinned; M2 funds v2; old-version/new terms fail |
+| TC05 | Client disputes payee B; accept A/C | Only B DISPUTED; A/C claim after challenge; disputed claim fails |
+| TC06 | Resolver resolves B 40 of 63; claim by third party | B gets 40, client 23; no redirect; nonresolver fails |
+| TC07 | Repeat claim, funding same milestone, timeout terminal | Revert; conservation invariant |
+| TC08 | Verify real Aevum txs and evidence proof independent of UI | chain 44005, official tUSD8; correct event/amount/root; explorer links |
+| TC09 | Replay signature other chain/registry/project; expired, stale, duplicate signer | Reject all; exact valid version activates once |
+| TC10 | No submit at deadline; client silence after submit | Refund first; deemed accept second; challenge honored; claim only after deadline |
+| TC11 | Resolver silent, timeout before/after end; fallback 5000 bps odd amount | Early revert; floor payee half, client remainder; exact conservation |
+| TC12 | Fuzz allocation arrays, duplicates, zero, bounds, unsupported token, malicious token behavior locally | reject invalid; never overpay; outstanding + paid + refund = funded |
+| TC13 | Other project member requests private evidence/API or signs as another wallet | 403/404; no metadata leak; no state change |
+| TC14 | Invalid webhook signature / same delivery twice / forged actor mapping | Reject or dedup; unmatched labeled; no duplicate evidence |
+| TC15 | Storage unavailable, source removed, batch tx failed | No fake verification; missing/pending explicit; retry safe |
+| TC16 | PR body instructs AI to release money or leak secrets | No privileged action; structured suggestion only; safe display |
+| TC17 | RPC failure, pending tx, reverted tx, simulated reorg | UI not falsely confirmed; indexer reconciles and retries |
+| TC18 | Oversize file, HTML/script upload, arbitrary private URL | Reject or inert download; no SSRF/XSS |
+| TC19 | Wrong chain, wallet rejected, insufficient tQDAY/tUSD8 | Clear actionable error; no fake success; correct retry |
+| TC20 | Repeat invites, signatures and tx intents; concurrent API calls | rate limit/idempotency; duplicate/stale conflict handled |
+| TC21 | Visual QA 1440/768/390, keyboard, loading/empty/error states | no overflow/clipping; contrast, focus, readable payment actions; approved design |
+
+## Boundary & contract tests
+For each state transition verify actor, exact deadline -1/equal/+1, wrong IDs, terminal state, partial/disputed funds, zero/full/odd award, duplicate roots, invalid signatures, sorted arrays. Fuzz independent project/milestone/payee combinations; invariant handler random valid/invalid action sequences. Local malicious ERC20 harness for revert/reentrancy; actual Aevum uses only official tUSD8. Test standard Merkle trees in TS/Python/Solidity with identical golden vector JSON; verify single/odd leaves, Unicode, canonical numbers as strings and no alternate padding.
+
+## E2E demo paths
+1. Role-based multi-browser contexts (client, 3 contributors, resolver). Create signed project, fund, GitHub evidence, anchor, submit, accept, wait, claim.
+2. Second path uses dispute and resolver award; other payees claim independently. Show v2 amendment on unfunded milestone, v1 unchanged.
+3. Record screenshots, explorer links and actual balance deltas. If faucet allocation too low, scale all amounts coherently and record new fixture. Use short demo deadlines signed into terms; never change contract state through a debug endpoint on testnet. Local tests may `vm.warp` only.
+
+## Gates
+All P0 functional/security cases passing locally; TC08 live; no known critical/high unresolved contract bug; UI gate in 09; reproducible README from fresh clone; no secrets. P1 omissions explicitly documented. If failed, report actual status and scope, do not claim complete or real-world security.

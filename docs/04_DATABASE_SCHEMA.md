@@ -1,0 +1,38 @@
+# 04 — Database schema
+PostgreSQL, UUID PKs unless stated; UTC timestamptz; `bytes32` serialized 0x + 64 hex; addresses normalized lowercase for comparison, checksum display. Monetary base units `numeric(78,0)` ≥0, API decimal strings; no float. All tables include created_at where relevant. Migration order: auth → workspace/project → agreements → evidence → settlement/dispute/indexer. Project-scoped authorization on every read/write.
+
+| Table | Fields / constraints |
+|---|---|
+| users | id, email unique normalized, display_name |
+| sessions | id, user_id FK, token_hash, expires_at, revoked_at |
+| wallet_links | id, user_id FK, chain_id, address, verified_at, revoked_at; unique active `(chain_id,address)` |
+| auth_nonces | id, user_id, nonce_hash, expires_at, used_at; one-use |
+| guilds | id, name, created_by |
+| guild_members | guild_id, user_id, role admin/member; PK pair |
+| invites | id, guild_id, project_id nullable, email, role, token_hash, expires_at, accepted_at |
+| projects | id, guild_id, chain_id, chain_project_id bytes32 unique per chain/deployment, name, status DRAFT/ACTIVE/ARCHIVED, lead_user_id, created_by |
+| project_parties | project_id, user_id, wallet_address, role CLIENT/CONTRIBUTOR/RESOLVER; unique user and wallet per project; freeze on first activation |
+| milestone_drafts | id, project_id, chain_milestone_id bytes32, title, description, revision, budget_units, submission_deadline, review_seconds, challenge_seconds, resolution_seconds; unique `(project_id,chain_milestone_id,revision)` |
+| allocation_drafts | milestone_draft_id, payee_user_id, amount_units, fallback_payee_bps; unique pair; sum = budget enforced in service+contract |
+| tasks | id, project_id, chain_milestone_id, assignee_id, title, acceptance_criteria, status TODO/IN_PROGRESS/SUBMITTED/ACCEPTED; task status not financial state |
+| proposals | id, project_id, base_version, type, change_json, rationale, status DRAFT/OPEN/APPROVED/REJECTED/STALE/APPLIED; APPROVED = indicative |
+| votes | proposal_id, voter_id, vote YES/NO/ABSTAIN, updated_at; one per voter |
+| agreements | id, project_id, version, prev_hash, manifest_jcs text, manifest_hash, terms_root, parties_hash, sign_deadline, status DRAFT/SIGNING/SUBMITTED/ACTIVE/SUPERSEDED/STALE; unique project/version for frozen candidate; active only from chain |
+| agreement_terms | agreement_id, chain_milestone_id, leaf_hash, proof_json, encoded_terms_json; unique pair |
+| signatures | agreement_id, signer_address, typed_digest, signature, signed_at; unique pair |
+| integrations | id, project_id, provider, installation_id, repository_id, status; encrypted credential ref only |
+| webhook_inbox | id, provider, delivery_id, payload_object_key, status, attempts, received_at; unique provider/delivery_id |
+| evidence_records | id bytes32, project_id, chain_milestone_id, task_id, contributor_id, source_type, source_id, source_revision, verification_level, canonical_jcs, record_hash, blob_object_key, content_hash, observed_at, supersedes_id nullable; immutable once batched; unique source event identity scoped by project |
+| evidence_batches | id, project_id, chain_milestone_id, contributor_wallet, root, status BUILT/PENDING/CONFIRMED/FAILED, tx_hash, created_at; unique `(project_id,chain_milestone_id,contributor_wallet,root)` |
+| evidence_proofs | batch_id, evidence_id, leaf_hash, sibling_hashes_json; PK pair |
+| indexed_milestones | chain_id, escrow_address, project_id, chain_milestone_id, version, terms_hash, funded_units, funded_tx, block_hash; unique deployment/project/milestone |
+| indexed_tranches | indexed_milestone_id, payee_wallet, amount_units, state, submission_root, submitted_at, accepted_at, dispute_at, awarded_payee_units, paid_payee_units, refunded_units; unique milestone/payee |
+| disputes | id, indexed_tranche_id, opened_by, reason, status OPEN/RESOLVED/FALLBACK, resolver_wallet, resolution_evidence_root, decision_tx; on-chain authoritative |
+| dispute_artifacts | id, dispute_id, evidence_record_id nullable, blob_object_key, digest, uploader_id |
+| tx_intents | id, project_id, actor_id, action, chain_id, target, calldata_hash, tx_hash nullable, status, idempotency_key; unique actor/action/idempotency_key |
+| chain_events | chain_id, contract_address, tx_hash, log_index, block_number, block_hash, event_name, decoded_json, confirmed, orphaned; unique chain/tx/log |
+| indexer_cursors | chain_id, contract_address, last_block, last_block_hash; PK pair |
+| audit_events | id, project_id nullable, actor_id, event_type, subject_id, metadata_json, created_at; append-only application log, not blockchain proof |
+
+## Invariants & migration
+DB FK + unique + checks; transactions and row locks for freeze/sign/version races. Never update frozen manifests, evidence canonical payloads or chain event history in place except projection flags; new version/supersession. One signing candidate at a time; failed/stale candidate archived before another uses same version (use partial unique index on non-stale frozen candidates). Restrict source snapshots and exports with project ACL; private objects, short-lived signed URLs. Wallet links prove account control, not legal identity. If a linked wallet is revoked, signed contract wallet remains unchanged (no recovery in MVP). No raw credentials or token approvals in audit logs.

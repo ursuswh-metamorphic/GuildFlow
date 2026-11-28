@@ -1,0 +1,19 @@
+# 05 — Agreement & governance protocol (normative)
+Fixed project parties: one client, 2–5 contributors (lead included), one independent resolver; distinct nonzero wallets. Resolver also signs role acceptance in every version for MVP simplicity. All must explicitly sign financial/terms changes; votes are advisory only. Any participant may submit fully signed version. No admin override.
+
+## Manifest and signature
+Canonical agreement JSON RFC 8785 JCS UTF-8; all amount/time values strings (base units or Unix seconds), IDs bytes32 hex, normalized address lowercase. Arrays sorted per declared rules: contributors by address, milestones by milestoneId, allocations by payee address. No floats; no ambiguous timestamps. Include `schemaVersion`, `chainId`, `registry`, `escrow`, `projectId`, `version`, `prevHash`, client, contributors, resolver, title, scope text/criteria and all milestone terms. `manifestHash=keccak256(UTF8(JCS(manifest)))`. Attach full immutable manifest to UI, not only hash.
+
+EIP-712 domain `{name:"GuildFlow Agreement",version:"1",chainId,verifyingContract:AgreementRegistry}`; type `Agreement(bytes32 projectId,uint256 version,bytes32 prevHash,bytes32 manifestHash,bytes32 termsRoot,bytes32 partiesHash,uint256 signDeadline)`. `partiesHash=keccak256(abi.encode(client,contributors,resolver))`, address array sorted. Registry verifies signatures for every fixed party, exact digest, deadline, sequential version and prevHash, no duplicate/missing signer; activation atomic. Version starts 1, prevHash zero. Signers EOA only in MVP; contract wallets later (no unsupported claims). UI recomputes manifest and root, previews exact amounts, terms and signer wallet before signature. No blind signing of backend hash. Store typed-data payload and each signature off-chain for verification.
+
+## Terms commitment
+Each milestone leaf = `keccak256(bytes.concat(keccak256(abi.encode(projectId,version,milestoneId,token,budget,submissionDeadline,reviewSeconds,challengeSeconds,resolutionSeconds,payees,amounts,fallbackPayeeBps))))`. Exact ABI types/order in 07. OpenZeppelin StandardMerkleTree convention (double hash, sorted pairs; use library's leaf ordering/building, do not invent padding). `termsRoot` signed. Store all leaves/proofs. Contract checks proof when funding. All terms in manifest and typed root generated from same validated snapshot.
+
+## Lifecycle
+DRAFT → SIGNING → SUBMITTED → ACTIVE; previous active becomes SUPERSEDED; rejected/expired/stale candidate archived. Only indexed event confirms active. Proposal DRAFT → OPEN → APPROVED/REJECTED → APPLIED or STALE; indicative votes majority of contributors (strict > half), no financial effect; unanimity of all project parties including client/resolver required for activation. Proposal with obsolete base version stale. Nonfinancial comments/tasks may update independently; signed acceptance criteria or scope require amendment. One pending candidate per project, stale when newer version active.
+
+## Funded obligations
+Fund only currently active version; escrow pins exact version/terms for milestoneId forever. Funded milestone cannot be edited, refunded or reallocated via new agreement. Amendment may revise unfunded milestones or add new milestones (extra budget), never change obligations already funded. A milestoneId funded once across versions. No party changes, wallet rotation, arbitrary role replacement or cancellation of funded project in MVP. Scope text for funded work stays pinned too. If new terms conflict, UI rejects candidate locally and API; contract's financial enforcement remains pinned even if hostile signer submits inconsistent narrative.
+
+## Example
+3 members sign 180 tUSD8 M1 (72/63/45) and 120 M2 (48/42/30). M1 funded. Change request adds new feature and revises only M2; all parties review and sign v2. Existing M1 funding/claim continues under v1. No majority can seize the 63 tranche.
