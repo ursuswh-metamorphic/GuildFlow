@@ -2,6 +2,8 @@
 
 **Phase 0 foundation and design review package delivered. G0 remains partial; G-DESIGN and G1 are open.** No production UI, complete application, Aevum transaction, registration or publication is claimed.
 
+Local review branch: `foundation/phase-0`. Verified implementation commit: `fdc1e108c8b3a4f6b797ac2342e3245c80646494`; baseline specs commit `f1108c7`. No remote configured. A subsequent docs-only commit records the tested implementation revision.
+
 ## Completed
 
 - Read AGENTS.md and all docs/01–13. Recorded architecture/security review, missing dependencies and C01 agreement-candidate schema conflict in docs/architecture/PHASE_0_REVIEW.md; affected migration/signing implementation stopped.
