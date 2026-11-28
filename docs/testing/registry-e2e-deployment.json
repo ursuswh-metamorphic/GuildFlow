@@ -1,0 +1,28 @@
+{
+  "kind": "LOCAL_ANVIL_ONLY",
+  "checkedAt": "2026-11-28T23:27:29.671Z",
+  "chainId": 31337,
+  "deployer": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+  "registry": "0x9a676e781a523b5d0c0e43731313a708cb607508",
+  "registryCodeHash": "0x62c318f237d124949170cd02644de9ac57a2cca820c65fa230d47a28f8459423",
+  "token": "0x0b306bf915c4d645ff596e518faf3f9669b97016",
+  "escrow": "0x959922be3caee4b8cd9a407cc3ac1c251c2007b1",
+  "transactions": [
+    {
+      "contract": "AgreementRegistry",
+      "txHash": "0x89189315bea722c0df85d29620b7b04cad94df42f95a413ddddc968e9ad906ce",
+      "blockNumber": "2978"
+    },
+    {
+      "contract": "MockToken",
+      "txHash": "0x35e9a27d684eec091acd2cb2e9e8a55aa85c2822a17edcb9a2201d3cbb0d2c80",
+      "blockNumber": "2980"
+    },
+    {
+      "contract": "LocalEscrowPlaceholder",
+      "txHash": "0x09ae213e48622243527940614dae4a3b8be920936ce93bfa71ac7588090b16fe",
+      "blockNumber": "2982"
+    }
+  ],
+  "note": "Mock token and nonfinancial escrow placeholder only. No Aevum deployment, funding or settlement."
+}

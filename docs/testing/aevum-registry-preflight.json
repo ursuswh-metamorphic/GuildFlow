@@ -1,0 +1,31 @@
+{
+  "kind": "AEVUM_READ_ONLY_DEPLOYMENT_PREFLIGHT",
+  "checkedAt": "2026-11-28T23:30:50.725Z",
+  "chainId": 44005,
+  "token": "0x456569838f1d43009a91eba4263147afd7233483",
+  "decimals": 6,
+  "tokenCodeHash": "0x8ca3f6515f44e17a06beb2b30237e8437b0f4e49df2a82553b2531b5e7866ee8",
+  "blockNumber": "4383451",
+  "blockHash": "0xee1e970d9d29e71d524f5cfb2c76f3f2b90c88047c150a7ebfbf311634b4a54b",
+  "compiler": "0.8.30",
+  "evmTarget": "paris",
+  "openZeppelin": "5.4.0",
+  "creationCodeHash": "0xe383dc953ebb41232f0f3dbf42ac345e6e781927690975aeefdc2f30612bfc24",
+  "capabilities": {
+    "MCOPY": {
+      "supported": false,
+      "error": "Missing or invalid parameters.\nDouble check you have provided the correct parameters."
+    },
+    "PUSH0": {
+      "supported": true,
+      "result": "0x2a"
+    }
+  },
+  "constructorSimulation": {
+    "status": "PASS",
+    "runtimeBytes": 5305,
+    "runtimeCodeHash": "0xf9bcaac0537345839f03c014c26dbb27df37205fce3ec40ed9b327b89f641eae"
+  },
+  "transactions": [],
+  "note": "Read-only eth_call, not a deployment receipt or transaction."
+}

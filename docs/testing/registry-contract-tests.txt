@@ -1,0 +1,101 @@
+
+> guildflow@0.0.0 test:contracts
+> node scripts/foundry.mjs forge test --root contracts
+
+Compiling 1 files with Solc 0.8.30
+Solc 0.8.30 finished in 418.45ms
+Compiler run successful!
+2026-11-28T23:34:00.076722Z  WARN forge::test: failed calling "targetArtifactSelectors()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-28T23:34:00.077056Z  WARN forge::test: failed calling "targetArtifacts()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-28T23:34:00.077080Z  WARN forge::test: failed calling "excludeArtifacts()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-28T23:34:00.077115Z  WARN forge::test: failed calling "targetSenders()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-28T23:34:00.077124Z  WARN forge::test: failed calling "excludeSenders()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-28T23:34:00.077573Z  WARN forge::test: failed calling "excludeContracts()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-28T23:34:00.077640Z  WARN forge::test: failed calling "targetInterfaces()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-28T23:34:00.077673Z  WARN forge::test: failed calling "targetSelectors()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-28T23:34:00.077694Z  WARN forge::test: failed calling "excludeSelectors()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-28T23:34:00.079258Z  WARN forge::test: failed calling "targetArtifactSelectors()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-28T23:34:00.079283Z  WARN forge::test: failed calling "targetArtifacts()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-28T23:34:00.079301Z  WARN forge::test: failed calling "excludeArtifacts()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-28T23:34:00.079327Z  WARN forge::test: failed calling "targetSenders()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-28T23:34:00.079349Z  WARN forge::test: failed calling "excludeSenders()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-28T23:34:00.079554Z  WARN forge::test: failed calling "excludeContracts()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-28T23:34:00.079602Z  WARN forge::test: failed calling "targetInterfaces()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-28T23:34:00.079614Z  WARN forge::test: failed calling "targetSelectors()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-28T23:34:00.079626Z  WARN forge::test: failed calling "excludeSelectors()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-28T23:34:00.082775Z  WARN forge::test: failed calling "targetArtifactSelectors()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-28T23:34:00.082806Z  WARN forge::test: failed calling "targetArtifacts()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-28T23:34:00.082817Z  WARN forge::test: failed calling "excludeArtifacts()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-28T23:34:00.082845Z  WARN forge::test: failed calling "targetSenders()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-28T23:34:00.082855Z  WARN forge::test: failed calling "excludeSenders()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-28T23:34:00.082877Z  WARN forge::test: failed calling "excludeContracts()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-28T23:34:00.082895Z  WARN forge::test: failed calling "targetInterfaces()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-28T23:34:00.082905Z  WARN forge::test: failed calling "targetSelectors()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-28T23:34:00.082914Z  WARN forge::test: failed calling "excludeSelectors()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-28T23:34:00.083345Z  WARN forge::test: failed calling "targetArtifactSelectors()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-28T23:34:00.083382Z  WARN forge::test: failed calling "targetArtifacts()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-28T23:34:00.083393Z  WARN forge::test: failed calling "excludeArtifacts()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-28T23:34:00.083417Z  WARN forge::test: failed calling "targetSenders()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-28T23:34:00.083429Z  WARN forge::test: failed calling "excludeSenders()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-28T23:34:00.083490Z  WARN forge::test: failed calling "excludeContracts()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-28T23:34:00.083520Z  WARN forge::test: failed calling "targetInterfaces()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-28T23:34:00.083533Z  WARN forge::test: failed calling "targetSelectors()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-28T23:34:00.083543Z  WARN forge::test: failed calling "excludeSelectors()": execution reverted: EvmError: Revert (gas: 21234)
+
+Ran 1 test for test/AgreementGolden.t.sol:AgreementGoldenTest
+[PASS] testSharedViemPythonSolidityDigestAndAllFiveSignatures() (gas: 1901528)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 17.70ms (12.43ms CPU time)
+
+Ran 4 tests for test/ProtocolCodec.t.sol:ProtocolCodecTest
+[PASS] testEvidenceGoldenAndOddTree() (gas: 97082)
+[PASS] testFuzzWrongRecordCannotVerifyFrozenProof(bytes32) (runs: 256, μ: 78890, ~: 78892)
+[PASS] testSingleLeafGolden() (gas: 60206)
+[PASS] testTermsGolden() (gas: 65378)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 136.81ms (89.14ms CPU time)
+
+Ran 15 tests for test/AgreementRegistry.t.sol:AgreementRegistryTest
+[PASS] testAllContractWalletRolesAreRejected() (gas: 55901)
+[PASS] testAttackerCannotSquatAnotherClientsProjectId() (gas: 37305)
+[PASS] testChangedCommitmentCannotUseOldSignatures() (gas: 60498)
+[PASS] testDuplicateUnsortedAndZeroParties() (gas: 67736)
+[PASS] testExpiryBoundary() (gas: 331538)
+[PASS] testFuzzVersionLinkAndReplay(bytes12,bytes32,bytes32) (runs: 256, μ: 409777, ~: 411383)
+[PASS] testHighSAndMalformedSignature() (gas: 83395)
+[PASS] testMissingResolverAndDuplicateSignature() (gas: 373692)
+[PASS] testPartySetCannotChangeAfterFirstActivation() (gas: 337786)
+[PASS] testPreviousHashIsManifestHashNotTypedDigest() (gas: 335374)
+[PASS] testRejectReplayAndSkippedVersion() (gas: 341709)
+[PASS] testUnanimousActivationAndImmutableVersionHistory() (gas: 411068)
+[PASS] testWrongChainDomain() (gas: 61164)
+[PASS] testWrongProjectReplay() (gas: 61721)
+[PASS] testWrongRegistryDomain() (gas: 1156924)
+Suite result: ok. 15 passed; 0 failed; 0 skipped; finished in 3.55s (220.47ms CPU time)
+
+Ran 2 tests for test/AgreementInvariant.t.sol:AgreementInvariantTest
+[PASS] invariantHistoryAndPartiesStayPinned() (runs: 128, calls: 4096, reverts: 0)
+
+╭------------------+-----------------+-------+---------+----------╮
+| Contract         | Selector        | Calls | Reverts | Discards |
++=================================================================+
+| AgreementHandler | replayLast      | 1396  | 0       | 0        |
+|------------------+-----------------+-------+---------+----------|
+| AgreementHandler | validActivation | 1362  | 0       | 0        |
+|------------------+-----------------+-------+---------+----------|
+| AgreementHandler | wrongSigner     | 1338  | 0       | 0        |
+╰------------------+-----------------+-------+---------+----------╯
+
+[PASS] invariantOnlyUnanimousNextVersionsActivate() (runs: 128, calls: 4096, reverts: 0)
+
+╭------------------+-----------------+-------+---------+----------╮
+| Contract         | Selector        | Calls | Reverts | Discards |
++=================================================================+
+| AgreementHandler | replayLast      | 1396  | 0       | 0        |
+|------------------+-----------------+-------+---------+----------|
+| AgreementHandler | validActivation | 1362  | 0       | 0        |
+|------------------+-----------------+-------+---------+----------|
+| AgreementHandler | wrongSigner     | 1338  | 0       | 0        |
+╰------------------+-----------------+-------+---------+----------╯
+
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 5.47s (9.01s CPU time)
+
+Ran 4 test suites in 5.49s (9.18s CPU time): 22 tests passed, 0 failed, 0 skipped (22 total tests)

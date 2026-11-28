@@ -1,0 +1,29 @@
+{
+  "kind": "LOCAL_ANVIL_SMTP_POSTGRES_API",
+  "chainId": 31337,
+  "registry": "0x9a676e781a523b5d0c0e43731313a708cb607508",
+  "projectId": "0x68cf577c32c637b8db707a65a5b53ee98cfe720d986709781db2f6bf69b30be1",
+  "synthetic": true,
+  "activations": [
+    {
+      "candidateId": "8a429c94-9c44-465e-b5bd-ac46a0cfc377",
+      "version": "1",
+      "manifestHash": "0x9e96d8101fd547ce8e813a92bfcbab62bac9a5b1e2e6ac8328a12aacf69a287e",
+      "txHash": "0x2d5fd1b29454e763e0ae44763b65d99c04199c48e27ababa3a3ce723a2e8c17d",
+      "blockNumber": 3033,
+      "blockHash": "0xf18be617c654ccb3a0efb770c89f954cc394cecfadf6432db97e56feca83fc52"
+    },
+    {
+      "candidateId": "a0179692-20cc-477d-866d-bde1632e231c",
+      "version": "2",
+      "manifestHash": "0xf9e672c7a7138f5babe10ff0417d9d39328e33ce9221950be963389794060849",
+      "txHash": "0x500a3c8c929d3352e96e2422a9fe7a334000f6450014fbe8982366dcb3d41289",
+      "blockNumber": 3071,
+      "blockHash": "0xad3060b14a9f07a371023a483be135431e73d59cfebcfe0a3a8ce606cf5f4fe4"
+    }
+  ],
+  "status": "PASS",
+  "smtpMessages": 9,
+  "fixedPartyCount": 5,
+  "note": "Actual local contract activations only; no Aevum transaction, funding or settlement."
+}

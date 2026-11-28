@@ -1,0 +1,16 @@
+{
+  "kind": "LOCAL_DOCKER_HTTP_SMTP_ANVIL_SMOKE",
+  "synthetic": true,
+  "status": "PASS",
+  "chainId": 31337,
+  "checks": {
+    "foundationReady": true,
+    "smtpLoginAndCookie": true,
+    "realChainEOAWalletBinding": true,
+    "workspaceAndPrivateProject": true,
+    "logoutRevocation": true
+  },
+  "registry": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+  "transactions": [],
+  "note": "Real loopback HTTP only; no funding or chain writes. One synthetic draft remains in the local database; test session revoked."
+}
