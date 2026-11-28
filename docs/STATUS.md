@@ -1,10 +1,10 @@
 # GuildFlow status — 2026-11-29 ICT
 
-**Phase 0 foundation and design review package delivered. G0 remains partial; G-DESIGN and G1 are open.** No production UI, complete application, Aevum transaction, registration or publication is claimed.
+**Phase 0 foundation and design review package delivered and pushed for review. G0 remains partial; G-DESIGN and G1 are open.** No production UI, complete application, Aevum transaction, registration or application deployment is claimed.
 
-Local review branch: `foundation/phase-0`. Verified implementation commit: `fdc1e108c8b3a4f6b797ac2342e3245c80646494`; baseline specs commit `f1108c7`. User-supplied remote `origin`: https://github.com/ursuswh-metamorphic/GuildFlow.git. A subsequent docs-only commit records the tested implementation revision. No code has been pushed.
+Review branch: `foundation/phase-0`, tracking `origin/foundation/phase-0`. Verified implementation commit: `fdc1e108c8b3a4f6b797ac2342e3245c80646494`; baseline specs commit `f1108c7`. User-supplied remote `origin`: https://github.com/ursuswh-metamorphic/GuildFlow.git.
 
-GitHub configuration follow-up: `git remote -v` confirms the supplied URL for fetch/push. `git ls-remote --symref ... HEAD 'refs/heads/*'` succeeded with no refs returned (remote currently has no commits/branches). Only remote configuration and documentation changed; application tests were not rerun.
+GitHub push follow-up (2026-11-29): user explicitly authorized publishing the current branch and pushing new code after each completed work turn. Recorded in AGENTS.md. `git push -u origin foundation/phase-0` succeeded; `git rev-parse HEAD` and `git ls-remote origin refs/heads/foundation/phase-0` both returned `7df2103670b0b14e6201b04408518d627fbe1308` for the initial push. This documentation-only follow-up is also pushed; current tip is available in Git history. No merge, registration, deployment or financial action performed. `git diff --check` passed; application tests were not rerun for these documentation/configuration changes. GitHub Actions status is unverified: unauthenticated Actions API lookup returned 404, so no remote CI pass is asserted.
 
 ## Completed
 

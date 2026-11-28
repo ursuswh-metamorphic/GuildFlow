@@ -2,7 +2,7 @@
 
 Source/test state: new local repository, Phase 0 changes under review. Tests executed from the dedicated NTFS development copy at `C:/Users/USER/AppData/Local/Temp/GuildFlow-phase0-20261129`; generated files and reports copied back to G:/GuildFlow. This staging copy is not a separate branch or deployment. Docker Compose was built from G:/GuildFlow. Test timestamps in JSON are UTC (28 November UTC = 29 November ICT for these runs).
 
-Tested implementation saved in local commit **fdc1e108c8b3a4f6b797ac2342e3245c80646494** on `foundation/phase-0` (tests ran on those implementation files before commit). Baseline specs: f1108c7. This report-only follow-up records that revision; no remote CI or public deployment exists.
+Tested implementation saved in commit **fdc1e108c8b3a4f6b797ac2342e3245c80646494** on `foundation/phase-0` (tests ran on those implementation files before commit). Baseline specs: f1108c7. Later GitHub publication was explicitly authorized by the user; see docs/STATUS.md. Remote CI results remain unverified; no application deployment exists.
 
 ## Actual successful checks
 
@@ -50,7 +50,7 @@ Tested implementation saved in local commit **fdc1e108c8b3a4f6b797ac2342e3245c80
 
 ## Not run / not accepted
 
-- GitHub-hosted CI: workflow created, **not dispatched or observed**; no remote/publication created.
+- GitHub-hosted CI: workflow created; remote run outcome **not observed**. The branch was subsequently pushed at the user's request (docs/STATUS.md); this is not evidence of a CI pass.
 - Actual Aevum deploy, token approval/funding/anchor/submission/accept/claim/refund/dispute: not run. No signer/test-wallet session or faucet funds supplied. Compiler/EVM target remains provisional for Aevum.
 - TC01–21 application acceptance: **open**. No production financial code, source ingestion, auth/ACL, indexer or live wallet UI exists. Do not convert foundation test counts to P0 acceptance.
 - Design selection and root DESIGN.md approval pending; no production interface was implemented.
