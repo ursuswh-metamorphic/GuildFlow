@@ -41,4 +41,4 @@ Prepare the committed registry deployment for the owner's public test address an
 
 ## Publication
 
-The owner authorized commits and immediate pushes after completed work turns. Target remains `origin/foundation/phase-0`; no merge or history rewrite. Source/report revisions and remote-tip verification will be recorded after the checked implementation commits are created.
+The owner authorized commits and immediate pushes after completed work turns. `git push origin foundation/phase-0` succeeded. Local HEAD and `git ls-remote origin refs/heads/foundation/phase-0` both returned `7f8e0ba5e3f8009600ecf2a73aef78aee65adfd2` for the implementation/report publication. This documentation-only verification follow-up is also committed and pushed; the newest documentation tip is available in Git history. Staged whitespace checks passed and the working tree was clean after the source/report push. Application tests were not rerun for this final prose-only update. GitHub Actions outcome remains unverified; no merge, history rewrite or application deployment performed.
