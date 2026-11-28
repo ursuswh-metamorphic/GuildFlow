@@ -17,7 +17,7 @@ PostgreSQL, UUID PKs unless stated; UTC timestamptz; `bytes32` serialized 0x + 6
 | tasks | id, project_id, chain_milestone_id, assignee_id, title, acceptance_criteria, status TODO/IN_PROGRESS/SUBMITTED/ACCEPTED; task status not financial state |
 | proposals | id, project_id, base_version, type, change_json, rationale, status DRAFT/OPEN/APPROVED/REJECTED/STALE/APPLIED; APPROVED = indicative |
 | votes | proposal_id, voter_id, vote YES/NO/ABSTAIN, updated_at; one per voter |
-| agreements | id, project_id, version, prev_hash, manifest_jcs text, manifest_hash, terms_root, parties_hash, sign_deadline, status DRAFT/SIGNING/SUBMITTED/ACTIVE/SUPERSEDED/STALE; unique project/version for frozen candidate; active only from chain |
+| agreements | immutable candidate id (UUID), project_id, version, prev_hash, manifest_jcs text, manifest_hash, terms_root, parties_hash, sign_deadline, status SIGNING/SUBMITTED/ACTIVE/SUPERSEDED/STALE; partial uniqueness for live candidates and unique activated project/version pairs; active only from verified chain facts (ADR 0001) |
 | agreement_terms | agreement_id, chain_milestone_id, leaf_hash, proof_json, encoded_terms_json; unique pair |
 | signatures | agreement_id, signer_address, typed_digest, signature, signed_at; unique pair |
 | integrations | id, project_id, provider, installation_id, repository_id, status; encrypted credential ref only |
@@ -36,3 +36,9 @@ PostgreSQL, UUID PKs unless stated; UTC timestamptz; `bytes32` serialized 0x + 6
 
 ## Invariants & migration
 DB FK + unique + checks; transactions and row locks for freeze/sign/version races. Never update frozen manifests, evidence canonical payloads or chain event history in place except projection flags; new version/supersession. One signing candidate at a time; failed/stale candidate archived before another uses same version (use partial unique index on non-stale frozen candidates). Restrict source snapshots and exports with project ACL; private objects, short-lived signed URLs. Wallet links prove account control, not legal identity. If a linked wallet is revoked, signed contract wallet remains unchanged (no recovery in MVP). No raw credentials or token approvals in audit logs.
+
+### Approved C01 / D01 clarification (2026-11-29)
+Candidate UUIDs are immutable and are never reused. Partial unique indexes enforce one SIGNING/SUBMITTED candidate per project and one live candidate per project/version. A separate partial unique index on `(project_id,version)` for ACTIVE/SUPERSEDED rows enforces one activated candidate for each chain version. Stale candidates retain their frozen bytes and signatures. Expired candidates may be archived and replaced at the same version with a new UUID; expiry is checked against chain block time. `prev_hash` is the preceding active **manifestHash**, or zero for version 1. See ADR 0001.
+
+### First vertical slice storage
+Add `login_tokens` (email, token_hash, expiry, used_at), `rate_limits` (hashed bucket key, count, expiry), and session-bound wallet challenges (nonce_hash, message_hash, domain/chain/address/session, expiry, used_at). Only high-entropy secret hashes are persisted. Project drafts may have no chain_project_id until their client is assigned; once allocated it is client-address-prefixed with a random 96-bit suffix (ADR 0002). Projects snapshot deployment registry/escrow/token configuration. Accepted project invites create explicit party access; guild membership by itself grants no private-project access. Frozen agreement payload columns and project-party updates after activation are protected in PostgreSQL, not merely by route conventions.

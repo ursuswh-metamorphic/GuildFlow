@@ -9,8 +9,14 @@ activeVersion(bytes32 projectId) -> uint256
 getVersion(bytes32 projectId, uint256 version) -> (bytes32 manifestHash, bytes32 termsRoot)
 getParties(bytes32 projectId) -> (address client, address[] contributors, address resolver)
 isContributor(bytes32 projectId,address account) -> bool
+agreementDigest(Agreement a) -> bytes32
+deriveProjectId(address client,bytes12 nonce) -> bytes32
 ```
 Validate client/resolver/contributors distinct nonzero, contributors sorted, count 2–5, all EOA signatures (order client, sorted contributors, resolver), partiesHash, EIP-712 domain/expiry, next version, prevHash. For initial activation store parties; later require exactly same partiesHash. No project registration without all signatures. TermsRoot and manifestHash nonzero. Emit AgreementActivated(projectId indexed, version indexed, manifestHash, termsRoot, partiesHash). Registry doesn't judge prose; independently verifiable typed commitments and funding proofs enforce money.
+
+Approved D01 (ADR 0001): prevHash equals the previous active manifestHash, zero for v1. `block.timestamp >= signDeadline` is expired. All state writes follow complete signature validation; any relayer may execute the fully signed activation. Unknown version views return zero hashes; unknown projects return zero/empty parties. Event ABI: `AgreementActivated(bytes32 indexed projectId,uint256 indexed version,bytes32 manifestHash,bytes32 termsRoot,bytes32 partiesHash)`.
+
+Namespace protection (ADR 0002): the first 20 bytes of projectId must equal client; its remaining 12 bytes are a project nonce. `deriveProjectId` exposes that exact encoding. This prevents another client from squatting an ID in the first activation without changing the required activate interface or introducing an administrator. All parties, including the resolver, remain EOA-only; addresses with deployed/delegated code are unsupported.
 
 ## EvidenceRegistry
 ```

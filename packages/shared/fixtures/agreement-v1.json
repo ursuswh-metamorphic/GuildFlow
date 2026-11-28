@@ -1,0 +1,299 @@
+{
+  "synthetic": true,
+  "algorithm": "guildflow-agreement-v1",
+  "manifest": {
+    "schemaVersion": "1",
+    "chainId": "31337",
+    "registry": "0x0000000000000000000000000000000000004455",
+    "escrow": "0x0000000000000000000000000000000000006688",
+    "projectId": "0xaf9063edfb6b80e26cc7785789399c178f3874f41234567890abcdef12345678",
+    "version": "1",
+    "prevHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "client": "0xaf9063edfb6b80e26cc7785789399c178f3874f4",
+    "contributors": [
+      "0x0b9eb6d93efea7123cec87ec0131dcd104550742",
+      "0x4b078a22cc85c5b1ffe759d7463aca089655af61",
+      "0xb7faad640e35fcad60683843691e545c72704c45"
+    ],
+    "resolver": "0x2015fd6562b349e6c7e72e69593e3a59c8d92a9d",
+    "title": "Synthetic café assistant",
+    "scope": "Bằng chứng — café 👩‍💻",
+    "acceptanceCriteria": "Reviewed API and reproducible report",
+    "signDeadline": "1800000000",
+    "milestones": [
+      {
+        "milestoneId": "0x0000000000000000000000000000000000000000000000000000000000000001",
+        "title": "Milestone 1",
+        "scope": "Synthetic agreed work",
+        "acceptanceCriteria": "Review committed bytes",
+        "token": "0x0000000000000000000000000000000000009900",
+        "budget": "180000000",
+        "submissionDeadline": "1800100000",
+        "reviewSeconds": "120",
+        "challengeSeconds": "60",
+        "resolutionSeconds": "180",
+        "allocations": [
+          {
+            "payee": "0x0b9eb6d93efea7123cec87ec0131dcd104550742",
+            "amount": "72000000",
+            "fallbackPayeeBps": "5000"
+          },
+          {
+            "payee": "0x4b078a22cc85c5b1ffe759d7463aca089655af61",
+            "amount": "63000000",
+            "fallbackPayeeBps": "5000"
+          },
+          {
+            "payee": "0xb7faad640e35fcad60683843691e545c72704c45",
+            "amount": "45000000",
+            "fallbackPayeeBps": "5000"
+          }
+        ]
+      },
+      {
+        "milestoneId": "0x0000000000000000000000000000000000000000000000000000000000000002",
+        "title": "Milestone 2",
+        "scope": "Synthetic agreed work",
+        "acceptanceCriteria": "Review committed bytes",
+        "token": "0x0000000000000000000000000000000000009900",
+        "budget": "180000000",
+        "submissionDeadline": "1800100000",
+        "reviewSeconds": "120",
+        "challengeSeconds": "60",
+        "resolutionSeconds": "180",
+        "allocations": [
+          {
+            "payee": "0x0b9eb6d93efea7123cec87ec0131dcd104550742",
+            "amount": "72000000",
+            "fallbackPayeeBps": "5000"
+          },
+          {
+            "payee": "0x4b078a22cc85c5b1ffe759d7463aca089655af61",
+            "amount": "63000000",
+            "fallbackPayeeBps": "5000"
+          },
+          {
+            "payee": "0xb7faad640e35fcad60683843691e545c72704c45",
+            "amount": "45000000",
+            "fallbackPayeeBps": "5000"
+          }
+        ]
+      },
+      {
+        "milestoneId": "0x0000000000000000000000000000000000000000000000000000000000000003",
+        "title": "Milestone 3",
+        "scope": "Synthetic agreed work",
+        "acceptanceCriteria": "Review committed bytes",
+        "token": "0x0000000000000000000000000000000000009900",
+        "budget": "180000000",
+        "submissionDeadline": "1800100000",
+        "reviewSeconds": "120",
+        "challengeSeconds": "60",
+        "resolutionSeconds": "180",
+        "allocations": [
+          {
+            "payee": "0x0b9eb6d93efea7123cec87ec0131dcd104550742",
+            "amount": "72000000",
+            "fallbackPayeeBps": "5000"
+          },
+          {
+            "payee": "0x4b078a22cc85c5b1ffe759d7463aca089655af61",
+            "amount": "63000000",
+            "fallbackPayeeBps": "5000"
+          },
+          {
+            "payee": "0xb7faad640e35fcad60683843691e545c72704c45",
+            "amount": "45000000",
+            "fallbackPayeeBps": "5000"
+          }
+        ]
+      }
+    ]
+  },
+  "canonical": "{\"acceptanceCriteria\":\"Reviewed API and reproducible report\",\"chainId\":\"31337\",\"client\":\"0xaf9063edfb6b80e26cc7785789399c178f3874f4\",\"contributors\":[\"0x0b9eb6d93efea7123cec87ec0131dcd104550742\",\"0x4b078a22cc85c5b1ffe759d7463aca089655af61\",\"0xb7faad640e35fcad60683843691e545c72704c45\"],\"escrow\":\"0x0000000000000000000000000000000000006688\",\"milestones\":[{\"acceptanceCriteria\":\"Review committed bytes\",\"allocations\":[{\"amount\":\"72000000\",\"fallbackPayeeBps\":\"5000\",\"payee\":\"0x0b9eb6d93efea7123cec87ec0131dcd104550742\"},{\"amount\":\"63000000\",\"fallbackPayeeBps\":\"5000\",\"payee\":\"0x4b078a22cc85c5b1ffe759d7463aca089655af61\"},{\"amount\":\"45000000\",\"fallbackPayeeBps\":\"5000\",\"payee\":\"0xb7faad640e35fcad60683843691e545c72704c45\"}],\"budget\":\"180000000\",\"challengeSeconds\":\"60\",\"milestoneId\":\"0x0000000000000000000000000000000000000000000000000000000000000001\",\"resolutionSeconds\":\"180\",\"reviewSeconds\":\"120\",\"scope\":\"Synthetic agreed work\",\"submissionDeadline\":\"1800100000\",\"title\":\"Milestone 1\",\"token\":\"0x0000000000000000000000000000000000009900\"},{\"acceptanceCriteria\":\"Review committed bytes\",\"allocations\":[{\"amount\":\"72000000\",\"fallbackPayeeBps\":\"5000\",\"payee\":\"0x0b9eb6d93efea7123cec87ec0131dcd104550742\"},{\"amount\":\"63000000\",\"fallbackPayeeBps\":\"5000\",\"payee\":\"0x4b078a22cc85c5b1ffe759d7463aca089655af61\"},{\"amount\":\"45000000\",\"fallbackPayeeBps\":\"5000\",\"payee\":\"0xb7faad640e35fcad60683843691e545c72704c45\"}],\"budget\":\"180000000\",\"challengeSeconds\":\"60\",\"milestoneId\":\"0x0000000000000000000000000000000000000000000000000000000000000002\",\"resolutionSeconds\":\"180\",\"reviewSeconds\":\"120\",\"scope\":\"Synthetic agreed work\",\"submissionDeadline\":\"1800100000\",\"title\":\"Milestone 2\",\"token\":\"0x0000000000000000000000000000000000009900\"},{\"acceptanceCriteria\":\"Review committed bytes\",\"allocations\":[{\"amount\":\"72000000\",\"fallbackPayeeBps\":\"5000\",\"payee\":\"0x0b9eb6d93efea7123cec87ec0131dcd104550742\"},{\"amount\":\"63000000\",\"fallbackPayeeBps\":\"5000\",\"payee\":\"0x4b078a22cc85c5b1ffe759d7463aca089655af61\"},{\"amount\":\"45000000\",\"fallbackPayeeBps\":\"5000\",\"payee\":\"0xb7faad640e35fcad60683843691e545c72704c45\"}],\"budget\":\"180000000\",\"challengeSeconds\":\"60\",\"milestoneId\":\"0x0000000000000000000000000000000000000000000000000000000000000003\",\"resolutionSeconds\":\"180\",\"reviewSeconds\":\"120\",\"scope\":\"Synthetic agreed work\",\"submissionDeadline\":\"1800100000\",\"title\":\"Milestone 3\",\"token\":\"0x0000000000000000000000000000000000009900\"}],\"prevHash\":\"0x0000000000000000000000000000000000000000000000000000000000000000\",\"projectId\":\"0xaf9063edfb6b80e26cc7785789399c178f3874f41234567890abcdef12345678\",\"registry\":\"0x0000000000000000000000000000000000004455\",\"resolver\":\"0x2015fd6562b349e6c7e72e69593e3a59c8d92a9d\",\"schemaVersion\":\"1\",\"scope\":\"Bằng chứng — café 👩‍💻\",\"signDeadline\":\"1800000000\",\"title\":\"Synthetic café assistant\",\"version\":\"1\"}",
+  "manifestHash": "0x049dfcb31ad4662461cb1ca7c49eb94fbea2184e276aff3c0085bc353195fb1c",
+  "partiesHash": "0x2e9ddd78b9aa86e81000e9c1af1d31406513a25a4dc2807150a3ae154fc5500e",
+  "termsRoot": "0xd21a82972568476a59d8264951c374b86eac6bd87f466c04404f1bac025bcd58",
+  "termsTypes": [
+    "bytes32",
+    "uint256",
+    "bytes32",
+    "address",
+    "uint256",
+    "uint64",
+    "uint32",
+    "uint32",
+    "uint32",
+    "address[]",
+    "uint256[]",
+    "uint16[]"
+  ],
+  "terms": [
+    {
+      "milestoneId": "0x0000000000000000000000000000000000000000000000000000000000000001",
+      "values": [
+        "0xaf9063edfb6b80e26cc7785789399c178f3874f41234567890abcdef12345678",
+        "1",
+        "0x0000000000000000000000000000000000000000000000000000000000000001",
+        "0x0000000000000000000000000000000000009900",
+        "180000000",
+        "1800100000",
+        "120",
+        "60",
+        "180",
+        [
+          "0x0b9eb6d93efea7123cec87ec0131dcd104550742",
+          "0x4b078a22cc85c5b1ffe759d7463aca089655af61",
+          "0xb7faad640e35fcad60683843691e545c72704c45"
+        ],
+        [
+          "72000000",
+          "63000000",
+          "45000000"
+        ],
+        [
+          "5000",
+          "5000",
+          "5000"
+        ]
+      ],
+      "leaf": "0xf2f617ef2fce0c1cd86c9e8c3752910315f3aa0ca96e57112b3433f4fd18f2e5",
+      "proof": [
+        "0xc42bc6d28420873a99f72fe571475624df7db5a8e88a7b0f73bc71a43787f3aa"
+      ]
+    },
+    {
+      "milestoneId": "0x0000000000000000000000000000000000000000000000000000000000000002",
+      "values": [
+        "0xaf9063edfb6b80e26cc7785789399c178f3874f41234567890abcdef12345678",
+        "1",
+        "0x0000000000000000000000000000000000000000000000000000000000000002",
+        "0x0000000000000000000000000000000000009900",
+        "180000000",
+        "1800100000",
+        "120",
+        "60",
+        "180",
+        [
+          "0x0b9eb6d93efea7123cec87ec0131dcd104550742",
+          "0x4b078a22cc85c5b1ffe759d7463aca089655af61",
+          "0xb7faad640e35fcad60683843691e545c72704c45"
+        ],
+        [
+          "72000000",
+          "63000000",
+          "45000000"
+        ],
+        [
+          "5000",
+          "5000",
+          "5000"
+        ]
+      ],
+      "leaf": "0x4fa42b415281c20bca3a7661f9c8da5437a3e65dc203db33db3e5472228af27e",
+      "proof": [
+        "0xeb063edd4d052f3859353bf8f4e2d2e134cd269e284b32163e266d3527a3485b",
+        "0xf2f617ef2fce0c1cd86c9e8c3752910315f3aa0ca96e57112b3433f4fd18f2e5"
+      ]
+    },
+    {
+      "milestoneId": "0x0000000000000000000000000000000000000000000000000000000000000003",
+      "values": [
+        "0xaf9063edfb6b80e26cc7785789399c178f3874f41234567890abcdef12345678",
+        "1",
+        "0x0000000000000000000000000000000000000000000000000000000000000003",
+        "0x0000000000000000000000000000000000009900",
+        "180000000",
+        "1800100000",
+        "120",
+        "60",
+        "180",
+        [
+          "0x0b9eb6d93efea7123cec87ec0131dcd104550742",
+          "0x4b078a22cc85c5b1ffe759d7463aca089655af61",
+          "0xb7faad640e35fcad60683843691e545c72704c45"
+        ],
+        [
+          "72000000",
+          "63000000",
+          "45000000"
+        ],
+        [
+          "5000",
+          "5000",
+          "5000"
+        ]
+      ],
+      "leaf": "0xeb063edd4d052f3859353bf8f4e2d2e134cd269e284b32163e266d3527a3485b",
+      "proof": [
+        "0x4fa42b415281c20bca3a7661f9c8da5437a3e65dc203db33db3e5472228af27e",
+        "0xf2f617ef2fce0c1cd86c9e8c3752910315f3aa0ca96e57112b3433f4fd18f2e5"
+      ]
+    }
+  ],
+  "typedData": {
+    "domain": {
+      "name": "GuildFlow Agreement",
+      "version": "1",
+      "chainId": 31337,
+      "verifyingContract": "0x0000000000000000000000000000000000004455"
+    },
+    "types": {
+      "Agreement": [
+        {
+          "name": "projectId",
+          "type": "bytes32"
+        },
+        {
+          "name": "version",
+          "type": "uint256"
+        },
+        {
+          "name": "prevHash",
+          "type": "bytes32"
+        },
+        {
+          "name": "manifestHash",
+          "type": "bytes32"
+        },
+        {
+          "name": "termsRoot",
+          "type": "bytes32"
+        },
+        {
+          "name": "partiesHash",
+          "type": "bytes32"
+        },
+        {
+          "name": "signDeadline",
+          "type": "uint256"
+        }
+      ]
+    },
+    "primaryType": "Agreement",
+    "message": {
+      "projectId": "0xaf9063edfb6b80e26cc7785789399c178f3874f41234567890abcdef12345678",
+      "version": "1",
+      "prevHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "manifestHash": "0x049dfcb31ad4662461cb1ca7c49eb94fbea2184e276aff3c0085bc353195fb1c",
+      "termsRoot": "0xd21a82972568476a59d8264951c374b86eac6bd87f466c04404f1bac025bcd58",
+      "partiesHash": "0x2e9ddd78b9aa86e81000e9c1af1d31406513a25a4dc2807150a3ae154fc5500e",
+      "signDeadline": "1800000000"
+    }
+  },
+  "typedDigest": "0x7ccb2dbe786a69875cd5072d58145246c12a6d0e3983b4c8d08e22e6d4408464",
+  "orderedSigners": [
+    "0xaf9063edfb6b80e26cc7785789399c178f3874f4",
+    "0x0b9eb6d93efea7123cec87ec0131dcd104550742",
+    "0x4b078a22cc85c5b1ffe759d7463aca089655af61",
+    "0xb7faad640e35fcad60683843691e545c72704c45",
+    "0x2015fd6562b349e6c7e72e69593e3a59c8d92a9d"
+  ],
+  "orderedSignatures": [
+    "0x2965e8480e82db93bc50c6627d7b9bac7c12b38287d5a76bdc4cdfd625b0184425e0d0675f37ff1333deeb15fb6307165a72f7d5a5e5e68013b17f0475509dd61b",
+    "0x666b6ca45171b4e9a16441040a7fb5d1ae89659bd1182a624790023c90759ad25f1acd5189322dff37d8a470c9c20ef7788bfaa37d5a88e85cb795d62ec70b641b",
+    "0xc794c1be04380a74d4a561de58f27c33e8c77285daec6ea4e76a9aba9c9f7be15d59cc6d09f4e9e3848cf2ddbfdc389859ea08bbc5c1bce72c0cc8cf265ca8791b",
+    "0xc2178e719c822eb952526af00280c1967503e29629df83c5d5dc878ba9f9c8c10f7691970797c395a045b9204e5c9835dfad479a30fcd30dd95c2e1e0dddbb661b",
+    "0xde7524ab8f90ba8fc2299f4b66e8ebedd774a015701341139a2dcace91a7d83e397c95da264fe0684ba1b2502f40ef6abff877eb1fb647dc70de47b43729a1bb1b"
+  ]
+}
