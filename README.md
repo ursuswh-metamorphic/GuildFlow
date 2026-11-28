@@ -85,7 +85,7 @@ Set `GUILDFLOW_TEST_DATABASE_URL` to the local database URL from .env.example to
 
 `npm run smoke:aevum` is read-only: official RPC chain/code/decimals and current block, no private keys or transaction methods. Actual Aevum deployment/funding/anchor/payout/dispute remain open until a dedicated test wallet and test tokens are available.
 
-Schema/fixture generation order: [shared artifact plan](docs/architecture/SHARED_ARTIFACTS.md). No hand-written duplicate API types; test-only ABI comes from Solidity artifacts. CI config is local and has not run on GitHub. The user-supplied repository is configured as `origin`; no code has been pushed.
+Schema/fixture generation order: [shared artifact plan](docs/architecture/SHARED_ARTIFACTS.md). No hand-written duplicate API types; test-only ABI comes from Solidity artifacts. The user-supplied repository is configured as `origin`; the review branch is `foundation/phase-0`. Publication and CI verification status are recorded in [STATUS.md](docs/STATUS.md). The owner authorizes pushing new code after each completed work turn, following the checks and reporting rules in AGENTS.md.
 
 ## Scope and limitations
 
