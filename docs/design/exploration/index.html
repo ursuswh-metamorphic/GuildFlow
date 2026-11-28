@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GuildFlow — visual direction review</title><link rel="stylesheet" href="concepts.css"></head>
+<body><a class="skip" href="#main">Skip to workspace</a>
+<section class="review-bar" aria-label="Design review controls">
+  <strong>DESIGN EXPLORATION</strong><label>Direction <select id="concept"><option value="a">A · Editorial Trust</option><option value="b">B · Precision Workspace</option><option value="c">C · Modern Ledger</option></select></label>
+  <label>Scenario <select id="screen"><option value="overview">Project overview</option><option value="evidence">Evidence detail</option><option value="settlement">Settlement review</option></select></label>
+  <label>State <select id="state"><option value="default">Default</option><option value="loading">Loading</option><option value="empty">Empty</option><option value="error">RPC unavailable</option></select></label>
+</section>
+<div class="app"><aside class="sidebar"><a class="brand" href="?concept=a"><span class="brand-mark">g<span></span></span>guildflow<span class="brand-dot">®</span></a>
+<div class="workspace"><span class="workspace-icon">N</span><div>Northstar collective<small>Independent team</small></div><span>⌄</span></div>
+<div class="nav-caption">WORKSPACE</div><nav aria-label="Workspace"><a data-screen="overview" href="?screen=overview"><span>▦</span>Overview</a><a data-screen="evidence" href="?screen=evidence"><span>≡</span>Evidence <span class="count">3</span></a><a data-screen="settlement" href="?screen=settlement"><span>↗</span>Payments</a></nav>
+<div class="nav-caption project-caption">YOUR PROJECT</div><div class="project-link"><i></i>AI support assistant</div><div class="project-sub">Milestone 01 · Delivery</div>
+<div class="sidebar-bottom"><div class="safety"><span class="status-dot"></span>Aevum testnet<small>Test assets have no real value.</small></div><div class="profile"><span class="avatar">MC</span><div>Maya Chen<small>Contributor · demo role</small></div></div></div></aside>
+<div class="workspace-body"><header class="topbar"><div class="breadcrumb">Projects <span>/</span> AI support assistant</div><div class="topbar-right"><span class="member-stack"><i>MC</i><i>JR</i><i>LT</i></span><span>3 contributors</span><button class="quiet" type="button" id="help">Review guide</button></div></header>
+<div class="demo-banner"><span class="status-dot"></span>Aevum TESTNET · no real value. Synthetic fixture · no live account, proof or transaction</div>
+<main id="main" tabindex="-1"></main><footer>Agreement → evidence → settlement <span>GuildFlow / direction review / v0.1</span></footer></div></div>
+<dialog id="guide"><h2>A reviewable direction</h2><p>Switch the direction, scenario and state above. All three use the same synthetic project, evidence and allocations. Wallet actions are disabled; no transaction is created.</p><p>Funded 180 tUSD8 = 180 outstanding + 0 paid + 0 refunded. Claimable 117 is part of the outstanding amount. Jonah’s 63-unit dispute affects only his tranche.</p><button class="primary" id="close-guide">Back to review</button></dialog>
+<script src="concepts.js"></script></body></html>

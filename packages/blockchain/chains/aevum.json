@@ -1,0 +1,12 @@
+{
+  "name": "QDay Aevum testnet",
+  "chainId": 44005,
+  "rpcUrl": "https://rpc-test.qday.info",
+  "explorerUrl": "https://explorer-test.qday.info",
+  "nativeCurrency": {"name":"tQDAY","symbol":"tQDAY","decimals":18},
+  "token": {"address":"0x456569838f1d43009a91eba4263147afd7233483","symbol":"tUSD8","decimals":6},
+  "confirmations": 2,
+  "testnet": true,
+  "sources": ["https://wiki.qday.info/Knowledge/reference/chains", "https://wiki.qday.info/Knowledge/reference/tokens"],
+  "checkedOn": "2026-11-29"
+}

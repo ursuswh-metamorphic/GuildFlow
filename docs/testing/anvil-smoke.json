@@ -1,0 +1,26 @@
+{
+  "checkedAt": "2026-11-28T21:38:37.813Z",
+  "kind": "LOCAL_ANVIL_MOCK_TOKEN_ONLY",
+  "chainId": 31337,
+  "token": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+  "deploymentTx": "0xbac787fec13f67d16866db5543ac4744402125b2f50ba85dae29b589f6b1c655",
+  "payouts": [
+    {
+      "recipient": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+      "units": "72000000",
+      "txHash": "0xedec3aa2e48e4da5c9610bc7523ac4dcee613f8a9e87248166f9731cd32ce442"
+    },
+    {
+      "recipient": "0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc",
+      "units": "63000000",
+      "txHash": "0x1928d48b665be57dfb9040cff2038aebbcb9f7b6c8cff4d0df7ca3089f601163"
+    },
+    {
+      "recipient": "0x90f79bf6eb2c4f870365e785982e1f101e93b906",
+      "units": "45000000",
+      "txHash": "0xd2895897448ec9542ef4e9c554a9ed825fe4e4d5cf66afa6ce213ad8a438de0f"
+    }
+  ],
+  "status": "PASS",
+  "note": "Token transfer plumbing only. No escrow, agreement or Aevum transaction tested."
+}

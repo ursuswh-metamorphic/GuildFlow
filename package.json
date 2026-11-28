@@ -1,0 +1,39 @@
+{
+  "name": "guildflow",
+  "version": "0.0.0",
+  "private": true,
+  "workspaces": ["apps/web", "packages/*"],
+  "engines": {"node": ">=22.14.0 <23"},
+  "packageManager": "npm@10.9.2",
+  "scripts": {
+    "dev:web": "npm run dev -w @guildflow/web",
+    "build": "npm run build -w @guildflow/web",
+    "typecheck": "tsc --noEmit && npm run typecheck -w @guildflow/web",
+    "test": "node --test scripts/protocol.test.mjs",
+    "generate:fixtures": "node scripts/generate-fixtures.mjs",
+    "generate:types": "openapi-typescript packages/shared/openapi.json -o packages/shared/api.d.ts && openapi-typescript packages/shared/protocol.openapi.json -o packages/shared/protocol.d.ts",
+    "generate:abi": "node scripts/export-abi.mjs",
+    "check:generated": "node scripts/check-generated.mjs",
+    "test:contracts": "node node_modules/@foundry-rs/forge/bin.mjs test --root contracts",
+    "anvil": "node node_modules/@foundry-rs/anvil/bin.mjs --host 127.0.0.1 --port 8545 --chain-id 31337 --block-time 2 --quiet",
+    "smoke:aevum": "node scripts/smoke-aevum.mjs",
+    "smoke:anvil": "node scripts/smoke-anvil.mjs",
+    "design:serve": "node scripts/serve-design.mjs",
+    "test:design": "playwright test",
+    "format:check": "node node_modules/@foundry-rs/forge/bin.mjs fmt --root contracts --check"
+  },
+  "overrides": {"@metamask/utils": {"uuid": "11.1.1"}},
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@foundry-rs/anvil": "1.7.1",
+    "@foundry-rs/forge": "1.7.1",
+    "@openzeppelin/contracts": "5.6.1",
+    "@openzeppelin/merkle-tree": "1.0.8",
+    "@playwright/test": "1.65.1",
+    "@types/node": "26.6.11",
+    "canonicalize": "5.1.0",
+    "openapi-typescript": "7.13.0",
+    "typescript": "5.9.3",
+    "viem": "2.58.8"
+  }
+}

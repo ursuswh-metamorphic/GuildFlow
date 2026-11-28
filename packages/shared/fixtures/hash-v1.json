@@ -1,0 +1,162 @@
+{
+  "algorithm": "guildflow-jcs-keccak-oz-standard-v1",
+  "synthetic": true,
+  "evidence": [
+    {
+      "raw": "Synthetic endpoint snapshot\n",
+      "record": {
+        "schemaVersion": "1",
+        "evidenceId": "0x000000000000000000000000000000000000000000000000000000000000000a",
+        "projectId": "0x0000000000000000000000000000000000000000000000000000000000000001",
+        "milestoneId": "0x0000000000000000000000000000000000000000000000000000000000000002",
+        "taskId": "00000000-0000-4000-8000-000000000001",
+        "contributor": "0x0000000000000000000000000000000000000011",
+        "sourceType": "UPLOAD",
+        "sourceId": "synthetic:upload:0",
+        "sourceRevision": "1",
+        "sourceActorId": null,
+        "observedAt": "1796000000",
+        "verificationLevel": "RECORDED",
+        "contentHash": "0xdb2f99e6e39823f53e5d7f2f3dc57e3e55799d4ffc595ab964b9b860e9076f83",
+        "supersedes": null,
+        "summary": "Synthetic endpoint snapshot"
+      },
+      "canonical": "{\"contentHash\":\"0xdb2f99e6e39823f53e5d7f2f3dc57e3e55799d4ffc595ab964b9b860e9076f83\",\"contributor\":\"0x0000000000000000000000000000000000000011\",\"evidenceId\":\"0x000000000000000000000000000000000000000000000000000000000000000a\",\"milestoneId\":\"0x0000000000000000000000000000000000000000000000000000000000000002\",\"observedAt\":\"1796000000\",\"projectId\":\"0x0000000000000000000000000000000000000000000000000000000000000001\",\"schemaVersion\":\"1\",\"sourceActorId\":null,\"sourceId\":\"synthetic:upload:0\",\"sourceRevision\":\"1\",\"sourceType\":\"UPLOAD\",\"summary\":\"Synthetic endpoint snapshot\",\"supersedes\":null,\"taskId\":\"00000000-0000-4000-8000-000000000001\",\"verificationLevel\":\"RECORDED\"}",
+      "recordHash": "0xbb1506a645a723d941ffd6cd02c68d8f997729429321cb27c409443cd2256f0f",
+      "leaf": "0xaf3fcfbdbb89303bbc7c3e463ea9b9ec6bf7b45ebe53d17f67f11fc88e087bb3",
+      "proof": [
+        "0x3fdeecb23cf610a6f69f488912ee9dd60d4087f2ccca2bbfd72a40c681e26f32",
+        "0xf5c45ae8d7ff158ade7d6318d116c6c5476d70776177083984ee7346f3be2bce"
+      ]
+    },
+    {
+      "raw": "Bằng chứng — café 👩‍💻\n",
+      "record": {
+        "schemaVersion": "1",
+        "evidenceId": "0x000000000000000000000000000000000000000000000000000000000000000b",
+        "projectId": "0x0000000000000000000000000000000000000000000000000000000000000001",
+        "milestoneId": "0x0000000000000000000000000000000000000000000000000000000000000002",
+        "taskId": "00000000-0000-4000-8000-000000000001",
+        "contributor": "0x0000000000000000000000000000000000000011",
+        "sourceType": "UPLOAD",
+        "sourceId": "synthetic:upload:1",
+        "sourceRevision": "1",
+        "sourceActorId": null,
+        "observedAt": "1796000000",
+        "verificationLevel": "RECORDED",
+        "contentHash": "0xc8cc9ef362a697818a5b4d1608a8ca72d5d3ea98eaa30e70689a2a6a9dbdaa68",
+        "supersedes": null,
+        "summary": "Bằng chứng — café 👩‍💻"
+      },
+      "canonical": "{\"contentHash\":\"0xc8cc9ef362a697818a5b4d1608a8ca72d5d3ea98eaa30e70689a2a6a9dbdaa68\",\"contributor\":\"0x0000000000000000000000000000000000000011\",\"evidenceId\":\"0x000000000000000000000000000000000000000000000000000000000000000b\",\"milestoneId\":\"0x0000000000000000000000000000000000000000000000000000000000000002\",\"observedAt\":\"1796000000\",\"projectId\":\"0x0000000000000000000000000000000000000000000000000000000000000001\",\"schemaVersion\":\"1\",\"sourceActorId\":null,\"sourceId\":\"synthetic:upload:1\",\"sourceRevision\":\"1\",\"sourceType\":\"UPLOAD\",\"summary\":\"Bằng chứng — café 👩‍💻\",\"supersedes\":null,\"taskId\":\"00000000-0000-4000-8000-000000000001\",\"verificationLevel\":\"RECORDED\"}",
+      "recordHash": "0x127e1ae75e4a82b833858d92691ee5a9fc48fcde72cfe3b7d0e03606d6156605",
+      "leaf": "0x3fdeecb23cf610a6f69f488912ee9dd60d4087f2ccca2bbfd72a40c681e26f32",
+      "proof": [
+        "0xaf3fcfbdbb89303bbc7c3e463ea9b9ec6bf7b45ebe53d17f67f11fc88e087bb3",
+        "0xf5c45ae8d7ff158ade7d6318d116c6c5476d70776177083984ee7346f3be2bce"
+      ]
+    },
+    {
+      "raw": "Synthetic test report\n",
+      "record": {
+        "schemaVersion": "1",
+        "evidenceId": "0x000000000000000000000000000000000000000000000000000000000000000c",
+        "projectId": "0x0000000000000000000000000000000000000000000000000000000000000001",
+        "milestoneId": "0x0000000000000000000000000000000000000000000000000000000000000002",
+        "taskId": "00000000-0000-4000-8000-000000000001",
+        "contributor": "0x0000000000000000000000000000000000000011",
+        "sourceType": "UPLOAD",
+        "sourceId": "synthetic:upload:2",
+        "sourceRevision": "1",
+        "sourceActorId": null,
+        "observedAt": "1796000000",
+        "verificationLevel": "RECORDED",
+        "contentHash": "0x8387809b60f533c7230f92ae064541a420fa50bbe0a159021d5e966c5a526bad",
+        "supersedes": null,
+        "summary": "Synthetic test report"
+      },
+      "canonical": "{\"contentHash\":\"0x8387809b60f533c7230f92ae064541a420fa50bbe0a159021d5e966c5a526bad\",\"contributor\":\"0x0000000000000000000000000000000000000011\",\"evidenceId\":\"0x000000000000000000000000000000000000000000000000000000000000000c\",\"milestoneId\":\"0x0000000000000000000000000000000000000000000000000000000000000002\",\"observedAt\":\"1796000000\",\"projectId\":\"0x0000000000000000000000000000000000000000000000000000000000000001\",\"schemaVersion\":\"1\",\"sourceActorId\":null,\"sourceId\":\"synthetic:upload:2\",\"sourceRevision\":\"1\",\"sourceType\":\"UPLOAD\",\"summary\":\"Synthetic test report\",\"supersedes\":null,\"taskId\":\"00000000-0000-4000-8000-000000000001\",\"verificationLevel\":\"RECORDED\"}",
+      "recordHash": "0x20744dfacc20ee748d9a674d9b528b2554168a83c4dfccd49060df7e0596f5f0",
+      "leaf": "0xf5c45ae8d7ff158ade7d6318d116c6c5476d70776177083984ee7346f3be2bce",
+      "proof": [
+        "0x47d530a1ce5a7c1c7d23027e47ba3871ee0a3d183969133e011c58d918efd18b"
+      ]
+    }
+  ],
+  "evidenceRoot": "0x96247e6e5327e7931d0b837f34f213b9191f151b98ec53d6d66c237b7001df54",
+  "tree": {
+    "format": "standard-v1",
+    "leafEncoding": [
+      "bytes32"
+    ],
+    "tree": [
+      "0x96247e6e5327e7931d0b837f34f213b9191f151b98ec53d6d66c237b7001df54",
+      "0x47d530a1ce5a7c1c7d23027e47ba3871ee0a3d183969133e011c58d918efd18b",
+      "0xf5c45ae8d7ff158ade7d6318d116c6c5476d70776177083984ee7346f3be2bce",
+      "0xaf3fcfbdbb89303bbc7c3e463ea9b9ec6bf7b45ebe53d17f67f11fc88e087bb3",
+      "0x3fdeecb23cf610a6f69f488912ee9dd60d4087f2ccca2bbfd72a40c681e26f32"
+    ],
+    "values": [
+      {
+        "value": [
+          "0xbb1506a645a723d941ffd6cd02c68d8f997729429321cb27c409443cd2256f0f"
+        ],
+        "treeIndex": 3
+      },
+      {
+        "value": [
+          "0x127e1ae75e4a82b833858d92691ee5a9fc48fcde72cfe3b7d0e03606d6156605"
+        ],
+        "treeIndex": 4
+      },
+      {
+        "value": [
+          "0x20744dfacc20ee748d9a674d9b528b2554168a83c4dfccd49060df7e0596f5f0"
+        ],
+        "treeIndex": 2
+      }
+    ]
+  },
+  "termsTypes": [
+    "bytes32",
+    "uint256",
+    "bytes32",
+    "address",
+    "uint256",
+    "uint64",
+    "uint32",
+    "uint32",
+    "uint32",
+    "address[]",
+    "uint256[]",
+    "uint16[]"
+  ],
+  "terms": [
+    "0x0000000000000000000000000000000000000000000000000000000000000001",
+    "1",
+    "0x0000000000000000000000000000000000000000000000000000000000000002",
+    "0x0000000000000000000000000000000000000044",
+    "180000000",
+    "1800000000",
+    "120",
+    "60",
+    "180",
+    [
+      "0x0000000000000000000000000000000000000011",
+      "0x0000000000000000000000000000000000000022",
+      "0x0000000000000000000000000000000000000033"
+    ],
+    [
+      "72000000",
+      "63000000",
+      "45000000"
+    ],
+    [
+      "5000",
+      "5000",
+      "5000"
+    ]
+  ],
+  "termsLeaf": "0x83eca49dfbc9b0cf793962796d7867eb29dc82ed01d969d32a57327d99c4dae9",
+  "singleEvidenceRoot": "0xaf3fcfbdbb89303bbc7c3e463ea9b9ec6bf7b45ebe53d17f67f11fc88e087bb3"
+}

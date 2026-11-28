@@ -1,0 +1,53 @@
+name: guildflow-foundation
+services:
+  db:
+    image: postgres:17.7-bookworm@sha256:86e0b703649d7a792bd9243ee28afc9d8f7c6b2b5638077c9d6882d4d472bbfd
+    environment:
+      POSTGRES_DB: guildflow
+      POSTGRES_USER: guildflow
+      POSTGRES_PASSWORD: local_only
+    ports: ["127.0.0.1:15432:5432"]
+    volumes: ["postgres:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U guildflow -d guildflow"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  objects:
+    profiles: ["storage"]
+    build: {context: ., dockerfile: infrastructure/minio.Dockerfile}
+    command: server /data --console-address :9001
+    environment:
+      MINIO_ROOT_USER: guildflow_local
+      MINIO_ROOT_PASSWORD: guildflow_local_only
+    ports: ["127.0.0.1:19000:9000", "127.0.0.1:19001:9001"]
+    volumes: ["objects:/data"]
+  anvil:
+    build: {context: ., dockerfile: infrastructure/anvil.Dockerfile}
+    ports: ["127.0.0.1:8545:8545"]
+  migrate:
+    build: {context: ., dockerfile: backend/Dockerfile}
+    command: [".venv/bin/alembic", "upgrade", "head"]
+    environment: &backend_environment
+      GUILDFLOW_DATABASE_URL: postgresql+psycopg://guildflow:local_only@db:5432/guildflow
+      GUILDFLOW_RPC_URL: http://anvil:8545
+      GUILDFLOW_CHAIN_ID: "31337"
+    depends_on: {db: {condition: service_healthy}}
+  api:
+    build: {context: ., dockerfile: backend/Dockerfile}
+    environment: *backend_environment
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      anvil: {condition: service_started}
+  worker:
+    build: {context: ., dockerfile: backend/Dockerfile}
+    command: [".venv/bin/python", "-m", "app.worker"]
+    environment: *backend_environment
+    depends_on: {migrate: {condition: service_completed_successfully}}
+  web:
+    build: {context: ., dockerfile: apps/web/Dockerfile}
+    ports: ["127.0.0.1:3000:3000"]
+volumes:
+  postgres:
+  objects:

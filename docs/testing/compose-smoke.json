@@ -1,0 +1,28 @@
+{
+  "checkedAt": "2026-11-28T21:38:20.398Z",
+  "kind": "LOCAL_FOUNDATION_COMPOSE",
+  "checks": {
+    "live": {
+      "status": 200,
+      "body": {
+        "status": "live"
+      }
+    },
+    "ready": {
+      "status": 200,
+      "body": {
+        "status": "ready",
+        "checks": {
+          "database": true,
+          "worker": true,
+          "rpc": true
+        }
+      }
+    },
+    "web": {
+      "status": 200,
+      "foundationNotice": true
+    }
+  },
+  "status": "PASS"
+}

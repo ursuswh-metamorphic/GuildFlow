@@ -1,0 +1,15 @@
+{
+  "checkedAt": "2026-11-28T21:28:07.682Z",
+  "kind": "READ_ONLY_RPC",
+  "rpc": "https://rpc-test.qday.info",
+  "transactions": [],
+  "chainId": 44005,
+  "blockNumber": "4376179",
+  "blockHash": "0x73de9b3ee0606868ef4c012a02dc64d1f3c363988ec212433c9df2005eab2d9e",
+  "blockTimestamp": "1795901289",
+  "tokenAddress": "0x456569838f1d43009a91eba4263147afd7233483",
+  "tokenCodeBytes": 1496,
+  "tokenCodeHash": "0x8ca3f6515f44e17a06beb2b30237e8437b0f4e49df2a82553b2531b5e7866ee8",
+  "decimals": 6,
+  "status": "PASS"
+}

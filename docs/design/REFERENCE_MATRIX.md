@@ -1,0 +1,37 @@
+# Design reference matrix
+
+Research date: 2026-11-29 ICT. Method: actual `codex mcp list`, available tool inventory, connection discovery and public primary-source pages through web tools. These are findings from accessible text/product descriptions, **not authenticated app audits or captured product screenshots**. No brand assets/screenshots copied into runtime UI.
+
+## MCP availability and Rhythime workflow
+
+`docs/research/mcp-inventory.txt` preserves actual CLI output with environment values masked. Listed servers: blender, codex_app (disabled in CLI), cua_repl, meshy, node_repl, open-design. No Refcat/Inspo/Made Good Designs entries or advertised tools in this session. Workspace connection discovery returned `connections: []`; provider-name plugin search returned unrelated alternatives, not the three requested providers. No installation, paid access, credential reuse or unauthenticated emulation was attempted.
+
+A targeted filename search in G:/Rhythime returned no match for the named visual_exploration_sprint_v2.md. We used the **research → matrix → three concepts → visual review** workflow specified explicitly in 09. We did not claim to reproduce its prior MCP calls or reuse its mascot/palette.
+
+| # | Flow / primary source (opened) | Observed pattern / description | Abstract borrowing for GuildFlow | Do not copy / access limit |
+|---|---|---|---|---|
+| 01 | Overview — [Linear features](https://linear.app/features) | Product features organize work into issues/projects and focused workflows. | Compact navigation, contextual detail, one primary action; direction B. | No clone of brand/theme/shortcuts; public product description, not authenticated interaction test. |
+| 02 | Overview — [Notion projects](https://www.notion.com/product/projects) | Task properties, timeline, filtered views and assignee/page permissions are described. | Keep assignee/status/date together; separate milestone from task state. | Do not introduce arbitrary database builders; public illustrations/descriptions only. |
+| 03 | Overview — [Asana product](https://asana.com/product) | Public page describes project lists and displays descriptions of milestone/task/active-PR context. | Role and milestone grouping, contextual linked evidence. | No AI teammate authority or enterprise navigation sprawl; marketing page only. |
+| 04 | Agreement — [Docusign eSignature](https://www.docusign.com/products/electronic-signature) | Preparation, recipient verification and send/sign/track stages; public form-editor description. | Exact readable commitment and signer checklist before signing; direction A. | Do not borrow legal enforceability claims, PDF-field editor or logos; no authenticated signing session. |
+| 05 | Agreement — [Dropbox Sign](https://sign.dropbox.com/products/dropbox-sign) | Reusable document fields and non-editable timestamped audit trail described. | Frozen version and chronological signature history. | No legal equivalence/security guarantee transferred to GuildFlow; no live request sent. |
+| 06 | Agreement/evidence — [GitHub PR reviews](https://docs.github.com/en/pull-requests/reference/pull-request-reviews) | Comment, approve and request-changes decisions with inline discussion and timeline. | Explicit distinction between commentary, source review and binding financial acceptance. | A GitHub approval is not escrow acceptance; docs rather than private-repo screenshots. |
+| 07 | Evidence — [Vercel deployments](https://vercel.com/docs/deployments) | Each deployment gets its own URL; docs separate preview, verify and production and describe resource summaries. | Stable record references, immutable revision identity, clear pending/failure state. | A successful build is not proof of payment; no deployment UI login. |
+| 08 | Evidence — [Sentry issues](https://docs.sentry.io/product/issues/) | Filter/group events, inspect issue details and save queries; event and issue counts distinguished. | Group source events without conflating records with effort; list plus detail panel; direction B. | No effort score or volume-as-quality inference; docs only. |
+| 09 | Payments — [Stripe dashboard basics](https://docs.stripe.com/dashboard/basics) | Sidebar separates balances and transactions; transaction states, filters, exports; unresolved disputes surfaced. | Separate funded/outstanding/paid/refunded, readable ledger, contextual exception; direction C. | No bank/processor guarantees or invented charts; no authenticated dashboard. |
+| 10 | Payments — [Wise Business](https://wise.com/gb/business/) | Public page foregrounds currencies, payment tools and fee transparency. | Name exact token/network, disclose gas separately from received amount. | No FX/arrival-time/deposit-insurance promises; public marketing, no transfer journey tested. |
+| 11 | Payments — [Mercury Payments page](https://support.mercury.com/hc/en-us/articles/40585414546068-Using-the-Payments-page) | Inbox, Needs Approval, Scheduled and Paid are separate; amount/recipient review described. | State-specific queues and focused confirmation, no “paid” before receipt. | Mercury admin edit/cancel powers conflict with funded immutability; do not copy. Initial app URL was JS-gated; support source accessible. |
+| 12 | Client/payments — [Request Finance client invoice](https://help.request.finance/en/articles/9909205-what-does-my-client-see-when-they-receive-an-invoice-from-me) | Recipient link opens a payment page, with guest-wallet path and invoice status tracking. | Reduce client context to one authorized project and one review/fund action. | No guest bypass of GuildFlow’s ACL; initial marketing URL inaccessible, official FAQ accessible. |
+| 13 | Wallet/confirmation — [Safe](https://safe.global/) | Public product describes setup, operation, signing and watching plus transaction protection. | Human-readable sign/review and fixed-recipient disclosure. | No multisig/smart-account support claims; GuildFlow MVP is EOA only; no wallet connected. |
+| 14 | Dispute — [Kleros](https://kleros.io/) | Public page separates sending disputes and receiving decisions; escrow arbitration described. | Visible case boundary, neutral resolver role and decision references. | No juror system, legal certainty or fairness guarantee; public product description, no case UI audit. |
+| 15 | Client portal — [Bonsai client portal](https://www.hellobonsai.com/client-portal) | Central hub for project status, documents, invoices and feedback. | Simplified client entry and project-specific context. | No unauthenticated secure-link implementation copied; marketing page, no client portal login. |
+
+15 accessible primary references, covering overview, agreement, evidence, payments, wallet, dispute and client portal. At least four payment references and five agreement/evidence references. Deel /contractors returned 404 and is **not counted**. Height was historical and was not counted or assumed live.
+
+## Synthesis for the concepts
+
+- A: document hierarchy + deliberate review surface (04/05/12), warm paper/ink with restrained blue. No Rhythime emerald-cream palette or mascot.
+- B: focused compact workspace + evidence inspector (01/06/08), cool neutral/indigo and dark rail.
+- C: balance taxonomy + transaction receipt (09/10/11/13), slate/teal with monospace numerals and stronger ledger structure.
+
+These are designer interpretations of source descriptions. Usability, visual quality and trust must be judged on the artifacts and later user testing; no empirical preference or similarity score is asserted.

@@ -1,0 +1,107 @@
+{
+  "testOnly": true,
+  "compiler": "0.8.30",
+  "evmTarget": "paris",
+  "abi": [
+    {
+      "type": "function",
+      "name": "evidenceLeaf",
+      "inputs": [
+        {
+          "name": "recordHash",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "stateMutability": "pure"
+    },
+    {
+      "type": "function",
+      "name": "termsLeaf",
+      "inputs": [
+        {
+          "name": "t",
+          "type": "tuple",
+          "internalType": "struct ProtocolCodec.Terms",
+          "components": [
+            {
+              "name": "projectId",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "version",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "milestoneId",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "token",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "budget",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "submissionDeadline",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "reviewSeconds",
+              "type": "uint32",
+              "internalType": "uint32"
+            },
+            {
+              "name": "challengeSeconds",
+              "type": "uint32",
+              "internalType": "uint32"
+            },
+            {
+              "name": "resolutionSeconds",
+              "type": "uint32",
+              "internalType": "uint32"
+            },
+            {
+              "name": "payees",
+              "type": "address[]",
+              "internalType": "address[]"
+            },
+            {
+              "name": "amounts",
+              "type": "uint256[]",
+              "internalType": "uint256[]"
+            },
+            {
+              "name": "fallbackPayeeBps",
+              "type": "uint16[]",
+              "internalType": "uint16[]"
+            }
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "stateMutability": "pure"
+    }
+  ]
+}
