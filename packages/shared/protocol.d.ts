@@ -7,6 +7,52 @@ export type paths = Record<string, never>;
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** AgreementManifest */
+        AgreementManifest: {
+            /** Acceptancecriteria */
+            acceptanceCriteria: string;
+            /** Chainid */
+            chainId: string;
+            /** Client */
+            client: string;
+            /** Contributors */
+            contributors: string[];
+            /** Escrow */
+            escrow: string;
+            /** Milestones */
+            milestones: components["schemas"]["Milestone"][];
+            /** Prevhash */
+            prevHash: string;
+            /** Projectid */
+            projectId: string;
+            /** Registry */
+            registry: string;
+            /** Resolver */
+            resolver: string;
+            /**
+             * Schemaversion
+             * @default 1
+             * @constant
+             */
+            schemaVersion: "1";
+            /** Scope */
+            scope: string;
+            /** Signdeadline */
+            signDeadline: string;
+            /** Title */
+            title: string;
+            /** Version */
+            version: string;
+        };
+        /** Allocation */
+        Allocation: {
+            /** Amount */
+            amount: string;
+            /** Fallbackpayeebps */
+            fallbackPayeeBps: string;
+            /** Payee */
+            payee: string;
+        };
         /** Amount */
         Amount: {
             /** Units */
@@ -54,6 +100,31 @@ export interface components {
              * @enum {string}
              */
             verificationLevel: "RECORDED" | "SOURCE_VERIFIED";
+        };
+        /** Milestone */
+        Milestone: {
+            /** Acceptancecriteria */
+            acceptanceCriteria: string;
+            /** Allocations */
+            allocations: components["schemas"]["Allocation"][];
+            /** Budget */
+            budget: string;
+            /** Challengeseconds */
+            challengeSeconds: string;
+            /** Milestoneid */
+            milestoneId: string;
+            /** Resolutionseconds */
+            resolutionSeconds: string;
+            /** Reviewseconds */
+            reviewSeconds: string;
+            /** Scope */
+            scope: string;
+            /** Submissiondeadline */
+            submissionDeadline: string;
+            /** Title */
+            title: string;
+            /** Token */
+            token: string;
         };
     };
     responses: never;

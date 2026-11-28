@@ -35,3 +35,11 @@ For each state transition verify actor, exact deadline -1/equal/+1, wrong IDs, t
 
 ## Gates
 All P0 functional/security cases passing locally; TC08 live; no known critical/high unresolved contract bug; UI gate in 09; reproducible README from fresh clone; no secrets. P1 omissions explicitly documented. If failed, report actual status and scope, do not claim complete or real-world security.
+
+## First backend/registry slice coverage
+
+Auth tests cover actual PostgreSQL one-use/expiry/concurrent redemption, secret hashes, origin/CSRF/session revocation, secure cookies, rate limits, bound-wallet ownership, challenge session/domain/URI/chain/expiry, wrong signer and contract wallets. Workspace tests cover guild roles, last admin, targeted invite expiry/replay, external project parties and cross-project/guild-admin isolation. Agreement tests cover schema bounds, golden commitments/signatures, wrong domain/signers, immutable DB payloads/terms, concurrent freeze, expired-candidate replacement (C01), manifest-hash v2 linkage (D01), fixed parties and receipt failures.
+
+Registry fuzz/stateful tests exercise valid activations, replay and wrong signers while checking sequential authorization, immutable version history and parties. Shared frozen signatures are recovered in Python/JS and activated in Solidity. The separate E2E uses real local SMTP/PostgreSQL/Anvil with five signers and a separate relayer, confirms v1 then v2, and records actual local hashes. Deployment preparation/receipt-verification unit tests use explicitly labeled RPC fixtures; the actual Aevum preflight only performs read calls. Current exact results are in testing/RESULTS.md.
+
+This covers the registry portions of TC02/09/13/17/19/20. It does not satisfy complete TC01–21, escrow conservation/timeout/dispute cases, live TC08 or production UI TC21.

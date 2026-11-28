@@ -3,6 +3,8 @@
 Reviewed 2026-11-29 (ICT): AGENTS.md and all specifications 01–13, in order after G0.
 Baseline repository contained only those 14 documents. No prior code/tests/Git history.
 
+Follow-up, 2026-11-29: the user approved C01/D01. ADR 0001 and specs 04/05/07 now record the accepted rules; their implementation block is lifted. Auth/wallet/workspace/registry code and component/local-integration tests now exist (STATUS.md, testing/RESULTS.md). The original findings below describe the Phase 0 baseline where stated. Production UI approval and actual Aevum transactions remain open.
+
 ## Decisions within the approved baseline
 
 - Keep FastAPI modular monolith, Next.js/TypeScript, PostgreSQL and Foundry/OZ. No new service architecture, bridge, platform fee, signer service or mainnet.
@@ -15,7 +17,7 @@ Baseline repository contained only those 14 documents. No prior code/tests/Git h
 
 | ID | Source | Conflict / consequence | Proposed resolution / approval |
 |---|---|---|---|
-| C01 | 04 agreements table vs 04 Invariants & migration | Unconditional unique `(project_id,version)` prevents archiving a stale candidate then creating another candidate at that version, which the later paragraph explicitly permits. | Keep immutable candidate UUIDs; use partial uniqueness for live/non-stale frozen candidates and unique activated project/version. Never reuse a signed candidate ID. **Await user review before agreement migration/signing implementation.** |
+| C01 | 04 agreements table vs 04 Invariants & migration | Unconditional unique `(project_id,version)` prevents archiving a stale candidate then creating another candidate at that version, which the later paragraph explicitly permits. | **Accepted by user**: immutable candidate UUIDs; partial uniqueness for live SIGNING/SUBMITTED candidates and unique ACTIVE/SUPERSEDED project/version. ADR 0001; implemented with DB indexes/triggers and retry/race tests. |
 
 No conflict was found between the financial state machine in 07 and the authority restrictions in 05/06/10. This is a document review, not an independent contract audit.
 
@@ -23,8 +25,8 @@ No conflict was found between the financial state machine in 07 and the authorit
 
 | ID | Item | Required before |
 |---|---|---|
-| D01 | Define `prevHash` unambiguously (proposal: prior active manifestHash; first zero); publish manifest JSON schema including signDeadline and funded-scope pinning rule. No activation implementation guesses this. | Agreement registry/signing |
-| D02 | Event parameter types and complete snapshot return structs in 07 are not yet specified. Freeze exact contract ABI with its implementation/tests, then regenerate clients atomically. Current ABI is test-only. | Contract integration |
+| D01 | **Accepted by user**: prior active manifestHash; first zero (ADR 0001). Manifest schema and signDeadline implemented. Funded-snapshot adapter remains future escrow work; current amendments preserve all old terms conservatively. | Resolved for registry/signing |
+| D02 | Registry event/view ABI now specified in 07 and generated from Solidity with frozen cross-language signatures. Escrow snapshots/events remain future work. | Escrow integration |
 | D03 | Envelope for canonical dispute reason/decision documents, algorithm version and referenced records. | Dispute implementation |
 | D04 | Email transport, application origin, session lifetime, GitHub App installation and authorized test repo, storage/scan policy, retention/dispute hold. | Auth/evidence vertical slices |
 | D05 | Confirm maximum milestones/records, batch size, queue attempts and payload sizes. Signed review/challenge/resolution maxima already normative; do not alter. | Resource-bound services |
@@ -44,4 +46,4 @@ No conflict was found between the financial state machine in 07 and the authorit
 
 ## Next vertical slice
 
-Resolve C01/D01, then authentication/workspace migration plus registry activation with complete EIP-712 negative tests, followed by a small Aevum smoke deployment. Implement escrow state transitions only against 07 and TC01–12 boundary/invariant tests. Production UI waits for visual approval.
+Auth/workspace and registry slice is implemented after C01/D01 approval. Next obtain a public test deployer address and faucet gas, prepare/review an unsigned registry deployment, then verify the actual authorized receipt. Implement escrow state transitions only against 07 and TC01–12 boundary/invariant tests. Production UI waits for visual approval. Additional implementation security decisions are in ADR 0002 (namespace squatting) and ADR 0003 (actual Aevum opcode compatibility).

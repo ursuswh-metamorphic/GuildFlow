@@ -5,10 +5,12 @@ Ownership: Pydantic is authoritative for API/protocol DTOs; Solidity is authorit
 1. `cd backend; uv run --frozen python -m scripts.export_schemas`
 2. From root: `npm run generate:types`
 3. `npm run generate:fixtures` uses RFC 8785 canonicalize and OZ StandardMerkleTree 1.0.8; all tree nodes/proofs and algorithm version retained.
-4. `npm run test:contracts`, then `npm run generate:abi` from actual Foundry artifacts. Harness and mock ABIs are explicitly test-only. Registry/escrow interfaces are not yet implemented.
+4. `npm run test:contracts`, then `npm run generate:abi` from actual Foundry artifacts. AgreementRegistry ABI is implemented; harness and mock ABIs are explicitly test-only. Escrow is not implemented.
 5. `npm test`, `cd backend; uv run --frozen pytest` compare frozen Unicode/raw-byte/single/odd-tree/terms vectors independently in JS/Python/Solidity.
 6. `npm run check:generated` regenerates every artifact and fails on drift. Change schema/codec, fixtures, ABI, generated types and tests in the same commit.
 
 `packages/shared/fixtures/hash-v1.json` contains synthetic upload records only. tUSD8 amounts 72/63/45 are demo allocations; the token address 0x…0044 is a synthetic encoding fixture, not Aevum config. Local transfer smoke uses MOCK, not official tUSD8.
 
-Future fixtures: agreement manifest and EIP-712 digest/signatures (after D01), source verification, complete API responses, deployment manifest containing chainId, addresses, block, commit and ABI version, reorg/error fixtures and settlement/dispute transcripts. Do not publish customer evidence.
+`packages/shared/fixtures/agreement-v1.json` is a complete synthetic manifest with three milestones (odd tree), exact canonical bytes/root/proofs/parties hash, domain/digest and five public test signatures. JS/Python/Solidity independently validate it. Its deterministic generator keys are public synthetic fixture material, never public-chain wallets. UUID candidate identity is an off-chain record identifier; the signature binds the manifest commitment, not a mutable database row. ADR 0001 defines prevHash and retry identity; ADR 0002 defines client-prefixed project IDs.
+
+Registry deployment tooling records source commit, compiler/EVM/OZ, creation hash and, only after actual receipt verification, deployed code hash/block/tx/ABI version. Local registry/E2E reports are explicitly marked LOCAL_ANVIL; Aevum preflight has an empty transactions array. Future fixtures: source verification, broader API responses, evidence anchors, escrow snapshots and settlement/dispute transcripts. Do not publish customer evidence.

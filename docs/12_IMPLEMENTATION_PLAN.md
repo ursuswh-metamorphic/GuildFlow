@@ -24,6 +24,8 @@ Deadline 11/12 15:00 ICT. Target internal submission 10/12. Schedule is a planni
 - Integrator: maintain shared types, golden hashes, env/deploy JSON, E2E, security review. One agent can perform roles sequentially; separate branches/worktrees for concurrent edits. No broad conflicting changes.
 
 ## Gates
+First slice update (2026-11-29): C01/D01 accepted in ADR 0001; auth/wallet, workspace ACL, manifests and registry implemented with local real-service integration. Aevum registry constructor simulation passed read-only with Paris/OZ 5.4.0 (ADR 0003). G1 stays open until real Aevum transactions and later payment/evidence integration; G-DESIGN still awaits explicit visual approval. Exact checks and remaining work: STATUS.md and testing/RESULTS.md.
+
 G0: verify official rules; `eth_chainId=0xABE5`, token code and decimals, faucet; local compose + tests; design inventory. G-DESIGN per 09 before production frontend. G1: vertical slice on Aevum. G2: no unresolved high/critical security defects and visual gate. G3: fresh clone/hosted demo, verified chain state. G4: submission checklist (13). If G1 slips, cut P1 entirely; keep P0 contract controls and evidence, simplify layout/features rather than falsify integrations. Do not skip security review for prize deadline.
 
 ## Agent execution order

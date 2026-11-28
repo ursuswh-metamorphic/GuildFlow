@@ -1,6 +1,144 @@
 {
   "components": {
     "schemas": {
+      "AgreementManifest": {
+        "additionalProperties": false,
+        "properties": {
+          "acceptanceCriteria": {
+            "maxLength": 32000,
+            "minLength": 1,
+            "title": "Acceptancecriteria",
+            "type": "string"
+          },
+          "chainId": {
+            "pattern": "^(0|[1-9][0-9]{0,77})$",
+            "title": "Chainid",
+            "type": "string"
+          },
+          "client": {
+            "pattern": "^0x[0-9a-f]{40}$",
+            "title": "Client",
+            "type": "string"
+          },
+          "contributors": {
+            "items": {
+              "pattern": "^0x[0-9a-f]{40}$",
+              "type": "string"
+            },
+            "maxItems": 5,
+            "minItems": 2,
+            "title": "Contributors",
+            "type": "array"
+          },
+          "escrow": {
+            "pattern": "^0x[0-9a-f]{40}$",
+            "title": "Escrow",
+            "type": "string"
+          },
+          "milestones": {
+            "items": {
+              "$ref": "#/components/schemas/Milestone"
+            },
+            "maxItems": 100,
+            "minItems": 1,
+            "title": "Milestones",
+            "type": "array"
+          },
+          "prevHash": {
+            "pattern": "^0x[0-9a-f]{64}$",
+            "title": "Prevhash",
+            "type": "string"
+          },
+          "projectId": {
+            "pattern": "^0x[0-9a-f]{64}$",
+            "title": "Projectid",
+            "type": "string"
+          },
+          "registry": {
+            "pattern": "^0x[0-9a-f]{40}$",
+            "title": "Registry",
+            "type": "string"
+          },
+          "resolver": {
+            "pattern": "^0x[0-9a-f]{40}$",
+            "title": "Resolver",
+            "type": "string"
+          },
+          "schemaVersion": {
+            "const": "1",
+            "default": "1",
+            "title": "Schemaversion",
+            "type": "string"
+          },
+          "scope": {
+            "maxLength": 32000,
+            "minLength": 1,
+            "title": "Scope",
+            "type": "string"
+          },
+          "signDeadline": {
+            "pattern": "^(0|[1-9][0-9]{0,77})$",
+            "title": "Signdeadline",
+            "type": "string"
+          },
+          "title": {
+            "maxLength": 160,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          },
+          "version": {
+            "pattern": "^(0|[1-9][0-9]{0,77})$",
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "chainId",
+          "registry",
+          "escrow",
+          "projectId",
+          "version",
+          "prevHash",
+          "client",
+          "contributors",
+          "resolver",
+          "title",
+          "scope",
+          "acceptanceCriteria",
+          "signDeadline",
+          "milestones"
+        ],
+        "title": "AgreementManifest",
+        "type": "object"
+      },
+      "Allocation": {
+        "additionalProperties": false,
+        "properties": {
+          "amount": {
+            "pattern": "^(0|[1-9][0-9]{0,77})$",
+            "title": "Amount",
+            "type": "string"
+          },
+          "fallbackPayeeBps": {
+            "pattern": "^(0|[1-9][0-9]{0,77})$",
+            "title": "Fallbackpayeebps",
+            "type": "string"
+          },
+          "payee": {
+            "pattern": "^0x[0-9a-f]{40}$",
+            "title": "Payee",
+            "type": "string"
+          }
+        },
+        "required": [
+          "payee",
+          "amount",
+          "fallbackPayeeBps"
+        ],
+        "title": "Allocation",
+        "type": "object"
+      },
       "Amount": {
         "additionalProperties": false,
         "properties": {
@@ -134,6 +272,88 @@
           "summary"
         ],
         "title": "EvidenceRecord",
+        "type": "object"
+      },
+      "Milestone": {
+        "additionalProperties": false,
+        "properties": {
+          "acceptanceCriteria": {
+            "maxLength": 32000,
+            "minLength": 1,
+            "title": "Acceptancecriteria",
+            "type": "string"
+          },
+          "allocations": {
+            "items": {
+              "$ref": "#/components/schemas/Allocation"
+            },
+            "maxItems": 5,
+            "minItems": 1,
+            "title": "Allocations",
+            "type": "array"
+          },
+          "budget": {
+            "pattern": "^(0|[1-9][0-9]{0,77})$",
+            "title": "Budget",
+            "type": "string"
+          },
+          "challengeSeconds": {
+            "pattern": "^(0|[1-9][0-9]{0,77})$",
+            "title": "Challengeseconds",
+            "type": "string"
+          },
+          "milestoneId": {
+            "pattern": "^0x[0-9a-f]{64}$",
+            "title": "Milestoneid",
+            "type": "string"
+          },
+          "resolutionSeconds": {
+            "pattern": "^(0|[1-9][0-9]{0,77})$",
+            "title": "Resolutionseconds",
+            "type": "string"
+          },
+          "reviewSeconds": {
+            "pattern": "^(0|[1-9][0-9]{0,77})$",
+            "title": "Reviewseconds",
+            "type": "string"
+          },
+          "scope": {
+            "maxLength": 32000,
+            "minLength": 1,
+            "title": "Scope",
+            "type": "string"
+          },
+          "submissionDeadline": {
+            "pattern": "^(0|[1-9][0-9]{0,77})$",
+            "title": "Submissiondeadline",
+            "type": "string"
+          },
+          "title": {
+            "maxLength": 160,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          },
+          "token": {
+            "pattern": "^0x[0-9a-f]{40}$",
+            "title": "Token",
+            "type": "string"
+          }
+        },
+        "required": [
+          "milestoneId",
+          "title",
+          "scope",
+          "acceptanceCriteria",
+          "token",
+          "budget",
+          "submissionDeadline",
+          "reviewSeconds",
+          "challengeSeconds",
+          "resolutionSeconds",
+          "allocations"
+        ],
+        "title": "Milestone",
         "type": "object"
       }
     }

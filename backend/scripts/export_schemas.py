@@ -1,6 +1,7 @@
 import json
 from pathlib import Path
 
+from app.agreements.manifest import AgreementManifest
 from app.main import app
 from app.protocol.schemas import Amount, EvidenceRecord
 
@@ -14,7 +15,11 @@ def save(name: str, data: object) -> None:
 
 
 save("openapi.json", app.openapi())
-schemas = {model.__name__: model.model_json_schema() for model in (Amount, EvidenceRecord)}
+schemas = {}
+for model in (Amount, EvidenceRecord, AgreementManifest):
+    schema = model.model_json_schema(ref_template="#/components/schemas/{model}")
+    schemas.update(schema.pop("$defs", {}))
+    schemas[model.__name__] = schema
 save(
     "protocol.openapi.json",
     {

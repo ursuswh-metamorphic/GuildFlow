@@ -25,6 +25,9 @@ services:
   anvil:
     build: {context: ., dockerfile: infrastructure/anvil.Dockerfile}
     ports: ["127.0.0.1:8545:8545"]
+  mailpit:
+    image: axllent/mailpit:v1.34.0@sha256:23a2ef85bc50853ab3093645d1d64679afd8887e89da5e48a88940c172591a4e
+    ports: ["127.0.0.1:11025:1025", "127.0.0.1:18025:8025"]
   migrate:
     build: {context: ., dockerfile: backend/Dockerfile}
     command: [".venv/bin/alembic", "upgrade", "head"]
@@ -32,6 +35,14 @@ services:
       GUILDFLOW_DATABASE_URL: postgresql+psycopg://guildflow:local_only@db:5432/guildflow
       GUILDFLOW_RPC_URL: http://anvil:8545
       GUILDFLOW_CHAIN_ID: "31337"
+      GUILDFLOW_ALLOW_INSECURE_COOKIES: "true"
+      GUILDFLOW_SMTP_HOST: mailpit
+      GUILDFLOW_SMTP_PORT: "1025"
+      GUILDFLOW_SMTP_STARTTLS: "false"
+      GUILDFLOW_REGISTRY_ADDRESS: ${GUILDFLOW_REGISTRY_ADDRESS:-}
+      GUILDFLOW_REGISTRY_CODE_HASH: ${GUILDFLOW_REGISTRY_CODE_HASH:-}
+      GUILDFLOW_ESCROW_ADDRESS: ${GUILDFLOW_ESCROW_ADDRESS:-}
+      GUILDFLOW_TOKEN_ADDRESS: ${GUILDFLOW_TOKEN_ADDRESS:-}
     depends_on: {db: {condition: service_healthy}}
   api:
     build: {context: ., dockerfile: backend/Dockerfile}
@@ -40,6 +51,7 @@ services:
     depends_on:
       migrate: {condition: service_completed_successfully}
       anvil: {condition: service_started}
+      mailpit: {condition: service_started}
   worker:
     build: {context: ., dockerfile: backend/Dockerfile}
     command: [".venv/bin/python", "-m", "app.worker"]
