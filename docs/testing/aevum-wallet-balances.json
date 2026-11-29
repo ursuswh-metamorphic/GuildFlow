@@ -1,0 +1,66 @@
+{
+  "kind": "AEVUM_PUBLIC_WALLET_BALANCES",
+  "checkedAt": "2026-11-29T12:33:38.749Z",
+  "chainId": 44005,
+  "blockNumber": "4429815",
+  "blockHash": "0x466abea57bd573cfad88d8f2268eeb254465b442e290c937a127ffe06e24d951",
+  "token": "0x456569838f1d43009a91eba4263147afd7233483",
+  "wallets": [
+    {
+      "role": "deployer",
+      "address": "0xa0de621ab649ec66fe9e27f145fd4c519d52a90c",
+      "nativeUnits": "0",
+      "tQDAY": "0",
+      "tokenUnits": "0",
+      "tUSD8": "0",
+      "nonce": 0
+    },
+    {
+      "role": "client",
+      "address": "0xa010c0ec690b94febf22a92e7ef2f49819a9383e",
+      "nativeUnits": "0",
+      "tQDAY": "0",
+      "tokenUnits": "0",
+      "tUSD8": "0",
+      "nonce": 0
+    },
+    {
+      "role": "contributor-1-lead",
+      "address": "0x0f12709ae4bb04d12ff4a40d8832ccefac5a3ff9",
+      "nativeUnits": "0",
+      "tQDAY": "0",
+      "tokenUnits": "0",
+      "tUSD8": "0",
+      "nonce": 0
+    },
+    {
+      "role": "contributor-2",
+      "address": "0xe59264f89ac10fa40e5e3e0aaf09e876014a6562",
+      "nativeUnits": "0",
+      "tQDAY": "0",
+      "tokenUnits": "0",
+      "tUSD8": "0",
+      "nonce": 0
+    },
+    {
+      "role": "contributor-3",
+      "address": "0x2cfa0c5219c3130e2b3e01b25cc89e13d8df057e",
+      "nativeUnits": "0",
+      "tQDAY": "0",
+      "tokenUnits": "0",
+      "tUSD8": "0",
+      "nonce": 0
+    },
+    {
+      "role": "resolver",
+      "address": "0x9bf1b664091cbcce6932f5898c716edcfcd910c2",
+      "nativeUnits": "0",
+      "tQDAY": "0",
+      "tokenUnits": "0",
+      "tUSD8": "0",
+      "nonce": 0
+    }
+  ],
+  "transactionsSent": 0,
+  "note": "Actual pinned-block public balances only. No faucet claim, signing or deployment."
+}

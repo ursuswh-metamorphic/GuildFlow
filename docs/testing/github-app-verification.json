@@ -1,0 +1,50 @@
+{
+  "kind": "LIVE_GITHUB_APP_INSTALLATION_VERIFICATION",
+  "status": "PASS",
+  "appId": 5977196,
+  "slug": "guildflow-evidence",
+  "installationId": 187102220,
+  "repositoryId": 1476520714,
+  "permissions": {
+    "metadata": "read",
+    "pull_requests": "read"
+  },
+  "repositorySelection": "selected",
+  "runtimeTokenRepositoryCount": 1,
+  "note": "Actual App authentication and repository readback. User OAuth/PR collection remain separate.",
+  "actualPullReadback": {
+    "number": 1,
+    "url": "https://github.com/ursuswh-metamorphic/GuildFlow-Evidence-Demo/pull/1",
+    "authorId": 171326675,
+    "headSha": "207d4b0ee41609a33a8a9c49212a5d104566cca5",
+    "snapshotBytes": 18683,
+    "contributorOAuthMappingVerified": false
+  },
+  "recentDeliveryStatus": [
+    {
+      "id": 3856781075900530688,
+      "event": "pull_request",
+      "statusCode": 202
+    },
+    {
+      "id": 3856780939824726016,
+      "event": "pull_request",
+      "statusCode": 502
+    },
+    {
+      "id": 3856780810837295104,
+      "event": "pull_request",
+      "statusCode": 502
+    },
+    {
+      "id": 3856780476056387584,
+      "event": "pull_request",
+      "statusCode": 530
+    },
+    {
+      "id": 3856776129857724416,
+      "event": "installation_repositories",
+      "statusCode": 503
+    }
+  ]
+}

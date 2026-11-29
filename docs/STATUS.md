@@ -1,5 +1,18 @@
 # GuildFlow status — 2026-11-29 ICT
 
+## Current checkpoint — Phase 3 live integration and hardening
+
+This checkpoint supersedes historical limitations below. Modern Guild remains approved; P1 is deferred. Phase 3 is **partial**, with no Aevum broadcast or public deployment receipt.
+
+- Guided agreement, milestone/revision, allocation, scope-change and party workflows replace required JSON authoring. JSON inspection is optional. Scoped dispute narratives are shown side by side with independent commitment checks and explicit draft/chain labels. Wallet review adds native-balance and simulation preflight without changing financial authority.
+- Continuous bounded event backfill, receipt/canonical-block checks, durable checkpoints, idempotent observations, reorg rewind/replay and external activation reconciliation are implemented. Original confirmation facts stay immutable; canonical projections may recover. Unknown external prose requires exact manifest import. Historical activation locks survive reorgs, including missing manifests. See [ADR 0005](architecture/adr/0005-canonical-projections-and-reorg-history.md).
+- Full actual local suite: **166 pytest passed**, **63 Node tests passed**, **50 Solidity tests passed**. Actual backend/Anvil payment conservation: 300 mock tokens = 257 paid + 43 refunded, outstanding zero; 38 canonical events indexed. Browser/Anvil flow: 2 mock tokens = 1.6 paid + 0.4 refunded, outstanding zero. These are local test tokens, never Aevum results.
+- Authenticated browser QA captured 24 screens at three widths, zero page exceptions and zero automated axe violations. Populated resolver and transaction-recovery reads also passed. Real MetaMask rejection/network/replacement tests remain pending; wallet fault tests use explicit provider fixtures.
+- Owner-approved private GitHub demo repository and App are live. Installation is restricted to that repository; only Metadata/Pull requests read permissions are granted. Actual PR #1 App readback passed; one authentic encrypted webhook was processed UNMATCHED. Contributor OAuth/repository grant, task binding, live source-verified batch/proof and revocation checks remain pending.
+- Fresh Aevum read-only preflight passed all three constructors with Solidity 0.8.30 / Paris / OZ 5.4.0. Owner completed six encrypted Foundry wallets outside Git. Protected NTFS ACLs and hash-bound public addresses passed; actual Aevum block 4429815 showed all six EOAs with nonce zero and zero tQDAY/tUSD8. Public addresses and exact faucet actions are in owner operations. No password, private key or seed was collected. Faucet funding and later explicit broadcast authorization remain required.
+
+Exact commands, final guard regression results, failed attempts and evidence boundaries: [Phase 3 results](testing/PHASE_3_RESULTS.md). Unavoidable next actions: [owner setup](operations/PHASE_3_OWNER_ACTIONS.md). No public-chain signing/broadcast is authorized yet.
+
 **Evidence and Protected Settlement slice implemented and locally verified.** Review branch: `foundation/phase-0`; remote: https://github.com/ursuswh-metamorphic/GuildFlow.git. Started from `8a99c169a70e4446922a691f184a1a64f0070b33`. G0 remains partial, G1 awaits actual Aevum payment acceptance, and G-DESIGN is closed after owner approval of Modern Guild. The Modern Guild frontend is integrated with local services; P1 remains deferred.
 
 ## Design approval — 29 November 2026
@@ -14,10 +27,10 @@ The owner selected Concept C — Modern Guild (assembly) and authorized producti
 - Linux production build and host typecheck passed. Browser checks passed real SMTP/session/wallet/guild/project workflows, 24 responsive default screens, injected session outage/recovery, zero page exceptions/overflow and the landing axe scan (0 violations, 22 rules passed). Final request recovery and resolver reads passed at desktop/tablet/mobile. There are 34 PNGs including intermediate failure evidence.
 - Actual Anvil 31337 integration passed agreement activation, evidence upload/batching/anchor/submission, browser inclusion/anchor verification, client acceptance and separate claims, one bounded resolver decision and payout. Final 2.000000 mock tokens funded = 1.600000 paid + 0.400000 refunded; outstanding zero. Receipt hashes are in [frontend-chain.json](testing/frontend-chain.json). No Aevum broadcast occurred.
 - Fixed a strict UUID response serialization error exposed by a recorded dispute in the UI. The PostgreSQL-backed settlement API suite passed 21 tests, zero skips after test DB configuration. Financial business rules and smart contracts were outside this fix.
-- The local production application runs at http://localhost:3000. Live GitHub App/OAuth and actual Aevum deployment/receipts remain operator-dependent. Some advanced authoring uses structured JSON and case narratives use authorized exports. Broader wallet-extension and assistive-technology review remains. [Exact commands, recoverable failures and limits](testing/FRONTEND_RESULTS.md); [visual QA](design/production/VISUAL_QA.md).
+- The local production application runs at http://localhost:3000. Phase 3 guided authoring and inline case narratives supersede the original JSON/export limitations. Actual Aevum deployment/receipts, contributor OAuth grants and broader wallet-extension/assistive-technology review remain. [Frontend results](testing/FRONTEND_RESULTS.md); [visual QA](design/production/VISUAL_QA.md).
 
 
-### Visual exploration sprint v2 — awaiting owner selection
+### Historical visual exploration sprint v2 — subsequently approved as Modern Guild
 
 - Completed the [three-direction interactive review](design/v2/DESIGN_REVIEW.md) under `docs/design/v2/` using one synthetic project. Each direction has eight product screens, a moodboard, proposed tokens and a draft DESIGN.md. [Weighted recommendation and tradeoffs](design/v2/CONCEPT_COMPARISON.md).
 - Made 66 new native MCP research calls across Refcat, Inspo and Made Good Designs. Two Refcat flow-list calls returned transport errors. Inspected returned images and selected 27 references with source, ID, observations, adaptation and access limits. [Research evidence](design/v2/RESEARCH_EVIDENCE.md).

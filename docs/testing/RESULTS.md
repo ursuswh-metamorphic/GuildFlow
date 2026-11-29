@@ -1,3 +1,7 @@
+# Latest checkpoint: Phase 3
+
+[Phase 3 actual results and limitations](PHASE_3_RESULTS.md) supersede the older checkpoint below: 166 full-suite Python tests, 63 Node tests and 50 Solidity tests passed; actual local payment/browser flows and 24 authenticated accessibility screenshots passed. Public Aevum deployment and live contributor OAuth-to-evidence acceptance remain incomplete. Read the linked report for final guard regression checks and exact evidence boundaries.
+
 # Modern Guild frontend follow-up — 29 November 2026
 
 The owner-approved application and actual local integration are recorded in [FRONTEND_RESULTS.md](FRONTEND_RESULTS.md). The current run includes production web builds, responsive browser checks, real session/wallet binding, actual Anvil settlement conservation and 21 PostgreSQL-backed settlement API regressions. Counts below describe the earlier protected-settlement implementation run.

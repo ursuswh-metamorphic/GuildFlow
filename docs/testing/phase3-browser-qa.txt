@@ -1,0 +1,1 @@
+{"screenshots":24,"pageErrors":0,"realSMTP":true,"realSession":true,"realWalletBinding":true,"realGuild":true,"realProject":true,"sessionReload":true,"logout":true}

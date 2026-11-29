@@ -1,0 +1,11 @@
+{
+  "kind": "ACTUAL_SYNTHETIC_GITHUB_PR",
+  "repository": "ursuswh-metamorphic/GuildFlow-Evidence-Demo",
+  "repositoryId": 1476520714,
+  "number": 1,
+  "url": "https://github.com/ursuswh-metamorphic/GuildFlow-Evidence-Demo/pull/1",
+  "authorId": 171326675,
+  "headSha": "207d4b0ee41609a33a8a9c49212a5d104566cca5",
+  "baseSha": "d9c00095d391940f89ef0a10b1e5384c4035da5c",
+  "note": "Real private synthetic PR. Contributor OAuth mapping/collector provenance is not yet verified."
+}

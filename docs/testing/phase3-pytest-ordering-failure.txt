@@ -1,0 +1,45 @@
+................................................................F....... [ 43%]
+........................................................................ [ 87%]
+.....................                                                    [100%]
+================================== FAILURES ===================================
+____ test_hmac_durable_delivery_source_recheck_corrections_and_disconnect _____
+
+api = <fastapi.applications.FastAPI object at 0x00000227A8E8CA40>
+gh_team = ([Person(client=<starlette.testclient.TestClient object at 0x00000227A8E8DF70>, user={'id': 'df8e6264-edd4-45b4-8767-b...00002, 'fullName': 'synthetic/authorized', ...}, <test_github_evidence.GithubHTTPFixture object at 0x00000227A8F515E0>)
+
+    def test_hmac_durable_delivery_source_recheck_corrections_and_disconnect(api, gh_team):
+        people, project, task, connection, transport = gh_team
+        lead = people[0]
+        first = import_pr(lead, project, task, connection).json()
+        payload = {
+            "installation": {"id": INSTALLATION},
+            "repository": {"id": REPOSITORY},
+            "number": 7,
+            "sender": {"id": 999999},
+            "pull_request": {"head": {"sha": "forged"}, "user": {"id": 999999}},
+        }
+        assert webhook(api, payload, signature=False).status_code == 401
+        transport.head = "cc" * 20
+        delivery = uuid4().hex
+        assert webhook(api, payload, delivery).status_code == 202
+        assert webhook(api, payload, delivery).status_code == 202
+        assert webhook(api, dict(payload, number=8), delivery).status_code == 409
+        assert process_one(api.state.engine, api.state.settings, api.state.github)
+        assert not process_one(api.state.engine, api.state.settings, api.state.github)
+        with Session(api.state.engine) as db:
+            rows = list(db.scalars(select(Evidence).order_by(Evidence.created_at)))
+>           assert len(rows) == 2 and rows[1].supersedes_id == first["id"]
+E           AssertionError: assert (2 == 2 and None == '0xd0c591e555219fe818e3dbf52663f79c8d01c72821f273e28ee80c9929e382db')
+E            +  where 2 = len([<app.evidence.models.Evidence object at 0x00000227A77BECC0>, <app.evidence.models.Evidence object at 0x00000227A77BF560>])
+E            +  and   None = <app.evidence.models.Evidence object at 0x00000227A77BF560>.supersedes_id
+
+tests\test_github_evidence.py:267: AssertionError
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\USER\AppData\Local\Temp\GuildFlow-phase0-20261129\backend\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_github_evidence.py::test_hmac_durable_delivery_source_recheck_corrections_and_disconnect
+1 failed, 164 passed, 1 warning in 313.32s (0:05:13)

@@ -1,0 +1,14 @@
+{
+  "kind": "OWNER_APPROVED_GITHUB_APP",
+  "appId": 5977196,
+  "slug": "guildflow-evidence",
+  "owner": "ursuswh-metamorphic",
+  "permissions": {
+    "metadata": "read",
+    "pull_requests": "read"
+  },
+  "webhookURL": "https://hash-lexington-easter-kate.trycloudflare.com/api/v1/webhooks/github",
+  "callbackURL": "http://localhost:3000/api/v1/integrations/github/callback",
+  "credentialsSavedOutsideGit": true,
+  "installationVerified": false
+}

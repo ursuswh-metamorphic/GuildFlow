@@ -1,0 +1,31 @@
+{
+  "kind": "AEVUM_SUITE_READ_ONLY_PREFLIGHT",
+  "checkedAt": "2026-11-29T12:12:07.835Z",
+  "chainId": 44005,
+  "compiler": "0.8.30",
+  "evmTarget": "paris",
+  "openZeppelin": "5.4.0",
+  "token": "0x456569838f1d43009a91eba4263147afd7233483",
+  "decimals": 6,
+  "blockNumber": "4428541",
+  "blockHash": "0x38d13a348ef9f281797f0cbb58a107bed8923a5dbb93c3b609cd3bb058a2fad3",
+  "results": [
+    {
+      "contract": "AgreementRegistry",
+      "status": "PASS",
+      "runtimeCodeHash": "0xf9bcaac0537345839f03c014c26dbb27df37205fce3ec40ed9b327b89f641eae"
+    },
+    {
+      "contract": "EvidenceRegistry",
+      "status": "PASS",
+      "runtimeCodeHash": "0x18349c648ed10a11c8cc2d6c607f5b00e414bd4390070e664da90e8e223acf90"
+    },
+    {
+      "contract": "MilestoneEscrow",
+      "status": "PASS",
+      "runtimeCodeHash": "0x1397d92a77b4f120c6324b69d97c27d46423b8857e9a25a0caffe2d4883a79d8"
+    }
+  ],
+  "transactions": [],
+  "note": "eth_call only. Temporary state-override dependencies are simulation addresses, never deployed contracts or receipts."
+}
