@@ -1,6 +1,6 @@
 # Design reference matrix
 
-**Later MCP setup update (2026-11-29 ICT):** Inspo and Made Good Designs now work through real Codex tool calls. Refcat connects and advertises 18 tools, but research requires authentication. Rhythime evidence was found in older hidden worktrees. The inventory below records the earlier phase-0 state; current evidence and limitations are in [MCP_VALIDATION.md](MCP_VALIDATION.md), [MCP_SETUP.md](MCP_SETUP.md) and [MCP_CAPABILITIES.md](MCP_CAPABILITIES.md). This update does not approve a visual direction.
+**Later MCP setup update (2026-11-29 ICT):** All three providers now return genuine research through Codex. Refcat authenticated with 18 tools and returned Linear app/flow metadata plus an unlocked onboarding image/OCR; its screen/flow search backend is currently degraded. Inspo has 15 tools and Made Good Designs `/core` has 24. Rhythime evidence was found in older hidden worktrees. The inventory below records the earlier phase-0 state; current evidence and limitations are in [MCP_VALIDATION.md](MCP_VALIDATION.md), [MCP_SETUP.md](MCP_SETUP.md) and [MCP_CAPABILITIES.md](MCP_CAPABILITIES.md). This update does not approve a visual direction.
 
 Research date: 2026-11-29 ICT. Method: actual `codex mcp list`, available tool inventory, connection discovery and public primary-source pages through web tools. These are findings from accessible text/product descriptions, **not authenticated app audits or captured product screenshots**. No brand assets/screenshots copied into runtime UI.
 

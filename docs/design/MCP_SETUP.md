@@ -4,7 +4,7 @@ Validated 2026-11-29 ICT with Codex CLI/app-server **0.166.0**. This is setup an
 
 | Provider / installed name | Final endpoint | Transport | Authentication | Result |
 |---|---|---|---|---|
-| Refcat / `refcat` | https://mcp.refcat.app/mcp | Streamable HTTP (JSON-RPC responses can use SSE framing) | Account API key, or OAuth advertised by the live service | Connected; 18 tools discovered; research blocked by authentication |
+| Refcat / `refcat` | https://mcp.refcat.app/mcp | Streamable HTTP (JSON-RPC responses can use SSE framing) | API key via environment; OAuth also advertised | Operational for app/flow/screen lookup; screen/flow search outage |
 | Inspo / `inspo` | https://inspomcp.dev/api/mcp | Streamable HTTP | None | Operational through Codex |
 | Made Good Designs / `made-good-designs` | https://madegooddesigns.com/inspiration/mcp/core | Streamable HTTP | None for public research | Operational through Codex |
 
@@ -27,6 +27,7 @@ Private backups, **outside Git**:
 
 - `C:/Users/USER/.codex/config.toml.guildflow-mcp-20261129-133613.bak` — original configuration before installation.
 - `C:/Users/USER/.codex/config.toml.guildflow-mcp-before-oauth-20261129.bak` — installed API-key profile before switching Refcat to the OAuth-ready profile.
+- `C:/Users/USER/.codex/config.toml.guildflow-mcp-before-api-auth-20261129.bak` — URL-only profile before the user supplied a key and bearer authentication was enabled again.
 
 Backups may contain unrelated private configuration and must remain local. Neither config nor backups were copied into GuildFlow.
 
@@ -40,7 +41,7 @@ codex mcp add refcat --url https://mcp.refcat.app/mcp --bearer-token-env-var REF
 
 The CLI omitted the pre-existing empty `node_repl.args` field while saving. Detected and corrected this by retaining all original file bytes and appending only the provider tables. Final TOML parsing confirmed all unrelated values unchanged; original bytes remain an exact prefix. No global Git safe-directory or unrelated server setting was changed.
 
-The initial Refcat API-key profile failed startup because `REFCAT_API_KEY` was absent. After verifying native OAuth discovery, removed only its bearer-variable line. Final new configuration:
+The initial Refcat API-key profile failed startup because `REFCAT_API_KEY` was absent. Temporarily removed its bearer-variable line to verify OAuth discovery. After the user supplied a key and explicitly requested `.env` storage, enabled the bearer profile again. Final new configuration:
 
 ```toml
 [mcp_servers.inspo]
@@ -51,22 +52,25 @@ url = "https://madegooddesigns.com/inspiration/mcp/core"
 
 [mcp_servers.refcat]
 url = "https://mcp.refcat.app/mcp"
+bearer_token_env_var = "REFCAT_API_KEY"
 ```
 
-All are enabled. Refcat now initializes and lists tools without a key, but research requires account authentication. URL-only configuration permits Codex's stored OAuth credentials when login completes.
+All are enabled. Refcat authenticated successfully: app search, flow retrieval and an unlocked image/OCR retrieval worked. Final checks still preserve every original unrelated setting and original configuration bytes. Its screen/flow search backend is degraded; see validation.
 
 ## Refcat: exact remaining user actions
 
-Baseline Free-plan MCP access does not require payment. No account was created, subscription purchased, credential supplied or account approval granted. Choose one authentication route.
+**Authentication is complete via the supplied API key; no further login/payment is needed for the validated lookup route.** At the user's request, saved it in `G:/GuildFlow/.env` after verifying that `.env` was absent, untracked and ignored by `.gitignore`. Also set the private Windows user environment variable `REFCAT_API_KEY` so Codex can inherit it. Values were entered through a hidden prompt and never printed or committed. Codex does not automatically load this project's `.env`: fully quit/reopen the desktop client to inherit the user variable. Validation subprocesses explicitly imported that variable without printing it.
+
+The following are recovery instructions, not outstanding requests. Baseline Free-plan MCP access does not require payment. No account or subscription was created. The key's exact granted scopes were not independently enumerated; the 18-tool read-only catalog and successful reads were verified, with no writes attempted.
 
 ### Option A: native OAuth, current configuration
 
 1. In a local interactive terminal, run `codex mcp login refcat`.
 2. Sign in to Refcat in the browser and review/approve its consent screen. Live metadata advertises `openid profile email offline_access`; these differ from API-key catalog/project permissions.
 3. Allow Codex's localhost callback to finish. Without browser launch, use `codex mcp login refcat --no-browser` and paste the full callback URL **into that terminal**, never documentation or chat.
-4. Reopen Codex/a fresh client to load tools and authentication. Re-run `search_screens` and inspect genuine relevant unlocked results before labeling Refcat operational.
+4. Reopen Codex/a fresh client to load tools/authentication. Inspect a relevant unlocked result before labeling access operational. When switching from the current bearer profile to OAuth, first back up configuration and remove only Refcat's `bearer_token_env_var` line.
 
-Actual test: `codex mcp login refcat --no-browser` completed discovery/registration and printed a PKCE authorization URL. Noninteractive stdin then closed with `No OAuth callback URL received before input closed`. Account approval and token exchange were **not** validated. The one-time authorization URL/state was not saved in Git. OAuth remains unproven until the account completes it.
+Earlier test: `codex mcp login refcat --no-browser` completed discovery/registration and printed a PKCE authorization URL. Noninteractive stdin closed with `No OAuth callback URL received before input closed`. OAuth approval/token exchange remain unvalidated; the working connection uses the API key instead. The one-time URL/state was not saved in Git.
 
 ### Option B: documented API key
 
@@ -92,7 +96,7 @@ codex mcp add refcat --url https://mcp.refcat.app/mcp --bearer-token-env-var REF
 
 - **Inspo stdio:** `codex mcp add inspo -- npx -y inspo-mcp@0.2.0`. Official package verified; fallback not executed because HTTP worked. Node >=18 and CDN access are needed. Optional `TOGETHER_API_KEY` enables vector search locally; hosted/basic catalog use does not require it. Official `?profile=lite&images=none` reduces tools/images for text-only clients; current configuration keeps the full visual profile.
 - **MGD full HTTP:** `codex mcp add made-good-designs --url https://madegooddesigns.com/inspiration/mcp`. Direct tools/list returned 113 tools; only `/core` was installed. Optional `/inspiration/mcp/boards` uses Google OAuth for personal boards and is unnecessary for public research.
-- **Refcat:** API-key and discovered OAuth paths were investigated. No verified transport workaround removes its account requirement. REST also requires credentials and would not satisfy MCP validation.
+- **Refcat:** API-key and discovered OAuth paths were investigated; API-key access now works. During the search outage, use `search_apps` → `get_app_flows` → `get_flow` → `get_screen` on an unlocked step. REST also requires credentials and was not substituted for MCP acceptance.
 - SSE framing on a Streamable HTTP POST does not establish a separate legacy SSE transport. No unverified `/sse` URL or third-party proxy was installed.
 
 This chat's original tool snapshot did not hot-reload new namespaces. Validation used a **fresh native Codex app-server process**, not a simulated provider. Reopen the desktop client/start a fresh chat to load the new configuration for subsequent research.

@@ -86,7 +86,7 @@
     },
     "refcat": {
       "runtimeStatus": "connected",
-      "authStatus": "notLoggedIn",
+      "authStatus": "bearerToken",
       "serverInfo": {
         "name": "refcat",
         "title": null,
@@ -122,7 +122,9 @@
         "refcat://screen/{id}",
         "refcat://screen/{id}/image",
         "refcat://project/{slug}"
-      ]
+      ],
+      "operational_status": "operational with screen/flow search outage",
+      "authentication_method": "bearer environment variable; no credential stored in this report"
     }
   },
   "queries": [
@@ -736,5 +738,617 @@
       "inline_image_count": 0,
       "response_summary": "17 tool(s) for UI/UX & web designer in UI, web & design systems. Call one with run_design_tool(name, arguments) — or directly if it is in your tool list. Cite the page URL."
     }
-  ]
+  ],
+  "authenticated_refcat_calls": [
+    {
+      "id": "refcat-auth-app-search",
+      "server": "refcat",
+      "tool": "search_apps",
+      "arguments": {
+        "query": "Linear",
+        "limit": 2
+      },
+      "isError": false,
+      "inline_image_count": 0,
+      "metadata": {},
+      "applications": [
+        {
+          "appId": "9591f534-b2b8-40aa-a91a-fdbe183d0a5f",
+          "slug": "linear",
+          "name": "Linear",
+          "platform": "web",
+          "screenCount": 1142,
+          "flows": 262
+        },
+        {
+          "appId": "a9c8e2d8-2d18-4d27-88be-a89ea6f82028",
+          "slug": "linear",
+          "name": "Linear",
+          "platform": "ios",
+          "screenCount": 372,
+          "flows": 94
+        }
+      ]
+    },
+    {
+      "id": "refcat-auth-facets",
+      "server": "refcat",
+      "tool": "list_facets",
+      "arguments": {},
+      "isError": true,
+      "inline_image_count": 0,
+      "error": "getaddrinfo ENOTFOUND apiv2-meilisearch-tnp1dw-meilisearch-1"
+    },
+    {
+      "id": "refcat-auth-flow-onboarding",
+      "server": "refcat",
+      "tool": "get_flow",
+      "arguments": {
+        "flowId": "9591f534-b2b8-40aa-a91a-fdbe183d0a5f__a0eebab9-7ade-42e6-bd4b-0ce11ae97411__64ae582c-747c-4c77-8629-812abcbef186"
+      },
+      "isError": false,
+      "inline_image_count": 0,
+      "metadata": {
+        "appId": "9591f534-b2b8-40aa-a91a-fdbe183d0a5f",
+        "name": "Onboarding",
+        "platform": "web",
+        "screenCount": 25,
+        "flowId": "9591f534-b2b8-40aa-a91a-fdbe183d0a5f__a0eebab9-7ade-42e6-bd4b-0ce11ae97411__64ae582c-747c-4c77-8629-812abcbef186",
+        "app": "Linear",
+        "capturedAt": "2024-08-15T09:00:15.483+00:00",
+        "lockedSteps": 0,
+        "hasHtml": false
+      },
+      "steps": [
+        {
+          "screenDocId": "9591f534-b2b8-40aa-a91a-fdbe183d0a5f__a0eebab9-7ade-42e6-bd4b-0ce11ae97411__64ae582c-747c-4c77-8629-812abcbef186__3161e1d3-1dfa-4002-b02c-d3130126b465",
+          "order": 0,
+          "pageType": "Marketing",
+          "dimensions": {
+            "width": 3024,
+            "height": 1890
+          }
+        },
+        {
+          "screenDocId": "9591f534-b2b8-40aa-a91a-fdbe183d0a5f__a0eebab9-7ade-42e6-bd4b-0ce11ae97411__64ae582c-747c-4c77-8629-812abcbef186__d7c143a2-b7a0-4a3d-abff-f922b0cc34f1",
+          "order": 1,
+          "pageType": "Application",
+          "dimensions": {
+            "width": 3024,
+            "height": 1890
+          }
+        },
+        {
+          "screenDocId": "9591f534-b2b8-40aa-a91a-fdbe183d0a5f__a0eebab9-7ade-42e6-bd4b-0ce11ae97411__64ae582c-747c-4c77-8629-812abcbef186__8bfaedcd-fd70-4a11-9254-5dec9d9069ac",
+          "order": 2,
+          "pageType": "Application",
+          "dimensions": {
+            "width": 3024,
+            "height": 1890
+          }
+        },
+        {
+          "screenDocId": "9591f534-b2b8-40aa-a91a-fdbe183d0a5f__a0eebab9-7ade-42e6-bd4b-0ce11ae97411__64ae582c-747c-4c77-8629-812abcbef186__e825f15b-2ea4-4182-9243-d34411d95862",
+          "order": 3,
+          "pageType": "Application",
+          "dimensions": {
+            "width": 3024,
+            "height": 1890
+          }
+        },
+        {
+          "screenDocId": "9591f534-b2b8-40aa-a91a-fdbe183d0a5f__a0eebab9-7ade-42e6-bd4b-0ce11ae97411__64ae582c-747c-4c77-8629-812abcbef186__791667c7-e749-4c68-9c31-7e0e47e375cf",
+          "order": 4,
+          "pageType": "Application",
+          "dimensions": {
+            "width": 3024,
+            "height": 1890
+          }
+        },
+        {
+          "screenDocId": "9591f534-b2b8-40aa-a91a-fdbe183d0a5f__a0eebab9-7ade-42e6-bd4b-0ce11ae97411__64ae582c-747c-4c77-8629-812abcbef186__cb4db689-0099-47d5-9d98-682e7b3f3f34",
+          "order": 5,
+          "pageType": "Application",
+          "dimensions": {
+            "width": 3024,
+            "height": 1890
+          }
+        },
+        {
+          "screenDocId": "9591f534-b2b8-40aa-a91a-fdbe183d0a5f__a0eebab9-7ade-42e6-bd4b-0ce11ae97411__64ae582c-747c-4c77-8629-812abcbef186__a09a9400-070b-4e8a-bd09-d8d1faca15eb",
+          "order": 6,
+          "pageType": "Application",
+          "dimensions": {
+            "width": 3024,
+            "height": 1890
+          }
+        },
+        {
+          "screenDocId": "9591f534-b2b8-40aa-a91a-fdbe183d0a5f__a0eebab9-7ade-42e6-bd4b-0ce11ae97411__64ae582c-747c-4c77-8629-812abcbef186__8e6c6608-5263-4046-9a18-5207c9f72c9d",
+          "order": 7,
+          "pageType": "Application",
+          "dimensions": {
+            "width": 3024,
+            "height": 1890
+          }
+        },
+        {
+          "screenDocId": "9591f534-b2b8-40aa-a91a-fdbe183d0a5f__a0eebab9-7ade-42e6-bd4b-0ce11ae97411__64ae582c-747c-4c77-8629-812abcbef186__bbeca1fd-d412-4981-9a78-ee762c2b1d99",
+          "order": 8,
+          "pageType": "Application",
+          "dimensions": {
+            "width": 3024,
+            "height": 1890
+          }
+        },
+        {
+          "screenDocId": "9591f534-b2b8-40aa-a91a-fdbe183d0a5f__a0eebab9-7ade-42e6-bd4b-0ce11ae97411__64ae582c-747c-4c77-8629-812abcbef186__12dba166-0eef-401e-94ae-cd27d38c2d96",
+          "order": 9,
+          "pageType": "Application",
+          "dimensions": {
+            "width": 3024,
+            "height": 1890
+          }
+        },
+        {
+          "screenDocId": "9591f534-b2b8-40aa-a91a-fdbe183d0a5f__a0eebab9-7ade-42e6-bd4b-0ce11ae97411__64ae582c-747c-4c77-8629-812abcbef186__bf065030-934e-4d07-b8cf-ea02f23d210a",
+          "order": 10,
+          "pageType": "Application",
+          "dimensions": {
+            "width": 3024,
+            "height": 1890
+          }
+        },
+        {
+          "screenDocId": "9591f534-b2b8-40aa-a91a-fdbe183d0a5f__a0eebab9-7ade-42e6-bd4b-0ce11ae97411__64ae582c-747c-4c77-8629-812abcbef186__e822cf1a-eb1a-4eb7-89c5-a6b7e657b24b",
+          "order": 11,
+          "pageType": "Application",
+          "dimensions": {
+            "width": 3024,
+            "height": 1890
+          }
+        },
+        {
+          "screenDocId": "9591f534-b2b8-40aa-a91a-fdbe183d0a5f__a0eebab9-7ade-42e6-bd4b-0ce11ae97411__64ae582c-747c-4c77-8629-812abcbef186__0dcca138-4988-42d9-b306-53b38fc905ae",
+          "order": 12,
+          "pageType": "Application",
+          "dimensions": {
+            "width": 3024,
+            "height": 1890
+          }
+        },
+        {
+          "screenDocId": "9591f534-b2b8-40aa-a91a-fdbe183d0a5f__a0eebab9-7ade-42e6-bd4b-0ce11ae97411__64ae582c-747c-4c77-8629-812abcbef186__af46caac-f60a-4d90-880a-0f13c0eb0215",
+          "order": 13,
+          "pageType": "Application",
+          "dimensions": {
+            "width": 3024,
+            "height": 1890
+          }
+        },
+        {
+          "screenDocId": "9591f534-b2b8-40aa-a91a-fdbe183d0a5f__a0eebab9-7ade-42e6-bd4b-0ce11ae97411__64ae582c-747c-4c77-8629-812abcbef186__e12d37a8-17b8-459c-856d-3679b2237626",
+          "order": 14,
+          "pageType": "Application",
+          "dimensions": {
+            "width": 3024,
+            "height": 1890
+          }
+        },
+        {
+          "screenDocId": "9591f534-b2b8-40aa-a91a-fdbe183d0a5f__a0eebab9-7ade-42e6-bd4b-0ce11ae97411__64ae582c-747c-4c77-8629-812abcbef186__81393b27-e934-40b0-88fc-a54b1ba5635c",
+          "order": 15,
+          "pageType": "Application",
+          "dimensions": {
+            "width": 3024,
+            "height": 1890
+          }
+        },
+        {
+          "screenDocId": "9591f534-b2b8-40aa-a91a-fdbe183d0a5f__a0eebab9-7ade-42e6-bd4b-0ce11ae97411__64ae582c-747c-4c77-8629-812abcbef186__9c578339-a2c7-4abf-832f-4bb623efd83e",
+          "order": 16,
+          "pageType": "Application",
+          "dimensions": {
+            "width": 3024,
+            "height": 1890
+          }
+        },
+        {
+          "screenDocId": "9591f534-b2b8-40aa-a91a-fdbe183d0a5f__a0eebab9-7ade-42e6-bd4b-0ce11ae97411__64ae582c-747c-4c77-8629-812abcbef186__11e62934-54d0-409e-96cc-836513799957",
+          "order": 17,
+          "pageType": "Application",
+          "dimensions": {
+            "width": 3024,
+            "height": 1890
+          }
+        },
+        {
+          "screenDocId": "9591f534-b2b8-40aa-a91a-fdbe183d0a5f__a0eebab9-7ade-42e6-bd4b-0ce11ae97411__64ae582c-747c-4c77-8629-812abcbef186__0aebf752-6e66-46af-acb9-3ad76788523b",
+          "order": 18,
+          "pageType": "Application",
+          "dimensions": {
+            "width": 3024,
+            "height": 1890
+          }
+        },
+        {
+          "screenDocId": "9591f534-b2b8-40aa-a91a-fdbe183d0a5f__a0eebab9-7ade-42e6-bd4b-0ce11ae97411__64ae582c-747c-4c77-8629-812abcbef186__b13eeb46-b385-4496-a4a1-1161b7d6c5b6",
+          "order": 19,
+          "pageType": "Application",
+          "dimensions": {
+            "width": 3024,
+            "height": 1890
+          }
+        },
+        {
+          "screenDocId": "9591f534-b2b8-40aa-a91a-fdbe183d0a5f__a0eebab9-7ade-42e6-bd4b-0ce11ae97411__64ae582c-747c-4c77-8629-812abcbef186__c30a49e8-a8af-43b5-90ba-8c74454cb78d",
+          "order": 20,
+          "pageType": "Application",
+          "dimensions": {
+            "width": 3024,
+            "height": 1890
+          }
+        },
+        {
+          "screenDocId": "9591f534-b2b8-40aa-a91a-fdbe183d0a5f__a0eebab9-7ade-42e6-bd4b-0ce11ae97411__64ae582c-747c-4c77-8629-812abcbef186__921acf7a-b72a-46b4-8e90-633edf949200",
+          "order": 21,
+          "pageType": "Application",
+          "dimensions": {
+            "width": 3024,
+            "height": 1890
+          }
+        },
+        {
+          "screenDocId": "9591f534-b2b8-40aa-a91a-fdbe183d0a5f__a0eebab9-7ade-42e6-bd4b-0ce11ae97411__64ae582c-747c-4c77-8629-812abcbef186__d804f3a8-e195-454d-82cf-4507016c931c",
+          "order": 22,
+          "pageType": "Application",
+          "dimensions": {
+            "width": 3024,
+            "height": 1890
+          }
+        },
+        {
+          "screenDocId": "9591f534-b2b8-40aa-a91a-fdbe183d0a5f__a0eebab9-7ade-42e6-bd4b-0ce11ae97411__64ae582c-747c-4c77-8629-812abcbef186__82b649c0-4478-4444-944d-ea2edb757a2f",
+          "order": 23,
+          "pageType": "Application",
+          "dimensions": {
+            "width": 3024,
+            "height": 1890
+          }
+        },
+        {
+          "screenDocId": "9591f534-b2b8-40aa-a91a-fdbe183d0a5f__a0eebab9-7ade-42e6-bd4b-0ce11ae97411__64ae582c-747c-4c77-8629-812abcbef186__0c082d9a-a2a3-4408-9959-6ee74084e183",
+          "order": 24,
+          "pageType": "Application",
+          "dimensions": {
+            "width": 3024,
+            "height": 1890
+          }
+        }
+      ]
+    },
+    {
+      "id": "refcat-auth-flow-projects",
+      "server": "refcat",
+      "tool": "get_flow",
+      "arguments": {
+        "flowId": "9591f534-b2b8-40aa-a91a-fdbe183d0a5f__efdb5b1e-be6d-4321-ae35-b4df6801a3eb__92790750-e63d-4355-a401-f1d5236bf981"
+      },
+      "isError": false,
+      "inline_image_count": 0,
+      "metadata": {
+        "appId": "9591f534-b2b8-40aa-a91a-fdbe183d0a5f",
+        "name": "Projects",
+        "platform": "web",
+        "screenCount": 5,
+        "flowId": "9591f534-b2b8-40aa-a91a-fdbe183d0a5f__efdb5b1e-be6d-4321-ae35-b4df6801a3eb__92790750-e63d-4355-a401-f1d5236bf981",
+        "app": "Linear",
+        "capturedAt": "2026-05-20T10:00:39.354Z",
+        "lockedSteps": 4,
+        "hasHtml": false
+      },
+      "steps": [
+        {
+          "screenDocId": "9591f534-b2b8-40aa-a91a-fdbe183d0a5f__efdb5b1e-be6d-4321-ae35-b4df6801a3eb__92790750-e63d-4355-a401-f1d5236bf981__a0193431-e1b3-44c4-b1a2-1d1f4a017ccc",
+          "order": 0,
+          "pageType": "Application",
+          "dimensions": {
+            "width": 3024,
+            "height": 1890
+          }
+        },
+        {
+          "screenDocId": "9591f534-b2b8-40aa-a91a-fdbe183d0a5f__efdb5b1e-be6d-4321-ae35-b4df6801a3eb__92790750-e63d-4355-a401-f1d5236bf981__3af45bee-f669-4dc7-afaf-e3fb099161f9",
+          "order": 1,
+          "locked": true,
+          "pageType": "Application",
+          "dimensions": {
+            "width": 3024,
+            "height": 1890
+          }
+        },
+        {
+          "screenDocId": "9591f534-b2b8-40aa-a91a-fdbe183d0a5f__efdb5b1e-be6d-4321-ae35-b4df6801a3eb__92790750-e63d-4355-a401-f1d5236bf981__3d3a4fae-d824-440a-961b-001c6b715a4a",
+          "order": 2,
+          "locked": true,
+          "pageType": "Application",
+          "dimensions": {
+            "width": 3024,
+            "height": 1890
+          }
+        },
+        {
+          "screenDocId": "9591f534-b2b8-40aa-a91a-fdbe183d0a5f__efdb5b1e-be6d-4321-ae35-b4df6801a3eb__92790750-e63d-4355-a401-f1d5236bf981__fb06f720-0dcd-423f-bba9-83b54701bc4c",
+          "order": 3,
+          "locked": true,
+          "pageType": "Application",
+          "dimensions": {
+            "width": 3024,
+            "height": 1890
+          }
+        },
+        {
+          "screenDocId": "9591f534-b2b8-40aa-a91a-fdbe183d0a5f__efdb5b1e-be6d-4321-ae35-b4df6801a3eb__92790750-e63d-4355-a401-f1d5236bf981__bbbfd972-0581-4b69-a920-38cc771ec428",
+          "order": 4,
+          "locked": true,
+          "pageType": "Application",
+          "dimensions": {
+            "width": 3024,
+            "height": 1890
+          }
+        }
+      ]
+    },
+    {
+      "id": "refcat-auth-flow-search",
+      "server": "refcat",
+      "tool": "search_flows",
+      "arguments": {
+        "query": "payment",
+        "limit": 2
+      },
+      "isError": true,
+      "inline_image_count": 0,
+      "error": "getaddrinfo ENOTFOUND apiv2-meilisearch-tnp1dw-meilisearch-1"
+    },
+    {
+      "id": "refcat-auth-linear-app",
+      "server": "refcat",
+      "tool": "get_app",
+      "arguments": {
+        "appId": "9591f534-b2b8-40aa-a91a-fdbe183d0a5f"
+      },
+      "isError": false,
+      "inline_image_count": 0,
+      "metadata": {
+        "appId": "9591f534-b2b8-40aa-a91a-fdbe183d0a5f",
+        "slug": "linear",
+        "name": "Linear",
+        "platform": "web",
+        "screenCount": 1142,
+        "flows": 262
+      }
+    },
+    {
+      "id": "refcat-auth-linear-flows",
+      "server": "refcat",
+      "tool": "get_app_flows",
+      "arguments": {
+        "appId": "9591f534-b2b8-40aa-a91a-fdbe183d0a5f"
+      },
+      "isError": false,
+      "inline_image_count": 0,
+      "metadata": {
+        "flows": 40,
+        "app": {
+          "appId": "9591f534-b2b8-40aa-a91a-fdbe183d0a5f",
+          "slug": "linear",
+          "name": "Linear",
+          "tagline": "The system for product development",
+          "category": "account",
+          "platform": "web",
+          "logoUrl": "https://cdn.refcat.app/m/v2.1796083200.Zk9i1-iioK39lkR7.cn5mSZfSfeK_062HhDrrywKTd2DAqrlcWG-hVx1hzuisZX7PMjCtD7MQgL9oR-jTxil3faepsohrSVdPL5IWmvQc0BFBp0dKZ3bBzFbDDYo_PPHQoBY4BxLQ5hnfUT7bS5AQPoUxdzjHgsxZQL0OKegDgJOuVyyIMLJoGEg2_bFd3UgKJntGyiWD-6q9iM0BgGvdgEgQyQO2RZbh3SSHdQ._bc7oNZqHLnDXoFyIMkUdg.png",
+          "thumbUrl": "https://api.refcat.app/api/design/media?token=ihkloZxHjszasDjI.0N_ZUQ0cim_uo-CfH9YbFg.Su3juca0f7PMARU_tXSJ70mRW2Yz2fRcWe6D7PzgA82ZrlOq3qumbiM1uUB033nDr2gcKeuh0AVsCeBZ2zsVYGXx-mqpmJ4ZOoY_ejaImNyy48EGBy92d1KrKiPk8zuycEVp7Z6qUs7zNen-HsmM1MkgHUdjcxxJk55JeujMWxj97tDIzsHTPrryXpM_jPIiR3KNMXYBqa0x5Z-l6SO5VbjHgPPuFauYbUPRwTLhTAz6vgZTQcyukrgnTP6-ilNtVOJqpBd4WrULAAJsrSp1KJ3H69uZVHtrwljSCXM04bnVzXDwHlYFRuDNzZoaw96UfXkLazRV3xnVVsxw1t2ByOjTRHxO5hR3A44XqxqdkFwiPW1nTw",
+          "screenCount": 1142,
+          "flows": 262
+        }
+      },
+      "total_flows": 262,
+      "selected_flows": [
+        {
+          "flowId": "9591f534-b2b8-40aa-a91a-fdbe183d0a5f__a0eebab9-7ade-42e6-bd4b-0ce11ae97411__64ae582c-747c-4c77-8629-812abcbef186",
+          "name": "Onboarding",
+          "screenCount": 25,
+          "capturedAt": "2024-08-15T09:00:15.483+00:00"
+        },
+        {
+          "flowId": "9591f534-b2b8-40aa-a91a-fdbe183d0a5f__efdb5b1e-be6d-4321-ae35-b4df6801a3eb__cbaf58a9-fd84-4afe-b214-e65b24484013",
+          "name": "Onboarding",
+          "screenCount": 18,
+          "capturedAt": "2026-05-20T10:00:39.354Z"
+        },
+        {
+          "flowId": "9591f534-b2b8-40aa-a91a-fdbe183d0a5f__a0eebab9-7ade-42e6-bd4b-0ce11ae97411__3528703d-a543-414c-8f6e-ccf2442bff2f",
+          "name": "Creating a new issue",
+          "screenCount": 10,
+          "capturedAt": "2024-08-15T09:00:15.483+00:00"
+        },
+        {
+          "flowId": "9591f534-b2b8-40aa-a91a-fdbe183d0a5f__efdb5b1e-be6d-4321-ae35-b4df6801a3eb__92790750-e63d-4355-a401-f1d5236bf981",
+          "name": "Projects",
+          "screenCount": 5,
+          "capturedAt": "2026-05-20T10:00:39.354Z"
+        }
+      ]
+    },
+    {
+      "id": "refcat-auth-query-01",
+      "server": "refcat",
+      "tool": "search_screens",
+      "arguments": {
+        "query": "Premium SaaS workspace dashboard",
+        "limit": 2,
+        "includeImages": false
+      },
+      "isError": true,
+      "inline_image_count": 0,
+      "error": "Both search sources are unavailable"
+    },
+    {
+      "id": "refcat-auth-query-02",
+      "server": "refcat",
+      "tool": "search_screens",
+      "arguments": {
+        "query": "Freelancer collaboration platform",
+        "limit": 2,
+        "includeImages": false
+      },
+      "isError": true,
+      "inline_image_count": 0,
+      "error": "Both search sources are unavailable"
+    },
+    {
+      "id": "refcat-auth-query-03",
+      "server": "refcat",
+      "tool": "search_screens",
+      "arguments": {
+        "query": "Project management interface",
+        "limit": 2,
+        "includeImages": false
+      },
+      "isError": true,
+      "inline_image_count": 0,
+      "error": "Both search sources are unavailable"
+    },
+    {
+      "id": "refcat-auth-query-04",
+      "server": "refcat",
+      "tool": "search_screens",
+      "arguments": {
+        "query": "Fintech escrow dashboard",
+        "limit": 2,
+        "includeImages": false
+      },
+      "isError": true,
+      "inline_image_count": 0,
+      "error": "Both search sources are unavailable"
+    },
+    {
+      "id": "refcat-auth-query-05",
+      "server": "refcat",
+      "tool": "search_screens",
+      "arguments": {
+        "query": "Agreement review and electronic signature",
+        "limit": 2,
+        "includeImages": false
+      },
+      "isError": true,
+      "inline_image_count": 0,
+      "error": "Both search sources are unavailable"
+    },
+    {
+      "id": "refcat-auth-query-06",
+      "server": "refcat",
+      "tool": "search_screens",
+      "arguments": {
+        "query": "Contribution evidence timeline",
+        "limit": 2,
+        "includeImages": false
+      },
+      "isError": true,
+      "inline_image_count": 0,
+      "error": "Both search sources are unavailable"
+    },
+    {
+      "id": "refcat-auth-query-07",
+      "server": "refcat",
+      "tool": "search_screens",
+      "arguments": {
+        "query": "Dispute resolution interface",
+        "limit": 2,
+        "includeImages": false
+      },
+      "isError": true,
+      "inline_image_count": 0,
+      "error": "Both search sources are unavailable"
+    },
+    {
+      "id": "refcat-auth-query-08",
+      "server": "refcat",
+      "tool": "search_screens",
+      "arguments": {
+        "query": "Payment confirmation and transaction details",
+        "limit": 2,
+        "includeImages": false
+      },
+      "isError": true,
+      "inline_image_count": 0,
+      "error": "Both search sources are unavailable"
+    },
+    {
+      "id": "refcat-auth-screen-onboarding",
+      "server": "refcat",
+      "tool": "get_screen",
+      "arguments": {
+        "screenDocId": "9591f534-b2b8-40aa-a91a-fdbe183d0a5f__a0eebab9-7ade-42e6-bd4b-0ce11ae97411__64ae582c-747c-4c77-8629-812abcbef186__d7c143a2-b7a0-4a3d-abff-f922b0cc34f1",
+        "image": "small",
+        "includeElements": true
+      },
+      "isError": false,
+      "inline_image_count": 1,
+      "metadata": {
+        "appId": "9591f534-b2b8-40aa-a91a-fdbe183d0a5f",
+        "platform": "web",
+        "app": "Linear",
+        "capturedAt": "2024-08-15T09:00:15.483+00:00",
+        "screenDocId": "9591f534-b2b8-40aa-a91a-fdbe183d0a5f__a0eebab9-7ade-42e6-bd4b-0ce11ae97411__64ae582c-747c-4c77-8629-812abcbef186__d7c143a2-b7a0-4a3d-abff-f922b0cc34f1",
+        "flowDocId": "9591f534-b2b8-40aa-a91a-fdbe183d0a5f__a0eebab9-7ade-42e6-bd4b-0ce11ae97411__64ae582c-747c-4c77-8629-812abcbef186",
+        "flow": "Onboarding",
+        "order": 1,
+        "locked": false,
+        "pageType": "Application",
+        "dimensions": {
+          "width": 3024,
+          "height": 1890
+        }
+      },
+      "element_count": 27
+    },
+    {
+      "id": "refcat-auth-screen-projects",
+      "server": "refcat",
+      "tool": "get_screen",
+      "arguments": {
+        "screenDocId": "9591f534-b2b8-40aa-a91a-fdbe183d0a5f__efdb5b1e-be6d-4321-ae35-b4df6801a3eb__92790750-e63d-4355-a401-f1d5236bf981__a0193431-e1b3-44c4-b1a2-1d1f4a017ccc",
+        "image": "small",
+        "includeElements": true
+      },
+      "isError": false,
+      "inline_image_count": 0,
+      "metadata": {
+        "appId": "9591f534-b2b8-40aa-a91a-fdbe183d0a5f",
+        "platform": "web",
+        "app": "Linear",
+        "capturedAt": "2026-05-20T10:00:39.354Z",
+        "screenDocId": "9591f534-b2b8-40aa-a91a-fdbe183d0a5f__efdb5b1e-be6d-4321-ae35-b4df6801a3eb__92790750-e63d-4355-a401-f1d5236bf981__a0193431-e1b3-44c4-b1a2-1d1f4a017ccc",
+        "flowDocId": "9591f534-b2b8-40aa-a91a-fdbe183d0a5f__efdb5b1e-be6d-4321-ae35-b4df6801a3eb__92790750-e63d-4355-a401-f1d5236bf981",
+        "flow": "Projects",
+        "order": 0,
+        "locked": false,
+        "pageType": "Application",
+        "dimensions": {
+          "width": 3024,
+          "height": 1890
+        }
+      },
+      "element_count": 0
+    }
+  ],
+  "validation_totals": {
+    "all_tool_calls": 46,
+    "successful_public_provider_calls": 28,
+    "successful_authenticated_refcat_calls": 7,
+    "refcat_authentication_errors_before_key": 1,
+    "authenticated_refcat_service_errors": 10
+  }
 }

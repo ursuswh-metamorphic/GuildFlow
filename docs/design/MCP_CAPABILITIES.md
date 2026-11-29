@@ -4,11 +4,11 @@ Live inspection: **2026-11-29 ICT**. Tool names are from actual Codex discovery.
 
 | Provider | Codex connection / auth | Tools | Relevant research accepted? |
 |---|---|---:|---|
-| Refcat 1.0.0 | Connected / `notLoggedIn` | 18, unauthenticated catalog | **No**; query rejected for authentication |
+| Refcat 1.0.0 | Connected / `bearerToken` | 18 | **Yes**, app search and unlocked Linear flow/image/OCR; screen/flow search degraded |
 | Inspo hosted-022f809 | Connected / `unsupported` (no auth needed) | 15 | **Yes**, production website captures and extracted design data |
 | MGD Inspiration 1.3 `/core` | Connected / `unsupported` (no auth needed) | 24 | **Yes**, original example screens, code, DESIGN.md and flows |
 
-`unsupported` is Codex's auth-status label for these public connections; calls succeeded. Refcat's `connected` status did not establish catalog access.
+`unsupported` is Codex's auth-status label for the public connections; calls succeeded. Refcat was accepted only after authenticated relevant lookup and image retrieval, not from connection status alone.
 
 ## Refcat
 
@@ -23,13 +23,17 @@ Sources: [setup](https://refcat.app/en/guides/mcp), [agent index](https://refcat
 | Product emails | `search_emails`, `get_email_html` |
 | Projects, read | `list_projects`, `get_project` |
 
-Resource templates: `refcat://screen/{id}`, `refcat://screen/{id}/image`, `refcat://flow/{id}`, `refcat://project/{slug}`. Their contents were not retrieved without authentication.
+Resource templates: `refcat://screen/{id}`, `refcat://screen/{id}/image`, `refcat://flow/{id}`, `refcat://project/{slug}`. Template read operations were not invoked; corresponding app/flow/screen tools were validated after authentication.
 
-The provider documents images, OCR/element boxes, capture dates, screen metadata and ordered product flows. Export/generation/project-write tools require additional permissions/quotas and did not appear in the unauthenticated 18-tool catalog. Public documentation describes 23 tools in its broader permission-dependent surface. No Refcat image, flow, OCR record or DESIGN.md was retrieved during this task.
+**Authenticated validation:** `search_apps(query="Linear", limit=2)` returned real web/iOS records. Web app `9591f534-b2b8-40aa-a91a-fdbe183d0a5f` reported 1,142 screens and 262 flows. `get_app_flows` returned 40 of 262. `get_flow` returned 25 onboarding steps captured 2024-08-15 (zero locked), and five Projects steps captured 2026-05-20 (four locked). `get_screen` on onboarding step 1 returned an unlocked workspace-creation image and 27 OCR elements with normalized bounding boxes. The 800×500 preview was visually inspected. The unlocked Projects entry returned metadata with no inline image and zero elements; its four locked steps were not accessed.
 
-**Free limits, documented rather than tested:** one key, 30 MCP requests/minute, 2,000 returned catalog items per UTC day shared with REST, first two flows per app plus ten weekly trending flows, five monthly exports shared across export types. Screen entitlement still applies. No exports, generation or writes were invoked. A paid upgrade must not be assumed from an inaccessible result.
+**Current outage:** all eight representative `search_screens` queries returned `Both search sources are unavailable`. `list_facets` and `search_flows("payment")` returned `getaddrinfo ENOTFOUND apiv2-meilisearch-tnp1dw-meilisearch-1`. These are service errors after authenticated requests, not zero matches or an authentication failure. App search and direct lookup provide genuine relevant results, so Refcat is operational **with search degraded**.
 
-**GuildFlow use after authentication:** shipped-product agreement/review, transaction confirmation, workspace and onboarding sequences. Inspect capture dates and unlocked full flows. This is the strongest potential source of real in-app journeys among these providers, but current authentication prevents confirming any particular GuildFlow flow's coverage.
+Export/generation/project-write tools require additional permissions/quotas and did not appear in the authenticated 18-tool catalog. Documentation describes 23 tools in a broader permission-dependent surface. No Refcat DESIGN.md/export was requested.
+
+**Free limits:** documentation lists one key, 30 MCP requests/minute, 2,000 returned catalog items per UTC day shared with REST, first two flows per app plus ten weekly trending flows, five monthly shared exports. Actual Projects flow exposed four locked steps of five. The account's exact plan/quota dashboard was not queried. No throttling, exports, generation or writes occurred; no paid upgrade was needed for the validated image.
+
+**GuildFlow use:** shipped-product workspace/onboarding sequences are now verified. During the outage, start with a named app and inspect unlocked flows/screens. Agreement, payment and dispute coverage remains unverified. Inspect capture dates: the validated onboarding image is historical, not a current Linear audit. Do not infer financial patterns from the catalog's noisy intent tags.
 
 ## Inspo
 
@@ -80,4 +84,4 @@ Credit screens as **“UI by Made Good Designs”** with page links. Tool output
 
 ## Design gate implications
 
-Two providers satisfy research operability; Refcat needs authentication plus a successful relevant result. This does **not** select a concept, approve DESIGN.md, complete all flow research or authorize production frontend. The design review gate remains open. Config backups, credentials, image binaries and full third-party HTML/DESIGN.md stayed out of Git; committed evidence contains public IDs/URLs, inventories and summarized outcomes.
+All three providers satisfy research operability, with Refcat's search outage and entitlement limits recorded. This does **not** select a concept, approve DESIGN.md, complete all flow research or authorize production frontend. The design review gate remains open. Config backups, credentials, image binaries and full third-party HTML/DESIGN.md stayed out of Git; committed evidence contains public IDs/URLs, inventories and summarized outcomes.

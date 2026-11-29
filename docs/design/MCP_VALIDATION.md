@@ -6,11 +6,11 @@ Date: **2026-11-29, Asia/Saigon (ICT)**. Starting HEAD: `4bb359a`, branch `found
 
 | Provider | CLI inventory | Codex connection | Tools | Real research call | Operational |
 |---|---|---|---:|---|---|
-| Refcat | Enabled | Connected; `notLoggedIn` | 18 | `search_screens` → `Authentication required`, `isError: true` | **No — user authentication pending** |
+| Refcat | Enabled | Connected; `bearerToken` | 18 | App search, flow lookup and unlocked image/OCR succeeded; screen/flow search errors | **Yes — search degraded** |
 | Inspo | Enabled | Connected, no auth required | 15 | Eight searches plus four detail calls succeeded | **Yes** |
 | Made Good Designs | Enabled | Connected, no auth required | 24 | Eight searches plus eight detail calls succeeded | **Yes** |
 
-**28 successful public-provider tool calls; one Refcat call rejected for authentication.** All three providers were attempted. No fabricated result, paid subscription, public moodboard, financial operation, production UI or design approval is included.
+**All three providers retrieved genuine relevant research through Codex.** Across both phases: **46 tool calls: 35 successes, one pre-key authentication rejection, and ten authenticated Refcat service errors**. Successes comprise 28 Inspo/MGD calls and seven Refcat calls. No fabricated result, paid subscription, public moodboard, financial operation, production UI or design approval is included.
 
 ## Method: actual Codex tool execution
 
@@ -37,7 +37,7 @@ Temporary harness RPC sequence, verified against generated local schemas:
 1. `initialize`: client `guildflow_mcp_validation`, version `1.0`, experimental API enabled; then `initialized` notification.
 2. `thread/start`: `cwd=G:/GuildFlow`, `ephemeral=true`, `approvalPolicy=never`, `sandbox=read-only`.
 3. `mcpServerStatus/list`: context ID, each `serverName`, `detail=full`; inspected tools, connection/auth, resources/templates.
-4. `mcpServer/tool/call`: `threadId`, `server`, `tool`, exact `arguments` recorded in MCP_VALIDATION_DATA.json. Inspected text/metadata and decoded two image blocks already returned by tools.
+4. `mcpServer/tool/call`: `threadId`, `server`, `tool`, exact `arguments` recorded in MCP_VALIDATION_DATA.json. Inspected text/metadata and decoded three image blocks already returned by tools, including Refcat after authentication.
 5. Terminated the temporary app-server. No persistent user chat or application file was created by the validation context.
 
 Harness/plans/raw responses remain in local temporary storage. Committed JSON is a sanitized projection excluding credentials, tokens, authorization URLs, session headers, image bytes and full third-party code. Exact tool names and arguments support rerunning through a newly loaded Codex client.
@@ -57,7 +57,28 @@ Each phrase was sent verbatim to both public providers. Inspo: `query`, `limit=2
 | Dispute resolution interface | `algolia-com`; `amie-so` | **0 results**; no “dispute”/“resolution” match | No relevant dispute interface found. Successful protocol response does not establish coverage. |
 | Payment confirmation and transaction details | `nanorcollection-com`; `bandcamp-com` | Password reset `6d441c01dc4c`; media-delete dialog `ec5d0b7d188a` | Not accepted payment references. MGD lacked “payment”, “transaction”. |
 
-Refcat attempted `search_screens({"query":"Premium SaaS workspace dashboard"})` through Codex. Returned `Authentication required`, `isError: true`, with a bearer challenge. No reference returned; the other seven phrases were not repeated against the same authentication blocker.
+Before a key was supplied, Refcat `search_screens({"query":"Premium SaaS workspace dashboard"})` returned `Authentication required`, `isError: true`. After the user supplied a key, **all eight phrases** were run through Refcat with `limit=2`, `includeImages=false`; every one returned `Both search sources are unavailable`. These are failed searches, not zero-result searches. The successful named-app route below establishes relevant research access despite that outage.
+
+## Authenticated Refcat follow-up
+
+The user supplied a key and explicitly requested `.env` storage. Verified `.env` was absent, untracked and ignored, then wrote it through a hidden input prompt and set the private Windows user environment variable. No key value was displayed or added to Git. Configuration was backed up before enabling `bearer_token_env_var = "REFCAT_API_KEY"`; unrelated settings/original bytes remain preserved.
+
+Executed the same Codex harness with `guildflow-mcp-refcat-auth.json`, `guildflow-mcp-refcat-fallback.json`, `guildflow-mcp-refcat-flow-details.json` and `guildflow-mcp-refcat-screens.json` under the same temporary directory. Each subprocess imported the local user environment variable without printing it. The sanitized JSON contains **17 authenticated Refcat calls: seven successes, ten service errors**, without temporary media URLs.
+
+| Tool / arguments | Actual outcome |
+|---|---|
+| `list_facets({})` | `isError: true`, `getaddrinfo ENOTFOUND apiv2-meilisearch-tnp1dw-meilisearch-1` |
+| Eight representative `search_screens` queries | Each `isError: true`, `Both search sources are unavailable` |
+| `search_apps(query="Linear", limit=2)` | Success: Linear web app `9591f534-b2b8-40aa-a91a-fdbe183d0a5f`, 1,142 screens/262 flows; iOS `a9c8e2d8-2d18-4d27-88be-a89ea6f82028`, 372 screens/94 flows. This is a genuine relevant project-workspace research query. |
+| `get_app(appId="9591f534-b2b8-40aa-a91a-fdbe183d0a5f")` | Success: Linear, web, “The system for product development”; counts match search. |
+| `get_app_flows` with that ID, default limit 40 | Success: 40 entries of 262; onboarding, issue creation, projects, views and other flows. Historical Rhythime ID was revalidated against current returned data. |
+| `search_flows(query="payment", limit=2)` | Same internal-host DNS error as facets; no payment reference accepted. |
+| `get_flow` on returned Onboarding ID ending `64ae582c-747c-4c77-8629-812abcbef186` | 25 steps, `lockedSteps=0`, captured 2024-08-15. Ordered signup/workspace/email/team screens; historical capture, not current product audit. |
+| `get_flow` on returned Projects ID ending `92790750-e63d-4355-a401-f1d5236bf981` | Five steps, `lockedSteps=4`, captured 2026-05-20. Only the entry step was requested; locked steps were not accessed. |
+| `get_screen` on Onboarding step 1, `image=small`, `includeElements=true` | `locked=false`; actual inline image plus 27 OCR elements/normalized boxes. Original dimensions 3024×1890; returned preview 800×500. Visually verified “Create your workspace”, Google/email actions, terms and login link. |
+| `get_screen` on Projects step 0, same options | `locked=false`, metadata only, no inline image and zero elements. No image availability claimed for this entry. |
+
+Full flow/screen IDs are in the sanitized evidence. No Refcat DESIGN.md/export/generation or account writes were requested. App search and direct lookup meet operability; natural-language screen/flow search remains a documented service outage. Account plan/scopes/quota dashboard was not independently enumerated. No further user authentication/payment is required for the working route.
 
 ## Detail retrieval and refinement
 
@@ -84,6 +105,7 @@ Decoded returned MCP image blocks locally and opened with the image viewer:
 
 - Inspo Superlist: 384×512 WebP. Dark mobile hero, white/coral headline, orange CTA, phone preview, cookie overlay. Metadata/autopsy includes other viewport descriptions; heuristic blue palette does not represent the visible primary coral accent. Check actual viewport/image.
 - MGD editorial tracker: 2880×1800 WebP. Warm light surfaces, left rail, project table, phase progress, avatars and right rail for checklist/milestones/capacity/activity. Useful layout; fictional totals must not become GuildFlow metrics.
+- Refcat Linear onboarding: returned 800×500 WebP, original record 3024×1890, captured 2024-08-15. Centered workspace-creation form with a purple Google action, secondary email action and compact terms/login text on a light background. Actual image and 27 OCR elements were retrieved and inspected. No locked image was accessed.
 
 Temporary images were inspected only. No new GuildFlow browser QA, mobile adaptation audit, accessibility certification or user approval is claimed.
 
@@ -94,17 +116,19 @@ Temporary images were inspected only. No new GuildFlow browser QA, mobile adapta
 | Initial sandbox `Set-Location G:/GuildFlow` / `G:/Rhythime` | Access denied; scoped elevated commands accessed authorized directories. No approval-review rejection occurred. |
 | Initial Git status | Dubious ownership on G:; used per-command `git -c safe.directory=G:/GuildFlow`, without global changes. |
 | CLI config preservation | Detected dropped empty `node_repl.args`; restored original bytes plus additions. Parsed and byte-prefix checks passed. |
-| Initial Refcat bearer profile | Startup failed: `REFCAT_API_KEY` absent. URL-only OAuth-ready profile connects/discovers. User-variable presence checked without displaying values: absent. |
+| Initial Refcat bearer profile | Initially failed: `REFCAT_API_KEY` absent. URL-only profile permitted discovery. After the user supplied a key, restored bearer-variable profile and verified authenticated reads. |
 | Python urllib to Refcat | `CERTIFICATE_VERIFY_FAILED: certificate has expired`. Native curl/Schannel and Codex succeeded with normal TLS verification. Client/trust-path-specific evidence, not global outage. TLS verification was never disabled. |
 | Python default-UA fetch of MGD setup webpage | HTTP 403. Official web browsing and Codex MCP endpoint worked; no proxy/bypass installed. |
 | Refcat native HTTP probes | HEAD 401/bearer challenge. POST initialize 200/server 1.0.0/SSE-framed JSON. tools/list 200/18 tools. Unauthenticated search 401, `{"error":"login_required"}`. Public discovery, protected research. |
 | Refcat OAuth | Metadata retrieved; `codex mcp login refcat --no-browser` printed PKCE URL, then failed on noninteractive stdin closure. User sign-in/consent and token exchange not completed. |
+| Authenticated Refcat search backend | Eight screen queries failed with `Both search sources are unavailable`; facets/flow search failed with internal-host DNS error. Official app search → flow → unlocked screen route succeeded, so no unverified package, proxy or transport workaround was installed. |
 | Inspo alternative | Official npm 0.2.0/repository/Node >=18 verified. No fallback execution needed after HTTP success. |
 | MGD full endpoint | Direct tools/list returned 113; only `/core` installed. No boards/OAuth connection. |
 | Preliminary local inspection | Wrong sandbox TEMP and guessed InitializeParams path corrected to actual temp directory and `v1/InitializeParams.json`. Harness-path errors, not provider failures. |
 | Initial documentation write | Windows rejected an oversized shell command with error 206; no document mutation occurred. Retried using file patches. |
+| Authenticated-report staged scan | Windows cp1252 decoding of Git's UTF-8 diff raised UnicodeDecodeError, stopping before commit/push. Set the temporary checker's subprocess decoding explicitly to UTF-8; all checks then passed. No credential value was printed. |
 
-Manual Refcat steps: [MCP_SETUP.md](MCP_SETUP.md#refcat-exact-remaining-user-actions). Complete native OAuth or configure the documented read-only API key locally. No paid subscription is established as necessary for baseline validation. Then query and inspect a relevant unlocked reference before marking Refcat operational.
+Authentication recovery instructions: [MCP_SETUP.md](MCP_SETUP.md#refcat-exact-remaining-user-actions). API-key authentication is complete and a relevant unlocked image was inspected. Reopen the desktop client to inherit the user environment variable. Search recovery depends on Refcat's service; no further login/payment is indicated by the working app/flow/screen route.
 
 ## Repository verification and scope
 
