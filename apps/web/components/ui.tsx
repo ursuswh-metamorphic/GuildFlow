@@ -50,12 +50,16 @@ export function Form({
   children,
   submit = "Save",
   confirmation = false,
+  successMessage = "Saved. Read the updated status before continuing.",
+  disabled = false,
 }: {
   title: string;
   onSubmit: (data: FormData) => Promise<unknown>;
   children: ReactNode;
   submit?: string;
   confirmation?: boolean;
+  successMessage?: string | false;
+  disabled?: boolean;
 }) {
   const [busy, setBusy] = useState(false),
     [error, setError] = useState<unknown>(),
@@ -79,16 +83,14 @@ export function Form({
   return (
     <form onSubmit={save}>
       <h3>{title}</h3>
-      <fieldset disabled={busy}>
+      <fieldset disabled={busy || disabled}>
         {children}
         <button className="primary" type="submit">
           {busy ? "Saving…" : submit}
         </button>
       </fieldset>
       <Feedback error={error} />
-      {done && (
-        <p role="status">Saved. Read the updated status before continuing.</p>
-      )}
+      {done && successMessage && <p role="status">{successMessage}</p>}
     </form>
   );
 }

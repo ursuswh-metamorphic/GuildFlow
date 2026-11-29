@@ -22,13 +22,37 @@ export function provider() {
     throw Error("Install or enable an EIP-1193 wallet to continue.");
   return window.ethereum;
 }
+export async function walletRequest(args: {
+  method: string;
+  params?: unknown[];
+}) {
+  try {
+    return await provider().request(args);
+  } catch (error) {
+    const value = error as { code?: number; message?: string };
+    if (value?.code === 4001)
+      throw Error(
+        "Wallet request rejected. No approval was granted; review before retrying.",
+      );
+    if (value?.code === 4900 || value?.code === 4901)
+      throw Error(
+        "Wallet network is unavailable. Reconnect and check the selected chain.",
+      );
+    if (/insufficient funds/i.test(value?.message || ""))
+      throw Error(
+        "Insufficient balance for this transaction and its network fee.",
+      );
+    throw Error(
+      "Wallet request unavailable. Check your wallet and receipt status before retrying.",
+    );
+  }
+}
 export async function account(chainId?: number) {
-  const p = provider();
-  const accounts = (await p.request({
+  const accounts = (await walletRequest({
     method: "eth_requestAccounts",
   })) as string[];
   const chain = Number(
-    BigInt((await p.request({ method: "eth_chainId" })) as string),
+    BigInt((await walletRequest({ method: "eth_chainId" })) as string),
   );
   if (chainId !== undefined && chain !== chainId)
     throw Error(
@@ -132,6 +156,23 @@ export async function sendTransaction(tx: Schema<"WalletTransaction">) {
   if (from !== tx.expectedFrom)
     throw Error("Select the fixed transaction sender " + tx.expectedFrom);
   if (tx.value !== "0") throw Error("Unexpected native-token transfer.");
+  const request = { from, to: tx.to, data: tx.data, value: "0x0" };
+  const [native, price] = await Promise.all([
+    walletRequest({ method: "eth_getBalance", params: [from, "latest"] }),
+    walletRequest({ method: "eth_gasPrice" }),
+  ]);
+  if (
+    typeof native !== "string" ||
+    typeof price !== "string" ||
+    !/^0x[0-9a-f]+$/i.test(native) ||
+    !/^0x[0-9a-f]+$/i.test(price)
+  )
+    throw Error("Could not verify the current gas balance.");
+  if (BigInt(native) < BigInt(tx.gasEstimate) * BigInt(price))
+    throw Error(
+      "Insufficient native gas balance. Fund this test wallet before requesting approval.",
+    );
+  await walletRequest({ method: "eth_call", params: [request, "latest"] });
   if (
     tx.chainId !== 31337 &&
     !window.confirm(
@@ -139,9 +180,9 @@ export async function sendTransaction(tx: Schema<"WalletTransaction">) {
     )
   )
     throw Error("Broadcast cancelled.");
-  return (await provider().request({
+  return (await walletRequest({
     method: "eth_sendTransaction",
-    params: [{ from, to: tx.to, data: tx.data, value: "0x0" }],
+    params: [request],
   })) as Hex;
 }
 

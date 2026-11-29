@@ -1,5 +1,9 @@
 # Modern Guild frontend verification
 
+Phase 3 supersedes the original authoring limitations: agreements, milestone revisions, revenue allocation, scope changes and parties now use guided forms with optional technical inspection. Private dispute narratives render side by side after canonical hash/scope verification. Wallet transactions include native gas-balance and simulation checks. Approved fonts, colors, artwork and layout are preserved.
+
+Actual Phase 3 QA: 24 authenticated responsive screenshots, zero page exceptions and zero automated axe violations; actual browser/Anvil settlement conserved 2 mock tokens = 1.6 paid + 0.4 refunded. Populated resolver and recovered payment-review checks passed at 1440/768/390 widths. [Current exact commands, failures and limits](PHASE_3_RESULTS.md); [screenshots and accessibility output](../design/production/phase3/). Real MetaMask extension interaction remains pending; explicit wallet-provider failure fixtures are not extension acceptance evidence.
+
 The approved Concept C is implemented in the existing Next.js application. Production UI requests actual API data. The v2 gallery remains the visual reference. Owner approval closes G-DESIGN. P1 Copilot remains deferred.
 
 ## Implemented surfaces
@@ -15,7 +19,7 @@ The approved Concept C is implemented in the existing Next.js application. Produ
 | Resolution | Scoped disputed shares, authorized case exports, reason/decision commitments, bounded award preparation, resolver navigation and separate settlement claim |
 | Settings and GitHub | Session termination, wallet binding management, OAuth identity link, official installation route, explicit repository grant and disconnection |
 
-Advanced party replacement, existing milestone revision, proposal changes and complete-manifest authoring retain structured JSON editors alongside the standard task/milestone and agreement forms. The backend enforces funded immutability and role restrictions. Dispute narratives are available through the authorized package export. Inline side-by-side case narrative reading remains a UX refinement.
+The Phase 3 guided forms cover party management, existing milestone revision, proposal scope changes and complete-manifest creation. The backend still enforces funded immutability and role restrictions. Authorized exports remain available alongside inline private case narratives.
 
 ## Commands and evidence
 

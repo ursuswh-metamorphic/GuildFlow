@@ -239,3 +239,87 @@ body[data-edition="assembly"] .dispatch > .paper {
 .confirmation-summary code {
   display: block;
 }
+
+.wizard-steps {
+  display: flex;
+  gap: 16px;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 12px;
+}
+.wizard-steps [aria-current="step"] {
+  color: var(--accent);
+  font-weight: 700;
+}
+.choice-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 12px 0;
+}
+.choice-row input {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  margin: 0;
+}
+.share-row,
+.party-row,
+.review-term,
+.case-statement {
+  min-width: 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+  padding: 16px 0;
+  margin: 12px 0;
+}
+.share-row legend {
+  padding: 0 8px 0 0;
+  font-weight: 700;
+}
+.allocation-editor code,
+.party-row code,
+.review-term code {
+  overflow-wrap: anywhere;
+  display: block;
+  margin-bottom: 10px;
+}
+.receipt-strip {
+  border-left: 2px solid var(--accent);
+  padding: 8px 12px;
+  font-size: 13px;
+}
+.duration-field {
+  min-width: 0;
+}
+.duration-field small {
+  color: var(--muted);
+}
+.case-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 20px;
+}
+.case-columns > section {
+  min-width: 0;
+}
+.narrative-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.sync-state {
+  padding: 10px 0;
+  border-block: 1px solid var(--border);
+  margin: 12px 0;
+  font-size: 13px;
+}
+@media (max-width: 768px) {
+  .case-columns {
+    grid-template-columns: 1fr;
+  }
+  .wizard-steps {
+    gap: 10px;
+    font-size: 13px;
+  }
+}

@@ -8,21 +8,15 @@ import {
   verifyAgreement,
   verifyEvidenceIntegrity,
 } from "../lib/wallet";
-import {
-  Detail,
-  Dialog,
-  Feedback,
-  Field,
-  Form,
-  Json,
-  Panel,
-  text,
-  json,
-} from "./ui";
+import { Detail, Dialog, Feedback, Field, Form, Json, Panel, text } from "./ui";
 import Art from "./art";
 import { VersionComparison } from "./version-comparison";
-import { MilestoneEditor } from "./milestone-editor";
-import { AgreementEditor } from "./agreement-editor";
+import { MilestoneManager } from "./milestone-manager";
+import { AgreementBuilder } from "./agreement-builder";
+import { ScopeWizard } from "./scope-wizard";
+import { PartyManager } from "./party-manager";
+import { CaseNarratives } from "./case-narratives";
+import { tokenUnits } from "../lib/authoring";
 type S<
   K extends keyof import("../../../packages/shared/api").components["schemas"],
 > = Schema<K>;
@@ -55,6 +49,7 @@ type Resources = {
   settlement: S<"SettlementView">;
   disputes: S<"DisputePage">;
   integrations: Page<S<"GithubConnectionView">>;
+  sync: S<"SyncView">;
 };
 type Transaction = {
   tx: S<"WalletTransaction">;
@@ -159,6 +154,7 @@ export default function Workspace() {
       settlement: "settlement",
       disputes: "disputes",
       integrations: "integrations/github",
+      sync: "sync",
     };
     Object.entries(names).forEach(([key, path]) => {
       api<unknown>("/projects/" + projectId + "/" + path)
@@ -620,9 +616,13 @@ export default function Workspace() {
         {lead && (
           <div>
             <Panel title="Author project">
-              <MilestoneEditor
+              <MilestoneManager
                 project={project!}
-                save={(milestone) => mutate(path("milestones"), { milestone })}
+                drafts={resources.milestones?.items || []}
+                settlement={
+                  errors.settlement ? undefined : resources.settlement
+                }
+                save={(body) => mutate(path("milestones"), body)}
               />
               <Form
                 title="Add a task"
@@ -658,57 +658,19 @@ export default function Workspace() {
                   type="textarea"
                 />
               </Form>
-              <Detail title="Milestone terms editor">
-                <p>
-                  Integer base units, signed deadlines, fixed payees and
-                  fallback basis points. Funded terms are immutable.
-                </p>
-                <Form
-                  title="Save milestone draft"
-                  confirmation
-                  onSubmit={(d) =>
-                    mutate(path("milestones"), {
-                      expectedRevision: Number(text(d, "revision")),
-                      milestone: json<S<"Milestone">>(d, "milestone"),
-                    })
-                  }
-                >
-                  <Field
-                    name="revision"
-                    label="Expected revision (0 for new)"
-                    type="number"
-                    value="0"
-                  />
-                  <Field
-                    name="milestone"
-                    label="Milestone terms JSON"
-                    type="textarea"
-                  />
-                </Form>
-              </Detail>
-              <Detail title="Set fixed project parties">
-                <p>
-                  Use existing verified user IDs and bound wallets. Parties
-                  become fixed when activated.
-                </p>
-                <Form
-                  title="Set parties"
-                  confirmation
-                  onSubmit={(d) =>
-                    mutate(
-                      path("parties"),
-                      { parties: json<S<"PartyInput">[]>(d, "parties") },
-                      "PUT",
-                    )
-                  }
-                >
-                  <Field
-                    name="parties"
-                    label="Parties JSON array"
-                    type="textarea"
-                  />
-                </Form>
-              </Detail>
+              <PartyManager
+                key={projectId + ":" + JSON.stringify(project?.parties)}
+                project={project!}
+                agreements={resources.agreements?.items || []}
+                save={(parties) => mutate(path("parties"), { parties }, "PUT")}
+                invite={(email, role) =>
+                  mutate(`/guilds/${project!.guildId}/invites`, {
+                    email,
+                    role,
+                    projectId,
+                  })
+                }
+              />
             </Panel>
           </div>
         )}
@@ -837,42 +799,17 @@ export default function Workspace() {
           </Panel>
           {lead && (
             <Panel title="Freeze a reviewed candidate">
-              <AgreementEditor
+              <AgreementBuilder
+                key={projectId + ":" + project!.activeVersion}
                 project={project!}
                 agreements={resources.agreements?.items || []}
                 milestones={resources.milestones?.items || []}
+                proposals={resources.proposals?.items || []}
+                settlement={
+                  errors.settlement ? undefined : resources.settlement
+                }
                 save={(body) => mutate(path("agreements/freeze"), body)}
               />
-              <Detail title="Advanced complete-manifest authoring">
-                <p>
-                  Provide the complete manifest. Draft milestones do not
-                  automatically become signed terms.
-                </p>
-                <Form
-                  title="Create signing candidate"
-                  confirmation
-                  onSubmit={(d) =>
-                    mutate(path("agreements/freeze"), {
-                      baseVersion: project!.activeVersion,
-                      manifest: json<S<"AgreementManifest">>(d, "manifest"),
-                      ...(text(d, "proposal")
-                        ? { proposalId: text(d, "proposal") }
-                        : {}),
-                    })
-                  }
-                >
-                  <Field
-                    label="Complete manifest JSON"
-                    name="manifest"
-                    type="textarea"
-                  />
-                  <Field
-                    label="Proposal ID (optional)"
-                    name="proposal"
-                    required={false}
-                  />
-                </Form>
-              </Detail>
             </Panel>
           )}
         </div>
@@ -912,30 +849,24 @@ export default function Workspace() {
             </>
           ))}
           {(contributor || client) && (
-            <Form
-              title="Propose prospective scope"
-              confirmation
-              onSubmit={(d) =>
-                mutate(path("proposals"), {
-                  type: "SCOPE",
-                  baseVersion: project!.activeVersion,
-                  changes: json<S<"ProposalChanges">>(d, "changes"),
-                  rationale: text(d, "rationale"),
-                })
+            <ScopeWizard
+              key={
+                projectId +
+                ":" +
+                project!.activeVersion +
+                ":" +
+                (resources.agreements?.items.find((a) => a.status === "ACTIVE")
+                  ?.manifestHash || "reading")
               }
-            >
-              <Field
-                name="rationale"
-                label="Reason for the change"
-                type="textarea"
-              />
-              <Field
-                name="changes"
-                label="Prospective changes JSON"
-                type="textarea"
-                value='{"milestones":[]}'
-              />
-            </Form>
+              project={project!}
+              active={
+                resources.agreements?.items.find((a) => a.status === "ACTIVE")
+                  ?.manifest
+              }
+              drafts={resources.milestones?.items || []}
+              settlement={errors.settlement ? undefined : resources.settlement}
+              save={(body) => mutate(path("proposals"), body)}
+            />
           )}
         </Panel>
       </div>
@@ -1407,12 +1338,12 @@ export default function Workspace() {
                   <h3>{d.tranche.state}</h3>
                   <code>{d.tranche.payee}</code>
                   <p>{units(d.tranche.amount)} tUSD8</p>
-                  <p>
-                    Reason document{" "}
-                    {d.reasonDocumentMissing
-                      ? "unavailable"
-                      : "available in authorized export"}
-                  </p>
+                  <CaseNarratives
+                    project={project!}
+                    milestoneId={d.milestoneId}
+                    tranche={d.tranche}
+                    actor={party?.walletAddress}
+                  />
                   <div className="line">
                     <span>Paid to contributor</span>
                     <strong>{units(d.tranche.paid)} tUSD8</strong>
@@ -1459,7 +1390,9 @@ export default function Workspace() {
                     .split(",")
                     .map((x) => x.trim())
                     .filter(Boolean),
-                  ...(resolver ? { awardPayeeUnits: text(d, "award") } : {}),
+                  ...(resolver
+                    ? { awardPayeeUnits: tokenUnits(text(d, "award")) }
+                    : {}),
                 };
                 const doc = await mutate<S<"DocumentView">>(
                   path(resolver ? "disputes/decision-draft" : "disputes/draft"),
@@ -1473,7 +1406,16 @@ export default function Workspace() {
                       {resolver ? "resolution" : "dispute"} transaction. No
                       financial action has executed.
                     </p>
-                    <Json value={doc} />
+                    <p className="narrative-text">{body.rationale}</p>
+                    {body.awardPayeeUnits && (
+                      <p>Payee award {units(body.awardPayeeUnits)} tUSD8</p>
+                    )}
+                    <p>
+                      Commitment <code>{doc.hash}</code>
+                    </p>
+                    <Detail title="Technical document inspection">
+                      <Json value={doc} />
+                    </Detail>
                   </>,
                 );
               }}
@@ -1498,12 +1440,7 @@ export default function Workspace() {
                     )),
                 )}
               </Field>
-              {resolver && (
-                <Field
-                  name="award"
-                  label="Payee award (integer token base units)"
-                />
-              )}
+              {resolver && <Field name="award" label="Payee award (tUSD8)" />}
               <Field name="rationale" label="Rationale" type="textarea" />
               <Field
                 name="evidence"
@@ -1908,6 +1845,18 @@ export default function Workspace() {
                 </button>
               </div>
               {roles()}
+              {project && (
+                <div className="sync-state" role="status">
+                  {errors.sync
+                    ? "Chain index unavailable. Financial reads still require independent canonical verification."
+                    : resources.sync
+                      ? `Chain index: ${resources.sync.status} · confirmed through ${resources.sync.confirmedThrough ?? "not indexed"} · reorgs ${resources.sync.reorgCount}`
+                      : "Reading chain synchronization…"}
+                  {resources.sync?.missingManifestVersions.length
+                    ? ` · import missing immutable versions ${resources.sync.missingManifestVersions.join(", ")}`
+                    : ""}
+                </div>
+              )}
               <header className="page-head">
                 <h1>{labels[section]}</h1>
               </header>
@@ -1977,6 +1926,30 @@ export default function Workspace() {
             Contract <code>{transaction.tx.to}</code>
           </p>
           {financialReview()}
+          <p>
+            {(
+              {
+                APPROVE_TOKEN:
+                  "Authorize this escrow to spend exactly the reviewed token budget. This is not funding.",
+                FUND: "Transfer the exact signed budget into immutable contributor tranches.",
+                ANCHOR:
+                  "Record a scoped evidence root. This does not prove authorship or authorize payment.",
+                SUBMIT:
+                  "Pin this evidence root to your share and start the signed review window.",
+                ACCEPT:
+                  "Accept only this contributor’s share and start its challenge window. Payment is a separate claim.",
+                DISPUTE:
+                  "Freeze only the selected share. Other contributors retain their independent claims.",
+                RESOLVE:
+                  "Commit the fixed resolver’s bounded award. A separate claim pays the immutable recipients.",
+                CLAIM:
+                  "Transfer the eligible award and refund to the fixed recipients. A terminal share cannot pay twice.",
+                TIMEOUT:
+                  "Apply the signed deadline rule. Deemed acceptance or fallback resolution may still need a separate claim.",
+              } as Record<string, string>
+            )[transaction.intent?.action || ""] ||
+              "Activate the unanimously signed immutable agreement version. No token transfer occurs."}
+          </p>
           <Detail title="Prepared action details">
             <Json value={transaction.tx.summary} />
           </Detail>

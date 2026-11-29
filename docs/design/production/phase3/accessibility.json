@@ -1,0 +1,98 @@
+[
+  {
+    "screen": "landing-1440",
+    "violations": []
+  },
+  {
+    "screen": "landing-768",
+    "violations": []
+  },
+  {
+    "screen": "landing-390",
+    "violations": []
+  },
+  {
+    "screen": "workspace-1440",
+    "violations": []
+  },
+  {
+    "screen": "project-milestones-1440",
+    "violations": []
+  },
+  {
+    "screen": "agreement-center-1440",
+    "violations": []
+  },
+  {
+    "screen": "evidence-center-1440",
+    "violations": []
+  },
+  {
+    "screen": "escrow-ledger-1440",
+    "violations": []
+  },
+  {
+    "screen": "resolution-file-1440",
+    "violations": []
+  },
+  {
+    "screen": "settings-integrations-1440",
+    "violations": []
+  },
+  {
+    "screen": "workspace-768",
+    "violations": []
+  },
+  {
+    "screen": "project-milestones-768",
+    "violations": []
+  },
+  {
+    "screen": "agreement-center-768",
+    "violations": []
+  },
+  {
+    "screen": "evidence-center-768",
+    "violations": []
+  },
+  {
+    "screen": "escrow-ledger-768",
+    "violations": []
+  },
+  {
+    "screen": "resolution-file-768",
+    "violations": []
+  },
+  {
+    "screen": "settings-integrations-768",
+    "violations": []
+  },
+  {
+    "screen": "workspace-390",
+    "violations": []
+  },
+  {
+    "screen": "project-milestones-390",
+    "violations": []
+  },
+  {
+    "screen": "agreement-center-390",
+    "violations": []
+  },
+  {
+    "screen": "evidence-center-390",
+    "violations": []
+  },
+  {
+    "screen": "escrow-ledger-390",
+    "violations": []
+  },
+  {
+    "screen": "resolution-file-390",
+    "violations": []
+  },
+  {
+    "screen": "settings-integrations-390",
+    "violations": []
+  }
+]

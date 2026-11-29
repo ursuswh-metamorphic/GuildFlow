@@ -103,6 +103,8 @@ const out = path.resolve("docs/design/production");
           value: BigInt(tx.value),
         });
       }
+      if (["eth_getBalance", "eth_gasPrice", "eth_call"].includes(method))
+        return rpc.request({ method, params });
       throw Error("Unsupported test wallet call " + method);
     });
     await page.addInitScript(() => {
