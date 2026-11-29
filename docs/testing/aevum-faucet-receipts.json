@@ -1,0 +1,55 @@
+{
+  "kind": "AEVUM_ACTUAL_FAUCET_RECEIPTS",
+  "checkedAt": "2026-11-29T13:44:17.520798+00:00",
+  "chainId": 44005,
+  "transactions": [
+    {
+      "txHash": "0xadd349ca93fd921181385e0d22296aaee5862265ad54a9070a1adeb27b3c8282",
+      "from": "0x10f844b5ffe23414b052f941778af508d9a1873f",
+      "to": "0xa0de621ab649ec66fe9e27f145fd4c519d52a90c",
+      "valueUnits": "1000000000000000000",
+      "input": "0x",
+      "blockNumber": 4433663,
+      "blockHash": "0x3496664776dd7a57354b154a9e9321fd6b01f0068ecdfeca23e7c1815135a1b7",
+      "confirmations": 339,
+      "logs": [],
+      "explorer": "https://explorer-test.qday.info/tx/0xadd349ca93fd921181385e0d22296aaee5862265ad54a9070a1adeb27b3c8282"
+    },
+    {
+      "txHash": "0x14260f97add8ee624069e7b055113a339f455e71fad831d9caa6a4fe7d68464d",
+      "from": "0x10f844b5ffe23414b052f941778af508d9a1873f",
+      "to": "0x456569838f1d43009a91eba4263147afd7233483",
+      "valueUnits": "0",
+      "input": "0xa9059cbb000000000000000000000000a0de621ab649ec66fe9e27f145fd4c519d52a90c00000000000000000000000000000000000000000000000000000000004c4b40",
+      "blockNumber": 4433663,
+      "blockHash": "0x3496664776dd7a57354b154a9e9321fd6b01f0068ecdfeca23e7c1815135a1b7",
+      "confirmations": 339,
+      "logs": [
+        {
+          "address": "0x456569838f1d43009a91eba4263147afd7233483",
+          "topics": [
+            "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+            "0x00000000000000000000000010f844b5ffe23414b052f941778af508d9a1873f",
+            "0x000000000000000000000000a0de621ab649ec66fe9e27f145fd4c519d52a90c"
+          ],
+          "data": "0x00000000000000000000000000000000000000000000000000000000004c4b40",
+          "blockNumber": "0x43a6ff",
+          "transactionHash": "0x14260f97add8ee624069e7b055113a339f455e71fad831d9caa6a4fe7d68464d",
+          "transactionIndex": "0x1",
+          "blockHash": "0x3496664776dd7a57354b154a9e9321fd6b01f0068ecdfeca23e7c1815135a1b7",
+          "logIndex": "0x0",
+          "removed": false
+        }
+      ],
+      "explorer": "https://explorer-test.qday.info/tx/0x14260f97add8ee624069e7b055113a339f455e71fad831d9caa6a4fe7d68464d"
+    }
+  ],
+  "transactionsSentByVerifier": 0,
+  "verifiedTransfers": {
+    "recipient": "0xa0de621ab649ec66fe9e27f145fd4c519d52a90c",
+    "nativeUnits": "1000000000000000000",
+    "officialToken": "0x456569838f1d43009a91eba4263147afd7233483",
+    "tokenUnits": "5000000",
+    "decimals": 6
+  }
+}

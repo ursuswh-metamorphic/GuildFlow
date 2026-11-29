@@ -1,6 +1,6 @@
 # Aevum contract suite deployment workflow
 
-Status: read-only constructor preflight verified; **no public deployment or transaction has occurred**. The preparation/recording tools cannot sign or broadcast. Actual signing happens in a dedicated user-controlled test wallet after authorization for the deployment.
+Current: owner authorized the bounded testnet run and faucet receipts are verified. See [actual run report](../testing/AEVUM_LIVE_RESULTS.md); public deployment/payment receipts are still pending local unlock. Historical preparation status: read-only constructor preflight verified. The preparation/recording tools cannot sign or broadcast. Actual signing happens in a dedicated user-controlled test wallet after authorization for the deployment.
 
 Official sources rechecked 2026-11-29: [network](https://wiki.qday.info/Knowledge/reference/chains), [tokens](https://wiki.qday.info/Knowledge/reference/tokens), [faucet](https://faucet.qday.info/en). Use chain **44005**, RPC `https://rpc-test.qday.info`, explorer `https://explorer-test.qday.info`, native gas **tQDAY** (18 decimals). Official **tUSD8** is `0x456569838f1d43009A91ebA4263147Afd7233483` (6 decimals). The canonical config is packages/blockchain/chains/aevum.json.
 

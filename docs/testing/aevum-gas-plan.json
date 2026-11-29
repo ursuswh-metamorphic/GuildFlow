@@ -1,0 +1,59 @@
+{
+  "kind": "AEVUM_GAS_ESTIMATE_FROM_COMPLETE_LOCAL_REHEARSAL",
+  "checkedAt": "2026-11-29T14:02:55.329245+00:00",
+  "chainId": 44005,
+  "blockNumber": 4435106,
+  "blockHash": "0xf6b4bad99a1fc2448e68440141c723cf36d8835ef87b628e8782cd2362b5ef78",
+  "currentGasPriceUnits": "1000000000",
+  "publicScenarioTransactions": 25,
+  "basis": "Twice the sum of actual local transaction gas limits, already buffered 20 percent. Estimates, not public receipts.",
+  "groups": {
+    "distribution": {
+      "gasUnits": "375802",
+      "estimatedFeeUnits": "375802000000000"
+    },
+    "deployment": {
+      "gasUnits": "10461254",
+      "estimatedFeeUnits": "10461254000000000"
+    },
+    "scenario": {
+      "gasUnits": "5954812",
+      "estimatedFeeUnits": "5954812000000000"
+    }
+  },
+  "roles": {
+    "deployer": {
+      "gasUnits": "11722676",
+      "estimatedFeeUnits": "11722676000000000"
+    },
+    "client": {
+      "gasUnits": "2208262",
+      "estimatedFeeUnits": "2208262000000000"
+    },
+    "contributor-1-lead": {
+      "gasUnits": "880578",
+      "estimatedFeeUnits": "880578000000000"
+    },
+    "contributor-2": {
+      "gasUnits": "955154",
+      "estimatedFeeUnits": "955154000000000"
+    },
+    "contributor-3": {
+      "gasUnits": "798498",
+      "estimatedFeeUnits": "798498000000000"
+    },
+    "resolver": {
+      "gasUnits": "226700",
+      "estimatedFeeUnits": "226700000000000"
+    }
+  },
+  "estimatedTotalFeeUnits": "16791868000000000",
+  "hardTotalFeeCapUnits": "50000000000000000",
+  "gasPriceCapUnits": "5000000000",
+  "nativeDistributionPerRoleUnits": "20000000000000000",
+  "nativeDistributionTotalUnits": "100000000000000000",
+  "deployerBalanceBeforeUnits": "1000000000000000000",
+  "deployerReservedAfterDistributionUnits": "900000000000000000",
+  "clientTokenTransferUnits": "2000000",
+  "broadcastsByEstimator": 0
+}

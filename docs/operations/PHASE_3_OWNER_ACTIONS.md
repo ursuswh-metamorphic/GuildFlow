@@ -1,6 +1,6 @@
 # Phase 3 live integration — owner actions
 
-No Aevum transaction has been broadcast. Owner explicitly requires a separate authorization before public-chain broadcasts. P1 remains deferred.
+Owner has now authorized testnet-only distribution, deployment and the complete bounded E2E scenario. Faucet funding is verified: Deployer has 1 tQDAY and 5 tUSD8. The new gas plan needs no further faucet claims: 0.02 tQDAY for each other wallet, 2 tUSD8 for Client, deployer reserve 0.9 tQDAY. See [current run and local password instructions](../testing/AEVUM_LIVE_RESULTS.md). Older faucet/zero-balance observations below are historical. P1 remains deferred.
 
 ## Wallet setup
 

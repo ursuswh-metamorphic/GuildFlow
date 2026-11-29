@@ -1,3 +1,7 @@
+# Actual Aevum integration preparation
+
+[Live run evidence](AEVUM_LIVE_RESULTS.md): faucet receipts verified; full local owner-operator rehearsal passed; 14 adversarial operator tests passed. Actual public deployment/payment awaits hidden local keystore unlock. No local receipt is labeled public.
+
 # Latest checkpoint: Phase 3
 
 [Phase 3 actual results and limitations](PHASE_3_RESULTS.md) supersede the older checkpoint below: 166 full-suite Python tests, 63 Node tests and 50 Solidity tests passed; actual local payment/browser flows and 24 authenticated accessibility screenshots passed. Public Aevum deployment and live contributor OAuth-to-evidence acceptance remain incomplete. Read the linked report for final guard regression checks and exact evidence boundaries.

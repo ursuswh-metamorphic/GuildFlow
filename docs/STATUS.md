@@ -1,5 +1,9 @@
 # GuildFlow status — 2026-11-29 ICT
 
+## Actual Aevum run — authorized, awaiting local unlock
+
+Owner authorized testnet-only distribution/deployment/E2E with the six existing keystores. Canonical faucet receipts verify 1 tQDAY and 5 tUSD8 in Deployer. Full local operator rehearsal passed 25 equivalent scenario transactions plus a mock-token fixture; 14 new adversarial operator tests passed. Estimated total gas fee is 0.016791868 tQDAY at the current quote, with an enforced 0.05 fee cap. Plan: distribute 0.02 tQDAY to each other role and 2 tUSD8 to Client; reserve 0.9 tQDAY for Deployer before fees. No public deployment or payout is claimed before actual receipts. [Live run report and exact local password step](testing/AEVUM_LIVE_RESULTS.md).
+
 ## Current checkpoint — Phase 3 live integration and hardening
 
 This checkpoint supersedes historical limitations below. Modern Guild remains approved; P1 is deferred. Phase 3 is **partial**, with no Aevum broadcast or public deployment receipt.
@@ -9,11 +13,11 @@ This checkpoint supersedes historical limitations below. Modern Guild remains ap
 - Full actual local suite: **166 pytest passed**, **63 Node tests passed**, **50 Solidity tests passed**. Actual backend/Anvil payment conservation: 300 mock tokens = 257 paid + 43 refunded, outstanding zero; 38 canonical events indexed. Browser/Anvil flow: 2 mock tokens = 1.6 paid + 0.4 refunded, outstanding zero. These are local test tokens, never Aevum results.
 - Authenticated browser QA captured 24 screens at three widths, zero page exceptions and zero automated axe violations. Populated resolver and transaction-recovery reads also passed. Real MetaMask rejection/network/replacement tests remain pending; wallet fault tests use explicit provider fixtures.
 - Owner-approved private GitHub demo repository and App are live. Installation is restricted to that repository; only Metadata/Pull requests read permissions are granted. Actual PR #1 App readback passed; one authentic encrypted webhook was processed UNMATCHED. Contributor OAuth/repository grant, task binding, live source-verified batch/proof and revocation checks remain pending.
-- Fresh Aevum read-only preflight passed all three constructors with Solidity 0.8.30 / Paris / OZ 5.4.0. Owner completed six encrypted Foundry wallets outside Git. Protected NTFS ACLs and hash-bound public addresses passed; actual Aevum block 4429815 showed all six EOAs with nonce zero and zero tQDAY/tUSD8. Public addresses and exact faucet actions are in owner operations. No password, private key or seed was collected. Faucet funding and later explicit broadcast authorization remain required.
+- Fresh Aevum read-only preflight passed all three constructors with Solidity 0.8.30 / Paris / OZ 5.4.0. Owner completed six encrypted Foundry wallets outside Git. Protected NTFS ACLs and hash-bound public addresses passed; actual Aevum block 4429815 showed all six EOAs with nonce zero and zero tQDAY/tUSD8. Public addresses and exact faucet actions are in owner operations. No password, private key or seed was collected. Faucet receipt and testnet broadcast authorization are now verified above; local keystore unlock is pending.
 
-Exact commands, final guard regression results, failed attempts and evidence boundaries: [Phase 3 results](testing/PHASE_3_RESULTS.md). Unavoidable next actions: [owner setup](operations/PHASE_3_OWNER_ACTIONS.md). No public-chain signing/broadcast is authorized yet.
+Exact commands, final guard regression results, failed attempts and evidence boundaries: [Phase 3 results](testing/PHASE_3_RESULTS.md). Unavoidable next actions: [owner setup](operations/PHASE_3_OWNER_ACTIONS.md). Owner has now authorized the bounded testnet run above.
 
-Unsigned registry preparation succeeded from committed source and stopped at the balance gate: 1,454,289 buffered gas × 1 gwei = 0.001454289 tQDAY, deployer balance zero. This cost covers only AgreementRegistry; later constructors require actual confirmed predecessor manifests. No predicted address is a deployment claim.
+Historical unsigned registry preparation (before the faucet) stopped at the balance gate: 1,454,289 buffered gas × 1 gwei = 0.001454289 tQDAY, deployer balance zero. This cost covers only AgreementRegistry; later constructors require actual confirmed predecessor manifests. No predicted address is a deployment claim.
 
 **Evidence and Protected Settlement slice implemented and locally verified.** Review branch: `foundation/phase-0`; remote: https://github.com/ursuswh-metamorphic/GuildFlow.git. Started from `8a99c169a70e4446922a691f184a1a64f0070b33`. G0 remains partial, G1 awaits actual Aevum payment acceptance, and G-DESIGN is closed after owner approval of Modern Guild. The Modern Guild frontend is integrated with local services; P1 remains deferred.
 

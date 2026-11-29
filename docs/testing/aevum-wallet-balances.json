@@ -1,18 +1,18 @@
 {
   "kind": "AEVUM_PUBLIC_WALLET_BALANCES",
-  "checkedAt": "2026-11-29T12:33:38.749Z",
+  "checkedAt": "2026-11-29T13:43:53.175Z",
   "chainId": 44005,
-  "blockNumber": "4429815",
-  "blockHash": "0x466abea57bd573cfad88d8f2268eeb254465b442e290c937a127ffe06e24d951",
+  "blockNumber": "4433977",
+  "blockHash": "0x52771bdab4552d3a7abb4e2792a60ef574ae239678531c6461533a2c71f1bd73",
   "token": "0x456569838f1d43009a91eba4263147afd7233483",
   "wallets": [
     {
       "role": "deployer",
       "address": "0xa0de621ab649ec66fe9e27f145fd4c519d52a90c",
-      "nativeUnits": "0",
-      "tQDAY": "0",
-      "tokenUnits": "0",
-      "tUSD8": "0",
+      "nativeUnits": "1000000000000000000",
+      "tQDAY": "1",
+      "tokenUnits": "5000000",
+      "tUSD8": "5",
       "nonce": 0
     },
     {
