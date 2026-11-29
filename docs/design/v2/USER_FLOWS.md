@@ -1,0 +1,18 @@
+# Journeys and decision boundaries
+
+| Stage | Ordinary-language interaction | Success, failure and recovery |
+|---|---|---|
+| Discover → onboard | Inspect a sample project, verify email, bind the intended wallet by signing a challenge. | An expired challenge offers a fresh one. Explain the wallet controls the user's identity. |
+| Create guild → project | Lead names the guild, invites contributors and chooses the client, distinct resolver, chain and token. Add milestone scope, acceptance criteria, dates and fixed shares. | Validate distinct parties, positive allocations and totals before freezing the candidate. |
+| Agreement → funding | Each party reviews the same version, exact payees, amounts, review/challenge timers and fallback. Collect all signatures; confirm activation; client funds the selected milestone. | Stale versions require a fresh review. Wrong chain, declined signing and unconfirmed funding leave the next action gated. |
+| Work → evidence | Contributor links a task, collects an authorized PR or uploads a private record, reviews attribution, anchors a batch and submits its root for their share. | Unmatched authors remain recorded. Missing bytes, unconfirmed anchor or failed proof are explicit. Corrections supersede prior records. |
+| Scope change | Lead proposes a prospective change to M2. Contributors compare and cast an advisory vote. Freeze and sign a new candidate only after review. | A majority leaves v1 active. Repeat unanimous signatures including resolver; stale proposals require rebasing. Preserve funded M1 forever. |
+| Submission → client acceptance | Client reads criteria and evidence, confirms exact tranche and its fixed payee. Acceptance starts the signed challenge window. | Client or payee can dispute within the signed interval. Silence can trigger deterministic deemed acceptance; timeout and claim can be separate transactions. |
+| Acceptance → settlement | After the window, anyone can execute a claim. Preview the fixed recipient and amount. Only confirmed state moves outstanding into paid/refunded. | A rejected wallet request makes no transfer. Reconcile a pending receipt before retry. Unsubmitted work after its deadline follows signed refund policy. |
+| Dispute → resolution | Client or affected payee opens one case. Resolver compares both statements, submitted root and supplements. Reviews a bounded payee award and client refund. | Other tranches continue. On resolver timeout, apply the previously signed fallback. Resolution and execution of the fixed payout remain distinct. |
+
+## Walk the shared synthetic scenario
+
+Northline Studio delivers Field Atlas for Arbor Press. The signed, funded first milestone is **4,800.000000 tUSD8**. Mira Vale has submitted the field guide for her 3,000.000000 share. Jules Park's 1,800.000000 share is disputed. Rowan Bell represents the client. Inez Cole is the assigned resolver. An M2 proposal adds an unfunded handoff session. The example uses a 48-hour review, 24-hour challenge and 72-hour resolution window. The dispute fallback is 50% of Jules's share to each fixed recipient.
+
+Start at the workspace, open the active project, compare M2 versions, cast a contributor vote, inspect the PR evidence and switch to client review. Simulate acceptance, advance the fixture clock, review the fixed amount and simulate a claim. Then inspect Jules's dispute as the resolver. Progress is local to the gallery session. Upstream identity, guild creation, signing, funding and timeout recovery are specified above for the future product. The prototype begins with M1 funded and uses role previews at decision points.

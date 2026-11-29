@@ -4,6 +4,13 @@
 
 ## Completed
 
+### Visual exploration sprint v2 — awaiting owner selection
+
+- Completed the [three-direction interactive review](design/v2/DESIGN_REVIEW.md) under `docs/design/v2/` using one synthetic project. Each direction has eight product screens, a moodboard, proposed tokens and a draft DESIGN.md. [Weighted recommendation and tradeoffs](design/v2/CONCEPT_COMPARISON.md).
+- Made 66 new native MCP research calls across Refcat, Inspo and Made Good Designs. Two Refcat flow-list calls returned transport errors. Inspected returned images and selected 27 references with source, ID, observations, adaptation and access limits. [Research evidence](design/v2/RESEARCH_EVIDENCE.md).
+- `node docs/design/v2/qa/check.cjs final` passed after screenshot-driven refinements. Captured 96 screenshots at the requested desktop/tablet/mobile sizes. Final run recorded 27 state recoveries, zero page errors, zero external requests and zero horizontal overflows. Minimum among 189 sampled text contrast ratios was 5.05:1. [Commands, intermediate failures, screenshots and scope](design/v2/VISUAL_QA.md).
+- Design recommendation is Collaborative Studio. G-DESIGN awaits explicit owner selection. The prototype uses local in-memory state, simulated transactions and a synthetic clock. Production frontend, backend, contracts and root DESIGN.md were outside this sprint.
+
 ### Design research MCP setup and validation — 2026-11-29 ICT
 
 - Added the official Refcat, Inspo and Made Good Designs endpoints to private user Codex configuration after local backups. Preserved all original configuration bytes/unrelated parsed settings. At the user's explicit request, stored the supplied Refcat key in ignored, untracked `.env` and the private Windows user environment; no credential or backup is in Git. Found Rhythime's prior MCP evidence in hidden visual worktrees, without reusable connection configuration.

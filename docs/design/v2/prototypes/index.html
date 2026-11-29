@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>GuildFlow · Design review</title>
+    <link rel="stylesheet" href="studio.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="gallery" aria-label="Design comparison">
+      <strong>Design review</strong
+      ><label
+        >Direction
+        <select id="direction">
+          <option value="studio">Collaborative Studio</option>
+          <option value="ledger">Editorial Fintech</option>
+          <option value="assembly">Modern Guild</option>
+        </select></label
+      ><label
+        >Screen
+        <select id="screen"></select></label
+      ><label
+        >State
+        <select id="condition">
+          <option value="ready">Default</option>
+          <option value="loading">Loading</option>
+          <option value="empty">Empty</option>
+          <option value="error">Read error</option>
+        </select></label
+      ><button id="reset">Reset demo</button>
+    </header>
+    <div id="app"></div>
+    <dialog id="sheet" aria-labelledby="sheet-title"></dialog>
+    <div id="notice" class="sr" role="status"></div>
+    <script src="print.js"></script>
+    <script src="workspace.js"></script>
+  </body>
+</html>
