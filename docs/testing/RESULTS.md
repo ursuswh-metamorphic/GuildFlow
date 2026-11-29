@@ -1,6 +1,6 @@
 # Actual Aevum integration preparation
 
-[Live run evidence](AEVUM_LIVE_RESULTS.md): faucet receipts verified; full local owner-operator rehearsal passed; 14 adversarial operator tests passed. Actual public deployment/payment awaits hidden local keystore unlock. No local receipt is labeled public.
+[Live run evidence](AEVUM_LIVE_RESULTS.md): faucet receipts verified; full local owner-operator rehearsal passed; 15 adversarial operator tests passed. Actual public deployment/payment awaits hidden local keystore unlock. No local receipt is labeled public.
 
 # Latest checkpoint: Phase 3
 

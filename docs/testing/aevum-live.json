@@ -1,0 +1,21 @@
+{
+  "kind": "ACTUAL_AEVUM_INTEGRATION",
+  "chainId": 44005,
+  "runId": "1cd15772413e",
+  "startedAt": "2026-11-29T14:07:39.611202+00:00",
+  "status": "BLOCKED",
+  "transactions": {},
+  "steps": {},
+  "sourceCommit": "17abafc830c38213dba5f8796a8a5b674dd5b222",
+  "gasPlan": {
+    "basis": "Full local rehearsal, double buffered gas limits",
+    "gasUnits": "16791868",
+    "gasPriceUnits": "1000000000",
+    "estimatedFeeUnits": "16791868000000000",
+    "feeCapUnits": "50000000000000000",
+    "nativeDistributionUnits": "100000000000000000"
+  },
+  "progress": "Unlock existing deployer locally; password characters stay hidden.",
+  "updatedAt": "2026-11-29T14:07:55.503353+00:00",
+  "failureCode": "EthKeyfileValueError"
+}

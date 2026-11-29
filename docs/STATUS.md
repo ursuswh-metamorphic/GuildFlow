@@ -2,7 +2,7 @@
 
 ## Actual Aevum run — authorized, awaiting local unlock
 
-Owner authorized testnet-only distribution/deployment/E2E with the six existing keystores. Canonical faucet receipts verify 1 tQDAY and 5 tUSD8 in Deployer. Full local operator rehearsal passed 25 equivalent scenario transactions plus a mock-token fixture; 14 new adversarial operator tests passed. Estimated total gas fee is 0.016791868 tQDAY at the current quote, with an enforced 0.05 fee cap. Plan: distribute 0.02 tQDAY to each other role and 2 tUSD8 to Client; reserve 0.9 tQDAY for Deployer before fees. No public deployment or payout is claimed before actual receipts. [Live run report and exact local password step](testing/AEVUM_LIVE_RESULTS.md).
+Owner authorized testnet-only distribution/deployment/E2E with the six existing keystores. Canonical faucet receipts verify 1 tQDAY and 5 tUSD8 in Deployer. Full local operator rehearsal passed 25 equivalent scenario transactions plus a mock-token fixture; 15 new adversarial operator tests passed. Estimated total gas fee is 0.016791868 tQDAY at the current quote, with an enforced 0.05 fee cap. Plan: distribute 0.02 tQDAY to each other role and 2 tUSD8 to Client; reserve 0.9 tQDAY for Deployer before fees. First local deployer unlock failed before any broadcast; safe MAC diagnostics and three local retries are now tested. No public deployment or payout is claimed before actual receipts. [Live run report and exact local password step](testing/AEVUM_LIVE_RESULTS.md).
 
 ## Current checkpoint — Phase 3 live integration and hardening
 

@@ -21,6 +21,7 @@ import httpx
 from eth_abi import decode, encode
 from eth_account import Account
 from eth_hash.auto import keccak
+from eth_keyfile.exceptions import EthKeyfileValueError
 from eth_utils import to_checksum_address
 
 from app.agreements.chain import selector
@@ -36,6 +37,25 @@ ZERO_ADDRESS = "0x" + "00" * 20
 
 class ContractReverted(RuntimeError):
     pass
+
+
+class UnlockMismatch(RuntimeError):
+    pass
+
+
+def unlock_keyfile(path, expected_address, password):
+    try:
+        raw = bytearray(Account.decrypt(path.read_text(), password))
+    except EthKeyfileValueError as error:
+        if str(error) == "MAC mismatch":
+            raise UnlockMismatch("KEYSTORE_PASSWORD_MISMATCH") from None
+        raise RuntimeError("KEYSTORE_FORMAT_UNSUPPORTED") from None
+    try:
+        account = Account.from_key(raw)
+        require(account.address.lower() == expected_address, "KEYSTORE_ADDRESS_MISMATCH")
+        return account
+    finally:
+        raw[:] = b"\0" * len(raw)
 
 
 def require(condition, code):
@@ -339,20 +359,26 @@ class Run:
             }
             vault = Path(os.environ["LOCALAPPDATA"]) / "GuildFlow/keystores/aevum"
             for role in ROLES:
-                self.progress(
-                    "Unlock existing " + role + " locally; password characters stay hidden."
-                )
-                password = getpass.getpass("Encryption password for " + role + ": ")
-                try:
-                    raw = bytearray(Account.decrypt((vault / role).read_text(), password))
-                    account = Account.from_key(raw)
-                    raw[:] = b"\0" * len(raw)
-                    require(
-                        account.address.lower() == self.addresses[role], "KEYSTORE_ADDRESS_MISMATCH"
+                for attempt in range(3):
+                    self.progress(
+                        "Unlock existing " + role + " locally; password characters stay hidden."
                     )
-                    self.accounts[role] = account
-                finally:
-                    del password
+                    password = getpass.getpass("Encryption password for " + role + ": ")
+                    try:
+                        self.accounts[role] = unlock_keyfile(
+                            vault / role, self.addresses[role], password
+                        )
+                        break
+                    except UnlockMismatch:
+                        print(
+                            "That password did not unlock this keystore. File unchanged. "
+                            "Use the original password; check keyboard layout/Caps Lock.",
+                            flush=True,
+                        )
+                        if attempt == 2:
+                            raise RuntimeError("KEYSTORE_PASSWORD_MISMATCH_" + role) from None
+                    finally:
+                        del password
         self.report["wallets"] = self.addresses
         self.report["token"] = self.token
         require(self.call(self.token, "decimals()", outputs=["uint8"])[0] == 6, "TOKEN_DECIMALS")

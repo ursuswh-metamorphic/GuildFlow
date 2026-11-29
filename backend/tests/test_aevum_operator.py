@@ -5,7 +5,7 @@ import json
 import pytest
 from eth_account import Account
 
-from scripts.aevum_operator import RPC, Run, runtime_matches
+from scripts.aevum_operator import RPC, Run, UnlockMismatch, runtime_matches, unlock_keyfile
 from scripts.aevum_scenario import MID, checked_transaction, encoded_action
 
 
@@ -227,3 +227,24 @@ def test_cumulative_fee_cap_and_insufficient_balance_block_broadcast(exhausted, 
     with pytest.raises(RuntimeError, match=expected):
         run.send("test", "deployer", "0x" + "11" * 20)
     assert "eth_sendRawTransaction" not in calls
+
+
+def test_foundry_shaped_v3_without_address_unlocks_and_wrong_password_preserves_file(tmp_path):
+    account = Account.create()  # synthetic unit fixture; never a user/Aevum wallet
+    encrypted = Account.encrypt(
+        account.key, "synthetic-fixture-only", kdf="scrypt", iterations=8192
+    )
+    encrypted.pop("address", None)
+    path = tmp_path / "synthetic-v3"
+    path.write_text(json.dumps(encrypted), encoding="utf-8")
+    original = path.read_bytes()
+    assert encrypted["crypto"]["kdfparams"]["n"] == 8192
+    assert (
+        unlock_keyfile(path, account.address.lower(), "synthetic-fixture-only").address
+        == account.address
+    )
+    with pytest.raises(UnlockMismatch, match="KEYSTORE_PASSWORD_MISMATCH"):
+        unlock_keyfile(path, account.address.lower(), "incorrect-fixture-password")
+    with pytest.raises(RuntimeError, match="KEYSTORE_ADDRESS_MISMATCH"):
+        unlock_keyfile(path, "0x" + "11" * 20, "synthetic-fixture-only")
+    assert path.read_bytes() == original
