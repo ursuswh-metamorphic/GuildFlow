@@ -1,5 +1,5 @@
 # 13 — Aevum Builder Challenge strategy
-Verified public official pages 29/11/2026 (see links). Starter kit contents, registration status of user, actual RPC/faucet access not independently tested; verify before coding/deadline. No other hackathon deployment in v1.
+Verified public official pages 29/11/2026 (see links). Starter kit contents and user registration/submission status remain separate verification items. Actual RPC/faucet receipts, three deployed contracts and complete 2 tUSD8 payment/dispute flow are now verified in testing/AEVUM_LIVE_RESULTS.md; this is no claim of hackathon submission. No other hackathon deployment in v1.
 
 ## Official constraints
 - Free online; solo or team 2–4. Build period 16/11–11/12/2026; submission closes 11/12 08:00 UTC = 15:00 ICT. Demo Day top 5: 15/12 06:00 UTC = 13:00 ICT, 3–5 minute live demo.

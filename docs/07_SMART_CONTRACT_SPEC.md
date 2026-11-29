@@ -1,5 +1,5 @@
 # 07 — Smart contract specification (normative)
-Target Aevum 44005; non-upgradeable Solidity + OpenZeppelin primitives. Pinned Solidity 0.8.30 / Paris / OZ 5.4.0 (ADR 0003). tUSD8 only on testnet; constructor immutable token; 6 decimals verified via RPC. No mainnet, no admin withdrawal, no platform fee, no fee-on-transfer token support. Use custom errors, SafeERC20, ReentrancyGuard, CEI. All amounts uint256 base units. All three contracts below are implemented and locally tested; public deployment remains unverified. Using audited primitives does not constitute an audit of GuildFlow.
+Target Aevum 44005; non-upgradeable Solidity + OpenZeppelin primitives. Pinned Solidity 0.8.30 / Paris / OZ 5.4.0 (ADR 0003). tUSD8 only on testnet; constructor immutable token; 6 decimals verified via RPC. No mainnet, no admin withdrawal, no platform fee, no fee-on-transfer token support. Use custom errors, SafeERC20, ReentrancyGuard, CEI. All amounts uint256 base units. All three contracts below are implemented and locally tested. Actual Aevum deployment, 2 tUSD8 funding/settlement and partial-dispute receipts are verified in testing/AEVUM_LIVE_RESULTS.md; confirmed deployment manifests are under deployments/aevum. Using audited primitives does not constitute an audit of GuildFlow.
 
 ## AgreementRegistry
 ```

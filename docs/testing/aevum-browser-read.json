@@ -1,0 +1,53 @@
+{
+  "status": "PASS",
+  "chainId": 44005,
+  "projectId": "7ef0a3c1-6cb9-4920-b920-f957b51b782f",
+  "actualPublicState": true,
+  "screenshots": [
+    {
+      "role": "client",
+      "width": 1440,
+      "screenshot": "docs/design/production/aevum-client-1440.png",
+      "axeViolations": 0,
+      "horizontalOverflow": false
+    },
+    {
+      "role": "client",
+      "width": 768,
+      "screenshot": "docs/design/production/aevum-client-768.png",
+      "axeViolations": 0,
+      "horizontalOverflow": false
+    },
+    {
+      "role": "client",
+      "width": 390,
+      "screenshot": "docs/design/production/aevum-client-390.png",
+      "axeViolations": 0,
+      "horizontalOverflow": false
+    },
+    {
+      "role": "resolver",
+      "width": 1440,
+      "screenshot": "docs/design/production/aevum-resolver-1440.png",
+      "axeViolations": 0,
+      "horizontalOverflow": false
+    },
+    {
+      "role": "resolver",
+      "width": 768,
+      "screenshot": "docs/design/production/aevum-resolver-768.png",
+      "axeViolations": 0,
+      "horizontalOverflow": false
+    },
+    {
+      "role": "resolver",
+      "width": 390,
+      "screenshot": "docs/design/production/aevum-resolver-390.png",
+      "axeViolations": 0,
+      "horizontalOverflow": false
+    }
+  ],
+  "pageErrors": 0,
+  "transactionsSent": 0,
+  "limitation": "Real authenticated read-only browser state; no MetaMask extension signing/rejection tested."
+}

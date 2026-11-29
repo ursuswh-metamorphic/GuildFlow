@@ -1,0 +1,50 @@
+{
+  "id": "5cbf8f09-5607-49b9-9cbf-586424867094",
+  "projectId": "0xa010c0ec690b94febf22a92e7ef2f49819a9383e71fee247f37833fdd6dbe105",
+  "milestoneId": "0x0101010101010101010101010101010101010101010101010101010101010101",
+  "contributor": "0x2cfa0c5219c3130e2b3e01b25cc89e13d8df057e",
+  "root": "0x82baccec8cbcbf281060dd11190fda9c241deeb2547f5e62a105058544fba915",
+  "status": "CONFIRMED",
+  "chainId": 44005,
+  "registry": "0xd8785373b0176ba990e19f8b4e0e3d29e5b9a5a8",
+  "registryCodeHash": "0x9eadbbc30870b774efc89c47ad922811f8e90ebf9ec582247ef1bd0be42c3d41",
+  "txHash": "0x2f5d97218a4afd09352b532ba1b3162aebbd6c33ca9eb9458efa6f2501eb2534",
+  "blockNumber": 4435897,
+  "blockHash": "0x9f24bad6dc361f56a5f3d88219110b82dffdac9011b9d43e8418cc5169cafb0d",
+  "records": [
+    {
+      "id": "0xea57e30adf391566e8e5b5bc8961d658b68a70ad1a7fb16a22cc8e58f784e905",
+      "record": {
+        "schemaVersion": "1",
+        "evidenceId": "0xea57e30adf391566e8e5b5bc8961d658b68a70ad1a7fb16a22cc8e58f784e905",
+        "projectId": "0xa010c0ec690b94febf22a92e7ef2f49819a9383e71fee247f37833fdd6dbe105",
+        "milestoneId": "0x0101010101010101010101010101010101010101010101010101010101010101",
+        "taskId": "15b1ba86-4b8e-44cb-9a7e-39616e7d704c",
+        "contributor": "0x2cfa0c5219c3130e2b3e01b25cc89e13d8df057e",
+        "sourceType": "UPLOAD",
+        "sourceId": "upload:58a8345218020701179e4245b77bcb6581f790de44b02ce5dba2624543bc2357",
+        "sourceRevision": "1",
+        "sourceActorId": null,
+        "observedAt": "1795961775",
+        "verificationLevel": "RECORDED",
+        "contentHash": "0x874e9a12912800fc7a704c00d38551add866b6dff469755dec462a1462ba535a",
+        "supersedes": null,
+        "summary": "Synthetic testnet integration evidence."
+      },
+      "canonicalRecord": "{\"contentHash\":\"0x874e9a12912800fc7a704c00d38551add866b6dff469755dec462a1462ba535a\",\"contributor\":\"0x2cfa0c5219c3130e2b3e01b25cc89e13d8df057e\",\"evidenceId\":\"0xea57e30adf391566e8e5b5bc8961d658b68a70ad1a7fb16a22cc8e58f784e905\",\"milestoneId\":\"0x0101010101010101010101010101010101010101010101010101010101010101\",\"observedAt\":\"1795961775\",\"projectId\":\"0xa010c0ec690b94febf22a92e7ef2f49819a9383e71fee247f37833fdd6dbe105\",\"schemaVersion\":\"1\",\"sourceActorId\":null,\"sourceId\":\"upload:58a8345218020701179e4245b77bcb6581f790de44b02ce5dba2624543bc2357\",\"sourceRevision\":\"1\",\"sourceType\":\"UPLOAD\",\"summary\":\"Synthetic testnet integration evidence.\",\"supersedes\":null,\"taskId\":\"15b1ba86-4b8e-44cb-9a7e-39616e7d704c\",\"verificationLevel\":\"RECORDED\"}",
+      "recordHash": "0x6541bcf6e17e1a0b420c69120b32091a91f22a3619effef42fc1837e08ac899f",
+      "contentHash": "0x874e9a12912800fc7a704c00d38551add866b6dff469755dec462a1462ba535a",
+      "source": {
+        "mediaType": "text/plain",
+        "taskTitle": "Synthetic Aevum report",
+        "claimLimit": "User-supplied bytes, not source verified.",
+        "requestHash": "0xcd726c0f3851110cf7c6f91db8ac87eb468f6a8a9b7d852fcd1832a5bfc6d753",
+        "taskRevision": 1,
+        "taskAcceptanceCriteria": "Recorded upload; no authorship verification."
+      },
+      "acceptance": "ON_CHAIN_SUBMISSION_FACT_SEPARATE",
+      "leaf": "0x82baccec8cbcbf281060dd11190fda9c241deeb2547f5e62a105058544fba915",
+      "proof": []
+    }
+  ]
+}

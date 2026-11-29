@@ -1,0 +1,20 @@
+{
+  "kind": "CONFIRMED_AEVUM_COMPONENT",
+  "contract": "AgreementRegistry",
+  "chainId": 44005,
+  "address": "0x516d806ef09673c69ad2835a03ff4ef52d8a3735",
+  "codeHash": "0x23b31b22c399e77e67a5830c670668a74c8e3d99593ee5bafe23f612ee8fa8b6",
+  "deploymentTx": "0xd70ef083d07aa24b6a9c1a53be4fb7d4f6d9ad9bb900006dce0bea946a7228f8",
+  "deploymentBlock": "4435737",
+  "blockHash": "0xb1dc42cf6be982b8e7359223a2efd8243e53e1f5cec1040fb52f5380eb46c7e5",
+  "sourceCommit": "17abafc830c38213dba5f8796a8a5b674dd5b222",
+  "compiler": "0.8.30",
+  "evmTarget": "paris",
+  "openZeppelin": "5.4.0",
+  "abiVersion": "AgreementRegistry-v1",
+  "abiHash": "0x89f17411c3f9d08e982c13aa80e025f7be4019f24df3273219cfd4c21b8480a3",
+  "constructorArgs": [],
+  "token": "0x456569838f1d43009a91eba4263147afd7233483",
+  "explorer": "https://explorer-test.qday.info/tx/0xd70ef083d07aa24b6a9c1a53be4fb7d4f6d9ad9bb900006dce0bea946a7228f8",
+  "note": "Actual confirmed deployment receipt only; no funding, acceptance, payout or dispute acceptance is established by deployment."
+}

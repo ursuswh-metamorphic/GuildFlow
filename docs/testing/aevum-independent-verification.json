@@ -1,0 +1,290 @@
+{
+  "kind": "INDEPENDENT_AEVUM_PUBLIC_READBACK",
+  "status": "PASS",
+  "checkedAt": "2026-11-29T14:20:03.852Z",
+  "chainId": 44005,
+  "snapshotBlock": "4436117",
+  "snapshotHash": "0xcc377e2dab984e1b09ebb3b4f6a691a1b32c83ae5f3b042ead4fb1aeae80ea34",
+  "contracts": {
+    "AgreementRegistry": "0x516d806EF09673c69AD2835a03FF4Ef52d8A3735",
+    "EvidenceRegistry": "0xD8785373B0176BA990e19F8B4E0e3d29E5B9a5A8",
+    "MilestoneEscrow": "0x63A2aDC3Eda77D00e7839adFc5af8B52760FFB01"
+  },
+  "wallets": {
+    "deployer": {
+      "address": "0xa0de621ab649ec66fe9e27f145fd4c519d52a90c",
+      "nativeUnits": "895095301000000000",
+      "tokenUnits": "3000000"
+    },
+    "client": {
+      "address": "0xa010c0ec690b94febf22a92e7ef2f49819a9383e",
+      "nativeUnits": "19087473000000000",
+      "tokenUnits": "400000"
+    },
+    "contributor-1-lead": {
+      "address": "0x0f12709ae4bb04d12ff4a40d8832ccefac5a3ff9",
+      "nativeUnits": "19629037000000000",
+      "tokenUnits": "800000"
+    },
+    "contributor-2": {
+      "address": "0xe59264f89ac10fa40e5e3e0aaf09e876014a6562",
+      "nativeUnits": "19606852000000000",
+      "tokenUnits": "300000"
+    },
+    "contributor-3": {
+      "address": "0x2cfa0c5219c3130e2b3e01b25cc89e13d8df057e",
+      "nativeUnits": "19663237000000000",
+      "tokenUnits": "500000"
+    },
+    "resolver": {
+      "address": "0x9bf1b664091cbcce6932f5898c716edcfcd910c2",
+      "nativeUnits": "19910515000000000",
+      "tokenUnits": "0"
+    }
+  },
+  "fundedUnits": "2000000",
+  "paidUnits": "1600000",
+  "refundedUnits": "400000",
+  "outstandingUnits": "0",
+  "escrowBalanceUnits": "0",
+  "clientAllowanceUnits": "0",
+  "nativeFeesUnits": "7007585000000000",
+  "totalNativeBalanceUnits": "992992415000000000",
+  "totalTokenBalanceUnits": "5000000",
+  "proofs": {
+    "contributor-1-lead": {
+      "integrityValid": true,
+      "records": 1,
+      "qualityOrAuthorshipProven": false,
+      "anchorConfirmed": true,
+      "chainId": 44005,
+      "registry": "0xd8785373b0176ba990e19f8b4e0e3d29e5b9a5a8",
+      "txHash": "0xddef159bdf5f74c60c124512f3b4a4d77fca3969412b211199dcb554ddfd45f3",
+      "sourceVerification": "Committed provenance claim; GitHub access was not independently reauthenticated."
+    },
+    "contributor-2": {
+      "integrityValid": true,
+      "records": 1,
+      "qualityOrAuthorshipProven": false,
+      "anchorConfirmed": true,
+      "chainId": 44005,
+      "registry": "0xd8785373b0176ba990e19f8b4e0e3d29e5b9a5a8",
+      "txHash": "0xf929c229c2dd4375fd87a4c09c7e67abc9711f928797bd97f811f804181c94c4",
+      "sourceVerification": "Committed provenance claim; GitHub access was not independently reauthenticated."
+    },
+    "contributor-3": {
+      "integrityValid": true,
+      "records": 1,
+      "qualityOrAuthorshipProven": false,
+      "anchorConfirmed": true,
+      "chainId": 44005,
+      "registry": "0xd8785373b0176ba990e19f8b4e0e3d29e5b9a5a8",
+      "txHash": "0x2f5d97218a4afd09352b532ba1b3162aebbd6c33ca9eb9458efa6f2501eb2534",
+      "sourceVerification": "Committed provenance claim; GitHub access was not independently reauthenticated."
+    }
+  },
+  "transactions": [
+    {
+      "action": "GAS_client",
+      "txHash": "0x94f50bac77d6cac1bbb2e1133f6e1c79e5a15d1bcd7ff6b3fddbe6901a180a2d",
+      "blockNumber": "4435717",
+      "gasUsed": "21000",
+      "feeUnits": "21000000000000",
+      "explorer": "https://explorer-test.qday.info/tx/0x94f50bac77d6cac1bbb2e1133f6e1c79e5a15d1bcd7ff6b3fddbe6901a180a2d"
+    },
+    {
+      "action": "GAS_contributor-1-lead",
+      "txHash": "0x5099179109c93f56cb30fb76a2177c7fae82b09c4769bdc1daa055b0fee09c87",
+      "blockNumber": "4435720",
+      "gasUsed": "21000",
+      "feeUnits": "21000000000000",
+      "explorer": "https://explorer-test.qday.info/tx/0x5099179109c93f56cb30fb76a2177c7fae82b09c4769bdc1daa055b0fee09c87"
+    },
+    {
+      "action": "GAS_contributor-2",
+      "txHash": "0xfa340990e66f2e8e7a60aacc78a10beee3e7dd656711f9cfb29f9f6b9699758b",
+      "blockNumber": "4435724",
+      "gasUsed": "21000",
+      "feeUnits": "21000000000000",
+      "explorer": "https://explorer-test.qday.info/tx/0xfa340990e66f2e8e7a60aacc78a10beee3e7dd656711f9cfb29f9f6b9699758b"
+    },
+    {
+      "action": "GAS_contributor-3",
+      "txHash": "0xd07cba1ae745a178402e3e04f3d0743b3ad344d49db4752f0a29440a7bec3a4c",
+      "blockNumber": "4435728",
+      "gasUsed": "21000",
+      "feeUnits": "21000000000000",
+      "explorer": "https://explorer-test.qday.info/tx/0xd07cba1ae745a178402e3e04f3d0743b3ad344d49db4752f0a29440a7bec3a4c"
+    },
+    {
+      "action": "GAS_resolver",
+      "txHash": "0x21c6b12bc870464544c1b3a940811eb951b7d206a13f2af706e70fa153a60e6e",
+      "blockNumber": "4435731",
+      "gasUsed": "21000",
+      "feeUnits": "21000000000000",
+      "explorer": "https://explorer-test.qday.info/tx/0x21c6b12bc870464544c1b3a940811eb951b7d206a13f2af706e70fa153a60e6e"
+    },
+    {
+      "action": "TOKEN_TO_CLIENT",
+      "txHash": "0x7b5d8be6a58e6aab23c161401e608ad836299803edb174b7b7b242f6bf6e65cc",
+      "blockNumber": "4435734",
+      "gasUsed": "62383",
+      "feeUnits": "62383000000000",
+      "explorer": "https://explorer-test.qday.info/tx/0x7b5d8be6a58e6aab23c161401e608ad836299803edb174b7b7b242f6bf6e65cc"
+    },
+    {
+      "action": "DEPLOY_AgreementRegistry",
+      "txHash": "0xd70ef083d07aa24b6a9c1a53be4fb7d4f6d9ad9bb900006dce0bea946a7228f8",
+      "blockNumber": "4435737",
+      "gasUsed": "1211907",
+      "feeUnits": "1211907000000000",
+      "explorer": "https://explorer-test.qday.info/tx/0xd70ef083d07aa24b6a9c1a53be4fb7d4f6d9ad9bb900006dce0bea946a7228f8"
+    },
+    {
+      "action": "DEPLOY_EvidenceRegistry",
+      "txHash": "0xe84ac5dc9fcfc6f593c6b83a8e933ceacd6c82e7948fb6308915edbf6d0a87c2",
+      "blockNumber": "4435741",
+      "gasUsed": "371188",
+      "feeUnits": "371188000000000",
+      "explorer": "https://explorer-test.qday.info/tx/0xe84ac5dc9fcfc6f593c6b83a8e933ceacd6c82e7948fb6308915edbf6d0a87c2"
+    },
+    {
+      "action": "DEPLOY_MilestoneEscrow",
+      "txHash": "0x11f292db841440652f56ffbb6605ac90751ca86a3cbd687df8c0918ce453fd95",
+      "blockNumber": "4435746",
+      "gasUsed": "2785225",
+      "feeUnits": "2785225000000000",
+      "explorer": "https://explorer-test.qday.info/tx/0x11f292db841440652f56ffbb6605ac90751ca86a3cbd687df8c0918ce453fd95"
+    },
+    {
+      "action": "ACTIVATE",
+      "txHash": "0x20e32391f1341e77ed6d893469bd238eee9c4c11465aab2c84ff8cd908e17176",
+      "blockNumber": "4435814",
+      "gasUsed": "368996",
+      "feeUnits": "368996000000000",
+      "explorer": "https://explorer-test.qday.info/tx/0x20e32391f1341e77ed6d893469bd238eee9c4c11465aab2c84ff8cd908e17176"
+    },
+    {
+      "action": "APPROVE",
+      "txHash": "0x005cd801d7774e964b57edcf12dcca66fa3546654c4b0d3f861c6264723fb7c8",
+      "blockNumber": "4435823",
+      "gasUsed": "55568",
+      "feeUnits": "55568000000000",
+      "explorer": "https://explorer-test.qday.info/tx/0x005cd801d7774e964b57edcf12dcca66fa3546654c4b0d3f861c6264723fb7c8"
+    },
+    {
+      "action": "FUND",
+      "txHash": "0x5c27478d97698a428f5a6cd1d32cd978f2220bfe26e70d4ba02b8b2658a3a38a",
+      "blockNumber": "4435829",
+      "gasUsed": "635164",
+      "feeUnits": "635164000000000",
+      "explorer": "https://explorer-test.qday.info/tx/0x5c27478d97698a428f5a6cd1d32cd978f2220bfe26e70d4ba02b8b2658a3a38a"
+    },
+    {
+      "action": "ANCHOR_contributor-1-lead",
+      "txHash": "0xddef159bdf5f74c60c124512f3b4a4d77fca3969412b211199dcb554ddfd45f3",
+      "blockNumber": "4435841",
+      "gasUsed": "79298",
+      "feeUnits": "79298000000000",
+      "explorer": "https://explorer-test.qday.info/tx/0xddef159bdf5f74c60c124512f3b4a4d77fca3969412b211199dcb554ddfd45f3"
+    },
+    {
+      "action": "SUBMIT_contributor-1-lead",
+      "txHash": "0x4f6290cf5d77c305d8833020f4213208d0f85314b3a41c6b6c1d4b06171b3248",
+      "blockNumber": "4435847",
+      "gasUsed": "89990",
+      "feeUnits": "89990000000000",
+      "explorer": "https://explorer-test.qday.info/tx/0x4f6290cf5d77c305d8833020f4213208d0f85314b3a41c6b6c1d4b06171b3248"
+    },
+    {
+      "action": "ANCHOR_contributor-2",
+      "txHash": "0xf929c229c2dd4375fd87a4c09c7e67abc9711f928797bd97f811f804181c94c4",
+      "blockNumber": "4435857",
+      "gasUsed": "79298",
+      "feeUnits": "79298000000000",
+      "explorer": "https://explorer-test.qday.info/tx/0xf929c229c2dd4375fd87a4c09c7e67abc9711f928797bd97f811f804181c94c4"
+    },
+    {
+      "action": "SUBMIT_contributor-2",
+      "txHash": "0xd86d427a35abb756e3fafd2510fa213eae6c9bd40fd0fd5f1fec682bb330168a",
+      "blockNumber": "4435875",
+      "gasUsed": "89990",
+      "feeUnits": "89990000000000",
+      "explorer": "https://explorer-test.qday.info/tx/0xd86d427a35abb756e3fafd2510fa213eae6c9bd40fd0fd5f1fec682bb330168a"
+    },
+    {
+      "action": "ANCHOR_contributor-3",
+      "txHash": "0x2f5d97218a4afd09352b532ba1b3162aebbd6c33ca9eb9458efa6f2501eb2534",
+      "blockNumber": "4435897",
+      "gasUsed": "79298",
+      "feeUnits": "79298000000000",
+      "explorer": "https://explorer-test.qday.info/tx/0x2f5d97218a4afd09352b532ba1b3162aebbd6c33ca9eb9458efa6f2501eb2534"
+    },
+    {
+      "action": "SUBMIT_contributor-3",
+      "txHash": "0xbc89f2b11bdfec55674e342e2495aae512a078685478890c3ddd1a2acd47df79",
+      "blockNumber": "4435904",
+      "gasUsed": "89990",
+      "feeUnits": "89990000000000",
+      "explorer": "https://explorer-test.qday.info/tx/0xbc89f2b11bdfec55674e342e2495aae512a078685478890c3ddd1a2acd47df79"
+    },
+    {
+      "action": "ACCEPT_contributor-1-lead",
+      "txHash": "0xc8e127da981ddb3a4cd065127ece7a0c4945916906d4efbff274b5be60a3971d",
+      "blockNumber": "4435921",
+      "gasUsed": "66242",
+      "feeUnits": "66242000000000",
+      "explorer": "https://explorer-test.qday.info/tx/0xc8e127da981ddb3a4cd065127ece7a0c4945916906d4efbff274b5be60a3971d"
+    },
+    {
+      "action": "ACCEPT_contributor-3",
+      "txHash": "0x631151d69c9fb8af916538587861697233d1627df17431d7a1e8b3b0b3cd542d",
+      "blockNumber": "4435926",
+      "gasUsed": "66242",
+      "feeUnits": "66242000000000",
+      "explorer": "https://explorer-test.qday.info/tx/0x631151d69c9fb8af916538587861697233d1627df17431d7a1e8b3b0b3cd542d"
+    },
+    {
+      "action": "DISPUTE",
+      "txHash": "0x53ab187f32b5fadc78d6b8184c7d69e6e7ea371c03da6d3dd7471a7374376544",
+      "blockNumber": "4435932",
+      "gasUsed": "89311",
+      "feeUnits": "89311000000000",
+      "explorer": "https://explorer-test.qday.info/tx/0x53ab187f32b5fadc78d6b8184c7d69e6e7ea371c03da6d3dd7471a7374376544"
+    },
+    {
+      "action": "CLAIM_contributor-1-lead",
+      "txHash": "0xc5967fab083350f0be36c0198555975f2bac20b4601d1eac59b1ef5c03c71152",
+      "blockNumber": "4435994",
+      "gasUsed": "201675",
+      "feeUnits": "201675000000000",
+      "explorer": "https://explorer-test.qday.info/tx/0xc5967fab083350f0be36c0198555975f2bac20b4601d1eac59b1ef5c03c71152"
+    },
+    {
+      "action": "CLAIM_contributor-3",
+      "txHash": "0xdad7d98de8a103f707f9aba71bf80f449fa5bcf66a393180d40496c51d931bcd",
+      "blockNumber": "4436002",
+      "gasUsed": "167475",
+      "feeUnits": "167475000000000",
+      "explorer": "https://explorer-test.qday.info/tx/0xdad7d98de8a103f707f9aba71bf80f449fa5bcf66a393180d40496c51d931bcd"
+    },
+    {
+      "action": "RESOLVE",
+      "txHash": "0xf2f7b61e0cd9731413ccff9ac9f2c37770996b95ef00b9b51ae3a8e326f5085e",
+      "blockNumber": "4436027",
+      "gasUsed": "89485",
+      "feeUnits": "89485000000000",
+      "explorer": "https://explorer-test.qday.info/tx/0xf2f7b61e0cd9731413ccff9ac9f2c37770996b95ef00b9b51ae3a8e326f5085e"
+    },
+    {
+      "action": "CLAIM_contributor-2",
+      "txHash": "0x6790d4650333cd7f0c8ac997ed490adcc7e95e8d78ab9bb04f56b90de1b04c6c",
+      "blockNumber": "4436047",
+      "gasUsed": "223860",
+      "feeUnits": "223860000000000",
+      "explorer": "https://explorer-test.qday.info/tx/0x6790d4650333cd7f0c8ac997ed490adcc7e95e8d78ab9bb04f56b90de1b04c6c"
+    }
+  ],
+  "transactionsSent": 0,
+  "note": "Actual canonical public receipts and pinned balance readback. Two confirmations are not a finality guarantee. Synthetic RECORDED uploads do not prove authorship or GitHub provenance."
+}

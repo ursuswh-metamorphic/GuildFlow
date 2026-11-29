@@ -1,14 +1,14 @@
 # Aevum contract suite deployment workflow
 
-Current: owner authorized the bounded testnet run and faucet receipts are verified. See [actual run report](../testing/AEVUM_LIVE_RESULTS.md); public deployment/payment receipts are still pending local unlock. Historical preparation status: read-only constructor preflight verified. The preparation/recording tools cannot sign or broadcast. Actual signing happens in a dedicated user-controlled test wallet after authorization for the deployment.
+Current: actual Aevum deployment and complete payment/dispute smoke **PASS**, with 25 public receipts and independent conservation readback. See [actual run report](../testing/AEVUM_LIVE_RESULTS.md) and deployments/aevum confirmed manifests. The completed operator journal is idempotent: rerunning it requests no unlock or new transaction. The preparation/recording tools cannot sign or broadcast. Actual signing happens in a dedicated user-controlled test wallet after authorization for the deployment.
 
 Official sources rechecked 2026-11-29: [network](https://wiki.qday.info/Knowledge/reference/chains), [tokens](https://wiki.qday.info/Knowledge/reference/tokens), [faucet](https://faucet.qday.info/en). Use chain **44005**, RPC `https://rpc-test.qday.info`, explorer `https://explorer-test.qday.info`, native gas **tQDAY** (18 decimals). Official **tUSD8** is `0x456569838f1d43009A91ebA4263147Afd7233483` (6 decimals). The canonical config is packages/blockchain/chains/aevum.json.
 
 ## Wallet and faucet requirements
 
 - A dedicated testnet EOA deployer under the owner's control. Only its **public address** is needed to prepare and estimate the transaction. Never put a private key, seed phrase, keystore password or login code in chat, Git, shell command arguments, reports or API requests.
-- Claim testnet tQDAY from the official faucet in the wallet/browser. The tool estimates gas against the actual deployment and reports the required maximum native units plus current balance; there is no invented fixed faucet amount. It refuses to declare ready if balance is insufficient. Faucet allocation, login/captcha requirements and actual funding are unverified; no claim was made.
-- Contract deployment/activation spends gas only, not tUSD8. Funding needs official tUSD8 in the client wallet and tQDAY for submitting actors; an ERC20 balance does not pay gas. No faucet claim has been made.
+- Claim testnet tQDAY from the official faucet in the wallet/browser. The tool estimates gas against the actual deployment and reports the required maximum native units plus current balance; there is no invented fixed faucet amount. It refuses to declare ready if balance is insufficient. The owner obtained 1 tQDAY and 5 tUSD8 via Discord; actual funding receipts and current six-wallet balances are verified in the live report. No additional faucet claim is needed for the completed smoke.
+- Contract deployment/activation spends gas only, not tUSD8. Funding needs official tUSD8 in the client wallet and tQDAY for submitting actors; an ERC20 balance does not pay gas. Owner faucet receipts are verified; preparation tools never claim on the owner's behalf.
 - Agreement signing requires distinct client, 2–5 contributors and resolver EOAs. The five-party demo uses client + three contributors + resolver. Typed-data signing itself needs no gas; a permissionless relayer may pay activation gas. Never use Anvil or deterministic golden-fixture keys on Aevum.
 
 ## 1. Compile and run the read-only preflight
@@ -82,4 +82,18 @@ npm run aevum:suite -- record --prepared deployments/aevum/escrow-unsigned.json 
 
 All PUBLIC_ADDRESS/ACTUAL_* values above are placeholders, never observed addresses/hashes. Supply `--source-root G:/GuildFlow` when using a matching NTFS build of a clean committed source checkout. Dependency verification binds canonical creation receipts, exact compiled creation input/runtime (normalizing only compiler-declared immutable slots), code hashes, confirmation depth and constructor relationships. Escrow always receives official six-decimal tUSD8. An explicit nonzero `--operator` on EvidenceRegistry is immutable and authorizes anchoring only; no operator should be introduced without reviewing that public deployment choice.
 
-After all actual records verify, configure registry, evidence and escrow addresses **and runtime hashes**, token, RPC and chain from those manifests. Create fresh API projects with immutable deployment identity; do not repoint a frozen local project. Run a small fully signed Aevum flow with real confirmed activation/funding/anchor/submission/acceptance/claim/dispute/timeout receipts and conservation measurements before closing G1. These flows require client tUSD8 and tQDAY for actors who submit; dedicated wallet funding/balances remain unverified. Never reuse local test keys. Public gas estimation and wallet review happen at preparation time, not from simulated constructor gas alone.
+After all actual records verify, configure registry, evidence and escrow addresses **and runtime hashes**, token, RPC and chain from those manifests. Create fresh API projects with immutable deployment identity; do not repoint a frozen local project. Run a small fully signed Aevum flow with real confirmed activation/funding/anchor/submission/acceptance/claim/dispute/timeout receipts and conservation measurements before closing G1. These flows require client tUSD8 and tQDAY for actors who submit; dedicated wallet funding/balances and the complete current smoke are verified in the live report. Never reuse local test keys. Public gas estimation and wallet review happen at preparation time, not from simulated constructor gas alone.
+
+## Read current deployment without signing
+
+Run `node scripts/verify-aevum-live.mjs` from the dependency checkout after copying the committed public manifests, journal and proofs. This verifier has no keystore or signer and sends zero transactions. It binds canonical receipts, actual bytecode/dependencies, manifest/terms root, three scoped proofs, exact balances, zero allowance and fees. It does not claim an explorer source-publication badge or independent audit.
+
+The running local API/worker are already configured. To restore the verified public deployment selection after a local development restart:
+
+```powershell
+Copy-Item deployments/aevum/runtime.public.env.example .env.aevum-runtime
+$privateConfig = Join-Path $env:LOCALAPPDATA 'GuildFlow/secrets/github.env'
+docker compose --env-file .env.aevum-runtime --env-file .env.local-evidence --env-file $privateConfig up -d --no-deps api worker web
+```
+
+The public template contains only nine network/address/code-hash settings. Evidence encryption and App credentials remain separate private local files; never print or commit them. This is localhost development hosting connected to public Aevum, not a hosted production-authentication acceptance. Local Anvil projects retain their original immutable identities; create a separate project for a different chain/deployment. Signing keys never enter FastAPI, Next.js or the worker.

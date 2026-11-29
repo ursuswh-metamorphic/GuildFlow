@@ -1,10 +1,10 @@
-# Actual Aevum integration preparation
+# Actual Aevum integration — PASS
 
-[Live run evidence](AEVUM_LIVE_RESULTS.md): faucet receipts verified; full local owner-operator rehearsal passed; 15 adversarial operator tests passed. Actual public deployment/payment awaits hidden local keystore unlock. No local receipt is labeled public.
+[Live run evidence](AEVUM_LIVE_RESULTS.md): faucet receipts verified; full local owner-operator rehearsal passed; 15 adversarial operator tests passed. 25 actual public transactions passed: three verified contracts, agreement/evidence/funding, partial dispute and 2 = 1.6 paid + 0.4 refunded; empty escrow and zero residual allowance. Independent public readback and six browser/accessibility screenshots passed. Actual fees 0.007007585 tQDAY. No local receipt is labeled public.
 
 # Latest checkpoint: Phase 3
 
-[Phase 3 actual results and limitations](PHASE_3_RESULTS.md) supersede the older checkpoint below: 166 full-suite Python tests, 63 Node tests and 50 Solidity tests passed; actual local payment/browser flows and 24 authenticated accessibility screenshots passed. Public Aevum deployment and live contributor OAuth-to-evidence acceptance remain incomplete. Read the linked report for final guard regression checks and exact evidence boundaries.
+[Phase 3 actual results and limitations](PHASE_3_RESULTS.md) supersede the older checkpoint below: 166 full-suite Python tests, 63 Node tests and 50 Solidity tests passed; actual local payment/browser flows and 24 authenticated accessibility screenshots passed. Public Aevum deployment/payment are now verified above; live contributor OAuth-to-evidence acceptance remains incomplete. Read the linked report for final guard regression checks and exact evidence boundaries.
 
 # Modern Guild frontend follow-up — 29 November 2026
 

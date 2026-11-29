@@ -1,64 +1,64 @@
 {
   "kind": "AEVUM_PUBLIC_WALLET_BALANCES",
-  "checkedAt": "2026-11-29T13:43:53.175Z",
+  "checkedAt": "2026-11-29T14:23:47.572Z",
   "chainId": 44005,
-  "blockNumber": "4433977",
-  "blockHash": "0x52771bdab4552d3a7abb4e2792a60ef574ae239678531c6461533a2c71f1bd73",
+  "blockNumber": "4436341",
+  "blockHash": "0x063e891ab45292c6b8ac02c066a6a5221b5f3db30a54f12cc2f14d20f46da508",
   "token": "0x456569838f1d43009a91eba4263147afd7233483",
   "wallets": [
     {
       "role": "deployer",
       "address": "0xa0de621ab649ec66fe9e27f145fd4c519d52a90c",
-      "nativeUnits": "1000000000000000000",
-      "tQDAY": "1",
-      "tokenUnits": "5000000",
-      "tUSD8": "5",
-      "nonce": 0
+      "nativeUnits": "895095301000000000",
+      "tQDAY": "0.895095301",
+      "tokenUnits": "3000000",
+      "tUSD8": "3",
+      "nonce": 10
     },
     {
       "role": "client",
       "address": "0xa010c0ec690b94febf22a92e7ef2f49819a9383e",
-      "nativeUnits": "0",
-      "tQDAY": "0",
-      "tokenUnits": "0",
-      "tUSD8": "0",
-      "nonce": 0
+      "nativeUnits": "19087473000000000",
+      "tQDAY": "0.019087473",
+      "tokenUnits": "400000",
+      "tUSD8": "0.4",
+      "nonce": 5
     },
     {
       "role": "contributor-1-lead",
       "address": "0x0f12709ae4bb04d12ff4a40d8832ccefac5a3ff9",
-      "nativeUnits": "0",
-      "tQDAY": "0",
-      "tokenUnits": "0",
-      "tUSD8": "0",
-      "nonce": 0
+      "nativeUnits": "19629037000000000",
+      "tQDAY": "0.019629037",
+      "tokenUnits": "800000",
+      "tUSD8": "0.8",
+      "nonce": 3
     },
     {
       "role": "contributor-2",
       "address": "0xe59264f89ac10fa40e5e3e0aaf09e876014a6562",
-      "nativeUnits": "0",
-      "tQDAY": "0",
-      "tokenUnits": "0",
-      "tUSD8": "0",
-      "nonce": 0
+      "nativeUnits": "19606852000000000",
+      "tQDAY": "0.019606852",
+      "tokenUnits": "300000",
+      "tUSD8": "0.3",
+      "nonce": 3
     },
     {
       "role": "contributor-3",
       "address": "0x2cfa0c5219c3130e2b3e01b25cc89e13d8df057e",
-      "nativeUnits": "0",
-      "tQDAY": "0",
-      "tokenUnits": "0",
-      "tUSD8": "0",
-      "nonce": 0
+      "nativeUnits": "19663237000000000",
+      "tQDAY": "0.019663237",
+      "tokenUnits": "500000",
+      "tUSD8": "0.5",
+      "nonce": 3
     },
     {
       "role": "resolver",
       "address": "0x9bf1b664091cbcce6932f5898c716edcfcd910c2",
-      "nativeUnits": "0",
-      "tQDAY": "0",
+      "nativeUnits": "19910515000000000",
+      "tQDAY": "0.019910515",
       "tokenUnits": "0",
       "tUSD8": "0",
-      "nonce": 0
+      "nonce": 1
     }
   ],
   "transactionsSent": 0,

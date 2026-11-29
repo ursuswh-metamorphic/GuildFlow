@@ -1,5 +1,7 @@
 # Modern Guild frontend verification
 
+Actual Aevum follow-up: authenticated Client and Resolver browser reads passed against real 44005 contracts/settled payments, with six 1440/768/390 screenshots, zero page exceptions/overflow/automated axe violations. [Public-chain UI report](aevum-browser-read.json), [receipts/conservation](AEVUM_LIVE_RESULTS.md). This is read-only browser verification; real MetaMask signing/rejection remains pending.
+
 Phase 3 supersedes the original authoring limitations: agreements, milestone revisions, revenue allocation, scope changes and parties now use guided forms with optional technical inspection. Private dispute narratives render side by side after canonical hash/scope verification. Wallet transactions include native gas-balance and simulation checks. Approved fonts, colors, artwork and layout are preserved.
 
 Actual Phase 3 QA: 24 authenticated responsive screenshots, zero page exceptions and zero automated axe violations; actual browser/Anvil settlement conserved 2 mock tokens = 1.6 paid + 0.4 refunded. Populated resolver and recovered payment-review checks passed at 1440/768/390 widths. [Current exact commands, failures and limits](PHASE_3_RESULTS.md); [screenshots and accessibility output](../design/production/phase3/). Real MetaMask extension interaction remains pending; explicit wallet-provider failure fixtures are not extension acceptance evidence.

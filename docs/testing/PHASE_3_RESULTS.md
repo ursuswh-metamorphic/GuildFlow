@@ -1,6 +1,6 @@
 # Phase 3 verification checkpoint — 29 November 2026
 
-Phase 3 is partial. Modern Guild is approved and retained. P1 has not started. Public Aevum transactions are explicitly gated on later owner authorization; no public deployment is claimed.
+This is the earlier local Phase 3 checkpoint. Actual Aevum acceptance now supersedes its public-chain blockers: see [AEVUM_LIVE_RESULTS.md](AEVUM_LIVE_RESULTS.md) for 25 confirmed transactions, deployed identities and conservation. Modern Guild remains approved; Phase 3 is partial and P1 has not started.
 
 ## Implemented and verified locally
 
@@ -53,7 +53,7 @@ The webhook-only gateway exposes no application login, admin, database, RPC or M
 
 ## Remaining acceptance gates
 
-Wallet generation and public address/balance verification are complete. Owner must obtain faucet tokens for the six public addresses; current balances are all zero. Gas deficits and client tUSD8 requirements will be calculated from exact unsigned transactions; they are not invented. Public signing/broadcast remains separately unauthorized. No Aevum contract address, deployment transaction or public conservation result is claimed.
+Historical wallet/faucet/signing blockers are resolved: the owner authorized and completed the actual 25-transaction Aevum run, verified in AEVUM_LIVE_RESULTS.md. Its public manifest/receipt and balance files supersede the initial zero-balance snapshot. No further faucet claim or unlock is needed for that completed run.
 
 Owner must complete local contributor OAuth and explicit demo-repository authorization. Live PR source verification, proof generation and revocation/dedup checks then follow. Browser wallet-extension behavior, hosted SMTP, broader assistive-technology/manual review and long-running named-tunnel operation remain unverified. Automated axe on 24 screens is not whole-application accessibility certification. Reorg attacks use explicit RPC fixtures; real Anvil backfill/payment is separate. Single-RPC trust, historical RPC availability and bounded indexing quotas remain operational limitations.
 

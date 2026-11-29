@@ -1,0 +1,24 @@
+{
+  "kind": "CONFIRMED_AEVUM_COMPONENT",
+  "contract": "MilestoneEscrow",
+  "chainId": 44005,
+  "address": "0x63a2adc3eda77d00e7839adfc5af8b52760ffb01",
+  "codeHash": "0x8ca47689aa21809ea0e71f3003612b760d29bde35f7ae47eb139c5995a8658ff",
+  "deploymentTx": "0x11f292db841440652f56ffbb6605ac90751ca86a3cbd687df8c0918ce453fd95",
+  "deploymentBlock": "4435746",
+  "blockHash": "0x0a1eb26d01fd81d58e235916291f63fbc7fbe192e3929c3ea83e5ffbf4075d3e",
+  "sourceCommit": "17abafc830c38213dba5f8796a8a5b674dd5b222",
+  "compiler": "0.8.30",
+  "evmTarget": "paris",
+  "openZeppelin": "5.4.0",
+  "abiVersion": "MilestoneEscrow-v1",
+  "abiHash": "0x70e7e05d01b43d77042a55dafd4c2f3da21aee82897bbdfc4a4b64a835387b3b",
+  "constructorArgs": [
+    "0x456569838f1d43009a91eba4263147afd7233483",
+    "0x516d806ef09673c69ad2835a03ff4ef52d8a3735",
+    "0xd8785373b0176ba990e19f8b4e0e3d29e5b9a5a8"
+  ],
+  "token": "0x456569838f1d43009a91eba4263147afd7233483",
+  "explorer": "https://explorer-test.qday.info/tx/0x11f292db841440652f56ffbb6605ac90751ca86a3cbd687df8c0918ce453fd95",
+  "note": "Actual confirmed deployment receipt only; no funding, acceptance, payout or dispute acceptance is established by deployment."
+}

@@ -2,7 +2,7 @@ Owner decision — 29 November 2026. Concept C, Modern Guild (assembly), is appr
 
 # 12 — Implementation plan | target 29/11–11/12/2026
 
-2026-11-29 checkpoint: backend/registry and Evidence/Protected Settlement slices are implemented and locally verified. G0 is partial; G1 awaits actual Aevum deployment/receipts and the complete intended payment smoke. Keep P1 deferred until the core Aevum flow works. G-DESIGN remains unapproved; production frontend cannot proceed. Next: authorized dedicated test-wallet deployment and receipts, live GitHub App OAuth/permissions smoke, external-event/reorg reconciliation and bounded storage operations. Exact evidence and limits: [STATUS.md](STATUS.md), [testing/RESULTS.md](testing/RESULTS.md).
+2026-11-29 current checkpoint: Modern Guild is approved and integrated. G1 is closed by the actual 25-transaction Aevum vertical slice: three verified deployments, all-party activation, three scoped evidence anchors, 2 tUSD8 funding, partial dispute and 1.6 paid/0.4 refunded with zero outstanding. G0/G2/G3/G4 remain subject to their separate conditions; full Phase 3 is partial. P1 stays deferred while remaining P0 GitHub OAuth/source and MetaMask hardening proceed. Canonical indexing is implemented and CURRENT on the real project; public reorgs were not simulated. See testing/AEVUM_LIVE_RESULTS.md. Exact evidence and limits: [STATUS.md](STATUS.md), [testing/RESULTS.md](testing/RESULTS.md).
 Deadline 11/12 15:00 ICT. Target internal submission 10/12. Schedule is a planning assumption, not guarantee; solo/agent-assisted. Build one vertical slice early, parallelize design research and core, freeze features by 07/12. No premature microservices.
 
 | Date (ICT) | Workstream | Deliverable / acceptance |
@@ -28,7 +28,7 @@ Deadline 11/12 15:00 ICT. Target internal submission 10/12. Schedule is a planni
 - Integrator: maintain shared types, golden hashes, env/deploy JSON, E2E, security review. One agent can perform roles sequentially; separate branches/worktrees for concurrent edits. No broad conflicting changes.
 
 ## Gates
-First slice update (2026-11-29): C01/D01 accepted in ADR 0001; auth/wallet, workspace ACL, manifests and registry implemented with local real-service integration. Aevum registry constructor simulation passed read-only with Paris/OZ 5.4.0 (ADR 0003). G1 stays open until real Aevum transactions and later payment/evidence integration; G-DESIGN still awaits explicit visual approval. Exact checks and remaining work: STATUS.md and testing/RESULTS.md.
+Historical first slice update (before current G1 acceptance): C01/D01 accepted in ADR 0001; auth/wallet, workspace ACL, manifests and registry implemented with local real-service integration. Aevum registry constructor simulation passed read-only with Paris/OZ 5.4.0 (ADR 0003). G1 stayed open then; the current actual Aevum acceptance above closes it. G-DESIGN is now approved as Modern Guild. Exact checks and remaining work: STATUS.md and testing/RESULTS.md.
 
 G0: verify official rules; `eth_chainId=0xABE5`, token code and decimals, faucet; local compose + tests; design inventory. G-DESIGN per 09 before production frontend. G1: vertical slice on Aevum. G2: no unresolved high/critical security defects and visual gate. G3: fresh clone/hosted demo, verified chain state. G4: submission checklist (13). If G1 slips, cut P1 entirely; keep P0 contract controls and evidence, simplify layout/features rather than falsify integrations. Do not skip security review for prize deadline.
 
