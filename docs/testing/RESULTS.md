@@ -2,6 +2,8 @@
 
 Branch `foundation/phase-0`; starting revision `8a99c169a70e4446922a691f184a1a64f0070b33`. Tests ran on the final implementation before commit. Windows source `G:/GuildFlow` is exFAT; dependencies/builds used `C:/Users/USER/AppData/Local/Temp/GuildFlow-phase0-20261129` on NTFS. SHA-256 comparison confirmed every Python/Solidity/script source matched the tested staging copy before publication. Docker built the same source. Historical runs are preserved in [REGISTRY_RESULTS_20261129.md](REGISTRY_RESULTS_20261129.md) and [PHASE_0_RESULTS.md](PHASE_0_RESULTS.md); their counts are not added to these results.
 
+Published implementation/report commit: `5bf78ae2c423fb09314dd717cad797adb6616dd1`. Authorized `git push origin foundation/phase-0` succeeded and remote ref matched local HEAD; working tree was clean. Staged whitespace check initially caught one extra blank line in the saved build log; trimming that log ending resolved it without source changes. This publication-only follow-up does not rerun application tests. GitHub CLI unavailable; remote CI remains unverified.
+
 ## Final actual checks
 
 | Command / directory | Actual result |

@@ -46,4 +46,4 @@ Review the committed settlement contracts and local evidence. Complete owner-aut
 
 ## Publication
 
-Completed source, generated artifacts, specifications and results are committed and pushed to the existing review branch under the owner's standing authorization. The final commit and remote equality are verified in the publication follow-up; Git history is authoritative. No merge, remote history rewrite, public-chain deployment or application publication is included. Remote CI outcome is reported only if actually observed.
+Implementation, generated artifacts, specifications and results were committed as `5bf78ae2c423fb09314dd717cad797adb6616dd1` and pushed successfully to `origin/foundation/phase-0`. Local HEAD and `git ls-remote origin refs/heads/foundation/phase-0` both matched that SHA; the working tree was clean. This publication note is a subsequent documentation-only commit, also pushed and checked. GitHub CLI is unavailable, so remote Actions outcome remains unverified. No merge, history rewrite, public-chain deployment or application publication occurred.
