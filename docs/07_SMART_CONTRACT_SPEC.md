@@ -1,5 +1,5 @@
 # 07 — Smart contract specification (normative)
-Target Aevum 44005; non-upgradeable Solidity + audited OpenZeppelin primitives; pin compiler and EVM target after smoke deploy. tUSD8 only on testnet; constructor immutable token; 6 decimals verified via RPC. No mainnet, no admin withdrawal, no platform fee, no fee-on-transfer token support. Use custom errors, SafeERC20, ReentrancyGuard, CEI. All amounts uint256 base units. Contract APIs below are required interfaces (not implemented).
+Target Aevum 44005; non-upgradeable Solidity + OpenZeppelin primitives. Pinned Solidity 0.8.30 / Paris / OZ 5.4.0 (ADR 0003). tUSD8 only on testnet; constructor immutable token; 6 decimals verified via RPC. No mainnet, no admin withdrawal, no platform fee, no fee-on-transfer token support. Use custom errors, SafeERC20, ReentrancyGuard, CEI. All amounts uint256 base units. All three contracts below are implemented and locally tested; public deployment remains unverified. Using audited primitives does not constitute an audit of GuildFlow.
 
 ## AgreementRegistry
 ```
@@ -25,6 +25,8 @@ isAnchored(bytes32 projectId, bytes32 milestoneId,address contributor,bytes32 ro
 ```
 Require existing active project, contributor membership, nonzero milestone/root; caller contributor or configured project anchor operator. MVP operator set once at deployment, immutable, limited to anchor; self-anchor always works. Duplicate root rejected or idempotent no-op (choose no-op). Scope may refer to an unfunded draft milestone; escrow checks exact scope on submit. Emit EvidenceAnchored(projectId indexed,milestoneId indexed,contributor indexed,root,submitter).
 
+Constructor: `EvidenceRegistry(AgreementRegistry registry,address anchorOperator)`; registry must have code. Operator is deployment-wide, with authority limited to roots for that registry's project contributors; zero disables it. No setter or payment authority. `getAnchor(projectId,milestoneId,contributor,root)` returns `{exists,submitter,anchoredAt}`. Duplicate anchors preserve first submitter/time and emit no new event. Scope key is `keccak256(abi.encode(projectId,milestoneId,contributor,root))`.
+
 ## MilestoneEscrow
 ```
 struct Terms {
@@ -44,6 +46,10 @@ getMilestone(projectId,milestoneId) -> milestone snapshot
 getTranche(projectId,milestoneId,payee) -> tranche snapshot
 ```
 Terms leaf exactly `keccak256(bytes.concat(keccak256(abi.encode(projectId,version,milestoneId,token,budget,submissionDeadline,reviewSeconds,challengeSeconds,resolutionSeconds,payees,amounts,fallbackPayeeBps))))`. Verify MerkleProof against active version root (05); token matches immutable; only client funds; unique (projectId,milestoneId) across versions; deadline future; durations nonzero and bounded (max review/challenge 30d each, resolution 90d); payees sorted unique subset of contributors, positive amounts sum budget, arrays match, each fallback ≤10000 bps. Fund exact amount using SafeERC20 and balance delta equality. Snapshot all terms and client/resolver/payees. Emit MilestoneFunded + TrancheAllocated for each.
+
+Constructor: `MilestoneEscrow(IERC20 token,AgreementRegistry registry,EvidenceRegistry evidenceRegistry)`; all dependencies require code, token decimals must equal 6, and evidenceRegistry must bind the same registry. `fund` uses the shared `ProtocolCodec.Terms` tuple above; no codec divergence. One to five payees may be a sorted subset of the project's two to five contributors. Incoming transfers check exact escrow delta; outgoing transfers check exact escrow and recipient deltas. A failed second payout/refund leg reverts the first leg, counters and state. Unsolicited tokens remain unallocated with no sweep function.
+
+`getMilestone` field order: `(bool funded,uint256 version,bytes32 termsHash,uint256 budget,uint64 submissionDeadline,uint32 reviewSeconds,uint32 challengeSeconds,uint32 resolutionSeconds,address client,address resolver,address[] payees,uint256 outstanding,uint256 paid,uint256 refunded)`. `getTranche` order: `(uint256 amount,uint16 fallbackPayeeBps,State state,bytes32 submissionRoot,uint256 submittedAt,uint256 acceptedAt,uint256 disputedAt,uint256 awardPayee,bytes32 reasonHash,bytes32 decisionHash,bool fallbackResolution,uint256 paid,uint256 refunded)`. State ABI values are NONE=0, FUNDED=1, SUBMITTED=2, ACCEPTED=3, DISPUTED=4, RESOLVED=5, SETTLED=6, REFUNDED=7. Read `fundedMilestoneCount/At` for enumeration and `totalFunded/Outstanding/Paid/Refunded` for global accounting. Solidity-generated ABI remains authoritative.
 
 ## Per-tranche state machine
 States: FUNDED, SUBMITTED, ACCEPTED, DISPUTED, RESOLVED, SETTLED, REFUNDED. Terminal SETTLED means some payee award paid; REFUNDED means zero payee award. Store amount, submissionRoot, submittedAt, acceptedAt, disputedAt, awardPayee, decisionHash, paid/refund counters. All transitions operate on one tranche; milestone status derived (all terminal => closed).
@@ -66,7 +72,20 @@ States: FUNDED, SUBMITTED, ACCEPTED, DISPUTED, RESOLVED, SETTLED, REFUNDED. Term
 Timeout choices: silent client => deemed acceptance after signed review/challenge windows; missed submission => refund; absent resolver => predetermined split agreed before funding. Suggested fallback 50/50 for demo, **not a fairness guarantee**; show exact fallback amounts to all signers. Production needs research on enforceability, appeal and recovery. Demo short windows are signed by everyone (e.g. review 120s, challenge 60s, resolution 180s); UI label demo, do not bypass clocks. Use `vm.warp` only in local tests. No arbitrary admin unlock.
 
 ## Events
-`MilestoneFunded`, `TrancheAllocated`, `EvidenceSubmitted`, `TrancheAccepted` (include deemed bool), `DisputeOpened`, `DisputeResolved` (award + fallback bool + decisionHash), `TrancheSettled` (payeeUnits/refundUnits), `TrancheRefunded`. Index projectId/milestoneId/payee where applicable. Include version and terms hash in funding event. Terminal transfer event must only occur after successful transfer; reverts atomic.
+Exact event signatures (first three scope/actor fields indexed):
+
+```solidity
+MilestoneFunded(bytes32 indexed projectId,bytes32 indexed milestoneId,address indexed client,uint256 version,bytes32 termsHash,uint256 budget)
+TrancheAllocated(bytes32 indexed projectId,bytes32 indexed milestoneId,address indexed payee,uint256 amount,uint16 fallbackPayeeBps)
+EvidenceSubmitted(bytes32 indexed projectId,bytes32 indexed milestoneId,address indexed payee,bytes32 root,uint256 submittedAt)
+TrancheAccepted(bytes32 indexed projectId,bytes32 indexed milestoneId,address indexed payee,uint256 acceptedAt,bool deemed)
+DisputeOpened(bytes32 indexed projectId,bytes32 indexed milestoneId,address indexed payee,address opener,bytes32 reasonHash,uint256 disputedAt)
+DisputeResolved(bytes32 indexed projectId,bytes32 indexed milestoneId,address indexed payee,uint256 awardPayee,bool fallbackResolution,bytes32 decisionHash)
+TrancheSettled(bytes32 indexed projectId,bytes32 indexed milestoneId,address indexed payee,uint256 paid,uint256 refunded)
+TrancheRefunded(bytes32 indexed projectId,bytes32 indexed milestoneId,address indexed payee,uint256 refunded)
+```
+
+Reason and resolver-authored decision hashes are nonzero. Automatic fallback has `fallbackResolution=true` and zero decisionHash because no resolver document exists. Every terminal transfer emits TrancheSettled; zero-award transfers additionally emit TrancheRefunded. Events occur only after successful transfers; reverts are atomic.
 
 ## Invariants
 I1 sum tranche amounts = funded budget; per milestone sum outstanding + paid + refunded = funded. Global token balance ≥ total outstanding; direct unsolicited tokens not allocated. I2 no payee/client/amount rewrite after fund; new versions cannot affect existing escrow. I3 all actions check role, state, scope, deadlines; resolver has no undisputed authority. I4 terminal cannot transition/transfer again; double payout and double funding blocked. I5 dispute only locks its tranche. I6 signed commitments domain-bound; stale, expired, duplicate, replayed signatures rejected. I7 anchor roots alone never authorize release. I8 all token transfers use exact integer accounting, no rounding loss (refund receives remainder). I9 no backend/AI/admin arbitrary payout, no bridge. I10 reentrancy-safe and failures leave funds/state consistent. Foundry fuzz/invariant tests + local/anvil + actual Aevum smoke. If contract bug discovered, redeploy fresh testnet instance and disclose old one, never silently change addresses.

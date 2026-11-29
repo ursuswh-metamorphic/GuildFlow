@@ -30,15 +30,15 @@ The routes above are implemented in the first backend slice. Generated OpenAPI i
 
 Guild admin/member roles manage the workspace, not financial authority. Guild membership alone grants no private project access. Project lead is the draft coordinator and a contributor; client/contributor/resolver are explicit, separate project roles. Inaccessible resources return generic 404. A project invitation alone does not join the invitee to the guild.
 
-Agreement freeze consumes the complete validated manifest because milestone/task authoring is deferred. One live candidate per project; an expired candidate may become STALE and be replaced with a fresh UUID at the same next version. It is not edited or deleted. An unexpired signature cannot be revoked by an API status change. prevHash is the previous active manifestHash, zero for v1 (ADR 0001).
+Agreement freeze consumes the complete validated manifest; authored milestone drafts do not silently populate signed terms. One live candidate per project; an expired candidate may become STALE and be replaced with a fresh UUID at the same next version. It is not edited or deleted. An unexpired signature cannot be revoked by an API status change. prevHash is the previous active manifestHash, zero for v1 (ADR 0001). Optional proposalId binds exact reviewed changes.
 
-Version amendments currently preserve existing project scope and all existing milestone terms, allowing prospective milestones to be appended. This conservative implementation restriction remains until the escrow funded-snapshot adapter can distinguish funded from unfunded work; it does not change the normative amendment policy in 05/07. Registry signatures alone cannot enforce prose or funding policy.
+Version amendments use the verified funded-state adapter in 05: funded bodies and shared scope remain pinned forever; unfunded work may change through unanimous signatures. Funding between freeze/sign/build is rechecked. Unavailable or unconfirmed funding identity fails closed. Registry signatures alone cannot enforce prose or funding policy.
 
 Confirmation requires the configured registry runtime-code hash, expected chain, successful canonical receipt with at least the configured confirmations (default 2), matching activation selector/event/source/project/version/hashes, matching registry state and fixed parties. An uploaded txHash alone never sets ACTIVE. Repeated confirmation of the same canonical transaction is idempotent; a different tx for a confirmed candidate conflicts. Reorgs fail closed and require reconciliation; a background importer/indexer is not implemented. The API cannot sign or broadcast transactions.
 
 Login limits: 20 requests/IP and 5/email per 15 minutes, 30 verifies/IP per 15 minutes; 120 authenticated mutations/user/minute. Counters commit independently of rejected requests; forwarded IP headers are not trusted. JSON bodies are capped at 256 KiB; manifests at 100 milestones. Cursors are opaque UUID values, default page size 20, maximum 100.
 
-## Planned routes — not implemented in this slice
+## Evidence and protected settlement routes — implemented locally
 
 | Method + path | Request → response / permission |
 |---|---|
@@ -47,28 +47,34 @@ Login limits: 20 requests/IP and 5/email per 15 minutes, 30 verifies/IP per 15 m
 | PATCH /tasks/{id} | allowed fields/status → task; assignee status only, lead edits unsigned draft criteria |
 | POST /projects/{p}/proposals | type,baseVersion,changes,rationale → open proposal; contributor/client |
 | POST /proposals/{id}/votes | vote → tally; contributor; advisory |
-| GET /projects/{p}/integrations/github/install | → OAuth/app install URL; authorized lead, state nonce |
+| GET /projects/{p}/integrations/github/install | → installationURL; authorized lead; owner performs installation |
 | POST /webhooks/github | raw signed body → 202 after durable persist; no session, HMAC |
-| POST /projects/{p}/evidence/upload | multipart file + taskId + milestoneId + summary → RECORDED evidence; own contribution |
-| POST /projects/{p}/evidence/import | repoId,PR number,taskId → verified/unmatched evidence; scoped repo only |
+| POST /projects/{p}/evidence/upload | multipart text file + taskId + summary → RECORDED evidence; own task, derived milestone, Idempotency-Key |
+| POST /projects/{p}/evidence/import | integrationId,pullNumber,taskId → SOURCE_VERIFIED or RECORDED; own task, authorized repo only |
 | GET /projects/{p}/evidence | filters contributor/milestone/task/level → records |
-| POST /projects/{p}/evidence/batches | recordIds → root,proofs,anchor tx request; own contributor or operator |
+| POST /projects/{p}/evidence/batches | recordIds → root,proofs; own contributor, separate ANCHOR intent |
 | GET /evidence/{id}/proof | → canonical payload,leaf,proof,root,anchor status, explorer reference; authorized only |
 | GET /projects/{p}/settlement | → pinned milestones/tranches, token balance & freshness |
 | POST /projects/{p}/tx-intents | action + milestoneId + payee? + args → intent + transaction request; actor rules below |
-| POST /tx-intents/{id}/broadcast | txHash → pending; validate transaction matches intent (chain/from/to/calldata), indexer verifies receipt |
+| POST /tx-intents/{id}/broadcast | txHash → verified status; exact chain/from/to/calldata/value, canonical receipt/event and stored tranche facts |
 | GET /tx-intents/{id} | → pending/confirmed/reverted/reorged/unknown |
 | POST /projects/{p}/disputes/draft | milestoneId,payee,reason → reasonHash, draft case; client/payee |
 | GET /projects/{p}/disputes | → case list scoped ACL |
-| GET /disputes/{id}/export | → async job or short-lived URL; parties/resolver only |
+| GET /disputes/{id}/export | → bounded private project ZIP; participants only, snapshots omitted |
 | POST /disputes/{id}/decision-draft | awardPayeeUnits, rationale, referenced records → decisionHash; resolver only |
-| POST /projects/{p}/ai/suggestions | type,authorized context IDs → structured suggestion + sources; P1 |
+| POST /projects/{p}/disputes/decision-draft | complete milestone/payee award document → decisionHash; fixed resolver |
 
-## Planned transaction intent shape
+Additional implemented reads: GET project milestones/tasks/proposals, GET /tasks/{id}, GET /proposals/{id}, GET /evidence/{id}/snapshot, POST /evidence/verify, POST /evidence/batches/{id}/confirm and GET project evidence/export. GitHub uses POST /integrations/github/identity for identity OAuth, POST project integrations/github/authorize for an explicit installation/repository grant, GET /integrations/github/callback, GET project integrations/github and DELETE /integrations/github/{id}. Generated OpenAPI is authoritative for exact names and shapes. AI suggestions remain deferred P1.
+
+Task PATCH uses expectedRevision; assignee may change coordination status only. Signed criteria cannot change through task PATCH. Milestone POST appends an immutable expectedRevision-based draft only if unfunded. Proposal bodies/electorates are immutable; votes replace the voter's latest advisory choice. Task ACCEPTED is self-report, never client tranche acceptance.
+
+## Transaction intent shape
 ```json
-{"id":"uuid","action":"FUND","chainId":44005,"to":"0x...","data":"0x...","value":"0","expectedFrom":"0x...","summary":{"milestoneId":"0x...","amountUnits":"180000000","symbol":"tUSD8"},"expiresAt":"2026-12-01T00:00:00Z"}
+{"id":"uuid","action":"FUND","status":"PREPARED","txHash":null,"expiresAt":"ISO timestamp","transaction":{"chainId":44005,"to":"0x...","data":"0x...","value":"0","expectedFrom":"0x...","gasEstimate":"integer string","summary":{"milestoneId":"0x...","amountUnits":"180000000"}}}
 ```
-Wallet performs actual signing. Simulate using `eth_call` before write, verify active chain/contract config, validate user-readable amount. Actions: ACTIVATE, APPROVE_TOKEN (exact amount), FUND (client), ANCHOR (contributor/operator), SUBMIT (payee), ACCEPT (client), DISPUTE (client/payee), RESOLVE (resolver), CLAIM, TIMEOUT (anyone, fixed recipients). `broadcast` does not assert success. Contracts enforce independently of API. Provide direct explorer link on receipt. API not gatekeeper of on-chain access.
+Wallet performs actual signing. Simulate using eth_call and estimate gas before preparation; verify chain/contract identity and amount. Actions: APPROVE_TOKEN (exact budget), FUND (client), ANCHOR (own contributor batch), SUBMIT (payee), ACCEPT (client), DISPUTE (client/payee), RESOLVE (resolver), CLAIM and TIMEOUT (participants through API; anyone on-chain, fixed recipients). ACTIVATE retains the separate agreement route. Intent payloads are immutable, 5-minute preparation windows with actor/action/idempotency binding; conflicting reuse is 409. The API never signs or broadcasts. An uploaded hash alone cannot confirm payment. UNKNOWN/PENDING/CONFIRMED/REVERTED/REORGED/EXPIRED remain distinct. Contracts enforce independently of API access.
+
+Settlement views are live verified confirmed-block reads; project financialSummary remains null in the general DTO, use /settlement explicitly. Chain observations cover API-confirmed transactions only; continuous external log backfill and automatic reorg reconciliation remain incomplete. Error DTOs are generated globally, including validation detail and requestId. Multipart uploads use Origin/CSRF/ACL and bounded validation.
 
 ## Integration contract
 Generate OpenAPI/ABI and commit deterministic artifacts. Current shared agreement fixture compares canonical bytes, proofs, digest and five signatures across JS/Python/Solidity. Backend component tests explicitly mock RPC; the separate registry E2E uses real PostgreSQL, SMTP and Anvil. Aevum deployment preparation is read-only until a user-controlled test wallet broadcasts. Health `/health/live`, `/health/ready` includes DB/heartbeat-worker/RPC freshness separately; it is foundation readiness, not payment readiness, email delivery or contract-finality acceptance. No sensitive details returned in error payloads.

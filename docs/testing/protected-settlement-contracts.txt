@@ -1,0 +1,192 @@
+
+> guildflow@0.0.0 test:contracts
+> node scripts/foundry.mjs forge test --root contracts
+
+Compiling 1 files with Solc 0.8.30
+Solc 0.8.30 finished in 1.51s
+Compiler run successful!
+2026-11-29T01:13:58.865690Z  WARN forge::test: failed calling "targetArtifactSelectors()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-29T01:13:58.865963Z  WARN forge::test: failed calling "targetArtifacts()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-29T01:13:58.865992Z  WARN forge::test: failed calling "excludeArtifacts()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-29T01:13:58.866064Z  WARN forge::test: failed calling "targetSenders()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-29T01:13:58.866085Z  WARN forge::test: failed calling "excludeSenders()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-29T01:13:58.866704Z  WARN forge::test: failed calling "excludeContracts()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-29T01:13:58.866745Z  WARN forge::test: failed calling "targetInterfaces()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-29T01:13:58.866773Z  WARN forge::test: failed calling "targetSelectors()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-29T01:13:58.866784Z  WARN forge::test: failed calling "excludeSelectors()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-29T01:13:58.873223Z  WARN forge::test: failed calling "targetArtifactSelectors()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-29T01:13:58.873467Z  WARN forge::test: failed calling "targetArtifacts()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-29T01:13:58.873567Z  WARN forge::test: failed calling "excludeArtifacts()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-29T01:13:58.873670Z  WARN forge::test: failed calling "targetSenders()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-29T01:13:58.873691Z  WARN forge::test: failed calling "excludeSenders()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-29T01:13:58.873725Z  WARN forge::test: failed calling "excludeContracts()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-29T01:13:58.873756Z  WARN forge::test: failed calling "targetInterfaces()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-29T01:13:58.873771Z  WARN forge::test: failed calling "targetSelectors()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-29T01:13:58.873784Z  WARN forge::test: failed calling "excludeSelectors()": execution reverted: EvmError: Revert (gas: 21234)
+
+Ran 1 test for test/AgreementGolden.t.sol:AgreementGoldenTest
+[PASS] testSharedViemPythonSolidityDigestAndAllFiveSignatures() (gas: 1901528)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 19.46ms (13.16ms CPU time)
+2026-11-29T01:13:58.877112Z  WARN forge::test: failed calling "targetArtifactSelectors()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-29T01:13:58.877154Z  WARN forge::test: failed calling "targetArtifacts()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-29T01:13:58.877172Z  WARN forge::test: failed calling "excludeArtifacts()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-29T01:13:58.877227Z  WARN forge::test: failed calling "targetSenders()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-29T01:13:58.877247Z  WARN forge::test: failed calling "excludeSenders()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-29T01:13:58.877282Z  WARN forge::test: failed calling "excludeContracts()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-29T01:13:58.877318Z  WARN forge::test: failed calling "targetInterfaces()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-29T01:13:58.877339Z  WARN forge::test: failed calling "targetSelectors()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-29T01:13:58.877356Z  WARN forge::test: failed calling "excludeSelectors()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-29T01:13:58.887183Z  WARN forge::test: failed calling "targetArtifactSelectors()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-29T01:13:58.887229Z  WARN forge::test: failed calling "targetArtifacts()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-29T01:13:58.887246Z  WARN forge::test: failed calling "excludeArtifacts()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-29T01:13:58.887307Z  WARN forge::test: failed calling "targetSenders()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-29T01:13:58.887323Z  WARN forge::test: failed calling "excludeSenders()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-29T01:13:58.887358Z  WARN forge::test: failed calling "excludeContracts()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-29T01:13:58.887389Z  WARN forge::test: failed calling "targetInterfaces()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-29T01:13:58.887407Z  WARN forge::test: failed calling "targetSelectors()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-29T01:13:58.887424Z  WARN forge::test: failed calling "excludeSelectors()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-29T01:13:58.896781Z  WARN forge::test: failed calling "targetArtifactSelectors()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-29T01:13:58.896835Z  WARN forge::test: failed calling "targetArtifacts()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-29T01:13:58.896857Z  WARN forge::test: failed calling "excludeArtifacts()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-29T01:13:58.896911Z  WARN forge::test: failed calling "targetSenders()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-29T01:13:58.896928Z  WARN forge::test: failed calling "excludeSenders()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-29T01:13:58.896979Z  WARN forge::test: failed calling "excludeContracts()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-29T01:13:58.897018Z  WARN forge::test: failed calling "targetInterfaces()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-29T01:13:58.897035Z  WARN forge::test: failed calling "targetSelectors()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-29T01:13:58.897050Z  WARN forge::test: failed calling "excludeSelectors()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-29T01:13:58.898008Z  WARN forge::test: failed calling "targetArtifactSelectors()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-29T01:13:58.898051Z  WARN forge::test: failed calling "targetArtifacts()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-29T01:13:58.898070Z  WARN forge::test: failed calling "excludeArtifacts()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-29T01:13:58.898118Z  WARN forge::test: failed calling "targetSenders()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-29T01:13:58.898134Z  WARN forge::test: failed calling "excludeSenders()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-29T01:13:58.898177Z  WARN forge::test: failed calling "excludeContracts()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-29T01:13:58.898214Z  WARN forge::test: failed calling "targetInterfaces()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-29T01:13:58.898236Z  WARN forge::test: failed calling "targetSelectors()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-29T01:13:58.898251Z  WARN forge::test: failed calling "excludeSelectors()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-29T01:13:59.045430Z  WARN forge::test: failed calling "targetArtifactSelectors()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-29T01:13:59.045488Z  WARN forge::test: failed calling "targetArtifacts()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-29T01:13:59.045511Z  WARN forge::test: failed calling "excludeArtifacts()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-29T01:13:59.045574Z  WARN forge::test: failed calling "targetSenders()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-29T01:13:59.045592Z  WARN forge::test: failed calling "excludeSenders()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-29T01:13:59.045775Z  WARN forge::test: failed calling "excludeContracts()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-29T01:13:59.045824Z  WARN forge::test: failed calling "targetInterfaces()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-29T01:13:59.045847Z  WARN forge::test: failed calling "targetSelectors()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-29T01:13:59.045863Z  WARN forge::test: failed calling "excludeSelectors()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-29T01:13:59.065596Z  WARN forge::test: failed calling "targetArtifactSelectors()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-29T01:13:59.065657Z  WARN forge::test: failed calling "targetArtifacts()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-29T01:13:59.065680Z  WARN forge::test: failed calling "excludeArtifacts()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-29T01:13:59.065730Z  WARN forge::test: failed calling "targetSenders()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-29T01:13:59.065745Z  WARN forge::test: failed calling "excludeSenders()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-29T01:13:59.065783Z  WARN forge::test: failed calling "excludeContracts()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-29T01:13:59.065830Z  WARN forge::test: failed calling "targetInterfaces()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-29T01:13:59.065854Z  WARN forge::test: failed calling "targetSelectors()": execution reverted: EvmError: Revert (gas: 21234)
+2026-11-29T01:13:59.065871Z  WARN forge::test: failed calling "excludeSelectors()": execution reverted: EvmError: Revert (gas: 21234)
+
+Ran 4 tests for test/ProtocolCodec.t.sol:ProtocolCodecTest
+[PASS] testEvidenceGoldenAndOddTree() (gas: 97082)
+[PASS] testFuzzWrongRecordCannotVerifyFrozenProof(bytes32) (runs: 256, μ: 78890, ~: 78892)
+[PASS] testSingleLeafGolden() (gas: 60206)
+[PASS] testTermsGolden() (gas: 65378)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 358.07ms (371.23ms CPU time)
+
+Ran 5 tests for test/EvidenceRegistry.t.sol:EvidenceRegistryTest
+[PASS] testAnchorsDoNotReleaseFundsOrReplaceSubmission() (gas: 1225895)
+[PASS] testFuzzAnchorScopeCannotBeReplayed(bytes32,address) (runs: 256, μ: 443240, ~: 443240)
+[PASS] testOptionalOperatorDisabledAndWrongRegistryConfiguration() (gas: 803976)
+[PASS] testSelfAnchorOperatorAndIdempotence() (gas: 517149)
+[PASS] testUnknownProjectInvalidScopeAndUnauthorizedAnchors() (gas: 418298)
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 387.08ms (344.57ms CPU time)
+
+Ran 2 tests for test/SettlementInvariant.t.sol:SettlementInvariantTest
+[PASS] invariantConservationSolvencyAndFixedPayments() (runs: 128, calls: 4096, reverts: 0)
+
+╭-------------------+----------+-------+---------+----------╮
+| Contract          | Selector | Calls | Reverts | Discards |
++===========================================================+
+| SettlementHandler | donate   | 2024  | 0       | 0        |
+|-------------------+----------+-------+---------+----------|
+| SettlementHandler | step     | 2072  | 0       | 0        |
+╰-------------------+----------+-------+---------+----------╯
+
+[PASS] invariantFundedSnapshotRolesAndTerminalStatesNeverChange() (runs: 128, calls: 4096, reverts: 0)
+
+╭-------------------+----------+-------+---------+----------╮
+| Contract          | Selector | Calls | Reverts | Discards |
++===========================================================+
+| SettlementHandler | donate   | 2024  | 0       | 0        |
+|-------------------+----------+-------+---------+----------|
+| SettlementHandler | step     | 2072  | 0       | 0        |
+╰-------------------+----------+-------+---------+----------╯
+
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 2.45s (3.29s CPU time)
+
+Ran 21 tests for test/MilestoneEscrow.t.sol:MilestoneEscrowTest
+[PASS] testAcceptedChallengeMinusOneEqualPlusOneAndNoTimerReset() (gas: 1717375)
+[PASS] testAllAcceptedFixedPayoutsAndDoublePayoutRejection() (gas: 1707804)
+[PASS] testBadProofOldVersionAndImmutableFundedTermsAcrossVersions() (gas: 1786096)
+[PASS] testConstructorRejectsMissingCodeWrongDecimalsAndRegistryGrafting() (gas: 2060278)
+[PASS] testFalseAndFeeIncomingTransfersRollbackFunding() (gas: 1594803)
+[PASS] testFundPinsAllTermsAndFixedRecipients() (gas: 1112028)
+[PASS] testFuzzBoundedAwardConservesEveryUnit(uint128,uint16) (runs: 256, μ: 1406169, ~: 1428093)
+[PASS] testFuzzFallbackAvoidsMultiplicationOverflow(uint256,uint16) (runs: 256, μ: 1409204, ~: 1430299)
+[PASS] testInvalidTermsAndDurationBoundaries() (gas: 622554)
+[PASS] testOnlyClientFundsAndAcceptsOnlyPayeeSubmitsOnlyDisputePartiesAndResolver() (gas: 1226839)
+[PASS] testPartialDisputeProtectsOtherContributorsAndResolverAward() (gas: 1813113)
+[PASS] testReentrantTokenCannotChangeTrancheOrFunding() (gas: 1619889)
+[PASS] testResolverWindowAndFallbackOddRemainder() (gas: 1960809)
+[PASS] testReviewAcceptanceBoundaryAndDeterministicLateDeemedAcceptance() (gas: 1591873)
+[PASS] testScopedEvidenceWrongMilestonePayeeRootAndNoSubmitReplacement() (gas: 1211807)
+[PASS] testSecondTransferFailureRollsBackFirstTransferAndAllCounters() (gas: 1687266)
+[PASS] testSingleAllocatedPayeeAndExactMaximumDurations() (gas: 905315)
+[PASS] testSubmissionDeadlineMinusOneEqualPlusOne() (gas: 1367052)
+[PASS] testUnmaterializedDeemedAcceptanceHasSameDisputeWindow() (gas: 1627365)
+[PASS] testUnsolicitedTokensNeverAllocateOrRedirect() (gas: 1196957)
+[PASS] testZeroFullBoundedAwardsAndNonzeroReasonDecision() (gas: 1808798)
+Suite result: ok. 21 passed; 0 failed; 0 skipped; finished in 8.71s (757.95ms CPU time)
+
+Ran 15 tests for test/AgreementRegistry.t.sol:AgreementRegistryTest
+[PASS] testAllContractWalletRolesAreRejected() (gas: 55901)
+[PASS] testAttackerCannotSquatAnotherClientsProjectId() (gas: 37305)
+[PASS] testChangedCommitmentCannotUseOldSignatures() (gas: 60498)
+[PASS] testDuplicateUnsortedAndZeroParties() (gas: 67736)
+[PASS] testExpiryBoundary() (gas: 331538)
+[PASS] testFuzzVersionLinkAndReplay(bytes12,bytes32,bytes32) (runs: 256, μ: 411383, ~: 411383)
+[PASS] testHighSAndMalformedSignature() (gas: 83395)
+[PASS] testMissingResolverAndDuplicateSignature() (gas: 373692)
+[PASS] testPartySetCannotChangeAfterFirstActivation() (gas: 337786)
+[PASS] testPreviousHashIsManifestHashNotTypedDigest() (gas: 335374)
+[PASS] testRejectReplayAndSkippedVersion() (gas: 341709)
+[PASS] testUnanimousActivationAndImmutableVersionHistory() (gas: 411068)
+[PASS] testWrongChainDomain() (gas: 61164)
+[PASS] testWrongProjectReplay() (gas: 61721)
+[PASS] testWrongRegistryDomain() (gas: 1156924)
+Suite result: ok. 15 passed; 0 failed; 0 skipped; finished in 8.71s (366.37ms CPU time)
+
+Ran 2 tests for test/AgreementInvariant.t.sol:AgreementInvariantTest
+[PASS] invariantHistoryAndPartiesStayPinned() (runs: 128, calls: 4096, reverts: 0)
+
+╭------------------+-----------------+-------+---------+----------╮
+| Contract         | Selector        | Calls | Reverts | Discards |
++=================================================================+
+| AgreementHandler | replayLast      | 1344  | 0       | 0        |
+|------------------+-----------------+-------+---------+----------|
+| AgreementHandler | validActivation | 1386  | 0       | 0        |
+|------------------+-----------------+-------+---------+----------|
+| AgreementHandler | wrongSigner     | 1366  | 0       | 0        |
+╰------------------+-----------------+-------+---------+----------╯
+
+[PASS] invariantOnlyUnanimousNextVersionsActivate() (runs: 128, calls: 4096, reverts: 0)
+
+╭------------------+-----------------+-------+---------+----------╮
+| Contract         | Selector        | Calls | Reverts | Discards |
++=================================================================+
+| AgreementHandler | replayLast      | 1344  | 0       | 0        |
+|------------------+-----------------+-------+---------+----------|
+| AgreementHandler | validActivation | 1386  | 0       | 0        |
+|------------------+-----------------+-------+---------+----------|
+| AgreementHandler | wrongSigner     | 1366  | 0       | 0        |
+╰------------------+-----------------+-------+---------+----------╯
+
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 10.59s (19.27s CPU time)
+
+Ran 7 test suites in 10.60s (31.24s CPU time): 50 tests passed, 0 failed, 0 skipped (50 total tests)

@@ -1,44 +1,49 @@
 # GuildFlow status — 2026-11-29 ICT
 
-**First backend/registry vertical slice implemented and locally verified.** Review branch: `foundation/phase-0`; remote: https://github.com/ursuswh-metamorphic/GuildFlow.git. Starting revision: `7c506f1bfad0281226ec4f54e814dcb4f335865c`. Registry/tooling: `fe95797409b0335a01f6054dc3e8514cb3a2c8db`; complete backend/shared implementation: `3a20e1af6a0bf7529d6a0e559702a64edebd908b`. G0 remains partial; G1 and G-DESIGN remain open. No production UI, Aevum transaction, escrow or complete financial application is claimed.
+**Evidence and Protected Settlement slice implemented and locally verified.** Review branch: `foundation/phase-0`; remote: https://github.com/ursuswh-metamorphic/GuildFlow.git. Started from `8a99c169a70e4446922a691f184a1a64f0070b33`. G0 remains partial, G1 awaits actual Aevum payment acceptance, and G-DESIGN remains unapproved. No production UI or P1 feature was added.
 
 ## Completed
 
-- Recorded the owner's C01/D01 approval in ADR 0001 and specs 04/05/07: immutable candidate UUIDs, partial uniqueness for live candidates, unique activated project/version pairs, and prevHash equal to the prior active manifestHash (zero for v1). PostgreSQL guards preserve frozen payloads, terms, signatures, confirmed facts and activated parties.
-- Implemented SMTP one-use authentication, hashed session/token storage, secure cookies, origin/CSRF checks, durable rate limits, logout and session-bound EOA wallet binding/revocation. No user key storage or login bypass.
-- Implemented guilds, targeted invitations, membership/admin roles, last-admin protection, private projects and explicit client/contributor/resolver roles. Guild membership/admin status grants no implicit private-project access or financial authority.
-- Implemented strict complete manifest validation, JCS/keccak/OZ-compatible terms proofs, EIP-712 digest/recovery, immutable freeze, per-party signatures, unsigned activation preparation and verified receipt confirmation. Generated API/protocol TS types, registry ABI and five-signature cross-language fixture updated together.
-- Implemented nonupgradeable AgreementRegistry with unanimous signatures including resolver, fixed parties, exact expiry, sequential versions, manifest-hash links and cross-chain/registry/project replay protection. Any relayer may execute; no custody, payment, admin-withdrawal or AI authority.
-- Fixed first-activation namespace squatting with a client-prefixed project ID (ADR 0002). No allocation, signer, resolver or timeout authority changed.
-- Verified actual Aevum chain/token and full registry constructor by read-only eth_call. MCOPY is unsupported; pinned Solidity 0.8.30 / Paris with compatible OZ 5.4.0 (ADR 0003). Unsigned-deployment and actual-receipt verification workflows cannot sign/broadcast.
-- Extended CI for real PostgreSQL + Mailpit + Anvil integration after contract compilation. Added native Foundry exit propagation so a failed native test cannot falsely pass npm/CI. Rebuilt local API/worker and applied migration head 0003.
+- Implemented immutable EvidenceRegistry with project/milestone/contributor/root scope, contributor/self-anchor or fixed optional operator, idempotent first-anchor facts and no payment authority.
+- Implemented MilestoneEscrow: exact active-version terms proofs, per-contributor tranches, immutable funded terms/recipients/timers, scoped submission, client acceptance, independent disputes, bounded resolver awards, deterministic review/submission/resolver timeouts, permissionless fixed-recipient claims and exact atomic transfers. No owner override, arbitrary withdrawal, upgrade or AI execution.
+- Added verified funded-state amendment adapter at freeze/sign/activation preparation. Funded milestone bodies and shared scope remain pinned forever; unfunded work may change through unanimous signatures. Missing/unconfirmed/malformed funding facts fail closed. C01/D01 remain unchanged.
+- Added scoped GitHub App PR collector, OAuth state/PKCE numeric identity mapping, repo-grant verification, short-lived read-only tokens, HMAC durable delivery inbox, dedup/retry/revocation handling and encrypted immutable snapshots. Live GitHub credentials/installation are not configured; tests use explicit source HTTP fixtures.
+- Added own-contributor evidence uploads/batches/proofs, independent JS schema/hash/Merkle/anchor verifier, private snapshot/export APIs and canonical reason/decision documents. Source verification, integrity and acceptance remain separate.
+- Completed task/milestone/proposal/vote APIs with revisions, immutable proposal payload/electorate, advisory strict-majority votes and exact proposal/candidate binding. Task ACCEPTED never changes financial acceptance.
+- Added unsigned settlement intents and verified canonical receipt/event/tranche confirmation. Live settlement views are pinned confirmed-block reads; chain observations preserve orphaned history. Continuous external-log indexing is still open.
+- Updated relevant specs, ADR 0004, generated API/error types and real contract ABIs, migration head 0005, CI ordering, local suite deployment and operator setup. Rebuilt local API/worker without recreating Anvil.
+- Prepared sequential actual Aevum deployment tooling for registry → evidence → escrow. Dependent preparation requires confirmed predecessor receipts/code/constructor bindings. Solidity 0.8.30 / Paris / OpenZeppelin 5.4.0 stays pinned. Tools do not sign or broadcast.
 
 ## Actual validation
 
-**104 pytest passed, 21 Node tests passed, 22 Solidity tests passed.** Solidity includes 512 fuzz runs and two stateful invariants, each 128 runs / 4,096 calls. The complete Python run had zero skipped/failed and one Starlette TestClient deprecation warning.
+**151 pytest, 49 Node, 50 Solidity and 37 Playwright tests passed**, zero skipped/failed in final runs. Contract coverage includes 1,280 fuzz cases and four stateful invariants at 128 runs / 4,096 calls each (16,384 total calls), zero final handler reverts. Python has one Starlette TestClient deprecation warning.
 
-The local E2E delivered nine real SMTP messages, authenticated/bound five parties, activated v1 and v2 on Anvil through a separate relayer, confirmed receipts and preserved v1. Actual chain-31337 activation hashes:
+The payment E2E used actual PostgreSQL/migrations, nine SMTP deliveries, five ephemeral synthetic signers, a separate activation relayer, all three actual Anvil contracts and a MOCK token. It activated v1/v2, funded two milestones, anchored six contributor roots, exercised partial dispute/resolver award and absent-resolver fallback, and confirmed claims. **300.000000 mock-token units funded = 257.000000 paid + 43.000000 refunded; outstanding and escrow balance zero.** Independent JS verification confirmed inclusion and a real canonical local anchor; it did not reauthenticate GitHub authorship.
 
-- v1: `0x2d5fd1b29454e763e0ae44763b65d99c04199c48e27ababa3a3ce723a2e8c17d`
-- v2: `0x500a3c8c929d3352e96e2422a9fe7a334000f6450014fbe8982366dcb3d41289`
+Selected actual **Anvil 31337** hashes:
 
-Anvil was later recreated by a Compose dependency rebuild. These are historical observed local receipts, not persistent/public explorer evidence. Their original deployment is preserved in testing/registry-e2e-deployment.json; fresh current fixtures are separately recorded in testing/registry-local-deployment.json.
+- Escrow deployment: `0x86e20bf6a7536158c123cfb18e41ff032616de2f9f6d24962f55e64bfa67cb5c`.
+- First funding: `0x1b2146f177dc766e66c84f25613e6b233d7e2934610dadf2210958a07d794939`.
+- Independently verified anchor: `0x8bd82c0af129c43b883bd11ccdf12db5d6fb52bd3c755d625508eed324d325d6`.
 
-Actual Docker HTTP smoke then passed SMTP login/cookie, real-RPC wallet binding, guild/private-project creation and logout revocation. Backend lint/format, frozen installs, generated-artifact drift, TypeScript, Next foundation build, contract format and npm audit passed (0 advisories). Exact commands, failures and evidence: [testing/RESULTS.md](testing/RESULTS.md). UI files did not change; the prior 37-test design QA remains historical and was not rerun. Remote GitHub Actions outcome is unverified.
+These are local receipts, never Aevum explorer evidence. Full deployment, block hashes, transactions and balances: [payment report](testing/protected-payment-e2e.json), [proof](testing/payment-proof-anvil.json). The Anvil state remained intact after container restart and proof revalidation. Its test schemas were removed; reports are historical evidence and Anvil remains ephemeral.
 
-## Limits / requirements
+Actual Aevum read-only preflight passed all three constructors against chain 44005 and official six-decimal tUSD8. Temporary state-override dependencies are simulations, not deployed addresses. **Aevum transactions: zero.** [Preflight](testing/aevum-suite-preflight.json).
 
-1. **Aevum wallet/faucet:** only a dedicated public deployer EOA address is needed to prepare an actual unsigned transaction. Owner retains keys and signs locally after deployment authorization. Faucet tQDAY pays gas; registry deployment/activation spends no tUSD8. Later funding needs official tUSD8. No faucet claim, public deployment or Aevum tx occurred. See [deployment workflow](operations/AEVUM_DEPLOYMENT.md).
-2. **Amendment safety:** until escrow funded-snapshot checks exist, API amendments preserve all existing scope/milestone terms and can add prospective milestones. This conservative implementation limit does not replace the normative unfunded-amendment policy. Registry hashes cannot enforce prose/funding policy.
-3. **Reconciliation:** explicit receipt verification and canonical-block checks exist; continuous importing and automatic reorg recovery do not. Out-of-band activation needs reconciliation before amendment. Two confirmations are a configurable MVP minimum, not proven Aevum finality.
-4. **No Aevum escrow:** complete public-chain freeze requires a real escrow target; the local-only placeholder is not a substitute. Registry-only deployment preparation can proceed independently.
-5. **Visual gate:** three concepts and draft DESIGN.md remain unapproved; production UI is untouched. Select a direction and approve DESIGN.md before frontend implementation.
-6. **Future scope:** escrow/evidence/settlement/disputes, GitHub integration, hosted SMTP/private storage policy, registration/track fit/license and full TC01–21 acceptance remain open. No external message or hackathon submission performed.
+Ruff/format, uv dependency compatibility, generated drift, TS types, Next foundation build, contract format and npm audit (0 advisories) passed. An initial native Windows Next worker crashed; unchanged isolated retry passed. Real Docker HTTP/SMTP/RPC smoke and optional private-S3 authenticated round-trip/anonymous 403 passed; public DB is 0005. Existing design explorations passed browser checks without approving the visual gate. Exact commands, failures and evidence: [RESULTS.md](testing/RESULTS.md).
 
-## Next steps
+## Requirements and remaining limits
 
-Prepare the committed registry deployment for the owner's public test address and actual faucet gas balance. Review/broadcast locally only when authorized; record the real receipt/code hash. Continue the bounded EvidenceRegistry + MilestoneEscrow slice with funded-term, timeout and conservation tests under 05–07/10. Add the funded-state adapter before broader amendments. UI waits for explicit visual approval; keep P1 deferred until the real Aevum P0 flow works.
+1. **Real Aevum:** owner-controlled dedicated test EOAs, public deployer address, faucet tQDAY for gas and official tUSD8 in the client wallet are required. Prepare fresh unsigned transactions from a clean committed matching build, then sign locally only when deployment is authorized. Never send private keys/seed phrases in chat. No faucet claim/public deployment occurred. [Deployment guide](operations/AEVUM_DEPLOYMENT.md).
+2. **Live GitHub:** authorized App/repository installation, read-only grants, operator credentials, exact callback and reachable authenticated webhook endpoint need a real smoke. No App was registered/installed or external message sent. [Setup](operations/EVIDENCE_PROTECTED_SETTLEMENT.md).
+3. **Reconciliation:** API-confirmed observations and fresh state exist; complete external log backfill, continuous indexer and automatic reorg recovery do not. Out-of-band agreement activation/missing original manifests need reconciliation before amendments. Single-RPC trust and two-confirmation minimum are not proven Aevum finality.
+4. **Storage operations:** synthetic data only. Snapshots use private PostgreSQL AES-GCM; text uploads are 64 KiB and source snapshots 256 KiB. Production retention/erasure, malware scanning, general evidence-access audit, key rotation/backups and independent contract review remain open. Optional S3 smoke is separate infrastructure.
+5. **Visual gate/P1:** three concepts and draft DESIGN.md still await explicit approval. Production UI is untouched. P1 stays deferred until the core intended Aevum payment flow is evidenced. Complete TC01–21 and production security/fairness/legal enforceability are not claimed.
+
+## Next implementation steps
+
+Review the committed settlement contracts and local evidence. Complete owner-authorized Aevum sequential deployment and small real payment/partial-dispute/timeout flows with actual confirmed receipts and measured conservation. Verify live GitHub OAuth/permissions/readback with an authorized synthetic repository. Then complete external-event/reorg reconciliation and bounded storage operational controls. Frontend waits for approved visual direction.
 
 ## Publication
 
-The owner authorized commits and immediate pushes after completed work turns. `git push origin foundation/phase-0` succeeded. Local HEAD and `git ls-remote origin refs/heads/foundation/phase-0` both returned `7f8e0ba5e3f8009600ecf2a73aef78aee65adfd2` for the implementation/report publication. This documentation-only verification follow-up is also committed and pushed; the newest documentation tip is available in Git history. Staged whitespace checks passed and the working tree was clean after the source/report push. Application tests were not rerun for this final prose-only update. GitHub Actions outcome remains unverified; no merge, history rewrite or application deployment performed.
+Completed source, generated artifacts, specifications and results are committed and pushed to the existing review branch under the owner's standing authorization. The final commit and remote equality are verified in the publication follow-up; Git history is authoritative. No merge, remote history rewrite, public-chain deployment or application publication is included. Remote CI outcome is reported only if actually observed.

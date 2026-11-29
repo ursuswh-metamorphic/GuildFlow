@@ -1,8 +1,29 @@
-# Backend/registry slice verification — 2026-11-29 ICT
+# Evidence / Protected Settlement verification — 2026-11-29 ICT
 
-Branch `foundation/phase-0`, starting at `7c506f1bfad0281226ec4f54e814dcb4f335865c`. Tests ran on implementation files before commit: registry/tooling `fe95797409b0335a01f6054dc3e8514cb3a2c8db`, complete backend/shared code `3a20e1af6a0bf7529d6a0e559702a64edebd908b`. Windows source is G:/GuildFlow (exFAT). Tests used the dedicated NTFS copy C:/Users/USER/AppData/Local/Temp/GuildFlow-phase0-20261129; formatted source, generated artifacts and public reports were copied back. Docker built from G:. Historical Phase 0 results: [PHASE_0_RESULTS.md](PHASE_0_RESULTS.md); those are not new executions.
+Branch `foundation/phase-0`; starting revision `8a99c169a70e4446922a691f184a1a64f0070b33`. Tests ran on the final implementation before commit. Windows source `G:/GuildFlow` is exFAT; dependencies/builds used `C:/Users/USER/AppData/Local/Temp/GuildFlow-phase0-20261129` on NTFS. SHA-256 comparison confirmed every Python/Solidity/script source matched the tested staging copy before publication. Docker built the same source. Historical runs are preserved in [REGISTRY_RESULTS_20261129.md](REGISTRY_RESULTS_20261129.md) and [PHASE_0_RESULTS.md](PHASE_0_RESULTS.md); their counts are not added to these results.
 
-Exact full backend invocation (PowerShell, from backend):
+## Final actual checks
+
+| Command / directory | Actual result |
+|---|---|
+| `uv sync --frozen`; `uv pip check` / backend | Exact lock installed; 66 installed packages compatible. New pins PyJWT 2.15.1, cryptography 50.0.2 and python-multipart 0.0.34. Python 3.12.2 locally, Docker 3.12.12. |
+| `uv run --frozen ruff check .`; `uv run --frozen ruff format --check .` / backend | Passed; 86 files formatted. |
+| `GUILDFLOW_TEST_DATABASE_URL=...; GUILDFLOW_RUN_CHAIN_E2E=1; uv run --frozen pytest -q` / backend | **151 passed, 1 warning, 0 failed/skipped, 376.18s**. Real PG/migrations, SMTP and Anvil enabled. [Output](protected-settlement-pytest.txt). Prior complete run 150 passed before the final state-mismatch adversarial case; final run supersedes it. |
+| `npm run test:contracts` / root | **50 passed, 0 failed/skipped, 7 suites**. Five fuzz tests × 256 = 1,280 cases; four invariants × 128 runs × depth 32 = 16,384 handler calls, final zero handler reverts. Solidity 0.8.30 / Paris / OZ 5.4.0. [Output](protected-settlement-contracts.txt). |
+| `npm test` / root | **49 passed, 0 failed/skipped**. Shared vectors, independent evidence verification, scoped deployment preparation and adversarial receipt/dependency verification. Deployment tests use explicit RPC fixtures, not public receipts. [Output](protected-settlement-node.txt). |
+| `npm run format:check` / root | Passed final contract formatting. |
+| `uv run --frozen python -m scripts.export_schemas` / backend; `npm run generate:types`, `generate:abi`, `generate:fixtures`, `check:generated` / root | OpenAPI/error DTOs, generated TS, real three-contract ABIs and shared commitment vectors regenerated together; drift check passed. |
+| `npm run typecheck`; `npm run build` / root | Passed shared/Next types and foundation build. Initial native build-worker crash corrected by unchanged isolated retry; [successful output](protected-settlement-build.txt). No production screens implemented. |
+| `npm audit --audit-level=moderate` / root | 0 advisories. No independent contract audit implied. |
+| `npm run test:design` / root | **37 passed, 44.5s**. Existing concept exploration responsiveness/keyboard/axe/states, no approved production UI. [Output](protected-settlement-design.txt). |
+| `npm run aevum:suite -- preflight` / root | Actual chain 44005 / official tUSD8 six decimals; all three constructors PASS via eth_call. [Report](aevum-suite-preflight.json). Empty transactions array; state overrides are simulations, not deployed dependencies. |
+| `docker compose ... config --quiet`; `docker compose build migrate api worker` / G: | Passed. Rebuilt backend images, then restarted only migrate/api/worker with --no-deps; existing Anvil preserved. |
+| `docker compose wait migrate`; `uv run --frozen alembic current` / backend | Migrator exit 0; real public DB **0005 (head)**. Isolated-schema upgrade/downgrade/upgrade round trip also passed in pytest. |
+| `uv run --frozen python -m scripts.smoke_registry_api` / backend | Actual rebuilt Docker HTTP/SMTP/RPC passed readiness, one-use email login/cookie, EOA wallet binding, private workspace/project and logout revocation. [Report](protected-settlement-http-smoke.json). No chain writes. |
+| `uv run --frozen python -m scripts.smoke_storage` / backend | Actual optional MinIO authenticated synthetic round-trip, anonymous 403, digest and owned-bucket cleanup passed. [Report](protected-settlement-storage-smoke.json). Collector storage is encrypted PostgreSQL, not this S3 smoke. |
+| `node scripts/verify-evidence.mjs --file docs/testing/payment-proof-anvil.json --rpc http://127.0.0.1:8545 --chain-id 31337 --registry ... --registry-code-hash ...` / NTFS root | Real canonical local inclusion/anchor PASS again after backend restart; no chain reset. Authorship/quality false, GitHub not reauthenticated. Actual registry/hash in the proof report. |
+
+PowerShell backend invocation:
 
 ```powershell
 $env:GUILDFLOW_TEST_DATABASE_URL='postgresql+psycopg://guildflow:local_only@127.0.0.1:15432/guildflow'
@@ -10,75 +31,62 @@ $env:GUILDFLOW_RUN_CHAIN_E2E='1'
 uv run --frozen pytest -q
 ```
 
-## Actual passing checks
+Tests migrate/drop only owned `guildflow_test_<uuid>` schemas. No synthetic private keys are exported to reports/API. Local signing keys exist in test-process memory; public deterministic golden-vector keys are never Aevum wallets.
 
-| Command / directory | Actual result / scope |
+## Component coverage
+
+| Component | Final checks |
 |---|---|
-| `npm ci --script-shell 'C:\Program Files\Git\bin\bash.exe'` / NTFS root | Clean frozen install succeeded; 118 packages added, 122 audited, 0 advisories. Foundry 1.7.1, compatible OZ Contracts 5.4.0. |
-| `uv sync --frozen` / backend | Locked dependencies installed, including eth-account 0.14.0 and email-validator 2.4.0. Test Python 3.12.2; Docker Python 3.12.12. |
-| `uv run --frozen ruff check .`; `uv run --frozen ruff format --check .` / backend | Passed; 55 files formatted after the runtime HTTP smoke addition. |
-| `GUILDFLOW_TEST_DATABASE_URL=...; GUILDFLOW_RUN_CHAIN_E2E=1; uv run --frozen pytest -q` / backend | **104 passed, 1 warning, zero skipped/failed, 241.21s**. Output: backend-registry-tests.txt. Real PostgreSQL/migrations and SMTP/Anvil enabled. |
-| `npm test` / root | **21 passed, zero skipped/failed**. Protocol/agreement vectors, native exit propagation, unsigned deployment and adversarial receipt verification. Deployment tests use labeled RPC fixtures, not public-chain receipts. |
-| `npm run test:contracts` / root | **22 passed, zero skipped/failed**, 4 suites; 512 fuzz runs and 2 invariants, each 128 runs / 4,096 calls. Output: registry-contract-tests.txt. Solidity 0.8.30 / Paris. |
-| `npm run format:check` / root | Passed after fixing empty-catch formatter instability. |
-| Schema exporter; `npm run generate:types`, `generate:fixtures`, `generate:abi`, `check:generated` | API/protocol TS, shared agreement fixture and real Solidity ABI regenerated; final drift check passed. |
-| `npm run typecheck`; `npm run build` / root | Passed shared/Next types and Next build. Web remains foundation notice, no production screens. |
-| `npm audit --audit-level=moderate` / root | 0 advisories, also after clean reinstall. Point-in-time check, not a contract/security audit. |
-| `npm run aevum:preflight` / root | Actual chain **44005**, official token code/6 decimals and full constructor simulation passed. PUSH0 worked, MCOPY unsupported. `transactions: []`; no signing/broadcast. aevum-registry-preflight.json. |
-| `docker compose config --quiet` / G: | Passed; local Mailpit pinned and loopback only. |
-| `docker compose --env-file .env.local-registry up -d --build migrate api worker` | Backend built/migrated; also reset ephemeral Anvil through dependency recreation (see below). |
-| `uv run --frozen alembic current` / backend | Real local DB: **0003 (head)**. Component fixtures independently migrate/drop only owned random schemas. |
-| Fresh `node scripts/deploy-local-registry.mjs`; `docker compose --env-file .env.local-registry up -d --no-deps migrate api worker` | Actual local registry/mock token/nonfinancial placeholder deployed; config refreshed without resetting Anvil. registry-local-deployment.json. |
-| `uv run --frozen python -m scripts.smoke_registry_api` / backend | Actual Docker HTTP/SMTP/RPC: readiness, email login/cookie, EOA binding, guild/private project and logout/401 passed. No chain writes; registry-http-smoke.json. |
-| `git -c safe.directory=G:/GuildFlow diff --check` | Passed; staged whitespace check repeated before commit. |
+| Existing auth/workspace/protocol/registry | 104 Python checks, including real five-party SMTP/Anvil registry version/replay flow. Relevant fixtures/config now use the actual local contract suite. |
+| Work items / proposals | 6 Python: author/read/revision ACL, fixed contributor ownership, signed criteria, advisory majority, exact proposal binding/activation and funded/unfunded amendment races. |
+| GitHub / evidence | 9 Python: OAuth state/PKCE/granted repo/numeric identity, HMAC/replay, durable worker retry/readback, source revision/supersession, private encryption/immutability, upload idempotency/quota/content, scoped batches and ACL/export. Explicit HTTP fixture only. |
+| Settlement APIs | 20 Python: unsigned intent actor/idempotency rules, immutable payload, unknown/pending/reverted/reorged states, exact transaction/event checks, removed/wrong-scope/root/state mismatches and ownership. Explicit RPC fixtures. |
+| Funded adapter | 4 Python: verified code/dependencies/block pinning, unconfirmed funding and RPC/config failures fail closed. |
+| Evidence adversarial / migration | 7 Python: malformed/oversized/wrong-identity PR readback and isolated migration round trip. |
+| Payment integration | 1 Python: real PostgreSQL/SMTP/Anvil, five parties/separate relayer, two signed versions/two funded milestones, six source-fixture records/roots, all financial transitions, independent JS chain verifier and terminal conservation. |
+| EvidenceRegistry | 5 Foundry: scoped membership/caller, idempotent facts, disabled operator/config, fuzz scope separation. |
+| MilestoneEscrow | 21 Foundry: fixed funding proof/roles/terms/version, constructor graft/decimals, unauthorized actions, scope/replacement, exact deadline −1/equal/+1, partial dispute, zero/full/bounded award, resolver timeout/odd remainder/full-uint256 fallback arithmetic, exact transfer rollback, reentrancy, single payee/max durations, unsolicited funds, duplicate payouts. |
+| Stateful invariants | Four total: two existing registry and two new settlement. Settlement checks per-tranche/milestone/global conservation, solvency with donations, fixed recipients/allocations, bounded awards, terminal immutability and unauthorized attempts. |
+| Node | 49 total: shared codec/signature vectors, 20 evidence tamper/shape/scope checks, 8 new suite-dependency checks, existing deployment/tool-exit tests. |
 
-## Python coverage
+## Actual local payment evidence
 
-| Component | Count | Scope |
-|---|---:|---|
-| Existing foundation tests | 25 | Health, strict integers, Unicode/raw-byte/Merkle vectors, DB/RPC freshness and CORS. No new live S3 smoke; storage code unchanged. |
-| test_auth_api.py | 16 | PG token/session hashes, one-use/expiry/concurrent redemption, durable rate limits, origin/CSRF/logout, cookie flags, wallet session/domain/URI/chain/expiry, wrong signer/owner/code/replay, revocation and redaction. |
-| test_workspace_api.py | 6 | Guild/admin roles, last admin, targeted invite expiry/replay, external client, private-project isolation including guild admin, distinct eligible bound parties, chain/membership and pagination. |
-| test_manifest.py | 22 | Golden JCS/hash/root/proofs/digest/five signatures; integer/width/sort/duplicate/budget/payee/namespace/unknown-field/prevHash failures. |
-| test_crypto_strictness.py | 6 | High-s, zero-r, zero-s, bad-v, short and nonhex signatures rejected. |
-| test_agreement_api.py | 10 | Freeze/sign/calldata, wrong signer/domain/root, C01 expiry/new identity/history, freeze race, DB immutability, config/base version, revoked wallet, D01 v2/fixed parties, expired old deadlines with new work. Explicit RPC unit double. |
-| test_chain_verification.py | 18 | Valid/pending/depth; wrong source/selector/project/version/root/hash/revert/removed log; reorg/state/code/chain/staleness/write-method rejection; malformed headers/receipt. Explicit RPC fixtures. |
-| test_registry_e2e.py | 1 | Actual PG/SMTP/Anvil via ASGI, five signers, separate relayer, confirmed v1/v2, immutable v1, rejected replay/party edits. |
+[protected-payment-e2e.json](protected-payment-e2e.json) records complete local deployment/transactions/block hashes and final balances. Chain is **Anvil 31337**, asset is synthetic six-decimal **MOCK**, GitHub transport explicitly `EXPLICIT_HTTP_MOCK_FIXTURE_NOT_LIVE_GITHUB`. Nine real local SMTP messages, five ephemeral signers, no public transaction.
 
-## Actual local chain evidence
+| Fact | Actual observation |
+|---|---|
+| AgreementRegistry | `0x322813fd9a801c5507c9de605d63cea4f2ce6c44` |
+| EvidenceRegistry | `0x4a679253410272dd5232b3ff7cf5dbb88f295319` |
+| MilestoneEscrow | `0x7a2088a1bfc9d81c55368ae168c2c02570cb814f` |
+| Escrow deployment | `0x86e20bf6a7536158c123cfb18e41ff032616de2f9f6d24962f55e64bfa67cb5c`, block 2737 |
+| v1 activation | `0x2949901391510d9bc5cade5ecba79b7be8a9a131268ec306cbd451198af35688`, block 2752 |
+| M1 funding | `0x1b2146f177dc766e66c84f25613e6b233d7e2934610dadf2210958a07d794939`, block 2756 |
+| v2 activation | `0x0d986e8b4fc6ecbd60207901e3b6ad2217a1c4aa85c31c13850f9891f279d5c7`, block 2758 |
+| M2 funding | `0x3f2ebb19ed81995281f203ac03e4136ed605e707af1c9de6a8cc59bd27b0fa5f`, block 2762 |
+| Independent root verification | `0x8bd82c0af129c43b883bd11ccdf12db5d6fb52bd3c755d625508eed324d325d6`; integrityValid=true, anchorConfirmed=true, qualityOrAuthorshipProven=false. [Proof](payment-proof-anvil.json). |
 
-Successful full E2E: registry `0x9a676e781a523b5d0c0e43731313a708cb607508`, **Anvil 31337**, nine SMTP deliveries, five parties. Original deployment: registry-e2e-deployment.json; activations: registry-e2e.json.
+M1 budget 180: allocations 72/63/45; the 63 tranche is disputed and resolver awards 40 with 23 refund, while 72/45 are paid independently. M2 was unfunded during amendment, changed to 50/40/30 and funded under v2. Its 40 tranche reaches signed 50% fallback: 20 payee/20 refund; other 50/30 are deemed accepted and claimed. Final payee totals **122/60/75**, client refund **43**, total paid **257**, funded **300**, outstanding **0**, escrow token balance **0** (all in mock-token units). Funded v1 terms stay unchanged; a double claim is rejected.
 
-| Action | Actual tx hash | Block |
-|---|---|---:|
-| Registry deploy | `0x89189315bea722c0df85d29620b7b04cad94df42f95a413ddddc968e9ad906ce` | 2978 |
-| v1 activation | `0x2d5fd1b29454e763e0ae44763b65d99c04199c48e27ababa3a3ce723a2e8c17d` | 3033 |
-| v2 activation | `0x500a3c8c929d3352e96e2422a9fe7a334000f6450014fbe8982366dcb3d41289` | 3071 |
+Receipts were actual canonical local facts when tested and remained readable after the Docker restart. Anvil is ephemeral; future recreation removes queryability. Isolated API test schemas are cleaned up, so the report is a transcript, not a persistent hosted demo. No local tx hash is Aevum explorer evidence. ASGI payment E2E plus Docker HTTP auth smoke is not a production wallet/browser payment acceptance test.
 
-Receipts were canonical and matched events/state when tested. A later Compose rebuild reset ephemeral Anvil; these are historical observed local facts and cannot be queried on its replacement. Fresh current fixture deployment is separate. No local hash is Aevum explorer evidence. No funding/settlement is implied. ASGI E2E is not browser/hosted-network E2E; the additional HTTP smoke exercises rebuilt Docker directly. All users/emails/manifests are synthetic; keys lived only in test-process memory and no report exports secrets.
+## Failures and corrections observed this turn
 
-## Failures and corrections
-
-| Check | Actual failure | Correction / limitation |
+| Check | Actual issue | Correction / final evidence |
 |---|---|---|
-| OZ 5.6.1 / 5.5.0 EIP712 compile | Bytes uses MCOPY; invalid at Paris. Direct Aevum probe: -32000 invalid opcode MCOPY; PUSH0: 0x2a. | OZ 5.4.0 + Paris, then full registry creation eth_call passed. ADR 0003; no raised target or rewritten crypto. |
-| Initial contract negatives | Selector-only expectation missed custom-error args; digest helper consumed expectRevert. | Full encoded errors; signatures computed before expectRevert. Final suites pass. |
-| Pinned npm Foundry launcher | Did not propagate failed native exit code. | Resolve official pinned executable and forward exit; invalid-flag test proves failure status. |
-| First Windows cast invocation | Native spawn UNKNOWN immediately after install. | Normal retry ran cast 1.7.1; no OS policy change. |
-| Initial API/lint checks | Strict UUID body conversion, import/format and SQL/message line errors. | Explicit UUID adapter, lint/format fixes; final checks pass. |
-| First final Python run | 7 failed / 93 passed: six cp1252 Unicode reads; nondeterministic ACL test replaced lead and correctly got 422, rather than intended outsider 404. | Explicit UTF-8 and select second contributor by ID. Corrected full run 104 passed includes four added malformed-RPC cases. |
-| Overlapping log retry | Windows could not overwrite log held by first regression. | Waited and used a separate log; failed redirection is not counted as a test run/pass. |
-| Staging lock copy | Source copy overwrote regenerated npm lock with old version. | Regenerate/copy correct lock; clean npm ci and affected Node/contracts checks passed. |
-| Forge format check | Empty catch formatting unstable across runs. | Equivalent explicit returns in handler catch blocks; final format and all 22 tests passed. |
-| Compose rebuild | Recreated dependency Anvil, deleting fixtures; getCode returned 0x. | Preserve historical receipts, redeploy fresh local fixtures; --no-deps restart. Guide builds before fixture deployment. Actual HTTP smoke passed afterward. |
-| First HTTP smoke | Assertion expected wallet challenge 201; implemented/OpenAPI response 200. | Corrected test assertion; actual full HTTP smoke passed. |
+| First escrow compile | Solidity stack-too-deep in funding validation/storage. | Split validation/record/transfer helpers; reused exact existing memory ProtocolCodec. No viaIR or raised EVM target. Final 50 tests passed. |
+| First source-worker checks | 3 failed / 6 passed: fresh inbox timestamps were compared against application clock, making jobs temporarily ineligible relative to DB defaults. | Queue eligibility/retry uses DB clock; corrected combined evidence/settlement/adapter run 32 passed, final full 151 passed. |
+| First settlement fixture run | 6 failed / 17 passed: explicit FakeRPC lacked confirmations settings; verification safely returned unavailable. | Test fixture supplies real configured settings; final 20 API checks and complete E2E passed. |
+| Formatting/lint | Long SQL/messages/imports, an unused E2E version and unstable long arithmetic formatting. | Formatted source and explicit whole/remainder independent fallback oracle; final Ruff/Forge format passed. |
+| Invariant review | One random handler revert from uint8 index+1 overflow; invariant itself still passed. | Widened handler index arithmetic; rerun all 50 contracts with zero handler reverts. No production contract behavior changed. |
+| Receipt review | Event-only confirmation did not cross-check all immutable stored tranche facts. | Added confirmed-state checks and a state-root tamper adversarial case; final complete 151 passed. |
+| First final Next build | Native Windows worker exited 3221226505 (0xC0000409) during static generation after successful compilation/types. | Unchanged isolated retry passed full build. No product/source workaround or false initial pass claimed. |
 
-Non-failing warnings: Starlette's httpx TestClient backend is deprecated in favor of httpx2. Minimal Foundry invariant harness omits optional target/exclusion metadata getters; explicit targetContracts and call tables confirm 4,096 handler calls/invariant, zero reverts. No independent security audit is implied.
+Nonfailing warnings: one Starlette httpx TestClient deprecation; minimal Foundry invariant harness omits optional metadata getters (explicit targets/call tables prove execution); Playwright NO_COLOR/FORCE_COLOR warning. No security audit or production acceptance implied.
 
-## Not run / not accepted
+## Not run / still open
 
-- Actual Aevum deploy/faucet/activation/funding/anchor/claim/refund/dispute: **not run**. No dedicated public deployer/signing session or gas; tools only preflight, unsigned prepare and read-only verify. No public escrow exists. Constructor simulation is not deployment/finality.
-- Hosted SMTP/TLS, public hosting, production sessions/retention, continuous indexer and automatic reorg recovery: not accepted by local tests.
-- Complete TC01–21 / G1: open. Registry portions of TC02/09/13/17/19/20 exercised; escrow/evidence/dispute/conservation and live TC08 remain future work.
-- Production UI remains unapproved/unimplemented. Existing design QA not rerun because UI files did not change; earlier results remain historical.
-- GitHub-hosted CI outcome unverified. Workflow provisions PG/Mailpit/Anvil after compile; local results do not establish remote success. No merge, registration, license grant, submission or real-money action.
+- **Actual Aevum deployment, faucet, activation, funding, anchor, payout/refund/dispute: not run; zero public transactions.** Three constructor eth_calls and temporary dependency overrides establish compatibility only. Need dedicated public deployer address, owner-controlled signing session, tQDAY gas and client official tUSD8. Never request private keys in chat.
+- **Live GitHub App permissions/OAuth/webhook/readback:** not run. Credentials and owner-authorized installation/repository required; no registration or installation performed. Mock source data is labeled throughout.
+- Continuous external-event log import, automatic reorg recovery, complete out-of-band agreement-manifest reconciliation, production raw retention/erasure/scanning/access audit/key rotation/backups, independent contract audit and hosted SMTP operations remain open.
+- Production UI/visual approval, full TC01–21 end-to-end acceptance and P1 remain gated. Existing 37 exploration tests are not visual-direction approval.
+- GitHub Actions results are not inferred from local tests. No merge, branch rewrite, hackathon submission or public application deployment performed.

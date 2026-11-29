@@ -1,0 +1,11 @@
+{
+  "checkedAt": "2026-11-29T01:22:06.496823+00:00",
+  "kind": "LOCAL_SYNTHETIC_S3",
+  "endpoint": "http://127.0.0.1:19000",
+  "bucket": "guildflow-smoke-0b7d6f708f8a400f8288e5b15a60e610",
+  "transactions": [],
+  "status": "PASS",
+  "authenticatedRoundtrip": true,
+  "anonymousStatus": 403,
+  "digestSha256": "f5490fe8d4eef0c294554a6904770d4e62df7390b326d5668474010995b5e152"
+}

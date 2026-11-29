@@ -1,4 +1,4 @@
-# Aevum AgreementRegistry deployment workflow
+# Aevum contract suite deployment workflow
 
 Status: read-only constructor preflight verified; **no public deployment or transaction has occurred**. The preparation/recording tools cannot sign or broadcast. Actual signing happens in a dedicated user-controlled test wallet after authorization for the deployment.
 
@@ -8,7 +8,7 @@ Official sources rechecked 2026-11-29: [network](https://wiki.qday.info/Knowledg
 
 - A dedicated testnet EOA deployer under the owner's control. Only its **public address** is needed to prepare and estimate the transaction. Never put a private key, seed phrase, keystore password or login code in chat, Git, shell command arguments, reports or API requests.
 - Claim testnet tQDAY from the official faucet in the wallet/browser. The tool estimates gas against the actual deployment and reports the required maximum native units plus current balance; there is no invented fixed faucet amount. It refuses to declare ready if balance is insufficient. Faucet allocation, login/captcha requirements and actual funding are unverified; no claim was made.
-- Registry deployment/activation spends gas only, not tUSD8. The later funding slice needs official tUSD8 in the client wallet and gas for the submitting actors; an ERC20 balance does not pay gas.
+- Contract deployment/activation spends gas only, not tUSD8. Funding needs official tUSD8 in the client wallet and tQDAY for submitting actors; an ERC20 balance does not pay gas. No faucet claim has been made.
 - Agreement signing requires distinct client, 2–5 contributors and resolver EOAs. The five-party demo uses client + three contributors + resolver. Typed-data signing itself needs no gas; a permissionless relayer may pay activation gas. Never use Anvil or deterministic golden-fixture keys on Aevum.
 
 ## 1. Compile and run the read-only preflight
@@ -53,3 +53,33 @@ The verifier checks chain/token, prepared source/artifact, expected address, suc
 Configure `GUILDFLOW_REGISTRY_ADDRESS` and `GUILDFLOW_REGISTRY_CODE_HASH` **only from this confirmed manifest**, not the preflight simulation. API projects snapshot configured deployment identity immutably. Registry-only success does not establish escrow, evidence, token transfer, payment readiness or final Aevum confirmation policy.
 
 Commit the public deployment manifest with actual verification results after the authorized operation. Update STATUS/RESULTS and push the review branch. Keep G1 open until the complete intended real Aevum integration is evidenced. No mainnet or real-money use is included.
+
+## Full Evidence/Protected Settlement suite
+
+The registry-only commands above remain supported. The suite tool uses the same pinned compiler/target/OZ, official token, nonce/balance guards and read-only receipt validation. Actual 2026-11-29 constructor preflight passed for all three components:
+
+```sh
+npm run aevum:suite -- preflight
+```
+
+The report is docs/testing/aevum-suite-preflight.json. Registry and EvidenceRegistry runtime dependencies are injected only into the eth_call state override at temporary addresses. They are **not deployed**. Its runtime hashes must never configure real API identities. `transactions: []` and `transactionsSent: 0` are intentional.
+
+Prepare and record sequentially; each subsequent step needs the actual confirmed predecessor manifest, not an unsigned/preflight file:
+
+```sh
+npm run aevum:suite -- prepare --contract AgreementRegistry --deployer PUBLIC_ADDRESS --out deployments/aevum/registry-unsigned.json
+# Owner reviews and broadcasts the unsigned creation locally when authorized.
+npm run aevum:suite -- record --prepared deployments/aevum/registry-unsigned.json --tx ACTUAL_REGISTRY_TX --out deployments/aevum/registry.json
+
+npm run aevum:suite -- prepare --contract EvidenceRegistry --deployer PUBLIC_ADDRESS --registry-manifest deployments/aevum/registry.json --out deployments/aevum/evidence-unsigned.json
+# Owner broadcasts; zero anchor operator is the default, so contributors self-anchor.
+npm run aevum:suite -- record --prepared deployments/aevum/evidence-unsigned.json --tx ACTUAL_EVIDENCE_TX --out deployments/aevum/evidence.json
+
+npm run aevum:suite -- prepare --contract MilestoneEscrow --deployer PUBLIC_ADDRESS --registry-manifest deployments/aevum/registry.json --evidence-manifest deployments/aevum/evidence.json --out deployments/aevum/escrow-unsigned.json
+# Owner broadcasts.
+npm run aevum:suite -- record --prepared deployments/aevum/escrow-unsigned.json --tx ACTUAL_ESCROW_TX --out deployments/aevum/escrow.json
+```
+
+All PUBLIC_ADDRESS/ACTUAL_* values above are placeholders, never observed addresses/hashes. Supply `--source-root G:/GuildFlow` when using a matching NTFS build of a clean committed source checkout. Dependency verification binds canonical creation receipts, exact compiled creation input/runtime (normalizing only compiler-declared immutable slots), code hashes, confirmation depth and constructor relationships. Escrow always receives official six-decimal tUSD8. An explicit nonzero `--operator` on EvidenceRegistry is immutable and authorizes anchoring only; no operator should be introduced without reviewing that public deployment choice.
+
+After all actual records verify, configure registry, evidence and escrow addresses **and runtime hashes**, token, RPC and chain from those manifests. Create fresh API projects with immutable deployment identity; do not repoint a frozen local project. Run a small fully signed Aevum flow with real confirmed activation/funding/anchor/submission/acceptance/claim/dispute/timeout receipts and conservation measurements before closing G1. These flows require client tUSD8 and tQDAY for actors who submit; dedicated wallet funding/balances remain unverified. Never reuse local test keys. Public gas estimation and wallet review happen at preparation time, not from simulated constructor gas alone.

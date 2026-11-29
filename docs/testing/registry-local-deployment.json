@@ -1,28 +1,36 @@
 {
   "kind": "LOCAL_ANVIL_ONLY",
-  "checkedAt": "2026-11-28T23:34:18.217Z",
+  "checkedAt": "2026-11-29T01:16:46.147Z",
   "chainId": 31337,
   "deployer": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
-  "registry": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
-  "registryCodeHash": "0x6e90aa18b9492168ca09ad3c52a7b6708285cbfdfb5cf4540934cd9d11eeb379",
-  "token": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
-  "escrow": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0",
+  "registry": "0xe6e340d132b5f46d1e472debcd681b2abc16e57e",
+  "registryCodeHash": "0xd2358fed4c2a9c949a1b4d58b7012577f58142ea6d8a6f6e24dfbc3a53b63c16",
+  "token": "0xc3e53f4d16ae77db1c982e75a937b9f60fe63690",
+  "escrow": "0x9e545e3c0baab3e08cdfd552c960a1050f373042",
+  "escrowCodeHash": "0xc044d9f0253f39336bc750c6a07a73830549c46e5caa82df8a152dbbb16214a4",
+  "evidence": "0x84ea74d481ee0a5332c457a4d796187f6ba67feb",
+  "evidenceCodeHash": "0xc48e6615819de74abe6d9ff0227b762c5a53aa44897870bf610b7150d5ebcd04",
   "transactions": [
     {
       "contract": "AgreementRegistry",
-      "txHash": "0x1efea07f74339894f74f7a713f0a3a108dddfbcecb71540c836c967b7b18471b",
-      "blockNumber": "48"
+      "txHash": "0x0fcd037502b8b1a2549a02f64c16552f217f352a3f6b93860e2200b4ce001cb6",
+      "blockNumber": "2817"
     },
     {
       "contract": "MockToken",
-      "txHash": "0x05afea3617938a5ebe3601709a8e4f579b5be0efb2cbcbceb9c4b9a981020aab",
-      "blockNumber": "50"
+      "txHash": "0x673f080998c25409f7269a9ef16fd4d0133c914b7fded187ea1e639e2578a6ec",
+      "blockNumber": "2818"
     },
     {
-      "contract": "LocalEscrowPlaceholder",
-      "txHash": "0xe2ba2c157b58911dbd29be9aa70d37ab0940dce881a8b66612531cd3419452e9",
-      "blockNumber": "51"
+      "contract": "EvidenceRegistry",
+      "txHash": "0x1341ddbd525ab142747f189db830333b42f3460005c4e4630f978b7847ddc394",
+      "blockNumber": "2820"
+    },
+    {
+      "contract": "MilestoneEscrow",
+      "txHash": "0xff829bd85d1d47912738db407c9f7aaaee1dfda46c1ccac91e8a5abb152f892d",
+      "blockNumber": "2822"
     }
   ],
-  "note": "Mock token and nonfinancial escrow placeholder only. No Aevum deployment, funding or settlement."
+  "note": "Actual local contracts with synthetic mock token. No Aevum deployment or real funds."
 }

@@ -1,0 +1,259 @@
+
+> guildflow@0.0.0 test
+> node --test scripts/protocol.test.mjs scripts/agreement.test.mjs scripts/tooling.test.mjs scripts/deployment.test.mjs scripts/evidence.test.mjs scripts/suite-deployment.test.mjs
+
+TAP version 13
+# Subtest: EIP-712 signatures and odd milestone proofs match frozen shared vectors
+ok 1 - EIP-712 signatures and odd milestone proofs match frozen shared vectors
+  ---
+  duration_ms: 105.8222
+  ...
+# Subtest: deployment preflight rejects wrong chain and token metadata
+ok 2 - deployment preflight rejects wrong chain and token metadata
+  ---
+  duration_ms: 1.9325
+  ...
+# Subtest: constructor simulation must return runtime code
+ok 3 - constructor simulation must return runtime code
+  ---
+  duration_ms: 1.2055
+  ...
+# Subtest: unsigned preparation binds source, nonce, fees and testnet without signing
+ok 4 - unsigned preparation binds source, nonce, fees and testnet without signing
+  ---
+  duration_ms: 8.0547
+  ...
+# Subtest: pending nonces and mismatched deployment receipts are rejected
+ok 5 - pending nonces and mismatched deployment receipts are rejected
+  ---
+  duration_ms: 1.0928
+  ...
+# Subtest: receipt recording binds confirmed creation, domain, source and bytecode
+ok 6 - receipt recording binds confirmed creation, domain, source and bytecode
+  ---
+  duration_ms: 1.3927
+  ...
+# Subtest: receipt recording rejects reverted
+ok 7 - receipt recording rejects reverted
+  ---
+  duration_ms: 1.3066
+  ...
+# Subtest: receipt recording rejects wrong sender
+ok 8 - receipt recording rejects wrong sender
+  ---
+  duration_ms: 0.9591
+  ...
+# Subtest: receipt recording rejects wrong creation code
+ok 9 - receipt recording rejects wrong creation code
+  ---
+  duration_ms: 0.9319
+  ...
+# Subtest: receipt recording rejects wrong nonce
+ok 10 - receipt recording rejects wrong nonce
+  ---
+  duration_ms: 1.1555
+  ...
+# Subtest: receipt recording rejects wrong value
+ok 11 - receipt recording rejects wrong value
+  ---
+  duration_ms: 1.2707
+  ...
+# Subtest: receipt recording rejects insufficient depth
+ok 12 - receipt recording rejects insufficient depth
+  ---
+  duration_ms: 0.8938
+  ...
+# Subtest: receipt recording rejects reorg
+ok 13 - receipt recording rejects reorg
+  ---
+  duration_ms: 1.0079
+  ...
+# Subtest: receipt recording rejects missing code
+ok 14 - receipt recording rejects missing code
+  ---
+  duration_ms: 0.7513
+  ...
+# Subtest: receipt recording rejects wrong domain
+ok 15 - receipt recording rejects wrong domain
+  ---
+  duration_ms: 1.0379
+  ...
+# Subtest: receipt recording rejects tampered prepared source
+ok 16 - receipt recording rejects tampered prepared source
+  ---
+  duration_ms: 0.55
+  ...
+# Subtest: receipt recording rejects tampered prepared address
+ok 17 - receipt recording rejects tampered prepared address
+  ---
+  duration_ms: 0.6197
+  ...
+# Subtest: independent verifier accepts odd Merkle tree and confirmed scoped fixture only
+ok 18 - independent verifier accepts odd Merkle tree and confirmed scoped fixture only
+  ---
+  duration_ms: 28.0078
+  ...
+# Subtest: independent verifier rejects changed canonical byte
+ok 19 - independent verifier rejects changed canonical byte
+  ---
+  duration_ms: 2.2575
+  ...
+# Subtest: independent verifier rejects changed record
+ok 20 - independent verifier rejects changed record
+  ---
+  duration_ms: 2.1607
+  ...
+# Subtest: independent verifier rejects wrong milestone
+ok 21 - independent verifier rejects wrong milestone
+  ---
+  duration_ms: 2.8659
+  ...
+# Subtest: independent verifier rejects wrong contributor
+ok 22 - independent verifier rejects wrong contributor
+  ---
+  duration_ms: 1.1794
+  ...
+# Subtest: independent verifier rejects wrong sibling
+ok 23 - independent verifier rejects wrong sibling
+  ---
+  duration_ms: 1.2294
+  ...
+# Subtest: independent verifier rejects accepted as provenance
+ok 24 - independent verifier rejects accepted as provenance
+  ---
+  duration_ms: 1.2239
+  ...
+# Subtest: independent verifier rejects numeric time
+ok 25 - independent verifier rejects numeric time
+  ---
+  duration_ms: 1.3637
+  ...
+# Subtest: independent verifier rejects duplicate record
+ok 26 - independent verifier rejects duplicate record
+  ---
+  duration_ms: 1.8559
+  ...
+# Subtest: independent verifier rejects untrusted registry
+ok 27 - independent verifier rejects untrusted registry
+  ---
+  duration_ms: 2.212
+  ...
+# Subtest: independent verifier rejects wrong chain
+ok 28 - independent verifier rejects wrong chain
+  ---
+  duration_ms: 3.7802
+  ...
+# Subtest: independent verifier rejects wrong code
+ok 29 - independent verifier rejects wrong code
+  ---
+  duration_ms: 1.8923
+  ...
+# Subtest: independent verifier rejects reverted receipt
+ok 30 - independent verifier rejects reverted receipt
+  ---
+  duration_ms: 1.836
+  ...
+# Subtest: independent verifier rejects reorg
+ok 31 - independent verifier rejects reorg
+  ---
+  duration_ms: 1.8245
+  ...
+# Subtest: independent verifier rejects insufficient confirmations
+ok 32 - independent verifier rejects insufficient confirmations
+  ---
+  duration_ms: 1.6182
+  ...
+# Subtest: independent verifier rejects wrong event scope
+ok 33 - independent verifier rejects wrong event scope
+  ---
+  duration_ms: 3.5437
+  ...
+# Subtest: independent verifier rejects wrong event root
+ok 34 - independent verifier rejects wrong event root
+  ---
+  duration_ms: 1.9246
+  ...
+# Subtest: independent verifier rejects wrong source contract
+ok 35 - independent verifier rejects wrong source contract
+  ---
+  duration_ms: 1.7701
+  ...
+# Subtest: independent verifier rejects wrong calldata
+ok 36 - independent verifier rejects wrong calldata
+  ---
+  duration_ms: 2.1809
+  ...
+# Subtest: independent verifier rejects unanchored state
+ok 37 - independent verifier rejects unanchored state
+  ---
+  duration_ms: 1.9059
+  ...
+# Subtest: JCS and Unicode raw-byte digest match frozen vectors
+ok 38 - JCS and Unicode raw-byte digest match frozen vectors
+  ---
+  duration_ms: 7.7277
+  ...
+# Subtest: OZ odd-leaf and single-leaf proofs reject tampering
+ok 39 - OZ odd-leaf and single-leaf proofs reject tampering
+  ---
+  duration_ms: 11.8409
+  ...
+# Subtest: terms encode exact Solidity widths and all signed fields
+ok 40 - terms encode exact Solidity widths and all signed fields
+  ---
+  duration_ms: 17.0274
+  ...
+# Subtest: dependency verification checks exact pinned runtime outside immutable slots
+ok 41 - dependency verification checks exact pinned runtime outside immutable slots
+  ---
+  duration_ms: 16.217
+  ...
+# Subtest: deployment dependencies reject wrong chain
+ok 42 - deployment dependencies reject wrong chain
+  ---
+  duration_ms: 1.7161
+  ...
+# Subtest: deployment dependencies reject reverted receipt
+ok 43 - deployment dependencies reject reverted receipt
+  ---
+  duration_ms: 2.3989
+  ...
+# Subtest: deployment dependencies reject reorg
+ok 44 - deployment dependencies reject reorg
+  ---
+  duration_ms: 2.2547
+  ...
+# Subtest: deployment dependencies reject missing confirmations
+ok 45 - deployment dependencies reject missing confirmations
+  ---
+  duration_ms: 1.8683
+  ...
+# Subtest: deployment dependencies reject wrong code hash
+ok 46 - deployment dependencies reject wrong code hash
+  ---
+  duration_ms: 2.3344
+  ...
+# Subtest: deployment dependencies reject forged runtime
+ok 47 - deployment dependencies reject forged runtime
+  ---
+  duration_ms: 2.3357
+  ...
+# Subtest: dependent preparation requires actual confirmed predecessor manifests
+ok 48 - dependent preparation requires actual confirmed predecessor manifests
+  ---
+  duration_ms: 2.0656
+  ...
+# Subtest: native Foundry failures fail the npm/CI gate
+ok 49 - native Foundry failures fail the npm/CI gate
+  ---
+  duration_ms: 120.9622
+  ...
+1..49
+# tests 49
+# suites 0
+# pass 49
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 866.1975

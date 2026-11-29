@@ -3,10 +3,23 @@ import uuid
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from pydantic import BaseModel
 from sqlalchemy.exc import IntegrityError, OperationalError
 from starlette.exceptions import HTTPException
 
 from app.core.errors import APIError
+
+
+class ValidationDetail(BaseModel):
+    location: list[str | int]
+    type: str
+
+
+class ErrorResponse(BaseModel):
+    code: str
+    message: str
+    requestId: str
+    details: list[ValidationDetail] | None = None
 
 
 class BodyLimitMiddleware:

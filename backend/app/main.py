@@ -11,9 +11,14 @@ from app.auth.mail import SMTPMailer
 from app.auth.router import router as auth_router
 from app.core.config import Settings, get_settings
 from app.core.db import load_models, make_engine
-from app.core.http import BodyLimitMiddleware, install_errors
+from app.core.http import BodyLimitMiddleware, ErrorResponse, install_errors
 from app.core.readiness import check_readiness
+from app.evidence.router import router as evidence_router
+from app.integrations.github import GithubClient
+from app.integrations.router import router as integrations_router
 from app.projects.router import router as projects_router
+from app.settlement.router import router as settlement_router
+from app.work_items.router import router as work_items_router
 from app.workspace.router import router as workspace_router
 
 
@@ -34,13 +39,24 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @asynccontextmanager
     async def lifespan(_):
         yield
+        app.state.registry.close()
+        app.state.github.close()
         engine.dispose()
 
-    app = FastAPI(title="GuildFlow API", version="0.1.0", lifespan=lifespan)
+    app = FastAPI(
+        title="GuildFlow API",
+        version="0.1.0",
+        lifespan=lifespan,
+        responses={
+            status: {"model": ErrorResponse}
+            for status in [400, 401, 403, 404, 409, 413, 422, 429, 503]
+        },
+    )
     app.state.settings = settings
     app.state.engine = engine
     app.state.registry = RegistryRPC(settings)
     app.state.mailer = SMTPMailer(settings)
+    app.state.github = GithubClient(settings)
     install_errors(app)
     app.add_middleware(BodyLimitMiddleware, maximum=settings.body_limit_bytes)
     app.add_middleware(
@@ -66,6 +82,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(workspace_router)
     app.include_router(projects_router)
     app.include_router(agreements_router)
+    app.include_router(work_items_router)
+    app.include_router(integrations_router)
+    app.include_router(evidence_router)
+    app.include_router(settlement_router)
     return app
 
 

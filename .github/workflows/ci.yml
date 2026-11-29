@@ -40,7 +40,7 @@ jobs:
       - run: npm ci
       - run: uv sync --frozen
         working-directory: backend
-      - run: npm test && npm run test:contracts && npm run format:check
+      - run: npm run test:contracts && npm test && npm run format:check
       - name: Start local Anvil for real registry integration
         run: |
           npm run anvil > /tmp/guildflow-anvil.log 2>&1 &

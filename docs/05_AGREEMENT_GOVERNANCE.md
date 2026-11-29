@@ -23,3 +23,11 @@ Fund only currently active version; escrow pins exact version/terms for mileston
 
 ## Example
 3 members sign 180 tUSD8 M1 (72/63/45) and 120 M2 (48/42/30). M1 funded. Change request adds new feature and revises only M2; all parties review and sign v2. Existing M1 funding/claim continues under v1. No majority can seize the 63 tranche.
+
+## Implemented funded-state adapter — 2026-11-29
+
+The previous conservative restriction on all existing terms is replaced by verified escrow state. Before freeze, each new signature and activation preparation, verify registry/evidence/escrow runtime hashes and immutable bindings, then enumerate funded milestones at both latest and confirmed blocks. Different funding identities fail closed until confirmation. Missing config, malformed state, missing original active/superseded manifest or a terms-leaf mismatch returns conflict/unavailable; none is interpreted as unfunded.
+
+For every milestone ever funded, preserve its complete original manifest body (including prose), even after final payout. Preserve top-level title/scope/acceptanceCriteria whenever any work was funded, because those statements apply to funded work too. Revise unfunded milestones or add prospective work in their own milestone scope. The contract independently pins financial terms; a malicious fully signed out-of-band narrative amendment cannot rewrite escrow. Reconcile out-of-band activation before preparing the next API candidate.
+
+Milestone authoring stores immutable draft revisions. Proposal creation opens an immutable reviewed payload/electorate immediately; there is no persisted draft-proposal API. Latest contributor votes use strict majority, remain advisory, and APPROVED/REJECTED does not replace unanimous signatures. Optional proposalId binds the exact reviewed milestone/scope changes and base/electorate to a frozen candidate; activation marks it APPLIED and obsolete proposals STALE. Task status ACCEPTED is coordination self-report, never client tranche acceptance or payment authority.

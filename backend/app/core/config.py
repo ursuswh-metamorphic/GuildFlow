@@ -17,6 +17,9 @@ class Settings(BaseSettings):
     registry_address: str | None = None
     registry_code_hash: str | None = None
     escrow_address: str | None = None
+    escrow_code_hash: str | None = None
+    evidence_address: str | None = None
+    evidence_code_hash: str | None = None
     token_address: str | None = None
     confirmations: int = 2
     environment: Literal["local", "testnet"] = "local"
@@ -31,8 +34,16 @@ class Settings(BaseSettings):
     smtp_password: SecretStr | None = None
     mail_from: str = "noreply@guildflow.invalid"
     body_limit_bytes: int = 262144
+    evidence_encryption_key: SecretStr | None = None
+    github_app_id: int | None = None
+    github_app_slug: str | None = None
+    github_app_private_key: SecretStr | None = None
+    github_client_id: str | None = None
+    github_client_secret: SecretStr | None = None
+    github_webhook_secret: SecretStr | None = None
+    github_callback_url: str = "http://localhost:8000/api/v1/integrations/github/callback"
 
-    @field_validator("registry_address", "escrow_address", "token_address")
+    @field_validator("registry_address", "escrow_address", "evidence_address", "token_address")
     @classmethod
     def deployment_address(cls, value):
         if value is None or value == "":
@@ -41,7 +52,7 @@ class Settings(BaseSettings):
 
         return normalize_address(value)
 
-    @field_validator("registry_code_hash")
+    @field_validator("registry_code_hash", "escrow_code_hash", "evidence_code_hash")
     @classmethod
     def code_hash(cls, value):
         import re
@@ -51,6 +62,18 @@ class Settings(BaseSettings):
         if value is not None and not re.fullmatch(r"0x[0-9a-fA-F]{64}", value):
             raise ValueError("registry_code_hash must be bytes32 hex")
         return value.lower() if value else None
+
+    @field_validator("evidence_encryption_key")
+    @classmethod
+    def encryption_key(cls, value):
+        if value is not None and value.get_secret_value() == "":
+            return None
+        if value is not None:
+            import base64
+
+            if len(base64.b64decode(value.get_secret_value(), validate=True)) != 32:
+                raise ValueError("evidence_encryption_key must encode 32 random bytes")
+        return value
 
     @model_validator(mode="after")
     def security_configuration(self) -> "Settings":
@@ -73,6 +96,19 @@ class Settings(BaseSettings):
             raise ValueError("Testnet hosted authentication requires HTTPS and SMTP STARTTLS")
         if self.confirmations < 1 or self.confirmations > 100:
             raise ValueError("confirmations must be between 1 and 100")
+        callback = urlsplit(self.github_callback_url)
+        if callback.username or callback.password or callback.query or callback.fragment:
+            raise ValueError("Invalid GitHub callback URL")
+        if (
+            self.github_client_id
+            and callback.scheme != "https"
+            and not (
+                self.environment == "local"
+                and callback.scheme == "http"
+                and callback.hostname in {"localhost", "127.0.0.1"}
+            )
+        ):
+            raise ValueError("GitHub callback requires HTTPS except local loopback")
         return self
 
 

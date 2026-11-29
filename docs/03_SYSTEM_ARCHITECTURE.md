@@ -1,6 +1,8 @@
 # 03 — System architecture
 Decision: modular monolith, EVM-first, single chain per project; one codebase, first Aevum 44005. No microservices or bridge. Deploy immutable contracts; per-chain config and ABI adapter. Proposed stack, verify compatible versions and lock dependencies.
 
+Implementation checkpoint 2026-11-29: AgreementRegistry, EvidenceRegistry and MilestoneEscrow are implemented with a FastAPI modular monolith and durable PostgreSQL GitHub delivery worker. Bounded encrypted snapshots live in PostgreSQL for this slice (ADR 0004); optional local S3 remains infrastructure smoke only. Confirmed settlement reads are pinned to one verified block; stored chain_events are append-only API-observed receipt facts, not a complete background indexer. Automatic log backfill/reorg reconciliation below remains an operational gap. Next.js production UI is still gated.
+
 ```mermaid
 flowchart TD
   U[Next.js web / wallet] --> API[FastAPI modular monolith]

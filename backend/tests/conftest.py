@@ -1,3 +1,4 @@
+import base64
 import os
 import re
 from dataclasses import dataclass
@@ -40,6 +41,18 @@ class FakeRegistry:
         self.timestamp = 1796000000
         self.contract_wallets = set()
         self.receipt = None
+        self.funded = {}
+
+    def close(self):
+        pass
+
+    def funded_snapshot(self, project):
+        return {
+            "milestones": self.funded,
+            "blockNumber": 1,
+            "blockHash": "0x" + "11" * 32,
+            "timestamp": self.timestamp,
+        }
 
     def snapshot(self, project, confirmed=False):
         return {
@@ -103,11 +116,17 @@ def api(database_url):
         registry_code_hash="0x" + "55" * 32,
         escrow_address="0x" + "66" * 20,
         token_address="0x" + "77" * 20,
+        escrow_code_hash="0x" + "88" * 32,
+        evidence_address="0x" + "99" * 20,
+        evidence_code_hash="0x" + "aa" * 32,
+        evidence_encryption_key=base64.b64encode(os.urandom(32)).decode(),
     )
     app = create_app(settings)
     app.state.mailer = Mailbox()
     app.state.registry = FakeRegistry()
     yield app
+    app.state.github.close()
+    app.state.registry.close()
     app.state.engine.dispose()
 
 

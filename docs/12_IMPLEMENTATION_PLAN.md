@@ -1,4 +1,6 @@
 # 12 — Implementation plan | target 29/11–11/12/2026
+
+2026-11-29 checkpoint: backend/registry and Evidence/Protected Settlement slices are implemented and locally verified. G0 is partial; G1 awaits actual Aevum deployment/receipts and the complete intended payment smoke. Keep P1 deferred until the core Aevum flow works. G-DESIGN remains unapproved; production frontend cannot proceed. Next: authorized dedicated test-wallet deployment and receipts, live GitHub App OAuth/permissions smoke, external-event/reorg reconciliation and bounded storage operations. Exact evidence and limits: [STATUS.md](STATUS.md), [testing/RESULTS.md](testing/RESULTS.md).
 Deadline 11/12 15:00 ICT. Target internal submission 10/12. Schedule is a planning assumption, not guarantee; solo/agent-assisted. Build one vertical slice early, parallelize design research and core, freeze features by 07/12. No premature microservices.
 
 | Date (ICT) | Workstream | Deliverable / acceptance |

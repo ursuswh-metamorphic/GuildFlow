@@ -41,6 +41,9 @@ def create_project(
         registry_address=settings.registry_address,
         registry_code_hash=settings.registry_code_hash,
         escrow_address=settings.escrow_address,
+        escrow_code_hash=settings.escrow_code_hash,
+        evidence_address=settings.evidence_address,
+        evidence_code_hash=settings.evidence_code_hash,
         token_address=settings.token_address,
     )
     db.add(project)

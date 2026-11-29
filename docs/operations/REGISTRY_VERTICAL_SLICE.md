@@ -1,6 +1,6 @@
 # Authentication → workspace → signed registry
 
-This is a backend/contract slice for synthetic testnet development. The web app remains a foundation notice; design approval is still required before production screens. No escrow, evidence ingestion, settlement or AI execution is included.
+This walkthrough covers the registry portion of synthetic testnet development. The web app remains a foundation notice and design approval is required. Escrow/evidence/settlement are now covered in the [protected settlement walkthrough](EVIDENCE_PROTECTED_SETTLEMENT.md); AI execution remains excluded.
 
 ## Start locally
 
@@ -18,7 +18,7 @@ node scripts/deploy-local-registry.mjs
 docker compose --env-file .env.local-registry up -d --no-deps migrate api worker web
 ```
 
-The local fixture deployer refuses any chain other than loopback Anvil 31337. It uses only Anvil's public disposable unlocked account. It deploys AgreementRegistry, a mock token and a local-only, nonfinancial escrow placeholder; `.env.local-registry` contains public addresses/code hash, never a key. The placeholder cannot be used as an Aevum escrow. Do not restart/recreate Anvil between deploying and using these addresses. `up --build` may rebuild/recreate dependencies including Anvil, so build before fixture deployment and use `--no-deps` afterward. After an Anvil reset, redeploy fixtures and use fresh projects; signed project deployments are immutable.
+The local fixture deployer refuses chains other than loopback Anvil 31337 and uses only disposable unlocked accounts. It now deploys real AgreementRegistry, MOCK token, EvidenceRegistry and MilestoneEscrow. `.env.local-registry` contains public addresses/runtime hashes, never keys. Old placeholder deployments are historical and never Aevum identities. Do not recreate Anvil between deploying and using these addresses. Build images before deployment, then restart with --no-deps. After a chain reset, redeploy and create fresh projects because signed deployment identities are immutable.
 
 Compose exposes API docs at http://127.0.0.1:8000/docs and the synthetic email inbox at http://127.0.0.1:18025. All ports bind loopback. API requests use `Origin: http://localhost:3000`. Mailpit is a local SMTP sink, not external email delivery. The API refuses hosted-testnet insecure cookies or SMTP without STARTTLS. Hosted SMTP credentials are operator secrets; store them outside Git, never in chat.
 
@@ -30,7 +30,7 @@ Compose exposes API docs at http://127.0.0.1:8000/docs and the synthetic email i
 4. The lead freezes a complete manifest with baseVersion `"0"`, version `"1"` and zero prevHash. Copy the exact schema from generated OpenAPI/shared fixtures and use the project's actual addresses. The manifest must include future signing/new-milestone deadlines, sorted contributors/milestones/allocations and integer decimal strings. All parties sign the returned EIP-712 typed data locally, each submitting its own signature.
 5. GET the candidate's `/activation` after all signatures. It returns unsigned calldata, chain/to/from/value, simulation and gas estimate. A wallet/relayer broadcasts externally. The registry is permissionless to execute but requires every fixed party's signature, including the resolver.
 6. POST `/agreements/{candidateId}/confirm` with the actual transaction hash. Pending is not active. Receipt, confirmations, canonical block, event and registry state must agree before activation is projected. GET project/agreement history exposes confirmed facts.
-7. Freeze v2 with baseVersion `"1"`, version `"2"` and prevHash equal to v1's manifestHash. Existing scope and milestone terms remain pinned in this first slice; prospective milestones can be appended. The funded/unfunded adapter and broader amendment flow come with escrow. Old manifests, proofs, signatures and activated versions remain immutable.
+7. Freeze v2 with baseVersion `"1"`, version `"2"` and prevHash equal to v1's manifestHash. The funded-state adapter preserves funded bodies and shared scope forever; unfunded milestones/new work may change through unanimous signatures. Old manifests, proofs, signatures and activated versions remain immutable.
 
 An expired signing attempt can be superseded with a fresh candidate UUID at the same next version. Archiving a database row cannot revoke a valid on-chain signature, so unexpired attempts are not casually cancelled. Revoking a wallet link does not rewrite financial parties; it blocks further API signing under that binding. Contract/delegated wallets are unsupported.
 
@@ -53,4 +53,4 @@ Do not run simultaneous chain E2E tests against the same Anvil/Mailpit instance.
 - Confirmation is an explicit API operation, not a continuously running indexer. Out-of-band activations need reconciliation/import before amendment. Reorg detection fails closed; automatic rollback/reimport is deferred.
 - Configured registry code hash and immutable project deployment identify contracts. Foundation health does not certify SMTP, registry finality or payment readiness.
 - No Aevum escrow exists yet. Public-chain complete agreement freeze deliberately requires a real escrow target; do not configure a dummy contract to bypass it. Registry-only deployment preparation is independent.
-- No funds move through AgreementRegistry. Full acceptance, evidence anchors, funding, claims/refunds, disputes and token conservation remain later slices under specs 05–07/10.
+- No funds move through AgreementRegistry. Evidence anchors, funding, claims/refunds, disputes and conservation are implemented in the separate protected settlement slice under 05–07/10; real Aevum acceptance remains open.

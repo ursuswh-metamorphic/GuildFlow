@@ -1,0 +1,56 @@
+{
+  "id": "19322b43-16c7-4ea3-b0fe-096d7e78f9c4",
+  "projectId": "0xf9086096392c49e7d91532bdea8e1bae512044e657fd329b8e4e492cfb25bb7a",
+  "milestoneId": "0x0101010101010101010101010101010101010101010101010101010101010101",
+  "contributor": "0x11b094f4b111cd9d53afd5bb9234849c6b891571",
+  "root": "0xcde975c249b58bec0339d140fdf68e68dc03e8157b9c9c6217ff1d72af3c0249",
+  "status": "CONFIRMED",
+  "chainId": 31337,
+  "registry": "0x4a679253410272dd5232b3ff7cf5dbb88f295319",
+  "registryCodeHash": "0x7aeaaafe5fe699e7576121b44da35a3902958fbd2ed9d0b7d6e404f8341c0f9f",
+  "txHash": "0x8bd82c0af129c43b883bd11ccdf12db5d6fb52bd3c755d625508eed324d325d6",
+  "blockNumber": 2764,
+  "blockHash": "0x575995233cd8a22f9d4fbcedbee180fd93299bbe86a6e804eeebd0767d38d875",
+  "records": [
+    {
+      "id": "0x514b96b15552ab44e483a2a1404a7f2af0addff18407f63417375998e438ecb9",
+      "record": {
+        "schemaVersion": "1",
+        "evidenceId": "0x514b96b15552ab44e483a2a1404a7f2af0addff18407f63417375998e438ecb9",
+        "projectId": "0xf9086096392c49e7d91532bdea8e1bae512044e657fd329b8e4e492cfb25bb7a",
+        "milestoneId": "0x0101010101010101010101010101010101010101010101010101010101010101",
+        "taskId": "9cb9832a-4544-4320-9079-6d720dc23d59",
+        "contributor": "0x11b094f4b111cd9d53afd5bb9234849c6b891571",
+        "sourceType": "GITHUB_PR",
+        "sourceId": "repo:8000000002:pr:7",
+        "sourceRevision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "sourceActorId": "100",
+        "observedAt": "1795914872",
+        "verificationLevel": "SOURCE_VERIFIED",
+        "contentHash": "0xe52f0990958364c347baf2db57c566587f624a864a063cb79bdff665a7703875",
+        "supersedes": null,
+        "summary": "Explicit synthetic GitHub HTTP fixture"
+      },
+      "canonicalRecord": "{\"contentHash\":\"0xe52f0990958364c347baf2db57c566587f624a864a063cb79bdff665a7703875\",\"contributor\":\"0x11b094f4b111cd9d53afd5bb9234849c6b891571\",\"evidenceId\":\"0x514b96b15552ab44e483a2a1404a7f2af0addff18407f63417375998e438ecb9\",\"milestoneId\":\"0x0101010101010101010101010101010101010101010101010101010101010101\",\"observedAt\":\"1795914872\",\"projectId\":\"0xf9086096392c49e7d91532bdea8e1bae512044e657fd329b8e4e492cfb25bb7a\",\"schemaVersion\":\"1\",\"sourceActorId\":\"100\",\"sourceId\":\"repo:8000000002:pr:7\",\"sourceRevision\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"sourceType\":\"GITHUB_PR\",\"summary\":\"Explicit synthetic GitHub HTTP fixture\",\"supersedes\":null,\"taskId\":\"9cb9832a-4544-4320-9079-6d720dc23d59\",\"verificationLevel\":\"SOURCE_VERIFIED\"}",
+      "recordHash": "0x44889490cbffd15e0258e8a37577c4353e43e343ce1ded9fd3af703385eb514f",
+      "contentHash": "0xe52f0990958364c347baf2db57c566587f624a864a063cb79bdff665a7703875",
+      "source": {
+        "state": "open",
+        "baseSHA": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "headSHA": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "mapping": "AUTHENTICATED_ACCOUNT_MATCH",
+        "mergeSHA": null,
+        "sourceURL": "https://github.com/synthetic/authorized/pull/7",
+        "taskTitle": "Synthetic deliverable",
+        "claimLimit": "Account/resource metadata only; not proof of authorship or quality.",
+        "pullNumber": "7",
+        "repositoryId": "8000000002",
+        "taskRevision": 1,
+        "taskAcceptanceCriteria": "Human review remains required"
+      },
+      "acceptance": "ON_CHAIN_SUBMISSION_FACT_SEPARATE",
+      "leaf": "0xcde975c249b58bec0339d140fdf68e68dc03e8157b9c9c6217ff1d72af3c0249",
+      "proof": []
+    }
+  ]
+}

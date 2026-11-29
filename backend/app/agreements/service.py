@@ -7,6 +7,7 @@ from sqlalchemy.orm import Session
 from app.agreements.chain import activation_data
 from app.agreements.manifest import AgreementManifest, commitments
 from app.agreements.models import AgreementCandidate, AgreementSignature, AgreementTerm
+from app.agreements.safety import check_amendment
 from app.api.schemas import AgreementView, SignatureView, TermsView
 from app.auth.crypto import recover_typed, typed_digest
 from app.core.errors import APIError, conflict, missing
@@ -111,6 +112,9 @@ def freeze(db, project, payload, registry, settings):
         project.registry_code_hash = settings.registry_code_hash
         project.escrow_address = settings.escrow_address
         project.token_address = settings.token_address
+        project.escrow_code_hash = settings.escrow_code_hash
+        project.evidence_address = settings.evidence_address
+        project.evidence_code_hash = settings.evidence_code_hash
     if (
         str(project.chain_id) != manifest.chainId
         or project.chain_project_id != manifest.projectId
@@ -169,17 +173,7 @@ def freeze(db, project, payload, registry, settings):
             raise conflict("Import/reconcile the active immutable manifest before amending it.")
         old = json.loads(previous.manifest_jcs)
         existing_ids = {m["milestoneId"] for m in old["milestones"]}
-        new = manifest.model_dump()
-        # Conservative first-slice boundary: no existing work is changed until the escrow
-        # funded-snapshot adapter exists. Adding prospective milestones is supported.
-        if any(old[key] != new[key] for key in ["scope", "acceptanceCriteria", "title"]):
-            raise conflict("Existing project scope remains pinned in this slice.")
-        new_milestones = {m["milestoneId"]: m for m in new["milestones"]}
-        if any(new_milestones.get(m["milestoneId"]) != m for m in old["milestones"]):
-            raise conflict(
-                "Existing milestone terms cannot change "
-                "until funded-snapshot checks are integrated."
-            )
+    check_amendment(db, project, manifest, registry)
     if any(
         int(m.submissionDeadline) <= snapshot["timestamp"]
         for m in manifest.milestones
@@ -187,8 +181,11 @@ def freeze(db, project, payload, registry, settings):
     ):
         raise APIError(422, "SUBMISSION_EXPIRED", "New milestone deadlines must be in the future.")
     result = commitments(manifest)
+    from app.work_items.policy import bind_proposal
+
     candidate = AgreementCandidate(
         project_id=project.id,
+        proposal_id=bind_proposal(db, project, payload),
         version=int(manifest.version),
         prev_hash=manifest.prevHash,
         manifest_jcs=result["canonical"],
@@ -230,6 +227,9 @@ def ensure_signable(db, candidate, project, registry):
     ):
         raise conflict("This candidate is stale or expired.")
     rebuilt = commitments(AgreementManifest.model_validate_json(candidate.manifest_jcs))
+    check_amendment(
+        db, project, AgreementManifest.model_validate_json(candidate.manifest_jcs), registry
+    )
     if (
         candidate.manifest_jcs != rebuilt["canonical"]
         or candidate.manifest_hash != rebuilt["manifestHash"]
@@ -349,5 +349,8 @@ def confirm(db, candidate, project, tx_hash, registry):
     candidate.confirmed_block_hash = confirmation["blockHash"]
     project.active_version = max(int(project.active_version), active["version"])
     project.status = "ACTIVE"
+    from app.work_items.policy import activated_proposals
+
+    activated_proposals(db, candidate, active["version"])
     db.flush()
     return True

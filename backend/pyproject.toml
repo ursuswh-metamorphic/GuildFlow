@@ -7,7 +7,8 @@ dependencies = [
   "sqlalchemy==2.1.9", "alembic==1.20.1", "psycopg[binary]==3.3.9",
   "uvicorn==0.55.0", "httpx==0.29.0", "rfc8785==0.1.4",
   "eth-hash[pycryptodome]==0.8.0", "eth-abi==6.0.0",
-  "eth-account==0.14.0", "email-validator==2.4.0"
+  "eth-account==0.14.0", "email-validator==2.4.0",
+  "PyJWT[crypto]==2.15.1", "cryptography==50.0.2", "python-multipart==0.0.34"
 ]
 [dependency-groups]
 dev = ["pytest==9.2.0", "ruff==0.17.6", "boto3==1.44.13"]
@@ -20,4 +21,4 @@ line-length = 100
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
 [tool.ruff.lint.flake8-bugbear]
-extend-immutable-calls = ["fastapi.Depends", "fastapi.Query"]
+extend-immutable-calls = ["fastapi.Depends", "fastapi.Query", "fastapi.File", "fastapi.Form", "fastapi.Header"]

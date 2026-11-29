@@ -12,5 +12,6 @@ No reference-product logos or screenshots are copied into the application. All c
 | PostgreSQL | https://www.postgresql.org/ / PostgreSQL License | Local database container. |
 | Mailpit 1.34.0 | https://github.com/axllent/mailpit / MIT | Pinned local-only synthetic SMTP inbox. |
 | eth-account / eth-abi / eth-keys | https://github.com/ethereum / MIT | EIP-191/EIP-712 encoding and signature recovery; application does not hold user signing keys. |
+| PyJWT 2.15.1 / cryptography 50.0.2 / python-multipart 0.0.34 | https://github.com/jpadilla/pyjwt / https://github.com/pyca/cryptography / https://github.com/Kludex/python-multipart; MIT / Apache-2.0 or BSD-3-Clause / Apache-2.0 | App RS256 authentication, snapshot encryption and multipart text uploads. No user wallet signing. |
 
 Dependency lockfiles retain exact versions/integrity. This shortlist does not replace each package’s full license. A project source license has not been selected or granted by the agent; hackathon asks for MIT/Apache-2.0-style permissive licensing, which the owner must choose before publication.

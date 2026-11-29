@@ -5,6 +5,8 @@ Baseline repository contained only those 14 documents. No prior code/tests/Git h
 
 Follow-up, 2026-11-29: the user approved C01/D01. ADR 0001 and specs 04/05/07 now record the accepted rules; their implementation block is lifted. Auth/wallet/workspace/registry code and component/local-integration tests now exist (STATUS.md, testing/RESULTS.md). The original findings below describe the Phase 0 baseline where stated. Production UI approval and actual Aevum transactions remain open.
 
+Evidence/Protected Settlement follow-up: all specifications were reread before the new slice. Scoped anchoring, per-tranche escrow, funded-state amendments, encrypted GitHub evidence and work/proposal APIs are now locally implemented (ADR 0004). No new material financial-policy conflict was found; approved C01/D01 are unchanged. Current limits/results override historical implementation-status notes below: no public Aevum receipts, live GitHub App authorization, production storage acceptance or approved visual direction.
+
 ## Decisions within the approved baseline
 
 - Keep FastAPI modular monolith, Next.js/TypeScript, PostgreSQL and Foundry/OZ. No new service architecture, bridge, platform fee, signer service or mainnet.

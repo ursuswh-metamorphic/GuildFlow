@@ -9,6 +9,7 @@ from pydantic import (
     EmailStr,
     Field,
     StringConstraints,
+    field_validator,
 )
 
 from app.agreements.manifest import AgreementManifest, UInt
@@ -23,6 +24,13 @@ Signature = Annotated[str, StringConstraints(strict=True, pattern=r"^0x[0-9a-fA-
 
 class Input(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True)
+
+    @field_validator("*")
+    @classmethod
+    def valid_unicode(cls, value):
+        if isinstance(value, str) and any(0xD800 <= ord(char) <= 0xDFFF for char in value):
+            raise ValueError("Use valid Unicode text")
+        return value
 
 
 class LoginRequest(Input):
@@ -132,6 +140,7 @@ class ProjectView(BaseModel):
     chainProjectId: Bytes32 | None
     registry: Address | None
     escrow: Address | None
+    evidenceRegistry: Address | None = None
     token: Address | None
     status: Literal["DRAFT", "ACTIVE", "ARCHIVED"]
     leadUserId: UUID
@@ -148,6 +157,7 @@ class Page[T](BaseModel):
 class FreezeRequest(Input):
     baseVersion: UInt
     manifest: AgreementManifest
+    proposalId: ApiUUID | None = None
 
 
 class SignatureRequest(Input):

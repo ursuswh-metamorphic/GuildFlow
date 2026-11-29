@@ -62,6 +62,7 @@ def project_view(db: Session, project: Project) -> ProjectView:
         chainProjectId=project.chain_project_id,
         registry=project.registry_address,
         escrow=project.escrow_address,
+        evidenceRegistry=project.evidence_address,
         token=project.token_address,
         status=project.status,
         leadUserId=project.lead_user_id,

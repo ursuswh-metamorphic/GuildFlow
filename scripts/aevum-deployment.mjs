@@ -7,8 +7,9 @@ import {createPublicClient,getAddress,getContractAddress,http,keccak256,stringTo
 const config=JSON.parse(fs.readFileSync('packages/blockchain/chains/aevum.json','utf8'));
 const SIMULATION_ACCOUNT='0x000000000000000000000000000000000000dEaD';
 export const probes={MCOPY:'0x602a6000536001600060015e60016001f3',PUSH0:'0x602a5f5360015ff3'};
-export function artifact(){
-  const value=JSON.parse(fs.readFileSync('contracts/out/AgreementRegistry.sol/AgreementRegistry.json','utf8'));
+export function artifact(name='AgreementRegistry'){
+  if(!['AgreementRegistry','EvidenceRegistry','MilestoneEscrow'].includes(name))throw Error('Unsupported application contract');
+  const value=JSON.parse(fs.readFileSync(`contracts/out/${name}.sol/${name}.json`,'utf8'));
   const metadata=typeof value.metadata==='string'?JSON.parse(value.metadata):value.metadata;
   if(!metadata?.compiler?.version?.startsWith('0.8.30')||metadata.settings.evmVersion!=='paris')throw Error('Compile the pinned 0.8.30 / Paris artifact first');
   return {...value,creationCode:value.bytecode.object};
@@ -93,7 +94,7 @@ export async function record(client,compiled,prepared,txHash){
     deploymentTx:txHash,token:config.token.address,explorer:`${config.explorerUrl}/tx/${txHash}`,
     checkedAt:new Date().toISOString(),note:'Registry deployment only; no escrow, funding or payout verified.'};
 }
-function sourceRevision(options){
+export function sourceRevision(options){
   if(options['source-commit'])return options['source-commit'];
   const source=options['source-root']??process.cwd();const args=['-c','safe.directory='+source,'-C',source];
   if(execFileSync('git',[...args,'status','--porcelain'],{encoding:'utf8'}).trim())throw Error('COMMIT_SOURCE_BEFORE_PREPARING_DEPLOYMENT');

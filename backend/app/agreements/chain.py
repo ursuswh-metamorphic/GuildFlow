@@ -1,5 +1,6 @@
 from datetime import UTC, datetime
 from functools import wraps
+from threading import Lock
 
 import httpx
 from eth_abi import decode, encode
@@ -28,7 +29,7 @@ def verified_response(function):
             return function(*args, **kwargs)
         except APIError:
             raise
-        except (ValueError, KeyError, TypeError, AttributeError, OverflowError):
+        except (ValueError, KeyError, TypeError, AttributeError, OverflowError, IndexError):
             raise APIError(
                 503, "INVALID_CHAIN_RESPONSE", "The chain response could not be verified."
             ) from None
@@ -71,6 +72,17 @@ class RegistryRPC:
 
     def __init__(self, settings):
         self.settings = settings
+        self._client = None
+        self._client_lock = Lock()
+
+    def close(self):
+        if self._client is not None:
+            self._client.close()
+
+    def funded_snapshot(self, project):
+        from app.settlement.chain import funded_snapshot
+
+        return funded_snapshot(self, project)
 
     def rpc(self, method: str, params: list):
         if method not in {
@@ -81,23 +93,26 @@ class RegistryRPC:
             "eth_estimateGas",
             "eth_getTransactionReceipt",
             "eth_getTransactionByHash",
+            "eth_getLogs",
         }:
             raise APIError(
                 500, "RPC_METHOD_FORBIDDEN", "This adapter permits read-only methods only."
             )
         try:
-            with httpx.Client(timeout=5, follow_redirects=False) as client:
-                response = client.post(
-                    self.settings.rpc_url,
-                    json={
-                        "jsonrpc": "2.0",
-                        "id": 1,
-                        "method": method,
-                        "params": params,
-                    },
-                )
-                response.raise_for_status()
-                body = response.json()
+            with self._client_lock:
+                if self._client is None:
+                    self._client = httpx.Client(timeout=5, follow_redirects=False)
+            response = self._client.post(
+                self.settings.rpc_url,
+                json={
+                    "jsonrpc": "2.0",
+                    "id": 1,
+                    "method": method,
+                    "params": params,
+                },
+            )
+            response.raise_for_status()
+            body = response.json()
             if "error" in body:
                 if method in {"eth_call", "eth_estimateGas"}:
                     raise APIError(

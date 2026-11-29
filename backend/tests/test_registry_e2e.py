@@ -67,6 +67,9 @@ def test_auth_to_unanimous_registry_activation_and_v2(api):
     settings.registry_address = deployment["registry"]
     settings.registry_code_hash = deployment["registryCodeHash"]
     settings.escrow_address = deployment["escrow"]
+    settings.escrow_code_hash = deployment["escrowCodeHash"]
+    settings.evidence_address = deployment["evidence"]
+    settings.evidence_code_hash = deployment["evidenceCodeHash"]
     settings.token_address = deployment["token"]
     settings.smtp_host = "127.0.0.1"
     settings.smtp_port = 11025

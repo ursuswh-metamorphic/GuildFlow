@@ -58,6 +58,9 @@ class AgreementCandidate(Base):
     )
     id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid4)
     project_id: Mapped[UUID] = mapped_column(ForeignKey("projects.id"), index=True)
+    proposal_id: Mapped[UUID | None] = mapped_column(
+        ForeignKey("proposals.id", name="fk_agreement_proposal")
+    )
     version: Mapped[Decimal] = mapped_column(Numeric(78, 0))
     prev_hash: Mapped[str] = mapped_column(String(66))
     manifest_jcs: Mapped[str] = mapped_column(Text)

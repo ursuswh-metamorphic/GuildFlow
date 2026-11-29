@@ -1,7 +1,7 @@
 import {spawnSync} from 'node:child_process';
 // Generated outputs are checked independently of Git so this works before a first commit too.
 import fs from 'node:fs';
-const files=['packages/shared/openapi.json','packages/shared/protocol.openapi.json','packages/shared/api.d.ts','packages/shared/protocol.d.ts','packages/shared/fixtures/hash-v1.json','packages/shared/fixtures/agreement-v1.json','packages/blockchain/abi/ProtocolHarness.json','packages/blockchain/abi/MockToken.json','packages/blockchain/abi/AgreementRegistry.json'];
+const files=['packages/shared/openapi.json','packages/shared/protocol.openapi.json','packages/shared/api.d.ts','packages/shared/protocol.d.ts','packages/shared/fixtures/hash-v1.json','packages/shared/fixtures/agreement-v1.json','packages/blockchain/abi/ProtocolHarness.json','packages/blockchain/abi/MockToken.json','packages/blockchain/abi/AgreementRegistry.json','packages/blockchain/abi/EvidenceRegistry.json','packages/blockchain/abi/MilestoneEscrow.json'];
 const before=files.map(f=>fs.readFileSync(f,'utf8'));
 const run=(cmd,args,cwd=process.cwd())=>{
   const r=spawnSync(cmd,args,{cwd,stdio:'inherit',shell:process.platform==='win32'});
