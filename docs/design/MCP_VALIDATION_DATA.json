@@ -1,0 +1,740 @@
+{
+  "validated_on": "2026-11-29",
+  "timezone": "Asia/Saigon",
+  "codex_version": "0.166.0",
+  "validation_client": "Codex app-server JSON-RPC; ephemeral read-only context; no model turn",
+  "configuration": {
+    "scope": "user",
+    "unrelated_settings_preserved": true,
+    "original_bytes_preserved_as_prefix": true
+  },
+  "providers": {
+    "inspo": {
+      "runtimeStatus": "connected",
+      "authStatus": "unsupported",
+      "serverInfo": {
+        "name": "inspo",
+        "title": null,
+        "version": "hosted-022f809",
+        "description": null,
+        "icons": null,
+        "websiteUrl": null
+      },
+      "toolsError": null,
+      "tools": [
+        "compare",
+        "find_by_color",
+        "find_components",
+        "find_examples_for_macrostructure",
+        "find_reference_components",
+        "find_similar",
+        "get_collection",
+        "get_design_system",
+        "get_filters",
+        "get_reference_jsx",
+        "get_screen",
+        "get_site_pages",
+        "list_collections",
+        "recommend",
+        "search_screens"
+      ],
+      "resource_uris": [],
+      "resource_templates": []
+    },
+    "made-good-designs": {
+      "runtimeStatus": "connected",
+      "authStatus": "unsupported",
+      "serverInfo": {
+        "name": "MGD Inspiration",
+        "title": null,
+        "version": "1.3",
+        "description": null,
+        "icons": null,
+        "websiteUrl": null
+      },
+      "toolsError": null,
+      "tools": [
+        "browse_design_tools",
+        "browse_inspiration_by_theme",
+        "check_contrast",
+        "design_md_from_references",
+        "generate_color_combinations",
+        "generate_design_md",
+        "generate_logo_concepts",
+        "generate_shadcn_theme",
+        "generate_type_scale",
+        "generate_website_color_palette",
+        "get_brand_typeface",
+        "get_font_pairing",
+        "get_ui_flow",
+        "get_ui_screen_code",
+        "list_inspiration_themes",
+        "list_ui_patterns",
+        "make_brand_board",
+        "run_design_tool",
+        "save_moodboard",
+        "search_annual_reports",
+        "search_design_inspiration",
+        "search_icons",
+        "search_museum_art",
+        "search_ui_screens"
+      ],
+      "resource_uris": [
+        "ui://mgd/gallery-v1.html"
+      ],
+      "resource_templates": []
+    },
+    "refcat": {
+      "runtimeStatus": "connected",
+      "authStatus": "notLoggedIn",
+      "serverInfo": {
+        "name": "refcat",
+        "title": null,
+        "version": "1.0.0",
+        "description": null,
+        "icons": null,
+        "websiteUrl": null
+      },
+      "toolsError": null,
+      "tools": [
+        "get_app",
+        "get_app_flows",
+        "get_email_html",
+        "get_flow",
+        "get_flow_history",
+        "get_project",
+        "get_screen",
+        "list_apps",
+        "list_categories",
+        "list_facets",
+        "list_projects",
+        "search_apps",
+        "search_emails",
+        "search_flows",
+        "search_screens",
+        "search_screens_by_image",
+        "similar_apps",
+        "similar_screens"
+      ],
+      "resource_uris": [],
+      "resource_templates": [
+        "refcat://flow/{id}",
+        "refcat://screen/{id}",
+        "refcat://screen/{id}/image",
+        "refcat://project/{slug}"
+      ]
+    }
+  },
+  "queries": [
+    {
+      "id": "inspo-query-01",
+      "server": "inspo",
+      "tool": "search_screens",
+      "arguments": {
+        "query": "Premium SaaS workspace dashboard",
+        "limit": 2,
+        "detail": "concise",
+        "maxTokens": 1600
+      },
+      "isError": false,
+      "inline_image_count": 2,
+      "count": 2,
+      "references": [
+        {
+          "slug": "workspace-google-com",
+          "title": "Workspace Google",
+          "sourceUrl": "https://workspace.google.com",
+          "thumb": "https://0nme3pk5am3urwa9.public.blob.vercel-storage.com/captures/workspace-google-com/thumb.384.webp?v=1777917547",
+          "mobile": "https://0nme3pk5am3urwa9.public.blob.vercel-storage.com/captures/workspace-google-com/mobile.384.webp?v=1777917547"
+        },
+        {
+          "slug": "amie-so",
+          "title": "Amie So",
+          "sourceUrl": "https://amie.so",
+          "thumb": "https://0nme3pk5am3urwa9.public.blob.vercel-storage.com/captures/amie-so/thumb.384.webp?v=1777901504",
+          "mobile": "https://0nme3pk5am3urwa9.public.blob.vercel-storage.com/captures/amie-so/mobile.384.webp?v=1777901504"
+        }
+      ]
+    },
+    {
+      "id": "inspo-query-02",
+      "server": "inspo",
+      "tool": "search_screens",
+      "arguments": {
+        "query": "Freelancer collaboration platform",
+        "limit": 2,
+        "detail": "concise",
+        "maxTokens": 1600
+      },
+      "isError": false,
+      "inline_image_count": 2,
+      "count": 2,
+      "references": [
+        {
+          "slug": "brevo-com",
+          "title": "Brevo: Email & SMS Marketing, CRM & Automation Platform",
+          "sourceUrl": "https://brevo.com/",
+          "thumb": "https://0nme3pk5am3urwa9.public.blob.vercel-storage.com/captures/brevo-com/thumb.384.webp?v=1779917426",
+          "mobile": "https://0nme3pk5am3urwa9.public.blob.vercel-storage.com/captures/brevo-com/mobile.384.webp?v=1779917426"
+        },
+        {
+          "slug": "campaignmonitor-com",
+          "title": "Campaign Monitor: Email Marketing Platform & Services",
+          "sourceUrl": "https://campaignmonitor.com/",
+          "thumb": "https://0nme3pk5am3urwa9.public.blob.vercel-storage.com/captures/campaignmonitor-com/thumb.384.webp?v=1779917555",
+          "mobile": "https://0nme3pk5am3urwa9.public.blob.vercel-storage.com/captures/campaignmonitor-com/mobile.384.webp?v=1779917555"
+        }
+      ]
+    },
+    {
+      "id": "inspo-query-03",
+      "server": "inspo",
+      "tool": "search_screens",
+      "arguments": {
+        "query": "Project management interface",
+        "limit": 2,
+        "detail": "concise",
+        "maxTokens": 1600
+      },
+      "isError": false,
+      "inline_image_count": 2,
+      "count": 2,
+      "references": [
+        {
+          "slug": "superlist-com",
+          "title": "Superlist - Task Management & To-Do List App for Work and Life",
+          "sourceUrl": "https://www.superlist.com",
+          "thumb": "https://0nme3pk5am3urwa9.public.blob.vercel-storage.com/captures/superlist-com/thumb.384.webp?v=1780314278",
+          "mobile": "https://0nme3pk5am3urwa9.public.blob.vercel-storage.com/captures/superlist-com/mobile.384.webp?v=1780314278"
+        },
+        {
+          "slug": "sanity-io--projects",
+          "title": "Sanity · Projects",
+          "sourceUrl": "https://www.sanity.io/projects",
+          "thumb": "https://0nme3pk5am3urwa9.public.blob.vercel-storage.com/captures/sanity-io--projects/thumb.384.webp?v=1789052327",
+          "mobile": "https://0nme3pk5am3urwa9.public.blob.vercel-storage.com/captures/sanity-io--projects/mobile.384.webp?v=1789052327"
+        }
+      ]
+    },
+    {
+      "id": "inspo-query-04",
+      "server": "inspo",
+      "tool": "search_screens",
+      "arguments": {
+        "query": "Fintech escrow dashboard",
+        "limit": 2,
+        "detail": "concise",
+        "maxTokens": 1600
+      },
+      "isError": false,
+      "inline_image_count": 2,
+      "count": 2,
+      "references": [
+        {
+          "slug": "forestadmin-com",
+          "title": "Forest Admin: the Fintech Ops Orchestration Layer for AI Teams",
+          "sourceUrl": "https://forestadmin.com/",
+          "thumb": "https://0nme3pk5am3urwa9.public.blob.vercel-storage.com/captures/forestadmin-com/thumb.384.webp?v=1779918122",
+          "mobile": "https://0nme3pk5am3urwa9.public.blob.vercel-storage.com/captures/forestadmin-com/mobile.384.webp?v=1779918122"
+        },
+        {
+          "slug": "coinbase-com",
+          "title": "Coinbase",
+          "sourceUrl": "https://coinbase.com",
+          "thumb": "https://0nme3pk5am3urwa9.public.blob.vercel-storage.com/captures/coinbase-com/thumb.384.webp?v=1777898998",
+          "mobile": "https://0nme3pk5am3urwa9.public.blob.vercel-storage.com/captures/coinbase-com/mobile.384.webp?v=1777898998"
+        }
+      ]
+    },
+    {
+      "id": "inspo-query-05",
+      "server": "inspo",
+      "tool": "search_screens",
+      "arguments": {
+        "query": "Agreement review and electronic signature",
+        "limit": 2,
+        "detail": "concise",
+        "maxTokens": 1600
+      },
+      "isError": false,
+      "inline_image_count": 2,
+      "count": 2,
+      "references": [
+        {
+          "slug": "creativereview-co-uk",
+          "title": "Creativereview Co Uk",
+          "sourceUrl": "https://creativereview.co.uk",
+          "thumb": "https://0nme3pk5am3urwa9.public.blob.vercel-storage.com/captures/creativereview-co-uk/thumb.384.webp?v=1779109563",
+          "mobile": "https://0nme3pk5am3urwa9.public.blob.vercel-storage.com/captures/creativereview-co-uk/mobile.384.webp?v=1779109563"
+        },
+        {
+          "slug": "hugeinc-com",
+          "title": "Huge | A design and technology company",
+          "sourceUrl": "https://hugeinc.com/",
+          "thumb": "https://0nme3pk5am3urwa9.public.blob.vercel-storage.com/captures/hugeinc-com/thumb.384.webp?v=1779976952",
+          "mobile": "https://0nme3pk5am3urwa9.public.blob.vercel-storage.com/captures/hugeinc-com/mobile.384.webp?v=1779976952"
+        }
+      ]
+    },
+    {
+      "id": "inspo-query-06",
+      "server": "inspo",
+      "tool": "search_screens",
+      "arguments": {
+        "query": "Contribution evidence timeline",
+        "limit": 2,
+        "detail": "concise",
+        "maxTokens": 1600
+      },
+      "isError": false,
+      "inline_image_count": 2,
+      "count": 2,
+      "references": [
+        {
+          "slug": "coda-io",
+          "title": "Coda",
+          "sourceUrl": "https://coda.io",
+          "thumb": "https://0nme3pk5am3urwa9.public.blob.vercel-storage.com/captures/coda-io/thumb.384.webp?v=1778674388",
+          "mobile": "https://0nme3pk5am3urwa9.public.blob.vercel-storage.com/captures/coda-io/mobile.384.webp?v=1778674388"
+        },
+        {
+          "slug": "everlaw-com",
+          "title": "Everlaw",
+          "sourceUrl": "https://everlaw.com",
+          "thumb": "https://0nme3pk5am3urwa9.public.blob.vercel-storage.com/captures/everlaw-com/thumb.384.webp?v=1777902254",
+          "mobile": "https://0nme3pk5am3urwa9.public.blob.vercel-storage.com/captures/everlaw-com/mobile.384.webp?v=1777902254"
+        }
+      ]
+    },
+    {
+      "id": "inspo-query-07",
+      "server": "inspo",
+      "tool": "search_screens",
+      "arguments": {
+        "query": "Dispute resolution interface",
+        "limit": 2,
+        "detail": "concise",
+        "maxTokens": 1600
+      },
+      "isError": false,
+      "inline_image_count": 2,
+      "count": 2,
+      "references": [
+        {
+          "slug": "algolia-com",
+          "title": "Algolia",
+          "sourceUrl": "https://algolia.com",
+          "thumb": "https://0nme3pk5am3urwa9.public.blob.vercel-storage.com/captures/algolia-com/thumb.384.webp?v=1778749308",
+          "mobile": "https://0nme3pk5am3urwa9.public.blob.vercel-storage.com/captures/algolia-com/mobile.384.webp?v=1778749308"
+        },
+        {
+          "slug": "amie-so",
+          "title": "Amie So",
+          "sourceUrl": "https://amie.so",
+          "thumb": "https://0nme3pk5am3urwa9.public.blob.vercel-storage.com/captures/amie-so/thumb.384.webp?v=1777901504",
+          "mobile": "https://0nme3pk5am3urwa9.public.blob.vercel-storage.com/captures/amie-so/mobile.384.webp?v=1777901504"
+        }
+      ]
+    },
+    {
+      "id": "inspo-query-08",
+      "server": "inspo",
+      "tool": "search_screens",
+      "arguments": {
+        "query": "Payment confirmation and transaction details",
+        "limit": 2,
+        "detail": "concise",
+        "maxTokens": 1600
+      },
+      "isError": false,
+      "inline_image_count": 2,
+      "count": 2,
+      "references": [
+        {
+          "slug": "nanorcollection-com",
+          "title": "Nanor - Soy wax scented candles made in Canada - Nanor Collection",
+          "sourceUrl": "https://nanorcollection.com/",
+          "thumb": "https://0nme3pk5am3urwa9.public.blob.vercel-storage.com/captures/nanorcollection-com/thumb.384.webp?v=1780049449",
+          "mobile": "https://0nme3pk5am3urwa9.public.blob.vercel-storage.com/captures/nanorcollection-com/mobile.384.webp?v=1780049449"
+        },
+        {
+          "slug": "bandcamp-com",
+          "title": "Bandcamp",
+          "sourceUrl": "https://bandcamp.com",
+          "thumb": "https://0nme3pk5am3urwa9.public.blob.vercel-storage.com/captures/bandcamp-com/thumb.384.webp?v=1779109184",
+          "mobile": "https://0nme3pk5am3urwa9.public.blob.vercel-storage.com/captures/bandcamp-com/mobile.384.webp?v=1779109184"
+        }
+      ]
+    },
+    {
+      "id": "mgd-query-01",
+      "server": "made-good-designs",
+      "tool": "search_ui_screens",
+      "arguments": {
+        "query": "Premium SaaS workspace dashboard",
+        "device": "web",
+        "limit": 2
+      },
+      "isError": false,
+      "inline_image_count": 0,
+      "response_summary": "2 UI screen(s) for \"Premium SaaS workspace dashboard\", web across 2 patterns. Dark screenshots: same URL ending -dark.webp. Get code: get_ui_screen_code(screen_id) returns the HTML + DESIGN.md. Flows: get_ui_flow(flow). Browse any pattern at https://madegooddesigns.com/inspiration/ui?utm_source=mcp&utm_medium=referral&utm_campaign=search_ui_screens&utm_content=codex. When you mention or show these screens to the user, credit them as \"UI by Made Good Designs\" with the page link. They are original designs, free to use and adapt in any project.",
+      "screen_ids": [
+        "dfefde8ed2dc",
+        "17372874609b"
+      ],
+      "titles": [
+        "SaaS landing page home page — web, minimal (Patchbay)",
+        "Analytics dashboard — web, minimal (Tallyfold)"
+      ],
+      "page_urls": [
+        "https://madegooddesigns.com/inspiration/ui/saas-landing-page-web-minimal-dfefde8ed2dc?utm_source=mcp&utm_medium=referral&utm_campaign=search_ui_screens&utm_content=codex",
+        "https://madegooddesigns.com/inspiration/ui/dashboard-web-minimal-17372874609b?utm_source=mcp&utm_medium=referral&utm_campaign=search_ui_screens&utm_content=codex"
+      ]
+    },
+    {
+      "id": "mgd-query-02",
+      "server": "made-good-designs",
+      "tool": "search_ui_screens",
+      "arguments": {
+        "query": "Freelancer collaboration platform",
+        "device": "web",
+        "limit": 2
+      },
+      "isError": false,
+      "inline_image_count": 0,
+      "response_summary": "2 UI screen(s) for \"Freelancer collaboration platform\", web across 2 patterns (no screen matches every part; closest matches, unmatched: freelancer, platform). Dark screenshots: same URL ending -dark.webp. Get code: get_ui_screen_code(screen_id) returns the HTML + DESIGN.md. Flows: get_ui_flow(flow). Browse any pattern at https://madegooddesigns.com/inspiration/ui?utm_source=mcp&utm_medium=referral&utm_campaign=search_ui_screens&utm_content=codex. When you mention or show these screens to the user, credit them as \"UI by Made Good Designs\" with the page link. They are original designs, free to use and adapt in any project.",
+      "screen_ids": [
+        "8e84e2cc6deb",
+        "8132c715d952"
+      ],
+      "titles": [
+        "Document editor with toolbar — web, minimal (Fernway)",
+        "Flow canvas editor (sitemap / onboarding diagram) — web, minimal (Fernway)"
+      ],
+      "page_urls": [
+        "https://madegooddesigns.com/inspiration/ui/editor-toolbar-web-minimal-8e84e2cc6deb?utm_source=mcp&utm_medium=referral&utm_campaign=search_ui_screens&utm_content=codex",
+        "https://madegooddesigns.com/inspiration/ui/canvas-editor-web-minimal-8132c715d952?utm_source=mcp&utm_medium=referral&utm_campaign=search_ui_screens&utm_content=codex"
+      ]
+    },
+    {
+      "id": "mgd-query-03",
+      "server": "made-good-designs",
+      "tool": "search_ui_screens",
+      "arguments": {
+        "query": "Project management interface",
+        "device": "web",
+        "limit": 2
+      },
+      "isError": false,
+      "inline_image_count": 0,
+      "response_summary": "2 UI screen(s) for \"Project management interface\", web across 2 patterns (no screen matches every part; closest matches, unmatched: management). Dark screenshots: same URL ending -dark.webp. Get code: get_ui_screen_code(screen_id) returns the HTML + DESIGN.md. Flows: get_ui_flow(flow). Browse any pattern at https://madegooddesigns.com/inspiration/ui?utm_source=mcp&utm_medium=referral&utm_campaign=search_ui_screens&utm_content=codex. When you mention or show these screens to the user, credit them as \"UI by Made Good Designs\" with the page link. They are original designs, free to use and adapt in any project.",
+      "screen_ids": [
+        "ac4777253fab",
+        "2a6e7903e9e8"
+      ],
+      "titles": [
+        "Project tracker dashboard — web, minimal (Fernway)",
+        "Project case study — web, minimal (Ines Calder)"
+      ],
+      "page_urls": [
+        "https://madegooddesigns.com/inspiration/ui/project-tracker-web-minimal-ac4777253fab?utm_source=mcp&utm_medium=referral&utm_campaign=search_ui_screens&utm_content=codex",
+        "https://madegooddesigns.com/inspiration/ui/case-study-web-minimal-2a6e7903e9e8?utm_source=mcp&utm_medium=referral&utm_campaign=search_ui_screens&utm_content=codex"
+      ]
+    },
+    {
+      "id": "mgd-query-04",
+      "server": "made-good-designs",
+      "tool": "search_ui_screens",
+      "arguments": {
+        "query": "Fintech escrow dashboard",
+        "device": "web",
+        "limit": 2
+      },
+      "isError": false,
+      "inline_image_count": 0,
+      "response_summary": "2 UI screen(s) for \"Fintech escrow dashboard\", web across 1 pattern (no screen matches every part; closest matches, unmatched: escrow, dashboard). Dark screenshots: same URL ending -dark.webp. Get code: get_ui_screen_code(screen_id) returns the HTML + DESIGN.md. Flows: get_ui_flow(flow). Browse any pattern at https://madegooddesigns.com/inspiration/ui?utm_source=mcp&utm_medium=referral&utm_campaign=search_ui_screens&utm_content=codex. When you mention or show these screens to the user, credit them as \"UI by Made Good Designs\" with the page link. They are original designs, free to use and adapt in any project.",
+      "screen_ids": [
+        "ce723d87167f",
+        "faa6a23a91a6"
+      ],
+      "titles": [
+        "Bank account opening welcome — web, minimal (Mintwell)",
+        "Bank identity verification (KYC) step — web, minimal (Mintwell)"
+      ],
+      "page_urls": [
+        "https://madegooddesigns.com/inspiration/ui/bank-onboarding-welcome-web-minimal-ce723d87167f?utm_source=mcp&utm_medium=referral&utm_campaign=search_ui_screens&utm_content=codex",
+        "https://madegooddesigns.com/inspiration/ui/bank-onboarding-verify-identity-web-minimal-faa6a23a91a6?utm_source=mcp&utm_medium=referral&utm_campaign=search_ui_screens&utm_content=codex"
+      ]
+    },
+    {
+      "id": "mgd-query-05",
+      "server": "made-good-designs",
+      "tool": "search_ui_screens",
+      "arguments": {
+        "query": "Agreement review and electronic signature",
+        "device": "web",
+        "limit": 2
+      },
+      "isError": false,
+      "inline_image_count": 0,
+      "response_summary": "2 UI screen(s) for \"Agreement review and electronic signature\", web across 2 patterns (no screen matches every part; closest matches, unmatched: agreement, electronic, signature). Dark screenshots: same URL ending -dark.webp. Get code: get_ui_screen_code(screen_id) returns the HTML + DESIGN.md. Flows: get_ui_flow(flow). Browse any pattern at https://madegooddesigns.com/inspiration/ui?utm_source=mcp&utm_medium=referral&utm_campaign=search_ui_screens&utm_content=codex. When you mention or show these screens to the user, credit them as \"UI by Made Good Designs\" with the page link. They are original designs, free to use and adapt in any project.",
+      "screen_ids": [
+        "d107406a3928",
+        "8aa0db742b4d"
+      ],
+      "titles": [
+        "Testimonials — web, minimal (Patchbay)",
+        "Manager review (approve or decline) — web, minimal (Rosterline)"
+      ],
+      "page_urls": [
+        "https://madegooddesigns.com/inspiration/ui/testimonials-web-minimal-d107406a3928?utm_source=mcp&utm_medium=referral&utm_campaign=search_ui_screens&utm_content=codex",
+        "https://madegooddesigns.com/inspiration/ui/time-off-request-review-web-minimal-8aa0db742b4d?utm_source=mcp&utm_medium=referral&utm_campaign=search_ui_screens&utm_content=codex"
+      ]
+    },
+    {
+      "id": "mgd-query-06",
+      "server": "made-good-designs",
+      "tool": "search_ui_screens",
+      "arguments": {
+        "query": "Contribution evidence timeline",
+        "device": "web",
+        "limit": 2
+      },
+      "isError": false,
+      "inline_image_count": 0,
+      "response_summary": "2 UI screen(s) for \"Contribution evidence timeline\", web across 2 patterns. Dark screenshots: same URL ending -dark.webp. Get code: get_ui_screen_code(screen_id) returns the HTML + DESIGN.md. Flows: get_ui_flow(flow). Browse any pattern at https://madegooddesigns.com/inspiration/ui?utm_source=mcp&utm_medium=referral&utm_campaign=search_ui_screens&utm_content=codex. When you mention or show these screens to the user, credit them as \"UI by Made Good Designs\" with the page link. They are original designs, free to use and adapt in any project.",
+      "screen_ids": [
+        "b3fecb015dcc",
+        "4de5d9fb9466"
+      ],
+      "titles": [
+        "Cybersecurity website home page — web, minimal (Wardline)",
+        "Project timeline (Gantt chart) — web, minimal (Fernway)"
+      ],
+      "page_urls": [
+        "https://madegooddesigns.com/inspiration/ui/cybersecurity-website-web-minimal-b3fecb015dcc?utm_source=mcp&utm_medium=referral&utm_campaign=search_ui_screens&utm_content=codex",
+        "https://madegooddesigns.com/inspiration/ui/project-timeline-gantt-web-minimal-4de5d9fb9466?utm_source=mcp&utm_medium=referral&utm_campaign=search_ui_screens&utm_content=codex"
+      ]
+    },
+    {
+      "id": "mgd-query-07",
+      "server": "made-good-designs",
+      "tool": "search_ui_screens",
+      "arguments": {
+        "query": "Dispute resolution interface",
+        "device": "web",
+        "limit": 2
+      },
+      "isError": false,
+      "inline_image_count": 0,
+      "response_summary": "No screen in the library matches \"Dispute resolution interface\", web (nothing about: dispute, resolution), so none are shown rather than unrelated ones. Browse all at https://madegooddesigns.com/inspiration/ui?utm_source=mcp&utm_medium=referral&utm_campaign=search_ui_screens&utm_content=codex",
+      "screen_ids": [],
+      "titles": [],
+      "page_urls": []
+    },
+    {
+      "id": "mgd-query-08",
+      "server": "made-good-designs",
+      "tool": "search_ui_screens",
+      "arguments": {
+        "query": "Payment confirmation and transaction details",
+        "device": "web",
+        "limit": 2
+      },
+      "isError": false,
+      "inline_image_count": 0,
+      "response_summary": "2 UI screen(s) for \"Payment confirmation and transaction details\", web across 2 patterns (no screen matches every part; closest matches, unmatched: payment, transaction). Dark screenshots: same URL ending -dark.webp. Get code: get_ui_screen_code(screen_id) returns the HTML + DESIGN.md. Flows: get_ui_flow(flow). Browse any pattern at https://madegooddesigns.com/inspiration/ui?utm_source=mcp&utm_medium=referral&utm_campaign=search_ui_screens&utm_content=codex. When you mention or show these screens to the user, credit them as \"UI by Made Good Designs\" with the page link. They are original designs, free to use and adapt in any project.",
+      "screen_ids": [
+        "6d441c01dc4c",
+        "ec5d0b7d188a"
+      ],
+      "titles": [
+        "Password reset confirmation — web, minimal (Fernway)",
+        "Delete confirmation dialog with image previews — web, minimal (Fernway)"
+      ],
+      "page_urls": [
+        "https://madegooddesigns.com/inspiration/ui/success-confirmation-password-reset-web-minimal-6d441c01dc4c?utm_source=mcp&utm_medium=referral&utm_campaign=search_ui_screens&utm_content=codex",
+        "https://madegooddesigns.com/inspiration/ui/media-library-web-minimal-ec5d0b7d188a?utm_source=mcp&utm_medium=referral&utm_campaign=search_ui_screens&utm_content=codex"
+      ]
+    },
+    {
+      "id": "refcat-query-attempt",
+      "server": "refcat",
+      "tool": "search_screens",
+      "arguments": {
+        "query": "Premium SaaS workspace dashboard"
+      },
+      "isError": true,
+      "inline_image_count": 0,
+      "response_summary": "Authentication required",
+      "screen_ids": [],
+      "titles": [],
+      "page_urls": []
+    }
+  ],
+  "detail_calls": [
+    {
+      "id": "inspo-design-md",
+      "server": "inspo",
+      "tool": "get_design_system",
+      "arguments": {
+        "slug": "superlist-com",
+        "live": false
+      },
+      "isError": false,
+      "text_characters": 2562,
+      "inline_image_count": 0,
+      "response_summary": "# Superlist - Task Management & To-Do List App for Work and Life design system"
+    },
+    {
+      "id": "inspo-flow-directory",
+      "server": "inspo",
+      "tool": "get_site_pages",
+      "arguments": {
+        "limit": 2,
+        "maxTokens": 1800
+      },
+      "isError": false,
+      "text_characters": 330,
+      "inline_image_count": 0,
+      "response_summary": "{"
+    },
+    {
+      "id": "inspo-project-detail",
+      "server": "inspo",
+      "tool": "get_screen",
+      "arguments": {
+        "slug": "superlist-com"
+      },
+      "isError": false,
+      "text_characters": 3073,
+      "inline_image_count": 1,
+      "response_summary": "{"
+    },
+    {
+      "id": "inspo-site-flow",
+      "server": "inspo",
+      "tool": "get_site_pages",
+      "arguments": {
+        "siteSlug": "superlist-com",
+        "maxTokens": 2400
+      },
+      "isError": false,
+      "text_characters": 641,
+      "inline_image_count": 1,
+      "response_summary": "{"
+    },
+    {
+      "id": "mgd-evidence-refined",
+      "server": "made-good-designs",
+      "tool": "search_ui_screens",
+      "arguments": {
+        "query": "version history",
+        "pattern": "version-history",
+        "device": "web",
+        "style": "editorial",
+        "limit": 1
+      },
+      "isError": false,
+      "text_characters": 1873,
+      "inline_image_count": 0,
+      "response_summary": "1 UI screen(s) for \"version history\", web, version-history, editorial style across 1 pattern. Dark screenshots: same URL ending -dark.webp. Get code: get_ui_screen_code(screen_id) returns the HTML + DESIGN.md. Flows: get_ui_flow(flow). Browse any pattern at https://madegooddesigns.com/inspiration/ui?utm_source=mcp&utm_medium=referral&utm_campaign=search_ui_screens&utm_content=codex. When you mention or show these screens to the user, credit them as \"UI by Made Good Designs\" with the page link. They are original designs, free to use and adapt in any project."
+    },
+    {
+      "id": "mgd-html-code",
+      "server": "made-good-designs",
+      "tool": "get_ui_screen_code",
+      "arguments": {
+        "screen_id": "ac4777253fab",
+        "format": "html"
+      },
+      "isError": false,
+      "text_characters": 39466,
+      "inline_image_count": 0,
+      "response_summary": "Project tracker dashboard — web, minimal (Fernway) — https://madegooddesigns.com/inspiration/ui/project-tracker-web-minimal-ac4777253fab?utm_source=mcp&utm_medium=referral&utm_campaign=get_ui_screen_code&utm_content=codex"
+    },
+    {
+      "id": "mgd-patterns",
+      "server": "made-good-designs",
+      "tool": "list_ui_patterns",
+      "arguments": {},
+      "isError": false,
+      "text_characters": 67707,
+      "inline_image_count": 0,
+      "response_summary": "Made Good Designs UI library: 5390 screens, 272 patterns, 28 flows; every pattern in web + mobile × 8 styles (minimal, editorial, brutalist, luxury, playful, corporate, retro, monochrome), each with HTML + DESIGN.md. Plain names work too: search_ui_screens(pattern=\"doctor directory\"). Browse: https://madegooddesigns.com/inspiration/ui?utm_source=mcp&utm_medium=referral&utm_campaign=list_ui_patterns&utm_content=codex"
+    },
+    {
+      "id": "mgd-payment-refined",
+      "server": "made-good-designs",
+      "tool": "get_ui_flow",
+      "arguments": {
+        "flow": "checkout",
+        "device": "web",
+        "style": "minimal",
+        "include_errors": true
+      },
+      "isError": false,
+      "text_characters": 6224,
+      "inline_image_count": 0,
+      "response_summary": "Flow \"Buy a product\" — 7 steps incl. 1 error state, web, minimal style, product Juniper Supply (fictional). Covers: Browsing, Adding to cart, Paying, Card declined, Confirming, Receipt email, Shipping update. All steps share one design system (light colour roles: background #fbfbfe, surface #ffffff, border #d9d9e4, text #1d1d26, muted #62626e, primary #1f64b4, on-primary #ffffff, accent #746ebd); get any step's HTML + DESIGN.md with get_ui_screen_code. Page (cite this): https://madegooddesigns.com/inspiration/ui/flows/checkout?platform=web&style=minimal&utm_source=mcp&utm_medium=referral&utm_campaign=get_ui_flow&utm_content=codex"
+    },
+    {
+      "id": "mgd-project-design-md",
+      "server": "made-good-designs",
+      "tool": "get_ui_screen_code",
+      "arguments": {
+        "screen_id": "ac4777253fab",
+        "format": "design_md"
+      },
+      "isError": false,
+      "text_characters": 16920,
+      "inline_image_count": 0,
+      "response_summary": "Project tracker dashboard — web, minimal (Fernway) — https://madegooddesigns.com/inspiration/ui/project-tracker-web-minimal-ac4777253fab?utm_source=mcp&utm_medium=referral&utm_campaign=get_ui_screen_code&utm_content=codex"
+    },
+    {
+      "id": "mgd-project-refined",
+      "server": "made-good-designs",
+      "tool": "search_ui_screens",
+      "arguments": {
+        "query": "project tracker",
+        "pattern": "project-tracker",
+        "device": "web",
+        "style": "editorial",
+        "limit": 1,
+        "previews": true
+      },
+      "isError": false,
+      "text_characters": 1895,
+      "inline_image_count": 1,
+      "response_summary": "1 UI screen(s) for \"project tracker\", web, project-tracker, editorial style across 1 pattern. Dark screenshots: same URL ending -dark.webp. Get code: get_ui_screen_code(screen_id) returns the HTML + DESIGN.md. Flows: get_ui_flow(flow). Browse any pattern at https://madegooddesigns.com/inspiration/ui?utm_source=mcp&utm_medium=referral&utm_campaign=search_ui_screens&utm_content=codex. When you mention or show these screens to the user, credit them as \"UI by Made Good Designs\" with the page link. They are original designs, free to use and adapt in any project. Attached: screenshots of results 1-1, in order."
+    },
+    {
+      "id": "mgd-review-flow",
+      "server": "made-good-designs",
+      "tool": "get_ui_flow",
+      "arguments": {
+        "flow": "review-changes",
+        "device": "web",
+        "style": "editorial",
+        "include_errors": true
+      },
+      "isError": false,
+      "text_characters": 3235,
+      "inline_image_count": 0,
+      "response_summary": "Flow \"Approve a change and check its history\" — 3 steps, web, editorial style, product Fernway (fictional). Covers: Notifications, Approving, Checking history. All steps share one design system (light colour roles: background #fffbf6, surface #f5ebde, border #d5cabb, text #231b0e, muted #6d6151, primary #a63930, on-primary #ffffff, accent #00859c); get any step's HTML + DESIGN.md with get_ui_screen_code. Page (cite this): https://madegooddesigns.com/inspiration/ui/flows/review-changes?platform=web&style=editorial&utm_source=mcp&utm_medium=referral&utm_campaign=get_ui_flow&utm_content=codex"
+    },
+    {
+      "id": "mgd-ui-tool-discovery",
+      "server": "made-good-designs",
+      "tool": "browse_design_tools",
+      "arguments": {
+        "category": "ui",
+        "role": "ui-ux-web"
+      },
+      "isError": false,
+      "text_characters": 22823,
+      "inline_image_count": 0,
+      "response_summary": "17 tool(s) for UI/UX & web designer in UI, web & design systems. Call one with run_design_tool(name, arguments) — or directly if it is in your tool list. Cite the page URL."
+    }
+  ]
+}
