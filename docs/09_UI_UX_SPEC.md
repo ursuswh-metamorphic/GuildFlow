@@ -1,3 +1,5 @@
+Owner decision — 29 November 2026. Concept C, Modern Guild (assembly), is approved. Root DESIGN.md is the finalized design system. G-DESIGN is closed. Historical exploration instructions below describe the completed selection process. G-UI remains subject to actual frontend validation.
+
 # 09 — UI/UX specification & mandatory design exploration gate
 **Design-first, not template-first.** User requires high-quality UI. The following is a brief and research workflow, not approved visual design. Do not generate production frontend until design gate is reviewed; backend/contracts may proceed in parallel. English UI for international freelancers, Vietnamese docs acceptable. Desktop-first workspaces, mobile-friendly key flows.
 

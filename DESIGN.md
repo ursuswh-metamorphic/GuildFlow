@@ -1,47 +1,30 @@
-# GuildFlow visual system — DRAFT / NOT APPROVED
+# Modern Guild · approved design system
 
-No concept is selected. This document records options for review and **does not authorize production UI**. All artifacts are isolated in docs/design/exploration, with screenshots under docs/design/qa. apps/web contains only a foundation notice. Selection and approval must be explicit, per AGENTS.md and spec 09.
+![Assembly moodboard](docs/design/v2/qa/screens/assembly-mood-1440.jpg)
 
-## Directions
+Owner selected Concept C (assembly) on 29 November 2026. G-DESIGN is closed after verification against the v2 prototype. This file governs the production frontend. The original draft and gallery remain historical review artifacts.
 
-| Token | A · Editorial Trust | B · Precision Workspace | C · Modern Ledger |
-|---|---|---|---|
-| Canvas | #fbfaf7 | #f8f9fc | #f4f7f8 |
-| Surface | #ffffff | #ffffff | #ffffff |
-| Ink | #242b36 | #252938 | #20363d |
-| Muted | #606976 | #62697b | #5b7078 |
-| Border | #e2e3e6 | #e0e3ed | #d7e1e4 |
-| Accent / action | #2856a0 | #4e46b5 | #12616c |
-| Navigation | warm neutral | #202432 dark rail | slate neutral |
-| Heading | Georgia editorial serif | Segoe UI / Inter candidate, 600 | Segoe UI / Inter candidate, 500 |
-| Radius | 6px | 5px | 3px |
-| Desktop rail | 240px | 212px | 200px |
+**Personality.** A shared dispatch room for an independent team. The dark field, condensed titles and square index create a technical identity. A single pale survey print helps a contributor recognize the active project at a glance.
 
-Fonts in review artifacts are local system fonts (Segoe UI, Georgia, Cascadia Code/Consolas); Inter is named as a candidate but not downloaded or claimed rendered. Final font files/license and exact metrics will be pinned after selection. Numbers use tabular figures; C uses monospace for money. No external font request or tracking.
+| Design token | Value or rule |
+|---|---|
+| Page / panel | `#172330` / `#1E2E3D` |
+| Ink / secondary text | `#F2F3EB` / `#B2C2D1` |
+| Interactive signal | `#DFED88` with `#202E24` text |
+| Rule / muted panel | `#445666` / `#2D4053` |
+| Display / reading | Barlow Condensed semibold / DM Sans. Use uppercase for short headings and sentence case for evidence. Keep full numeric precision in sans-serif. |
+| Rhythm | Compact 168px rail, 20px dispatch gutter and 2px corners. Favor dividers and shared surfaces over nested cards. |
 
-## Shared structure
+**Structure.** Pair the active commission with a live decision queue. Put evidence and accounts directly below. On desktop a narrow decision or context column precedes the wider record visually. On mobile the evidence is read before its final action. The resolver navigation reduces to the assigned case and an explicit exit from the role preview.
 
-- 4/8px spacing family: 4, 8, 12, 16, 24, 32, 48; deliberate 44px minimum primary touch target.
-- Desktop review 1440×900; tablet 768×900; mobile 390×844. Full-page PNGs preserve content below the initial viewport. Mobile horizontal navigation, stacked inspector and payment receipt, no lost allocation columns.
-- Compact project navigation, clear document title, one contextual next action, separate balance labels, contributor ledger, evidence detail, focused payment summary.
-- Reusable variants: primary/quiet/text action, informational/accepted/disputed labels, avatar, ledger row, definition pair, provenance label, acceptance fact, alert/loading/empty panel. Labels accompany color.
-- Keep production icons to Lucide if used. Explorations use simple text glyphs and an original typographic mark; these are placeholders, not a final icon/logo system.
-- Financial surfaces always say Aevum TESTNET / no real value. Synthetic fixture banner persists in concepts. Explicit unavailable states for gas, contract, root and wallet; no invented transaction hashes or live verification.
+**Components and art.** A square hatch mark, restrained line glyphs and citron action borders distinguish navigation from evidence. The original isometric terrain consists of stacked blue survey blocks with a highlighted summit. It represents project identity; heights encode no business metric. Confirmations use the same exact amounts and fixed names as the other directions.
 
-## Interaction and accessibility
+**Small screens and motion.** Keep the compact text/terrain cover, stack the queue and separate the client share from surrounding text with a small receipt strip. Give menus, tabs and decision buttons a 44px mobile target. Use a 140ms color transition and a short dialog entrance. Preserve an immediate reduced-motion path.
 
-Visible focus, skip link, semantic tables/headings, keyboard-native selects, accessible dialog with Escape/focus return, reduced motion, no animation dependency. Aim WCAG 2.2 AA; automated axe + viewport overflow checks and manual screenshot review are evidence, not a claim of full accessibility certification. Production actions require real auth, ACL, wallet chain verification, readable commitment and receipt reconciliation.
+[Workspace](docs/design/v2/qa/screens/assembly-workspace-1440.jpg) · [Payment confirmation](docs/design/v2/qa/screens/assembly-payment-confirmation-1440.jpg) · [Editable tokens and rules](docs/design/v2/prototypes/studio.css)
 
-Accepted means a distinct client acceptance of a specific submission, never a provenance level. Claimable is a derived presentation of ACCEPTED after the signed challenge deadline; contract state remains ACCEPTED. Outstanding includes disputed/claimable allocations; do not add subsets to the total again.
+## Production interaction rules
 
-## Prohibited patterns
+Use actual authenticated API records. Preserve unknown, loading, empty and failed reads. Restrict product navigation to the user's project role. Cookie sessions use HttpOnly storage and synchronizer CSRF. Keep full integer token precision. Show the chain, fixed recipients, signed timers and irreversible consequence before requesting the user's wallet.
 
-No generic bento dashboard, decorative financial charts, neon/Web3 casino style, excessive status badges, glass tables, fake traction, AI fairness scores, blind hash signing, client-data screenshots, financial success without chain receipt, recipient editing after funding or suggestion that hash proves quality.
-
-## Approval record
-
-- Selected concept: **pending**
-- Requested revisions: **pending**
-- User approval/date: **pending**
-- Final token/font/icon specification: **pending selection**
-- G-DESIGN: **not passed** until explicit selection and approval. G-UI remains separate and requires real application data/integration.
+Review the complete manifest and recompute its commitments before EIP-712 signing. Task coordination, evidence provenance, inclusion, financial acceptance and confirmed settlement are distinct facts. Receipt submission stays pending until canonical backend verification. Read failures disable financial decisions. The owner approves public-chain broadcasts separately. P1 Copilot stays deferred.

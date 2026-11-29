@@ -1,3 +1,5 @@
+Owner decision — 29 November 2026. Concept C, Modern Guild (assembly), is approved. Root DESIGN.md is the finalized design system. G-DESIGN is closed. Historical exploration instructions below describe the completed selection process. G-UI remains subject to actual frontend validation.
+
 # 12 — Implementation plan | target 29/11–11/12/2026
 
 2026-11-29 checkpoint: backend/registry and Evidence/Protected Settlement slices are implemented and locally verified. G0 is partial; G1 awaits actual Aevum deployment/receipts and the complete intended payment smoke. Keep P1 deferred until the core Aevum flow works. G-DESIGN remains unapproved; production frontend cannot proceed. Next: authorized dedicated test-wallet deployment and receipts, live GitHub App OAuth/permissions smoke, external-event/reorg reconciliation and bounded storage operations. Exact evidence and limits: [STATUS.md](STATUS.md), [testing/RESULTS.md](testing/RESULTS.md).
