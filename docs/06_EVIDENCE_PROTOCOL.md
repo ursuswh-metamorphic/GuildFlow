@@ -30,3 +30,6 @@ Evidence batch append-only; corrections create new record referencing supersedes
 
 ## Evidence package / privacy
 Export restricted ZIP: manifest versions, signatures, evidence canonical records, authorized snapshots or digest-only with explicit missing flag, Merkle proofs, tx/block/explorer references, proposal/votes, acceptance/decision events, optional AI summary with record references and uncertainty. Include `verify` instructions (recompute record hash, leaf, proof, root and verify event on chain). Resolver granted project-specific access only. Objects encrypted at rest, pre-signed download, access audit, retention policy with deletion option for raw data subject to dispute hold; roots persist, deleted bytes reduce verifiability. MVP demo synthetic/public repo only. Never send sensitive raw data to LLM without explicit permission.
+# Phase 3 collector clarification
+
+The collector chooses the current source-scoped supersession head by immutable links (no successor), not wall-clock timestamp ordering. Clock rollback or equal timestamps must not fork the record chain. Ambiguous multiple heads fail closed for review. New revisions append; deduplication returns the existing record. Account mapping/source reauthentication and evidence verification levels remain unchanged. A deterministic three-revision clock-rollback test covers this behavior.

@@ -135,7 +135,7 @@ class DisputePage(Input):
 
 class DocumentView(Input):
     id: UUID
-    kind: Literal["REASON", "DECISION"]
+    kind: Literal["REASON", "RESPONSE", "DECISION"]
     hash: Bytes32
     canonicalDocument: str
     financialActionExecuted: Literal[False] = False

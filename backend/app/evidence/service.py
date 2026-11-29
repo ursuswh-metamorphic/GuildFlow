@@ -4,6 +4,7 @@ from datetime import UTC, datetime
 
 from eth_hash.auto import keccak
 from sqlalchemy import select
+from sqlalchemy.orm import aliased
 
 from app.core.errors import APIError, conflict, missing
 from app.evidence.models import Evidence, EvidenceBatch, EvidenceProof
@@ -123,17 +124,21 @@ def collect_pull(db, project, binding, github, settings):
     identity = db.get(GithubIdentity, party.user_id)
     verified = identity is not None and identity.account_id == pull["user"]["id"]
     source_id = f"repo:{integration.repository_id}:pr:{binding.pull_number}"
-    previous = db.scalar(
+    successor = aliased(Evidence)
+    heads = db.scalars(
         select(Evidence)
         .where(
             Evidence.project_id == project.id,
             Evidence.task_id == task.id,
             Evidence.contributor_id == party.user_id,
             Evidence.source_id == source_id,
+            ~select(successor.id).where(successor.supersedes_id == Evidence.id).exists(),
         )
-        .order_by(Evidence.created_at.desc())
-        .limit(1)
-    )
+        .limit(2)
+    ).all()
+    if len(heads) > 1:
+        raise conflict("Evidence supersession history is ambiguous; review its immutable links.")
+    previous = heads[0] if heads else None
     return record(
         db,
         project,

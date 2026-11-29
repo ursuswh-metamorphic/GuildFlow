@@ -5,13 +5,14 @@ from fastapi import APIRouter, Depends, Header, Request
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.api.schemas import ConfirmationRequest
+from app.api.schemas import ConfirmationRequest, Page
 from app.auth.dependencies import Actor, actor, mutation
 from app.core.db import database
 from app.core.errors import APIError, conflict, missing
 from app.evidence.models import Evidence
 from app.projects.access import project_access
 from app.protocol.hashing import canonical_bytes
+from app.protocol.schemas import Address, Bytes32
 from app.settlement import chain, service
 from app.settlement.models import DisputeDocument, TransactionIntent
 from app.settlement.schemas import (
@@ -103,12 +104,13 @@ def document(db, project, payload, identity, rpc, kind):
     t = next((t for t in m["tranches"] if t["payee"] == payload.payee), None) if m else None
     if not t:
         raise missing()
-    if kind == "REASON":
+    if kind in {"REASON", "RESPONSE"}:
         if party.role != "CLIENT" and party.wallet_address != payload.payee:
             raise APIError(
                 403, "DISPUTE_PARTY_REQUIRED", "Only client or this payee may draft a dispute."
             )
-        if t["state"] not in {"SUBMITTED", "ACCEPTED"}:
+        allowed = {"DISPUTED"} if kind == "RESPONSE" else {"SUBMITTED", "ACCEPTED"}
+        if t["state"] not in allowed:
             raise conflict("Only a submitted/accepted tranche can be disputed.")
         if payload.awardPayeeUnits is not None:
             raise APIError(422, "INVALID_REASON", "A reason does not choose a resolver award.")
@@ -140,7 +142,7 @@ def document(db, project, payload, identity, rpc, kind):
             "payee": payload.payee,
             "actor": party.wallet_address,
             "submissionRoot": t["submissionRoot"],
-            "reasonHash": t["reasonHash"] if kind == "DECISION" else None,
+            "reasonHash": t["reasonHash"] if kind != "REASON" else None,
             "rationale": payload.rationale,
             "awardPayeeUnits": payload.awardPayeeUnits,
             "references": references,
@@ -170,6 +172,49 @@ def reason(
 ):
     project = project_access(db, project_id, identity, lock=True)
     return document(db, project, payload, identity, request.app.state.registry, "REASON")
+
+
+@router.post(
+    "/projects/{project_id}/disputes/response-draft", response_model=DocumentView, status_code=201
+)
+def response_statement(
+    project_id: UUID,
+    payload: DisputeDraft,
+    request: Request,
+    identity: Actor = Depends(mutation),
+    db: Session = Depends(database),
+):
+    project = project_access(db, project_id, identity, lock=True)
+    return document(db, project, payload, identity, request.app.state.registry, "RESPONSE")
+
+
+@router.get("/projects/{project_id}/disputes/documents", response_model=Page[DocumentView])
+def documents(
+    project_id: UUID,
+    milestoneId: Bytes32,
+    payee: Address,
+    cursor: UUID | None = None,
+    limit: int = 100,
+    identity: Actor = Depends(actor),
+    db: Session = Depends(database),
+):
+    project = project_access(db, project_id, identity)
+    limit = max(1, min(limit, 100))
+    query = select(DisputeDocument).where(
+        DisputeDocument.project_id == project.id,
+        DisputeDocument.milestone_id == milestoneId,
+        DisputeDocument.payee == payee,
+    )
+    if cursor:
+        query = query.where(DisputeDocument.id > cursor)
+    rows = db.scalars(query.order_by(DisputeDocument.id).limit(limit + 1)).all()
+    return Page(
+        items=[
+            DocumentView(id=row.id, kind=row.kind, hash=row.digest, canonicalDocument=row.canonical)
+            for row in rows[:limit]
+        ],
+        nextCursor=rows[limit - 1].id if len(rows) > limit else None,
+    )
 
 
 @router.post(

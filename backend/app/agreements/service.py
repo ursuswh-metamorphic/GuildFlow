@@ -28,6 +28,10 @@ def candidate_access(db: Session, candidate_id, identity, lock: bool = False):
 
 
 def view(db: Session, candidate: AgreementCandidate) -> AgreementView:
+    from app.reconciliation.service import canonical_activation
+
+    event = canonical_activation(db, candidate)
+    visible = candidate.status in {"ACTIVE", "SUPERSEDED"}
     rows = db.scalars(
         select(AgreementTerm)
         .where(AgreementTerm.agreement_id == candidate.id)
@@ -59,9 +63,20 @@ def view(db: Session, candidate: AgreementCandidate) -> AgreementView:
         signatures=[
             SignatureView(signer=s.signer_address, signature=s.signature) for s in signatures
         ],
-        confirmedTx=candidate.confirmed_tx,
-        confirmedBlock=candidate.confirmed_block,
-        confirmedBlockHash=candidate.confirmed_block_hash,
+        confirmedTx=(event.tx_hash if event else candidate.confirmed_tx) if visible else None,
+        confirmedBlock=(event.block_number if event else candidate.confirmed_block)
+        if visible
+        else None,
+        confirmedBlockHash=(event.block_hash if event else candidate.confirmed_block_hash)
+        if visible
+        else None,
+        historicalConfirmation={
+            "txHash": candidate.confirmed_tx,
+            "blockNumber": candidate.confirmed_block,
+            "blockHash": candidate.confirmed_block_hash,
+        }
+        if candidate.confirmed_tx
+        else None,
     )
 
 
@@ -316,7 +331,10 @@ def build_activation(db, candidate, project, identity, registry):
 
 def confirm(db, candidate, project, tx_hash, registry):
     if candidate.confirmed_tx:
-        if candidate.confirmed_tx != tx_hash:
+        from app.reconciliation.service import canonical_activation
+
+        event = canonical_activation(db, candidate)
+        if (event.tx_hash if event else candidate.confirmed_tx) != tx_hash:
             raise conflict("This candidate already has a different confirmed activation.")
         registry.verify_project_projection(db, project)
         return True
@@ -354,3 +372,75 @@ def confirm(db, candidate, project, tx_hash, registry):
     activated_proposals(db, candidate, active["version"])
     db.flush()
     return True
+
+
+def import_confirmed(db, project, manifest, registry):
+    """Import an immutable narrative only after its exact hash is canonically indexed."""
+    from app.reconciliation.models import ChainSync
+    from app.reconciliation.service import canonical_activation, project_agreements
+
+    state = db.get(ChainSync, project.id)
+    if not state or state.status not in {"CURRENT", "NEEDS_MANIFEST"}:
+        raise conflict("Wait for canonical chain backfill before importing an external manifest.")
+    if (
+        manifest.projectId != project.chain_project_id
+        or manifest.chainId != str(project.chain_id)
+        or manifest.registry != project.registry_address
+        or manifest.escrow != project.escrow_address
+        or any(m.token != project.token_address for m in manifest.milestones)
+    ):
+        raise conflict("Manifest deployment does not match this project.")
+    party_rows = check_parties(db, project, manifest)
+    result = commitments(manifest)
+    candidate = db.scalar(
+        select(AgreementCandidate).where(
+            AgreementCandidate.project_id == project.id,
+            AgreementCandidate.manifest_hash == result["manifestHash"],
+        )
+    )
+    fresh = candidate is None
+    if fresh:
+        candidate = AgreementCandidate(
+            project_id=project.id,
+            version=int(manifest.version),
+            prev_hash=manifest.prevHash,
+            manifest_jcs=result["canonical"],
+            manifest_hash=result["manifestHash"],
+            terms_root=result["termsRoot"],
+            parties_hash=result["partiesHash"],
+            typed_digest=typed_digest(result["typedData"]),
+            typed_data=result["typedData"],
+            sign_deadline=int(manifest.signDeadline),
+            status="STALE",
+            parties_snapshot=[
+                {"userId": str(p.user_id), "wallet": p.wallet_address, "role": p.role}
+                for p in party_rows
+            ],
+        )
+    event = canonical_activation(db, candidate)
+    if event is None:
+        raise conflict("No verified canonical activation commits this exact manifest and terms.")
+    block = registry.rpc("eth_getBlockByNumber", [hex(event.block_number), False])
+    if not block or block["hash"] != event.block_hash:
+        raise APIError(503, "CHAIN_REORG", "The imported activation is no longer canonical.")
+    if registry.confirmation(project, candidate, event.tx_hash) is None:
+        raise conflict("The external activation is still awaiting confirmations.")
+    if fresh:
+        candidate.confirmed_tx, candidate.confirmed_block = event.tx_hash, event.block_number
+        candidate.confirmed_block_hash = event.block_hash
+        db.add(candidate)
+        db.flush()
+        for term in result["terms"]:
+            db.add(
+                AgreementTerm(
+                    agreement_id=candidate.id,
+                    milestone_id=term["milestoneId"],
+                    leaf_hash=term["leaf"],
+                    proof=term["proof"],
+                    encoded_terms=term["values"],
+                )
+            )
+        db.flush()
+    project_agreements(db, project, state, registry)
+    state.status = "NEEDS_MANIFEST" if state.missing_manifests else "CURRENT"
+    return candidate

@@ -307,3 +307,22 @@ def test_dispute_list_serializes_recorded_uuid(api, local_case, monkeypatch):
     assert item["reasonDocumentMissing"] is False
     outsider = sign_in(api, "outside-dispute@example.com")
     assert outsider.get(f"/projects/{project['id']}/disputes").status_code == 404
+    path = f"/projects/{project['id']}/disputes/response-draft"
+    body = {"milestoneId": MID, "payee": lead.wallet, "rationale": "Delivered the scoped tests."}
+    response = lead.post(path, body)
+    assert response.status_code == 201, response.text
+    document = response.json()
+    assert document["kind"] == "RESPONSE"
+    assert document["hash"] == "0x" + keccak(document["canonicalDocument"].encode()).hex()
+    assert HASH in document["canonicalDocument"]  # response binds the actual on-chain reason
+    assert people[3].post(path, body).status_code == 201  # client may respond
+    for person in [people[1], people[4]]:  # other payee and resolver cannot speak for this party
+        assert person.post(path, body).status_code == 403
+    assert lead.post(path, dict(body, awardPayeeUnits="1")).status_code == 422
+    assert lead.post(path, dict(body, evidenceIds=["0x" + "ff" * 32])).status_code == 404
+    query = f"/projects/{project['id']}/disputes/documents?milestoneId={MID}&payee={lead.wallet}"
+    assert len(lead.get(query).json()["items"]) == 3
+    assert outsider.get(query).status_code == 404
+    assert outsider.post(path, body).status_code == 404
+    tranche["state"] = "CLAIMED"
+    assert lead.post(path, body).status_code == 409

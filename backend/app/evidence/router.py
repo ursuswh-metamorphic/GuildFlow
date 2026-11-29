@@ -221,13 +221,27 @@ def snapshot(
 
 
 def verified_batch(db, project, row, registry):
-    if row.confirmed_tx:
-        confirmation = confirm_anchor(registry, project, row, row.confirmed_tx)
-        if confirmation is None or confirmation["blockHash"] != row.confirmed_block_hash:
+    from app.reconciliation.service import canonical_anchor
+
+    event = canonical_anchor(db, project, row)
+    view = service.batch_view(db, project, row)
+    tx_hash = event.tx_hash if event else row.confirmed_tx
+    digest = event.block_hash if event else row.confirmed_block_hash
+    if row.status == "REORGED" and event is None:
+        return {**view, "status": "REORGED", "txHash": None, "blockNumber": None, "blockHash": None}
+    if tx_hash:
+        confirmation = confirm_anchor(registry, project, row, tx_hash)
+        if confirmation is None or confirmation["blockHash"] != digest:
             raise APIError(
                 503, "ANCHOR_UNAVAILABLE", "The stored anchor needs canonical-chain reconciliation."
             )
-    return service.batch_view(db, project, row)
+        view.update(
+            status="CONFIRMED",
+            txHash=tx_hash,
+            blockNumber=confirmation["blockNumber"],
+            blockHash=digest,
+        )
+    return view
 
 
 @router.get("/evidence/{evidence_id}/proof", response_model=BatchView)
@@ -306,7 +320,7 @@ def verify(
     anchored = False
     if row.confirmed_tx:
         anchored = (
-            confirm_anchor(request.app.state.registry, project, row, row.confirmed_tx) is not None
+            verified_batch(db, project, row, request.app.state.registry)["status"] == "CONFIRMED"
         )
     return ProofResult(integrityValid=valid, anchorConfirmed=anchored)
 

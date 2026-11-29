@@ -184,10 +184,14 @@ class RegistryRPC:
             ) from None
 
     @verified_response
-    def snapshot(self, project, confirmed: bool = False) -> dict:
+    def snapshot(self, project, confirmed: bool = False, at_block: int | None = None) -> dict:
         head = self.head()
         number = int(head["number"], 16)
         target = max(0, number - self.settings.confirmations + 1) if confirmed else number
+        if at_block is not None:
+            if not 0 <= at_block <= target:
+                raise APIError(503, "INVALID_SNAPSHOT_BLOCK", "Snapshot block is not confirmed.")
+            target = at_block
         tag = hex(target)
         address = self._contract(project, tag)
         if not project.chain_project_id:
@@ -339,8 +343,13 @@ class RegistryRPC:
         self.head()
         self._contract(project, "latest")
         for candidate in rows:
-            block = self.rpc("eth_getBlockByNumber", [hex(candidate.confirmed_block), False])
-            if not block or block["hash"] != candidate.confirmed_block_hash:
+            from app.reconciliation.service import canonical_activation
+
+            observation = canonical_activation(db, candidate)
+            height = observation.block_number if observation else candidate.confirmed_block
+            digest = observation.block_hash if observation else candidate.confirmed_block_hash
+            block = self.rpc("eth_getBlockByNumber", [hex(height), False])
+            if not block or block["hash"] != digest:
                 raise APIError(
                     503, "CHAIN_REORG", "Confirmed agreement state needs chain reconciliation."
                 )

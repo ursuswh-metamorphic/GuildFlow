@@ -263,10 +263,12 @@ def test_hmac_durable_delivery_source_recheck_corrections_and_disconnect(api, gh
     assert process_one(api.state.engine, api.state.settings, api.state.github)
     assert not process_one(api.state.engine, api.state.settings, api.state.github)
     with Session(api.state.engine) as db:
-        rows = list(db.scalars(select(Evidence).order_by(Evidence.created_at)))
-        assert len(rows) == 2 and rows[1].supersedes_id == first["id"]
-        assert json.loads(rows[1].canonical_jcs)["sourceActorId"] == "100"
-        assert json.loads(rows[1].canonical_jcs)["sourceRevision"] == transport.head
+        rows = list(db.scalars(select(Evidence)))
+        assert len(rows) == 2
+        replacement = next(row for row in rows if row.id != first["id"])
+        assert replacement.supersedes_id == first["id"]
+        assert json.loads(replacement.canonical_jcs)["sourceActorId"] == "100"
+        assert json.loads(replacement.canonical_jcs)["sourceRevision"] == transport.head
         inbox = db.scalar(select(WebhookInbox))
         assert inbox.status == "PROCESSED" and inbox.attempts == 1
         assert b"forged" not in inbox.ciphertext
@@ -277,6 +279,31 @@ def test_hmac_durable_delivery_source_recheck_corrections_and_disconnect(api, gh
     assert response.status_code == 200
     assert import_pr(lead, project, task, connection).status_code == 409
     assert lead.get(f"/evidence/{first['id']}/snapshot").status_code == 200
+
+
+def test_supersession_follows_immutable_links_despite_wall_clock_rollback(api, gh_team):
+    from datetime import UTC, datetime
+
+    from sqlalchemy import event
+
+    people, project, task, connection, transport = gh_team
+
+    def future_timestamp(_mapper, _connection, row):
+        row.created_at = datetime(2100, 1, 1, tzinfo=UTC)
+
+    event.listen(Evidence, "before_insert", future_timestamp)
+    try:
+        first = import_pr(people[0], project, task, connection).json()
+    finally:
+        event.remove(Evidence, "before_insert", future_timestamp)
+    transport.head = "cc" * 20
+    second = import_pr(people[0], project, task, connection).json()
+    transport.head = "dd" * 20
+    third = import_pr(people[0], project, task, connection).json()
+    with Session(api.state.engine) as db:
+        assert db.get(Evidence, second["id"]).supersedes_id == first["id"]
+        assert db.get(Evidence, third["id"]).supersedes_id == second["id"]
+    assert import_pr(people[0], project, task, connection).json()["id"] == third["id"]
 
 
 def test_webhook_readback_failure_retries_three_times_without_fake_record(api, gh_team):

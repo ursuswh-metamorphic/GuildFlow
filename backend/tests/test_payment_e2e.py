@@ -527,6 +527,28 @@ def test_evidence_protected_payments_amendments_partial_dispute_and_fallback(api
         note="Actual local signed transactions/receipts and mock ERC20 balances only. "
         "No Aevum transaction or live GitHub provenance.",
     )
+    from uuid import UUID
+
+    from sqlalchemy import select
+    from sqlalchemy.orm import Session
+
+    from app.projects.models import Project
+    from app.reconciliation.service import sync_project
+    from app.settlement.models import ChainEvent
+
+    with Session(api.state.engine) as db, db.begin():
+        indexed = sync_project(db, db.get(Project, UUID(project["id"])), api.state.registry, 5000)
+        assert indexed.status == "CURRENT" and indexed.missing_manifests == []
+        observations = db.scalars(
+            select(ChainEvent).where(ChainEvent.project_id == UUID(project["id"]))
+        ).all()
+        assert any(e.event_name == "AgreementActivated" for e in observations)
+        assert any(e.event_name == "TrancheSettled" for e in observations)
+        report["canonicalIndexer"] = {
+            "status": indexed.status,
+            "eventCount": len(observations),
+            "confirmedThrough": indexed.checkpoint_height,
+        }
     (root / "docs/testing/protected-payment-e2e.json").write_text(
         json.dumps(report, indent=2) + "\n", encoding="utf-8"
     )

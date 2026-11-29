@@ -8,6 +8,7 @@ from app.agreements import service
 from app.agreements.models import AgreementCandidate
 from app.api.schemas import (
     ActivationView,
+    AgreementImport,
     AgreementView,
     ConfirmationRequest,
     ConfirmationView,
@@ -20,6 +21,22 @@ from app.core.db import database
 from app.projects.access import project_access
 
 router = APIRouter(prefix="/api/v1", tags=["agreements"])
+
+
+@router.post(
+    "/projects/{project_id}/agreements/import", response_model=AgreementView, status_code=201
+)
+def import_manifest(
+    project_id: UUID,
+    payload: AgreementImport,
+    request: Request,
+    identity: Actor = Depends(mutation),
+    db: Session = Depends(database),
+):
+    project = project_access(db, project_id, identity, lock=True)
+    return service.view(
+        db, service.import_confirmed(db, project, payload.manifest, request.app.state.registry)
+    )
 
 
 @router.post(

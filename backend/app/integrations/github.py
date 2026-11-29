@@ -11,7 +11,7 @@ from app.core.errors import APIError
 
 API = "https://api.github.com"
 VERSION = "2026-03-10"
-PERMISSIONS = {"metadata": "read", "contents": "read", "pull_requests": "read"}
+PERMISSIONS = {"metadata": "read", "pull_requests": "read"}
 
 
 def number(value):

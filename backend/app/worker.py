@@ -6,11 +6,13 @@ from datetime import UTC, datetime
 from sqlalchemy import create_engine
 from sqlalchemy.dialects.postgresql import insert
 
+from app.agreements.chain import RegistryRPC
 from app.core.config import get_settings
 from app.core.db import load_models
 from app.core.models import WorkerHeartbeat
 from app.integrations.collector import process_one
 from app.integrations.github import GithubClient
+from app.reconciliation.service import process_one as sync_one
 
 
 def main() -> None:
@@ -18,6 +20,7 @@ def main() -> None:
     load_models()
     engine = create_engine(settings.database_url, pool_pre_ping=True)
     github = GithubClient(settings)
+    rpc = RegistryRPC(settings)
 
     def heartbeat():
         with engine.begin() as conn:
@@ -44,6 +47,15 @@ def main() -> None:
                     break
         except Exception:
             print("Evidence readback unavailable; durable jobs will retry", flush=True)
+        try:
+            for _ in range(2):
+                heartbeat()
+                if not sync_one(engine, rpc):
+                    break
+        except Exception:
+            print(
+                "Chain synchronization unavailable; persistent checkpoints will retry", flush=True
+            )
         time.sleep(10)
 
 

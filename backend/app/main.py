@@ -17,6 +17,7 @@ from app.evidence.router import router as evidence_router
 from app.integrations.github import GithubClient
 from app.integrations.router import router as integrations_router
 from app.projects.router import router as projects_router
+from app.reconciliation.router import router as reconciliation_router
 from app.settlement.router import router as settlement_router
 from app.work_items.router import router as work_items_router
 from app.workspace.router import router as workspace_router
@@ -81,6 +82,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(auth_router)
     app.include_router(workspace_router)
     app.include_router(projects_router)
+    app.include_router(reconciliation_router)
     app.include_router(agreements_router)
     app.include_router(work_items_router)
     app.include_router(integrations_router)

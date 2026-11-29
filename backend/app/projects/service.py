@@ -21,7 +21,18 @@ def parties(db: Session, project: Project) -> list[ProjectParty]:
 
 
 def ensure_mutable(db: Session, project: Project, registry) -> None:
-    if int(project.active_version) > 0 or project.status != "DRAFT":
+    if (
+        int(project.active_version) > 0
+        or project.status != "DRAFT"
+        or db.scalar(
+            select(AgreementCandidate.id)
+            .where(
+                AgreementCandidate.project_id == project.id,
+                AgreementCandidate.confirmed_tx.is_not(None),
+            )
+            .limit(1)
+        )
+    ):
         raise conflict("Activated project parties and wallets are immutable.")
     live = db.scalar(
         select(AgreementCandidate)

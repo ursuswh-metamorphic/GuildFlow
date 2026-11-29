@@ -160,6 +160,10 @@ class FreezeRequest(Input):
     proposalId: ApiUUID | None = None
 
 
+class AgreementImport(Input):
+    manifest: AgreementManifest
+
+
 class SignatureRequest(Input):
     signer: WalletAddress
     signature: Signature
@@ -194,6 +198,7 @@ class AgreementView(BaseModel):
     confirmedTx: Bytes32 | None
     confirmedBlock: int | None
     confirmedBlockHash: Bytes32 | None
+    historicalConfirmation: dict[str, Any] | None = None
 
 
 class ActivationView(BaseModel):

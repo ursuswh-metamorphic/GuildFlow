@@ -43,7 +43,7 @@ Backend never holds user signing keys. Optional anchor operator key limited to E
 3. Webhook HMAC verified, persisted, deduplicated; worker fetches source via installation token, stores private snapshot and evidence record. Build Merkle root and proofs; anchor; payee submits root for specific tranche on-chain.
 4. Client accepts/disputes; resolver only disputed tranche; permissionless claim executes immutable recipient. Indexer reconciles.
 
-Events: cursor by chain/deployment/block, unique `(chain_id, tx_hash, log_index)`, block hash, configurable confirmation depth (start 2, verify chain behavior); rewind on mismatch and rebuild projections. Fetch logs in chunks; verify tx receipt success; retry with bounded backoff; recover from restart. UI pending/confirmed/reorged/error. No fake chain events.
+Events retain unique `(chain_id, tx_hash, log_index, block_hash)` observations and partial uniqueness of canonical `(chain_id, tx_hash, log_index)`. Phase 3 implements project-scoped bounded backfill, generated event ABIs, canonical receipt/log/block checks, historical checkpoints and retry/restart recovery. Reorgs orphan old observations and replay projections without changing frozen commitments or original confirmations. Missing external manifests are explicit and require exact verified import. Configurable confirmations start at 2, not a finality guarantee. See ADR 0005 and the Phase 3 testing report. UI distinguishes synchronization, unavailable and transaction pending/confirmed/reverted/reorged states.
 
 ## Repo contract
 ```
