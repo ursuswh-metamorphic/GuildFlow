@@ -1,4 +1,5 @@
 import { NextRequest } from "next/server";
+import { boundedBody, PayloadTooLarge } from "../../../../lib/http-body";
 export const dynamic = "force-dynamic";
 async function proxy(
   req: NextRequest,
@@ -29,7 +30,7 @@ async function proxy(
       cache: "no-store",
       body: ["GET", "HEAD"].includes(req.method)
         ? undefined
-        : await req.arrayBuffer(),
+        : await boundedBody(req),
       signal: AbortSignal.timeout(30000),
     });
     const outgoing = new Headers({ "Cache-Control": "no-store" });
@@ -43,7 +44,10 @@ async function proxy(
       status: response.status,
       headers: outgoing,
     });
-  } catch {
+  } catch (error) {
+    if (error instanceof PayloadTooLarge)
+      return Response.json({ code: "PAYLOAD_TOO_LARGE", message: "The request exceeds the 256 KiB limit." },
+        { status: 413, headers: { "Cache-Control": "no-store" } });
     return Response.json(
       {
         code: "API_UNAVAILABLE",

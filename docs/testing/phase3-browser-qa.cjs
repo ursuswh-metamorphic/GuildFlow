@@ -7,7 +7,8 @@ const AxeBuilder = require(path.join(stage,"node_modules/@axe-core/playwright"))
 const { privateKeyToAccount, generatePrivateKey } = require(
   path.join(stage, "node_modules/viem/accounts"),
 );
-const root = path.resolve("docs/design/production/phase3");
+const chainId = Number(process.env.GUILDFLOW_QA_CHAIN_ID || 31337);
+const root = path.resolve(process.env.GUILDFLOW_QA_SCREENSHOT_DIR || "docs/design/production/phase3");
 fs.mkdirSync(root, { recursive: true });
 (async () => {
   const browser = await chromium.launch({ channel: "chrome" });
@@ -42,7 +43,7 @@ fs.mkdirSync(root, { recursive: true });
   const wallet = privateKeyToAccount(generatePrivateKey());
   await page.exposeFunction("walletRPC", async ({ method, params }) => {
     if (method === "eth_requestAccounts") return [wallet.address];
-    if (method === "eth_chainId") return "0x7a69";
+    if (method === "eth_chainId") return "0x" + chainId.toString(16);
     if (method === "personal_sign")
       return wallet.signMessage({ message: { raw: params[0] } });
     throw Error("Unexpected wallet operation " + method);
@@ -100,6 +101,7 @@ fs.mkdirSync(root, { recursive: true });
       .getByRole("heading", { name: "Dispatch board", exact: true })
       .waitFor();
     await nav("Settings & integrations");
+    await page.getByLabel("Network").selectOption(String(chainId));
     await page.getByRole("button", { name: "Request challenge" }).click();
     await page.getByRole("button", { name: "Sign binding challenge" }).click();
     await page.getByText("Wallet binding verified.").waitFor();
@@ -118,13 +120,14 @@ fs.mkdirSync(root, { recursive: true });
     const projectForm = page
       .getByRole("heading", { name: "Start a project", exact: true })
       .locator("..");
+    await projectForm.getByLabel("Chain ID", {exact:true}).fill(String(chainId));
     await projectForm
       .getByRole("button", { name: "Save", exact: true })
       .click();
     await page
       .locator(".project-picker select")
       .selectOption({ label: "Frontend QA Field Atlas" });
-    await page.getByText("Lead · CONTRIBUTOR · Chain 31337").waitFor();
+    await page.getByText(`Lead · CONTRIBUTOR · Chain ${chainId}`).waitFor();
     for (const [w, h] of [
       [1440, 900],
       [768, 1024],

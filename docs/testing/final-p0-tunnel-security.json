@@ -1,0 +1,9 @@
+{
+  "actualHTTPSChecks": {
+    "/": 200,
+    "/docs": 404,
+    "/api/v1/me": 404,
+    "invalidHMAC": 401
+  },
+  "scope": "Webhook-only exposure and invalid-HMAC rejection; not live authorized evidence collection."
+}

@@ -1,0 +1,8 @@
+locator.selectOption: Timeout 30000ms exceeded.
+Call log:
+  - waiting for getByLabel('Network', { exact: true })
+
+    at G:\GuildFlow\docs\testing\phase3-browser-qa.cjs:104:52 {
+  log: [ "  - waiting for getByLabel('Network', { exact: true })" ],
+  name: 'TimeoutError'
+}

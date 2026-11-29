@@ -1,0 +1,28 @@
+# Preparation only. Bindings stay loopback until owner approves an HTTPS ingress/provider.
+x-hosted: &hosted
+  GUILDFLOW_ENVIRONMENT: testnet
+  GUILDFLOW_DATABASE_URL: ${GUILDFLOW_HOSTED_DATABASE_URL:?Private PostgreSQL URL with verified TLS required}
+  GUILDFLOW_EVIDENCE_ENCRYPTION_KEY: ${GUILDFLOW_HOSTED_EVIDENCE_KEY:?Existing private evidence encryption key required}
+  GUILDFLOW_ALLOW_INSECURE_COOKIES: "false"
+  GUILDFLOW_ALLOWED_ORIGIN: ${GUILDFLOW_HOSTED_ORIGIN:?Exact approved HTTPS application origin required}
+  GUILDFLOW_SMTP_HOST: ${GUILDFLOW_HOSTED_SMTP_HOST:?Hosted SMTP endpoint required}
+  GUILDFLOW_SMTP_PORT: "587"
+  GUILDFLOW_SMTP_STARTTLS: "true"
+  GUILDFLOW_SMTP_USERNAME: ${GUILDFLOW_HOSTED_SMTP_USERNAME:?SMTP username required}
+  GUILDFLOW_SMTP_PASSWORD: ${GUILDFLOW_HOSTED_SMTP_PASSWORD:?SMTP secret required}
+  GUILDFLOW_GITHUB_CALLBACK_URL: ${GUILDFLOW_HOSTED_CALLBACK:?Approved HTTPS OAuth callback required}
+services:
+  api:
+    environment: *hosted
+    restart: unless-stopped
+  worker:
+    environment: *hosted
+    restart: unless-stopped
+  migrate:
+    environment: *hosted
+  web:
+    restart: unless-stopped
+  db:
+    environment:
+      POSTGRES_PASSWORD: ${GUILDFLOW_HOSTED_DATABASE_PASSWORD:?Unique database password required}
+    restart: unless-stopped

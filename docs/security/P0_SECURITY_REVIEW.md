@@ -1,0 +1,35 @@
+# P0 engineering security review — 2026-11-29
+
+Scope: current modular monolith, browser proxy, collector, indexer, deployed contract artifacts and local operational setup. This is an internal engineering review, **not an independent professional audit**. Existing immutable contracts and financial rules were not changed or redeployed.
+
+## Verified defect and fix
+
+The same-origin Next proxy previously called `req.arrayBuffer()` before FastAPI's 256 KiB request limit, allowing excessive memory allocation at the proxy. `apps/web/lib/http-body.ts` now rejects excessive declared lengths before reading, counts actual streamed bytes even when length is absent or misleading, cancels on overflow and buffers only bounded data. The proxy returns 413 with no-store. Three regression tests cover the exact boundary, early rejection and chunked/misdeclared bodies. All 66 Node tests pass. A rebuilt local web container returned actual HTTP 413 / PAYLOAD_TOO_LARGE for 262145 bytes. No business-rule change.
+
+## Reviewed controls and evidence
+
+| Area | Current control / executed evidence | Residual limit |
+|---|---|---|
+| Authentication/session | Expiring opaque sessions, local email challenge, CSRF and exact-origin checks; auth/ACL tests against PostgreSQL | Real hosted mail/TLS/session policy still requires operational verification |
+| Object authorization | Guild/project membership and per-action roles checked server-side; cross-scope and escalation regressions | Never infer authorization from a browser-selected project or model output |
+| Input/races/replay | Pydantic bounds, integer amounts, expected revisions, DB uniqueness/idempotency; adversarial API tests | Deployment ingress still needs rate/time/connection limits |
+| GitHub OAuth | Session-bound one-use state and PKCE; numeric identity, exact installation/repo grant, minimum App permissions | Owner contributor approval pending; installation alone is not identity proof |
+| Webhooks/source | HMAC before durable processing, delivery dedup, bounded fixed-GitHub readback and encrypted canonical snapshots | Actual SOURCE_VERIFIED collection/revocation end-to-end remains gated |
+| Financial contracts | Unanimous commitments, immutable funded terms, fixed recipients, independent tranches, bounded resolver, deadline tests, replay and token/reentrancy regressions | 50 passing Solidity tests are not an audit; no defect requiring redeployment identified in this review |
+| Chain reconciliation | Receipt/status/code/binding and canonical block checks; historical backfill, checkpoints, rewind/replay tests | RPC provider trust and availability remain dependencies; no actual public reorg induced |
+| Evidence trust | Snapshot/hash/proof verifies commitment; source verification is separate from acceptance | Hashes do not prove authorship, quality or correctness; raw content is untrusted |
+| Secret handling | Existing encrypted wallets outside Git on NTFS; ValidateOnly confirmed protected user+SYSTEM ACL. GitHub credential ACL user+SYSTEM only | Passwords/keys never entered agent logs; owner retains key custody |
+| Network exposure | Docker bindings loopback; existing tunnel permits necessary integration endpoints only. Public root 200, /docs and /api/v1/me 404, invalid webhook HMAC 401 | Temporary tunnel is not production ingress; no new public app exposure |
+| TLS/cookies/logs | Hosted template requires HTTPS origin/callback and secure cookies; SMTP STARTTLS; access logs disabled for OAuth query privacy | Local insecure cookies are intentional localhost-only settings; template is not a deployment |
+
+## Executed scans and recovery
+
+- [History scan](../testing/final-p0-history-scan.json): 764 Git blobs, no PEM private-key headers or recognized GitHub credential-prefix candidates. This limited pattern scan does not prove absence of every secret format.
+- [npm audit](../testing/final-p0-npm-audit.json): zero known vulnerabilities in the audited lockfile.
+- [Python audit](../testing/final-p0-python-audit.json): pip-audit against the complete frozen exported production dependency set reported no known vulnerabilities. Tool warnings about no hashes/--no-deps do not change that limited advisory scope.
+- [Local restore drill](../testing/final-p0-local-restore.json): actual pg_dump/pg_restore into an isolated disposable database; migration 0007 and critical table counts matched. First attempt encountered the existing public schema; clean/if-exists retry was restricted to the owned disposable database. Live DB unchanged. Temporary dump/database removed. This is not an encrypted off-host backup drill.
+- Complete local suite: 181 Python, 66 Node, 50 Solidity passed, independently counted. See [acceptance evidence](../testing/FINAL_P0_ACCEPTANCE.md).
+
+## Release gates
+
+No unresolved verified financial-rule defect is being silently accepted. Remaining acceptance gaps: real contributor OAuth/collection/revocation, real browser wallet, hosted TLS/SMTP/DB verification, encrypted off-host backups, documented retention/hold policy and operational RPO/RTO. Key rotation needs versioned encryption migration and old-key recovery; never replace the sole evidence key. Hosting template refuses missing required settings but has not been publicly provisioned. Do not call this checkpoint production-ready or final P0 acceptance.

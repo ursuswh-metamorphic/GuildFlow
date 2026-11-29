@@ -3,16 +3,16 @@
 GitHub repository: [ursuswh-metamorphic/GuildFlow](https://github.com/ursuswh-metamorphic/GuildFlow).
 
 Testnet collaboration infrastructure: **Agreement → Task → Evidence → Acceptance → Settlement**.
-Foundation, backend/registry and Evidence/Protected Settlement vertical slices. No production financial service, mainnet, fees or real funds. The full app is not implemented.
+Modern Guild full-stack testnet MVP: authentication, workspaces, guided agreements, evidence, independent escrow tranches and continuous reconciliation. Actual Aevum deployment and the first 2 tUSD8 settlement are verified. This is not a production financial service; no mainnet or real funds.
 
 ## Review first
 
 - [Current status](docs/STATUS.md), [approved C01/D01 ADR](docs/architecture/adr/0001-agreement-candidates-and-previous-hash.md), [actual tests](docs/testing/RESULTS.md).
 - [Registry walkthrough](docs/operations/REGISTRY_VERTICAL_SLICE.md), [Evidence and protected settlement](docs/operations/EVIDENCE_PROTECTED_SETTLEMENT.md), [Aevum deployment and wallet requirements](docs/operations/AEVUM_DEPLOYMENT.md).
-- [Three design concepts](docs/design/CONCEPTS.md), [15-source reference matrix](docs/design/REFERENCE_MATRIX.md), [draft DESIGN.md](DESIGN.md).
-- [Official Aevum verification](docs/research/AEVUM_VERIFICATION.md). Live RPC/token checks and registry constructor simulation succeeded; **no Aevum transaction sent**.
+- [Approved Modern Guild design](DESIGN.md), [final visual checkpoint](docs/design/production/FINAL_VISUAL_QA.md).
+- [Actual Aevum results](docs/testing/AEVUM_LIVE_RESULTS.md): three contracts, 25 confirmed transactions, **2 = 1.6 paid + 0.4 refunded**, zero outstanding/escrow/allowance. [Final P0 acceptance checkpoint](docs/testing/FINAL_P0_ACCEPTANCE.md) explicitly records remaining gates.
 
-Production UI waits for an explicit direction selection and approved DESIGN.md. The editable concepts are synthetic, local-only review artifacts. Run `node scripts/serve-design.mjs` and visit http://127.0.0.1:4173, or open docs/design/exploration/index.html.
+Modern Guild is owner-approved and implemented. Earlier exploration concepts remain historical design evidence. Live contributor GitHub OAuth/collection and real browser-wallet acceptance are still pending; P0 is not declared complete. AI implementation has not started.
 
 ## Local environment
 
@@ -47,14 +47,14 @@ node scripts/smoke-compose.mjs
 
 | Service | Local address / purpose |
 |---|---|
-| Web | http://127.0.0.1:3000 — foundation notice, no production screens |
+| Web | http://127.0.0.1:3000 — Modern Guild application |
 | API | http://127.0.0.1:8000/docs — authentication, wallet, workspace, agreement and health routes |
 | PostgreSQL | 127.0.0.1:15432 — local-only credentials in Compose/.env.example |
 | Anvil | http://127.0.0.1:8545 — chain 31337, public disposable test accounts |
 | Mailpit | http://127.0.0.1:18025 inbox; SMTP :11025 — synthetic local email |
 | Private S3 (optional) | http://127.0.0.1:19000; console :19001 |
 
-API readiness requires DB, fresh worker heartbeat, expected RPC chain and fresh latest block. It reflects **foundation dependencies**, not email delivery, payment readiness or finality. Worker processes bounded durable GitHub deliveries and heartbeat; continuous chain indexing is not implemented. Ports are loopback-bound; Compose credentials are public local examples.
+API readiness requires DB, fresh worker heartbeat, expected RPC chain and fresh latest block. It does not prove email delivery or financial finality. Worker processes bounded durable GitHub deliveries and continuous historical/event reconciliation with canonical checks and reorg recovery. Ports are loopback-bound; Compose credentials are public local examples.
 
 First run `docker compose build migrate api worker`, then compile contracts and run `node scripts/deploy-local-registry.mjs`. Generate an ignored local encryption key with `node scripts/configure-local-evidence.mjs`. Start the API with `docker compose --env-file .env.local-registry --env-file .env.local-evidence up -d --no-deps migrate api worker` while DB/Anvil/Mailpit are running. Avoid `up --build` afterward: it can recreate ephemeral Anvil. The deployer creates actual local AgreementRegistry, MOCK token, EvidenceRegistry and MilestoneEscrow. See the walkthroughs for real local signatures, funding, anchoring and protected settlement. No private key is accepted by the API.
 
@@ -87,12 +87,12 @@ Set `GUILDFLOW_TEST_DATABASE_URL` to the local database URL from .env.example to
 
 `npm run smoke:anvil` deploys a local MOCK ERC20 and checks 72/63/45 transfers using unlocked Anvil accounts. It refuses non-31337 chains. It is **not escrow or Aevum acceptance**. Run it on a fresh local chain, since its fixture expects initially zero recipient token balances.
 
-`npm run smoke:aevum` is read-only. `npm run aevum:suite -- preflight` simulates all three constructors with temporary dependency overrides. Suite prepare requires confirmed predecessor manifests; suite record verifies an actual later creation receipt/code/bindings. These scripts cannot sign or broadcast. Actual Aevum deployment/funding/anchor/payout/dispute remain open; dedicated owner-controlled test wallets and faucet tQDAY are required, plus official tUSD8 for funding.
+`npm run smoke:aevum` is read-only. `npm run aevum:suite -- preflight` simulates constructors; prepare/record validates sequential deployment receipts and bindings. Existing actual deployments are under deployments/aevum; reuse them. The separate owner-authorized encrypted-keystore operator has already completed the bounded public-chain smoke. Never rerun it as a generic setup step. See the [demo runbook](docs/operations/DEMO_RUNBOOK.md), [hosted preparation](docs/operations/PRODUCTION_DEPLOYMENT.md) and [AI integration readiness](docs/architecture/AI_AGENT_INTEGRATION_READINESS.md).
 
 Schema/fixture generation order: [shared artifact plan](docs/architecture/SHARED_ARTIFACTS.md). No hand-written duplicate API types; registry and test-only ABIs come from Solidity artifacts. The user-supplied repository is configured as `origin`; the review branch is `foundation/phase-0`. Publication and CI verification status are recorded in [STATUS.md](docs/STATUS.md). The owner authorizes pushing new code after each completed work turn, following the checks and reporting rules in AGENTS.md.
 
 ## Scope and limitations
 
-Implemented: authentication/wallet/ACL, unanimous registry commitments, scoped evidence roots, immutable per-contributor escrow, claims/disputes/timeouts, funded-state amendment safety, GitHub PR collector/provenance, independent proof verification and task/milestone/proposal/voting APIs. Actual local payment integration is recorded in [RESULTS.md](docs/testing/RESULTS.md); GitHub HTTP fixtures remain synthetic. No actual Aevum deployment, live GitHub App acceptance, complete background chain indexer, production storage operations, AI features or production UI is claimed. Full TC01–21 acceptance remains open. No proof of authorship/quality, guaranteed fairness, legal enforceability or production security is claimed. See [specs](docs) and [AGENTS.md](AGENTS.md).
+Implemented: authentication/wallet/ACL, unanimous registry commitments, scoped evidence roots, immutable per-contributor escrow, claims/disputes/timeouts, amendment safety, GitHub collector/provenance, independent proofs, task/milestone/proposal/voting APIs, guided Modern Guild UI and persistent chain reconciliation. Actual local and Aevum payment evidence is recorded in [RESULTS.md](docs/testing/RESULTS.md). The read-only GitHub App and actual webhook are operational; contributor OAuth and the complete live source-verification flow remain open. Real wallet-extension acceptance, hosted operations and full TC01–21 acceptance remain open. No AI features, proof of work quality, legal enforceability or production security are claimed. See [security review](docs/security/P0_SECURITY_REVIEW.md), [specs](docs) and [AGENTS.md](AGENTS.md).
 
 The existing GitHub repository was supplied by the owner. No registration, deployment, submission or source license has been created on the owner's behalf. Third-party notices: [NOTICE.md](NOTICE.md).

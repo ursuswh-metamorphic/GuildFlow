@@ -1,5 +1,13 @@
 # GuildFlow status — 2026-11-29 ICT
 
+## Final P0 hardening checkpoint — PARTIAL
+
+Reviewed the preserved Aevum deployment and all remaining A–H workstreams. Fixed a verified Next proxy memory-exhaustion path: request bodies are now streamed with an enforced 256 KiB quota before forwarding. Three regression tests pass; rebuilt localhost web returned actual 413 for an oversized body. Contracts, existing wallets and terminal history unchanged; no new public transactions or AI implementation.
+
+Actual current checks: **181 Python passed** (real PostgreSQL/SMTP/Anvil, no skips), **66 Node passed**, **50 Solidity passed**; generated artifacts, typecheck, Next production build, Solidity formatting and Ruff pass. Final responsive browser run produced 24 screenshots with zero page errors/axe violations/overflow; six actual Aevum client/resolver views also pass. These are separate scopes, not additive historical counts. Local isolated dump/restore succeeded. Limited history scan covered 764 blobs with no configured secret-pattern candidates; npm/pip advisory scans reported no known vulnerabilities.
+
+[TC01–TC21 acceptance matrix](testing/FINAL_P0_ACCEPTANCE.md), [engineering security review](security/P0_SECURITY_REVIEW.md), [visual checkpoint](design/production/FINAL_VISUAL_QA.md), [hosted preparation](operations/PRODUCTION_DEPLOYMENT.md), [demo runbook](operations/DEMO_RUNBOOK.md), [AI integration map](architecture/AI_AGENT_INTEGRATION_READINESS.md). Overall P0 remains PARTIAL: contributor OAuth/exact-repository grant and live SOURCE_VERIFIED/anchor/revocation acceptance, real browser-only wallet testing, hosted operations and final CI/fresh-clone verification remain open. No public app hosting or hackathon submission performed. Owner prompts for OAuth and a separate browser wallet remain pending.
+
 ## Actual Aevum integration — verified PASS
 
 Owner-authorized run completed **25 confirmed public Aevum transactions**: six-wallet gas/token distribution, all three deployments, five-party agreement activation, three evidence anchors/submissions, 2 tUSD8 escrow funding, acceptance, partial dispute, bounded resolver award, claims and refund. **2 = 1.6 paid + 0.4 refunded**, escrow/outstanding/allowance zero. Actual total fee **0.007007585 tQDAY**; all initial 5 tUSD8 and 1 tQDAY reconcile. Six existing encrypted wallets stayed unchanged. Actual deployment manifests are under deployments/aevum; local API/worker now use their addresses/hashes on 44005. G1 is closed.

@@ -1,0 +1,6 @@
+{
+  "kind": "GIT_HISTORY_SECRET_PATTERN_SCAN",
+  "objectsScanned": 764,
+  "candidateLocations": [],
+  "scope": "PEM private-key headers and GitHub credential prefixes; not a guarantee against all secrets. No values emitted."
+}

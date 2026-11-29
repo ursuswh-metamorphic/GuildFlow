@@ -1,0 +1,344 @@
+
+> guildflow@0.0.0 test
+> node --test scripts/protocol.test.mjs scripts/agreement.test.mjs scripts/tooling.test.mjs scripts/deployment.test.mjs scripts/evidence.test.mjs scripts/suite-deployment.test.mjs scripts/authoring.test.mjs scripts/wallet-ux.test.mjs scripts/http-body.test.mjs
+
+TAP version 13
+# Subtest: EIP-712 signatures and odd milestone proofs match frozen shared vectors
+ok 1 - EIP-712 signatures and odd milestone proofs match frozen shared vectors
+  ---
+  duration_ms: 95.7502
+  ...
+# Subtest: human token amounts preserve all six decimals
+ok 2 - human token amounts preserve all six decimals
+  ---
+  duration_ms: 2.8378
+  ...
+# Subtest: reject ambiguous amount 1e6
+ok 3 - reject ambiguous amount 1e6
+  ---
+  duration_ms: 0.4016
+  ...
+# Subtest: reject ambiguous amount 01
+ok 4 - reject ambiguous amount 01
+  ---
+  duration_ms: 0.2467
+  ...
+# Subtest: reject ambiguous amount -1
+ok 5 - reject ambiguous amount -1
+  ---
+  duration_ms: 0.1309
+  ...
+# Subtest: reject ambiguous amount 1.0000001
+ok 6 - reject ambiguous amount 1.0000001
+  ---
+  duration_ms: 0.1412
+  ...
+# Subtest: reject ambiguous amount  1
+ok 7 - reject ambiguous amount  1
+  ---
+  duration_ms: 0.1284
+  ...
+# Subtest: reject ambiguous amount 1,000
+ok 8 - reject ambiguous amount 1,000
+  ---
+  duration_ms: 0.1313
+  ...
+# Subtest: uint256 limit is enforced without floating point
+ok 9 - uint256 limit is enforced without floating point
+  ---
+  duration_ms: 0.3472
+  ...
+# Subtest: fallback percentages and signed duration boundaries
+ok 10 - fallback percentages and signed duration boundaries
+  ---
+  duration_ms: 0.9899
+  ...
+# Subtest: newest loaded unfunded revision wins and funded scope stays pinned
+ok 11 - newest loaded unfunded revision wins and funded scope stays pinned
+  ---
+  duration_ms: 12.6641
+  ...
+# Subtest: deployment preflight rejects wrong chain and token metadata
+ok 12 - deployment preflight rejects wrong chain and token metadata
+  ---
+  duration_ms: 1.5289
+  ...
+# Subtest: constructor simulation must return runtime code
+ok 13 - constructor simulation must return runtime code
+  ---
+  duration_ms: 0.7762
+  ...
+# Subtest: unsigned preparation binds source, nonce, fees and testnet without signing
+ok 14 - unsigned preparation binds source, nonce, fees and testnet without signing
+  ---
+  duration_ms: 5.2319
+  ...
+# Subtest: pending nonces and mismatched deployment receipts are rejected
+ok 15 - pending nonces and mismatched deployment receipts are rejected
+  ---
+  duration_ms: 1.463
+  ...
+# Subtest: receipt recording binds confirmed creation, domain, source and bytecode
+ok 16 - receipt recording binds confirmed creation, domain, source and bytecode
+  ---
+  duration_ms: 1.5425
+  ...
+# Subtest: receipt recording rejects reverted
+ok 17 - receipt recording rejects reverted
+  ---
+  duration_ms: 0.5773
+  ...
+# Subtest: receipt recording rejects wrong sender
+ok 18 - receipt recording rejects wrong sender
+  ---
+  duration_ms: 0.4765
+  ...
+# Subtest: receipt recording rejects wrong creation code
+ok 19 - receipt recording rejects wrong creation code
+  ---
+  duration_ms: 0.4109
+  ...
+# Subtest: receipt recording rejects wrong nonce
+ok 20 - receipt recording rejects wrong nonce
+  ---
+  duration_ms: 0.6847
+  ...
+# Subtest: receipt recording rejects wrong value
+ok 21 - receipt recording rejects wrong value
+  ---
+  duration_ms: 0.7065
+  ...
+# Subtest: receipt recording rejects insufficient depth
+ok 22 - receipt recording rejects insufficient depth
+  ---
+  duration_ms: 0.4
+  ...
+# Subtest: receipt recording rejects reorg
+ok 23 - receipt recording rejects reorg
+  ---
+  duration_ms: 0.4025
+  ...
+# Subtest: receipt recording rejects missing code
+ok 24 - receipt recording rejects missing code
+  ---
+  duration_ms: 0.3286
+  ...
+# Subtest: receipt recording rejects wrong domain
+ok 25 - receipt recording rejects wrong domain
+  ---
+  duration_ms: 0.3687
+  ...
+# Subtest: receipt recording rejects tampered prepared source
+ok 26 - receipt recording rejects tampered prepared source
+  ---
+  duration_ms: 0.2676
+  ...
+# Subtest: receipt recording rejects tampered prepared address
+ok 27 - receipt recording rejects tampered prepared address
+  ---
+  duration_ms: 0.2805
+  ...
+# Subtest: independent verifier accepts odd Merkle tree and confirmed scoped fixture only
+ok 28 - independent verifier accepts odd Merkle tree and confirmed scoped fixture only
+  ---
+  duration_ms: 24.5116
+  ...
+# Subtest: independent verifier rejects changed canonical byte
+ok 29 - independent verifier rejects changed canonical byte
+  ---
+  duration_ms: 2.4526
+  ...
+# Subtest: independent verifier rejects changed record
+ok 30 - independent verifier rejects changed record
+  ---
+  duration_ms: 2.7429
+  ...
+# Subtest: independent verifier rejects wrong milestone
+ok 31 - independent verifier rejects wrong milestone
+  ---
+  duration_ms: 1.48
+  ...
+# Subtest: independent verifier rejects wrong contributor
+ok 32 - independent verifier rejects wrong contributor
+  ---
+  duration_ms: 2.8478
+  ...
+# Subtest: independent verifier rejects wrong sibling
+ok 33 - independent verifier rejects wrong sibling
+  ---
+  duration_ms: 1.2365
+  ...
+# Subtest: independent verifier rejects accepted as provenance
+ok 34 - independent verifier rejects accepted as provenance
+  ---
+  duration_ms: 1.2749
+  ...
+# Subtest: independent verifier rejects numeric time
+ok 35 - independent verifier rejects numeric time
+  ---
+  duration_ms: 1.3612
+  ...
+# Subtest: independent verifier rejects duplicate record
+ok 36 - independent verifier rejects duplicate record
+  ---
+  duration_ms: 1.7432
+  ...
+# Subtest: independent verifier rejects untrusted registry
+ok 37 - independent verifier rejects untrusted registry
+  ---
+  duration_ms: 2.4863
+  ...
+# Subtest: independent verifier rejects wrong chain
+ok 38 - independent verifier rejects wrong chain
+  ---
+  duration_ms: 1.6025
+  ...
+# Subtest: independent verifier rejects wrong code
+ok 39 - independent verifier rejects wrong code
+  ---
+  duration_ms: 1.7616
+  ...
+# Subtest: independent verifier rejects reverted receipt
+ok 40 - independent verifier rejects reverted receipt
+  ---
+  duration_ms: 1.6464
+  ...
+# Subtest: independent verifier rejects reorg
+ok 41 - independent verifier rejects reorg
+  ---
+  duration_ms: 1.6592
+  ...
+# Subtest: independent verifier rejects insufficient confirmations
+ok 42 - independent verifier rejects insufficient confirmations
+  ---
+  duration_ms: 1.5256
+  ...
+# Subtest: independent verifier rejects wrong event scope
+ok 43 - independent verifier rejects wrong event scope
+  ---
+  duration_ms: 1.7114
+  ...
+# Subtest: independent verifier rejects wrong event root
+ok 44 - independent verifier rejects wrong event root
+  ---
+  duration_ms: 1.6568
+  ...
+# Subtest: independent verifier rejects wrong source contract
+ok 45 - independent verifier rejects wrong source contract
+  ---
+  duration_ms: 1.5266
+  ...
+# Subtest: independent verifier rejects wrong calldata
+ok 46 - independent verifier rejects wrong calldata
+  ---
+  duration_ms: 1.7336
+  ...
+# Subtest: independent verifier rejects unanchored state
+ok 47 - independent verifier rejects unanchored state
+  ---
+  duration_ms: 1.8069
+  ...
+# Subtest: proxy accepts exact 256 KiB and preserves bytes
+ok 48 - proxy accepts exact 256 KiB and preserves bytes
+  ---
+  duration_ms: 16.2218
+  ...
+# Subtest: proxy rejects advertised excess before reading body
+ok 49 - proxy rejects advertised excess before reading body
+  ---
+  duration_ms: 0.5192
+  ...
+# Subtest: proxy rejects chunked and falsely short bodies exceeding quota
+ok 50 - proxy rejects chunked and falsely short bodies exceeding quota
+  ---
+  duration_ms: 0.5963
+  ...
+# Subtest: JCS and Unicode raw-byte digest match frozen vectors
+ok 51 - JCS and Unicode raw-byte digest match frozen vectors
+  ---
+  duration_ms: 6.5246
+  ...
+# Subtest: OZ odd-leaf and single-leaf proofs reject tampering
+ok 52 - OZ odd-leaf and single-leaf proofs reject tampering
+  ---
+  duration_ms: 10.4841
+  ...
+# Subtest: terms encode exact Solidity widths and all signed fields
+ok 53 - terms encode exact Solidity widths and all signed fields
+  ---
+  duration_ms: 14.2397
+  ...
+# Subtest: dependency verification checks exact pinned runtime outside immutable slots
+ok 54 - dependency verification checks exact pinned runtime outside immutable slots
+  ---
+  duration_ms: 13.5916
+  ...
+# Subtest: deployment dependencies reject wrong chain
+ok 55 - deployment dependencies reject wrong chain
+  ---
+  duration_ms: 1.6477
+  ...
+# Subtest: deployment dependencies reject reverted receipt
+ok 56 - deployment dependencies reject reverted receipt
+  ---
+  duration_ms: 3.8155
+  ...
+# Subtest: deployment dependencies reject reorg
+ok 57 - deployment dependencies reject reorg
+  ---
+  duration_ms: 2.3018
+  ...
+# Subtest: deployment dependencies reject missing confirmations
+ok 58 - deployment dependencies reject missing confirmations
+  ---
+  duration_ms: 1.4234
+  ...
+# Subtest: deployment dependencies reject wrong code hash
+ok 59 - deployment dependencies reject wrong code hash
+  ---
+  duration_ms: 1.0556
+  ...
+# Subtest: deployment dependencies reject forged runtime
+ok 60 - deployment dependencies reject forged runtime
+  ---
+  duration_ms: 1.7987
+  ...
+# Subtest: dependent preparation requires actual confirmed predecessor manifests
+ok 61 - dependent preparation requires actual confirmed predecessor manifests
+  ---
+  duration_ms: 2.3505
+  ...
+# Subtest: native Foundry failures fail the npm/CI gate
+ok 62 - native Foundry failures fail the npm/CI gate
+  ---
+  duration_ms: 115.561
+  ...
+# Subtest: wallet rejection is explicit
+ok 63 - wallet rejection is explicit
+  ---
+  duration_ms: 484.6884
+  ...
+# Subtest: wrong chain never requests a transaction
+ok 64 - wrong chain never requests a transaction
+  ---
+  duration_ms: 18.9495
+  ...
+# Subtest: insufficient gas balance never requests a transaction
+ok 65 - insufficient gas balance never requests a transaction
+  ---
+  duration_ms: 13.5003
+  ...
+# Subtest: failed simulation never requests a transaction
+ok 66 - failed simulation never requests a transaction
+  ---
+  duration_ms: 17.9222
+  ...
+1..66
+# tests 66
+# suites 0
+# pass 66
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1130.7347

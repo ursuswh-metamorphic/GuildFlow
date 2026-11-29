@@ -1,3 +1,7 @@
+# Final P0 hardening checkpoint — 2026-11-29
+
+Current results: 181 Python passed with real local PostgreSQL/SMTP/Anvil, 66 Node passed, 50 Solidity passed. Generated artifact check, typecheck, production build, Solidity formatting and Ruff passed. New bounded proxy-body tests and actual local HTTP 413 verify the security fix. Final browser check: 24 screenshots with zero axe/page errors/overflow; separate actual Aevum role check: six views, zero transaction. Isolated DB restore and dependency/history scans are documented with their limits. [Exact commands, TC01–TC21 outcomes and evidence](FINAL_P0_ACCEPTANCE.md), [security review](../security/P0_SECURITY_REVIEW.md). Overall P0 is PARTIAL; real OAuth/source collection and browser-wallet gates remain. Do not add historical counts below to this run.
+
 # Actual Aevum integration — PASS
 
 [Live run evidence](AEVUM_LIVE_RESULTS.md): faucet receipts verified; full local owner-operator rehearsal passed; 15 adversarial operator tests passed. 25 actual public transactions passed: three verified contracts, agreement/evidence/funding, partial dispute and 2 = 1.6 paid + 0.4 refunded; empty escrow and zero residual allowance. Independent public readback and six browser/accessibility screenshots passed. Actual fees 0.007007585 tQDAY. No local receipt is labeled public.

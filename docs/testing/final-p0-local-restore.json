@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "scope": "Local dump and restore into owned isolated database; live DB unchanged",
+  "criticalTableCounts": {
+    "agreements": 8,
+    "evidence": 14,
+    "batches": 14,
+    "events": 86,
+    "migration": "0007"
+  },
+  "initialAttempt": "Failed because default public schema already existed; retry clean applied only to owned disposable DB",
+  "offHostEncryptedBackupVerified": false
+}

@@ -9,7 +9,7 @@
     "dev:web": "npm run dev -w @guildflow/web",
     "build": "npm run build -w @guildflow/web",
     "typecheck": "tsc --noEmit && npm run typecheck -w @guildflow/web",
-    "test": "node --test scripts/protocol.test.mjs scripts/agreement.test.mjs scripts/tooling.test.mjs scripts/deployment.test.mjs scripts/evidence.test.mjs scripts/suite-deployment.test.mjs scripts/authoring.test.mjs scripts/wallet-ux.test.mjs",
+    "test": "node --test scripts/protocol.test.mjs scripts/agreement.test.mjs scripts/tooling.test.mjs scripts/deployment.test.mjs scripts/evidence.test.mjs scripts/suite-deployment.test.mjs scripts/authoring.test.mjs scripts/wallet-ux.test.mjs scripts/http-body.test.mjs",
     "generate:fixtures": "node scripts/generate-fixtures.mjs && node scripts/generate-agreement-fixture.mjs",
     "generate:types": "openapi-typescript packages/shared/openapi.json -o packages/shared/api.d.ts && openapi-typescript packages/shared/protocol.openapi.json -o packages/shared/protocol.d.ts",
     "generate:abi": "node scripts/export-abi.mjs",
