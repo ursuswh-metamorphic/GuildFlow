@@ -13,6 +13,8 @@ This checkpoint supersedes historical limitations below. Modern Guild remains ap
 
 Exact commands, final guard regression results, failed attempts and evidence boundaries: [Phase 3 results](testing/PHASE_3_RESULTS.md). Unavoidable next actions: [owner setup](operations/PHASE_3_OWNER_ACTIONS.md). No public-chain signing/broadcast is authorized yet.
 
+Unsigned registry preparation succeeded from committed source and stopped at the balance gate: 1,454,289 buffered gas × 1 gwei = 0.001454289 tQDAY, deployer balance zero. This cost covers only AgreementRegistry; later constructors require actual confirmed predecessor manifests. No predicted address is a deployment claim.
+
 **Evidence and Protected Settlement slice implemented and locally verified.** Review branch: `foundation/phase-0`; remote: https://github.com/ursuswh-metamorphic/GuildFlow.git. Started from `8a99c169a70e4446922a691f184a1a64f0070b33`. G0 remains partial, G1 awaits actual Aevum payment acceptance, and G-DESIGN is closed after owner approval of Modern Guild. The Modern Guild frontend is integrated with local services; P1 remains deferred.
 
 ## Design approval — 29 November 2026
