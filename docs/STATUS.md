@@ -1,12 +1,21 @@
 # GuildFlow status — 2026-11-29 ICT
 
-**Evidence and Protected Settlement slice implemented and locally verified.** Review branch: `foundation/phase-0`; remote: https://github.com/ursuswh-metamorphic/GuildFlow.git. Started from `8a99c169a70e4446922a691f184a1a64f0070b33`. G0 remains partial, G1 awaits actual Aevum payment acceptance, and G-DESIGN is closed after owner approval of Modern Guild. No production UI or P1 feature was added.
+**Evidence and Protected Settlement slice implemented and locally verified.** Review branch: `foundation/phase-0`; remote: https://github.com/ursuswh-metamorphic/GuildFlow.git. Started from `8a99c169a70e4446922a691f184a1a64f0070b33`. G0 remains partial, G1 awaits actual Aevum payment acceptance, and G-DESIGN is closed after owner approval of Modern Guild. The Modern Guild frontend is integrated with local services; P1 remains deferred.
 
 ## Design approval — 29 November 2026
 
 The owner selected Concept C — Modern Guild (assembly) and authorized production frontend integration. Root DESIGN.md is finalized against the original typography, color roles, dispatch layout and survey illustration. G-DESIGN is closed. G-UI validation is recorded in the frontend report. Prior sprint and MCP entries below retain their historical scope.
 
 ## Completed
+
+### Modern Guild frontend and actual local integration
+
+- Implemented the approved identity in Next.js with shared tokens, original terrain art, Barlow Condensed/DM Sans typography, responsive navigation and reusable forms/dialogs. Added actual login/session/CSRF, binding, guild/project/task/milestone, agreement/governance, evidence, escrow/client, resolution and GitHub/settings surfaces. Generated API DTOs are reused; wallet signing recomputes manifest/terms/domain commitments.
+- Linux production build and host typecheck passed. Browser checks passed real SMTP/session/wallet/guild/project workflows, 24 responsive default screens, injected session outage/recovery, zero page exceptions/overflow and the landing axe scan (0 violations, 22 rules passed). Final request recovery and resolver reads passed at desktop/tablet/mobile. There are 34 PNGs including intermediate failure evidence.
+- Actual Anvil 31337 integration passed agreement activation, evidence upload/batching/anchor/submission, browser inclusion/anchor verification, client acceptance and separate claims, one bounded resolver decision and payout. Final 2.000000 mock tokens funded = 1.600000 paid + 0.400000 refunded; outstanding zero. Receipt hashes are in [frontend-chain.json](testing/frontend-chain.json). No Aevum broadcast occurred.
+- Fixed a strict UUID response serialization error exposed by a recorded dispute in the UI. The PostgreSQL-backed settlement API suite passed 21 tests, zero skips after test DB configuration. Financial business rules and smart contracts were outside this fix.
+- The local production application runs at http://localhost:3000. Live GitHub App/OAuth and actual Aevum deployment/receipts remain operator-dependent. Some advanced authoring uses structured JSON and case narratives use authorized exports. Broader wallet-extension and assistive-technology review remains. [Exact commands, recoverable failures and limits](testing/FRONTEND_RESULTS.md); [visual QA](design/production/VISUAL_QA.md).
+
 
 ### Visual exploration sprint v2 — awaiting owner selection
 

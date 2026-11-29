@@ -254,3 +254,56 @@ def test_other_party_cannot_attach_broadcast_hash(api, local_case):
     assert (
         people[1].post(f"/tx-intents/{intent['id']}/broadcast", {"txHash": HASH}).status_code == 403
     )
+
+
+def test_dispute_list_serializes_recorded_uuid(api, local_case, monkeypatch):
+    from app.settlement.models import DisputeDocument
+
+    people, project, _ = local_case
+    lead = people[0]
+    reason_id = uuid4()
+    with Session(api.state.engine) as db, db.begin():
+        db.add(
+            DisputeDocument(
+                id=reason_id,
+                project_id=UUID(project["id"]),
+                milestone_id=MID,
+                payee=lead.wallet,
+                kind="REASON",
+                created_by=UUID(lead.user["id"]),
+                canonical="{}",
+                digest=HASH,
+            )
+        )
+    tranche = {
+        "payee": lead.wallet,
+        "amount": "72000000",
+        "fallbackPayeeBps": "5000",
+        "state": "DISPUTED",
+        "submissionRoot": ROOT,
+        "submittedAt": "1796000000",
+        "acceptedAt": "0",
+        "disputedAt": "1796000010",
+        "awardPayee": "0",
+        "reasonHash": HASH,
+        "decisionHash": "0x" + "00" * 32,
+        "fallbackResolution": False,
+        "paid": "0",
+        "refunded": "0",
+    }
+    monkeypatch.setattr(
+        chain,
+        "settlement_snapshot",
+        lambda *args: {
+            "milestones": [{"milestoneId": MID, "tranches": [tranche]}],
+            "confirmedBlock": 10,
+            "blockHash": BLOCK,
+        },
+    )
+    response = lead.get(f"/projects/{project['id']}/disputes")
+    assert response.status_code == 200, response.text
+    item = response.json()["items"][0]
+    assert item["id"] == str(reason_id)
+    assert item["reasonDocumentMissing"] is False
+    outsider = sign_in(api, "outside-dispute@example.com")
+    assert outsider.get(f"/projects/{project['id']}/disputes").status_code == 404

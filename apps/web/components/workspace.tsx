@@ -1,0 +1,2030 @@
+"use client";
+import { useCallback, useEffect, useState, type ReactNode } from "react";
+import { api, APIError, setCSRF, units, type Schema } from "../lib/api";
+import {
+  account,
+  provider,
+  sendTransaction,
+  verifyAgreement,
+  verifyEvidenceIntegrity,
+} from "../lib/wallet";
+import {
+  Detail,
+  Dialog,
+  Feedback,
+  Field,
+  Form,
+  Json,
+  Panel,
+  text,
+  json,
+} from "./ui";
+import Art from "./art";
+import { VersionComparison } from "./version-comparison";
+import { MilestoneEditor } from "./milestone-editor";
+import { AgreementEditor } from "./agreement-editor";
+type S<
+  K extends keyof import("../../../packages/shared/api").components["schemas"],
+> = Schema<K>;
+type Page<T> = { items: T[]; nextCursor?: string | null };
+type Section =
+  | "workspace"
+  | "project"
+  | "agreement"
+  | "evidence"
+  | "escrow"
+  | "client"
+  | "dispute"
+  | "settings";
+const labels: Record<Section, string> = {
+  workspace: "Dispatch board",
+  project: "Project & milestones",
+  agreement: "Agreement center",
+  evidence: "Evidence center",
+  escrow: "Escrow ledger",
+  client: "Client acceptance",
+  dispute: "Resolution file",
+  settings: "Settings & integrations",
+};
+type Resources = {
+  milestones: Page<S<"MilestoneView">>;
+  tasks: Page<S<"TaskView">>;
+  agreements: Page<S<"AgreementView">>;
+  proposals: Page<S<"ProposalView">>;
+  evidence: S<"EvidencePage">;
+  settlement: S<"SettlementView">;
+  disputes: S<"DisputePage">;
+  integrations: Page<S<"GithubConnectionView">>;
+};
+type Transaction = {
+  tx: S<"WalletTransaction">;
+  intent?: S<"IntentView">;
+  agreementId?: string;
+  hash?: string;
+  status?: string;
+};
+export default function Workspace() {
+  const [identity, setIdentity] = useState<S<"IdentityView"> | null>(null),
+    [authLoading, setAuthLoading] = useState(true);
+  const [section, setSection] = useState<Section>("workspace"),
+    [menu, setMenu] = useState(false);
+  const [guilds, setGuilds] = useState<Page<S<"GuildView">>>({ items: [] }),
+    [projects, setProjects] = useState<Page<S<"ProjectView">>>({ items: [] });
+  const [projectId, setProjectId] = useState(""),
+    [project, setProject] = useState<S<"ProjectView"> | null>(null);
+  const [resources, setResources] = useState<Partial<Resources>>({}),
+    [errors, setErrors] = useState<Record<string, unknown>>({});
+  const [version, setVersion] = useState(0),
+    [loading, setLoading] = useState(false),
+    [error, setError] = useState<unknown>(),
+    [message, setMessage] = useState("");
+  const [modal, setModal] = useState<{
+      title: string;
+      content: ReactNode;
+    } | null>(null),
+    [transaction, setTransaction] = useState<Transaction | null>(null);
+  const [wallet, setWallet] = useState(""),
+    [busy, setBusy] = useState(false),
+    [filter, setFilter] = useState("ALL"),
+    [reviewed, setReviewed] = useState<Record<string, boolean>>({});
+  const refresh = () => setVersion((v) => v + 1);
+  const me = useCallback(async () => {
+    try {
+      const user = await api<S<"IdentityView">>("/me");
+      setCSRF(user.csrfToken);
+      setIdentity(user);
+    } catch (e) {
+      if (!(e instanceof APIError && e.status === 401)) setError(e);
+    } finally {
+      setAuthLoading(false);
+    }
+  }, []);
+  useEffect(() => {
+    void me();
+    const expire = () => {
+      setIdentity(null);
+      setProject(null);
+      setResources({});
+      setTransaction(null);
+      setModal(null);
+      setWallet("");
+    };
+    window.addEventListener("session-expired", expire);
+    return () => window.removeEventListener("session-expired", expire);
+  }, [me]);
+  useEffect(() => {
+    if (!identity) return;
+    let active = true;
+    setLoading(true);
+    setError(undefined);
+    Promise.all([
+      api<Page<S<"GuildView">>>("/guilds"),
+      api<Page<S<"ProjectView">>>("/projects"),
+    ])
+      .then(([g, p]) => {
+        if (active) {
+          setGuilds(g);
+          setProjects(p);
+        }
+      })
+      .catch((e) => {
+        if (active) setError(e);
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [identity, version]);
+  useEffect(() => {
+    setResources({});
+    setErrors({});
+    setProject(null);
+    if (!identity || !projectId) return;
+    let active = true;
+    api<S<"ProjectView">>("/projects/" + projectId)
+      .then((p) => {
+        if (active) setProject(p);
+      })
+      .catch((e) => {
+        if (active) setErrors((v) => ({ ...v, project: e }));
+      });
+    const names: Record<keyof Resources, string> = {
+      milestones: "milestones",
+      tasks: "tasks",
+      agreements: "agreements",
+      proposals: "proposals",
+      evidence: "evidence",
+      settlement: "settlement",
+      disputes: "disputes",
+      integrations: "integrations/github",
+    };
+    Object.entries(names).forEach(([key, path]) => {
+      api<unknown>("/projects/" + projectId + "/" + path)
+        .then((value) => {
+          if (active) setResources((v) => ({ ...v, [key]: value }));
+        })
+        .catch((e) => {
+          if (active) setErrors((v) => ({ ...v, [key]: e }));
+        });
+    });
+    return () => {
+      active = false;
+    };
+  }, [identity, projectId, version]);
+  async function run(job: () => Promise<unknown>) {
+    setBusy(true);
+    setError(undefined);
+    setMessage("");
+    try {
+      await job();
+    } catch (e) {
+      setError(e);
+    } finally {
+      setBusy(false);
+    }
+  }
+  async function mutate<T>(
+    path: string,
+    body: unknown,
+    method = "POST",
+    key?: string,
+  ) {
+    const data = await api<T>(path, method, body, key);
+    refresh();
+    return data;
+  }
+  const path = (suffix: string) => "/projects/" + projectId + "/" + suffix;
+  const party = project?.parties.find((p) => p.userId === identity?.user.id);
+  const lead = project?.leadUserId === identity?.user.id;
+  const contributor = party?.role === "CONTRIBUTOR";
+  const resolver = party?.role === "RESOLVER";
+  const client = party?.role === "CLIENT";
+  const owns = (address: string) =>
+    identity?.wallets.some(
+      (w) => w.address === address && w.chainId === project?.chainId,
+    );
+  function navigate(s: Section) {
+    setSection(s);
+    setMenu(false);
+    setError(undefined);
+    document.getElementById("main")?.focus();
+  }
+  function records<K extends keyof Resources>(
+    key: K,
+    render: (value: Resources[K]) => ReactNode,
+  ) {
+    if (errors[key])
+      return (
+        <>
+          <Feedback error={errors[key]} />
+          <button onClick={refresh}>Retry read</button>
+        </>
+      );
+    const data = resources[key];
+    if (!data) return <p role="status">Reading {key}…</p>;
+    return render(data as Resources[K]);
+  }
+  async function more<T>(
+    url: string,
+    current: Page<T>,
+    save: (p: Page<T>) => void,
+  ) {
+    const next = await api<Page<T>>(
+      url +
+        (url.includes("?") ? "&" : "?") +
+        "cursor=" +
+        encodeURIComponent(current.nextCursor!),
+    );
+    save({
+      items: [...current.items, ...next.items],
+      nextCursor: next.nextCursor,
+    });
+  }
+  function paged<K extends keyof Resources>(key: K, items: Page<unknown>) {
+    return items.nextCursor ? (
+      <button
+        onClick={() =>
+          void run(() =>
+            more(path(key), items, (p) =>
+              setResources((v) => ({ ...v, [key]: p })),
+            ),
+          )
+        }
+      >
+        Load more
+      </button>
+    ) : null;
+  }
+  async function prepare(input: S<"IntentCreate">) {
+    const intent = await api<S<"IntentView">>(
+      path("tx-intents"),
+      "POST",
+      input,
+      crypto.randomUUID(),
+    );
+    setTransaction({ tx: intent.transaction, intent });
+    setError(undefined);
+  }
+  async function confirmTx(t: Transaction) {
+    if (!t.hash) return;
+    if (t.intent) {
+      const v = await api<S<"IntentView">>(
+        "/tx-intents/" + t.intent.id + "/broadcast",
+        "POST",
+        { txHash: t.hash },
+      );
+      setTransaction({ ...t, intent: v, status: v.status });
+      if (v.status === "CONFIRMED") setVersion((v) => v + 1);
+    } else {
+      const v = await api<S<"ConfirmationView">>(
+        "/agreements/" + t.agreementId + "/confirm",
+        "POST",
+        { txHash: t.hash },
+      );
+      setTransaction({ ...t, status: v.status });
+      if (v.status === "confirmed") refresh();
+    }
+  }
+  function inspect(title: string, content: ReactNode) {
+    setModal({ title, content });
+  }
+  async function bindWallet(d: FormData) {
+    const chainId = Number(text(d, "chainId"));
+    const addr = await account(chainId);
+    setWallet(addr);
+    const challenge = await api<S<"WalletChallengeView">>(
+      "/wallets/challenge",
+      "POST",
+      { chainId, address: addr },
+    );
+    inspect(
+      "Bind this wallet",
+      <>
+        <p>
+          Signing links this wallet to {identity?.user.email}. Review the exact
+          domain, chain and nonce.
+        </p>
+        <pre>{challenge.message}</pre>
+        <button
+          className="primary"
+          onClick={() =>
+            void run(async () => {
+              if ((await account(chainId)) !== addr)
+                throw Error(
+                  "Wallet account changed. Request a fresh challenge.",
+                );
+              const bytes = new TextEncoder().encode(challenge.message);
+              const encoded =
+                "0x" +
+                Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join(
+                  "",
+                );
+              const signature = await provider().request({
+                method: "personal_sign",
+                params: [encoded, addr],
+              });
+              await api("/wallets/verify", "POST", {
+                challengeId: challenge.id,
+                message: challenge.message,
+                signature,
+              });
+              await me();
+              setModal(null);
+              setMessage("Wallet binding verified.");
+            })
+          }
+        >
+          Sign binding challenge
+        </button>
+      </>,
+    );
+  }
+  function roles() {
+    return project ? (
+      <div className="role-line">
+        <span>{project.name}</span>
+        <span>
+          {lead ? "Lead · " : ""}
+          {party?.role || "Project participant"} · Chain {project.chainId}
+        </span>
+      </div>
+    ) : null;
+  }
+  const nav: Section[] =
+    projectId && !project
+      ? ["workspace", "settings"]
+      : resolver
+        ? ["workspace", "dispute", "evidence", "agreement", "settings"]
+        : [
+            "workspace",
+            "project",
+            "agreement",
+            "evidence",
+            "escrow",
+            ...(client ? ["client" as const] : []),
+            "dispute",
+            "settings",
+          ];
+  function landing() {
+    return (
+      <>
+        <div className="public-mast">
+          <a className="brand" href="/">
+            <span className="logomark">▧</span>GuildFlow
+          </a>
+          <span>Independent team workspace</span>
+          <a className="jump" href="#signin">
+            Enter workspace →
+          </a>
+        </div>
+        <main id="main" tabIndex={-1}>
+          <section className="landing">
+            <div className="kicker">GuildFlow / Independent teams</div>
+            <h1>An assembly for independent work.</h1>
+            <p>
+              Agree on the work, collect the evidence and see exactly who gets
+              paid.
+            </p>
+            <a className="primary" href="#signin">
+              Start your workspace →
+            </a>
+            <Art />
+          </section>
+          <div className="steps">
+            {[
+              [
+                "Agree on terms",
+                "Review commitments and fixed shares before funding.",
+              ],
+              [
+                "Show the work",
+                "Keep task evidence with its source, owner and submission.",
+              ],
+              [
+                "Settle each share",
+                "Review each contributor’s work and payment separately.",
+              ],
+            ].map(([t, p]) => (
+              <section key={t}>
+                <h2>{t}</h2>
+                <p>{p}</p>
+              </section>
+            ))}
+          </div>
+          <Panel title="Enter your workspace">
+            <div id="signin" className="read-grid">
+              <Form
+                title="Send a sign-in email"
+                submit="Send link"
+                onSubmit={(d) =>
+                  api("/auth/login-request", "POST", {
+                    email: text(d, "email"),
+                  }).then(() =>
+                    setMessage("Check your inbox for a one-time sign-in link."),
+                  )
+                }
+              >
+                <Field name="email" label="Email address" type="email" />
+              </Form>
+              <Form
+                title="Complete sign-in"
+                submit="Sign in"
+                onSubmit={async (d) => {
+                  const v = await api<S<"IdentityView">>(
+                    "/auth/login-verify",
+                    "POST",
+                    { token: text(d, "token") },
+                  );
+                  setCSRF(v.csrfToken);
+                  setIdentity(v);
+                }}
+              >
+                <Field
+                  name="token"
+                  label="One-time token from your email"
+                  type="password"
+                />
+              </Form>
+            </div>
+          </Panel>
+        </main>
+      </>
+    );
+  }
+  function workspace() {
+    return (
+      <>
+        <div className="dispatch">
+          <section className="cover">
+            <div className="cover-copy">
+              <div className="kicker">Active commission</div>
+              <h2>{project?.name || "Your next commission"}.</h2>
+              <p>
+                {project
+                  ? "Signed commitments and delivery in one place."
+                  : "Create a guild, bind your wallet and start a private project."}
+              </p>
+              <button
+                className="cover-link"
+                onClick={() => navigate(project ? "project" : "settings")}
+              >
+                {project ? "Open project ↗" : "Set up your workspace →"}
+              </button>
+            </div>
+            <Art />
+          </section>
+          <Panel title="Needs attention">
+            <nav className="queue">
+              {(client
+                ? ["client", "agreement", "escrow"]
+                : resolver
+                  ? ["dispute", "evidence", "agreement"]
+                  : ["project", "evidence", "agreement"]
+              ).map((s) => (
+                <button
+                  className="queue-row"
+                  key={s}
+                  onClick={() => navigate(s as Section)}
+                >
+                  <span>{labels[s as Section]}</span>
+                  <b>→</b>
+                </button>
+              ))}
+            </nav>
+          </Panel>
+        </div>
+        {project && (
+          <div className="lower">
+            <Panel title="Latest evidence">
+              {records("evidence", (data) =>
+                data.items.length ? (
+                  data.items.slice(0, 3).map((e) => (
+                    <button
+                      key={e.id}
+                      className="record"
+                      onClick={() => showEvidence(e)}
+                    >
+                      <span>
+                        <strong>{e.record.summary || "Evidence record"}</strong>
+                        <small>{e.record.verificationLevel}</small>
+                      </span>
+                    </button>
+                  ))
+                ) : (
+                  <p>No evidence has been recorded for this project.</p>
+                ),
+              )}
+            </Panel>
+            <Panel title="Milestone funds">{settlementSummary()}</Panel>
+          </div>
+        )}
+      </>
+    );
+  }
+  function settlementSummary() {
+    return records("settlement", (s) => (
+      <>
+        <p>
+          Confirmed block {s.confirmedBlock} · Chain {s.chainId}
+        </p>
+        {Object.entries(s.summary).map(([k, v]) => (
+          <div className="line" key={k}>
+            <span>{k}</span>
+            <strong>
+              {units(v)} <small>tUSD8</small>
+            </strong>
+          </div>
+        ))}
+        <Detail title="Token and escrow">
+          <p>Token {s.token}</p>
+          <p>Escrow {s.escrow}</p>
+          <p>Block {s.blockHash}</p>
+        </Detail>
+      </>
+    ));
+  }
+
+  function projectScreen() {
+    return (
+      <div className="read-grid">
+        <div>
+          <Panel title="Milestones">
+            {records("milestones", (p) => (
+              <>
+                {p.items.length ? (
+                  p.items.map((m) => (
+                    <Detail
+                      key={m.id}
+                      title={m.milestone.title + " · revision " + m.revision}
+                    >
+                      <p>{m.milestone.scope}</p>
+                      <p>{m.milestone.acceptanceCriteria}</p>
+                      <strong>{units(m.milestone.budget)} tUSD8</strong>
+                      <Json value={m.milestone} />
+                    </Detail>
+                  ))
+                ) : (
+                  <p>No milestones authored yet.</p>
+                )}
+                {paged("milestones", p)}
+              </>
+            ))}
+          </Panel>
+          <Panel title="Work and acceptance criteria">
+            {records("tasks", (p) => (
+              <>
+                {p.items.map((t) => (
+                  <Detail key={t.id} title={t.title + " · " + t.status}>
+                    <p>{t.acceptanceCriteria}</p>
+                    <p>
+                      Coordination status. Financial acceptance is reviewed
+                      separately.
+                    </p>
+                    {(lead || identity?.user.id === t.assigneeId) && (
+                      <Form
+                        title="Update work status"
+                        onSubmit={(d) =>
+                          mutate(
+                            "/tasks/" + t.id,
+                            {
+                              expectedRevision: t.revision,
+                              status: text(d, "status"),
+                            },
+                            "PATCH",
+                          )
+                        }
+                      >
+                        <Field
+                          name="status"
+                          label="Task status"
+                          value={t.status}
+                        >
+                          {["TODO", "IN_PROGRESS", "SUBMITTED", "ACCEPTED"].map(
+                            (s) => (
+                              <option key={s}>{s}</option>
+                            ),
+                          )}
+                        </Field>
+                      </Form>
+                    )}
+                  </Detail>
+                ))}
+                {!p.items.length && <p>No tasks yet.</p>}
+                {paged("tasks", p)}
+              </>
+            ))}
+          </Panel>
+        </div>
+        {lead && (
+          <div>
+            <Panel title="Author project">
+              <MilestoneEditor
+                project={project!}
+                save={(milestone) => mutate(path("milestones"), { milestone })}
+              />
+              <Form
+                title="Add a task"
+                onSubmit={(d) =>
+                  mutate(path("tasks"), {
+                    title: text(d, "title"),
+                    milestoneId: text(d, "milestone"),
+                    assigneeId: text(d, "assignee"),
+                    acceptanceCriteria: text(d, "criteria"),
+                  })
+                }
+              >
+                <Field label="Task title" name="title" />
+                <Field label="Milestone" name="milestone">
+                  {resources.milestones?.items.map((m) => (
+                    <option value={m.milestone.milestoneId} key={m.id}>
+                      {m.milestone.title}
+                    </option>
+                  ))}
+                </Field>
+                <Field label="Contributor" name="assignee">
+                  {project?.parties
+                    .filter((p) => p.role === "CONTRIBUTOR")
+                    .map((p) => (
+                      <option key={p.userId} value={p.userId}>
+                        {p.walletAddress}
+                      </option>
+                    ))}
+                </Field>
+                <Field
+                  label="Acceptance criteria"
+                  name="criteria"
+                  type="textarea"
+                />
+              </Form>
+              <Detail title="Milestone terms editor">
+                <p>
+                  Integer base units, signed deadlines, fixed payees and
+                  fallback basis points. Funded terms are immutable.
+                </p>
+                <Form
+                  title="Save milestone draft"
+                  confirmation
+                  onSubmit={(d) =>
+                    mutate(path("milestones"), {
+                      expectedRevision: Number(text(d, "revision")),
+                      milestone: json<S<"Milestone">>(d, "milestone"),
+                    })
+                  }
+                >
+                  <Field
+                    name="revision"
+                    label="Expected revision (0 for new)"
+                    type="number"
+                    value="0"
+                  />
+                  <Field
+                    name="milestone"
+                    label="Milestone terms JSON"
+                    type="textarea"
+                  />
+                </Form>
+              </Detail>
+              <Detail title="Set fixed project parties">
+                <p>
+                  Use existing verified user IDs and bound wallets. Parties
+                  become fixed when activated.
+                </p>
+                <Form
+                  title="Set parties"
+                  confirmation
+                  onSubmit={(d) =>
+                    mutate(
+                      path("parties"),
+                      { parties: json<S<"PartyInput">[]>(d, "parties") },
+                      "PUT",
+                    )
+                  }
+                >
+                  <Field
+                    name="parties"
+                    label="Parties JSON array"
+                    type="textarea"
+                  />
+                </Form>
+              </Detail>
+            </Panel>
+          </div>
+        )}
+      </div>
+    );
+  }
+  function agreementScreen() {
+    return (
+      <div className="read-grid">
+        <div>
+          <Panel title="Signed commitments">
+            <VersionComparison versions={resources.agreements?.items || []} />
+            {records("agreements", (p) => (
+              <>
+                {p.items.map((a) => (
+                  <article key={a.id} className="agreement">
+                    <div className="section-title">
+                      <h3>
+                        {a.manifest.title} · v{a.version}
+                      </h3>
+                      <span>{a.status}</span>
+                    </div>
+                    <p>{a.manifest.scope}</p>
+                    <p>{a.manifest.acceptanceCriteria}</p>
+                    {a.manifest.milestones.map((m) => (
+                      <Detail
+                        key={m.milestoneId}
+                        title={m.title + " · " + units(m.budget) + " tUSD8"}
+                      >
+                        <p>{m.scope}</p>
+                        <p>{m.acceptanceCriteria}</p>
+                        <p>
+                          Deadline{" "}
+                          {new Date(
+                            Number(m.submissionDeadline) * 1000,
+                          ).toISOString()}{" "}
+                          · review {m.reviewSeconds}s · challenge{" "}
+                          {m.challengeSeconds}s · resolution{" "}
+                          {m.resolutionSeconds}s
+                        </p>
+                        {m.allocations.map((x) => (
+                          <div key={x.payee}>
+                            <code>{x.payee}</code>
+                            <p>
+                              {units(x.amount)} tUSD8 · timeout award{" "}
+                              {x.fallbackPayeeBps} basis points
+                            </p>
+                          </div>
+                        ))}
+                      </Detail>
+                    ))}
+                    <p>
+                      {a.signatures.length} signatures collected. Every fixed
+                      party, including client and resolver, must sign.
+                    </p>
+                    <Detail title="Complete manifest and signature domain">
+                      <Json value={a.manifest} />
+                      <Json value={a.typedData} />
+                    </Detail>
+                    {a.status === "SIGNING" && (
+                      <>
+                        <label className="check">
+                          <input
+                            type="checkbox"
+                            checked={!!reviewed[a.id]}
+                            onChange={(e) =>
+                              setReviewed((v) => ({
+                                ...v,
+                                [a.id]: e.target.checked,
+                              }))
+                            }
+                          />
+                          I reviewed this exact version, recipients, amounts,
+                          dates and fallback.
+                        </label>
+                        <button
+                          disabled={busy || !reviewed[a.id]}
+                          className="primary"
+                          onClick={() =>
+                            void run(async () => {
+                              const typed = verifyAgreement(a, project!);
+                              const signer = await account(project!.chainId);
+                              if (
+                                !identity?.wallets.some(
+                                  (w) =>
+                                    w.address === signer &&
+                                    w.chainId === project!.chainId,
+                                )
+                              )
+                                throw Error("Bind the selected wallet first.");
+                              const signature = await provider().request({
+                                method: "eth_signTypedData_v4",
+                                params: [signer, JSON.stringify(typed)],
+                              });
+                              await mutate(
+                                "/agreements/" + a.id + "/signatures",
+                                { signer, signature },
+                              );
+                            })
+                          }
+                        >
+                          Sign reviewed agreement
+                        </button>
+                        <button
+                          disabled={busy}
+                          onClick={() =>
+                            void run(async () => {
+                              verifyAgreement(a, project!);
+                              const tx = await api<S<"ActivationView">>(
+                                "/agreements/" + a.id + "/activation",
+                              );
+                              setTransaction({ tx, agreementId: a.id });
+                            })
+                          }
+                        >
+                          Prepare activation
+                        </button>
+                      </>
+                    )}
+                  </article>
+                ))}
+                {!p.items.length && <p>No agreement versions yet.</p>}
+                {paged("agreements", p)}
+              </>
+            ))}
+          </Panel>
+          {lead && (
+            <Panel title="Freeze a reviewed candidate">
+              <AgreementEditor
+                project={project!}
+                agreements={resources.agreements?.items || []}
+                milestones={resources.milestones?.items || []}
+                save={(body) => mutate(path("agreements/freeze"), body)}
+              />
+              <Detail title="Advanced complete-manifest authoring">
+                <p>
+                  Provide the complete manifest. Draft milestones do not
+                  automatically become signed terms.
+                </p>
+                <Form
+                  title="Create signing candidate"
+                  confirmation
+                  onSubmit={(d) =>
+                    mutate(path("agreements/freeze"), {
+                      baseVersion: project!.activeVersion,
+                      manifest: json<S<"AgreementManifest">>(d, "manifest"),
+                      ...(text(d, "proposal")
+                        ? { proposalId: text(d, "proposal") }
+                        : {}),
+                    })
+                  }
+                >
+                  <Field
+                    label="Complete manifest JSON"
+                    name="manifest"
+                    type="textarea"
+                  />
+                  <Field
+                    label="Proposal ID (optional)"
+                    name="proposal"
+                    required={false}
+                  />
+                </Form>
+              </Detail>
+            </Panel>
+          )}
+        </div>
+        <Panel title="Scope-change governance">
+          {records("proposals", (p) => (
+            <>
+              {p.items.map((v) => (
+                <Detail key={v.id} title={v.type + " · " + v.status}>
+                  <p>{v.rationale}</p>
+                  <p>
+                    Based on v{v.baseVersion}. Votes are advisory. Financial
+                    changes require unanimous signatures.
+                  </p>
+                  <Json value={v.changes} />
+                  <Json value={v.votes} />
+                  {contributor && (
+                    <Form
+                      title="Cast your advisory vote"
+                      onSubmit={(d) =>
+                        mutate("/proposals/" + v.id + "/votes", {
+                          vote: text(d, "vote"),
+                          note: text(d, "note"),
+                        })
+                      }
+                    >
+                      <Field label="Vote" name="vote">
+                        <option>YES</option>
+                        <option>NO</option>
+                      </Field>
+                      <Field label="Note" name="note" required={false} />
+                    </Form>
+                  )}
+                </Detail>
+              ))}
+              {!p.items.length && <p>No proposals yet.</p>}
+              {paged("proposals", p)}
+            </>
+          ))}
+          {(contributor || client) && (
+            <Form
+              title="Propose prospective scope"
+              confirmation
+              onSubmit={(d) =>
+                mutate(path("proposals"), {
+                  type: "SCOPE",
+                  baseVersion: project!.activeVersion,
+                  changes: json<S<"ProposalChanges">>(d, "changes"),
+                  rationale: text(d, "rationale"),
+                })
+              }
+            >
+              <Field
+                name="rationale"
+                label="Reason for the change"
+                type="textarea"
+              />
+              <Field
+                name="changes"
+                label="Prospective changes JSON"
+                type="textarea"
+                value='{"milestones":[]}'
+              />
+            </Form>
+          )}
+        </Panel>
+      </div>
+    );
+  }
+  async function showEvidence(e: S<"EvidenceView">) {
+    inspect(
+      e.record.summary || "Evidence detail",
+      <>
+        <p>Provenance {e.record.verificationLevel}</p>
+        <p>Acceptance {e.acceptance}</p>
+        <p>
+          Source mapping and inclusion do not establish quality or authorship.
+        </p>
+        <Detail title="Canonical record">
+          <pre>{e.canonicalRecord}</pre>
+          <p>Record hash {e.recordHash}</p>
+        </Detail>
+        <a
+          className="jump"
+          href={"/api/v1/evidence/" + e.id + "/snapshot"}
+          download
+        >
+          Download authorized snapshot
+        </a>
+        <button
+          onClick={() =>
+            void run(async () => {
+              const batch = await api<S<"BatchView">>(
+                "/evidence/" + e.id + "/proof",
+              );
+              verifyEvidenceIntegrity(batch);
+              const bundles = [batch];
+              inspect(
+                "Evidence inclusion",
+                <>
+                  <p>
+                    Local canonical hash and Merkle inclusion checks passed.
+                    Anchor status remains a separate chain verification.
+                  </p>
+                  <Json value={bundles} />
+                  {bundles.map((b) => (
+                    <div key={b.id}>
+                      <p>
+                        Batch {b.id} · {b.status}
+                      </p>
+                      <button
+                        onClick={() =>
+                          void run(async () => {
+                            const item = b.records.find((r) => r.id === e.id);
+                            if (!item)
+                              throw Error("Record missing from batch.");
+                            const result = await api<S<"ProofResult">>(
+                              "/evidence/verify",
+                              "POST",
+                              {
+                                batchId: b.id,
+                                record: e.record,
+                                proof: item.proof,
+                              },
+                            );
+                            inspect(
+                              "Verification result",
+                              <>
+                                <p>
+                                  Integrity {String(result.integrityValid)} ·
+                                  anchor confirmed{" "}
+                                  {String(result.anchorConfirmed)}
+                                </p>
+                                <p>
+                                  Authorship and quality require separate
+                                  review.
+                                </p>
+                              </>,
+                            );
+                          })
+                        }
+                      >
+                        Verify inclusion and anchor
+                      </button>
+                    </div>
+                  ))}
+                </>,
+              );
+            })
+          }
+        >
+          Inspect batch proofs
+        </button>
+      </>,
+    );
+  }
+  function evidenceScreen() {
+    return (
+      <div className="read-grid">
+        <Panel title="Delivery records">
+          <label className="field">
+            Provenance filter
+            <select value={filter} onChange={(e) => setFilter(e.target.value)}>
+              <option>ALL</option>
+              <option>RECORDED</option>
+              <option>SOURCE_VERIFIED</option>
+            </select>
+          </label>
+          {records("evidence", (p) => (
+            <>
+              {p.items
+                .filter(
+                  (e) =>
+                    filter === "ALL" || e.record.verificationLevel === filter,
+                )
+                .map((e) => (
+                  <button
+                    className="record"
+                    key={e.id}
+                    onClick={() => void showEvidence(e)}
+                  >
+                    <span>
+                      <strong>{e.record.summary || e.record.sourceId}</strong>
+                      <small>
+                        {e.record.verificationLevel} · acceptance {e.acceptance}
+                      </small>
+                    </span>
+                    <b>↗</b>
+                  </button>
+                ))}
+              {!p.items.length && <p>No evidence collected yet.</p>}
+              {paged("evidence", p)}
+            </>
+          ))}
+          <a
+            className="jump"
+            href={"/api/v1" + path("evidence/export")}
+            download
+          >
+            Download private evidence package
+          </a>
+        </Panel>
+        <div>
+          {contributor && (
+            <Panel title="Record your contribution">
+              <Form
+                title="Upload private text"
+                submit="Record evidence"
+                onSubmit={async (d) => {
+                  await api(
+                    path("evidence/upload"),
+                    "POST",
+                    d,
+                    crypto.randomUUID(),
+                  );
+                  refresh();
+                }}
+              >
+                <Field label="Assigned task" name="taskId">
+                  {resources.tasks?.items
+                    .filter((t) => t.assigneeId === identity?.user.id)
+                    .map((t) => (
+                      <option value={t.id} key={t.id}>
+                        {t.title}
+                      </option>
+                    ))}
+                </Field>
+                <Field name="summary" label="Summary" required={false} />
+                <label className="field">
+                  UTF-8 text · maximum 64 KiB
+                  <input
+                    type="file"
+                    name="file"
+                    accept=".txt,text/plain"
+                    required
+                  />
+                </label>
+              </Form>
+              <Form
+                title="Import an authorized GitHub PR"
+                onSubmit={(d) =>
+                  mutate(
+                    path("evidence/import"),
+                    {
+                      integrationId: text(d, "integration"),
+                      pullNumber: Number(text(d, "number")),
+                      taskId: text(d, "task"),
+                      summary: text(d, "summary"),
+                    },
+                    "POST",
+                    crypto.randomUUID(),
+                  )
+                }
+              >
+                <Field label="Repository connection" name="integration">
+                  {resources.integrations?.items
+                    .filter((i) => i.active)
+                    .map((i) => (
+                      <option key={i.id} value={i.id}>
+                        {i.fullName}
+                      </option>
+                    ))}
+                </Field>
+                <Field
+                  name="number"
+                  type="number"
+                  label="Pull request number"
+                />
+                <Field name="task" label="Your task ID" />
+                <Field name="summary" label="Summary" required={false} />
+              </Form>
+              <Form
+                title="Create immutable evidence batch"
+                onSubmit={async (d) => {
+                  const batch = await mutate<S<"BatchView">>(
+                    path("evidence/batches"),
+                    { recordIds: text(d, "ids").split(/\s*,\s*/) },
+                    "POST",
+                    crypto.randomUUID(),
+                  );
+                  setMessage(
+                    "Batch created: " + batch.id + " · root " + batch.root,
+                  );
+                }}
+              >
+                <Field
+                  label="Record IDs (comma separated, same milestone)"
+                  name="ids"
+                />
+                <p>
+                  Anchor this batch using its ID in the transaction workflow.
+                  Submission of its root is a separate payee action.
+                </p>
+              </Form>
+            </Panel>
+          )}
+          <Panel title="Read evidence precisely">
+            <p>
+              Recorded preserves bytes. Source verified links the collected
+              account. Financial acceptance is the client’s separate decision.
+            </p>
+          </Panel>
+        </div>
+      </div>
+    );
+  }
+  function transactionForm() {
+    return (
+      <Form
+        title="Prepare a scoped transaction"
+        submit="Prepare for wallet review"
+        onSubmit={async (d) => {
+          const action = text(d, "action") as S<"IntentCreate">["action"];
+          const milestoneId = text(d, "milestone"),
+            payee = text(d, "payee");
+          let input: S<"IntentCreate">;
+          if (action === "ANCHOR")
+            input = { action, batchId: text(d, "batch") };
+          else if (action === "APPROVE_TOKEN" || action === "FUND")
+            input = { action, milestoneId };
+          else if (action === "SUBMIT")
+            input = { action, milestoneId, root: text(d, "root") };
+          else if (action === "DISPUTE")
+            input = {
+              action,
+              milestoneId,
+              payee,
+              reasonHash: text(d, "reason"),
+            };
+          else if (action === "RESOLVE")
+            input = {
+              action,
+              milestoneId,
+              payee,
+              awardPayeeUnits: text(d, "award"),
+              decisionHash: text(d, "decision"),
+            };
+          else input = { action, milestoneId, payee };
+          await prepare(input);
+        }}
+      >
+        <Field label="Action" name="action">
+          {(resolver
+            ? ["RESOLVE", "CLAIM", "TIMEOUT"]
+            : client
+              ? [
+                  "APPROVE_TOKEN",
+                  "FUND",
+                  "ACCEPT",
+                  "DISPUTE",
+                  "CLAIM",
+                  "TIMEOUT",
+                ]
+              : ["ANCHOR", "SUBMIT", "DISPUTE", "CLAIM", "TIMEOUT"]
+          ).map((a) => (
+            <option key={a}>{a}</option>
+          ))}
+        </Field>
+        <Field
+          label="Milestone ID (except anchor)"
+          name="milestone"
+          required={false}
+        />
+        <Field
+          label="Fixed payee (review, dispute or claim)"
+          name="payee"
+          required={false}
+        />
+        <Detail title="Submission, anchor and case fields">
+          <Field label="Batch ID (anchor)" name="batch" required={false} />
+          <Field label="Submitted evidence root" name="root" required={false} />
+          <Field label="Reason hash (dispute)" name="reason" required={false} />
+          <Field
+            label="Decision hash (resolution)"
+            name="decision"
+            required={false}
+          />
+          <Field
+            label="Payee award in integer base units"
+            name="award"
+            required={false}
+          />
+        </Detail>
+        <p>
+          Preparation checks your authority, exact arguments and confirmed chain
+          state before requesting a wallet.
+        </p>
+      </Form>
+    );
+  }
+  function settlementScreen() {
+    return (
+      <div className="read-grid">
+        <Panel
+          title={
+            section === "client"
+              ? "Submissions awaiting your review"
+              : "Fixed allocations"
+          }
+        >
+          {records("settlement", (s) => (
+            <>
+              {s.milestones.map((m) => (
+                <article className="agreement" key={m.milestoneId}>
+                  <h3>
+                    {resources.milestones?.items.find(
+                      (v) => v.milestone.milestoneId === m.milestoneId,
+                    )?.milestone.title || m.milestoneId}
+                  </h3>
+                  <p>
+                    Funded under v{m.version} · {units(m.budget)} tUSD8
+                  </p>
+                  <p>
+                    Review {m.reviewSeconds}s · challenge {m.challengeSeconds}s
+                    · resolution {m.resolutionSeconds}s
+                  </p>
+                  {m.tranches.map((t) => (
+                    <div className="tranche" key={t.payee}>
+                      <code>{t.payee}</code>
+                      <div className="line">
+                        <strong>{units(t.amount)} tUSD8</strong>
+                        <span>{t.state}</span>
+                      </div>
+                      <p>
+                        Paid {units(t.paid)} · refunded {units(t.refunded)}{" "}
+                        tUSD8
+                      </p>
+                      <Detail title="Submission and signed timeout policy">
+                        <p>Root {t.submissionRoot}</p>
+                        <p>
+                          Accepted at {t.acceptedAt} · submitted at{" "}
+                          {t.submittedAt} · disputed at {t.disputedAt}
+                        </p>
+                        <p>
+                          Fallback payee share {t.fallbackPayeeBps} basis points
+                        </p>
+                      </Detail>
+                      <div className="actions">
+                        {client && t.state === "SUBMITTED" && (
+                          <button
+                            className="primary"
+                            disabled={busy}
+                            onClick={() =>
+                              void run(() =>
+                                prepare({
+                                  action: "ACCEPT",
+                                  milestoneId: m.milestoneId,
+                                  payee: t.payee,
+                                }),
+                              )
+                            }
+                          >
+                            Review acceptance
+                          </button>
+                        )}
+                        {(t.state === "ACCEPTED" || t.state === "RESOLVED") && (
+                          <button
+                            disabled={busy}
+                            onClick={() =>
+                              void run(() =>
+                                prepare({
+                                  action: "CLAIM",
+                                  milestoneId: m.milestoneId,
+                                  payee: t.payee,
+                                }),
+                              )
+                            }
+                          >
+                            Review fixed claim
+                          </button>
+                        )}
+                        {(owns(t.payee) || client) &&
+                          ["SUBMITTED", "ACCEPTED"].includes(t.state) && (
+                            <button onClick={() => navigate("dispute")}>
+                              Open dispute review
+                            </button>
+                          )}
+                      </div>
+                    </div>
+                  ))}
+                </article>
+              ))}
+              {!s.milestones.length && (
+                <p>No funded milestones at this confirmed block.</p>
+              )}
+            </>
+          ))}
+        </Panel>
+        <div>
+          <Panel title="Reconciled funds">{settlementSummary()}</Panel>
+          {resources.settlement && !errors.settlement && (
+            <Panel title="Wallet actions">
+              {transactionForm()}
+              <Form
+                title="Recover an existing wallet request"
+                submit="Read verified status"
+                onSubmit={async (d) => {
+                  const intent = await api<S<"IntentView">>(
+                    "/tx-intents/" + text(d, "intent"),
+                  );
+                  setTransaction({
+                    tx: intent.transaction,
+                    intent,
+                    hash: intent.txHash || text(d, "hash") || undefined,
+                    status: intent.status,
+                  });
+                }}
+              >
+                <Field name="intent" label="Intent ID" />
+                <Field
+                  name="hash"
+                  label="Transaction hash from your wallet (if not recorded)"
+                  required={false}
+                />
+              </Form>
+            </Panel>
+          )}
+        </div>
+      </div>
+    );
+  }
+  function disputeScreen() {
+    return (
+      <div className="read-grid">
+        <Panel title={resolver ? "Assigned disputes" : "Disputed shares"}>
+          {records("disputes", (p) => (
+            <>
+              {p.items.map((d) => (
+                <article
+                  key={d.milestoneId + d.tranche.payee}
+                  className="agreement"
+                >
+                  <h3>{d.tranche.state}</h3>
+                  <code>{d.tranche.payee}</code>
+                  <p>{units(d.tranche.amount)} tUSD8</p>
+                  <p>
+                    Reason document{" "}
+                    {d.reasonDocumentMissing
+                      ? "unavailable"
+                      : "available in authorized export"}
+                  </p>
+                  <div className="line">
+                    <span>Paid to contributor</span>
+                    <strong>{units(d.tranche.paid)} tUSD8</strong>
+                  </div>
+                  <div className="line">
+                    <span>Returned to client</span>
+                    <strong>{units(d.tranche.refunded)} tUSD8</strong>
+                  </div>
+                  <Detail title="Canonical chain facts">
+                    <Json value={d.tranche} />
+                  </Detail>
+                  {d.id && (
+                    <a href={"/api/v1/disputes/" + d.id + "/export"} download>
+                      Download private case package
+                    </a>
+                  )}
+                </article>
+              ))}
+              {!p.items.length && <p>No disputed shares.</p>}
+            </>
+          ))}
+        </Panel>
+        <div>
+          <Panel
+            title={
+              resolver ? "Review bounded award" : "Prepare a dispute reason"
+            }
+          >
+            <p>
+              Only the affected share is frozen. Other contributors continue.
+              The signed fallback applies after resolver timeout.
+            </p>
+            <Form
+              title={
+                resolver ? "Record decision rationale" : "Record your statement"
+              }
+              confirmation
+              onSubmit={async (d) => {
+                const body: S<"DisputeDraft"> = {
+                  milestoneId: text(d, "case").split("|")[0],
+                  payee: text(d, "case").split("|")[1],
+                  rationale: text(d, "rationale"),
+                  evidenceIds: text(d, "evidence")
+                    .split(",")
+                    .map((x) => x.trim())
+                    .filter(Boolean),
+                  ...(resolver ? { awardPayeeUnits: text(d, "award") } : {}),
+                };
+                const doc = await mutate<S<"DocumentView">>(
+                  path(resolver ? "disputes/decision-draft" : "disputes/draft"),
+                  body,
+                );
+                inspect(
+                  "Review case commitment",
+                  <>
+                    <p>
+                      This document prepares the{" "}
+                      {resolver ? "resolution" : "dispute"} transaction. No
+                      financial action has executed.
+                    </p>
+                    <Json value={doc} />
+                  </>,
+                );
+              }}
+            >
+              <Field name="case" label="Eligible share">
+                <option value="">Choose a share to review</option>
+                {resources.settlement?.milestones.flatMap((m) =>
+                  m.tranches
+                    .filter((t) =>
+                      resolver
+                        ? t.state === "DISPUTED"
+                        : (client || owns(t.payee)) &&
+                          ["SUBMITTED", "ACCEPTED"].includes(t.state),
+                    )
+                    .map((t) => (
+                      <option
+                        key={m.milestoneId + t.payee}
+                        value={m.milestoneId + "|" + t.payee}
+                      >
+                        {t.payee} · {units(t.amount)} tUSD8
+                      </option>
+                    )),
+                )}
+              </Field>
+              {resolver && (
+                <Field
+                  name="award"
+                  label="Payee award (integer token base units)"
+                />
+              )}
+              <Field name="rationale" label="Rationale" type="textarea" />
+              <Field
+                name="evidence"
+                label="Supporting evidence IDs, comma separated"
+                required={false}
+              />
+            </Form>
+          </Panel>
+          {resources.settlement && (
+            <Panel title="Submit the reviewed commitment">
+              {transactionForm()}
+            </Panel>
+          )}
+        </div>
+      </div>
+    );
+  }
+  function settings() {
+    return (
+      <div className="read-grid">
+        <div>
+          <Panel title="Identity and wallet">
+            <p>
+              {identity?.user.displayName} · {identity?.user.email}
+            </p>
+            <button
+              onClick={() =>
+                void run(async () => {
+                  await api("/auth/logout", "POST");
+                  setIdentity(null);
+                  setProjectId("");
+                  setCSRF("");
+                })
+              }
+            >
+              Sign out of this session
+            </button>
+            {identity?.wallets.map((w) => (
+              <div key={w.id} className="tranche">
+                <code>{w.address}</code>
+                <p>Chain {w.chainId}</p>
+                <button
+                  onClick={() =>
+                    void run(async () => {
+                      if (
+                        window.confirm(
+                          "Revoke this wallet binding? Frozen financial parties remain fixed.",
+                        )
+                      ) {
+                        await api("/wallets/" + w.id, "DELETE");
+                        await me();
+                      }
+                    })
+                  }
+                >
+                  Revoke binding
+                </button>
+              </div>
+            ))}
+            <Form
+              title="Connect and bind your wallet"
+              submit="Request challenge"
+              onSubmit={bindWallet}
+            >
+              <Field label="Network" name="chainId">
+                <option value="31337">Local Anvil · 31337</option>
+                <option value="44005">Aevum Testnet · 44005</option>
+              </Field>
+            </Form>
+            {wallet && <code>Selected {wallet}</code>}
+          </Panel>
+          <Panel title="Guild membership">
+            <Form
+              title="Create a guild"
+              onSubmit={(d) => mutate("/guilds", { name: text(d, "name") })}
+            >
+              <Field name="name" label="Guild name" />
+            </Form>
+            <Form
+              title="Accept an invitation"
+              onSubmit={(d) =>
+                mutate("/invites/accept", {
+                  token: text(d, "token"),
+                  ...(text(d, "wallet")
+                    ? { walletAddress: text(d, "wallet") }
+                    : {}),
+                })
+              }
+            >
+              <Field name="token" label="Invitation token" type="password" />
+              <Field
+                name="wallet"
+                label="Bound wallet (project invitations)"
+                required={false}
+              />
+            </Form>
+            {guilds.items.map((g) => (
+              <Detail key={g.id} title={g.name + " · " + g.role}>
+                <Form
+                  title="Start a project"
+                  onSubmit={(d) =>
+                    mutate("/guilds/" + g.id + "/projects", {
+                      name: text(d, "name"),
+                      chainId: Number(text(d, "chain")),
+                      leadWalletAddress: text(d, "wallet"),
+                    })
+                  }
+                >
+                  <Field name="name" label="Project name" />
+                  <Field name="wallet" label="Lead’s bound wallet">
+                    {identity?.wallets.map((w) => (
+                      <option key={w.id} value={w.address}>
+                        {w.address}
+                      </option>
+                    ))}
+                  </Field>
+                  <Field
+                    name="chain"
+                    label="Chain ID"
+                    type="number"
+                    value="31337"
+                  />
+                </Form>
+                <Form
+                  title="Invite a collaborator"
+                  onSubmit={(d) =>
+                    mutate("/guilds/" + g.id + "/invites", {
+                      email: text(d, "email"),
+                      role: text(d, "role"),
+                      ...(text(d, "project")
+                        ? { projectId: text(d, "project") }
+                        : {}),
+                    })
+                  }
+                >
+                  <Field label="Email" name="email" type="email" />
+                  <Field label="Role" name="role">
+                    {["member", "CLIENT", "CONTRIBUTOR", "RESOLVER"].map(
+                      (x) => (
+                        <option key={x}>{x}</option>
+                      ),
+                    )}
+                  </Field>
+                  <Field
+                    label="Project ID for financial parties"
+                    name="project"
+                    required={false}
+                  />
+                </Form>
+              </Detail>
+            ))}
+            {guilds.nextCursor && (
+              <button
+                onClick={() =>
+                  void run(() => more("/guilds", guilds, setGuilds))
+                }
+              >
+                Load more guilds
+              </button>
+            )}
+          </Panel>
+        </div>
+        <Panel title="GitHub integration">
+          <p>
+            Connect your identity, then grant a read-only installation and
+            repository explicitly.
+          </p>
+          <button
+            disabled={busy}
+            onClick={() =>
+              void run(async () => {
+                const v = await api<S<"AuthorizationView">>(
+                  "/integrations/github/identity",
+                  "POST",
+                );
+                window.location.assign(v.authorizationURL);
+              })
+            }
+          >
+            Connect GitHub identity
+          </button>
+          {project && (
+            <>
+              <button
+                onClick={() =>
+                  void run(async () => {
+                    const v = await api<S<"InstallationView">>(
+                      path("integrations/github/install"),
+                    );
+                    window.location.assign(v.installationURL);
+                  })
+                }
+              >
+                Open official App installation
+              </button>
+              {lead && (
+                <Form
+                  title="Authorize an installed repository"
+                  onSubmit={(d) =>
+                    mutate(path("integrations/github/authorize"), {
+                      installationId: Number(text(d, "installation")),
+                      repositoryId: Number(text(d, "repo")),
+                    })
+                  }
+                >
+                  <Field
+                    label="Installation numeric ID"
+                    name="installation"
+                    type="number"
+                  />
+                  <Field
+                    label="Repository numeric ID"
+                    name="repo"
+                    type="number"
+                  />
+                </Form>
+              )}
+              {records("integrations", (p) => (
+                <>
+                  {p.items.map((i) => (
+                    <div key={i.id}>
+                      <p>
+                        {i.fullName} · {i.active ? "Connected" : "Disconnected"}
+                      </p>
+                      {lead && i.active && (
+                        <button
+                          onClick={() =>
+                            void run(() =>
+                              mutate(
+                                path("integrations/github/" + i.id),
+                                undefined,
+                                "DELETE",
+                              ),
+                            )
+                          }
+                        >
+                          Disconnect repository
+                        </button>
+                      )}
+                    </div>
+                  ))}
+                </>
+              ))}
+            </>
+          )}
+        </Panel>
+      </div>
+    );
+  }
+  function financialReview() {
+    if (!transaction?.intent) return null;
+    const summary = transaction.tx.summary;
+    const milestone = resources.settlement?.milestones.find(
+      (m) => m.milestoneId === summary.milestoneId,
+    );
+    const tranche = milestone?.tranches.find((t) => t.payee === summary.payee);
+    const value = summary.amountUnits || tranche?.amount;
+    const split =
+      tranche &&
+      (tranche.state === "RESOLVED" ||
+        ((tranche.state === "SETTLED" || tranche.state === "REFUNDED") &&
+          BigInt(tranche.reasonHash) > 0n));
+    const award =
+      summary.awardPayeeUnits || (split ? tranche.awardPayee : undefined);
+    const fundedTerms = resources.agreements?.items
+      .find((a) => a.version === summary.version)
+      ?.manifest.milestones.find((m) => m.milestoneId === summary.milestoneId);
+    if (!value) return null;
+    const action = transaction.intent.action;
+    return (
+      <section className="confirmation-summary">
+        <div className="kicker">
+          {action === "ACCEPT"
+            ? "Acceptance opens the signed challenge window"
+            : "Review the fixed financial commitment"}
+        </div>
+        <strong className="amount">{units(value)} tUSD8</strong>
+        {tranche && (
+          <p>
+            Fixed payee <code>{tranche.payee}</code>
+          </p>
+        )}
+        {milestone && (
+          <p>
+            Client <code>{milestone.client}</code> · challenge{" "}
+            {milestone.challengeSeconds} seconds
+          </p>
+        )}
+        {award !== undefined && (
+          <p>
+            Payee award {units(award)} · client refund{" "}
+            {units((BigInt(value) - BigInt(award)).toString())} tUSD8
+          </p>
+        )}
+        {fundedTerms?.allocations.map((a) => (
+          <p key={a.payee}>
+            Fixed payee <code>{a.payee}</code>
+            {units(a.amount)} tUSD8
+          </p>
+        ))}
+      </section>
+    );
+  }
+  if (authLoading)
+    return (
+      <main>
+        <p role="status">Checking your session…</p>
+      </main>
+    );
+  return (
+    <>
+      <a className="skip" href="#main">
+        Skip to content
+      </a>
+      {!identity ? (
+        <div className="public-page">{landing()}</div>
+      ) : (
+        <div className="shell">
+          <aside className="navside">
+            <a href="/" className="brand">
+              <span className="logomark">▧</span>GuildFlow
+            </a>
+            <button
+              className="menutoggle"
+              aria-expanded={menu}
+              aria-controls="navigation"
+              onClick={() => setMenu(!menu)}
+            >
+              Menu ☰
+            </button>
+            <div className={"navbody" + (menu ? " open" : "")} id="navigation">
+              <div className="guild">
+                <div className="kicker">Your workspace</div>
+                <strong>
+                  {identity.user.displayName || identity.user.email}
+                </strong>
+              </div>
+              <nav aria-label="Workspace">
+                {nav.map((s) => (
+                  <button
+                    key={s}
+                    aria-current={section === s ? "page" : undefined}
+                    onClick={() => navigate(s)}
+                  >
+                    {s === "workspace" ? "Workspace" : labels[s]}
+                  </button>
+                ))}
+              </nav>
+              <div className="navfoot">
+                <button
+                  onClick={() =>
+                    void run(async () => {
+                      await api("/auth/logout", "POST");
+                      setIdentity(null);
+                      setProjectId("");
+                      setCSRF("");
+                    })
+                  }
+                >
+                  Sign out
+                </button>
+              </div>
+            </div>
+          </aside>
+          <div className="body">
+            <div className="mast">
+              <span>GuildFlow / {labels[section]}</span>
+              <span className="sim">Test assets · no real value</span>
+            </div>
+            <main id="main" tabIndex={-1}>
+              <div className="project-picker">
+                <label className="field">
+                  Project
+                  <select
+                    value={projectId}
+                    onChange={(e) => {
+                      setProjectId(e.target.value);
+                      setReviewed({});
+                      setTransaction(null);
+                      setModal(null);
+                    }}
+                  >
+                    <option value="">Choose a private project</option>
+                    {projects.items.map((p) => (
+                      <option value={p.id} key={p.id}>
+                        {p.name}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                {projects.nextCursor && (
+                  <button
+                    onClick={() =>
+                      void run(() => more("/projects", projects, setProjects))
+                    }
+                  >
+                    Load more projects
+                  </button>
+                )}
+                <button onClick={refresh} disabled={loading || busy}>
+                  Refresh
+                </button>
+              </div>
+              {roles()}
+              <header className="page-head">
+                <h1>{labels[section]}</h1>
+              </header>
+              {errors.project ? (
+                <Feedback error={errors.project} />
+              ) : section === "workspace" ? (
+                workspace()
+              ) : section === "settings" ? (
+                settings()
+              ) : !project ? (
+                <Panel
+                  title={projectId ? "Reading project…" : "Choose a project"}
+                >
+                  <p>
+                    Select a project you have access to, or create one in
+                    Settings.
+                  </p>
+                </Panel>
+              ) : !nav.includes(section) ? (
+                <Panel title="Project access">
+                  <p>This view requires a different project role.</p>
+                </Panel>
+              ) : section === "project" ? (
+                projectScreen()
+              ) : section === "agreement" ? (
+                agreementScreen()
+              ) : section === "evidence" ? (
+                evidenceScreen()
+              ) : section === "dispute" ? (
+                disputeScreen()
+              ) : (
+                settlementScreen()
+              )}
+            </main>
+            <footer>
+              <span>GuildFlow / Modern Guild</span>
+              <span>
+                {project ? "Chain " + project.chainId : "Private workspace"}
+              </span>
+            </footer>
+          </div>
+        </div>
+      )}
+      <div className="feedback">
+        <Feedback error={error} />
+        {message && <p role="status">{message}</p>}
+      </div>
+      {modal && (
+        <Dialog title={modal.title} close={() => setModal(null)}>
+          {modal.content}
+        </Dialog>
+      )}
+      {transaction && (
+        <Dialog
+          title="Review wallet transaction"
+          close={() => setTransaction(null)}
+        >
+          <p>Request {transaction.intent?.id || transaction.agreementId}</p>
+          <p>
+            Chain {transaction.tx.chainId} ·{" "}
+            {transaction.intent?.action || "Agreement activation"}
+          </p>
+          <p>
+            Sender <code>{transaction.tx.expectedFrom}</code>
+          </p>
+          <p>
+            Contract <code>{transaction.tx.to}</code>
+          </p>
+          {financialReview()}
+          <Detail title="Prepared action details">
+            <Json value={transaction.tx.summary} />
+          </Detail>
+          <p>
+            Gas estimate {transaction.tx.gasEstimate} units. Your wallet
+            calculates the network fee. Fixed recipients and amounts are
+            enforced by the contracts.
+          </p>
+          <Detail title="Exact transaction calldata">
+            <code>{transaction.tx.data}</code>
+          </Detail>
+          {transaction.hash ? (
+            <>
+              <code>{transaction.hash}</code>
+              <p role="status">
+                {transaction.status ||
+                  "Broadcast · awaiting backend confirmation"}
+              </p>
+              <button
+                className="primary"
+                disabled={busy}
+                onClick={() => void run(() => confirmTx(transaction))}
+              >
+                Check canonical receipt
+              </button>
+            </>
+          ) : (
+            <button
+              className="primary"
+              disabled={busy}
+              onClick={() =>
+                void run(async () => {
+                  if (
+                    transaction.intent &&
+                    Date.parse(transaction.intent.expiresAt) <= Date.now()
+                  )
+                    throw Error("Intent expired. Prepare again.");
+                  const hash = await sendTransaction(transaction.tx);
+                  setTransaction({ ...transaction, hash, status: "PENDING" });
+                })
+              }
+            >
+              Approve in wallet
+            </button>
+          )}
+          <Feedback error={error} />
+        </Dialog>
+      )}
+    </>
+  );
+}

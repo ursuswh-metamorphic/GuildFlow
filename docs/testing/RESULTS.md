@@ -1,3 +1,7 @@
+# Modern Guild frontend follow-up — 29 November 2026
+
+The owner-approved application and actual local integration are recorded in [FRONTEND_RESULTS.md](FRONTEND_RESULTS.md). The current run includes production web builds, responsive browser checks, real session/wallet binding, actual Anvil settlement conservation and 21 PostgreSQL-backed settlement API regressions. Counts below describe the earlier protected-settlement implementation run.
+
 # Evidence / Protected Settlement verification — 2026-11-29 ICT
 
 Branch `foundation/phase-0`; starting revision `8a99c169a70e4446922a691f184a1a64f0070b33`. Tests ran on the final implementation before commit. Windows source `G:/GuildFlow` is exFAT; dependencies/builds used `C:/Users/USER/AppData/Local/Temp/GuildFlow-phase0-20261129` on NTFS. SHA-256 comparison confirmed every Python/Solidity/script source matched the tested staging copy before publication. Docker built the same source. Historical runs are preserved in [REGISTRY_RESULTS_20261129.md](REGISTRY_RESULTS_20261129.md) and [PHASE_0_RESULTS.md](PHASE_0_RESULTS.md); their counts are not added to these results.

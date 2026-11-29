@@ -227,7 +227,7 @@ def disputes(
                 )
                 result.append(
                     {
-                        "id": str(reason.id) if reason else None,
+                        "id": reason.id if reason else None,
                         "milestoneId": m["milestoneId"],
                         "tranche": t,
                         "reasonDocumentMissing": reason is None,

@@ -1,0 +1,241 @@
+@font-face {
+  font-family: "DM Sans";
+  src: url(/fonts/dmsans/font.ttf);
+  font-weight: 100 1000;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url(/fonts/barlowcondensed/font.ttf);
+  font-weight: 600;
+  font-display: swap;
+}
+body {
+  color-scheme: dark;
+}
+body[data-edition="assembly"] .shell {
+  min-height: 100vh;
+}
+.navside nav button {
+  display: block;
+  text-align: left;
+  padding: 12px 10px;
+  color: var(--muted);
+  font-size: 14px;
+  border-left: 2px solid transparent;
+  min-height: 44px;
+}
+.navside nav button[aria-current="page"] {
+  color: var(--accent);
+  background: #293b47;
+  border-color: var(--accent);
+}
+fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.field {
+  display: grid;
+  gap: 6px;
+  margin: 14px 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+input,
+textarea,
+select {
+  width: 100%;
+  min-width: 0;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  padding: 10px 12px;
+  border-radius: 2px;
+  font: inherit;
+}
+textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.check {
+  display: flex;
+  align-items: start;
+  gap: 10px;
+  margin: 15px 0;
+}
+pre {
+  overflow: auto;
+  max-height: 370px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--bg);
+  padding: 12px;
+  font: 12px/1.65 monospace;
+}
+code {
+  overflow-wrap: anywhere;
+}
+.project-picker {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.project-picker label {
+  max-width: 430px;
+  flex: 1;
+}
+.role-line {
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 22px;
+}
+.paper + .paper {
+  margin-top: 20px;
+}
+.paper form + form {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+form h3 {
+  font-size: 23px;
+}
+button:not(.primary):not(.quiet):not(.menutoggle):not(.queue-row):not(.record) {
+  min-height: 40px;
+}
+.paper button:not(.primary),
+dialog button:not(.primary) {
+  color: var(--accent);
+  padding: 8px 10px;
+}
+.agreement,
+.tranche {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+}
+.actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.error {
+  color: #ffc2ad;
+  border: 1px solid #986753;
+  padding: 12px;
+  background: #3b2928;
+}
+.feedback {
+  position: relative;
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 20px;
+}
+.feedback:empty {
+  display: none;
+}
+.queue button {
+  color: var(--ink);
+}
+.read-grid .paper {
+  min-width: 0;
+}
+dialog .error {
+  margin-top: 14px;
+}
+@media (max-width: 620px) {
+  .project-picker {
+    flex-wrap: wrap;
+  }
+  .role-line {
+    flex-direction: column;
+    gap: 4px;
+  }
+  .field input,
+  .field select {
+    min-height: 44px;
+  }
+  main h1 {
+    overflow-wrap: anywhere;
+  }
+  .public-mast .brand {
+    font-size: 28px;
+  }
+}
+
+/* The gallery's navigation hide rule does not apply to session controls. */
+@media (max-width: 850px) {
+  .navbody.open .navfoot {
+    display: block;
+    margin: 0;
+    padding: 10px;
+  }
+  .navbody.open .navfoot button {
+    min-height: 44px;
+  }
+}
+body[data-edition="assembly"] .paper .read-grid > form {
+  grid-column: auto;
+  grid-row: auto;
+  border-top: 0;
+}
+body[data-edition="assembly"] .dispatch > .paper {
+  margin: 0;
+}
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+}
+
+.project-picker .field {
+  margin: 0;
+  gap: 4px;
+  font-size: 11px;
+}
+.project-picker {
+  margin-bottom: 8px;
+}
+.role-line {
+  margin-bottom: 18px;
+}
+@media (max-width: 620px) {
+  body[data-edition="assembly"] .cover h2 {
+    font-size: 32px;
+  }
+  body[data-edition="assembly"] .cover-copy p {
+    font-size: 13px;
+  }
+  .role-line {
+    font-size: 11px;
+  }
+  .project-picker button {
+    font-size: 13px;
+  }
+}
+
+.confirmation-summary {
+  border-block: 1px solid var(--border);
+  padding: 14px 0;
+  margin: 12px 0;
+}
+.confirmation-summary > .amount {
+  font: 600 26px "DM Sans";
+  font-variant-numeric: tabular-nums;
+}
+.confirmation-summary p {
+  font-size: 13px;
+  margin: 8px 0;
+}
+.confirmation-summary code {
+  display: block;
+}

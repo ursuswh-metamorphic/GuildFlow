@@ -1,0 +1,64 @@
+{
+  "chainId": 31337,
+  "synthetic": true,
+  "transactions": [
+    {
+      "action": "SEED_LOCAL_MOCK_TOKEN",
+      "txHash": "0xf166b869923960965b416d5f8e86159dc5bb4f294993130904de2ef94170ca95"
+    },
+    {
+      "action": "APPROVE_TOKEN",
+      "txHash": "0x205a35958f24c0a73bc661342ca7f1c9382adb52f732d61cb7db2f82b2a18236"
+    },
+    {
+      "action": "FUND",
+      "txHash": "0x2fd7be3c73d0e2dd386ae01ec6b568420afa50487ba9a806f562f855191524d1"
+    },
+    {
+      "action": "ANCHOR",
+      "txHash": "0xf7134bc49e1095901d20c8aaf320fc8ae318e45cbb0096c7b8fa454dc425689a"
+    },
+    {
+      "action": "SUBMIT",
+      "txHash": "0x44b17fa2d1ed76fc9639a16f4b3233fd9d158e00759a629e96e9d17c00612506"
+    },
+    {
+      "action": "CLAIM",
+      "txHash": "0xe56220e57111784356aa20c13d71453dbf3ddb5ddf87769c9182b41574704f1c"
+    },
+    {
+      "action": "ANCHOR",
+      "txHash": "0x267c899efdc6733f7ff6b1f4c8b4d6106b9fe6cd97d32aaea8141031b3e77ac4"
+    },
+    {
+      "action": "SUBMIT",
+      "txHash": "0x6acc590e284a08de740b195fb614f72c26430119dfd8a687341a5613a48fb613"
+    },
+    {
+      "action": "DISPUTE",
+      "txHash": "0xd3f176c03c686170ea31e99dd798add6adcc7f5098ad1e929f275a05e138a8f7"
+    },
+    {
+      "action": "RESOLVE",
+      "txHash": "0xa3981b1916451829694739d51c9dcdbb50bc37e701c1cfb296d06ac99e5f8dfc"
+    },
+    {
+      "action": "CLAIM",
+      "txHash": "0x890cced4796ec866b1269befebf810b2ec2236bc609c094eff7a60cd018693e9"
+    }
+  ],
+  "screens": [
+    "client-confirmed-chain.png"
+  ],
+  "agreementActivation": true,
+  "evidenceProof": true,
+  "summary": {
+    "budget": "2000000",
+    "outstanding": "0",
+    "paid": "1600000",
+    "refunded": "400000"
+  },
+  "projectId": "0e877e28-929c-402e-97e2-a44aa69f4564",
+  "resolverNavigation": true,
+  "status": "PASS"
+}

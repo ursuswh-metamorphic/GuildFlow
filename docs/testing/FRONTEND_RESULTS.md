@@ -1,0 +1,64 @@
+# Modern Guild frontend verification
+
+The approved Concept C is implemented in the existing Next.js application. Production UI requests actual API data. The v2 gallery remains the visual reference. Owner approval closes G-DESIGN. P1 Copilot remains deferred.
+
+## Implemented surfaces
+
+| Surface | Actual integration |
+|---|---|
+| Landing, login and onboarding | Email request/verification, HttpOnly session, CSRF recovery, invitation acceptance, guild and project creation |
+| Wallet | EIP-1193 account selection, chain check, readable personal-sign challenge, verified binding and revocation |
+| Guild and projects | Scoped lists with cursor continuation, project selection, explicit parties, invitations, milestone authoring, task criteria/status and revision checks |
+| Agreements | Readable immutable versions and comparison, milestone amounts/timers/fallback, manifest composer, advanced full-manifest authoring, freeze, advisory proposals/votes, independent commitment checks, EIP-712 signing and activation confirmation |
+| Evidence | Provenance filtering, private text upload, authorized PR import, immutable batches, canonical-record detail, local hash/Merkle checks, backend anchor verification and private exports |
+| Escrow and client portal | Confirmed-block funds and exact six-decimal amounts, fixed payee shares, preparation/review, wallet approval, pending/confirmed status, recovery by request ID/hash |
+| Resolution | Scoped disputed shares, authorized case exports, reason/decision commitments, bounded award preparation, resolver navigation and separate settlement claim |
+| Settings and GitHub | Session termination, wallet binding management, OAuth identity link, official installation route, explicit repository grant and disconnection |
+
+Advanced party replacement, existing milestone revision, proposal changes and complete-manifest authoring retain structured JSON editors alongside the standard task/milestone and agreement forms. The backend enforces funded immutability and role restrictions. Dispute narratives are available through the authorized package export. Inline side-by-side case narrative reading remains a UX refinement.
+
+## Commands and evidence
+
+Dependencies/builds used an NTFS temporary checkout because a direct exFAT installation on G: produced ENOSPC. Native Foundry postinstall also failed on Windows shell syntax. The frontend build checkout used `npm ci --ignore-scripts`. Linux Docker uses the ordinary locked installation.
+
+- `npm run typecheck -w @guildflow/web` passed.
+- `npm run build` passed on retry after the Windows Next worker exited with code 3221226505. Linux `docker compose build web` also passed.
+- `node docs/testing/frontend-commitments.cjs` passed the shared agreement golden vector and seven modified commitment/domain rejection cases.
+- `node docs/testing/frontend-check.cjs` passed real SMTP, session, wallet binding, guild/project creation, reload, logout and 24 responsive screenshots.
+- `node docs/testing/frontend-accessibility.cjs` passed the landing/sign-in axe scan with zero violations and 22 passed rules.
+- `node docs/testing/frontend-states.cjs` passed injected session delay/failure, unavailable wallet actions and recovery.
+- `node docs/testing/frontend-chain.cjs` exercises the complete local agreement/evidence/acceptance/payment/dispute path. Its persisted [receipt report](frontend-chain.json) records final status, transaction hashes and conservation.
+
+The checks use the installed Playwright/Chrome pair. Set `GUILDFLOW_PLAYWRIGHT` to a Playwright package path and `GUILDFLOW_BUILD` to the dependency checkout for the fixture signers and verification libraries. Production packages are pinned in the workspace lock.
+
+The initial browser test used an invalid email domain and failed validation, then used a synthetic example.com identity. A label locator was narrowed to the project selector. Mobile sign-out and pending-role navigation issues were corrected. The local chain test initially advanced time into the future and triggered RPC_STALE. The test now waits through the real 60-second challenge window. A second fixture correction submits the disputed contributor's own evidence before opening the case. Those rejected attempts caused no successful unauthorized financial transition.
+
+## Remaining integration and review work
+
+Aevum remains configurable through the backend deployment and the wallet's selected chain. A public deployment, live signing/broadcast and real Aevum receipts require separate authorization and funded user-controlled test wallets. Live GitHub OAuth/repository readback requires the operator App credentials and installation. Those external services were not substituted with synthetic production activity.
+
+The test wallet adapter signs actual Anvil transactions. Wallet extension-specific rejection/replacement UI and broad browser/device/assistive-technology coverage remain to be evaluated. Existing backend and contract unit/fuzz suites belong to their prior implementation reports. This frontend change does not modify their financial rules.
+
+## Local application
+
+```powershell
+docker compose up -d --build web
+```
+
+Open http://localhost:3000. The server-only `GUILDFLOW_API_ORIGIN` selects the backend origin, defaulting to loopback for host development and http://api:8000 in the web container. Configure the API's exact allowed origin and secure cookie/TLS settings for hosted testnet use. No private key is configured in the frontend.
+
+## Final integration corrections
+
+The real recorded-case screenshot exposed a strict UUID response serialization failure in GET project disputes. Returning the ORM UUID object fixed the response without changing schema or financial policy. The PostgreSQL-backed settlement API suite passed **21 tests**, including a new recorded-case/outsider-access regression. The first invocation skipped because its test database variable was absent; the configured rerun had zero skips and one existing Starlette deprecation warning.
+
+The [local receipt report](frontend-chain.json) passed with **2.000000 funded = 1.600000 paid + 0.400000 refunded**, outstanding zero. It records eleven fixture/support/settlement transaction hashes. Browser activation and acceptance were independently confirmed through their application routes. The assigned-case read was then rechecked after the serialization fix at all three viewports. A confirmed wallet request was recovered by ID, displayed with its exact share, and inspected at all three sizes.
+
+Final Linux web builds succeeded. One cached Docker image export failed because a parent snapshot was missing. A clean build recovered; no Docker volumes or existing chain data were pruned. The local API and web containers were recreated from the updated source.
+
+Targeted commands also passed:
+
+- `node docs/testing/frontend-role-read.cjs` verified recorded-case serialization, real resolver session, restricted navigation and three layouts.
+- `node docs/testing/frontend-payment-read.cjs` verified confirmed-request recovery, explicit amount, three dialog layouts and Escape.
+- `pytest tests/test_settlement_api.py -q` with `GUILDFLOW_TEST_DATABASE_URL` pointed to local PostgreSQL passed 21 tests in isolated temporary schemas.
+
+There are 34 application PNGs, including the retained pre-fix resolver error capture. [Visual review](../design/production/VISUAL_QA.md) links the final evidence. Final wallet review presents the financial commitment before technical JSON. Resolution records show paid/refunded amounts with canonical chain data behind a disclosure; new dispute/award documents select an eligible scoped share.
