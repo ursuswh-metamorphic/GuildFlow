@@ -1,0 +1,12 @@
+{
+  "kind": "MANUAL_OWNER_REPORTED_METAMASK_TEST",
+  "date": "2026-12-02",
+  "scenario": "Switch to an unbound test account; agreement signing must be blocked before a signature request; return to the bound account",
+  "projectId": "58177d66-2b32-49c5-b8ea-ee9515a263e5",
+  "expectedBoundWallet": "0x2b019e2d429926a0c0678f13cae8818428cce800",
+  "chainId": 44005,
+  "result": "PASS_OWNER_REPORTED",
+  "ownerResponse": "xác nhận ok",
+  "independentBrowserCapture": false,
+  "claimLimit": "Manual attestation only; no independent extension trace or second-account address was supplied."
+}

@@ -5,6 +5,8 @@ import fs from "node:fs";
 import vm from "node:vm";
 import { createRequire } from "node:module";
 import ts from "typescript";
+import { hashTypedData, recoverTypedDataAddress } from "viem";
+import { privateKeyToAccount, generatePrivateKey } from "viem/accounts";
 const require = createRequire(import.meta.url);
 function wallet(request) {
   const exports = {};
@@ -34,6 +36,35 @@ const tx = {
   gasEstimate: "21000",
   summary: {},
 };
+
+test("MetaMask wire domain is explicit and preserves the frozen digest", () => {
+  const fixture = JSON.parse(fs.readFileSync("packages/shared/fixtures/agreement-v1.json", "utf8"));
+  const agreement = { ...fixture, canonicalManifest: fixture.canonical };
+  const m = fixture.manifest;
+  const project = { chainId: Number(m.chainId), registry: m.registry, escrow: m.escrow, chainProjectId: m.projectId };
+  const original = JSON.stringify(agreement);
+  const payload = wallet(() => {}).agreementSigningPayload(agreement, project);
+  assert.equal(hashTypedData(payload), hashTypedData(fixture.typedData));
+  assert.equal(payload.types.EIP712Domain.length, 4);
+  assert.equal(JSON.stringify(agreement), original);
+  // Reproduce MetaMask's documented default for a missing EIP712Domain schema.
+  assert.notEqual(hashTypedData({ ...fixture.typedData, types: { EIP712Domain: [], ...fixture.typedData.types } }), hashTypedData(payload));
+});
+
+test("explicit-domain wallet signature recovers against the unchanged frozen commitment", async () => {
+  const fixture = JSON.parse(fs.readFileSync("packages/shared/fixtures/agreement-v1.json", "utf8"));
+  const m = fixture.manifest;
+  const payload = wallet(() => {}).agreementSigningPayload(
+    { ...fixture, canonicalManifest: fixture.canonical },
+    { chainId: Number(m.chainId), registry: m.registry, escrow: m.escrow, chainProjectId: m.projectId },
+  );
+  const signer = privateKeyToAccount(generatePrivateKey()); // ephemeral fixture, never logged
+  const signature = await signer.sign({ hash: hashTypedData(payload) });
+  assert.equal(await recoverTypedDataAddress({ ...fixture.typedData, signature }), signer.address);
+  const emptyDomain = { ...fixture.typedData, types: { EIP712Domain: [], ...fixture.typedData.types } };
+  const wrong = await signer.sign({ hash: hashTypedData(emptyDomain) });
+  assert.notEqual(await recoverTypedDataAddress({ ...fixture.typedData, signature: wrong }), signer.address);
+});
 test("wallet rejection is explicit", async () => {
   const w = wallet(async () => {
     throw { code: 4001 };

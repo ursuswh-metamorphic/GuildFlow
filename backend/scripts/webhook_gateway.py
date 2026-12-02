@@ -43,12 +43,19 @@ async def webhook(request: Request):
 
 
 if __name__ == "__main__":
+    import argparse
+
     import uvicorn
 
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--port", type=int, default=18080)
+    options = parser.parse_args()
+    if not 1024 <= options.port <= 65535:
+        parser.error("Use a non-privileged loopback port")
     uvicorn.run(
         app,
         host="127.0.0.1",
-        port=18080,
+        port=options.port,
         access_log=False,
         log_level="warning",
         limit_concurrency=20,

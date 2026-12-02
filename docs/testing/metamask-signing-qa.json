@@ -1,0 +1,39 @@
+{
+  "kind": "CONTROLLED_PROVIDER_REAL_API_BROWSER_TEST",
+  "scenarios": [
+    {
+      "scenario": "typed-rejected",
+      "status": "PASS",
+      "signaturePosts": 0,
+      "typedRequests": 1,
+      "personalRequests": 0,
+      "errorInsideDialog": false
+    },
+    {
+      "scenario": "wrong-chain",
+      "status": "PASS",
+      "signaturePosts": 0,
+      "typedRequests": 0,
+      "personalRequests": 0,
+      "errorInsideDialog": false
+    },
+    {
+      "scenario": "bind-rejected",
+      "status": "PASS",
+      "signaturePosts": 0,
+      "typedRequests": 0,
+      "personalRequests": 1,
+      "errorInsideDialog": true
+    },
+    {
+      "scenario": "bind-account-changed",
+      "status": "PASS",
+      "signaturePosts": 0,
+      "typedRequests": 0,
+      "personalRequests": 0,
+      "errorInsideDialog": true
+    }
+  ],
+  "actualMetaMask": false,
+  "transactionsSent": 0
+}

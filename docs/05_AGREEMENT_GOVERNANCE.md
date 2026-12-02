@@ -22,6 +22,8 @@ DRAFT → SIGNING → SUBMITTED → ACTIVE; previous active becomes SUPERSEDED; 
 Fund only currently active version; escrow pins exact version/terms for milestoneId forever. Funded milestone cannot be edited, refunded or reallocated via new agreement. Amendment may revise unfunded milestones or add new milestones (extra budget), never change obligations already funded. A milestoneId funded once across versions. No party changes, wallet rotation, arbitrary role replacement or cancellation of funded project in MVP. Scope text for funded work stays pinned too. If new terms conflict, UI rejects candidate locally and API; contract's financial enforcement remains pinned even if hostile signer submits inconsistent narrative.
 
 ## Example
+
+Wallet JSON-RPC clarification (2026-12-02): `eth_signTypedData_v4` payloads must explicitly declare `types.EIP712Domain` in this order: `name:string`, `version:string`, `chainId:uint256`, `verifyingContract:address`. Internal frozen typed-data representations may infer that standard schema; the wallet wire adapter must recompute its explicit-schema digest and require exact equality with the frozen `typedDigest`. It must not change domain values, message fields, canonical manifest bytes or the registry's verifier. No backend signature-validation relaxation or contract redeployment is implied. [MetaMask RPC format](https://docs.metamask.io/metamask-connect/evm/reference/json-rpc-api/eth_signTypedData_v4/).
 3 members sign 180 tUSD8 M1 (72/63/45) and 120 M2 (48/42/30). M1 funded. Change request adds new feature and revises only M2; all parties review and sign v2. Existing M1 funding/claim continues under v1. No majority can seize the 63 tranche.
 
 ## Implemented funded-state adapter — 2026-11-29

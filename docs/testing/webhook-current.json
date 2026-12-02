@@ -1,0 +1,13 @@
+{
+  "kind": "VERIFIED_RESTORED_WEBHOOK",
+  "origin": "https://minerals-tvs-pool-coleman.trycloudflare.com",
+  "gatewayPort": 28080,
+  "checks": {
+    "/": 200,
+    "/docs": 404,
+    "/api/v1/me": 404,
+    "invalidHMAC": 401
+  },
+  "tunnelPid": null,
+  "appHookURL": "https://minerals-tvs-pool-coleman.trycloudflare.com/api/v1/webhooks/github"
+}

@@ -27,7 +27,7 @@ services:
     ports: ["127.0.0.1:8545:8545"]
   mailpit:
     image: axllent/mailpit:v1.34.0@sha256:23a2ef85bc50853ab3093645d1d64679afd8887e89da5e48a88940c172591a4e
-    ports: ["127.0.0.1:11025:1025", "127.0.0.1:18025:8025"]
+    ports: ["127.0.0.1:11025:1025", "127.0.0.1:${GUILDFLOW_MAILPIT_HTTP_PORT:-18025}:8025"]
   migrate:
     build: {context: ., dockerfile: backend/Dockerfile}
     command: [".venv/bin/alembic", "upgrade", "head"]

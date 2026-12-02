@@ -1,5 +1,7 @@
 # Modern Guild frontend verification
 
+2026-12-02 wallet follow-up supersedes the historical pending notes below: actual MetaMask Cancel screenshot PASS, corrected EIP-712 signature independently verified in backend, wrong-network/account-switch manual owner-reported PASS. Added explicit domain schema at the wallet wire boundary with frozen-digest verification; normalized signing errors and rendered binding failures inside the modal. Four controlled browser cases passed against actual local APIs; they are separate from real extension evidence. [Results, screenshots and remaining actual transaction gates](WEBHOOK_METAMASK_HARDENING.md). Modern Guild tokens/layout/artwork preserved.
+
 Actual Aevum follow-up: authenticated Client and Resolver browser reads passed against real 44005 contracts/settled payments, with six 1440/768/390 screenshots, zero page exceptions/overflow/automated axe violations. [Public-chain UI report](aevum-browser-read.json), [receipts/conservation](AEVUM_LIVE_RESULTS.md). This is read-only browser verification; real MetaMask signing/rejection remains pending.
 
 Phase 3 supersedes the original authoring limitations: agreements, milestone revisions, revenue allocation, scope changes and parties now use guided forms with optional technical inspection. Private dispute narratives render side by side after canonical hash/scope verification. Wallet transactions include native gas-balance and simulation checks. Approved fonts, colors, artwork and layout are preserved.

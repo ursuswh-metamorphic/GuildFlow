@@ -1,0 +1,15 @@
+{
+  "kind": "ACTUAL_METAMASK_SIGNING_PREPARATION",
+  "projectId": "58177d66-2b32-49c5-b8ea-ee9515a263e5",
+  "browserWallet": "0x2b019e2d429926a0c0678f13cae8818428cce800",
+  "chainId": 44005,
+  "transactionsSent": 0,
+  "activationAuthorized": false,
+  "originalProjectUnchanged": true,
+  "candidateId": "22662290-e6c4-429b-b635-d281dafe8ab4",
+  "manifestHash": "0x5d1aba5a6f0b04a423ef577eea6bdeeb47cd8d0c6b6d857e9004e66651f2af85",
+  "typedDigest": "0x186e2554f25a96ac39658c04768a7e46cfdc8425220409228007bb19731ec89a",
+  "signDeadline": "1796373181",
+  "browserSignatureVerifiedByBackend": true,
+  "signaturesCollected": 1
+}

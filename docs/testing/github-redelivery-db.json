@@ -1,0 +1,29 @@
+{
+  "kind": "ACTUAL_REDELIVERY_DURABLE_DEDUP",
+  "checkedAt": "2026-12-02T10:11:42.460Z",
+  "attemptId": "3857323671701946368",
+  "guid": "d812a8c4-ebeb-11f1-92da-7c1320f53577",
+  "receiverURL": "https://minerals-tvs-pool-coleman.trycloudflare.com/api/v1/webhooks/github",
+  "before": {
+    "inbox": [
+      {
+        "status": "UNMATCHED",
+        "attempts": 1
+      }
+    ],
+    "evidenceRecords": 15,
+    "activeProjectGrants": 0
+  },
+  "after": {
+    "inbox": [
+      {
+        "status": "UNMATCHED",
+        "attempts": 1
+      }
+    ],
+    "evidenceRecords": 15,
+    "activeProjectGrants": 0
+  },
+  "unchanged": true,
+  "transactionsSent": 0
+}

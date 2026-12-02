@@ -1,0 +1,13 @@
+{
+  "kind": "ACTUAL_GITHUB_REDELIVERY_AND_RECEIVER_DEDUP",
+  "status": "PASS",
+  "freshRetryRequested": true,
+  "checkedAt": "2026-12-02T10:11:42.207602+00:00",
+  "attemptId": "3857323671701946368",
+  "guid": "d812a8c4-ebeb-11f1-92da-7c1320f53577",
+  "deliveredAt": "2026-12-02T10:11:46.565Z",
+  "receiverURL": "https://minerals-tvs-pool-coleman.trycloudflare.com/api/v1/webhooks/github",
+  "httpStatus": 202,
+  "receiverConfirmedDuplicate": true,
+  "claimLimit": "Actual GitHub delivery/receiver dedup only; no new source record or work-quality acceptance."
+}

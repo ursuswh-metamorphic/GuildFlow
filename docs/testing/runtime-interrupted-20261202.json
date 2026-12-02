@@ -1,0 +1,28 @@
+{
+  "kind": "POST_RESOURCE_INTERRUPTION_RUNTIME_CHECK",
+  "checkedAt": "2026-12-02T10:00:16.664Z",
+  "results": {
+    "web": {
+      "httpStatus": 200,
+      "title": "GuildFlow — independent teams"
+    },
+    "api": {
+      "httpStatus": 200,
+      "readiness": {
+        "status": "ready",
+        "checks": {
+          "database": true,
+          "worker": true,
+          "rpc": true
+        }
+      }
+    },
+    "mailpit": {
+      "httpStatus": 200
+    },
+    "webhook": {
+      "httpStatus": 530
+    }
+  },
+  "transactionsSent": 0
+}

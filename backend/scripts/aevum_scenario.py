@@ -120,15 +120,12 @@ class Person:
             )
 
     def mail_token(self):
+        mailpit = getattr(self.run, "mailpit_url", "http://127.0.0.1:18025")
         for _ in range(30):
-            messages = self.run.http.get("http://127.0.0.1:18025/api/v1/messages").json()[
-                "messages"
-            ]
+            messages = self.run.http.get(mailpit + "/api/v1/messages").json()["messages"]
             for message in messages:
                 if any(a["Address"].casefold() == self.email for a in message["To"]):
-                    detail = self.run.http.get(
-                        "http://127.0.0.1:18025/api/v1/message/" + message["ID"]
-                    ).json()
+                    detail = self.run.http.get(mailpit + "/api/v1/message/" + message["ID"]).json()
                     token = re.search(
                         r"\n\n([A-Za-z0-9_-]{43})\n\n", detail["Text"].replace("\r\n", "\n")
                     )

@@ -151,6 +151,33 @@ export function verifyAgreement(
     throw Error("The typed signing data differs from the readable agreement.");
   return expected;
 }
+export function agreementSigningPayload(
+  agreement: Schema<"AgreementView">,
+  project: Schema<"ProjectView">,
+) {
+  const verified = verifyAgreement(agreement, project);
+  // JSON-RPC wallets need the explicit domain schema. Frozen backend data and
+  // libraries may infer it, but MetaMask defaults an omitted schema to empty.
+  const payload = {
+    ...verified,
+    types: {
+      EIP712Domain: [
+        { name: "name", type: "string" },
+        { name: "version", type: "string" },
+        { name: "chainId", type: "uint256" },
+        { name: "verifyingContract", type: "address" },
+      ] as const,
+      ...verified.types,
+    },
+  };
+  const digest = hashTypedData({
+    ...payload,
+    domain: { ...payload.domain, chainId: BigInt(payload.domain.chainId) },
+  });
+  if (digest !== agreement.typedDigest)
+    throw Error("The wallet signing payload differs from the frozen commitment.");
+  return payload;
+}
 export async function sendTransaction(tx: Schema<"WalletTransaction">) {
   const from = await account(tx.chainId);
   if (from !== tx.expectedFrom)

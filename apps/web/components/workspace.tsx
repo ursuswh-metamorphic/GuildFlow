@@ -3,7 +3,8 @@ import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { api, APIError, setCSRF, units, type Schema } from "../lib/api";
 import {
   account,
-  provider,
+  agreementSigningPayload,
+  walletRequest,
   sendTransaction,
   verifyAgreement,
   verifyEvidenceIntegrity,
@@ -317,7 +318,7 @@ export default function Workspace() {
                 Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join(
                   "",
                 );
-              const signature = await provider().request({
+              const signature = await walletRequest({
                 method: "personal_sign",
                 params: [encoded, addr],
               });
@@ -751,7 +752,7 @@ export default function Workspace() {
                           className="primary"
                           onClick={() =>
                             void run(async () => {
-                              const typed = verifyAgreement(a, project!);
+                              const typed = agreementSigningPayload(a, project!);
                               const signer = await account(project!.chainId);
                               if (
                                 !identity?.wallets.some(
@@ -761,7 +762,7 @@ export default function Workspace() {
                                 )
                               )
                                 throw Error("Bind the selected wallet first.");
-                              const signature = await provider().request({
+                              const signature = await walletRequest({
                                 method: "eth_signTypedData_v4",
                                 params: [signer, JSON.stringify(typed)],
                               });
@@ -1912,6 +1913,7 @@ export default function Workspace() {
       {modal && (
         <Dialog title={modal.title} close={() => setModal(null)}>
           {modal.content}
+          <Feedback error={error} />
         </Dialog>
       )}
       {transaction && (
