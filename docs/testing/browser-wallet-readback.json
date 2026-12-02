@@ -1,0 +1,12 @@
+{
+  "kind": "BROWSER_WALLET_PUBLIC_READBACK",
+  "checkedAt": "2026-12-02T06:00:33.829Z",
+  "chainId": 44005,
+  "address": "0x2b019e2d429926a0c0678f13cae8818428cce800",
+  "snapshotBlock": "4662292",
+  "snapshotHash": "0x433c785cda8e81c1fbc8be11072fa64cb5fbbe60c352f40b8f1d6f25f4db13df",
+  "nativeUnits": "0",
+  "tokenUnits": "0",
+  "contractCode": false,
+  "transactionsSent": 0
+}

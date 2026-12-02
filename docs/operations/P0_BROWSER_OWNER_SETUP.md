@@ -19,7 +19,9 @@ The contributor identity was already mapped to numeric GitHub account 171326675.
 
 The form had a verified defect: POST returned an authorizationURL but the UI ignored it. It now navigates to that URL. Production-image browser regressions prove successful navigation and a denied request remaining on the form; these tests use fixtures, not real GitHub consent.
 
-Local blocker: localhost:3000 currently serves Excalidraw. Release that port before using this flow; closing only its browser tab may leave the server running. Do not enter GuildFlow login codes into the unrelated application. The agent will start GuildFlow's already-built web container after the port is available. API/worker/database/Mailpit are running with preserved data. Do not change the registered callback or create another App merely to work around the port conflict.
+Resolved on 2026-12-02 after explicit owner authorization: Excalidraw's 158-element canvas was exported to a private temporary .excalidraw file outside Git; its identity-checked CLI stopped only server PID 28340. GuildFlow's existing corrected web container now serves localhost:3000; actual page title is GuildFlow — independent teams. API readiness returned ready with database/worker/RPC checks true. No volume was removed and no OAuth callback or App was replaced.
+
+Owner supplied browser wallet `0x2b019e2d429926a0c0678f13cae8818428cce800`. Actual canonical-block readback at Aevum block 4662292 found 0 native units and 0 tUSD8 units, no account contract code. See testing/browser-wallet-readback.json. This is public-address verification, not proof of browser connection, key control or signing. Keep zero balances for the insufficient-balance checks first; funding needs a separate exact test plan. No funds were transferred.
 
 1. Open http://localhost:3000 once it displays GuildFlow. Keep the hostname `localhost` throughout the OAuth flow.
 2. Sign in as `aevum-contributor-1-lead-1cd15772413e@example.com`. Read the latest sign-in code locally at http://localhost:18025 and enter it only in GuildFlow.
@@ -30,3 +32,5 @@ Local blocker: localhost:3000 currently serves Excalidraw. Release that port bef
 7. Report completion without sending codes, cookies or tokens. The agent independently checks the stored grant before collecting PR #1.
 
 Already prepared through actual local API: a new unsigned prospective milestone and assigned contributor task, recorded in testing/live-github-acceptance.json. Terminal funded terms/history remain unchanged. Next automated steps after consent: authenticated PR readback, numeric mapping, private snapshot/hash verification, duplicate-import check and independent Merkle proof. Fresh anchoring still requires bounded local keystore signing; the helper does not sign or broadcast. Actual extension tests remain separate from controlled provider fixtures.
+
+The existing read-only GitHub App and PR #1 readback were refreshed successfully after restart. The previous temporary HTTPS webhook tunnel is currently unreachable; its historical successful delivery must not be described as a current redelivery PASS. Local OAuth callback works independently of that tunnel. Repair and verify webhook delivery before completing live collector acceptance.
