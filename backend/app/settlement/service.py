@@ -12,11 +12,11 @@ from app.evidence.models import EvidenceBatch
 from app.projects.access import require_wallet
 from app.projects.models import ProjectParty
 from app.protocol.hashing import canonical_bytes
-from app.settlement import chain
-from app.settlement.models import ChainEvent, TransactionIntent
+from app.settlement import broadcasts, chain
+from app.settlement.models import ChainEvent, TransactionBroadcast, TransactionIntent
 
 
-def intent_view(row):
+def intent_view(db, row):
     return {
         "id": row.id,
         "action": row.action,
@@ -24,6 +24,14 @@ def intent_view(row):
         "txHash": row.tx_hash,
         "expiresAt": row.expires_at.isoformat(),
         "transaction": row.transaction,
+        "broadcasts": [
+            {"txHash": item.tx_hash, "nonce": item.nonce, "replacesHash": item.replaces_hash}
+            for item in db.scalars(
+                select(TransactionBroadcast)
+                .where(TransactionBroadcast.intent_id == row.id)
+                .order_by(TransactionBroadcast.position)
+            )
+        ],
     }
 
 
@@ -401,17 +409,8 @@ def confirm_intent(db, project, row, tx_hash, rpc):
             row.status = "UNKNOWN"
         return row.status
     expected = row.transaction
-    if (
-        tx.get("from", "").lower() != expected["expectedFrom"]
-        or tx.get("to", "").lower() != expected["to"]
-        or tx.get("input", "").lower() != expected["data"]
-        or int(tx.get("value", "0x1"), 16) != 0
-        or tx.get("hash", "").lower() != tx_hash
-        or (tx.get("chainId") is not None and int(tx["chainId"], 16) != project.chain_id)
-    ):
-        raise conflict(
-            "Broadcast transaction must match the exact chain/from/to/calldata/value intent."
-        )
+    broadcasts.verify_transaction(project, row, tx, tx_hash)
+    broadcasts.record(db, row, tx, tx_hash)
     try:
         result = chain.receipt(rpc, project, tx_hash, expected["to"])
     except APIError as error:
@@ -493,3 +492,42 @@ def refresh_intent(db, project, row, rpc):
     if row.expires_at <= datetime.now(UTC):
         row.status = "EXPIRED"
     return row.status
+
+
+@verified_response
+def recover_replacement(db, project, row, tx_hash, rpc):
+    """Attach an already-public same-nonce speed-up, never authorize new execution."""
+    if row.tx_hash == tx_hash:
+        return confirm_intent(db, project, row, tx_hash, rpc)
+    if (
+        not row.tx_hash
+        or row.status not in {"PENDING", "UNKNOWN"}
+        or row.confirmed_block is not None
+    ):
+        raise conflict("Only an unconfirmed broadcast can have a replacement recovered.")
+    if db.get(TransactionBroadcast, (row.id, tx_hash)) is not None:
+        raise conflict("A superseded hash cannot be selected again.")
+    head = rpc.head()
+    chain.deployment(rpc, project, hex(int(head["number"], 16)))
+    old_hash = row.tx_hash
+    if rpc.rpc("eth_getTransactionReceipt", [old_hash]) is not None:
+        raise conflict("The current transaction is already mined; reconcile its receipt first.")
+    old = db.get(TransactionBroadcast, (row.id, old_hash))
+    prior_tx = rpc.rpc("eth_getTransactionByHash", [old_hash])
+    if prior_tx is not None:
+        broadcasts.verify_transaction(project, row, prior_tx, old_hash, strict_chain=True)
+        if prior_tx.get("blockNumber") is not None or prior_tx.get("blockHash") is not None:
+            raise conflict("The current transaction is already mined; reconcile its receipt first.")
+        old = broadcasts.record(db, row, prior_tx, old_hash)
+    if old is None:
+        raise conflict("The original nonce is unavailable; replacement cannot be verified.")
+    tx = rpc.rpc("eth_getTransactionByHash", [tx_hash])
+    if tx is None:
+        raise conflict("The replacement is not visible on the configured chain yet.")
+    broadcasts.verify_transaction(project, row, tx, tx_hash, strict_chain=True)
+    if broadcasts.nonce(tx) != old.nonce:
+        raise conflict("The replacement must use the original sender nonce.")
+    broadcasts.record(db, row, tx, tx_hash, replaces=old_hash)
+    row.tx_hash = tx_hash
+    # Canonical receipt/event/state checks are identical to original confirmation.
+    return confirm_intent(db, project, row, tx_hash, rpc)

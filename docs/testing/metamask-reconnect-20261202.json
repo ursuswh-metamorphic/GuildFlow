@@ -9,7 +9,8 @@
     "Wallet request rejected. No approval was granted; review before retrying."
   ],
   "connectionRejection": "OBSERVED_OWNER_REPORTED",
-  "successfulReconnect": "NOT_VERIFIED",
+  "successfulReconnect": "PASS_OWNER_REPORTED",
+  "ownerFollowup": "Đã cho phép kết nối, hiện Bind this wallet",
   "independentBrowserCapture": false,
-  "claimLimit": "Both reported attempts rejected; awaiting clarification about the second MetaMask choice. No successful reconnect is inferred."
+  "claimLimit": "Owner explicitly confirmed reconnect and the binding-review modal. Manual attestation only, without independent extension capture or another signature."
 }

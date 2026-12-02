@@ -22,6 +22,9 @@ class SMTPInbox:
         self.delivery = SMTPMailer(settings)
         self.delivered = 0
         self.subjects = {}
+        port = int(os.getenv("GUILDFLOW_MAILPIT_HTTP_PORT", "18025"))
+        assert 1 <= port <= 65535
+        self.origin = f"http://127.0.0.1:{port}"
 
     def send(self, recipient, subject, body):
         self.delivery.send(recipient, subject, body)
@@ -30,14 +33,14 @@ class SMTPInbox:
 
     def token(self, email):
         for _ in range(20):
-            response = httpx.get("http://127.0.0.1:18025/api/v1/messages", timeout=5)
+            response = httpx.get(self.origin + "/api/v1/messages", timeout=5)
             response.raise_for_status()
             for message in response.json()["messages"]:
                 if message["Subject"] == self.subjects[email] and any(
                     address["Address"].casefold() == email for address in message["To"]
                 ):
                     detail = httpx.get(
-                        "http://127.0.0.1:18025/api/v1/message/" + message["ID"], timeout=5
+                        self.origin + "/api/v1/message/" + message["ID"], timeout=5
                     ).json()
                     code = re.search(
                         r"\n\n([A-Za-z0-9_-]{43})\n\n", detail["Text"].replace("\r\n", "\n")

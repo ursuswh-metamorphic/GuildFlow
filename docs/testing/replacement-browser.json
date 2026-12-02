@@ -1,0 +1,34 @@
+{
+  "kind": "CONTROLLED_INTENT_RECEIPT_BROWSER_TEST_REAL_LOCAL_AUTH_PROJECT",
+  "status": "PASS",
+  "checks": [
+    {
+      "width": 1440,
+      "axeViolations": 0,
+      "horizontalOverflow": false,
+      "screenshot": "docs/design/production/replacement-1440.png"
+    },
+    {
+      "width": 768,
+      "axeViolations": 0,
+      "horizontalOverflow": false,
+      "screenshot": "docs/design/production/replacement-768.png"
+    },
+    {
+      "width": 390,
+      "axeViolations": 0,
+      "horizontalOverflow": false,
+      "screenshot": "docs/design/production/replacement-390.png"
+    }
+  ],
+  "pageErrors": [],
+  "walletCalls": 0,
+  "interceptedReceiptPosts": 3,
+  "suppliedReplacementHashPreferred": true,
+  "pendingToConfirmed": true,
+  "historyVisible": true,
+  "nonceRejectionVisible": true,
+  "escapeClosesDialog": true,
+  "actualMetaMaskReplacement": false,
+  "publicTransactionsSent": 0
+}

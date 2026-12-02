@@ -4,6 +4,8 @@ Use Chrome and the newly created dedicated test wallet. Existing six encrypted k
 
 Current checkpoint: Chrome profile **ursuswh**, wallet **0x2b019e2d429926a0c0678f13cae8818428cce800** is already bound and its real EIP-712 signature is backend-verified. Cancel has an owner screenshot; wrong-network/account-switch are manual owner-reported PASS. Do not repeat completed binding/signing or activate/fund the signing-only project. Original payment history is preserved. [Actual scope and remaining cases](../testing/WEBHOOK_METAMASK_HARDENING.md).
 
+Owner subsequently confirmed disconnect/reconnect reached **Bind this wallet**: manual owner-reported PASS, no independent extension capture. Close that modal; no new signature or binding is required. Local replacement recovery is now implemented and tested with explicit RPC/receipt fixtures, not an actual MetaMask speed-up. [Exact current evidence and limits](../testing/TRANSACTION_REPLACEMENT_RESULTS.md).
+
 GuildFlow remains http://localhost:3000. **Mailpit is now http://localhost:28025** after Windows reserved the old port. Read codes only locally. The isolated webhook's current URL is in [webhook-current.json](../testing/webhook-current.json); OAuth callback is unchanged.
 
 ## Copy the public wallet address

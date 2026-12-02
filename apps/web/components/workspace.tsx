@@ -58,6 +58,7 @@ type Transaction = {
   agreementId?: string;
   hash?: string;
   status?: string;
+  replacementOf?: string;
 };
 export default function Workspace() {
   const [identity, setIdentity] = useState<S<"IdentityView"> | null>(null),
@@ -268,11 +269,19 @@ export default function Workspace() {
     if (!t.hash) return;
     if (t.intent) {
       const v = await api<S<"IntentView">>(
-        "/tx-intents/" + t.intent.id + "/broadcast",
+        "/tx-intents/" +
+          t.intent.id +
+          (t.replacementOf ? "/replacement" : "/broadcast"),
         "POST",
         { txHash: t.hash },
       );
-      setTransaction({ ...t, intent: v, status: v.status });
+      setTransaction({
+        ...t,
+        intent: v,
+        hash: v.txHash || t.hash,
+        status: v.status,
+        replacementOf: undefined,
+      });
       if (v.status === "CONFIRMED") setVersion((v) => v + 1);
     } else {
       const v = await api<S<"ConfirmationView">>(
@@ -1304,20 +1313,35 @@ export default function Workspace() {
                   const intent = await api<S<"IntentView">>(
                     "/tx-intents/" + text(d, "intent"),
                   );
+                  const supplied = text(d, "hash").trim().toLowerCase();
+                  if (supplied && !/^0x[0-9a-f]{64}$/.test(supplied))
+                    throw Error("Enter the full transaction hash from your wallet.");
+                  const replacementOf =
+                    supplied && intent.txHash && supplied !== intent.txHash
+                      ? intent.txHash
+                      : undefined;
+                  if (replacementOf && !["PENDING", "UNKNOWN"].includes(intent.status))
+                    throw Error("Only a pending or unknown transaction can have a replacement recovered.");
                   setTransaction({
                     tx: intent.transaction,
                     intent,
-                    hash: intent.txHash || text(d, "hash") || undefined,
+                    hash: supplied || intent.txHash || undefined,
                     status: intent.status,
+                    replacementOf,
                   });
                 }}
               >
                 <Field name="intent" label="Intent ID" />
                 <Field
                   name="hash"
-                  label="Transaction hash from your wallet (if not recorded)"
+                  label="Transaction hash from your wallet (optional, including a speed-up)"
                   required={false}
                 />
+                <p>
+                  A speed-up must keep the same sender, nonce and transaction
+                  details. Recovery only checks an existing transaction; it does
+                  not send one.
+                </p>
               </Form>
             </Panel>
           )}
@@ -1970,6 +1994,12 @@ export default function Workspace() {
           </Detail>
           {transaction.hash ? (
             <>
+              {transaction.replacementOf && (
+                <p role="status">
+                  Verify this replacement of <code>{transaction.replacementOf}</code>.
+                  The original request and transaction history stay fixed.
+                </p>
+              )}
               <code>{transaction.hash}</code>
               <p role="status">
                 {transaction.status ||
@@ -1980,8 +2010,22 @@ export default function Workspace() {
                 disabled={busy}
                 onClick={() => void run(() => confirmTx(transaction))}
               >
-                Check canonical receipt
+                {transaction.replacementOf
+                  ? "Verify replacement receipt"
+                  : "Check canonical receipt"}
               </button>
+              {!!transaction.intent?.broadcasts?.length && (
+                <Detail title="Transaction history">
+                  {transaction.intent.broadcasts.map((item) => (
+                    <p key={item.txHash}>
+                      <code>{item.txHash}</code> · nonce {item.nonce}
+                      {item.replacesHash && (
+                        <> · replaces <code>{item.replacesHash}</code></>
+                      )}
+                    </p>
+                  ))}
+                </Detail>
+              )}
             </>
           ) : (
             <button

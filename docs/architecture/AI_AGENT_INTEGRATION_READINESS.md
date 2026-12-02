@@ -10,6 +10,8 @@ All project reads must retain `project_access`; guild membership does not grant 
 
 Existing services: app.projects.access handles ACL; app.agreements.manifest computes JCS/terms/EIP-712; agreements.safety and funded adapters preserve signed obligations; work_items handles immutable draft revisions/advisory votes; evidence.service records/merklizes encrypted snapshots; integrations.collector performs source readback; settlement.service prepares immutable intents; settlement.chain and agreements.chain verify receipts/code/state; reconciliation.service maintains canonical projections/checkpoints.
 
+P0 recovery adds settlement.broadcasts append-only hash/nonce observations and an explicit replacement readback route. It checks an already-public, same-sender/nonce/payload transaction; it grants no signing, fee or replacement authority. Original actor, fixed-party binding, CSRF, idempotency and canonical checks remain mandatory. A future Agent must not invent a hash or use recovery to retry with another nonce/payload. See ADR 0006.
+
 Contract authority is unchanged: AgreementRegistry.activate requires all fixed-party signatures. EvidenceRegistry.anchor is scoped to contributor/project/milestone and does not release funds. MilestoneEscrow fund/submit/accept/openDispute/resolve retain their actors, bounded recipients and deadlines. `claim` and `applyTimeout` are permissionless on-chain but send only to fixed recipients under signed state/timers. Their API preparation remains authenticated/project-scoped. A future executor may prepare or relay these exact transitions only after deterministic policy and separate explicit authorization; permissionless does not mean unrestricted wallet access.
 
 ## Action protocol proposed for tomorrow, not implemented
@@ -88,6 +90,7 @@ Exact request/response schema names below come from committed OpenAPI. Nested de
 | PATCH `/api/v1/tasks/{task_id}` | TaskUpdate | TaskView |
 | GET `/api/v1/tx-intents/{intent_id}` | none | IntentView |
 | POST `/api/v1/tx-intents/{intent_id}/broadcast` | ConfirmationRequest | IntentView |
+| POST `/api/v1/tx-intents/{intent_id}/replacement` | ConfirmationRequest | IntentView |
 | POST `/api/v1/wallets/challenge` | WalletChallengeRequest | WalletChallengeView |
 | POST `/api/v1/wallets/verify` | WalletVerify | WalletView |
 | DELETE `/api/v1/wallets/{wallet_id}` | none | MessageResponse |

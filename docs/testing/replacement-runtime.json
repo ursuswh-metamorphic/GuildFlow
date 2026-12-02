@@ -1,0 +1,18 @@
+{
+  "before": {
+    "migration": "0007",
+    "agreements": 9,
+    "evidence": 15,
+    "intents": 74,
+    "events": 87
+  },
+  "after": {
+    "migration": "0008",
+    "agreements": 9,
+    "evidence": 15,
+    "intents": 74,
+    "events": 87
+  },
+  "existingHistoryCountsPreserved": true,
+  "checkedAt": "2026-12-02T11:11:17.574Z"
+}

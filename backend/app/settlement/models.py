@@ -1,7 +1,19 @@
 from datetime import datetime
 from uuid import UUID, uuid4
 
-from sqlalchemy import DateTime, ForeignKey, Index, String, Text, UniqueConstraint, func, text
+from sqlalchemy import (
+    CheckConstraint,
+    DateTime,
+    ForeignKey,
+    ForeignKeyConstraint,
+    Index,
+    Integer,
+    String,
+    Text,
+    UniqueConstraint,
+    func,
+    text,
+)
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -25,6 +37,36 @@ class TransactionIntent(Base):
     confirmed_block_hash: Mapped[str | None] = mapped_column(String(66))
     expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
+class TransactionBroadcast(Base):
+    """Public hash/nonce observations only; immutable, never raw signed bytes."""
+
+    __tablename__ = "tx_broadcasts"
+    __table_args__ = (
+        UniqueConstraint("intent_id", "position"),
+        ForeignKeyConstraint(
+            ["intent_id", "replaces_hash"], ["tx_broadcasts.intent_id", "tx_broadcasts.tx_hash"]
+        ),
+        CheckConstraint(
+            "nonce ~ '^(0|[1-9][0-9]{0,19})$' AND nonce::numeric < 18446744073709551616",
+            name="ck_broadcast_nonce",
+        ),
+        CheckConstraint("tx_hash ~ '^0x[0-9a-f]{64}$'", name="ck_broadcast_hash"),
+        CheckConstraint(
+            "position BETWEEN 1 AND 64 AND (position=1)=(replaces_hash IS NULL) "
+            "AND (replaces_hash IS NULL OR replaces_hash<>tx_hash)",
+            name="ck_broadcast_link",
+        ),
+    )
+    intent_id: Mapped[UUID] = mapped_column(ForeignKey("tx_intents.id"), primary_key=True)
+    tx_hash: Mapped[str] = mapped_column(String(66), primary_key=True)
+    nonce: Mapped[str] = mapped_column(String(20))
+    position: Mapped[int] = mapped_column(Integer)
+    replaces_hash: Mapped[str | None] = mapped_column(String(66))
+    observed_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now()
+    )
 
 
 class ChainEvent(Base):

@@ -53,6 +53,12 @@ class WalletTransaction(Input):
     summary: dict[str, str]
 
 
+class BroadcastView(Input):
+    txHash: Bytes32
+    nonce: UInt
+    replacesHash: Bytes32 | None
+
+
 class IntentView(Input):
     id: UUID
     action: Action
@@ -60,6 +66,7 @@ class IntentView(Input):
     txHash: Bytes32 | None
     expiresAt: str
     transaction: WalletTransaction
+    broadcasts: list[BroadcastView] = Field(default_factory=list)
 
 
 class TrancheView(Input):

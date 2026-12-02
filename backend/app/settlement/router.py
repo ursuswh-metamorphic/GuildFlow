@@ -49,9 +49,10 @@ def prepare(
 ):
     project = project_access(db, project_id, identity, lock=True)
     return service.intent_view(
+        db,
         service.create_intent(
             db, project, payload, identity, request.app.state.registry, idempotency_key
-        )
+        ),
     )
 
 
@@ -79,7 +80,7 @@ def broadcast(
             403, "INTENT_ACTOR_REQUIRED", "Only the intent actor submits its transaction hash."
         )
     status = service.confirm_intent(db, project, row, payload.txHash, request.app.state.registry)
-    value = service.intent_view(row)
+    value = service.intent_view(db, row)
     if status == "UNKNOWN":
         value["status"] = "UNKNOWN"
     return value
@@ -94,7 +95,25 @@ def get_intent(
 ):
     row, project = accessible_intent(db, intent_id, identity, True)
     service.refresh_intent(db, project, row, request.app.state.registry)
-    return service.intent_view(row)
+    return service.intent_view(db, row)
+
+
+@router.post("/tx-intents/{intent_id}/replacement", response_model=IntentView)
+def replacement(
+    intent_id: UUID,
+    payload: ConfirmationRequest,
+    request: Request,
+    identity: Actor = Depends(mutation),
+    db: Session = Depends(database),
+):
+    row, project = accessible_intent(db, intent_id, identity, True)
+    if row.actor_id != identity.user.id:
+        raise APIError(
+            403, "INTENT_ACTOR_REQUIRED", "Only the intent actor recovers its replacement."
+        )
+    service.actor_party(db, project, identity)
+    service.recover_replacement(db, project, row, payload.txHash, request.app.state.registry)
+    return service.intent_view(db, row)
 
 
 def document(db, project, payload, identity, rpc, kind):

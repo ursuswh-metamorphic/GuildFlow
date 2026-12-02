@@ -910,6 +910,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/tx-intents/{intent_id}/replacement": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Replacement */
+        post: operations["replacement_api_v1_tx_intents__intent_id__replacement_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/wallets/challenge": {
         parameters: {
             query?: never;
@@ -1206,6 +1223,15 @@ export interface components {
              * Format: uuid
              */
             taskId: string;
+        };
+        /** BroadcastView */
+        BroadcastView: {
+            /** Nonce */
+            nonce: string;
+            /** Replaceshash */
+            replacesHash: string | null;
+            /** Txhash */
+            txHash: string;
         };
         /** ConfirmationRequest */
         ConfirmationRequest: {
@@ -1532,6 +1558,8 @@ export interface components {
              * @enum {string}
              */
             action: "APPROVE_TOKEN" | "FUND" | "ANCHOR" | "SUBMIT" | "ACCEPT" | "DISPUTE" | "RESOLVE" | "CLAIM" | "TIMEOUT";
+            /** Broadcasts */
+            broadcasts?: components["schemas"]["BroadcastView"][];
             /** Expiresat */
             expiresAt: string;
             /**
@@ -8245,6 +8273,113 @@ export interface operations {
         };
     };
     broadcast_api_v1_tx_intents__intent_id__broadcast_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                intent_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConfirmationRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IntentView"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Request Entity Too Large */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    replacement_api_v1_tx_intents__intent_id__replacement_post: {
         parameters: {
             query?: never;
             header?: never;

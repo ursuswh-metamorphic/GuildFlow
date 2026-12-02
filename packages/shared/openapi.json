@@ -552,6 +552,40 @@
         "title": "Body_upload_api_v1_projects__project_id__evidence_upload_post",
         "type": "object"
       },
+      "BroadcastView": {
+        "additionalProperties": false,
+        "properties": {
+          "nonce": {
+            "pattern": "^(0|[1-9][0-9]{0,77})$",
+            "title": "Nonce",
+            "type": "string"
+          },
+          "replacesHash": {
+            "anyOf": [
+              {
+                "pattern": "^0x[0-9a-f]{64}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Replaceshash"
+          },
+          "txHash": {
+            "pattern": "^0x[0-9a-f]{64}$",
+            "title": "Txhash",
+            "type": "string"
+          }
+        },
+        "required": [
+          "txHash",
+          "nonce",
+          "replacesHash"
+        ],
+        "title": "BroadcastView",
+        "type": "object"
+      },
       "ConfirmationRequest": {
         "additionalProperties": false,
         "properties": {
@@ -1454,6 +1488,13 @@
             ],
             "title": "Action",
             "type": "string"
+          },
+          "broadcasts": {
+            "items": {
+              "$ref": "#/components/schemas/BroadcastView"
+            },
+            "title": "Broadcasts",
+            "type": "array"
           },
           "expiresAt": {
             "title": "Expiresat",
@@ -11143,6 +11184,139 @@
           }
         },
         "summary": "Broadcast",
+        "tags": [
+          "protected settlement"
+        ]
+      }
+    },
+    "/api/v1/tx-intents/{intent_id}/replacement": {
+      "post": {
+        "operationId": "replacement_api_v1_tx_intents__intent_id__replacement_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "intent_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Intent Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConfirmationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IntentView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "Replacement",
         "tags": [
           "protected settlement"
         ]

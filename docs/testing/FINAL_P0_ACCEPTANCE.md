@@ -6,6 +6,8 @@ Latest 2026-12-02 update supersedes that earlier checkpoint: one actual public G
 
 ## Executed suites
 
+Latest replacement slice: **224 Python**, **69 Node**, **50 Solidity** passed; migration 0008 preserved existing history counts. Explicit same-nonce replacement API/history and the supplied-hash recovery fix have PostgreSQL/RPC-adversarial and three-width browser fixture evidence. Real disconnect/reconnect is manual owner-reported PASS. [Current exact commands, failures and limits](TRANSACTION_REPLACEMENT_RESULTS.md). Actual extension replacement/payment acceptance remains separate.
+
 Commands ran in the pinned NTFS development copy, with source from G:/GuildFlow. Independent suite counts must not be added to historical runs.
 
 Later verification: [successful complete CI on b55cb9a](webhook-wallet-ci.json) includes real PostgreSQL/SMTP/Anvil Python integration plus contract/Node/generated/type/build/audit/design gates. [Fresh remote clone](FRESH_CLONE_RESULTS.md) separately passed locked installation, 50 Solidity/69 Node/9 targeted Python, generated consistency and production build. The table below retains the historical checkpoint's exact counts; it is not the latest aggregate. Current four controlled browser cases and 1440/768/390 wallet-error screenshots passed zero axe/page-error/overflow checks.
@@ -45,7 +47,7 @@ Test identifiers refer to docs/11_TEST_SCENARIOS.md. Solidity names are in contr
 | TC16 | PARTIAL: untrusted source remains inert evidence, no execution authority | Local evidence/export validation; AI suggestion/prompt-injection execution tests cannot pass because no AI exists |
 | TC17 | PASS local simulated RPC/reorg adversarial integration and actual Aevum CURRENT readback | test_reconciliation.py, test_chain_verification.py; no claim of causing an actual public-chain reorg |
 | TC18 | PASS local: size limits, hostile PR content and fixed-source readback; live Next proxy oversized body returns 413 | test_github_evidence.py, http-body.test.mjs; public webhook invalid signature returns 401 |
-| TC19 | PARTIAL: actual MetaMask bind and EIP-712 signature backend-verified; Cancel screenshot PASS; wrong-network/account-switch owner-reported PASS | [Signing and real screenshots](WEBHOOK_METAMASK_HARDENING.md), [manual account switch](metamask-account-switch-20261202.json). Actual extension transaction/balance/replacement/recovery remains open; local provider fixtures remain separate |
+| TC19 | PARTIAL: actual MetaMask bind/EIP-712 backend-verified; Cancel screenshot PASS; network/account switch and disconnect/reconnect owner-reported PASS. Replacement API/history and browser recovery fixtures PASS | [Signing evidence](WEBHOOK_METAMASK_HARDENING.md), [replacement/reconnect scope](TRANSACTION_REPLACEMENT_RESULTS.md). Actual extension transaction/balance/replacement acceptance remains open; no public replacement receipt claimed |
 | TC20 | PASS local: idempotency/races/revision conflicts and operator receipt-before-resume checks | PostgreSQL work-item/auth/settlement tests; test_aevum_operator.py; failure modes local, not induced public double spend |
 | TC21 | PARTIAL: 24 current responsive screenshots and six actual-chain role views, zero automated axe violations | [Visual review](../design/production/FINAL_VISUAL_QA.md); extension/manual assistive technology and complete populated live GitHub flow pending |
 

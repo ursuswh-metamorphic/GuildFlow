@@ -1,5 +1,7 @@
 # Webhook and MetaMask hardening — 2026-12-02
 
+Later continuation supersedes the pending reconnect/replacement notes at this historical checkpoint: owner confirmed reconnect reached Bind this wallet (manual owner-reported PASS); explicit nonce-bound replacement readback/history and browser recovery are now implemented. Full local 224 Python/69 Node/50 Solidity, additive migration/history preservation and responsive recovery fixtures passed. Actual post-rollout GitHub retry also deduped. [Current scope and remaining real-extension limits](TRANSACTION_REPLACEMENT_RESULTS.md). No actual public replacement transaction is claimed.
+
 ## Actual GitHub redelivery and dedup: PASS
 
 `python -m scripts.verify_github_redelivery --receiver https://minerals-tvs-pool-coleman.trycloudflare.com/api/v1/webhooks/github --redeliver` requested a fresh attempt, excluded existing attempt IDs, checked the same source GUID/repository/event and the configured exact receiver, then required the receiver's duplicate acknowledgement. [Latest actual result](github-redelivery-verified.json): attempt **3857323671701946368**, delivery GUID d812a8c4-ebeb-11f1-92da-7c1320f53577, GitHub delivered_at 2026-12-02T10:11:46.565Z, HTTP 202, response **Duplicate delivery already persisted.** GitHub and local checkedAt timestamps are separate clocks. Earlier successful attempt 3857310352672817152 at 08:28:24.397Z used the birds-blacks hostname, before the runtime interruption below.
