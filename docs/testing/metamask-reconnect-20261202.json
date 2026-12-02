@@ -1,0 +1,15 @@
+{
+  "kind": "MANUAL_OWNER_REPORTED_METAMASK_TEST",
+  "date": "2026-12-02",
+  "scenario": "Disconnect localhost, reject first connection request, then reconnect the existing bound wallet without signing",
+  "wallet": "0x2b019e2d429926a0c0678f13cae8818428cce800",
+  "chainId": 44005,
+  "ownerReportedMessages": [
+    "Wallet request rejected. No approval was granted; review before retrying.",
+    "Wallet request rejected. No approval was granted; review before retrying."
+  ],
+  "connectionRejection": "OBSERVED_OWNER_REPORTED",
+  "successfulReconnect": "NOT_VERIFIED",
+  "independentBrowserCapture": false,
+  "claimLimit": "Both reported attempts rejected; awaiting clarification about the second MetaMask choice. No successful reconnect is inferred."
+}
