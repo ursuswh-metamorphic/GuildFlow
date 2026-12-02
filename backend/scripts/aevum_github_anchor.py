@@ -26,6 +26,32 @@ REGISTRY = "0xd8785373b0176ba990e19f8b4e0e3d29e5b9a5a8"
 FEE_CAP = 1_000_000_000_000_000  # 0.001 tQDAY, no token transfer.
 
 
+def validate_vault():
+    # Only this non-secret ACL/help check is captured. The parent process keeps
+    # its own console for getpass; the child must never open an interactive host.
+    result = subprocess.run(
+        [
+            "powershell.exe",
+            "-NoProfile",
+            "-NonInteractive",
+            "-File",
+            str(ROOT / "scripts/new-aevum-wallets.ps1"),
+            "-ValidateOnly",
+        ],
+        stdin=subprocess.DEVNULL,
+        capture_output=True,
+        text=True,
+        timeout=60,
+        check=False,
+    )
+    require(result.returncode == 0, "KEYSTORE_ACL_VALIDATOR_FAILED")
+    require(
+        "Verified NTFS, protected ACL, current user and SYSTEM only." in result.stdout
+        and "Native Foundry argument forwarding verified without unlocking a key." in result.stdout,
+        "KEYSTORE_VALIDATION_INCOMPLETE",
+    )
+
+
 def request_for(checkpoint, live, deployment):
     require(checkpoint.get("sourceVerified") is True, "SOURCE_VERIFICATION_REQUIRED")
     require(checkpoint.get("snapshotHashVerified") is True, "SNAPSHOT_VERIFICATION_REQUIRED")
@@ -126,15 +152,11 @@ def main():
     if not options.broadcast_authorized_testnet:
         print(json.dumps(preflight))
         return
-    subprocess.run(
-        [
-            "powershell.exe",
-            "-NoProfile",
-            "-File",
-            str(ROOT / "scripts/new-aevum-wallets.ps1"),
-            "-ValidateOnly",
-        ],
-        check=True,
+    print("Checking existing encrypted-keystore ACLs (non-interactive child).", flush=True)
+    validate_vault()
+    print(
+        "ACL/Foundry validation returned. Opening hidden password prompt in this console.",
+        flush=True,
     )
     run.addresses = {ROLE: tx["from"]}
     vault = Path(os.environ["LOCALAPPDATA"]) / "GuildFlow/keystores/aevum" / ROLE

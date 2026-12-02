@@ -8,5 +8,6 @@ Write-Host 'Enter the existing encryption password only at the hidden local prom
 Push-Location (Join-Path $repoRoot 'backend')
 try {
   & $python -u -m scripts.aevum_github_anchor --dependencies $dependencyRoot --broadcast-authorized-testnet
+  Write-Host ('Anchor operator exit code: ' + $LASTEXITCODE)
   if ($LASTEXITCODE -ne 0) { throw 'Stopped safely. Preserve the public journal for resume.' }
 } finally { Pop-Location }

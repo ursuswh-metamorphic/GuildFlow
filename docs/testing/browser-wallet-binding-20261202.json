@@ -1,0 +1,14 @@
+{
+  "kind": "OWNER_METAMASK_SIGNATURE_BACKEND_VERIFICATION",
+  "browser": "Chrome",
+  "profile": "ursuswh (owner identified)",
+  "address": "0x2b019e2d429926a0c0678f13cae8818428cce800",
+  "chainId": 44005,
+  "verifiedAtUTC": "2026-12-02T07:53:49.601223+00:00",
+  "activeBindingVerifiedInDatabase": true,
+  "challengeUsedVerifiedInDatabase": true,
+  "ownerReportedMetaMaskSigning": true,
+  "signatureRejectionUIVerified": false,
+  "transactionsSentByThisCheck": 0,
+  "limitation": "Actual backend binding and consumed nonce verified after owner signing. Owner screenshots identified wallet/domain/chain. No signature or credential captured; not complete browser transaction/network-switch acceptance."
+}

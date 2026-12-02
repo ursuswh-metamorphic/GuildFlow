@@ -1,9 +1,11 @@
 import copy
 import json
+import subprocess
+from types import SimpleNamespace
 
 import pytest
 
-from scripts.aevum_github_anchor import ROOT, request_for
+from scripts.aevum_github_anchor import ROOT, request_for, validate_vault
 
 
 def inputs():
@@ -52,3 +54,29 @@ def test_foreign_deployment_rejected(field, value):
     deployment[field] = value
     with pytest.raises(RuntimeError):
         request_for(checkpoint, live, deployment)
+
+
+def test_acl_child_is_noninteractive_and_cannot_read_parent_password(monkeypatch):
+    def child(args, **kwargs):
+        assert "-NonInteractive" in args and "-ValidateOnly" in args
+        assert kwargs["stdin"] == subprocess.DEVNULL
+        assert kwargs["capture_output"] is True
+        assert kwargs["timeout"] == 60
+        return SimpleNamespace(
+            returncode=0,
+            stdout="Verified NTFS, protected ACL, current user and SYSTEM only.\n"
+            "Native Foundry argument forwarding verified without unlocking a key.",
+        )
+
+    monkeypatch.setattr("scripts.aevum_github_anchor.subprocess.run", child)
+    validate_vault()
+
+
+@pytest.mark.parametrize("code,output", [(1, ""), (0, "partial output")])
+def test_acl_failure_or_incomplete_output_stops_before_unlock(monkeypatch, code, output):
+    monkeypatch.setattr(
+        "scripts.aevum_github_anchor.subprocess.run",
+        lambda *args, **kwargs: SimpleNamespace(returncode=code, stdout=output),
+    )
+    with pytest.raises(RuntimeError, match="KEYSTORE_"):
+        validate_vault()

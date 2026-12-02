@@ -21,4 +21,6 @@ Owner authorization for testnet testing persists; hidden password entry remains 
 
 ## Remaining live gates
 
+Console follow-up: owner first run stopped after ACL/Foundry output and never reached hidden input; no anchor journal or Python signer process was found. Changed only the validation child to -NonInteractive/DEVNULL stdin/captured non-secret output, leaving parent getpass uncaptured. Added progress and exit-code diagnostics. Real validation returned without unlocking; 27 scoped/adversarial tests passed. Exact prior process termination cause remains unproven. Browser wallet binding is now independently verified in DB; anchor broadcast/receipt is still pending.
+
 New webhook tunnel isolation passed; requested redelivery still lacks a verified new receiver receipt. Import deduplication PASS is distinct from webhook redelivery/deduplication acceptance. Project disconnection/revocation remains pending until the anchor/proof demonstration is preserved; reauthorization needs owner OAuth and must not be silently bypassed. Actual MetaMask screenshot confirms expected address/domain/chain and a pending bind-signature request; it does not establish successful binding or complete TC19. Owner handles reject/confirm prompts in Chrome profile ursuswh. No private keys/seed phrases enter browser automation or chat.
