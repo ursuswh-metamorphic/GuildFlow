@@ -1,6 +1,6 @@
 # Final P0 acceptance checkpoint — 2026-11-29
 
-Baseline 3a5255939c111f08d666ce0ddafc1c0cad09f653 plus the changes in this review branch. **Overall P0 remains PARTIAL.** PASS below means the stated executed scope, not live acceptance of every integration. No AI implementation or additional public-chain broadcast occurred in this checkpoint.
+Baseline 3a5255939c111f08d666ce0ddafc1c0cad09f653 plus the changes in this review branch. **Overall P0 remains PARTIAL.** PASS below means the stated executed scope, not live acceptance of every integration. No AI implementation or additional public-chain broadcast occurred in this checkpoint. Update 2026-12-02: actual contributor OAuth/repository grant, SOURCE_VERIFIED PR ingestion, snapshot/canonical hashes, duplicate import and independent Merkle proof passed; [live details](GITHUB_LIVE_RESULTS.md). Fresh anchoring, new webhook delivery/revocation and real wallet-signing acceptance remain pending.
 
 ## Executed suites
 

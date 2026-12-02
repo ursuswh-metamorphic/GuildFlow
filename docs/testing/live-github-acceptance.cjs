@@ -7,11 +7,13 @@ const stage = process.env.GUILDFLOW_BUILD;
 assert(stage, "Set GUILDFLOW_BUILD to the locked NTFS development copy");
 const { request } = require(path.join(stage, "node_modules/playwright"));
 const { keccak256, stringToHex } = require(path.join(stage, "node_modules/viem"));
-const canonicalize = require(path.join(stage, "node_modules/canonicalize"));
+const canonicalizeModule = require(path.join(stage, "node_modules/canonicalize"));
+const canonicalize = canonicalizeModule.default ?? canonicalizeModule;
 const run = JSON.parse(fs.readFileSync("docs/testing/aevum-live.json", "utf8"));
 const output = "docs/testing/live-github-acceptance.json";
 const mode = process.argv[2];
 assert(["prepare", "collect"].includes(mode), "Choose prepare or collect");
+let phase = "local authentication";
 
 (async () => {
   const context = await request.newContext({ baseURL: "http://localhost:8000", timeout: 90000 });
@@ -36,6 +38,7 @@ assert(["prepare", "collect"].includes(mode), "Choose prepare or collect");
       const response = await context.fetch("/api/v1" + endpoint, {
         method, data, headers: { ...origin, "X-CSRF-Token": session.csrfToken },
       });
+      if (!response.ok()) console.error(`HTTP_${response.status()} ${method} ${endpoint}`);
       assert(response.ok(), `${method} ${endpoint}: HTTP ${response.status()}`);
       return response.json();
     }
@@ -72,22 +75,32 @@ assert(["prepare", "collect"].includes(mode), "Choose prepare or collect");
       report.prospectiveDraftOnly = true;
     } else {
       assert(report.taskId, "Run prepare first");
+      phase = "repository grant lookup";
       const integrations = (await api("GET", base + "/integrations/github")).items;
       const integration = integrations.find(row => row.active && row.repositoryId === report.repositoryId && row.installationId === report.installationId);
       assert(integration, "OWNER_PROJECT_REPOSITORY_OAUTH_REQUIRED");
       const input = { integrationId: integration.id, pullNumber: 1, taskId: report.taskId,
         summary: "Actual authenticated synthetic PR readback; source authenticity is separate from quality and acceptance." };
+      phase = "actual PR collection";
       const evidence = await api("POST", base + "/evidence/import", input);
+      phase = "numeric source identity and canonical record verification";
       assert.equal(evidence.record.verificationLevel, "SOURCE_VERIFIED");
+      phase = "numeric author verification";
       assert.equal(evidence.record.sourceActorId, "171326675");
+      phase = "numeric repository verification";
       assert.equal(evidence.source.repositoryId, String(report.repositoryId));
+      phase = "canonical bytes verification";
       assert.equal(evidence.canonicalRecord, canonicalize(evidence.record));
+      phase = "canonical hash verification";
       assert.equal(evidence.recordHash, keccak256(stringToHex(evidence.canonicalRecord)));
+      phase = "private snapshot hash verification";
       const snapshot = await context.get("/api/v1/evidence/" + evidence.id + "/snapshot");
       assert(snapshot.ok());
       assert.equal(keccak256(await snapshot.body()), evidence.contentHash);
+      phase = "duplicate import verification";
       const duplicate = await api("POST", base + "/evidence/import", input);
       assert.equal(duplicate.id, evidence.id);
+      phase = "batch construction and independent Merkle verification";
       const batch = await api("POST", base + "/evidence/batches", { recordIds: [evidence.id] });
       const { verifyIntegrity } = await import(pathToFileURL(path.join(stage, "scripts/verify-evidence.mjs")).href);
       assert(verifyIntegrity(batch).integrityValid);
@@ -98,6 +111,8 @@ assert(["prepare", "collect"].includes(mode), "Choose prepare or collect");
       report.independentMerkleProofVerified = true;
       report.importDeduplicated = true;
       report.sourceVerified = true;
+      report.numericGitHubAuthorId = Number(evidence.record.sourceActorId);
+      report.contributorOAuthMappingVerified = true;
       report.anchorConfirmed = batch.status === "CONFIRMED";
       report.integrationId = integration.id;
       // Canonical source prose/raw snapshot remain private; only public commitment metadata saved.
@@ -111,6 +126,6 @@ assert(["prepare", "collect"].includes(mode), "Choose prepare or collect");
   }
 })().catch(() => {
   // Playwright timeout messages contain request headers; never print the exception.
-  console.error("LIVE_GITHUB_CHECK_STOPPED: inspect sanitized HTTP status and public grant state; no broadcast occurred.");
+  console.error("LIVE_GITHUB_CHECK_STOPPED at " + phase + "; exception headers suppressed; no broadcast occurred.");
   process.exitCode = 1;
 });

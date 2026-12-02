@@ -9,5 +9,16 @@
   "milestoneId": "0xbffb3c5550abad21b2e3f17c419736f432cae7b2129f6bdec2aa259742ee51ab",
   "taskId": "6e979c4f-7704-4d21-bc66-a179a3dd33f6",
   "prospectiveDraftOnly": true,
-  "checkedAt": "2026-12-02T06:01:17.146Z"
+  "checkedAt": "2026-12-02T07:45:32.954Z",
+  "evidenceId": "0x696df6a6bc2f7ff80c47b04ddf35444ff3ae0406bdbd6ed7b30e9d6590a2ac9e",
+  "batchId": "fd9124c7-8acd-402c-a308-aac0a4a26d2c",
+  "root": "0x73f84f62bb82e629b1458025acdf5954eb30d9de8d5e0d5d9d418aac9749aa50",
+  "snapshotHashVerified": true,
+  "independentMerkleProofVerified": true,
+  "importDeduplicated": true,
+  "sourceVerified": true,
+  "anchorConfirmed": false,
+  "integrationId": "5b670557-1c21-4613-9ea4-af2e3b0344f6",
+  "numericGitHubAuthorId": 171326675,
+  "contributorOAuthMappingVerified": true
 }

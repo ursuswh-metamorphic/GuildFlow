@@ -1,0 +1,17 @@
+{
+  "chainId": 44005,
+  "batchId": "fd9124c7-8acd-402c-a308-aac0a4a26d2c",
+  "transaction": {
+    "to": "0xd8785373b0176ba990e19f8b4e0e3d29e5b9a5a8",
+    "data": "0xae8fc176a010c0ec690b94febf22a92e7ef2f49819a9383e71fee247f37833fdd6dbe105bffb3c5550abad21b2e3f17c419736f432cae7b2129f6bdec2aa259742ee51ab0000000000000000000000000f12709ae4bb04d12ff4a40d8832ccefac5a3ff973f84f62bb82e629b1458025acdf5954eb30d9de8d5e0d5d9d418aac9749aa50",
+    "from": "0x0f12709ae4bb04d12ff4a40d8832ccefac5a3ff9",
+    "value": "0x0"
+  },
+  "bufferedGasLimit": "95158",
+  "gasPriceUnits": "1000000000",
+  "maximumEstimatedFeeUnits": "95158000000000",
+  "feeCapUnits": "1000000000000000",
+  "signerBalanceUnits": "19629037000000000",
+  "alreadyAnchored": false,
+  "transactionsSent": 0
+}
