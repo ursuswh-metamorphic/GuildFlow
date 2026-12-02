@@ -1,0 +1,12 @@
+{
+  "kind": "RESTORED_WEBHOOK_HTTPS_ISOLATION",
+  "checkedAt": "2026-12-02T06:04:30.891Z",
+  "origin": "https://birds-blacks-appointments-convert.trycloudflare.com",
+  "checks": {
+    "/": 200,
+    "/docs": 404,
+    "/api/v1/me": 404,
+    "invalidHMAC": 401
+  },
+  "actualSourceCollectionVerified": false
+}

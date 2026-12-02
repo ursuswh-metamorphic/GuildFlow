@@ -1,0 +1,13 @@
+{
+  "id": 3856781075900530688,
+  "event": "pull_request",
+  "delivered_at": "2026-11-29T12:00:40.714Z",
+  "redelivery": true,
+  "status_code": 202,
+  "status": "OK",
+  "receiverURL": "https://boats-mill-var-replies.trycloudflare.com/api/v1/webhooks/github",
+  "retryRequestHTTPStatus": 202,
+  "configuredNewReceiverURL": "https://birds-blacks-appointments-convert.trycloudflare.com/api/v1/webhooks/github",
+  "newReceiverDeliveryVerified": false,
+  "note": "Fresh retry request was accepted, but subsequent GET still returned the historical November 29 receipt at the old URL. This does not verify delivery to the restored receiver."
+}
