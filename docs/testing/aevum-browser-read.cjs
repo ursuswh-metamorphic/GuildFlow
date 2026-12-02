@@ -6,12 +6,13 @@ const assert = require("node:assert/strict");
 const {chromium} = require(process.env.GUILDFLOW_PLAYWRIGHT || "playwright");
 const AxeBuilder = require(path.join(process.env.GUILDFLOW_BUILD, "node_modules/@axe-core/playwright")).default;
 const run = JSON.parse(fs.readFileSync("docs/testing/aevum-live.json", "utf8"));
+const githubMode = process.env.GUILDFLOW_QA_GITHUB === "1";
 assert.equal(run.status, "PASS");
 (async () => {
   const browser = await chromium.launch({channel: "chrome"});
   const results = [];
   try {
-    for (const role of ["client", "resolver"]) {
+    for (const role of githubMode ? ["contributor-1-lead"] : ["client", "resolver"]) {
       const context = await browser.newContext();
       const page = await context.newPage();
       const errors = [];
@@ -41,8 +42,15 @@ assert.equal(run.status, "PASS");
       await page.goto("http://localhost:3000");
       await page.locator(".project-picker select").selectOption(run.projectId);
       await page.locator(".role-line").waitFor();
-      await page.locator("nav").getByRole("button", {name: role === "client" ? "Escrow ledger" : "Resolution file", exact: true}).click();
-      if (role === "client") {
+      await page.locator("nav").getByRole("button", {name: githubMode ? "Evidence center" : role === "client" ? "Escrow ledger" : "Resolution file", exact: true}).click();
+      if (githubMode) {
+        await page.getByLabel("Provenance filter").selectOption("SOURCE_VERIFIED");
+        await page.getByRole("button", {name: /Actual authenticated synthetic PR readback/}).click();
+        await page.getByRole("button", {name: "Inspect batch proofs", exact: true}).click();
+        await page.getByText(/Batch .*CONFIRMED/).waitFor();
+        await page.getByRole("button", {name: "Verify inclusion and anchor", exact: true}).click();
+        await page.getByText(/Integrity true.*anchor confirmed true/).waitFor();
+      } else if (role === "client") {
         await page.getByText(/Funded under v1.*2\.000000 tUSD8/).waitFor();
         await page.getByText(/Paid 0\.300000.*refunded 0\.400000 tUSD8/).waitFor();
       } else {
@@ -66,7 +74,7 @@ assert.equal(run.status, "PASS");
     const report = {status: "PASS", chainId: 44005, projectId: run.projectId, actualPublicState: true,
       screenshots: results, pageErrors: 0, transactionsSent: 0,
       limitation: "Real authenticated read-only browser state; no MetaMask extension signing/rejection tested."};
-    fs.writeFileSync("docs/testing/aevum-browser-read.json", JSON.stringify(report, null, 2) + "\n");
+    fs.writeFileSync(githubMode ? "docs/testing/github-anchor-browser-read.json" : "docs/testing/aevum-browser-read.json", JSON.stringify(report, null, 2) + "\n");
     console.log(JSON.stringify({status: "PASS", chainId: 44005, screenshots: results.length, axeViolations: 0, pageErrors: 0, transactionsSent: 0}));
   } finally { await browser.close(); }
-})().catch(error => { console.error(error.message); process.exitCode = 1; });
+})().catch(() => { console.error("READ_ONLY_BROWSER_CHECK_FAILED; request headers suppressed."); process.exitCode = 1; });

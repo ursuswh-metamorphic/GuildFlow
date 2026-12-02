@@ -2,6 +2,8 @@
 
 Baseline 3a5255939c111f08d666ce0ddafc1c0cad09f653 plus the changes in this review branch. **Overall P0 remains PARTIAL.** PASS below means the stated executed scope, not live acceptance of every integration. No AI implementation or additional public-chain broadcast occurred in this checkpoint. Update 2026-12-02: actual contributor OAuth/repository grant, SOURCE_VERIFIED PR ingestion, snapshot/canonical hashes, duplicate import and independent Merkle proof passed; [live details](GITHUB_LIVE_RESULTS.md). Fresh anchoring, new webhook delivery/revocation and real wallet-signing acceptance remain pending.
 
+Latest 2026-12-02 update supersedes that earlier checkpoint: one actual public GitHub-source anchor is now independently confirmed, making 25 original transactions plus one new anchor. Project-grant revocation/import rejection/preserved evidence PASS. MetaMask bind is backend-verified; wrong-network test is manual owner-reported PASS. TC14 remains partial for fresh webhook delivery/deduplication and installation-level revocation; TC19 remains partial for the other real extension scenarios. No whole-P0 completion claim.
+
 ## Executed suites
 
 Commands ran in the pinned NTFS development copy, with source from G:/GuildFlow. Independent suite counts must not be added to historical runs.
@@ -36,12 +38,12 @@ Test identifiers refer to docs/11_TEST_SCENARIOS.md. Solidity names are in contr
 | TC11 | PASS local: resolver window, fallback and odd-unit remainder | `testResolverWindowAndFallbackOddRemainder`; fuzz coverage |
 | TC12 | PASS local: malformed arrays, malicious token/reentrancy and transfer rollback; conservation invariants | Escrow adversarial and invariant suites; no deliberately failing public transaction |
 | TC13 | PASS local: session/CSRF, IDOR, guild/project ACL and role restrictions | test_auth_api.py, test_workspace_api.py, test_agreement_api.py, test_settlement_api.py |
-| TC14 | PARTIAL live; PASS local HMAC/delivery replay/scope/numeric identity adversarial cases | test_github_evidence.py; actual App readback/webhook operational and fresh bad-HMAC HTTP 401; contributor OAuth/grant, live SOURCE_VERIFIED, redelivery/revocation acceptance pending |
+| TC14 | PARTIAL live; actual OAuth/grant/numeric identity/SOURCE_VERIFIED/hash/Merkle/public anchor/project-disconnect checks PASS; local HMAC/replay/scope adversaries PASS | [Current live evidence](GITHUB_LIVE_RESULTS.md); fresh webhook delivery/dedup receipt and installation-level revocation remain unverified. Local project integration is intentionally disconnected after its test |
 | TC15 | PARTIAL: local source/RPC/storage failure handling exercised | GitHub/evidence/readiness tests; hosted retention, deleted-source and off-host recovery acceptance pending |
 | TC16 | PARTIAL: untrusted source remains inert evidence, no execution authority | Local evidence/export validation; AI suggestion/prompt-injection execution tests cannot pass because no AI exists |
 | TC17 | PASS local simulated RPC/reorg adversarial integration and actual Aevum CURRENT readback | test_reconciliation.py, test_chain_verification.py; no claim of causing an actual public-chain reorg |
 | TC18 | PASS local: size limits, hostile PR content and fixed-source readback; live Next proxy oversized body returns 413 | test_github_evidence.py, http-body.test.mjs; public webhook invalid signature returns 401 |
-| TC19 | PARTIAL: provider fixtures pass rejection/network/balance/pending/recovery cases | wallet-ux.test.mjs; real MetaMask/equivalent account/network/signing/replacement tests pending dedicated owner browser wallet |
+| TC19 | PARTIAL: real MetaMask bind backend-verified; wrong-network case manual owner-reported PASS; provider fixtures remain separate | [Bind evidence](browser-wallet-binding-20261202.json), [manual network case](browser-wallet-wrong-network-20261202.json). Extension EIP-712, transaction/balance/replacement/account-switch tests and independent rejection UI evidence remain incomplete |
 | TC20 | PASS local: idempotency/races/revision conflicts and operator receipt-before-resume checks | PostgreSQL work-item/auth/settlement tests; test_aevum_operator.py; failure modes local, not induced public double spend |
 | TC21 | PARTIAL: 24 current responsive screenshots and six actual-chain role views, zero automated axe violations | [Visual review](../design/production/FINAL_VISUAL_QA.md); extension/manual assistive technology and complete populated live GitHub flow pending |
 

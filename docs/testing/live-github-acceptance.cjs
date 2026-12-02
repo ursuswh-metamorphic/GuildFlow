@@ -6,13 +6,13 @@ const { pathToFileURL } = require("node:url");
 const stage = process.env.GUILDFLOW_BUILD;
 assert(stage, "Set GUILDFLOW_BUILD to the locked NTFS development copy");
 const { request } = require(path.join(stage, "node_modules/playwright"));
-const { keccak256, stringToHex } = require(path.join(stage, "node_modules/viem"));
+const { keccak256, stringToHex, createPublicClient, http } = require(path.join(stage, "node_modules/viem"));
 const canonicalizeModule = require(path.join(stage, "node_modules/canonicalize"));
 const canonicalize = canonicalizeModule.default ?? canonicalizeModule;
 const run = JSON.parse(fs.readFileSync("docs/testing/aevum-live.json", "utf8"));
 const output = "docs/testing/live-github-acceptance.json";
 const mode = process.argv[2];
-assert(["prepare", "collect"].includes(mode), "Choose prepare or collect");
+assert(["prepare", "collect", "confirm-anchor", "disconnect"].includes(mode), "Choose prepare, collect, confirm-anchor or disconnect");
 let phase = "local authentication";
 
 (async () => {
@@ -73,6 +73,51 @@ let phase = "local authentication";
       report.milestoneId = milestoneId;
       report.taskId = task.id;
       report.prospectiveDraftOnly = true;
+    } else if (mode === "confirm-anchor") {
+      phase = "public anchor receipt lookup";
+      const journal = JSON.parse(fs.readFileSync("docs/testing/github-aevum-anchor.json", "utf8"));
+      const entry = journal.transactions.GITHUB_SOURCE_ANCHOR;
+      assert.equal(journal.scope.batchId, report.batchId);
+      assert.equal(entry.status, "CONFIRMED");
+      const confirmed = await api("POST", `/evidence/batches/${report.batchId}/confirm`, { txHash: entry.txHash });
+      assert.equal(confirmed.status, "CONFIRMED");
+      const bundle = await api("GET", `/evidence/${report.evidenceId}/proof?batchId=${report.batchId}`);
+      const deployment = JSON.parse(fs.readFileSync("deployments/aevum/evidence.json", "utf8"));
+      const { verifyAnchor } = await import(pathToFileURL(path.join(stage, "scripts/verify-evidence.mjs")).href);
+      phase = "independent canonical receipt and on-chain commitment verification";
+      const verification = await verifyAnchor(bundle,
+        createPublicClient({ transport: http("https://rpc-test.qday.info", { timeout: 20000, retryCount: 1 }) }),
+        { registry: deployment.address, registryCodeHash: deployment.codeHash, chainId: 44005, confirmations: 2 });
+      fs.writeFileSync("docs/testing/github-anchor-independent.json", JSON.stringify(verification, null, 2) + "\n");
+      report.anchorConfirmed = true;
+      report.anchorTxHash = entry.txHash;
+      report.anchorExplorer = entry.explorer;
+      report.anchorActualFeeUnits = String(BigInt(entry.receipt.gasUsed) * BigInt(entry.receipt.effectiveGasPrice));
+      report.publicAnchorTransactionsObserved = 1;
+      phase = "unchanged protected settlement conservation";
+      const settlement = await api("GET", base + "/settlement");
+      assert.deepEqual(settlement.summary, { budget: "2000000", outstanding: "0", paid: "1600000", refunded: "400000" });
+      report.protectedSettlementConservation = settlement.summary;
+    } else if (mode === "disconnect") {
+      assert(report.anchorConfirmed && report.integrationId, "Verify anchor before testing revocation");
+      phase = "project grant revocation";
+      await api("DELETE", base + "/integrations/github/" + report.integrationId);
+      const connections = (await api("GET", base + "/integrations/github")).items;
+      assert(connections.some(row => row.id === report.integrationId && row.active === false));
+      const response = await context.post("/api/v1" + base + "/evidence/import", {
+        headers: { ...origin, "X-CSRF-Token": session.csrfToken },
+        data: { integrationId: report.integrationId, pullNumber: 1, taskId: report.taskId },
+      });
+      assert.equal(response.status(), 409);
+      const rejected = await response.json();
+      assert.equal(rejected.code, "GITHUB_DISCONNECTED");
+      const preserved = await api("GET", `/evidence/${report.evidenceId}/proof?batchId=${report.batchId}`);
+      assert.equal(preserved.root, report.root);
+      assert.equal(preserved.status, "CONFIRMED");
+      report.projectGrantRevoked = true;
+      report.revokedImportHTTPStatus = 409;
+      report.anchoredEvidencePreservedAfterRevocation = true;
+      report.githubAppInstallationRevoked = false;
     } else {
       assert(report.taskId, "Run prepare first");
       phase = "repository grant lookup";

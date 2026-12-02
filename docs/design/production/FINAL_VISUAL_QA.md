@@ -1,5 +1,7 @@
 # Modern Guild visual QA — 2026-11-29
 
+2026-12-02 populated live evidence follow-up: actual authenticated SOURCE_VERIFIED evidence → Inspect batch proofs → Verify inclusion and anchor rendered “Integrity true · anchor confirmed true” at 1440/768/390 widths. Three screenshots under aevum-contributor-1-lead-*.png, zero axe/page errors/overflow; mobile screenshot inspected. [Actual browser report](../../testing/github-anchor-browser-read.json). New state remains visually consistent with Modern Guild; no restyling. This test sent no blockchain transaction and used an isolated read-only browser, not the owner's MetaMask profile.
+
 Approved DESIGN.md identity preserved: existing typography, navy/lime palette, original artwork and editorial layouts. No production restyling or new design direction was introduced.
 
 Executed `phase3-browser-qa.cjs` against actual localhost web/API/PostgreSQL/SMTP configured for Aevum 44005. It created a fresh empty synthetic QA project, bound an ephemeral test identity using a controlled signing provider, reloaded its actual session and signed out. It did not sign financial commitments or broadcast transactions.

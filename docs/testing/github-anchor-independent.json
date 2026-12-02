@@ -1,0 +1,10 @@
+{
+  "integrityValid": true,
+  "records": 1,
+  "qualityOrAuthorshipProven": false,
+  "anchorConfirmed": true,
+  "chainId": 44005,
+  "registry": "0xd8785373b0176ba990e19f8b4e0e3d29e5b9a5a8",
+  "txHash": "0x910c8064af0763442c5cf681baefdadd4eb4bd0b6c00d415e4cf990ec822e969",
+  "sourceVerification": "Committed provenance claim; GitHub access was not independently reauthenticated."
+}

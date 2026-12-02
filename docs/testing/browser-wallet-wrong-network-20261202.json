@@ -1,0 +1,12 @@
+{
+  "kind": "MANUAL_OWNER_REPORTED_BROWSER_TEST",
+  "scenario": "Aevum challenge requested while MetaMask selects another chain",
+  "browser": "Chrome",
+  "profile": "ursuswh",
+  "expectedChainId": 44005,
+  "ownerConfirmedTested": true,
+  "result": "PASS_OWNER_REPORTED",
+  "independentUICapture": false,
+  "providerFixture": false,
+  "limitation": "Owner confirmed the requested wrong-network test; no screenshot or independent provider trace captured. Exact displayed text is not asserted here."
+}

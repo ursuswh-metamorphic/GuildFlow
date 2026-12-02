@@ -1,0 +1,65 @@
+{
+  "kind": "SCOPED_GITHUB_AEVUM_ANCHOR",
+  "chainId": 44005,
+  "scope": {
+    "batchId": "fd9124c7-8acd-402c-a308-aac0a4a26d2c",
+    "to": "0xd8785373b0176ba990e19f8b4e0e3d29e5b9a5a8",
+    "data": "0xae8fc176a010c0ec690b94febf22a92e7ef2f49819a9383e71fee247f37833fdd6dbe105bffb3c5550abad21b2e3f17c419736f432cae7b2129f6bdec2aa259742ee51ab0000000000000000000000000f12709ae4bb04d12ff4a40d8832ccefac5a3ff973f84f62bb82e629b1458025acdf5954eb30d9de8d5e0d5d9d418aac9749aa50"
+  },
+  "transactions": {
+    "GITHUB_SOURCE_ANCHOR": {
+      "role": "contributor-1-lead",
+      "unsigned": {
+        "chainId": 44005,
+        "nonce": 3,
+        "from": "0x0f12709ae4bb04d12ff4a40d8832ccefac5a3ff9",
+        "data": "0xae8fc176a010c0ec690b94febf22a92e7ef2f49819a9383e71fee247f37833fdd6dbe105bffb3c5550abad21b2e3f17c419736f432cae7b2129f6bdec2aa259742ee51ab0000000000000000000000000f12709ae4bb04d12ff4a40d8832ccefac5a3ff973f84f62bb82e629b1458025acdf5954eb30d9de8d5e0d5d9d418aac9749aa50",
+        "value": 0,
+        "gas": 95158,
+        "gasPrice": 1000000000,
+        "to": "0xd8785373b0176ba990e19f8b4e0e3d29e5b9a5a8"
+      },
+      "txHash": "0x910c8064af0763442c5cf681baefdadd4eb4bd0b6c00d415e4cf990ec822e969",
+      "status": "CONFIRMED",
+      "receipt": {
+        "blockHash": "0xd9795c76e0a78fee1a9389b1cf9812fc99d5d8a8ab37137daafafd1f28e4fba0",
+        "blockNumber": "0x473fbf",
+        "contractAddress": null,
+        "cumulativeGasUsed": "0x135c2",
+        "effectiveGasPrice": "0x3b9aca00",
+        "from": "0x0f12709ae4bb04d12ff4a40d8832ccefac5a3ff9",
+        "gasUsed": "0x135c2",
+        "logs": [
+          {
+            "address": "0xd8785373b0176ba990e19f8b4e0e3d29e5b9a5a8",
+            "topics": [
+              "0xc439a718fe97122311dc3fc098aeda231dbddcbc5b424d97fe426431b022cb04",
+              "0xa010c0ec690b94febf22a92e7ef2f49819a9383e71fee247f37833fdd6dbe105",
+              "0xbffb3c5550abad21b2e3f17c419736f432cae7b2129f6bdec2aa259742ee51ab",
+              "0x0000000000000000000000000f12709ae4bb04d12ff4a40d8832ccefac5a3ff9"
+            ],
+            "data": "0x73f84f62bb82e629b1458025acdf5954eb30d9de8d5e0d5d9d418aac9749aa500000000000000000000000000f12709ae4bb04d12ff4a40d8832ccefac5a3ff9",
+            "blockNumber": "0x473fbf",
+            "transactionHash": "0x910c8064af0763442c5cf681baefdadd4eb4bd0b6c00d415e4cf990ec822e969",
+            "transactionIndex": "0x0",
+            "blockHash": "0xd9795c76e0a78fee1a9389b1cf9812fc99d5d8a8ab37137daafafd1f28e4fba0",
+            "logIndex": "0x0",
+            "removed": false
+          }
+        ],
+        "logsBloom": "0x00000010000000000010000000000000000000000000000000000000000000000000000000000000000000000000040000000000000000000200000000002000000000000000000000800000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000080040020000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000202000000000000000000000000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000000000400",
+        "status": "0x1",
+        "to": "0xd8785373b0176ba990e19f8b4e0e3d29e5b9a5a8",
+        "transactionHash": "0x910c8064af0763442c5cf681baefdadd4eb4bd0b6c00d415e4cf990ec822e969",
+        "transactionIndex": "0x0",
+        "type": "0x0"
+      },
+      "explorer": "https://explorer-test.qday.info/tx/0x910c8064af0763442c5cf681baefdadd4eb4bd0b6c00d415e4cf990ec822e969"
+    }
+  },
+  "steps": {},
+  "feeCapUnits": "1000000000000000",
+  "updatedAt": "2026-12-02T08:00:16.998811+00:00",
+  "progress": "Confirmed GITHUB_SOURCE_ANCHOR: 0x910c8064af0763442c5cf681baefdadd4eb4bd0b6c00d415e4cf990ec822e969",
+  "status": "CONFIRMED"
+}

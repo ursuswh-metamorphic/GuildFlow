@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "chainId": 44005,
+  "projectId": "7ef0a3c1-6cb9-4920-b920-f957b51b782f",
+  "actualPublicState": true,
+  "screenshots": [
+    {
+      "role": "contributor-1-lead",
+      "width": 1440,
+      "screenshot": "docs/design/production/aevum-contributor-1-lead-1440.png",
+      "axeViolations": 0,
+      "horizontalOverflow": false
+    },
+    {
+      "role": "contributor-1-lead",
+      "width": 768,
+      "screenshot": "docs/design/production/aevum-contributor-1-lead-768.png",
+      "axeViolations": 0,
+      "horizontalOverflow": false
+    },
+    {
+      "role": "contributor-1-lead",
+      "width": 390,
+      "screenshot": "docs/design/production/aevum-contributor-1-lead-390.png",
+      "axeViolations": 0,
+      "horizontalOverflow": false
+    }
+  ],
+  "pageErrors": 0,
+  "transactionsSent": 0,
+  "limitation": "Real authenticated read-only browser state; no MetaMask extension signing/rejection tested."
+}
