@@ -1,5 +1,13 @@
 # GuildFlow status — 2026-11-29 ICT
 
+## Browser OAuth continuation — 2026-12-02 ICT
+
+Verified one linked contributor GitHub identity and zero active project repository grants. Found the actual UI defect behind repeated incomplete grants: the repository form ignored the authorizationURL returned by POST. It now navigates to the existing OAuth URL. Production Docker web build and TypeScript check passed; two controlled browser regressions passed (successful redirect, 403 remains on form). This is not live consent acceptance. Initial browser fixture attempts failed because their mock sync/settlement DTOs were incomplete; corrected fixtures passed. No permissions or financial rules weakened.
+
+Restarted existing local database/Mailpit/API/worker, readiness 200 and migration 0007; no volumes deleted. The unrelated Excalidraw server occupies localhost:3000, blocking GuildFlow web startup. Await owner release of that port; do not stop the unrelated app or change OAuth callback silently. An isolated web image on localhost:3001 was used only for fixture regression testing. [Exact owner instructions](operations/P0_BROWSER_OWNER_SETUP.md).
+
+Actual API preparation created/reused an unsigned prospective milestone and task for synthetic PR #1; [public checkpoint](testing/live-github-acceptance.json). Collector attempt remains safely gated by zero repository grants. No SOURCE_VERIFIED record, new public anchor or MetaMask signing acceptance claimed. Previous commit 6ee8c17 CI has now been verified completed/success: https://github.com/ursuswh-metamorphic/GuildFlow/actions/runs/46277283919. Current revision CI is separate. P0 remains PARTIAL.
+
 ## Final P0 hardening checkpoint — PARTIAL
 
 Reviewed the preserved Aevum deployment and all remaining A–H workstreams. Fixed a verified Next proxy memory-exhaustion path: request bodies are now streamed with an enforced 256 KiB quota before forwarding. Three regression tests pass; rebuilt localhost web returned actual 413 for an oversized body. Contracts, existing wallets and terminal history unchanged; no new public transactions or AI implementation.

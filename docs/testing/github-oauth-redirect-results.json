@@ -1,0 +1,15 @@
+{
+  "kind": "FIXTURE_BROWSER_OAUTH_REDIRECT",
+  "results": [
+    {
+      "scenario": "success navigates to returned OAuth URL",
+      "status": "PASS"
+    },
+    {
+      "scenario": "403 stays on form with error",
+      "status": "PASS"
+    }
+  ],
+  "realOAuthGrantVerified": false,
+  "transactionsSent": 0
+}

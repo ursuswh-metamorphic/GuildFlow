@@ -1639,12 +1639,17 @@ export default function Workspace() {
               {lead && (
                 <Form
                   title="Authorize an installed repository"
-                  onSubmit={(d) =>
-                    mutate(path("integrations/github/authorize"), {
-                      installationId: Number(text(d, "installation")),
-                      repositoryId: Number(text(d, "repo")),
-                    })
-                  }
+                  onSubmit={async (d) => {
+                    const authorization = await api<S<"AuthorizationView">>(
+                      path("integrations/github/authorize"),
+                      "POST",
+                      {
+                        installationId: Number(text(d, "installation")),
+                        repositoryId: Number(text(d, "repo")),
+                      },
+                    );
+                    window.location.assign(authorization.authorizationURL);
+                  }}
                 >
                   <Field
                     label="Installation numeric ID"
