@@ -34,6 +34,27 @@
       "errorInsideDialog": true
     }
   ],
+  "visualChecks": [
+    {
+      "width": 1440,
+      "axeViolations": 0,
+      "horizontalOverflow": false,
+      "screenshot": "docs/design/production/wallet-rejection-1440.png"
+    },
+    {
+      "width": 768,
+      "axeViolations": 0,
+      "horizontalOverflow": false,
+      "screenshot": "docs/design/production/wallet-rejection-768.png"
+    },
+    {
+      "width": 390,
+      "axeViolations": 0,
+      "horizontalOverflow": false,
+      "screenshot": "docs/design/production/wallet-rejection-390.png"
+    }
+  ],
+  "pageErrors": [],
   "actualMetaMask": false,
   "transactionsSent": 0
 }

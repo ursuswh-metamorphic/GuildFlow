@@ -3,6 +3,7 @@ const fs = require("node:fs"), path = require("node:path"), assert = require("no
 const build=process.env.GUILDFLOW_BUILD||process.argv[2];
 assert(build,"Set the pinned dependency copy");
 const { chromium } = require(path.join(build, "node_modules/playwright"));
+const AxeBuilder = require(path.join(build, "node_modules/@axe-core/playwright")).default;
 const live = JSON.parse(fs.readFileSync("docs/testing/aevum-live.json", "utf8"));
 const prepared = JSON.parse(fs.readFileSync("docs/testing/metamask-advanced.json", "utf8"));
 const mailpitPort=Number(process.env.GUILDFLOW_MAILPIT_HTTP_PORT||process.argv[3]||18025);
@@ -14,12 +15,15 @@ let phase = "launch";
   const context = await browser.newContext();
   let session;
   const scenarios = [];
+  const visualChecks = [];
+  const pageErrors = [];
   try {
     for (const scenario of ["typed-rejected", "wrong-chain", "bind-rejected", "bind-account-changed"]) {
       phase = scenario + " setup";
       const wrongChain = scenario === "wrong-chain";
       const binding = scenario.startsWith("bind-");
       const page = await context.newPage();
+      page.on("pageerror", () => pageErrors.push({scenario}));
       let signaturePosts = 0, typedRequests = 0, personalRequests = 0, accountRequests = 0;
       page.on("request", request => { if (request.method() === "POST" && /\/(signatures|wallets\/verify)$/.test(request.url())) signaturePosts++; });
       await page.exposeFunction("fixtureWallet", ({method,params}) => {
@@ -80,14 +84,23 @@ let phase = "launch";
       assert.equal(personalRequests,scenario === "bind-rejected"?1:0);
       if (scenario === "bind-rejected") {
         phase = "bind-rejected screenshot";
-        await page.setViewportSize({width:390,height:844});
-        await page.getByRole("dialog").getByRole("alert").scrollIntoViewIfNeeded();
-        await page.screenshot({path:"docs/design/production/wallet-rejection-390.png",fullPage:true});
+        for (const width of [1440,768,390]) {
+          await page.setViewportSize({width,height:900});
+          await page.getByRole("dialog").getByRole("alert").scrollIntoViewIfNeeded();
+          const axe = await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21aa"]).analyze();
+          assert.deepEqual(axe.violations, []);
+          const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth);
+          assert.equal(overflow,false);
+          const screenshot = `docs/design/production/wallet-rejection-${width}.png`;
+          await page.screenshot({path:screenshot,fullPage:true});
+          visualChecks.push({width,axeViolations:0,horizontalOverflow:false,screenshot});
+        }
       }
       scenarios.push({scenario,status:"PASS",signaturePosts,typedRequests,personalRequests,errorInsideDialog:binding});
       await page.close();
     }
-    const report={kind:"CONTROLLED_PROVIDER_REAL_API_BROWSER_TEST",scenarios,actualMetaMask:false,transactionsSent:0};
+    assert.deepEqual(pageErrors,[]);
+    const report={kind:"CONTROLLED_PROVIDER_REAL_API_BROWSER_TEST",scenarios,visualChecks,pageErrors,actualMetaMask:false,transactionsSent:0};
     fs.writeFileSync("docs/testing/metamask-signing-qa.json",JSON.stringify(report,null,2)+"\n");
     console.log(JSON.stringify(report));
   } finally {

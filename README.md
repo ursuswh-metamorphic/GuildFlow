@@ -12,7 +12,7 @@ Modern Guild full-stack testnet MVP: authentication, workspaces, guided agreemen
 - [Approved Modern Guild design](DESIGN.md), [final visual checkpoint](docs/design/production/FINAL_VISUAL_QA.md).
 - [Actual Aevum results](docs/testing/AEVUM_LIVE_RESULTS.md): three contracts, 25 confirmed transactions, **2 = 1.6 paid + 0.4 refunded**, zero outstanding/escrow/allowance. [Final P0 acceptance checkpoint](docs/testing/FINAL_P0_ACCEPTANCE.md) explicitly records remaining gates.
 
-Modern Guild is owner-approved and implemented. Earlier exploration concepts remain historical design evidence. Live contributor GitHub OAuth/collection and real browser-wallet acceptance are still pending; P0 is not declared complete. AI implementation has not started.
+Modern Guild is owner-approved and implemented. Earlier exploration concepts remain historical design evidence. Actual GitHub OAuth/source collection/Merkle proof/public anchor/project revocation and fresh webhook redelivery passed. Real MetaMask binding and EIP-712 signature are backend-verified; remaining extension transaction and operational acceptance are explicit in [the latest report](docs/testing/WEBHOOK_METAMASK_HARDENING.md). P0 is not declared complete. AI implementation has not started.
 
 ## Local environment
 
@@ -54,6 +54,8 @@ node scripts/smoke-compose.mjs
 | Mailpit | http://127.0.0.1:18025 inbox; SMTP :11025 — synthetic local email |
 | Private S3 (optional) | http://127.0.0.1:19000; console :19001 |
 
+This Windows machine currently uses Mailpit http://localhost:28025 because Windows reserved the default port range. Set `GUILDFLOW_MAILPIT_HTTP_PORT=28025` in an ignored local environment file and pass it to the Mailpit-only Compose command; default CI/other environments remain 18025. SMTP stays 11025. See [local owner setup and receiver recovery](docs/operations/P0_BROWSER_OWNER_SETUP.md). Do not replace the running Aevum API/worker configuration with a port-only file.
+
 API readiness requires DB, fresh worker heartbeat, expected RPC chain and fresh latest block. It does not prove email delivery or financial finality. Worker processes bounded durable GitHub deliveries and continuous historical/event reconciliation with canonical checks and reorg recovery. Ports are loopback-bound; Compose credentials are public local examples.
 
 First run `docker compose build migrate api worker`, then compile contracts and run `node scripts/deploy-local-registry.mjs`. Generate an ignored local encryption key with `node scripts/configure-local-evidence.mjs`. Start the API with `docker compose --env-file .env.local-registry --env-file .env.local-evidence up -d --no-deps migrate api worker` while DB/Anvil/Mailpit are running. Avoid `up --build` afterward: it can recreate ephemeral Anvil. The deployer creates actual local AgreementRegistry, MOCK token, EvidenceRegistry and MilestoneEscrow. See the walkthroughs for real local signatures, funding, anchoring and protected settlement. No private key is accepted by the API.
@@ -79,11 +81,13 @@ cd backend
 uv run --frozen ruff check .
 uv run --frozen ruff format --check .
 uv run --frozen alembic upgrade head
-uv run --frozen pytest -q
+uv run --frozen python -m pytest -q
 uv run --frozen python -m scripts.smoke_storage
 ```
 
 Set `GUILDFLOW_TEST_DATABASE_URL` to the local database URL from .env.example to enable PostgreSQL integration tests; absent that variable they are explicitly skipped. Set `GUILDFLOW_RUN_CHAIN_E2E=1` with Anvil and Mailpit running for the actual SMTP/PostgreSQL/Anvil registry E2E. Tests migrate isolated random database schemas and remove only their own schemas. Python uses GUILDFLOW_ environment variables; `.env.example` is documentation, not automatically loaded. Private-S3 smoke uses its own random synthetic bucket, verifies an authenticated round trip and anonymous 403, then removes only that bucket.
+
+Keep the shown order on a fresh clone: contract tests compile the artifacts consumed by the Node deployment-verifier tests. Running `npm test` first fails when `contracts/out` does not exist. `python -m pytest` also avoids relying on a generated pytest launcher that this Windows machine's application-control policy rejects; no host security policy change is needed. [Actual fresh-clone install/build/smoke evidence](docs/testing/FRESH_CLONE_RESULTS.md).
 
 `npm run smoke:anvil` deploys a local MOCK ERC20 and checks 72/63/45 transfers using unlocked Anvil accounts. It refuses non-31337 chains. It is **not escrow or Aevum acceptance**. Run it on a fresh local chain, since its fixture expects initially zero recipient token balances.
 
@@ -93,6 +97,6 @@ Schema/fixture generation order: [shared artifact plan](docs/architecture/SHARED
 
 ## Scope and limitations
 
-Implemented: authentication/wallet/ACL, unanimous registry commitments, scoped evidence roots, immutable per-contributor escrow, claims/disputes/timeouts, amendment safety, GitHub collector/provenance, independent proofs, task/milestone/proposal/voting APIs, guided Modern Guild UI and persistent chain reconciliation. Actual local and Aevum payment evidence is recorded in [RESULTS.md](docs/testing/RESULTS.md). The read-only GitHub App and actual webhook are operational; contributor OAuth and the complete live source-verification flow remain open. Real wallet-extension acceptance, hosted operations and full TC01–21 acceptance remain open. No AI features, proof of work quality, legal enforceability or production security are claimed. See [security review](docs/security/P0_SECURITY_REVIEW.md), [specs](docs) and [AGENTS.md](AGENTS.md).
+Implemented: authentication/wallet/ACL, unanimous registry commitments, scoped evidence roots, immutable per-contributor escrow, claims/disputes/timeouts, amendment safety, GitHub collector/provenance, independent proofs, task/milestone/proposal/voting APIs, guided Modern Guild UI and persistent chain reconciliation. Actual local and Aevum payment evidence is recorded in [RESULTS.md](docs/testing/RESULTS.md). The existing read-only GitHub App has completed actual numeric-author source collection, independent proof, public anchoring, project disconnection and webhook retry/dedup. The project grant remains intentionally disconnected after that test; future imports need reauthorization. Real MetaMask bind/signature passed; extension transaction/recovery, hosted operations and full TC01–21 acceptance remain partial. No AI features, proof of work quality, legal enforceability or production security are claimed. See [security review](docs/security/P0_SECURITY_REVIEW.md), [specs](docs) and [AGENTS.md](AGENTS.md).
 
 The existing GitHub repository was supplied by the owner. No registration, deployment, submission or source license has been created on the owner's behalf. Third-party notices: [NOTICE.md](NOTICE.md).

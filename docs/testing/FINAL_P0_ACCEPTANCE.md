@@ -8,6 +8,8 @@ Latest 2026-12-02 update supersedes that earlier checkpoint: one actual public G
 
 Commands ran in the pinned NTFS development copy, with source from G:/GuildFlow. Independent suite counts must not be added to historical runs.
 
+Later verification: [successful complete CI on b55cb9a](webhook-wallet-ci.json) includes real PostgreSQL/SMTP/Anvil Python integration plus contract/Node/generated/type/build/audit/design gates. [Fresh remote clone](FRESH_CLONE_RESULTS.md) separately passed locked installation, 50 Solidity/69 Node/9 targeted Python, generated consistency and production build. The table below retains the historical checkpoint's exact counts; it is not the latest aggregate. Current four controlled browser cases and 1440/768/390 wallet-error screenshots passed zero axe/page-error/overflow checks.
+
 | Command | Actual result | Evidence |
 |---|---|---|
 | `GUILDFLOW_TEST_DATABASE_URL=<local DB> GUILDFLOW_RUN_CHAIN_E2E=1 .venv/Scripts/python.exe -m pytest -q` from backend | 181 passed, one Starlette warning, 356.28s; real PostgreSQL/SMTP/Anvil, no skips | [Python log](final-p0-python.txt) |
