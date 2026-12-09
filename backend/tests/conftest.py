@@ -3,6 +3,7 @@ import os
 import re
 from dataclasses import dataclass
 from pathlib import Path
+from urllib.parse import urlsplit
 from uuid import uuid4
 
 import pytest
@@ -18,6 +19,17 @@ from app.core.config import Settings
 from app.main import create_app
 
 ORIGIN = "http://localhost:3000"
+CHAIN_RPC_URL = os.getenv("GUILDFLOW_TEST_RPC_URL", "http://127.0.0.1:8545")
+_test_rpc = urlsplit(CHAIN_RPC_URL)
+assert (
+    _test_rpc.scheme == "http"
+    and _test_rpc.hostname in {"127.0.0.1", "localhost"}
+    and not _test_rpc.username
+    and not _test_rpc.password
+    and not _test_rpc.query
+    and not _test_rpc.fragment
+    and _test_rpc.path in {"", "/"}
+), "Integration tests require an explicit loopback-only Anvil endpoint"
 
 
 class Mailbox:
@@ -111,6 +123,8 @@ def database_url():
 def api(database_url):
     settings = Settings(
         database_url=database_url,
+        rpc_url=CHAIN_RPC_URL,
+        chain_id=31337,
         allow_insecure_cookies=True,
         registry_address="0x" + "44" * 20,
         registry_code_hash="0x" + "55" * 32,

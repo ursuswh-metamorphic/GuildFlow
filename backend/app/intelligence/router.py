@@ -267,6 +267,7 @@ def enqueue(
             existing.issue_id != payload.issueId
             or existing.sequence != payload.expectedSequence
             or existing.base_version != payload.baseVersion
+            or existing.trace.get("requestLimit", 4) != payload.maxProviderRequests
         ):
             raise conflict("Idempotency key belongs to a different analysis request.")
         return analysis_view(existing)
@@ -316,6 +317,11 @@ def enqueue(
         .limit(1)
     )
     if duplicate:
+        if (
+            duplicate.status != "SUCCEEDED"
+            and duplicate.trace.get("requestLimit", 4) > payload.maxProviderRequests
+        ):
+            raise conflict("The running snapshot has a higher request limit; wait for its result.")
         return analysis_view(duplicate)
     row = AnalysisJob(
         project_id=project_id,
@@ -330,7 +336,10 @@ def enqueue(
         graph={"nodes": context["sources"], "edges": context["edges"]},
         model=settings.ai_model,
         prompt_version=PROMPT_VERSION,
-        trace={"providerId": digest({"endpoint": settings.ai_endpoint})},
+        trace={
+            "providerId": digest({"endpoint": settings.ai_endpoint}),
+            "requestLimit": payload.maxProviderRequests,
+        },
     )
     db.add(row)
     db.flush()

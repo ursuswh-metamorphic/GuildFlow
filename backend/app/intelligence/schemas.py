@@ -104,6 +104,7 @@ class AnalysisCreate(Input):
     expectedSequence: int = Field(ge=1)
     baseVersion: str = Field(pattern=r"^(0|[1-9][0-9]{0,77})$")
     shareAuthorizedText: Literal[True]
+    maxProviderRequests: int = Field(default=4, ge=1, le=4, strict=True)
 
 
 class PreferenceCreate(Input):

@@ -1,6 +1,6 @@
 # Phase 4 implementation and verification — 9 December 2026
 
-The research-driven advisory backend and Modern Guild interface are implemented. Actual model demonstration and real human negotiation remain blocked on private Groq setup and an explicit quota/spending choice. No model-quality result is inferred from deterministic tests or screenshots.
+The research-driven advisory backend and Modern Guild interface are implemented. This report describes the initial pre-provider checkpoint. The subsequent 11-request Groq Free Plan run is documented in [GROQ_LIVE_RESULTS.md](GROQ_LIVE_RESULTS.md): real failures, corrective code and a successful isolated source diagnostic, with **full live project/negotiation acceptance still blocked**. No model-quality result is inferred from deterministic tests or screenshots.
 
 ## Research and reuse
 

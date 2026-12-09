@@ -16,6 +16,46 @@ from app.intelligence.provider import PROMPT_VERSION, ProviderUnavailable, Struc
 from app.intelligence.schemas import AnalysisOutput, GroundingOutput, HowOutput, WhenOutput
 
 
+def grounding_input(context: dict, analysis: AnalysisOutput) -> dict:
+    """Independent entailment sees cited sources, not earlier scope conclusions."""
+    cited = {c.sourceId for r in analysis.requirements for c in r.citations}
+    focused = {
+        **context,
+        "sources": [s for s in context["sources"] if s["id"] in cited],
+        "edges": [],
+        "projection": "REQUIREMENT_CITED_SOURCES_ONLY; not a scope/acceptance decision",
+    }
+    return {
+        "context": focused,
+        "candidates": {
+            "requirements": [
+                {
+                    "id": r.id,
+                    "statement": r.statement,
+                    "citations": [c.model_dump() for c in r.citations],
+                }
+                for r in analysis.requirements
+            ]
+        },
+    }
+
+
+def mediation_context(context: dict, result: dict) -> dict:
+    """Keep signed/discussion/coordination facts; omit only uncited evidence metadata."""
+    analysis = result["analysis"]
+    cited = {c["sourceId"] for r in analysis["requirements"] for c in r["citations"]}
+    cited.update(c["sourceId"] for c in analysis["scope"]["agreementCitations"])
+    sources = [s for s in context["sources"] if s["kind"] != "EVIDENCE" or s["id"] in cited]
+    kept = {s["id"] for s in sources}
+    return {
+        **context,
+        "sources": sources,
+        "edges": [e for e in context["edges"] if e["source"] in kept and e["target"] in kept],
+        "projection": "MEDIATION; full evidence metadata was used during extraction/grounding",
+        "omittedUncitedEvidenceIds": [s["id"] for s in context["sources"] if s["id"] not in kept],
+    }
+
+
 def run_analysis(context: dict, provider, authorize=None, cooldown=False) -> dict:
     def complete(task, data, schema):
         if authorize:
@@ -27,10 +67,7 @@ def run_analysis(context: dict, provider, authorize=None, cooldown=False) -> dic
     boundary.analysis(analysis, context)
     grounding = complete(
         "ground",
-        {
-            "context": context,
-            "candidates": analysis.model_dump(),
-        },
+        grounding_input(context, analysis),
         GroundingOutput,
     )
     boundary.grounding(analysis, grounding)
@@ -45,6 +82,7 @@ def run_analysis(context: dict, provider, authorize=None, cooldown=False) -> dic
         "estimates": context["estimates"],
         "evidenceAlignment": "NOT_ASSESSED_PRIVATE_BYTES_WITHHELD",
     }
+    focused_context = mediation_context(context, result)
     when = (
         WhenOutput(
             decision="NO_INTERVENTION",
@@ -52,7 +90,7 @@ def run_analysis(context: dict, provider, authorize=None, cooldown=False) -> dic
             explanation="Mediation cooldown; humans can continue the discussion.",
         )
         if cooldown
-        else complete("when", {"context": context, "analysis": result}, WhenOutput)
+        else complete("when", {"context": focused_context, "analysis": result}, WhenOutput)
     )
     source_ids = {s["id"] for s in context["sources"]}
     if not set(when.sourceIds) <= source_ids:
@@ -70,7 +108,7 @@ def run_analysis(context: dict, provider, authorize=None, cooldown=False) -> dic
         how = complete(
             "how",
             {
-                "context": context,
+                "context": focused_context,
                 "analysis": result,
                 "decision": when.model_dump(),
             },
@@ -119,6 +157,7 @@ def process_one(engine, settings, registry, provider_factory=None):
             return bool(expired)
         job.status, job.lease_until = "RUNNING", now + timedelta(minutes=9)
         job_id, context = job.id, job.context
+        request_limit = job.trace.get("requestLimit", 4)
         recent = db.scalar(
             select(AnalysisJob)
             .where(
@@ -131,7 +170,11 @@ def process_one(engine, settings, registry, provider_factory=None):
             .limit(1)
         )
         cooldown = bool(recent and recent.result and recent.result.get("mediation"))
-    provider = provider_factory() if provider_factory else StructuredProvider(settings)
+    provider = (
+        provider_factory()
+        if provider_factory
+        else StructuredProvider(settings, max_requests=request_limit)
+    )
     result, error = None, None
     try:
         # Recheck authorization immediately before disclosing anything to a provider.

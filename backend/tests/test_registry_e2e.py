@@ -10,7 +10,7 @@ from pathlib import Path
 
 import httpx
 import pytest
-from conftest import manifest_for, setup_team
+from conftest import CHAIN_RPC_URL, manifest_for, setup_team
 from test_agreement_api import freeze, typed_signature
 
 from app.agreements.chain import RegistryRPC
@@ -82,7 +82,7 @@ def test_auth_to_unanimous_registry_activation_and_v2(api):
 
     def rpc(method, params):
         response = httpx.post(
-            "http://127.0.0.1:8545",
+            CHAIN_RPC_URL,
             json={
                 "jsonrpc": "2.0",
                 "id": 1,

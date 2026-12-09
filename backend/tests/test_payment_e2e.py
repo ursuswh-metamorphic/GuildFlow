@@ -10,7 +10,7 @@ from uuid import uuid4
 
 import httpx
 import pytest
-from conftest import ORIGIN, manifest_for, setup_team
+from conftest import CHAIN_RPC_URL, ORIGIN, manifest_for, setup_team
 from eth_abi import encode
 from eth_utils import to_checksum_address
 from pydantic import SecretStr
@@ -65,7 +65,7 @@ def test_evidence_protected_payments_amendments_partial_dispute_and_fallback(api
 
     def rpc(method, params):
         response = http.post(
-            "http://127.0.0.1:8545",
+            CHAIN_RPC_URL,
             json={"jsonrpc": "2.0", "id": 1, "method": method, "params": params},
         ).json()
         assert "error" not in response, response.get("error")
@@ -489,7 +489,7 @@ def test_evidence_protected_payments_amendments_partial_dispute_and_fallback(api
             "--file",
             str(proof_path),
             "--rpc",
-            "http://127.0.0.1:8545",
+            CHAIN_RPC_URL,
             "--registry",
             deployment["evidence"],
             "--registry-code-hash",

@@ -1308,6 +1308,11 @@ export interface components {
              */
             issueId: string;
             /**
+             * Maxproviderrequests
+             * @default 4
+             */
+            maxProviderRequests: number;
+            /**
              * Shareauthorizedtext
              * @constant
              */

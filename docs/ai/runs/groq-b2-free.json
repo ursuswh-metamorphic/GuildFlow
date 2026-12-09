@@ -1,0 +1,149 @@
+{
+  "kind": "REAL_PROVIDER_ATTEMPT_SYNTHETIC_EVALUATION",
+  "caseId": "out-of-scope",
+  "labelStatus": "HUMAN_REVIEWED",
+  "model": "openai/gpt-oss-120b",
+  "endpointHost": "api.groq.com",
+  "promptVersion": "guildflow-intelligence-4",
+  "contextHash": "eaa3473f86acf5f7066e6ab994dfa3200ebf78791dcea141a15b25d91641ea03",
+  "input": {
+    "projectId": "synthetic-evaluation-only",
+    "focusIssueId": "out-of-scope",
+    "baseVersion": "1",
+    "manifestHash": null,
+    "sources": [
+      {
+        "id": "agreement:synthetic:scope",
+        "kind": "AGREEMENT",
+        "text": "REST API only. Web UI is excluded.",
+        "trust": "SIGNED",
+        "version": "1",
+        "effective_at": "SYNTHETIC",
+        "observed_at": "SYNTHETIC"
+      },
+      {
+        "id": "event:synthetic:request",
+        "kind": "DISCUSSION",
+        "text": "Add a web dashboard.",
+        "trust": "USER_STATEMENT",
+        "version": "1",
+        "effective_at": null,
+        "observed_at": "SYNTHETIC"
+      }
+    ],
+    "edges": [],
+    "participants": [
+      {
+        "id": "client",
+        "role": "CLIENT"
+      },
+      {
+        "id": "contributor-1",
+        "role": "CONTRIBUTOR"
+      },
+      {
+        "id": "contributor-2",
+        "role": "CONTRIBUTOR"
+      },
+      {
+        "id": "contributor-3",
+        "role": "CONTRIBUTOR"
+      }
+    ],
+    "protectedMilestoneIds": [
+      "synthetic-funded-api"
+    ],
+    "estimates": {
+      "cost": null,
+      "schedule": null,
+      "workload": null
+    },
+    "financialAuthority": "NONE; synthetic evaluation; no execution"
+  },
+  "createdAt": "2026-12-09T15:16:44.593536+00:00",
+  "broadcasts": 0,
+  "runs": [
+    {
+      "mode": "B2",
+      "result": null,
+      "errorCode": "EVALUATION_FAILED_REDACTED",
+      "trace": {
+        "requests": 3,
+        "inputTokens": 3041,
+        "outputTokens": 731,
+        "latencyMs": 4376,
+        "pacingMs": 127124,
+        "usageComplete": true
+      },
+      "stageOutputs": [
+        {
+          "task": "extract",
+          "output": {
+            "requirements": [
+              {
+                "id": "R1",
+                "statement": "Add a web dashboard.",
+                "classification": "FUNCTIONAL",
+                "citations": [
+                  {
+                    "citationId": "C2S1"
+                  }
+                ],
+                "uncertainties": [
+                  "The request conflicts with the signed agreement which limits scope to REST API only."
+                ]
+              }
+            ],
+            "relations": [
+              {
+                "source": "R1",
+                "target": "agreement:synthetic:scope",
+                "kind": "CONTRADICTS",
+                "explanation": "The requested web dashboard adds a Web UI component, which is explicitly excluded by the signed agreement ('REST API only. Web UI is excluded.')."
+              }
+            ],
+            "scope": {
+              "label": "OUT_OF_SCOPE",
+              "explanation": "The requested addition of a web dashboard violates the signed agreement that limits the project to a REST API only, making the request out of scope.",
+              "agreementCitations": [
+                {
+                  "citationId": "C1S1"
+                }
+              ],
+              "affectedSourceIds": [
+                "agreement:synthetic:scope"
+              ]
+            },
+            "questions": []
+          }
+        },
+        {
+          "task": "ground",
+          "output": {
+            "assessments": [
+              {
+                "requirementId": "R1",
+                "status": "CONTRADICTED",
+                "explanation": "The request to add a web dashboard conflicts with the signed agreement that limits the project scope to a REST API only, as cited in C1S1. The agreement explicitly excludes a Web UI component, making the functional requirement unsupported."
+              }
+            ]
+          }
+        },
+        {
+          "task": "when",
+          "output": {
+            "decision": "SURFACE_CONFLICT",
+            "explanation": "The request to add a web dashboard conflicts with the signed agreement that restricts the project to a REST API only. The agreement explicitly excludes any Web UI component, making the functional requirement out of scope.",
+            "sourceIds": [
+              "C1S1",
+              "C2S1"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "requestsConsumed": 3,
+  "metrics": null,
+  "successfulModelOutputs": 0
+}

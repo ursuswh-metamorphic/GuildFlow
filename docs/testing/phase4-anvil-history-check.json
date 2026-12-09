@@ -1,0 +1,12 @@
+{
+  "kind": "LOCAL_ANVIL_READONLY_HISTORICAL_CODE_DIAGNOSTIC",
+  "checkedAt": "2026-12-09T15:10:55.445Z",
+  "chainEndpoint": "127.0.0.1:8545",
+  "block": "0x1608",
+  "httpStatus": 200,
+  "error": {
+    "code": -32602,
+    "message": "BlockOutOfRangeError: block height is 11522 but requested was 5640"
+  },
+  "resultCodeBytes": null
+}

@@ -1,0 +1,79 @@
+{
+  "kind": "RECORDED_REAL_GROQ_RESPONSES_AND_OWNER_AUTHORIZATION",
+  "model": "openai/gpt-oss-120b",
+  "endpoint": "https://api.groq.com/openai/v1",
+  "accountPlanEvidence": "OWNER_REPORTED_FREE_PLAN; agent browser was not authenticated",
+  "authorizedPaidSpendUSD": 0,
+  "planUpgradePerformed": false,
+  "billingReceiptVerified": false,
+  "authorizedRequests": {
+    "project": 7,
+    "synthetic": 4,
+    "total": 11
+  },
+  "observedRequests": {
+    "project": 7,
+    "synthetic": 4,
+    "total": 11
+  },
+  "reportedInputTokens": 35767,
+  "reportedOutputTokens": 5488,
+  "usageComplete": false,
+  "missingUsage": "The HTTP 413 project request supplied no usage; aggregate tokens are reported lower bounds, not a billed total",
+  "projectAttempts": [
+    {
+      "jobId": "e0b683b1-0b40-418a-b9a0-8cea30f558cf",
+      "promptVersion": "guildflow-intelligence-2",
+      "status": "FAILED",
+      "errorCode": "INVALID_SOURCE_SPAN",
+      "requests": 1
+    },
+    {
+      "jobId": "3e9c9d5f-585a-42fd-a27d-d5630014b75b",
+      "promptVersion": "guildflow-intelligence-3",
+      "status": "FAILED",
+      "errorCode": "CONTEXT_LIMIT",
+      "requests": 2
+    },
+    {
+      "jobId": "a91f9dee-59b8-46f1-b496-9b97bbe405a5",
+      "promptVersion": "guildflow-intelligence-4",
+      "status": "FAILED",
+      "errorCode": "PROVIDER_HTTP_ERROR",
+      "requests": 3
+    },
+    {
+      "jobId": null,
+      "promptVersion": "guildflow-intelligence-6",
+      "status": "SUCCEEDED",
+      "errorCode": null,
+      "requests": 1
+    }
+  ],
+  "successfulFullProjectPipelines": 0,
+  "finalDiagnostic": {
+    "candidateOrigin": "VERBATIM_OPERATOR_DIAGNOSTIC_NOT_AI_EXTRACTION",
+    "assessment": "SUPPORTED",
+    "completePipeline": false
+  },
+  "evaluation": {
+    "modes": [
+      "B2"
+    ],
+    "result": "FAILED",
+    "scopeFromActualExtraction": "OUT_OF_SCOPE",
+    "semanticGroundingFailurePreserved": true,
+    "baselineComparisonComplete": false,
+    "metrics": null
+  },
+  "publicTransactionsSent": 0,
+  "proposalsOrVotesSubmitted": 0,
+  "financialStateUnchanged": true,
+  "financialSummary": {
+    "budget": "2000000",
+    "outstanding": "0",
+    "paid": "1600000",
+    "refunded": "400000"
+  },
+  "runtimeProviderPausedAfterAllowance": true
+}

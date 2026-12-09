@@ -367,6 +367,13 @@
             "title": "Issueid",
             "type": "string"
           },
+          "maxProviderRequests": {
+            "default": 4,
+            "maximum": 4.0,
+            "minimum": 1.0,
+            "title": "Maxproviderrequests",
+            "type": "integer"
+          },
           "shareAuthorizedText": {
             "const": true,
             "title": "Shareauthorizedtext",

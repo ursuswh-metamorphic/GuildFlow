@@ -123,6 +123,34 @@ function financial(view) {
     let state = fs.existsSync(checkpointFile)
       ? JSON.parse(fs.readFileSync(checkpointFile, "utf8"))
       : {};
+    if (process.argv.includes("--retry-v3-with-owner-approved-project-cap-7")) {
+      const overview = await request("GET", prefix);
+      const failed = overview.analyses.find(a => a.id === state.jobId);
+      assert(failed && failed.status === "FAILED" && failed.errorCode === "CONTEXT_LIMIT" &&
+        failed.promptVersion === "guildflow-intelligence-3" && failed.trace.requests === 2 &&
+        state.previousRequests === 1, "Only the documented v3 context-limit failure may continue");
+      fs.copyFileSync(checkpointFile, path.join(privateDir, "phase4-smoke-failed-v3.json"), fs.constants.COPYFILE_EXCL);
+      fs.copyFileSync("docs/testing/phase4-groq-smoke.json", "docs/testing/phase4-groq-smoke-second-failure.json", fs.constants.COPYFILE_EXCL);
+      state = {...state, jobId: null, idempotencyKey: crypto.randomUUID(),
+        projectRequestCap: 7, previousRequests: 3,
+        previousAttempts: [...state.previousAttempts, {jobId: failed.id, status: failed.status,
+          errorCode: failed.errorCode, promptVersion: failed.promptVersion, requests: failed.trace.requests}]};
+      checkpoint(state);
+    }
+    const projectRequestCap = state.projectRequestCap || 4;
+    if (process.argv.includes("--retry-failed-v2-within-original-budget")) {
+      const overview = await request("GET", prefix);
+      const failed = overview.analyses.find(a => a.id === state.jobId);
+      assert(failed && failed.status === "FAILED" && failed.errorCode === "INVALID_SOURCE_SPAN" &&
+        failed.promptVersion === "guildflow-intelligence-2" && failed.trace.requests === 1 &&
+        !state.previousAttempts, "Only the single recorded v2 citation failure may be continued");
+      fs.copyFileSync(checkpointFile, path.join(privateDir, "phase4-smoke-failed-v2.json"), fs.constants.COPYFILE_EXCL);
+      fs.copyFileSync("docs/testing/phase4-groq-smoke.json", "docs/testing/phase4-groq-smoke-first-failure.json", fs.constants.COPYFILE_EXCL);
+      state = {...state, jobId: null, idempotencyKey: crypto.randomUUID(),
+        previousAttempts: [{jobId: failed.id, status: failed.status, errorCode: failed.errorCode,
+          promptVersion: failed.promptVersion, requests: failed.trace.requests}], previousRequests: 1};
+      checkpoint(state);
+    }
     const before = financial(
       await request("GET", `/projects/${projectId}/settlement`),
     );
@@ -171,6 +199,7 @@ function financial(view) {
           expectedSequence: state.sequence,
           baseVersion: state.baseVersion,
           shareAuthorizedText: true,
+          maxProviderRequests: Math.min(4, projectRequestCap - (state.previousRequests || 0)),
         },
         state.idempotencyKey,
       );
@@ -214,6 +243,7 @@ function financial(view) {
         BigInt(m.budget),
       );
     assert((job.trace.requests ?? 0) <= 4);
+    assert((state.previousRequests || 0) + (job.trace.requests ?? 0) <= projectRequestCap);
     const report = {
       kind: "REAL_GROQ_AUTHORIZED_PROJECT_SMOKE",
       projectId,
@@ -225,6 +255,9 @@ function financial(view) {
       promptVersion: job.promptVersion,
       contextHash: job.contextHash,
       trace: job.trace,
+      previousAttempts: state.previousAttempts || [],
+      combinedProjectRequests: (state.previousRequests || 0) + (job.trace.requests ?? 0),
+      projectRequestCap,
       scopeLabel: job.result?.analysis.scope.label ?? null,
       when: job.result?.when.decision ?? null,
       requirements: job.result?.analysis.requirements.length ?? 0,

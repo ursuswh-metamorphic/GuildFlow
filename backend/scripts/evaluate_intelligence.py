@@ -15,7 +15,7 @@ from app.intelligence.graph import candidate_graph, digest, impact_paths
 from app.intelligence.policy import AgentPolicyBoundary
 from app.intelligence.provider import PROMPT_VERSION, ProviderUnavailable, StructuredProvider
 from app.intelligence.schemas import AnalysisOutput, GroundingOutput
-from app.intelligence.service import run_analysis
+from app.intelligence.service import grounding_input, run_analysis
 
 
 def synthetic_context(case):
@@ -71,9 +71,7 @@ def baseline(mode, context, provider):
         return {"analysis": analysis.model_dump(), "baseline": "UNGATED_EVALUATION_ONLY"}
     boundary = AgentPolicyBoundary()
     boundary.analysis(analysis, context)
-    grounding = provider.complete(
-        "ground", {"context": context, "candidates": analysis.model_dump()}, GroundingOutput
-    )
+    grounding = provider.complete("ground", grounding_input(context, analysis), GroundingOutput)
     boundary.grounding(analysis, grounding)
     graph = candidate_graph(context, analysis, grounding)
     return {
@@ -89,6 +87,9 @@ def main():
     parser.add_argument("--config", type=Path, required=True)
     parser.add_argument("--case-id", default="out-of-scope")
     parser.add_argument("--max-requests", type=int, default=7)
+    parser.add_argument(
+        "--modes", nargs="+", choices=["B0", "B1", "B2"], default=["B0", "B1", "B2"]
+    )
     parser.add_argument("--authorize-api-spend", action="store_true")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
@@ -117,7 +118,7 @@ def main():
         "runs": [],
     }
     remaining = args.max_requests
-    for mode in ["B0", "B1", "B2"]:
+    for mode in dict.fromkeys(args.modes):
         provider = StructuredProvider(settings, capture_outputs=True)
         original_complete = provider.complete
 

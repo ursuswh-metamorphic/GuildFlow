@@ -1,0 +1,34 @@
+{
+  "kind": "REAL_PROJECT_SINGLE_SOURCE_GROUNDING_DIAGNOSTIC",
+  "promptVersion": "guildflow-intelligence-6",
+  "projectId": "7ef0a3c1-6cb9-4920-b920-f957b51b782f",
+  "contextHash": "89904ab1cb390a43875369dcbd28c5baeaebea5c610c786d1d5fcbf1e62b8da0",
+  "candidateOrigin": "VERBATIM_OPERATOR_DIAGNOSTIC_NOT_AI_EXTRACTION",
+  "financialMutations": 0,
+  "completePipeline": false,
+  "performanceMetricsPublished": false,
+  "status": "SUCCEEDED",
+  "assessments": [
+    {
+      "requirementId": "R1",
+      "status": "SUPPORTED",
+      "explanation": "The cited discussion event (C1S1) contains the exact text of the requirement statement, indicating that the requirement is directly sourced from the user-provided input."
+    }
+  ],
+  "trace": {
+    "requests": 1,
+    "inputTokens": 1208,
+    "outputTokens": 137,
+    "latencyMs": 1172,
+    "pacingMs": 0,
+    "usageComplete": true,
+    "inputUnitsByStage": {
+      "ground": 4330
+    },
+    "sourceIdsByStage": {
+      "ground": [
+        "event:3384ab2f-5b25-4e24-a64a-1dcc188165f0"
+      ]
+    }
+  }
+}

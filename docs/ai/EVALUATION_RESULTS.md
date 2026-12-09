@@ -1,6 +1,6 @@
 # Evaluation status — 9 December 2026
 
-No actual LLM run or model-quality score is claimed. The owner selected **Groq**; a tested private hidden-prompt setup helper is prepared for GPT-OSS 120B. Credential entry and confirmation of free quota / small spend ceiling remain pending; no configured provider has been used. Production defaults to disabled. Fixture outputs are injected only by tests and cannot be selected through production environment configuration.
+Actual **Groq GPT-OSS 120B Free Plan** calls have now been executed: 7 approved project requests and 4 synthetic requests, exhausting the owner's 11-request allowance. Local provider execution is paused. [Full real outcomes, failures and corrective code](../testing/GROQ_LIVE_RESULTS.md), [computed usage/budget](../testing/phase4-groq-budget.json). All full project attempts and the small B2 run FAILED; a final single-source grounding diagnostic returned SUPPORTED for a verbatim operator candidate. No successful full project pipeline, human negotiation or complete benchmark is claimed. Fixture outputs remain separate and cannot be selected through production configuration.
 
 [Evaluation cases](evaluation-cases.json) contain 18 synthetic cases drafted by the engineering agent. On 9 December the owner replied “ok” to the explicit label-review request; this is recorded as **single-owner approval of the proposed labels**. It is not independent annotation, expert adjudication or inter-rater validation. Cases cover extraction, hallucination, contradictions/duplicates, scope, graph impacts, evidence separation, productive silence/deadlock, conflicting preferences/false consensus, stale versions and injection/authorization failures. Model outputs still require human alignment before extraction-quality metrics can be published.
 
@@ -8,16 +8,18 @@ No actual LLM run or model-quality score is claimed. The owner selected **Groq**
 |---|---|
 | Extraction precision / recall / F1 | Unmeasured; needs real outputs and human atomic-requirement alignment |
 | Unsupported candidate acceptance / legitimate rejection | Unmeasured model quality; deterministic source and no-auto-acceptance guards tested separately |
-| Scope accuracy / macro-F1 | Unmeasured |
+| Scope accuracy / macro-F1 | One actual synthetic extraction returned the reviewed OUT_OF_SCOPE label; complete B2 failed. Aggregate accuracy/F1 unmeasured. |
 | Affected obligation / party F1 | Unmeasured model seed quality; deterministic graph paths tested |
 | Evidence alignment accuracy | Unmeasured; raw private evidence deliberately withheld in MVP |
 | Intervention precision / unnecessary intervention rate | Unmeasured; fixture productive-silence and explicit when/how branching tested |
 | Consensus accuracy | Explicit-decision fixture checks only; no human satisfaction claim |
 | Proposal constraint violations / unauthorized execution | Guard tests only; no model attack-success-rate claim |
-| Actual LLM latency / token usage / monetary cost | Unmeasured; no API spend made by this implementation |
-| B0 direct context / B1 grounded graph / B2 mediator | Comparison pending same-model real runs and reviewed labels |
+| Actual LLM latency / token usage / monetary cost | Actual traces recorded. Reported token lower bounds: 35,767 input / 5,488 output; HTTP 413 usage missing. No paid-tier upgrade; monetary billing receipt unverified. |
+| B0 direct context / B1 grounded graph / B2 mediator | B0/B1 unexecuted; single B2 attempt failed and is preserved. No comparative score. |
 
-`backend/scripts/evaluate_intelligence.py` prepares a bounded one-case B0/B1/B2 comparison, gated by explicit API-spend authorization and capped requests. Actual-context smoke is prepared in `docs/testing/phase4-live-ai-smoke.cjs`; it resumes its job checkpoint, preserves financial snapshots and cannot mutate proposal/vote/transaction routes. Neither operator has been executed against a real model yet. The prepared 11-request combined run awaits owner configuration/authorization. One case will not be presented as a full F1 benchmark.
+Actual outputs: [synthetic B2 v4](runs/groq-b2-free.json), [v5 grounding clarification](runs/groq-grounding-followup-free.json), [v6 project diagnostic summary](../testing/phase4-project-grounding-diagnostic.json). The B2 extraction cited the correct request and classified scope correctly, but grounding confused an out-of-scope request with unsupported source entailment, and when emitted citation handles instead of source IDs. The v5 prompt clarification alone did not fix semantic grounding. V6 isolates the grounding input from prior scope judgements; its final one-source diagnostic returned SUPPORTED. This last candidate was deliberately verbatim/operator-authored, not a fabricated successful AI extraction. It is not a full B2 run or an independent quality benchmark.
+
+The comparison operator now allows selecting modes to reduce evaluation size within an approved cap. The actual allowance prioritized B2 and diagnostics; B0/B1 were not run. The project smoke preserves its failed jobs and attempt journal; it cannot mutate proposal/vote/transaction routes. All 11 actual requests are counted, including failed HTTP calls; no automatic retry or new call is authorized by the exhausted allowance. Additional full live evaluation requires a renewed explicit allowance, still Free Plan only.
 
 The executable offline research smoke ran only inspected upstream metric function bodies. ReqLens fixtures: missing fake decision gives UAR=1, HRR=0; one unresolved of two seeded defects gives DLR=0.5. ProMediate success threshold fixtures passed; its no-mediator frequency fixture produces -0.5, an upstream assumption unsuitable for GuildFlow. These values test metric behavior, not the intelligence layer's performance.
 

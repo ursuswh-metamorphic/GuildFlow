@@ -1,0 +1,85 @@
+{
+  "kind": "REAL_GROQ_AUTHORIZED_PROJECT_SMOKE",
+  "projectId": "7ef0a3c1-6cb9-4920-b920-f957b51b782f",
+  "jobId": "3e9c9d5f-585a-42fd-a27d-d5630014b75b",
+  "issueId": "eb4e2bc8-d3fc-4b06-85ac-e64b4f4ccf74",
+  "status": "FAILED",
+  "errorCode": "CONTEXT_LIMIT",
+  "model": "openai/gpt-oss-120b",
+  "promptVersion": "guildflow-intelligence-3",
+  "contextHash": "89904ab1cb390a43875369dcbd28c5baeaebea5c610c786d1d5fcbf1e62b8da0",
+  "trace": {
+    "pacingMs": 58552,
+    "requests": 2,
+    "latencyMs": 4725,
+    "providerId": "969f53190ce6339b44ceb5c3abce0498e50e274414c548b3704f6b3bf894023c",
+    "inputTokens": 12820,
+    "outputTokens": 1557,
+    "requestLimit": 3,
+    "usageComplete": true
+  },
+  "previousAttempts": [
+    {
+      "jobId": "e0b683b1-0b40-418a-b9a0-8cea30f558cf",
+      "status": "FAILED",
+      "errorCode": "INVALID_SOURCE_SPAN",
+      "promptVersion": "guildflow-intelligence-2",
+      "requests": 1
+    }
+  ],
+  "combinedProjectRequests": 3,
+  "scopeLabel": null,
+  "when": null,
+  "requirements": 0,
+  "impacts": 0,
+  "acceptedObligations": 0,
+  "financialStateUnchanged": true,
+  "financialState": {
+    "chainId": 44005,
+    "escrow": "0x63a2adc3eda77d00e7839adfc5af8b52760ffb01",
+    "token": "0x456569838f1d43009a91eba4263147afd7233483",
+    "summary": {
+      "budget": "2000000",
+      "outstanding": "0",
+      "paid": "1600000",
+      "refunded": "400000"
+    },
+    "milestones": [
+      {
+        "id": "0x0101010101010101010101010101010101010101010101010101010101010101",
+        "budget": "2000000",
+        "paid": "1600000",
+        "refunded": "400000",
+        "outstanding": "0",
+        "states": [
+          {
+            "payee": "0x0f12709ae4bb04d12ff4a40d8832ccefac5a3ff9",
+            "state": "SETTLED",
+            "amount": "800000",
+            "paid": "800000",
+            "refunded": "0"
+          },
+          {
+            "payee": "0x2cfa0c5219c3130e2b3e01b25cc89e13d8df057e",
+            "state": "SETTLED",
+            "amount": "500000",
+            "paid": "500000",
+            "refunded": "0"
+          },
+          {
+            "payee": "0xe59264f89ac10fa40e5e3e0aaf09e876014a6562",
+            "state": "SETTLED",
+            "amount": "700000",
+            "paid": "300000",
+            "refunded": "400000"
+          }
+        ]
+      }
+    ]
+  },
+  "walletRequests": 0,
+  "publicTransactionsSent": 0,
+  "proposalOrVoteSubmitted": false,
+  "humanNegotiationComplete": false,
+  "rawInputOutput": "Private ACL-protected local files; no credentials included in model context"
+}

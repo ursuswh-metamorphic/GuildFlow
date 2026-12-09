@@ -1,0 +1,144 @@
+{
+  "kind": "REAL_SYNTHETIC_GROUNDING_FOLLOWUP",
+  "promptVersion": "guildflow-intelligence-5",
+  "model": "openai/gpt-oss-120b",
+  "input": {
+    "projectId": "synthetic-evaluation-only",
+    "focusIssueId": "out-of-scope",
+    "baseVersion": "1",
+    "manifestHash": null,
+    "sources": [
+      {
+        "id": "agreement:synthetic:scope",
+        "kind": "AGREEMENT",
+        "text": "REST API only. Web UI is excluded.",
+        "trust": "SIGNED",
+        "version": "1",
+        "effective_at": "SYNTHETIC",
+        "observed_at": "SYNTHETIC"
+      },
+      {
+        "id": "event:synthetic:request",
+        "kind": "DISCUSSION",
+        "text": "Add a web dashboard.",
+        "trust": "USER_STATEMENT",
+        "version": "1",
+        "effective_at": null,
+        "observed_at": "SYNTHETIC"
+      }
+    ],
+    "edges": [],
+    "participants": [
+      {
+        "id": "client",
+        "role": "CLIENT"
+      },
+      {
+        "id": "contributor-1",
+        "role": "CONTRIBUTOR"
+      },
+      {
+        "id": "contributor-2",
+        "role": "CONTRIBUTOR"
+      },
+      {
+        "id": "contributor-3",
+        "role": "CONTRIBUTOR"
+      }
+    ],
+    "protectedMilestoneIds": [
+      "synthetic-funded-api"
+    ],
+    "estimates": {
+      "cost": null,
+      "schedule": null,
+      "workload": null
+    },
+    "financialAuthority": "NONE; synthetic evaluation; no execution"
+  },
+  "candidate": {
+    "requirements": [
+      {
+        "id": "R1",
+        "statement": "Add a web dashboard.",
+        "classification": "FUNCTIONAL",
+        "citations": [
+          {
+            "sourceId": "event:synthetic:request",
+            "start": 0,
+            "end": 20,
+            "quote": "Add a web dashboard."
+          }
+        ],
+        "uncertainties": [
+          "The request conflicts with the signed agreement which limits scope to REST API only."
+        ]
+      }
+    ],
+    "relations": [
+      {
+        "source": "R1",
+        "target": "agreement:synthetic:scope",
+        "kind": "CONTRADICTS",
+        "explanation": "The requested web dashboard adds a Web UI component, which is explicitly excluded by the signed agreement ('REST API only. Web UI is excluded.')."
+      }
+    ],
+    "scope": {
+      "label": "OUT_OF_SCOPE",
+      "explanation": "The requested addition of a web dashboard violates the signed agreement that limits the project to a REST API only, making the request out of scope.",
+      "agreementCitations": [
+        {
+          "sourceId": "agreement:synthetic:scope",
+          "start": 0,
+          "end": 34,
+          "quote": "REST API only. Web UI is excluded."
+        }
+      ],
+      "affectedSourceIds": [
+        "agreement:synthetic:scope"
+      ]
+    },
+    "questions": []
+  },
+  "broadcasts": 0,
+  "performanceMetricsPublished": false,
+  "status": "SUCCEEDED",
+  "assessments": [
+    {
+      "requirementId": "R1",
+      "status": "CONTRADICTED",
+      "explanation": "The request to add a web dashboard conflicts with the signed agreement that limits the project to a REST API only, as cited in C1S1. Therefore the requirement is contradicted by the agreement."
+    }
+  ],
+  "trace": {
+    "requests": 1,
+    "inputTokens": 948,
+    "outputTokens": 150,
+    "latencyMs": 1141,
+    "pacingMs": 0,
+    "usageComplete": true,
+    "inputUnitsByStage": {
+      "ground": 3958
+    },
+    "sourceIdsByStage": {
+      "ground": [
+        "agreement:synthetic:scope",
+        "event:synthetic:request"
+      ]
+    }
+  },
+  "stageOutputs": [
+    {
+      "task": "ground",
+      "output": {
+        "assessments": [
+          {
+            "requirementId": "R1",
+            "status": "CONTRADICTED",
+            "explanation": "The request to add a web dashboard conflicts with the signed agreement that limits the project to a REST API only, as cited in C1S1. Therefore the requirement is contradicted by the agreement."
+          }
+        ]
+      }
+    }
+  ]
+}

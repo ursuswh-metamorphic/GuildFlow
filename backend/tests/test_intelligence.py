@@ -124,7 +124,7 @@ def issue_and_event(lead, project):
     return base, issue, event.json()
 
 
-def enqueue(api, person, project, issue, sequence=1, key=None):
+def enqueue(api, person, project, issue, sequence=1, key=None, request_limit=4):
     api.state.settings.ai_enabled = True
     api.state.settings.ai_model = "fixture-provider-test-only"
     return person.client.post(
@@ -134,6 +134,7 @@ def enqueue(api, person, project, issue, sequence=1, key=None):
             "expectedSequence": sequence,
             "baseVersion": project["activeVersion"],
             "shareAuthorizedText": True,
+            "maxProviderRequests": request_limit,
         },
         headers={
             "Origin": ORIGIN,
@@ -580,6 +581,159 @@ def test_provider_preindexed_unicode_spans_pacing_and_usage_on_invalid_output(mo
         provider.complete("ground", {}, GroundingOutput)
     assert calls == ["pace", "authorize", "http"]
     assert provider.trace["usageComplete"] and provider.trace["inputTokens"] == 12
+
+
+@pytest.mark.parametrize(
+    "reference,valid",
+    [
+        ({"citationId": "C1S1"}, True),
+        ({"citationId": "C99S1"}, False),
+        ({"citationId": "C1S1", "quote": "Forged text"}, False),
+        ({"sourceId": "signed", "start": 0, "end": 1, "quote": "X"}, False),
+    ],
+)
+def test_provider_citation_handles_resolve_exactly_and_reject_forgery(reference, valid):
+    source = "Đây là yêu cầu đã ký 🛡️."
+    context = {
+        "sources": [{"id": "signed", "text": source, "trust": "SIGNED"}],
+        "baseVersion": "1",
+    }
+    wire = {
+        "requirements": [
+            {
+                "id": "R1",
+                "statement": source,
+                "classification": "FUNCTIONAL",
+                "citations": [reference],
+                "uncertainties": [],
+            }
+        ],
+        "relations": [],
+        "questions": [],
+        "scope": {
+            "label": "IN_SCOPE",
+            "explanation": "Exact supplied source.",
+            "agreementCitations": [reference],
+            "affectedSourceIds": ["signed"],
+        },
+    }
+
+    def respond(request):
+        payload = json.loads(request.content)
+        schema = payload["response_format"]["json_schema"]["schema"]
+        assert schema["$defs"]["Citation"]["properties"]["citationId"]["enum"] == ["C1S1"]
+        return httpx.Response(
+            200,
+            json={
+                "choices": [{"finish_reason": "stop", "message": {"content": json.dumps(wire)}}],
+                "usage": {"prompt_tokens": 10, "completion_tokens": 10},
+            },
+        )
+
+    settings = Settings(ai_enabled=True, ai_endpoint="https://model.invalid/v1", ai_model="test")
+    provider = StructuredProvider(settings, httpx.MockTransport(respond), max_requests=1)
+    if valid:
+        result = provider.complete("extract", {"context": context}, AnalysisOutput)
+        citation = result.requirements[0].citations[0]
+        assert citation.sourceId == "signed" and citation.quote == source
+        assert citation.start == 0 and citation.end == len(source)
+        AgentPolicyBoundary().analysis(result, context)
+    else:
+        with pytest.raises(ProviderUnavailable, match="INVALID_CITATION_REFERENCE"):
+            provider.complete("extract", {"context": context}, AnalysisOutput)
+    with pytest.raises(ProviderUnavailable, match="REQUEST_LIMIT"):
+        provider.complete("ground", {}, GroundingOutput)
+    assert provider.trace["requests"] == 1
+
+
+def test_analysis_request_cap_is_strict_and_idempotency_bound(api):
+    from app.intelligence.schemas import AnalysisCreate
+
+    people, _, project = setup_team(api)
+    _, issue, _ = issue_and_event(people[0], project)
+    key = uuid4()
+    created = enqueue(api, people[0], project, issue, key=key, request_limit=3)
+    assert created.status_code == 202 and created.json()["trace"]["requestLimit"] == 3
+    assert enqueue(api, people[0], project, issue, key=key, request_limit=4).status_code == 409
+    for invalid in [0, 5, True, "3"]:
+        with pytest.raises(ValidationError):
+            AnalysisCreate(
+                issueId=issue["id"],
+                expectedSequence=1,
+                baseVersion="0",
+                shareAuthorizedText=True,
+                maxProviderRequests=invalid,
+            )
+
+
+def test_later_stage_wire_reuses_exact_citations_without_truncating_sources():
+    from app.intelligence.provider import indexed_context
+
+    source = "Exact source 🛡️ " * 60
+    data = {
+        "context": {"sources": [{"id": "signed", "text": source}]},
+        "analysis": {
+            "requirements": [
+                {
+                    "citations": [
+                        {"sourceId": "signed", "start": 0, "end": len(source), "quote": source}
+                    ]
+                }
+            ]
+        },
+    }
+    before = json.dumps(data, ensure_ascii=False)
+    wire = indexed_context(data)
+    assert wire["analysis"]["requirements"][0]["citations"] == [{"citationId": "C1S1"}]
+    assert "".join(span["quote"] for span in wire["context"]["sources"][0]["spans"]) == source
+    assert json.dumps(data, ensure_ascii=False) == before
+    assert len(json.dumps(wire, ensure_ascii=False)) < len(before)
+    data["analysis"]["requirements"][0]["citations"][0]["quote"] = "Forged"
+    assert "citationId" not in indexed_context(data)["analysis"]["requirements"][0]["citations"][0]
+
+
+def test_mediation_projection_retains_authority_dialogue_and_cited_evidence():
+    from app.intelligence.service import mediation_context
+
+    context = {
+        "protectedMilestoneIds": ["funded"],
+        "sources": [
+            {"id": id, "kind": kind, "text": id}
+            for id, kind in [
+                ("scope", "AGREEMENT"),
+                ("event", "DISCUSSION"),
+                ("party", "PARTY"),
+                ("cited", "EVIDENCE"),
+                ("uncited", "EVIDENCE"),
+            ]
+        ],
+        "edges": [{"source": "scope", "target": "uncited"}],
+    }
+    result = {
+        "analysis": {
+            "requirements": [{"citations": [{"sourceId": "cited"}]}],
+            "scope": {"agreementCitations": [{"sourceId": "scope"}]},
+        }
+    }
+    original = json.dumps(context)
+    focused = mediation_context(context, result)
+    assert [s["id"] for s in focused["sources"]] == ["scope", "event", "party", "cited"]
+    assert focused["protectedMilestoneIds"] == ["funded"]
+    assert focused["omittedUncitedEvidenceIds"] == ["uncited"] and not focused["edges"]
+    assert json.dumps(context) == original
+
+
+def test_independent_grounding_excludes_prior_scope_judgement_and_uncited_baseline():
+    from app.intelligence.service import grounding_input
+    from scripts.evaluate_intelligence import synthetic_context
+
+    context = synthetic_context({"id": "scope-separation", "request": "Add a dashboard."})
+    analysis = FixtureProvider().complete("extract", {"context": context}, AnalysisOutput)
+    payload = grounding_input(context, analysis)
+    assert [s["id"] for s in payload["context"]["sources"]] == ["event:synthetic:request"]
+    assert "scope" not in payload["candidates"] and "relations" not in payload["candidates"]
+    assert payload["candidates"]["requirements"][0]["statement"] == "Add a dashboard."
+    assert len(context["sources"]) == 2
 
 
 def test_snapshot_immutability_budget_and_cooldown(api):

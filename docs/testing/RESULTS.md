@@ -1,5 +1,11 @@
 # Final P0 hardening checkpoint — 2026-11-29
 
+## Actual Groq Free Plan continuation — 9 December 2026
+
+**11 actual requests** (7 project/4 synthetic), all within explicit owner allowance; paid budget US$0, no plan upgrade. Three full project attempts FAILED (source span, context size, provider HTTP 413). Synthetic B2 also FAILED despite correct out-of-scope extraction; grounding confused scope with entailment and when returned invalid source IDs. Final source-only one-request project diagnostic returned SUPPORTED for a verbatim operator candidate, not an end-to-end AI success. [Actual results and raw synthetic outputs](GROQ_LIVE_RESULTS.md), [computed request/usage totals](phase4-groq-budget.json).
+
+Targeted final tests **37 passed** (one warning, 24.09s), Node **69 passed**; generated/typecheck/Ruff and Docker API/worker builds passed. First full run 257 passed/1 historical Anvil RPC failure; subsequent Windows run hit native stack overflow. An isolated loopback-only Anvil preserves original state and passed **259 tests** at the intermediate checkpoint. Final local rerun/current-code CI remain separately tracked. These replace no historical result and are not added together.
+
 ## Phase 4 advisory intelligence — 9 December 2026
 
 Final full Python suite: **253 passed**, one warning, 380.90s, actual PostgreSQL/SMTP/Anvil integration; [log](phase4-full-python.txt). Targeted intelligence/proof suite: **29 passed**, 22.28s, explicitly injected provider/registry doubles; [log](phase4-python.txt). These counts overlap. Ruff check/format, generated types, typecheck and native/Docker production builds passed. Locked Node: **69 passed**; Foundry: **50 passed**, 0 failed/skipped; existing design suite: **37 passed**. Additive migration history preservation is [verified by counts and content digests](phase4-history.json).

@@ -1,7 +1,11 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {createPublicClient,createWalletClient,http,keccak256} from 'viem';
-const transport=http('http://127.0.0.1:8545');
+const rpcUrl=process.env.GUILDFLOW_TEST_RPC_URL||'http://127.0.0.1:8545';
+const parsedRpc=new URL(rpcUrl);
+assert.equal(parsedRpc.protocol,'http:','Local fixture RPC requires HTTP loopback');
+assert.ok(['127.0.0.1','localhost'].includes(parsedRpc.hostname)&&!parsedRpc.username&&!parsedRpc.password&&!parsedRpc.search&&!parsedRpc.hash&&parsedRpc.pathname==='/','Local fixtures require a loopback-only endpoint');
+const transport=http(rpcUrl);
 const client=createPublicClient({transport});
 assert.equal(await client.getChainId(),31337,'Refusing to deploy local fixtures on another chain');
 const [account]=await client.request({method:'eth_accounts'});

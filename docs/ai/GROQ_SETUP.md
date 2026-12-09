@@ -2,6 +2,8 @@
 
 Owner selected Groq on 9 December 2026. Official [structured-output documentation](https://console.groq.com/docs/structured-outputs) lists `openai/gpt-oss-120b` as supporting strict JSON Schema. The provider endpoint is **Groq**, `https://api.groq.com/openai/v1`; the `openai/` model-name prefix does not send requests to OpenAI. [Groq's API reference](https://console.groq.com/docs/api-reference) documents `max_completion_tokens`; [reasoning options](https://console.groq.com/docs/reasoning) support low effort for GPT-OSS.
 
+**Current authorization:** Free Plan only, no upgrade/payment; owner confirmed the key's organization is Free Plan and explicitly approved the named test-project payload/destination. The reallocated 7 project + 4 synthetic requests have all been consumed. Local QA provider execution is paused; do not rerun the commands below on that exhausted allowance. [Actual failures, corrective code and last diagnostic](../testing/GROQ_LIVE_RESULTS.md). No complete project pipeline or B0/B1/B2 benchmark passed. Credentials remain ACL-protected outside Git.
+
 1. Create/retrieve a key in the [Groq console](https://console.groq.com/keys). Account authentication and credential generation belong to the owner. Do not paste the key into chat.
 2. Win+R → `powershell.exe -NoProfile -NoExit -File "G:\GuildFlow\scripts\configure-groq.ps1"`. Enter only the Groq key at the hidden prompt. This validates NTFS/protected ACLs, writes `%LOCALAPPDATA%\GuildFlow\ai\groq.env`, preserves an existing file and makes no API or blockchain request. It never requests wallet keys.
 3. Confirm free-quota-only operation or the approved small spending ceiling before the engineering agent activates the provider. No paid plan or billing change is performed automatically.

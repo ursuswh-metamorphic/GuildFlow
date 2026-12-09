@@ -97,3 +97,8 @@ Replacement recovery (ADR 0006): ordinary `/broadcast` still rejects another has
 
 ## Integration contract
 Generate OpenAPI/ABI and commit deterministic artifacts. Current shared agreement fixture compares canonical bytes, proofs, digest and five signatures across JS/Python/Solidity. Backend component tests explicitly mock RPC; the separate registry E2E uses real PostgreSQL, SMTP and Anvil. Aevum deployment preparation is read-only until a user-controlled test wallet broadcasts. Health `/health/live`, `/health/ready` includes DB/heartbeat-worker/RPC freshness separately; it is foundation readiness, not payment readiness, email delivery or contract-finality acceptance. No sensitive details returned in error payloads.
+# Phase 4 provider-boundary refinement — 9 December 2026
+
+Analysis creation accepts optional `maxProviderRequests` (strict integer 1–4, default 4). The selected cap is stored with the job, bound to the idempotency key and enforced before outbound provider calls. Reusing a key with a different cap returns conflict. A caller cannot lower a running snapshot's cap by starting a duplicate request; successful cached results can be read without new calls. Other authorization, sharing, quota, version and financial controls are unchanged.
+
+Provider prompt v3 uses enumerated citation handles from the authorized snapshot; the server resolves them to exact public `sourceId/start/end/quote` citations before existing validation. Unknown or augmented handles are rejected. This is an internal wire protocol, not permission to accept unsupported requirements or change commitments.
