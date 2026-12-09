@@ -42,6 +42,45 @@ class Settings(BaseSettings):
     github_client_secret: SecretStr | None = None
     github_webhook_secret: SecretStr | None = None
     github_callback_url: str = "http://localhost:8000/api/v1/integrations/github/callback"
+    ai_enabled: bool = False
+    ai_endpoint: str | None = None
+    ai_model: str | None = None
+    ai_api_key: SecretStr | None = None
+    ai_max_output_tokens: int = 4000
+    ai_max_input_tokens: int = 24000
+    ai_daily_jobs_per_user: int = 4
+
+    @model_validator(mode="after")
+    def intelligence_configuration(self):
+        if self.ai_endpoint == "":
+            self.ai_endpoint = None
+        if self.ai_model == "":
+            self.ai_model = None
+        if self.ai_endpoint:
+            endpoint = urlsplit(self.ai_endpoint)
+            if (
+                endpoint.username
+                or endpoint.password
+                or endpoint.query
+                or endpoint.fragment
+                or endpoint.scheme != "https"
+                and not (
+                    self.environment == "local"
+                    and endpoint.scheme == "http"
+                    and endpoint.hostname in {"localhost", "127.0.0.1"}
+                )
+                or not endpoint.hostname
+            ):
+                raise ValueError("AI endpoint requires HTTPS or explicit local loopback")
+        if self.ai_enabled and not (self.ai_endpoint and self.ai_model):
+            raise ValueError("Enabled AI requires an explicit endpoint and model")
+        if (
+            not 256 <= self.ai_max_output_tokens <= 8000
+            or not 2000 <= self.ai_max_input_tokens <= 64000
+            or not 1 <= self.ai_daily_jobs_per_user <= 20
+        ):
+            raise ValueError("AI limits exceed the bounded MVP configuration")
+        return self
 
     @field_validator("registry_address", "escrow_address", "evidence_address", "token_address")
     @classmethod

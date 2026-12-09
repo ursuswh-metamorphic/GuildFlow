@@ -1,4 +1,20 @@
 # 08 — API specification
+
+## Phase 4 advisory intelligence contract — 9 December 2026
+
+The owner authorized bounded advisory intelligence after P0. All new routes retain authenticated project ACLs; mutations retain Origin, CSRF and rate limits. Generated OpenAPI/TypeScript specify exact payloads.
+
+| Route under `/api/v1` | Meaning |
+|---|---|
+| GET project `/intelligence` | Bounded discussion, issues, explicit preferences, analysis job results/errors and provider availability |
+| GET project `/intelligence/context?issueId=...` | Authorized source preview and fingerprint; no private evidence bytes, credentials or signatures |
+| POST project `/intelligence/issues`, `/intelligence/discussion` | Authenticated actor, issue/project binding, base version and expected event sequence; append-only discussion |
+| POST project `/intelligence/analyses` | UUID Idempotency-Key, sequence/base version and explicit text-sharing consent; durable QUEUED/RUNNING/SUCCEEDED/FAILED/STALE states; disabled provider 503, budget 429, stale input 409 |
+| POST `/intelligence/analyses/{id}/preferences` | Per-option explicit preference/approval/disagreement/withdrawal; silence unresolved, no governance or financial authority |
+| POST `/intelligence/analyses/{id}/reviews` | Reviewed SAVE/REJECT/SUBMIT, context hash and optional edited ProposalCreate; SUBMIT reuses existing proposal role/version/funded-state checks |
+| GET project `/intelligence/claim-recommendations` | Deterministic confirmed-state fixed-recipient eligibility only; no model tool, calldata, intent, signing or execution |
+
+Model financial milestone/removal drafts and funded shared-prose rewrites are rejected. Humans author prospective financial terms through existing milestone APIs. Duplicate project/issue analysis snapshots are reused; invalid generation never becomes an empty successful answer. Semantic private-evidence scoring and autonomous settlement remain deferred. Earlier P1-deferral statements in this baseline are superseded only for this explicitly authorized advisory slice.
 REST JSON `/api/v1`; OpenAPI generated from Pydantic, generate TS client; no hand-maintained duplicate types. Cookie session HttpOnly Secure SameSite=Lax (local dev explicit), CSRF for mutations, strict CORS. Every endpoint project ACL, role and version checks. Cursor pagination `{items,nextCursor}`. Amounts/timestamps decimal strings where protocol requires; UTC ISO timestamps for display. bytes32/address validated; structured errors `{code,message,details?,requestId}`; status 400 invalid, 401 unauthenticated, 403 unauthorized, 404 inaccessible/not found, 409 conflict/stale, 422 semantic, 429 limit, 503 RPC unavailable. Idempotency-Key for mutations involving tx intents/uploads; repeat same payload returns same response, conflicting payload 409.
 
 | Method + path | Request → response / permission |

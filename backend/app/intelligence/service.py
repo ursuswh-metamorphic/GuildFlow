@@ -1,0 +1,187 @@
+"""One typed workflow. No independent runtime agents or automatic governance actions."""
+
+from datetime import UTC, datetime, timedelta
+
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+
+from app.auth.dependencies import Actor
+from app.auth.models import LoginSession, User
+from app.core.errors import APIError, conflict
+from app.intelligence.context import ProjectContextAssembler
+from app.intelligence.graph import candidate_graph, impact_paths
+from app.intelligence.models import AnalysisJob
+from app.intelligence.policy import AgentPolicyBoundary, PolicyViolation
+from app.intelligence.provider import ProviderUnavailable, StructuredProvider
+from app.intelligence.schemas import AnalysisOutput, GroundingOutput, HowOutput, WhenOutput
+
+
+def run_analysis(context: dict, provider, authorize=None, cooldown=False) -> dict:
+    def complete(task, data, schema):
+        if authorize:
+            authorize()
+        return provider.complete(task, data, schema)
+
+    boundary = AgentPolicyBoundary()
+    analysis = complete("extract", {"context": context}, AnalysisOutput)
+    boundary.analysis(analysis, context)
+    grounding = complete(
+        "ground",
+        {
+            "context": context,
+            "candidates": analysis.model_dump(),
+        },
+        GroundingOutput,
+    )
+    boundary.grounding(analysis, grounding)
+    graph = candidate_graph(context, analysis, grounding)
+    supported = {a.requirementId for a in grounding.assessments if a.status == "SUPPORTED"}
+    result = {
+        "analysis": analysis.model_dump(),
+        "grounding": grounding.model_dump(),
+        "impacts": impact_paths(graph["nodes"], graph["edges"], analysis.scope.affectedSourceIds),
+        "acceptedObligations": [],
+        "humanReviewRequired": True,
+        "estimates": context["estimates"],
+        "evidenceAlignment": "NOT_ASSESSED_PRIVATE_BYTES_WITHHELD",
+    }
+    when = (
+        WhenOutput(
+            decision="NO_INTERVENTION",
+            sourceIds=[],
+            explanation="Mediation cooldown; humans can continue the discussion.",
+        )
+        if cooldown
+        else complete("when", {"context": context, "analysis": result}, WhenOutput)
+    )
+    source_ids = {s["id"] for s in context["sources"]}
+    if not set(when.sourceIds) <= source_ids:
+        raise PolicyViolation("UNKNOWN_MEDIATION_REFERENCE")
+    if when.decision != "NO_INTERVENTION" and (not when.sourceIds or not supported):
+        # Failure to ground a request is not a license to invent a mediation issue.
+        when = WhenOutput(
+            decision="NO_INTERVENTION",
+            sourceIds=[],
+            explanation="No grounded candidate; human clarification required.",
+        )
+    result["when"] = when.model_dump()
+    result["mediation"] = None
+    if when.decision != "NO_INTERVENTION":
+        how = complete(
+            "how",
+            {
+                "context": context,
+                "analysis": result,
+                "decision": when.model_dump(),
+            },
+            HowOutput,
+        )
+        if how.proposal:
+            boundary.proposal(how.proposal, context)
+        result["mediation"] = how.model_dump()
+    return result
+
+
+def assert_current(db, job, registry, identity):
+    context, fingerprint = ProjectContextAssembler().assemble(
+        db, job.project_id, identity, registry, job.issue_id
+    )
+    if fingerprint != job.context_hash:
+        raise conflict("Analysis is stale; request analysis of the current project context.")
+    return context
+
+
+def process_one(engine, settings, registry, provider_factory=None):
+    """Claim once with a lease; crashed jobs fail rather than silently spending again."""
+    now = datetime.now(UTC)
+    with Session(engine) as db, db.begin():
+        expired = list(
+            db.scalars(
+                select(AnalysisJob)
+                .where(
+                    AnalysisJob.status == "RUNNING",
+                    AnalysisJob.lease_until < now,
+                )
+                .with_for_update(skip_locked=True)
+                .limit(10)
+            )
+        )
+        for row in expired:
+            row.status, row.error_code = "FAILED", "WORKER_LEASE_EXPIRED"
+        job = db.scalar(
+            select(AnalysisJob)
+            .where(AnalysisJob.status == "QUEUED")
+            .order_by(AnalysisJob.created_at, AnalysisJob.id)
+            .with_for_update(skip_locked=True)
+            .limit(1)
+        )
+        if job is None:
+            return bool(expired)
+        job.status, job.lease_until = "RUNNING", now + timedelta(minutes=5)
+        job_id, context = job.id, job.context
+        recent = db.scalar(
+            select(AnalysisJob)
+            .where(
+                AnalysisJob.project_id == job.project_id,
+                AnalysisJob.issue_id == job.issue_id,
+                AnalysisJob.status == "SUCCEEDED",
+                AnalysisJob.created_at > now - timedelta(seconds=60),
+            )
+            .order_by(AnalysisJob.created_at.desc())
+            .limit(1)
+        )
+        cooldown = bool(recent and recent.result and recent.result.get("mediation"))
+    provider = provider_factory() if provider_factory else StructuredProvider(settings)
+    result, error = None, None
+    try:
+        # Recheck authorization immediately before disclosing anything to a provider.
+        def authorize():
+            with Session(engine) as db, db.begin():
+                job = db.get(AnalysisJob, job_id)
+                assert_current(db, job, registry, job_actor(db, job))
+
+        result = run_analysis(context, provider, authorize, cooldown)
+    except PolicyViolation as exc:
+        error = str(exc)
+    except ProviderUnavailable as exc:
+        error = str(exc)
+    except APIError:
+        error = "CONTEXT_STALE_OR_UNAUTHORIZED"
+    except Exception:
+        error = "ANALYSIS_FAILED"
+    with Session(engine) as db, db.begin():
+        job = db.scalar(select(AnalysisJob).where(AnalysisJob.id == job_id).with_for_update())
+        if job.status != "RUNNING":
+            return True
+        if error is None:
+            try:
+                assert_current(db, job, registry, job_actor(db, job))
+            except Exception:
+                error = "CONTEXT_CHANGED_DURING_ANALYSIS"
+        job.trace = provider.trace
+        job.status = (
+            "SUCCEEDED"
+            if error is None
+            else "STALE"
+            if error
+            in {
+                "CONTEXT_CHANGED_DURING_ANALYSIS",
+                "CONTEXT_STALE_OR_UNAUTHORIZED",
+            }
+            else "FAILED"
+        )
+        job.error_code, job.result = error, result if error is None else None
+        if error is None:
+            job.graph = candidate_graph(
+                job.context,
+                AnalysisOutput.model_validate(result["analysis"]),
+                GroundingOutput.model_validate(result["grounding"]),
+            )
+    return True
+
+
+def job_actor(db, job):
+    session = db.get(LoginSession, job.session_id)
+    if not session or session.revoked_at or session.expires_at <= datetime.now(UTC):
+        raise APIError(403, "AUTHORIZATION_EXPIRED", "Analysis authorization expired.")
+    return Actor(db.get(User, job.created_by), session, "")

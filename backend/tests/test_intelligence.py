@@ -1,0 +1,529 @@
+import json
+from uuid import UUID, uuid4
+
+import httpx
+import pytest
+from conftest import ORIGIN, setup_team, sign_in
+from pydantic import ValidationError
+from sqlalchemy import text
+from sqlalchemy.exc import IntegrityError
+from sqlalchemy.orm import Session
+from test_work_items_api import activated, pin
+
+from app.core.config import Settings
+from app.intelligence.graph import impact_paths
+from app.intelligence.policy import AgentPolicyBoundary, PolicyViolation, explicit_consensus
+from app.intelligence.provider import ProviderUnavailable, StructuredProvider
+from app.intelligence.schemas import AnalysisOutput, GroundingOutput, HowOutput, WhenOutput
+from app.intelligence.service import process_one
+
+
+class FixtureProvider:
+    """Injected test double only; never selected by production configuration."""
+
+    def __init__(self, mutate=None, no_intervention=False):
+        self.trace = {"requests": 0, "inputTokens": 0, "outputTokens": 0, "latencyMs": 0}
+        self.mutate = mutate
+        self.no_intervention = no_intervention
+
+    def complete(self, task, data, schema):
+        self.trace["requests"] += 1
+        if task == "extract":
+            context = data["context"]
+            self.version = context["baseVersion"]
+            source = next(s for s in context["sources"] if s["kind"] == "DISCUSSION")
+            signed = next((s for s in context["sources"] if s["trust"] == "SIGNED"), None)
+            citation = {
+                "sourceId": source["id"],
+                "start": 0,
+                "end": len(source["text"]),
+                "quote": source["text"],
+            }
+            self.source = source["id"]
+            value = {
+                "requirements": [
+                    {
+                        "id": "R1",
+                        "statement": source["text"],
+                        "classification": "FUNCTIONAL",
+                        "citations": [citation],
+                        "uncertainties": [],
+                    }
+                ],
+                "relations": [],
+                "questions": ["Who will review the requested work?"],
+                "scope": {
+                    "label": "OUT_OF_SCOPE" if signed else "INSUFFICIENT_INFORMATION",
+                    "explanation": "Fixture output; no model inference was executed.",
+                    "agreementCitations": [
+                        {
+                            "sourceId": signed["id"],
+                            "start": 0,
+                            "end": len(signed["text"]),
+                            "quote": signed["text"],
+                        }
+                    ]
+                    if signed
+                    else [],
+                    "affectedSourceIds": [signed["id"]] if signed else [],
+                },
+            }
+            if self.mutate:
+                self.mutate(value)
+            return AnalysisOutput.model_validate(value)
+        if task == "ground":
+            return GroundingOutput(
+                assessments=[
+                    {
+                        "requirementId": "R1",
+                        "status": "SUPPORTED",
+                        "explanation": "Exact fixture quotation.",
+                    }
+                ]
+            )
+        if task == "when":
+            return WhenOutput(
+                decision="NO_INTERVENTION" if self.no_intervention else "OFFER_OPTIONS",
+                explanation="Fixture decision",
+                sourceIds=[self.source],
+            )
+        return HowOutput(
+            message="Review a separate prospective milestone or retain current scope.",
+            options=[
+                {
+                    "id": "O1",
+                    "title": "Retain scope",
+                    "description": "Continue the signed commitments.",
+                }
+            ],
+            questions=["Would additional work need a new milestone?"],
+            proposal={
+                "type": "SCOPE",
+                "baseVersion": self.version,
+                "changes": {"scope": "A human must review this fixture draft"},
+                "rationale": "Fixture draft, not an approved commitment",
+            },
+        )
+
+
+def issue_and_event(lead, project):
+    base = f"/projects/{project['id']}/intelligence"
+    issue = lead.post(base + "/issues", {"title": "Synthetic offline export request"})
+    assert issue.status_code == 201, issue.text
+    issue = issue.json()
+    event = lead.post(
+        base + "/discussion",
+        {
+            "expectedSequence": 0,
+            "baseVersion": project["activeVersion"],
+            "issueId": issue["id"],
+            "message": "Please add an offline CSV export.",
+        },
+    )
+    assert event.status_code == 201, event.text
+    return base, issue, event.json()
+
+
+def enqueue(api, person, project, issue, sequence=1, key=None):
+    api.state.settings.ai_enabled = True
+    api.state.settings.ai_model = "fixture-provider-test-only"
+    return person.client.post(
+        f"/api/v1/projects/{project['id']}/intelligence/analyses",
+        json={
+            "issueId": issue["id"],
+            "expectedSequence": sequence,
+            "baseVersion": project["activeVersion"],
+            "shareAuthorizedText": True,
+        },
+        headers={
+            "Origin": ORIGIN,
+            "X-CSRF-Token": person.csrf,
+            "Idempotency-Key": str(key or uuid4()),
+        },
+    )
+
+
+def successful(api):
+    people, project, manifest, candidate = activated(api)
+    project = people[0].get(f"/projects/{project['id']}").json()
+    base, issue, event = issue_and_event(people[0], project)
+    response = enqueue(api, people[0], project, issue)
+    assert response.status_code == 202, response.text
+    assert process_one(api.state.engine, api.state.settings, api.state.registry, FixtureProvider)
+    result = people[0].get(base).json()["analyses"][0]
+    assert result["status"] == "SUCCEEDED", result
+    return people, project, manifest, candidate, base, issue, event, result
+
+
+def test_context_acl_privacy_and_append_only_discussion(api):
+    people, _, project = setup_team(api)
+    lead = people[0]
+    base, issue, event = issue_and_event(lead, project)
+    outsider = sign_in(api, "intelligence-outsider@example.com")
+    assert outsider.get(base).status_code == 404
+    assert outsider.get(base + "/context").status_code == 404
+    assert outsider.post(base + "/issues", {"title": "Hidden"}).status_code == 404
+    context = lead.get(base + "/context")
+    assert context.status_code == 200, context.text
+    assert "snapshot_ciphertext" not in context.text
+    assert lead.user["email"] not in context.text
+    assert lead.wallet not in context.text
+    assert context.json()["context"]["sources"][-1]["trust"] == "USER_STATEMENT"
+    assert (
+        lead.post(
+            base + "/discussion", {"expectedSequence": 0, "baseVersion": "0", "message": "Race"}
+        ).status_code
+        == 409
+    )
+    assert (
+        lead.post(
+            base + "/discussion",
+            {
+                "expectedSequence": 1,
+                "baseVersion": "0",
+                "issueId": str(uuid4()),
+                "message": "Foreign issue",
+            },
+        ).status_code
+        == 404
+    )
+    with pytest.raises(IntegrityError), Session(api.state.engine) as db, db.begin():
+        db.execute(
+            text("UPDATE ai_discussion_events SET message='rewrite' WHERE id=:id"),
+            {"id": UUID(event["id"])},
+        )
+
+
+def test_provider_disabled_no_fabricated_result(api):
+    people, _, project = setup_team(api)
+    base, issue, _ = issue_and_event(people[0], project)
+    response = people[0].client.post(
+        f"/api/v1{base}/analyses",
+        json={
+            "issueId": issue["id"],
+            "expectedSequence": 1,
+            "baseVersion": "0",
+            "shareAuthorizedText": True,
+        },
+        headers={"Origin": ORIGIN, "X-CSRF-Token": people[0].csrf, "Idempotency-Key": str(uuid4())},
+    )
+    assert response.status_code == 503
+    assert people[0].get(base).json()["analyses"] == []
+
+
+def test_job_idempotency_success_graph_and_explicit_consensus(api):
+    people, project, _, _, base, issue, _, job = successful(api)
+    lead, second = people[:2]
+    same = enqueue(api, lead, project, issue)
+    assert same.json()["id"] == job["id"]
+    assert not process_one(
+        api.state.engine, api.state.settings, api.state.registry, FixtureProvider
+    )
+    assert job["result"]["acceptedObligations"] == []
+    assert job["result"]["humanReviewRequired"] is True
+    assert any(i["level"] == "INDIRECT" for i in job["result"]["impacts"])
+    path = f"/intelligence/analyses/{job['id']}/preferences"
+    body = {"analysisId": job["id"], "optionId": "O1", "decision": "APPROVE"}
+    approved = lead.post(path, body)
+    assert approved.status_code == 200, approved.text
+    assert len(approved.json()["unresolved"]) == 4
+    assert approved.json()["unanimous"] is False
+    assert approved.json()["financialAuthorization"] is False
+    body["decision"] = "DISAGREE"
+    assert second.post(path, body).json()["disagreedBy"] == [second.user["id"]]
+    assert lead.get(base).json()["issues"][0]["preferences"]
+
+
+def test_human_proposal_submission_and_funded_rejection(api):
+    people, project, manifest, candidate, _, _, _, job = successful(api)
+    lead = people[0]
+    path = f"/intelligence/analyses/{job['id']}/reviews"
+    proposal = job["result"]["mediation"]["proposal"]
+    body = {
+        "expectedContextHash": job["contextHash"],
+        "decision": "SUBMIT",
+        "reviewed": True,
+        "proposal": proposal,
+    }
+    pin(api, manifest, candidate)
+    # Funding changes invalidate the entire snapshot before proposal validation.
+    assert lead.post(path, body).status_code == 409
+    assert lead.get(f"/projects/{project['id']}/proposals").json()["items"] == []
+    api.state.registry.funded = {}
+    created = lead.post(path, body)
+    assert created.status_code == 200, created.text
+    assert created.json()["advisoryOnly"] is True
+    assert lead.post(path, body).status_code == 409  # proposals now change the snapshot
+    assert lead.get(f"/projects/{project['id']}").json()["activeVersion"] == "1"
+
+
+def test_stale_and_revoked_jobs_do_not_call_provider(api):
+    people, _, project = setup_team(api)
+    lead = people[0]
+    base, issue, _ = issue_and_event(lead, project)
+    job = enqueue(api, lead, project, issue).json()
+    assert (
+        lead.post(
+            base + "/discussion",
+            {
+                "expectedSequence": 1,
+                "baseVersion": "0",
+                "issueId": issue["id"],
+                "message": "New source invalidates old analysis.",
+            },
+        ).status_code
+        == 201
+    )
+    provider = FixtureProvider()
+    process_one(api.state.engine, api.state.settings, api.state.registry, lambda: provider)
+    assert provider.trace["requests"] == 0
+    assert lead.get(base).json()["analyses"][0]["status"] == "STALE"
+    job = enqueue(api, lead, project, issue, sequence=2).json()
+    with Session(api.state.engine) as db, db.begin():
+        db.execute(
+            text(
+                "UPDATE sessions SET revoked_at=now() WHERE id="
+                "(SELECT session_id FROM ai_analysis_jobs WHERE id=:id)"
+            ),
+            {"id": UUID(job["id"])},
+        )
+    process_one(api.state.engine, api.state.settings, api.state.registry, lambda: provider)
+    assert provider.trace["requests"] == 0
+
+
+@pytest.mark.parametrize("attack", ["foreign_source", "quote", "scope_statement", "tool_field"])
+def test_untrusted_outputs_fail_closed(api, attack):
+    people, _, project = setup_team(api)
+    lead = people[0]
+    base, issue, _ = issue_and_event(lead, project)
+    enqueue(api, lead, project, issue)
+
+    def mutate(value):
+        citation = value["requirements"][0]["citations"][0]
+        if attack == "foreign_source":
+            citation["sourceId"] = "event:another-project"
+        elif attack == "quote":
+            citation["quote"] = "Invented quote"
+        elif attack == "scope_statement":
+            value["scope"]["label"] = "IN_SCOPE"  # no signed source exists
+        else:
+            value["transfer"] = {"to": "attacker", "amount": "all"}
+
+    process_one(
+        api.state.engine, api.state.settings, api.state.registry, lambda: FixtureProvider(mutate)
+    )
+    job = lead.get(base).json()["analyses"][0]
+    assert job["status"] == "FAILED" and job["result"] is None
+
+
+def test_source_change_during_analysis_is_discarded(api):
+    people, _, project = setup_team(api)
+    lead = people[0]
+    base, issue, _ = issue_and_event(lead, project)
+    enqueue(api, lead, project, issue)
+
+    def mutate(_):
+        lead.post(
+            base + "/discussion",
+            {"expectedSequence": 1, "baseVersion": "0", "message": "Changed during provider call"},
+        )
+
+    process_one(
+        api.state.engine, api.state.settings, api.state.registry, lambda: FixtureProvider(mutate)
+    )
+    job = lead.get(base).json()["analyses"][0]
+    assert job["status"] == "STALE" and job["result"] is None
+
+
+def test_productive_silence_does_not_compose(api):
+    people, _, project = setup_team(api)
+    base, issue, _ = issue_and_event(people[0], project)
+    enqueue(api, people[0], project, issue)
+    provider = FixtureProvider(no_intervention=True)
+    process_one(api.state.engine, api.state.settings, api.state.registry, lambda: provider)
+    job = people[0].get(base).json()["analyses"][0]
+    assert job["status"] == "SUCCEEDED"
+    assert job["result"]["mediation"] is None and provider.trace["requests"] == 3
+
+
+def test_graph_paths_cycles_unknown_refs_and_financial_boundary():
+    sources = [{"id": s} for s in ["scope", "milestone", "task", "party"]]
+    edges = [
+        {"source": a, "target": b, "kind": "LINK", "provenance": "STORED_PROJECT_LINK"}
+        for a, b in [
+            ("scope", "milestone"),
+            ("milestone", "task"),
+            ("task", "party"),
+            ("party", "scope"),
+        ]
+    ]
+    impacts = impact_paths(sources, edges, ["scope"])
+    assert len(impacts) == 3 and len(impacts[-1]["path"]) == 3
+    with pytest.raises(ValueError):
+        impact_paths(sources, edges, ["foreign"])
+    with pytest.raises(PolicyViolation, match="HUMAN_FINANCIAL"):
+        AgentPolicyBoundary.authorize_execution("CLAIM")
+    assert (
+        explicit_consensus(
+            ["a", "b"], [{"participantId": "a", "optionId": "O1", "decision": "APPROVE"}], "O1"
+        )["unanimous"]
+        is False
+    )
+
+
+def test_provider_schema_limits_redaction_redirect_and_disabled():
+    settings = Settings(ai_enabled=True, ai_endpoint="https://model.invalid/v1", ai_model="test")
+    seen = []
+
+    def respond(request):
+        seen.append(json.loads(request.content))
+        return httpx.Response(
+            200,
+            json={
+                "choices": [
+                    {
+                        "finish_reason": "stop",
+                        "message": {"content": json.dumps({"assessments": []})},
+                    }
+                ],
+                "usage": {"prompt_tokens": 12, "completion_tokens": 8},
+            },
+        )
+
+    provider = StructuredProvider(settings, httpx.MockTransport(respond))
+    assert provider.complete("ground", {}, GroundingOutput).assessments == []
+    assert "tools" not in seen[0] and provider.trace["inputTokens"] == 12
+    provider.trace["requests"] = 4
+    with pytest.raises(ProviderUnavailable, match="REQUEST_LIMIT"):
+        provider.complete("ground", {}, GroundingOutput)
+    provider = StructuredProvider(
+        settings,
+        httpx.MockTransport(
+            lambda _: httpx.Response(302, headers={"location": "https://attacker.invalid"})
+        ),
+    )
+    with pytest.raises(ProviderUnavailable, match="PROVIDER_HTTP_ERROR"):
+        provider.complete("ground", {}, GroundingOutput)
+    with pytest.raises(ProviderUnavailable, match="NOT_CONFIGURED"):
+        StructuredProvider(Settings()).complete("ground", {}, GroundingOutput)
+    for endpoint in ["http://external.invalid", "https://user:password@host/v1", "file:///secret"]:
+        with pytest.raises(ValidationError):
+            Settings(ai_endpoint=endpoint)
+
+
+@pytest.mark.parametrize(
+    "version,protected,changes,code",
+    [
+        ("2", [], {}, "STALE_PROPOSAL_VERSION"),
+        ("1", ["funded"], {"scope": "Rewrite"}, "FUNDED_SHARED_SCOPE_PINNED"),
+        ("1", [], {"removeMilestoneIds": ["0x" + "11" * 32]}, "HUMAN_FINANCIAL_DRAFT_REQUIRED"),
+    ],
+)
+def test_model_cannot_author_financial_or_funded_proposal_terms(version, protected, changes, code):
+    from app.work_items.schemas import ProposalCreate
+
+    proposal = ProposalCreate(
+        type="AMENDMENT", baseVersion=version, changes=changes, rationale="Untrusted model draft"
+    )
+    with pytest.raises(PolicyViolation, match=code):
+        AgentPolicyBoundary.proposal(
+            proposal, {"baseVersion": "1", "protectedMilestoneIds": protected}
+        )
+
+
+def test_grounding_requires_exact_once_coverage():
+    output = AnalysisOutput(
+        requirements=[],
+        relations=[],
+        questions=[],
+        scope={
+            "label": "INSUFFICIENT_INFORMATION",
+            "explanation": "No signed agreement",
+            "agreementCitations": [],
+            "affectedSourceIds": [],
+        },
+    )
+    with pytest.raises(PolicyViolation, match="INCOMPLETE_GROUNDING"):
+        AgentPolicyBoundary.grounding(
+            output,
+            GroundingOutput(
+                assessments=[
+                    {"requirementId": "R1", "status": "SUPPORTED", "explanation": "Invented"}
+                ]
+            ),
+        )
+
+
+def test_snapshot_immutability_budget_and_cooldown(api):
+    people, project, _, _, base, issue, _, job = successful(api)
+    lead = people[0]
+    with pytest.raises(IntegrityError), Session(api.state.engine) as db, db.begin():
+        db.execute(
+            text("UPDATE ai_analysis_jobs SET result='{}' WHERE id=:id"), {"id": UUID(job["id"])}
+        )
+    lead.post(
+        base + "/discussion",
+        {
+            "expectedSequence": 1,
+            "baseVersion": "1",
+            "issueId": issue["id"],
+            "message": "Continue the discussion.",
+        },
+    )
+    provider = FixtureProvider()
+    response = enqueue(api, lead, project, issue, sequence=2)
+    assert response.status_code == 202, response.text
+    process_one(api.state.engine, api.state.settings, api.state.registry, lambda: provider)
+    latest = lead.get(base).json()["analyses"][0]
+    assert latest["result"]["when"]["decision"] == "NO_INTERVENTION"
+    assert provider.trace["requests"] == 2
+    api.state.settings.ai_daily_jobs_per_user = 1
+    # New context with no cached result is still subject to the explicit request budget.
+    lead.post(
+        base + "/discussion",
+        {
+            "expectedSequence": 2,
+            "baseVersion": "1",
+            "issueId": issue["id"],
+            "message": "One more clarification.",
+        },
+    )
+    assert enqueue(api, lead, project, issue, sequence=3).status_code == 429
+
+
+@pytest.mark.parametrize(
+    "state,now,expected",
+    [
+        ("ACCEPTED", 159, False),
+        ("ACCEPTED", 160, True),
+        ("RESOLVED", 100, True),
+        ("DISPUTED", 999, False),
+        ("SETTLED", 999, False),
+        ("REFUNDED", 999, False),
+    ],
+)
+def test_readonly_claim_recommendation_deadline_and_no_double_payout(state, now, expected):
+    from app.intelligence.claims import eligible_claims
+
+    snapshot = {
+        "milestones": [
+            {
+                "milestoneId": "signed",
+                "client": "client",
+                "challengeSeconds": "60",
+                "tranches": [
+                    {
+                        "payee": "fixed",
+                        "amount": "80",
+                        "state": state,
+                        "acceptedAt": "100",
+                        "awardPayee": "40",
+                    }
+                ],
+            }
+        ]
+    }
+    claims = eligible_claims(snapshot, now)
+    assert bool(claims) is expected
+    if claims:
+        assert int(claims[0]["payeeUnits"]) + int(claims[0]["refundUnits"]) == 80

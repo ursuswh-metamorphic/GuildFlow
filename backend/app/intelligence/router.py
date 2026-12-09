@@ -1,0 +1,423 @@
+from datetime import UTC, datetime, timedelta
+from uuid import UUID
+
+from fastapi import APIRouter, Depends, Header, Query, Request
+from sqlalchemy import func, select
+from sqlalchemy.orm import Session
+
+from app.auth.dependencies import Actor, actor, mutation
+from app.auth.models import User
+from app.core.db import database
+from app.core.errors import APIError, conflict, missing
+from app.intelligence.claims import recommend_claims
+from app.intelligence.context import ProjectContextAssembler
+from app.intelligence.graph import digest
+from app.intelligence.models import (
+    AnalysisJob,
+    DiscussionEvent,
+    NegotiationIssue,
+    ParticipantPreference,
+    ProposalReview,
+)
+from app.intelligence.policy import explicit_consensus
+from app.intelligence.provider import PROMPT_VERSION
+from app.intelligence.schemas import (
+    AnalysisCreate,
+    AnalysisView,
+    ClaimRecommendations,
+    DiscussionCreate,
+    DiscussionView,
+    DraftReview,
+    IntelligenceView,
+    IssueCreate,
+    IssueView,
+    PreferenceCreate,
+)
+from app.intelligence.service import assert_current
+from app.projects.access import project_access
+from app.projects.models import ProjectParty
+from app.work_items.router import create_proposal
+from app.work_items.schemas import ProposalView
+
+router = APIRouter(prefix="/api/v1", tags=["advisory intelligence"])
+
+
+@router.get(
+    "/projects/{project_id}/intelligence/claim-recommendations", response_model=ClaimRecommendations
+)
+def claim_recommendations(
+    project_id: UUID,
+    request: Request,
+    identity: Actor = Depends(actor),
+    db: Session = Depends(database),
+):
+    project = project_access(db, project_id, identity)
+    return recommend_claims(request.app.state.registry, project)
+
+
+def sequence(db, project_id):
+    return (
+        db.scalar(
+            select(func.max(DiscussionEvent.sequence)).where(
+                DiscussionEvent.project_id == project_id
+            )
+        )
+        or 0
+    )
+
+
+def issue_for(db, issue_id, project_id):
+    issue = db.get(NegotiationIssue, issue_id)
+    if issue is None or issue.project_id != project_id:
+        raise missing()
+    return issue
+
+
+def analysis_view(row):
+    return AnalysisView(
+        id=row.id,
+        issueId=row.issue_id,
+        status=row.status,
+        contextHash=row.context_hash,
+        baseVersion=row.base_version,
+        sequence=row.sequence,
+        model=row.model,
+        promptVersion=row.prompt_version,
+        result=row.result,
+        errorCode=row.error_code,
+        trace=row.trace,
+        createdAt=row.created_at.isoformat(),
+    )
+
+
+@router.get("/projects/{project_id}/intelligence", response_model=IntelligenceView)
+def overview(
+    project_id: UUID,
+    request: Request,
+    identity: Actor = Depends(actor),
+    db: Session = Depends(database),
+):
+    project_access(db, project_id, identity)
+    events = db.scalars(
+        select(DiscussionEvent)
+        .where(DiscussionEvent.project_id == project_id)
+        .order_by(DiscussionEvent.sequence.desc())
+        .limit(100)
+    ).all()
+    issues = db.scalars(
+        select(NegotiationIssue)
+        .where(NegotiationIssue.project_id == project_id)
+        .order_by(NegotiationIssue.created_at.desc())
+        .limit(30)
+    ).all()
+    jobs = db.scalars(
+        select(AnalysisJob)
+        .where(AnalysisJob.project_id == project_id)
+        .order_by(AnalysisJob.created_at.desc())
+        .limit(20)
+    ).all()
+    return IntelligenceView(
+        events=[
+            DiscussionView(
+                id=e.id,
+                sequence=e.sequence,
+                participantId=e.participant_id,
+                issueId=e.issue_id,
+                baseVersion=e.base_version,
+                message=e.message,
+                observedAt=e.created_at.isoformat(),
+            )
+            for e in reversed(events)
+        ],
+        issues=[
+            IssueView(
+                id=i.id,
+                title=i.title,
+                preferences=[
+                    {
+                        "analysisId": str(p.analysis_id),
+                        "optionId": p.option_id,
+                        "participantId": str(p.participant_id),
+                        "decision": p.decision,
+                        "note": p.note,
+                    }
+                    for p in db.scalars(
+                        select(ParticipantPreference)
+                        .join(AnalysisJob)
+                        .where(AnalysisJob.issue_id == i.id)
+                        .order_by(ParticipantPreference.updated_at)
+                    )
+                ],
+            )
+            for i in issues
+        ],
+        analyses=[analysis_view(j) for j in jobs],
+        providerConfigured=request.app.state.settings.ai_enabled,
+        nextSequence=sequence(db, project_id),
+    )
+
+
+@router.get("/projects/{project_id}/intelligence/context", response_model=dict)
+def context_preview(
+    project_id: UUID,
+    request: Request,
+    issue_id: UUID | None = Query(default=None, alias="issueId"),
+    identity: Actor = Depends(actor),
+    db: Session = Depends(database),
+):
+    project_access(db, project_id, identity)
+    if issue_id:
+        issue_for(db, issue_id, project_id)
+    context, fingerprint = ProjectContextAssembler().assemble(
+        db, project_id, identity, request.app.state.registry, issue_id
+    )
+    return {"contextHash": fingerprint, "context": context}
+
+
+@router.post(
+    "/projects/{project_id}/intelligence/issues", response_model=IssueView, status_code=201
+)
+def create_issue(
+    project_id: UUID,
+    payload: IssueCreate,
+    identity: Actor = Depends(mutation),
+    db: Session = Depends(database),
+):
+    project = project_access(db, project_id, identity, lock=True)
+    if project.status == "ARCHIVED":
+        raise conflict("Archived projects cannot open negotiation issues.")
+    if (
+        db.scalar(
+            select(func.count())
+            .select_from(NegotiationIssue)
+            .where(NegotiationIssue.project_id == project_id)
+        )
+        >= 30
+    ):
+        raise APIError(422, "AI_ISSUE_LIMIT", "This MVP supports 30 issues per project.")
+    row = NegotiationIssue(project_id=project_id, title=payload.title, created_by=identity.user.id)
+    db.add(row)
+    db.flush()
+    return IssueView(id=row.id, title=row.title, preferences=[])
+
+
+@router.post(
+    "/projects/{project_id}/intelligence/discussion", response_model=DiscussionView, status_code=201
+)
+def discuss(
+    project_id: UUID,
+    payload: DiscussionCreate,
+    identity: Actor = Depends(mutation),
+    db: Session = Depends(database),
+):
+    project = project_access(db, project_id, identity, lock=True)
+    current_sequence = sequence(db, project_id)
+    if project.status == "ARCHIVED" or payload.baseVersion != str(int(project.active_version)):
+        raise conflict("Discussion base version is stale or project is archived.")
+    if current_sequence != payload.expectedSequence:
+        raise conflict("Discussion changed; refresh before posting.")
+    if payload.issueId:
+        issue_for(db, payload.issueId, project_id)
+    if current_sequence >= 100:
+        raise APIError(422, "AI_DISCUSSION_LIMIT", "This MVP supports 100 project events.")
+    row = DiscussionEvent(
+        project_id=project_id,
+        sequence=current_sequence + 1,
+        issue_id=payload.issueId,
+        participant_id=identity.user.id,
+        base_version=payload.baseVersion,
+        message=payload.message,
+    )
+    db.add(row)
+    db.flush()
+    return DiscussionView(
+        id=row.id,
+        sequence=row.sequence,
+        participantId=row.participant_id,
+        issueId=row.issue_id,
+        baseVersion=row.base_version,
+        message=row.message,
+        observedAt=row.created_at.isoformat(),
+    )
+
+
+@router.post(
+    "/projects/{project_id}/intelligence/analyses", response_model=AnalysisView, status_code=202
+)
+def enqueue(
+    project_id: UUID,
+    payload: AnalysisCreate,
+    request: Request,
+    idempotency_key: UUID = Header(alias="Idempotency-Key"),
+    identity: Actor = Depends(mutation),
+    db: Session = Depends(database),
+):
+    project = project_access(db, project_id, identity, lock=True)
+    issue_for(db, payload.issueId, project_id)
+    request_hash = digest({"key": str(idempotency_key)})
+    existing = db.scalar(
+        select(AnalysisJob).where(
+            AnalysisJob.project_id == project_id,
+            AnalysisJob.created_by == identity.user.id,
+            AnalysisJob.request_hash == request_hash,
+        )
+    )
+    if existing:
+        if (
+            existing.issue_id != payload.issueId
+            or existing.sequence != payload.expectedSequence
+            or existing.base_version != payload.baseVersion
+        ):
+            raise conflict("Idempotency key belongs to a different analysis request.")
+        return analysis_view(existing)
+    if project.status == "ARCHIVED":
+        raise conflict("Archived projects cannot request analysis.")
+    settings = request.app.state.settings
+    if not settings.ai_enabled:
+        raise APIError(503, "AI_NOT_CONFIGURED", "An owner-configured model provider is required.")
+    # Serialize the per-user budget across different project locks.
+    db.scalar(select(User.id).where(User.id == identity.user.id).with_for_update())
+    daily = db.scalar(
+        select(func.count())
+        .select_from(AnalysisJob)
+        .where(
+            AnalysisJob.created_by == identity.user.id,
+            AnalysisJob.created_at > datetime.now(UTC) - timedelta(days=1),
+        )
+    )
+    if daily >= settings.ai_daily_jobs_per_user:
+        raise APIError(429, "AI_BUDGET_LIMIT", "Daily analysis request limit reached.")
+    context, fingerprint = ProjectContextAssembler().assemble(
+        db, project_id, identity, request.app.state.registry, payload.issueId
+    )
+    if (
+        context["discussionSequence"] != payload.expectedSequence
+        or context["baseVersion"] != payload.baseVersion
+    ):
+        raise conflict("Analysis input changed; refresh the project context.")
+    if not db.scalar(
+        select(DiscussionEvent.id).where(
+            DiscussionEvent.project_id == project_id, DiscussionEvent.issue_id == payload.issueId
+        )
+    ):
+        raise conflict("Post a request to this issue before analysis.")
+    duplicate = db.scalar(
+        select(AnalysisJob)
+        .where(
+            AnalysisJob.project_id == project_id,
+            AnalysisJob.issue_id == payload.issueId,
+            AnalysisJob.context_hash == fingerprint,
+            AnalysisJob.status.in_(["QUEUED", "RUNNING", "SUCCEEDED"]),
+        )
+        .order_by(AnalysisJob.created_at.desc())
+        .limit(1)
+    )
+    if duplicate:
+        return analysis_view(duplicate)
+    row = AnalysisJob(
+        project_id=project_id,
+        issue_id=payload.issueId,
+        created_by=identity.user.id,
+        session_id=identity.session.id,
+        sequence=payload.expectedSequence,
+        base_version=payload.baseVersion,
+        request_hash=request_hash,
+        context_hash=fingerprint,
+        context=context,
+        graph={"nodes": context["sources"], "edges": context["edges"]},
+        model=settings.ai_model,
+        prompt_version=PROMPT_VERSION,
+    )
+    db.add(row)
+    db.flush()
+    return analysis_view(row)
+
+
+def usable_job(db, analysis_id, identity, registry):
+    job = db.get(AnalysisJob, analysis_id)
+    if job is None:
+        raise missing()
+    project = project_access(db, job.project_id, identity, lock=True)
+    if job.status != "SUCCEEDED":
+        raise conflict("A successful current analysis is required.")
+    if project.status == "ARCHIVED":
+        raise conflict("The project is archived.")
+    assert_current(db, job, registry, identity)
+    return job
+
+
+@router.post("/intelligence/analyses/{analysis_id}/preferences", response_model=dict)
+def preference(
+    analysis_id: UUID,
+    payload: PreferenceCreate,
+    request: Request,
+    identity: Actor = Depends(mutation),
+    db: Session = Depends(database),
+):
+    job = usable_job(db, analysis_id, identity, request.app.state.registry)
+    if payload.analysisId != job.id:
+        raise conflict("Preference analysis does not match.")
+    options = (job.result.get("mediation") or {}).get("options", [])
+    if payload.optionId not in {o["id"] for o in options}:
+        raise APIError(422, "UNKNOWN_OPTION", "Review a current option first.")
+    row = db.get(ParticipantPreference, (job.id, payload.optionId, identity.user.id))
+    if row is None:
+        row = ParticipantPreference(
+            analysis_id=job.id, option_id=payload.optionId, participant_id=identity.user.id
+        )
+        db.add(row)
+    row.decision, row.note, row.updated_at = payload.decision, payload.note, datetime.now(UTC)
+    db.flush()
+    parties = [
+        str(p)
+        for p in db.scalars(
+            select(ProjectParty.user_id).where(ProjectParty.project_id == job.project_id)
+        )
+    ]
+    preferences = [
+        {"participantId": str(p.participant_id), "optionId": p.option_id, "decision": p.decision}
+        for p in db.scalars(
+            select(ParticipantPreference).where(ParticipantPreference.analysis_id == job.id)
+        )
+    ]
+    return explicit_consensus(parties, preferences, payload.optionId)
+
+
+@router.post("/intelligence/analyses/{analysis_id}/reviews", response_model=ProposalView | None)
+def review(
+    analysis_id: UUID,
+    payload: DraftReview,
+    request: Request,
+    identity: Actor = Depends(mutation),
+    db: Session = Depends(database),
+):
+    job = usable_job(db, analysis_id, identity, request.app.state.registry)
+    if payload.expectedContextHash != job.context_hash:
+        raise conflict("Review refers to a different context.")
+    if payload.decision != "REJECT" and (
+        payload.proposal is None or payload.proposal.baseVersion != job.base_version
+    ):
+        raise conflict("Review an explicit proposal at the current base version.")
+    if payload.proposal and not any(payload.proposal.changes.model_dump().values()):
+        raise APIError(422, "EMPTY_PROPOSAL", "Review a concrete prospective change.")
+    created = None
+    if payload.decision == "SUBMIT":
+        previous = db.scalar(
+            select(ProposalReview)
+            .where(ProposalReview.analysis_id == job.id, ProposalReview.decision == "SUBMIT")
+            .limit(1)
+        )
+        if previous:
+            raise conflict("This analysis already submitted a proposal; review it in governance.")
+        # Explicit authenticated human action, reusing all existing funded/RPC/role checks.
+        created = create_proposal(job.project_id, payload.proposal, request, identity, db)
+    db.add(
+        ProposalReview(
+            analysis_id=job.id,
+            participant_id=identity.user.id,
+            decision=payload.decision,
+            payload=payload.proposal.model_dump() if payload.proposal else None,
+            proposal_id=created.id if created else None,
+        )
+    )
+    return created

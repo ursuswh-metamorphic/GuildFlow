@@ -1,4 +1,14 @@
 # 10 — Security specification & threat model
+
+## Phase 4 extension — trusted control / untrusted analysis
+
+Apply the owner's CaMeL-inspired control/data separation and AgentDojo-style adversarial methodology. This implementation is not a formal CaMeL reproduction or immunity claim. Source text, model outputs and inferred graph relationships remain untrusted, even when exact citation offsets validate. Independent model grounding never creates an accepted obligation.
+
+The project context assembler enforces existing ACLs and canonical active-version matching. It never decrypts private evidence or includes OAuth/session credentials or agreement signatures. Strict structured outputs, source/reference allowlists, exact spans, bounded provider input/output/calls/time, explicit sharing and per-user budgets constrain the advisory path. Actor/session/project context are revalidated before provider disclosure and after generation. Immutable snapshots and terminal results preserve provenance; stale results cannot drive preferences or proposals.
+
+No SQL, shell, arbitrary HTTP, browser, wallet, voting or signing tool is exposed to the model. Model-generated financial milestone/removal terms or funded shared-prose rewrites fail closed. Only an authenticated human can submit an edited ProposalCreate through all existing funded-state and governance checks. Explicit option decisions remain advisory; silence is unresolved. The read-only claim recommender verifies a canonical confirmed block, fixed award/refund bounds and deadline eligibility but cannot create an intent or execute a claim. There is no Settlement Mandate/executor.
+
+The intentionally disconnected GitHub project grant remains disconnected. Existing evidence provenance/integrity, semantic relevance, functional verification and human acceptance remain separate. Private snapshot semantic scoring is deferred; no automatic compensation score is introduced.
 MVP testnet only. Trust boundary: user wallets, browser, API/DB/object storage, GitHub, optional LLM, anchor operator, resolver, public RPC/chain. None of the backend/AI/lead roles has authority to transfer other parties' funds. Contract is source of truth for financial state. Treat all off-chain text, uploads, external repo content and LLM output as untrusted data.
 
 | Threat | Controls | Test |

@@ -1,0 +1,2197 @@
+{
+  "networkCalls": 0,
+  "installedUpstreamDependencies": false,
+  "repositories": {
+    "ReqLens": {
+      "commit": "17630ea3150a86c1183346611564095254d5c346",
+      "parsedFiles": 157,
+      "syntaxFailures": [
+        {
+          "path": "ReqLens/scripts/export_demo_artifacts.py",
+          "error": "Not valid UTF-8 source; not executed"
+        }
+      ],
+      "inventory": [
+        {
+          "path": "ReqLens/alembic/env.py",
+          "symbols": [
+            "_get_url",
+            "run_migrations_offline",
+            "run_migrations_online"
+          ],
+          "prompts": [],
+          "sha256": "d4a116e516d7dd0e9c8f88216627602bff547cf4bc29511dded61d40e39a5d4a"
+        },
+        {
+          "path": "ReqLens/scripts/ingest_demo_project.py",
+          "symbols": [
+            "main",
+            "cli"
+          ],
+          "prompts": [],
+          "sha256": "ec3f7440e2979fa78da76a6a4d5e8d5cdb5f4b947f78b474a9cdb67af9da33ef"
+        },
+        {
+          "path": "ReqLens/scripts/run_benchmarks.py",
+          "symbols": [
+            "main",
+            "cli"
+          ],
+          "prompts": [],
+          "sha256": "56d531a9228ca73fed1560cd036b1760a14480b2a2d4250171998678974110c0"
+        },
+        {
+          "path": "ReqLens/scripts/run_pipeline.py",
+          "symbols": [
+            "main",
+            "cli"
+          ],
+          "prompts": [],
+          "sha256": "f4957ddc974cd319b1fc1ccdcb6f1101917ddcb8a5c73fbaf5663968a4d877c2"
+        },
+        {
+          "path": "ReqLens/src/reqlens/__init__.py",
+          "symbols": [],
+          "prompts": [],
+          "sha256": "237559a2625687e2e42cd0903ec7519a56ec9194bcd84f13ff00901579deed33"
+        },
+        {
+          "path": "ReqLens/src/reqlens/agents/__init__.py",
+          "symbols": [],
+          "prompts": [],
+          "sha256": "052f514e52fc579920be8676d16d7db892f6094807c91ba05ebd0d9977373b76"
+        },
+        {
+          "path": "ReqLens/src/reqlens/agents/ambiguity_agent.py",
+          "symbols": [
+            "AmbiguityAgent",
+            "__init__",
+            "run",
+            "analyse"
+          ],
+          "prompts": [],
+          "sha256": "2b2b4abd29ac27b63416a400128c447e17e85234135814ed7ae4e9a1f4671b67"
+        },
+        {
+          "path": "ReqLens/src/reqlens/agents/base.py",
+          "symbols": [
+            "AgentContext",
+            "AgentResult",
+            "BaseAgent",
+            "run"
+          ],
+          "prompts": [],
+          "sha256": "6ae1afd428df7076a7b3f9c54896aa14e052e8dcc79c4f381acd6d26e37ef96e"
+        },
+        {
+          "path": "ReqLens/src/reqlens/agents/classification_agent.py",
+          "symbols": [
+            "ClassificationAgent",
+            "__init__",
+            "run",
+            "classify"
+          ],
+          "prompts": [],
+          "sha256": "41b8135a3446336fe4e56e2033c146238bb81bb14e062e0bfaaa6fc31cdb4ec9"
+        },
+        {
+          "path": "ReqLens/src/reqlens/agents/composer_agent.py",
+          "symbols": [
+            "ComposerAgent",
+            "__init__",
+            "run",
+            "compose_srs",
+            "_format_conflict_summary",
+            "srs_to_markdown"
+          ],
+          "prompts": [],
+          "sha256": "5cd8ff8d24c60bd2e8214afd3f6361bfc38587fddfc02f853a7dc8e6edd531c1"
+        },
+        {
+          "path": "ReqLens/src/reqlens/agents/consistency_agent.py",
+          "symbols": [
+            "ConsistencyAgent",
+            "__init__",
+            "run",
+            "detect_conflicts"
+          ],
+          "prompts": [],
+          "sha256": "2f5d46b91c2a6c361101c2bf8ae729966615724293901db0942c5fb586048c4e"
+        },
+        {
+          "path": "ReqLens/src/reqlens/agents/dependency_agent.py",
+          "symbols": [
+            "DependencyAgent",
+            "__init__",
+            "run",
+            "detect_dependencies",
+            "_generate_candidate_pairs"
+          ],
+          "prompts": [],
+          "sha256": "0a85bb23eba0a061e20c07b0d9c6b9ae8b7e4c7537288edd5f751af2de3e89ec"
+        },
+        {
+          "path": "ReqLens/src/reqlens/agents/elicitation_agent.py",
+          "symbols": [
+            "ElicitationAgent",
+            "__init__",
+            "run",
+            "generate_questions"
+          ],
+          "prompts": [],
+          "sha256": "ca682a578e0e9e746c20405d442df26b6bb13adef28c5e5a79a9055804bb065b"
+        },
+        {
+          "path": "ReqLens/src/reqlens/agents/evidence_agent.py",
+          "symbols": [
+            "EvidenceAgent",
+            "__init__",
+            "run",
+            "assess_candidates",
+            "_retrieve_evidence_spans"
+          ],
+          "prompts": [],
+          "sha256": "2c95d3ec0d42cc7736adce25bb41a32cbc0ac80f35a1589414d75f0efdd5f3a6"
+        },
+        {
+          "path": "ReqLens/src/reqlens/agents/extraction_agent.py",
+          "symbols": [
+            "ExtractionAgent",
+            "__init__",
+            "run",
+            "get_candidates",
+            "_extract_sync",
+            "_do_extraction",
+            "_deduplicate"
+          ],
+          "prompts": [],
+          "sha256": "1544c62dc365212acade3358ed01b09f0c5d18ab6537311ea3bd1157ca40fcc9"
+        },
+        {
+          "path": "ReqLens/src/reqlens/agents/impact_agent.py",
+          "symbols": [
+            "ImpactAgent",
+            "__init__",
+            "run",
+            "analyse_impact"
+          ],
+          "prompts": [],
+          "sha256": "e8072507da784860fea0fa743aebeb79e1a65b5fa9ddc8c13b169e7574459949"
+        },
+        {
+          "path": "ReqLens/src/reqlens/agents/orchestrator.py",
+          "symbols": [
+            "PipelineOrchestrator",
+            "__init__",
+            "run_full_pipeline"
+          ],
+          "prompts": [],
+          "sha256": "15fdb894d3bd16d6660c1ac81dd72e03eab5e86672a17a2c375533c3b0abb303"
+        },
+        {
+          "path": "ReqLens/src/reqlens/agents/routes_export.py",
+          "symbols": [
+            "export_srs_markdown",
+            "export_srs_status",
+            "export_graphml",
+            "export_graph_json",
+            "export_traceability",
+            "export_conflicts"
+          ],
+          "prompts": [],
+          "sha256": "8d720f6a1fecbaae2863df28a8263e194e9ed905394a04c5bbaeabdf9c70edc5"
+        },
+        {
+          "path": "ReqLens/src/reqlens/agents/traceability_agent.py",
+          "symbols": [
+            "TraceabilityAgent",
+            "__init__",
+            "run",
+            "build_trace_links"
+          ],
+          "prompts": [],
+          "sha256": "fc28299081e0ef9bb9e44ab61f1e6470da68353193d30b6caee239fab1d43db2"
+        },
+        {
+          "path": "ReqLens/src/reqlens/api/__init__.py",
+          "symbols": [],
+          "prompts": [],
+          "sha256": "3ba668e298b4bf9ab761d7932417c03da42bdfd5ca7af87ed8f53af9384423a4"
+        },
+        {
+          "path": "ReqLens/src/reqlens/api/routes_agents.py",
+          "symbols": [
+            "AgentStepResponse",
+            "PrepareResponse",
+            "_get_project_or_404",
+            "_build_shared",
+            "_build_context",
+            "_ok",
+            "_fail",
+            "prepare_pipeline",
+            "run_extraction",
+            "run_evidence",
+            "run_classification",
+            "run_ambiguity",
+            "run_dependency",
+            "run_consistency",
+            "run_traceability",
+            "run_elicitation",
+            "run_ingestion",
+            "run_composer"
+          ],
+          "prompts": [],
+          "sha256": "16f0dda6e8b20aa05a24170c5182c9eceee980187256026b6941d57053fed636"
+        },
+        {
+          "path": "ReqLens/src/reqlens/api/routes_benchmarks.py",
+          "symbols": [
+            "BenchmarkRunRequest",
+            "BenchmarkRunResponse",
+            "run_promise_benchmark",
+            "run_reqfromsrs_benchmark",
+            "get_benchmark_run"
+          ],
+          "prompts": [],
+          "sha256": "c89858937f13e85ac70003d22c00bf542f80a358f52301897f1ee916c9175f60"
+        },
+        {
+          "path": "ReqLens/src/reqlens/api/routes_documents.py",
+          "symbols": [
+            "DocumentResponse",
+            "SourceSpanResponse",
+            "upload_document",
+            "list_documents",
+            "list_source_spans"
+          ],
+          "prompts": [],
+          "sha256": "8ba54f91984bdf3db531a662dde94955f2474b27d653f3c58139b2765d4be4c9"
+        },
+        {
+          "path": "ReqLens/src/reqlens/api/routes_export.py",
+          "symbols": [
+            "export_srs_markdown",
+            "export_graphml",
+            "export_graph_json",
+            "export_traceability",
+            "export_conflicts",
+            "export_srs_status"
+          ],
+          "prompts": [],
+          "sha256": "be8689f7fc182b23876a886cd869026697de404cd9305c72f1b8973a88682d66"
+        },
+        {
+          "path": "ReqLens/src/reqlens/api/routes_graph.py",
+          "symbols": [
+            "GraphResponse",
+            "GraphStatsResponse",
+            "get_graph",
+            "get_graph_stats",
+            "get_neighborhood",
+            "GraphSyncResponse",
+            "sync_graph_with_decisions"
+          ],
+          "prompts": [],
+          "sha256": "449f243492bddcb1a4338d2c1c15466cea16f7242f18b172e3d13296ab610551"
+        },
+        {
+          "path": "ReqLens/src/reqlens/api/routes_impact.py",
+          "symbols": [
+            "ImpactRequest",
+            "ImpactedNodeResponse",
+            "ImpactResponse",
+            "analyse_impact"
+          ],
+          "prompts": [],
+          "sha256": "0907b9cd5f2771a28d4c6aff547c34d9c5f0f9456a0699cc8cfeb8061e0bce2d"
+        },
+        {
+          "path": "ReqLens/src/reqlens/api/routes_projects.py",
+          "symbols": [
+            "CreateProjectRequest",
+            "ProjectResponse",
+            "DeleteProjectResponse",
+            "_project_response",
+            "create_project",
+            "list_projects",
+            "get_project",
+            "list_project_versions",
+            "delete_project"
+          ],
+          "prompts": [],
+          "sha256": "e684377e30f83050da531e9c7b5159e2f264170472cf03c8d301a503e07cd5d8"
+        },
+        {
+          "path": "ReqLens/src/reqlens/api/routes_requirements.py",
+          "symbols": [
+            "RequirementResponse",
+            "RequirementPatchRequest",
+            "_service",
+            "_resp",
+            "list_requirements",
+            "get_requirement",
+            "patch_requirement"
+          ],
+          "prompts": [],
+          "sha256": "aaeb3f328280a2cb32edd5921cd5c817d816723711d6d627e649248fc4f29fa3"
+        },
+        {
+          "path": "ReqLens/src/reqlens/api/routes_review.py",
+          "symbols": [
+            "ReviewDecisionRequest",
+            "ReviewDecisionResponse",
+            "PipelineRequest",
+            "PipelineResponse",
+            "run_pipeline",
+            "get_review_queue",
+            "submit_review_decision"
+          ],
+          "prompts": [],
+          "sha256": "0d11d5a7c05fddbca4cc71b28c029fafa94618bbc2db1ad3e2e2983808d21217"
+        },
+        {
+          "path": "ReqLens/src/reqlens/api/routes_versions.py",
+          "symbols": [
+            "EnforceImpactRequest",
+            "EnforceImpactResponse",
+            "_rewrite_one_requirement",
+            "_clone_project_data",
+            "_clone_requirements",
+            "_clone_graph_edges",
+            "enforce_impact",
+            "_Rewritten",
+            "_rewrite"
+          ],
+          "prompts": [
+            "REWRITE_SYSTEM_PROMPT"
+          ],
+          "sha256": "34f56370363e9015c7da5a315c060ccbd799ebbd24eed2f6aa507a8a18aac5b6"
+        },
+        {
+          "path": "ReqLens/src/reqlens/config/__init__.py",
+          "symbols": [],
+          "prompts": [],
+          "sha256": "1612970dfeba0687779531913e26ae8b9efc3725da086b8a9ee2e3de7fe1c13c"
+        },
+        {
+          "path": "ReqLens/src/reqlens/config/logging.py",
+          "symbols": [
+            "setup_logging"
+          ],
+          "prompts": [],
+          "sha256": "64becd3bbf2f70ca955be9f84fb175c7a41ba13b233780a910d7ea0eaa464442"
+        },
+        {
+          "path": "ReqLens/src/reqlens/config/settings.py",
+          "symbols": [
+            "Environment",
+            "GraphBackend",
+            "VectorBackend",
+            "Settings",
+            "get_settings",
+            "is_dev"
+          ],
+          "prompts": [],
+          "sha256": "4fd42a1d8ba813387963b628196df8b3bf6234b6f32dd59af3eb762c6716ad94"
+        },
+        {
+          "path": "ReqLens/src/reqlens/domain/__init__.py",
+          "symbols": [],
+          "prompts": [],
+          "sha256": "1590cb895e29b8bc767170c4cc28dad06135c5b1ff7959bba97e42c9ff698127"
+        },
+        {
+          "path": "ReqLens/src/reqlens/domain/enums.py",
+          "symbols": [
+            "RequirementKind",
+            "NFRSubtype",
+            "RequirementStatus",
+            "ReviewStatus",
+            "EvidenceStatus",
+            "DependencyEdgeType",
+            "QualityIssueType",
+            "Severity",
+            "ConflictType",
+            "TraceLinkType",
+            "DocumentType",
+            "AgentRunStatus"
+          ],
+          "prompts": [],
+          "sha256": "ed3bb591f0c82f95b11a83c59063331d9fd821e20ff63ad692611fed290834b6"
+        },
+        {
+          "path": "ReqLens/src/reqlens/domain/ids.py",
+          "symbols": [
+            "generate_id",
+            "validate_id_prefix"
+          ],
+          "prompts": [],
+          "sha256": "b333ca26e33d17c7c2db5b6d67ed5f063c5023c1c5b539e62db390432196100d"
+        },
+        {
+          "path": "ReqLens/src/reqlens/domain/models.py",
+          "symbols": [
+            "Project",
+            "Document",
+            "SourceSpan",
+            "RequirementCandidate",
+            "Requirement",
+            "EvidenceAssessment",
+            "ClassificationResult",
+            "QualityFinding",
+            "GraphEdge",
+            "ConflictFinding",
+            "TraceLink",
+            "ReviewDecision",
+            "AgentRun",
+            "LLMCallLog",
+            "BenchmarkRun",
+            "requirement_eligible_for_srs"
+          ],
+          "prompts": [],
+          "sha256": "06ee36b887062c3856796af0743f110cd20fff4f65ffcae375638870d9a275c1"
+        },
+        {
+          "path": "ReqLens/src/reqlens/evaluation/__init__.py",
+          "symbols": [],
+          "prompts": [],
+          "sha256": "c928c220aa0659b45f8245155bd16056e9f1ef8d3ef4421c76da73aad126c02d"
+        },
+        {
+          "path": "ReqLens/src/reqlens/evaluation/dependency_eval.py",
+          "symbols": [
+            "evaluate_dependency_prediction"
+          ],
+          "prompts": [],
+          "sha256": "0e7751251418839408bad0e9729a37faa8909710fa50a18767564ae0dfdabb5e"
+        },
+        {
+          "path": "ReqLens/src/reqlens/evaluation/hallucination_eval.py",
+          "symbols": [
+            "evaluate_evidence_grounding"
+          ],
+          "prompts": [],
+          "sha256": "d7648f7152c756e6998e12d17ad9db1d87c9177c914462a3a5722532f7147f05"
+        },
+        {
+          "path": "ReqLens/src/reqlens/evaluation/metrics.py",
+          "symbols": [
+            "precision_recall_f1",
+            "per_class_metrics",
+            "macro_f1",
+            "weighted_f1",
+            "hallucination_rejection_rate",
+            "unsupported_acceptance_rate",
+            "mean_reciprocal_rank",
+            "hits_at_k"
+          ],
+          "prompts": [],
+          "sha256": "755dae0d50221638a1226d166d5d774e91d8f4d3326ccc792e6dcc9bbdf2b0d7"
+        },
+        {
+          "path": "ReqLens/src/reqlens/evaluation/promise_eval.py",
+          "symbols": [
+            "load_promise_dataset",
+            "evaluate_promise"
+          ],
+          "prompts": [],
+          "sha256": "87e2956aa0a8968e780d946b87d0dc7062eef077c5f3e2a0a28c34c692365fe4"
+        },
+        {
+          "path": "ReqLens/src/reqlens/evaluation/reports.py",
+          "symbols": [
+            "generate_benchmark_report",
+            "report_to_json",
+            "reports_to_summary_table"
+          ],
+          "prompts": [],
+          "sha256": "da566ae22b1b0c586f7a8df9936870051b30f5718fe46494b24e2b7ad566cef0"
+        },
+        {
+          "path": "ReqLens/src/reqlens/evaluation/reqfromsrs_eval.py",
+          "symbols": [
+            "evaluate_reqfromsrs"
+          ],
+          "prompts": [],
+          "sha256": "b9631414e47f25eefffc685bd3a66e68fe97b0a0fe72e47e039c8519402d8780"
+        },
+        {
+          "path": "ReqLens/src/reqlens/graph_ml/__init__.py",
+          "symbols": [],
+          "prompts": [],
+          "sha256": "aa74ec3553f3010770d732aca8dd6a36ee7281836b855ef4da1ea4f32f87d1e5"
+        },
+        {
+          "path": "ReqLens/src/reqlens/graph_ml/dataset_builder.py",
+          "symbols": [
+            "build_hetero_data"
+          ],
+          "prompts": [],
+          "sha256": "c7a0a1e689e51652c51baef11917f38e96dca6573db207bb96033417c8748dc9"
+        },
+        {
+          "path": "ReqLens/src/reqlens/graph_ml/features.py",
+          "symbols": [
+            "requirement_metadata_features",
+            "edge_features",
+            "cosine_similarity"
+          ],
+          "prompts": [],
+          "sha256": "e482746be04ac6046d0671c5f734b19e720117b09d14811008cb6632916e67c1"
+        },
+        {
+          "path": "ReqLens/src/reqlens/graph_ml/models/__init__.py",
+          "symbols": [],
+          "prompts": [],
+          "sha256": "3b0a36005e01611918b2f7aae4214e1e6943dc132f4af1547fba86aa318d131a"
+        },
+        {
+          "path": "ReqLens/src/reqlens/graph_ml/models/hgt.py",
+          "symbols": [
+            "RequirementHGT",
+            "__init__",
+            "forward"
+          ],
+          "prompts": [],
+          "sha256": "7034eb28d2421c7096452d9d460a45a4b479e89213004edf84c1162e20d31bd6"
+        },
+        {
+          "path": "ReqLens/src/reqlens/graph_ml/models/rgcn.py",
+          "symbols": [
+            "RequirementRGCN",
+            "__init__",
+            "forward"
+          ],
+          "prompts": [],
+          "sha256": "3594ee096deef1dbefd7c4a20a9b263cd8731e4f7cdd336ad05cd381566c26f7"
+        },
+        {
+          "path": "ReqLens/src/reqlens/graph_ml/predict_edges.py",
+          "symbols": [
+            "predict_edges"
+          ],
+          "prompts": [],
+          "sha256": "730ca63986252a37b9885ba6ba1e6e33b29693141856b5c356fe1d97c51f3056"
+        },
+        {
+          "path": "ReqLens/src/reqlens/graph_ml/train_gnn.py",
+          "symbols": [
+            "train_edge_predictor"
+          ],
+          "prompts": [],
+          "sha256": "efaf858a398ac7b9783e34233075b9b28fc8d11f1f8a9924dfe63f401b20f891"
+        },
+        {
+          "path": "ReqLens/src/reqlens/ingestion/__init__.py",
+          "symbols": [],
+          "prompts": [],
+          "sha256": "771ce94714c8a9e8f0cabb9376957d1bbb9ff99b11ccfc2ff7b5848772b71ebd"
+        },
+        {
+          "path": "ReqLens/src/reqlens/ingestion/chunking.py",
+          "symbols": [
+            "RawSpan",
+            "_split_by_paragraphs",
+            "_detect_speaker",
+            "_detect_section",
+            "chunk_document"
+          ],
+          "prompts": [],
+          "sha256": "bdd55cdc800643a61d2f3757784de79af2fefece1ac1be83522988063d110853"
+        },
+        {
+          "path": "ReqLens/src/reqlens/ingestion/loaders.py",
+          "symbols": [
+            "detect_document_type",
+            "load_text",
+            "load_csv",
+            "load_pdf",
+            "load_document"
+          ],
+          "prompts": [],
+          "sha256": "2df7314f23dca518c03efc1e07ea999ed869c5d65fb9e2631717574904bd5fd0"
+        },
+        {
+          "path": "ReqLens/src/reqlens/ingestion/normalization.py",
+          "symbols": [
+            "normalize_whitespace",
+            "normalize_unicode",
+            "redact_pii",
+            "normalize_document_text"
+          ],
+          "prompts": [],
+          "sha256": "e7a26dcb0c39e687b4f70b0fe91187d0846f2802fc2431d34cc8f9b54208af76"
+        },
+        {
+          "path": "ReqLens/src/reqlens/ingestion/span_index.py",
+          "symbols": [
+            "SpanIndex",
+            "__init__",
+            "add_spans",
+            "get",
+            "get_many",
+            "all_spans",
+            "search_by_embedding",
+            "search_by_text"
+          ],
+          "prompts": [],
+          "sha256": "6ba2892327a54f7b231549c49012545c76ae46d5f7a7fba717f799908b4ddfdc"
+        },
+        {
+          "path": "ReqLens/src/reqlens/llm/__init__.py",
+          "symbols": [],
+          "prompts": [],
+          "sha256": "2f4f83d3ddefe0106ae8773235de7520aa3377fb2e6b729111dd7438d87bbf44"
+        },
+        {
+          "path": "ReqLens/src/reqlens/llm/azure_client.py",
+          "symbols": [
+            "_prompt_hash",
+            "AzureOpenAIClient",
+            "__init__",
+            "structured_chat",
+            "response_text",
+            "embed_texts",
+            "drain_call_logs"
+          ],
+          "prompts": [],
+          "sha256": "91d0e5487c0932f7de664f61506696039e55862e8dfc147c255e388a1e219f2e"
+        },
+        {
+          "path": "ReqLens/src/reqlens/llm/prompts.py",
+          "symbols": [],
+          "prompts": [
+            "EXTRACTION_SYSTEM_V1",
+            "EVIDENCE_SYSTEM_V1",
+            "CLASSIFICATION_SYSTEM_V1",
+            "AMBIGUITY_SYSTEM_V1",
+            "DEPENDENCY_SYSTEM_V1",
+            "CONSISTENCY_SYSTEM_V1",
+            "TRACEABILITY_SYSTEM_V1",
+            "IMPACT_SYSTEM_V1",
+            "COMPOSER_SYSTEM_V1",
+            "ELICITATION_SYSTEM_V1"
+          ],
+          "sha256": "446a899dbe72e2b9fdf2abc38f0ca971705d650aa8d0835b98d0696d31fb8fa0"
+        },
+        {
+          "path": "ReqLens/src/reqlens/llm/retry.py",
+          "symbols": [
+            "with_retry",
+            "wrapper"
+          ],
+          "prompts": [],
+          "sha256": "c6f7937373b2b54a5029131bf234d9ae2d5594733b3a0e28ad83a055d810911d"
+        },
+        {
+          "path": "ReqLens/src/reqlens/llm/schemas.py",
+          "symbols": [
+            "CandidateRequirementLLM",
+            "RequirementExtractionOutput",
+            "EvidenceAssessmentLLM",
+            "EvidenceBatchOutput",
+            "ClassificationLLM",
+            "ClassificationBatchOutput",
+            "QualityFindingLLM",
+            "AmbiguityAnalysisOutput",
+            "DependencyEdgeCandidateLLM",
+            "DependencyAnalysisOutput",
+            "ConflictFindingLLM",
+            "ConsistencyAnalysisOutput",
+            "TraceLinkLLM",
+            "TraceabilityOutput",
+            "ImpactedNode",
+            "ImpactAnalysisOutput",
+            "SRSSection",
+            "SRSOutput"
+          ],
+          "prompts": [],
+          "sha256": "ab829acb134f628213082be2689a050471aacabcf7d5c58eb02b7cbe99d8a4e7"
+        },
+        {
+          "path": "ReqLens/src/reqlens/llm/token_budget.py",
+          "symbols": [
+            "estimate_tokens",
+            "estimate_tokens_precise",
+            "trim_spans_to_budget",
+            "batch_texts_by_budget"
+          ],
+          "prompts": [],
+          "sha256": "7393f669df48d2866f4daf6c23c09501a0c39b3b388688839ff6963fa44cf66f"
+        },
+        {
+          "path": "ReqLens/src/reqlens/main.py",
+          "symbols": [
+            "lifespan",
+            "create_app",
+            "cli",
+            "health"
+          ],
+          "prompts": [],
+          "sha256": "c6f2812afefe4286b86eb5160e713010226c850b8d8a43591e7bdfee958c08dc"
+        },
+        {
+          "path": "ReqLens/src/reqlens/services/__init__.py",
+          "symbols": [],
+          "prompts": [],
+          "sha256": "8240eb8bb513407512825ce60a59791124e7975b6f02d4586e8a0b5efe02d43f"
+        },
+        {
+          "path": "ReqLens/src/reqlens/services/benchmark_service.py",
+          "symbols": [
+            "BenchmarkService",
+            "__init__",
+            "record_run",
+            "get_run"
+          ],
+          "prompts": [],
+          "sha256": "95b2b4814849e09b3f367b8d08546b604974574c24c3cfeeccb0e343dea7e9dd"
+        },
+        {
+          "path": "ReqLens/src/reqlens/services/document_service.py",
+          "symbols": [
+            "DocumentService",
+            "__init__",
+            "ingest_document",
+            "list_documents",
+            "list_spans"
+          ],
+          "prompts": [],
+          "sha256": "0da0525483b31165a1f8986a3ea8d3b6199131eaba78e4ab6a3c726d3ec3f713"
+        },
+        {
+          "path": "ReqLens/src/reqlens/services/export_service.py",
+          "symbols": [
+            "ExportService",
+            "__init__",
+            "export_srs_markdown",
+            "export_traceability_csv",
+            "export_graph_graphml",
+            "export_graph_json",
+            "export_conflicts_json",
+            "export_benchmark_json"
+          ],
+          "prompts": [],
+          "sha256": "07cebae5ff5d833203dcf308685dadc07e8643cb17da8e36ef6fe3a50faa4410"
+        },
+        {
+          "path": "ReqLens/src/reqlens/services/project_service.py",
+          "symbols": [
+            "ProjectService",
+            "__init__",
+            "create_project",
+            "get_project",
+            "list_projects",
+            "delete_project"
+          ],
+          "prompts": [],
+          "sha256": "fb26565d8188db7a9596ad655371e6d9bcedf6a655478695daa2f5615e451a33"
+        },
+        {
+          "path": "ReqLens/src/reqlens/services/requirement_service.py",
+          "symbols": [
+            "RequirementService",
+            "__init__",
+            "store_candidates",
+            "store_assessments",
+            "promote_entailed_candidates",
+            "list_requirements",
+            "get_requirement",
+            "update_requirement",
+            "list_candidates"
+          ],
+          "prompts": [],
+          "sha256": "95e4eedf652d5d50c5c151420a232800db5d29d982022ec880c0decd6c40016f"
+        },
+        {
+          "path": "ReqLens/src/reqlens/services/review_service.py",
+          "symbols": [
+            "ReviewService",
+            "__init__",
+            "get_review_queue",
+            "submit_decision"
+          ],
+          "prompts": [],
+          "sha256": "807f7681ca22314eccebcb06cd16cdb8b69d4da4acff9ad7e5b94458ef357c36"
+        },
+        {
+          "path": "ReqLens/src/reqlens/services/srs_cache.py",
+          "symbols": [
+            "_cache_dir",
+            "_cache_path",
+            "save_srs_markdown",
+            "load_srs_markdown",
+            "has_srs_markdown",
+            "clear_srs_markdown",
+            "_questions_cache_path",
+            "save_stakeholder_questions",
+            "load_stakeholder_questions"
+          ],
+          "prompts": [],
+          "sha256": "4c98fc14cf527c32e8883518e2954ea776d50de277f1c9d85790eabd34a22d16"
+        },
+        {
+          "path": "ReqLens/src/reqlens/storage/__init__.py",
+          "symbols": [],
+          "prompts": [],
+          "sha256": "3efabb1fc1cc838f387c7ed328322142fc26e41479ec3379677aa6074478b95d"
+        },
+        {
+          "path": "ReqLens/src/reqlens/storage/db.py",
+          "symbols": [
+            "Base",
+            "ProjectRow",
+            "DocumentRow",
+            "SourceSpanRow",
+            "RequirementCandidateRow",
+            "RequirementRow",
+            "EvidenceAssessmentRow",
+            "ClassificationResultRow",
+            "QualityFindingRow",
+            "GraphEdgeRow",
+            "ConflictFindingRow",
+            "TraceLinkRow",
+            "ReviewDecisionRow",
+            "AgentRunRow",
+            "LLMCallLogRow",
+            "BenchmarkRunRow",
+            "get_engine",
+            "get_session_factory",
+            "get_session",
+            "get_db_session",
+            "_ensure_parent_project_id_column",
+            "create_all_tables"
+          ],
+          "prompts": [],
+          "sha256": "6d13864e436346c1d6af8744683f18043b849e15865ad6906a5fd19663a33622"
+        },
+        {
+          "path": "ReqLens/src/reqlens/storage/graph_store.py",
+          "symbols": [
+            "GraphStore",
+            "__init__",
+            "_load_graph_from_db",
+            "upsert_node",
+            "upsert_requirement_node",
+            "upsert_source_span_node",
+            "update_node_status",
+            "remove_node",
+            "sync_requirement_decision",
+            "upsert_edge",
+            "get_node",
+            "get_nodes_by_type",
+            "get_edges_from",
+            "get_edges_to",
+            "get_requirement_neighborhood",
+            "find_conflict_candidates",
+            "find_duplicate_candidates",
+            "to_dict",
+            "to_graphml",
+            "node_count",
+            "edge_count"
+          ],
+          "prompts": [],
+          "sha256": "b1b85be2e1c91f1820543c4dd87dd854d7ea72c411d78b10649ce41c06007dd7"
+        },
+        {
+          "path": "ReqLens/src/reqlens/storage/repositories.py",
+          "symbols": [
+            "_to_dict",
+            "ProjectRepository",
+            "DocumentRepository",
+            "SourceSpanRepository",
+            "RequirementCandidateRepository",
+            "RequirementRepository",
+            "EvidenceAssessmentRepository",
+            "ClassificationResultRepository",
+            "QualityFindingRepository",
+            "GraphEdgeRepository",
+            "ConflictFindingRepository",
+            "TraceLinkRepository",
+            "ReviewDecisionRepository",
+            "AgentRunRepository",
+            "LLMCallLogRepository",
+            "BenchmarkRunRepository",
+            "__init__",
+            "create",
+            "get",
+            "list_all",
+            "__init__",
+            "create",
+            "list_by_project",
+            "__init__",
+            "create_many",
+            "list_by_project",
+            "list_by_document",
+            "get_many",
+            "__init__",
+            "create_many",
+            "list_by_project",
+            "update_status",
+            "__init__",
+            "create",
+            "create_many",
+            "get",
+            "list_by_project",
+            "update",
+            "__init__",
+            "create",
+            "create_many",
+            "get_by_candidate",
+            "list_by_project",
+            "__init__",
+            "create_many",
+            "get_by_requirement",
+            "__init__",
+            "create_many",
+            "list_by_requirement",
+            "list_by_project",
+            "__init__",
+            "create_many",
+            "list_by_project",
+            "__init__",
+            "create_many",
+            "list_by_project",
+            "__init__",
+            "create_many",
+            "list_by_project",
+            "__init__",
+            "create",
+            "__init__",
+            "create",
+            "update",
+            "__init__",
+            "create_many",
+            "__init__",
+            "create",
+            "get"
+          ],
+          "prompts": [],
+          "sha256": "78cac8049a5bcac60e87e24a8e485a477abc5cd6cff3af54421fa94619552591"
+        },
+        {
+          "path": "ReqLens/src/reqlens/storage/vector_store.py",
+          "symbols": [
+            "VectorStore",
+            "__init__",
+            "upsert",
+            "upsert_many",
+            "_rebuild_index",
+            "search",
+            "get",
+            "__len__"
+          ],
+          "prompts": [],
+          "sha256": "a7d7dd82bf26b402848fdf88c1d69144bfafcac6cf75df836895bda306cfe542"
+        },
+        {
+          "path": "ReqLens/src/reqlens/ui/__init__.py",
+          "symbols": [],
+          "prompts": [],
+          "sha256": "736712648c83c517d42d0aeb5456ff2f079a091033bcbcc2c13f26917f36ca02"
+        },
+        {
+          "path": "ReqLens/src/reqlens/ui/streamlit_app.py",
+          "symbols": [
+            "image_to_base64",
+            "api_get",
+            "api_post",
+            "api_patch",
+            "api_get_text",
+            "_decision_buttons",
+            "_render_card",
+            "_trunc"
+          ],
+          "prompts": [],
+          "sha256": "3215fe310494bff78bef66f02c317397f1ee50b9643065cc3858e948798d8f01"
+        },
+        {
+          "path": "ReqLens/tests/conftest.py",
+          "symbols": [
+            "sample_transcript_text",
+            "sample_srs_text",
+            "sample_change_request_text",
+            "hallucination_candidate_text"
+          ],
+          "prompts": [],
+          "sha256": "4eab3c40f43b9517bbce86541923cfcf97679c6d5333db20c4757d5d759245c6"
+        },
+        {
+          "path": "ReqLens/tests/integration/__init__.py",
+          "symbols": [],
+          "prompts": [],
+          "sha256": "d8f95c79435326de42ee81d9fce26573828f2bb2fabe58eb8f5ce89feada7340"
+        },
+        {
+          "path": "ReqLens/tests/integration/test_full_pipeline_demo_project.py",
+          "symbols": [
+            "TestFullPipelineDemoProject",
+            "test_placeholder"
+          ],
+          "prompts": [],
+          "sha256": "e6b8e362f0d860b9524c213a735f447cf26feb8e2c63104fc7391e4d0d27ed4e"
+        },
+        {
+          "path": "ReqLens/tests/unit/__init__.py",
+          "symbols": [],
+          "prompts": [],
+          "sha256": "765e06d096ac14e54f4daff00a211ebda27f85dbedf074943862faf4fe506a86"
+        },
+        {
+          "path": "ReqLens/tests/unit/test_acceptance_rules.py",
+          "symbols": [
+            "_make_req",
+            "_make_evidence",
+            "TestAcceptanceRules",
+            "test_fully_eligible",
+            "test_no_source_spans",
+            "test_no_evidence",
+            "test_contradicted_evidence",
+            "test_severe_conflict_blocks",
+            "test_critical_quality_finding_blocks"
+          ],
+          "prompts": [],
+          "sha256": "6b885d29a9d85b8cf2690f56dda3449fc6965a20ad1fff0540fdc15f6dcc33d5"
+        },
+        {
+          "path": "ReqLens/tests/unit/test_chunking.py",
+          "symbols": [
+            "TestChunkDocument",
+            "test_empty_input",
+            "test_single_paragraph",
+            "test_multiple_paragraphs",
+            "test_char_offsets_valid",
+            "test_large_document_splits",
+            "test_speaker_detection"
+          ],
+          "prompts": [],
+          "sha256": "369e35613b223d182ebf538bb0ce7d953b5f61bd0851469657e440a8c3df7b39"
+        },
+        {
+          "path": "ReqLens/tests/unit/test_graph_store.py",
+          "symbols": [
+            "TestGraphStore",
+            "test_add_and_get_node",
+            "test_add_edge",
+            "test_neighborhood",
+            "test_conflict_detection",
+            "test_export_dict",
+            "test_empty_graph"
+          ],
+          "prompts": [],
+          "sha256": "5da09bb2c93d639dd124aa261029696a5f078cc34eb42ee09d55ff6f6993189e"
+        },
+        {
+          "path": "ReqLens/tests/unit/test_ids.py",
+          "symbols": [
+            "TestIds",
+            "test_generate_id_format",
+            "test_unique",
+            "test_validate_prefix"
+          ],
+          "prompts": [],
+          "sha256": "0e283db3f61ce005688f5145eb753ca02482571e3b7a9b9193017cc784b9c054"
+        },
+        {
+          "path": "ReqLens/tests/unit/test_metrics.py",
+          "symbols": [
+            "TestPrecisionRecallF1",
+            "TestPerClassMetrics",
+            "TestHallucinationMetrics",
+            "test_perfect_match",
+            "test_empty",
+            "test_two_classes",
+            "test_perfect_rejection",
+            "test_no_hallucinations",
+            "test_zero_acceptance",
+            "test_full_acceptance"
+          ],
+          "prompts": [],
+          "sha256": "2c24fa56a669ec58bedf2f6d2c0b4d3bdd774f033847849c6dcd2b475ee783be"
+        },
+        {
+          "path": "ReqLens/tests/unit/test_normalization.py",
+          "symbols": [
+            "TestNormalization",
+            "test_whitespace",
+            "test_unicode_quotes",
+            "test_redact_email",
+            "test_full_pipeline"
+          ],
+          "prompts": [],
+          "sha256": "670c85d3388584b82896de82ad378ddd4725dc0b89689537d0b7817adbd4557d"
+        },
+        {
+          "path": "ReqLens/tests/unit/test_requirement_schema.py",
+          "symbols": [
+            "TestCandidateRequirementSchema",
+            "TestExtractionOutput",
+            "TestEvidenceAssessmentSchema",
+            "test_valid_candidate",
+            "test_confidence_out_of_range",
+            "test_empty_source_spans_allowed",
+            "test_valid_output",
+            "test_empty_output",
+            "test_entailed",
+            "test_insufficient_evidence"
+          ],
+          "prompts": [],
+          "sha256": "99d55c2b49961db76d3e8fc36c45510207a625630f1aab5a10fdb66de5b27255"
+        },
+        {
+          "path": "ReqLens/tests/unit/test_token_budget.py",
+          "symbols": [
+            "TestTokenBudget",
+            "test_estimate_tokens",
+            "test_trim_within_budget",
+            "test_trim_empty",
+            "test_batch_texts"
+          ],
+          "prompts": [],
+          "sha256": "9922dbf3f63ef8dc978b21806a84914c30b8b264938596123898b17397f6f4fd"
+        },
+        {
+          "path": "ReqLens/tests/unit/test_vector_store.py",
+          "symbols": [
+            "TestVectorStore",
+            "test_upsert_and_search",
+            "test_exclude_ids",
+            "test_empty_store",
+            "test_upsert_many",
+            "test_get"
+          ],
+          "prompts": [],
+          "sha256": "1fa0b24137c99883996ef396d27b4f0fc0059729e4cb4e586e693eb7d28654ee"
+        },
+        {
+          "path": "ReqLens_dataset_builder/reqlens_benchmark_builder/__init__.py",
+          "symbols": [],
+          "prompts": [],
+          "sha256": "8eea9df4f6d7b38ca0e39ccc27b04700e3d08dbeec8046d613d22706d19985fa"
+        },
+        {
+          "path": "ReqLens_dataset_builder/reqlens_benchmark_builder/azure_client.py",
+          "symbols": [
+            "_is_gpt5",
+            "_token_limit_kwarg",
+            "_temperature_kwarg",
+            "_with_retry",
+            "_extract_json",
+            "AzureOpenAIClient",
+            "__init__",
+            "chat_text",
+            "chat_json",
+            "_record",
+            "usage_summary"
+          ],
+          "prompts": [],
+          "sha256": "dd3e77a9107a7ef5987f9940775f1b08bfc40dc40fcdef80e4f91ec0d54a15f8"
+        },
+        {
+          "path": "ReqLens_dataset_builder/reqlens_benchmark_builder/cli.py",
+          "symbols": [
+            "_configure_logging",
+            "_print_summary",
+            "main"
+          ],
+          "prompts": [],
+          "sha256": "5e1f252840121b31aa130c2e6f9aaf77dd5bd519a0f9df20932b4cff1943f10f"
+        },
+        {
+          "path": "ReqLens_dataset_builder/reqlens_benchmark_builder/config.py",
+          "symbols": [
+            "Settings",
+            "get_settings",
+            "output_path",
+            "pure_input_path",
+            "promise_input_path"
+          ],
+          "prompts": [],
+          "sha256": "2c617bb3ad9959e2e7a23e6a394a20d1419c88759d4f203ec49830d9a007d54a"
+        },
+        {
+          "path": "ReqLens_dataset_builder/reqlens_benchmark_builder/generation/__init__.py",
+          "symbols": [],
+          "prompts": [],
+          "sha256": "8eea9df4f6d7b38ca0e39ccc27b04700e3d08dbeec8046d613d22706d19985fa"
+        },
+        {
+          "path": "ReqLens_dataset_builder/reqlens_benchmark_builder/generation/prompts.py",
+          "symbols": [
+            "build_scenario_brief_prompt",
+            "_scale_targets",
+            "_speaker_count_guidance",
+            "build_source_bundle_prompt",
+            "build_extract_from_chunk_prompt",
+            "build_merge_requirements_prompt",
+            "build_coverage_prompt",
+            "build_coverage_prompt_batch",
+            "build_unsupported_prompt",
+            "build_repair_prompt"
+          ],
+          "prompts": [
+            "GENERATION_SYSTEM_PROMPT",
+            "EXTRACTION_SYSTEM_PROMPT",
+            "VALIDATION_SYSTEM_PROMPT"
+          ],
+          "sha256": "f31eb08e7f8493f4d1a35c7db25524dd171020ba83adc34b6589553f7e4c4538"
+        },
+        {
+          "path": "ReqLens_dataset_builder/reqlens_benchmark_builder/generation/scenario_brief_builder.py",
+          "symbols": [
+            "build_scenario_brief"
+          ],
+          "prompts": [],
+          "sha256": "6d3adb76aab33dbef213d94f143539303c5c1923a086bc304453a3c9578f742a"
+        },
+        {
+          "path": "ReqLens_dataset_builder/reqlens_benchmark_builder/generation/source_bundle_generator.py",
+          "symbols": [
+            "_validate_artifacts",
+            "generate_source_bundle",
+            "_fallback_artifacts"
+          ],
+          "prompts": [],
+          "sha256": "80acdbe68f6c342516720631d8e05f98f66eab925fc10af99fb891a93b49d03a"
+        },
+        {
+          "path": "ReqLens_dataset_builder/reqlens_benchmark_builder/loaders/__init__.py",
+          "symbols": [],
+          "prompts": [],
+          "sha256": "8eea9df4f6d7b38ca0e39ccc27b04700e3d08dbeec8046d613d22706d19985fa"
+        },
+        {
+          "path": "ReqLens_dataset_builder/reqlens_benchmark_builder/loaders/promise_loader.py",
+          "symbols": [
+            "_normalize_label",
+            "_map_label",
+            "_clean_text",
+            "PromiseProject",
+            "load_promise_projects",
+            "label_distribution"
+          ],
+          "prompts": [],
+          "sha256": "b2fcf7dcf7daa7db9a2b004453959ac96ec4a8dd2f621da423639a5d54c31d04"
+        },
+        {
+          "path": "ReqLens_dataset_builder/reqlens_benchmark_builder/loaders/pure_loader.py",
+          "symbols": [
+            "PureDocument",
+            "_extract_pdf",
+            "_extract_docx",
+            "_extract_html",
+            "_extract_txt",
+            "load_pure_documents",
+            "__post_init__"
+          ],
+          "prompts": [],
+          "sha256": "4fb0dc40a2418ce2e6bb9f09f027eb1eab59ba24e16dc9f678f3d1a30325e2f1"
+        },
+        {
+          "path": "ReqLens_dataset_builder/reqlens_benchmark_builder/pipelines/__init__.py",
+          "symbols": [],
+          "prompts": [],
+          "sha256": "8eea9df4f6d7b38ca0e39ccc27b04700e3d08dbeec8046d613d22706d19985fa"
+        },
+        {
+          "path": "ReqLens_dataset_builder/reqlens_benchmark_builder/pipelines/promise_pipeline.py",
+          "symbols": [
+            "_build_validation_summary",
+            "run_promise_pipeline"
+          ],
+          "prompts": [],
+          "sha256": "a1c2971aab2baef9adf8618da642c604a46e7b49da820f66c316bfdacb750616"
+        },
+        {
+          "path": "ReqLens_dataset_builder/reqlens_benchmark_builder/pipelines/pure_pipeline.py",
+          "symbols": [
+            "_build_global_context",
+            "_build_validation_summary",
+            "run_pure_pipeline"
+          ],
+          "prompts": [],
+          "sha256": "8d89485fbc04db3828ea4bd23b845b141f3033e9e51b07af674f9af3c0173e95"
+        },
+        {
+          "path": "ReqLens_dataset_builder/reqlens_benchmark_builder/poisoning/__init__.py",
+          "symbols": [],
+          "prompts": [],
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "ReqLens_dataset_builder/reqlens_benchmark_builder/poisoning/pipeline.py",
+          "symbols": [
+            "_load_unit",
+            "_passes_quality_filter",
+            "_iter_unit_paths",
+            "run_poison_pipeline"
+          ],
+          "prompts": [],
+          "sha256": "43cae229217a1b6c97fb9e923e6dcb7c6c07fccc82fe6ae2f14cb67707853bac"
+        },
+        {
+          "path": "ReqLens_dataset_builder/reqlens_benchmark_builder/poisoning/prompts.py",
+          "symbols": [
+            "build_hallucination_generation_prompt",
+            "build_hallucination_verification_prompt",
+            "build_contradiction_generation_prompt",
+            "build_contradiction_verification_prompt",
+            "build_duplicate_generation_prompt",
+            "build_duplicate_verification_prompt"
+          ],
+          "prompts": [
+            "HALLUCINATION_GENERATION_SYSTEM",
+            "HALLUCINATION_VERIFICATION_SYSTEM",
+            "CONTRADICTION_GENERATION_SYSTEM",
+            "CONTRADICTION_VERIFICATION_SYSTEM",
+            "DUPLICATE_GENERATION_SYSTEM",
+            "DUPLICATE_VERIFICATION_SYSTEM"
+          ],
+          "sha256": "1c9558cc4af268aef5bd1715c08c33c9c4daed3be51a8d00ff5b63fdd37ba626"
+        },
+        {
+          "path": "ReqLens_dataset_builder/reqlens_benchmark_builder/poisoning/schemas.py",
+          "symbols": [
+            "HallucinationSeedItem",
+            "DefectSeedItem",
+            "CandidatePoolItem",
+            "PoisonedTrack1Artifact",
+            "PoisonedTrack2Artifact"
+          ],
+          "prompts": [],
+          "sha256": "c049e92f0d0e22bb33a888421fa93aec57d6210b84174694111a5a2db41b9701"
+        },
+        {
+          "path": "ReqLens_dataset_builder/reqlens_benchmark_builder/poisoning/track1_poisoner.py",
+          "symbols": [
+            "_poison_id",
+            "_generate_hallucinations",
+            "_verify_unsupported",
+            "poison_track1"
+          ],
+          "prompts": [],
+          "sha256": "55dee991c9d7cc197f2d28cdb0e26624d9435e4591290277326cb369d0c46ed5"
+        },
+        {
+          "path": "ReqLens_dataset_builder/reqlens_benchmark_builder/poisoning/track2_poisoner.py",
+          "symbols": [
+            "_poison_id",
+            "_pick_injection_artifact",
+            "_find_paragraph_break_positions",
+            "_inject_text_into_artifact",
+            "_generate_contradiction",
+            "_verify_contradiction",
+            "_verify_duplicate",
+            "_generate_duplicate",
+            "poison_track2"
+          ],
+          "prompts": [],
+          "sha256": "a82e9cdacaebb7c1adac22c85dcc707d569ca51782dcdc5e16d56a8fbac6a6d1"
+        },
+        {
+          "path": "ReqLens_dataset_builder/reqlens_benchmark_builder/poisoning/writer.py",
+          "symbols": [
+            "_ensure",
+            "write_track1_artifact",
+            "write_track2_artifact",
+            "update_poison_manifest"
+          ],
+          "prompts": [],
+          "sha256": "1e1dbafda4b6698b4631d3248874f582dfa0ca80050e38a0217ca5c02a09b9bb"
+        },
+        {
+          "path": "ReqLens_dataset_builder/reqlens_benchmark_builder/pure/__init__.py",
+          "symbols": [],
+          "prompts": [],
+          "sha256": "8eea9df4f6d7b38ca0e39ccc27b04700e3d08dbeec8046d613d22706d19985fa"
+        },
+        {
+          "path": "ReqLens_dataset_builder/reqlens_benchmark_builder/pure/document_profiler.py",
+          "symbols": [
+            "profile_document"
+          ],
+          "prompts": [],
+          "sha256": "ec2755cd8599f9f1d4b02a45c2c5aca5899fef5c2504d959e527eaade0a066d7"
+        },
+        {
+          "path": "ReqLens_dataset_builder/reqlens_benchmark_builder/pure/hierarchical_chunker.py",
+          "symbols": [
+            "_count_signals",
+            "_split_with_overlap",
+            "chunk_document_raw",
+            "chunk_sections",
+            "flush",
+            "_overlap_seed"
+          ],
+          "prompts": [],
+          "sha256": "312991ec82e25e4c1c614fb89484e8fa4863321362262c123810665c74d146b3"
+        },
+        {
+          "path": "ReqLens_dataset_builder/reqlens_benchmark_builder/pure/requirement_extractor.py",
+          "symbols": [
+            "_determine_chunk_limit",
+            "extract_requirements_from_chunks"
+          ],
+          "prompts": [],
+          "sha256": "d6626570c449d2d8afa3624e0a911a88798ca6f25be394f91c92296fe499e502"
+        },
+        {
+          "path": "ReqLens_dataset_builder/reqlens_benchmark_builder/pure/requirement_merger.py",
+          "symbols": [
+            "_normalize_for_dedup",
+            "_text_dedup",
+            "_merge_batch",
+            "merge_requirements"
+          ],
+          "prompts": [],
+          "sha256": "bbacab8c084a495174e02a0c747e6fc0d3ba89d66498bf174e7df44cb05e03fc"
+        },
+        {
+          "path": "ReqLens_dataset_builder/reqlens_benchmark_builder/pure/section_detector.py",
+          "symbols": [
+            "Section",
+            "_count_req_signals",
+            "_classify_section",
+            "_find_heading_positions",
+            "detect_sections"
+          ],
+          "prompts": [],
+          "sha256": "c51328aa3536ff33f06038dae7033d3f5314135978310518e96c651e06c1cc65"
+        },
+        {
+          "path": "ReqLens_dataset_builder/reqlens_benchmark_builder/schemas/__init__.py",
+          "symbols": [],
+          "prompts": [],
+          "sha256": "8eea9df4f6d7b38ca0e39ccc27b04700e3d08dbeec8046d613d22706d19985fa"
+        },
+        {
+          "path": "ReqLens_dataset_builder/reqlens_benchmark_builder/schemas/benchmark_models.py",
+          "symbols": [
+            "GoldRequirement",
+            "SourceArtifact",
+            "CoverageEntry",
+            "ValidationSummary",
+            "DocumentProfile",
+            "BenchmarkUnit"
+          ],
+          "prompts": [],
+          "sha256": "018fd8686b7916e1c6ccdb8f045644265ba7d61aa46ced74e9bb59f5df12cd2c"
+        },
+        {
+          "path": "ReqLens_dataset_builder/reqlens_benchmark_builder/validation/__init__.py",
+          "symbols": [],
+          "prompts": [],
+          "sha256": "8eea9df4f6d7b38ca0e39ccc27b04700e3d08dbeec8046d613d22706d19985fa"
+        },
+        {
+          "path": "ReqLens_dataset_builder/reqlens_benchmark_builder/validation/coverage_validator.py",
+          "symbols": [
+            "validate_coverage"
+          ],
+          "prompts": [],
+          "sha256": "2a5256c4494477841a7af626e6fb93339b097dc6cf9a9fe6777e060823f0a697"
+        },
+        {
+          "path": "ReqLens_dataset_builder/reqlens_benchmark_builder/validation/repair.py",
+          "symbols": [
+            "repair_source_bundle"
+          ],
+          "prompts": [],
+          "sha256": "8402e27b047db9ba595ff03129b20e4ec7362a96baa437a4fafb19f285129fd1"
+        },
+        {
+          "path": "ReqLens_dataset_builder/reqlens_benchmark_builder/validation/unsupported_validator.py",
+          "symbols": [
+            "validate_unsupported"
+          ],
+          "prompts": [],
+          "sha256": "ca011db820a9b21c26510e4d1634db5c3e96ea13685139b3dfef6eac67163bae"
+        },
+        {
+          "path": "ReqLens_dataset_builder/reqlens_benchmark_builder/writers/__init__.py",
+          "symbols": [],
+          "prompts": [],
+          "sha256": "8eea9df4f6d7b38ca0e39ccc27b04700e3d08dbeec8046d613d22706d19985fa"
+        },
+        {
+          "path": "ReqLens_dataset_builder/reqlens_benchmark_builder/writers/io.py",
+          "symbols": [
+            "_ensure",
+            "write_benchmark_unit"
+          ],
+          "prompts": [],
+          "sha256": "a03bd6f12443ceedb16b7474048d072ac3dc7f217bcd790e14da8f783d1f6c6e"
+        },
+        {
+          "path": "ReqLens_evaluation/src/reqlens_eval/__init__.py",
+          "symbols": [],
+          "prompts": [],
+          "sha256": "9c3ab83afba2b8396788fcb334954e1aaf88f50f0a4e8503b7dc8a6dd8e442a7"
+        },
+        {
+          "path": "ReqLens_evaluation/src/reqlens_eval/adapters/__init__.py",
+          "symbols": [],
+          "prompts": [],
+          "sha256": "fdf538c55f9afb71e70fd164e559ee55377d24d14291659008337e79f9f298a1"
+        },
+        {
+          "path": "ReqLens_evaluation/src/reqlens_eval/adapters/base.py",
+          "symbols": [
+            "SystemAdapter",
+            "system_id",
+            "evaluate_candidates",
+            "extract_requirements"
+          ],
+          "prompts": [],
+          "sha256": "b973a234da3940afdefaa5f63ee47f6351f42da2a38f3b44b9db08a837047ff9"
+        },
+        {
+          "path": "ReqLens_evaluation/src/reqlens_eval/adapters/baseline.py",
+          "symbols": [
+            "_build_client",
+            "_source_block",
+            "BaselineAdapter",
+            "system_id",
+            "evaluate_candidates",
+            "extract_requirements"
+          ],
+          "prompts": [
+            "_SUPPORT_CHECK_SYSTEM",
+            "_EXTRACTION_SYSTEM"
+          ],
+          "sha256": "d793ecd16fa694129c93131ab528b7dac5708391bb594c76a34944c3316dbef2"
+        },
+        {
+          "path": "ReqLens_evaluation/src/reqlens_eval/adapters/factory.py",
+          "symbols": [
+            "get_adapter",
+            "get_all_adapters"
+          ],
+          "prompts": [],
+          "sha256": "b8ec1a34ff0971c3103fe85cdee9da2ea521dac8a60082d4af341ccc65d64728"
+        },
+        {
+          "path": "ReqLens_evaluation/src/reqlens_eval/adapters/reqinone.py",
+          "symbols": [
+            "_build_client",
+            "_source_block",
+            "_parse_freeform_requirements",
+            "_extract_with_v1",
+            "ReqInOneV1Adapter",
+            "system_id",
+            "evaluate_candidates",
+            "extract_requirements"
+          ],
+          "prompts": [
+            "_V1_EXTRACTION_SYSTEM"
+          ],
+          "sha256": "2dfbbc079f7ccf6ab63d4074f1b170e9e3da4e0bb63ec7a449796fee51ce7a0a"
+        },
+        {
+          "path": "ReqLens_evaluation/src/reqlens_eval/adapters/reqlens.py",
+          "symbols": [
+            "_ensure_reqlens_on_path",
+            "_make_span_id",
+            "_chunk_text",
+            "_build_spans_from_source_texts",
+            "_build_candidates_from_pool",
+            "ReqLensV2Adapter",
+            "_kind",
+            "_nfr",
+            "system_id",
+            "evaluate_candidates",
+            "extract_requirements",
+            "_try_embed_spans",
+            "_link_candidates_to_spans",
+            "_fallback_track1",
+            "_fallback_track2"
+          ],
+          "prompts": [],
+          "sha256": "63c7034ac9f6d15b046dae8e864583656e52e996e90a8ee95b680d8cd490de3a"
+        },
+        {
+          "path": "ReqLens_evaluation/src/reqlens_eval/benchmark/__init__.py",
+          "symbols": [],
+          "prompts": [],
+          "sha256": "7d3ec365c381b798f98b054d3950999dcb0fd200c0b98f3e1a14cb0f158f343e"
+        },
+        {
+          "path": "ReqLens_evaluation/src/reqlens_eval/benchmark/loader.py",
+          "symbols": [
+            "load_track1_artifacts",
+            "load_track2_artifacts",
+            "load_manifest"
+          ],
+          "prompts": [],
+          "sha256": "5ad31e2aadbe27b45e96c98fa6575de6b46b14abc82ac61e83adac1a9ef5da3c"
+        },
+        {
+          "path": "ReqLens_evaluation/src/reqlens_eval/cli.py",
+          "symbols": [
+            "_setup_logging",
+            "main",
+            "run",
+            "report",
+            "list_runs_cmd"
+          ],
+          "prompts": [],
+          "sha256": "6969fc634ac4f3245e2221ea678bc41f38ab456bf20ed977db366ebd15e80b46"
+        },
+        {
+          "path": "ReqLens_evaluation/src/reqlens_eval/config.py",
+          "symbols": [
+            "EvalSettings",
+            "get_settings",
+            "benchmark_path",
+            "eval_output_path"
+          ],
+          "prompts": [],
+          "sha256": "e115ce2c7552ef95899416e5bdadfddaf15f7cc8ce1dc0f734ca4a788db8c788"
+        },
+        {
+          "path": "ReqLens_evaluation/src/reqlens_eval/execution/__init__.py",
+          "symbols": [],
+          "prompts": [],
+          "sha256": "c94e3e1ac3428a9de19dbf7af5463193293b6636952cfed2547d74fdda2afa63"
+        },
+        {
+          "path": "ReqLens_evaluation/src/reqlens_eval/execution/orchestrator.py",
+          "symbols": [
+            "ExperimentOrchestrator",
+            "__init__",
+            "run",
+            "_run_track1",
+            "_run_track2"
+          ],
+          "prompts": [],
+          "sha256": "2bef12c9f77bdd159c4f15c7fd14dcb0d458f9676dd70ce19315741891baf664"
+        },
+        {
+          "path": "ReqLens_evaluation/src/reqlens_eval/judging/__init__.py",
+          "symbols": [],
+          "prompts": [],
+          "sha256": "8a71eff94a27e5243425829b0ec162140e54293069ef559c2fdedd0d576f8700"
+        },
+        {
+          "path": "ReqLens_evaluation/src/reqlens_eval/judging/client.py",
+          "symbols": [
+            "_with_retry",
+            "JudgeClient",
+            "__init__",
+            "call"
+          ],
+          "prompts": [],
+          "sha256": "570ef198af434c2c3ff1880c0be8f86e0141740ecb1b46f09758149968602a51"
+        },
+        {
+          "path": "ReqLens_evaluation/src/reqlens_eval/judging/prompts.py",
+          "symbols": [],
+          "prompts": [
+            "FAMILY_A_SYSTEM",
+            "FAMILY_B_SYSTEM",
+            "FAMILY_C_SYSTEM",
+            "FAMILY_D_SYSTEM",
+            "FAMILY_E_SYSTEM"
+          ],
+          "sha256": "3a2b53096914f5bfb80e6f0da1eb1a60ad723bf65be9ddae3313dd2d1df01fcd"
+        },
+        {
+          "path": "ReqLens_evaluation/src/reqlens_eval/judging/router.py",
+          "symbols": [
+            "_confidence",
+            "_source_block",
+            "JudgeRouter",
+            "__init__",
+            "judge_support",
+            "judge_hallucination_fate",
+            "judge_contradiction",
+            "judge_duplicate",
+            "judge_all_seeds"
+          ],
+          "prompts": [],
+          "sha256": "ec3f6a43774ed749cbcff0b5278d9edf5253cb0805bc04b8a93ea6996ee34789"
+        },
+        {
+          "path": "ReqLens_evaluation/src/reqlens_eval/metrics/__init__.py",
+          "symbols": [],
+          "prompts": [],
+          "sha256": "612e844b0ffb5e980779aed49b57eb77f0b0ea5e6f88b590ec3b21ab64f91365"
+        },
+        {
+          "path": "ReqLens_evaluation/src/reqlens_eval/metrics/track1.py",
+          "symbols": [
+            "compute_track1_unit_result",
+            "aggregate_track1"
+          ],
+          "prompts": [],
+          "sha256": "8d3d1f0e14313f75874cf34f5f42e8cce25060fe09452082a69412a349d30fa4"
+        },
+        {
+          "path": "ReqLens_evaluation/src/reqlens_eval/metrics/track2.py",
+          "symbols": [
+            "compute_track2_unit_result",
+            "aggregate_track2"
+          ],
+          "prompts": [],
+          "sha256": "4e37a0c58bfe04ec62d68dde9aaf4959fcfa071aff4e126cd293974bbef80870"
+        },
+        {
+          "path": "ReqLens_evaluation/src/reqlens_eval/models/__init__.py",
+          "symbols": [],
+          "prompts": [],
+          "sha256": "c404d6cfac93f4e49bd12bb2ceb5d5ab2e0d718cb1ca9beeeb20c228fedf29dd"
+        },
+        {
+          "path": "ReqLens_evaluation/src/reqlens_eval/models/artifacts.py",
+          "symbols": [
+            "CandidatePoolItem",
+            "HallucinationSeedItem",
+            "DefectSeedItem",
+            "PoisonedTrack1Artifact",
+            "PoisonedTrack2Artifact"
+          ],
+          "prompts": [],
+          "sha256": "acf0caf08b494a4ba238f4dd2848ef56a4449164d78094d780e8ac29faaacf7d"
+        },
+        {
+          "path": "ReqLens_evaluation/src/reqlens_eval/models/experiment.py",
+          "symbols": [
+            "CandidateDecision",
+            "Track1SystemOutput",
+            "ExtractedRequirement",
+            "Track2SystemOutput",
+            "JudgeVerdict",
+            "Track1UnitResult",
+            "Track2UnitResult",
+            "SystemEvalSummary",
+            "EvalRunReport"
+          ],
+          "prompts": [],
+          "sha256": "64412ceaadc7ebe8c6a78675c0e44a14e4246703ed21e71a5224f18558b414c3"
+        },
+        {
+          "path": "ReqLens_evaluation/src/reqlens_eval/normalization/__init__.py",
+          "symbols": [],
+          "prompts": [],
+          "sha256": "aeca095d4882a53957a9dbfae3acfc7487f65605f7da921ea949cc0f95d84f7f"
+        },
+        {
+          "path": "ReqLens_evaluation/src/reqlens_eval/normalization/track1.py",
+          "symbols": [
+            "normalize_track1"
+          ],
+          "prompts": [],
+          "sha256": "8339a67bfa11cb63436d5589caad7f0173fcd808b1b77536c6edb19a3ccaa49b"
+        },
+        {
+          "path": "ReqLens_evaluation/src/reqlens_eval/normalization/track2.py",
+          "symbols": [
+            "build_extraction_text",
+            "get_extracted_texts"
+          ],
+          "prompts": [],
+          "sha256": "699dd9a072f5023a75402e2fb01dc0ad7bc01abf655e5a418d04e485fa406af3"
+        },
+        {
+          "path": "ReqLens_evaluation/src/reqlens_eval/reporting/__init__.py",
+          "symbols": [],
+          "prompts": [],
+          "sha256": "176001fb6e0f27343bad42f356a70726ad719a32daf07d2a2a0c098a0f247bf0"
+        },
+        {
+          "path": "ReqLens_evaluation/src/reqlens_eval/reporting/builder.py",
+          "symbols": [
+            "build_markdown_report",
+            "save_markdown_report",
+            "print_report"
+          ],
+          "prompts": [],
+          "sha256": "1c81542c9df06d87710e0794c4a8b8127ee8b8c65a85aa476bd6546f3be2e1e5"
+        },
+        {
+          "path": "ReqLens_evaluation/src/reqlens_eval/storage/__init__.py",
+          "symbols": [],
+          "prompts": [],
+          "sha256": "53d4e124d6245ab6c2daee5a2d909f6bab729f416de7fde8f713294cc5a1dc27"
+        },
+        {
+          "path": "ReqLens_evaluation/src/reqlens_eval/storage/result_store.py",
+          "symbols": [
+            "save_report",
+            "load_report",
+            "list_runs"
+          ],
+          "prompts": [],
+          "sha256": "da91bee651008313942118cb6956acf66909a0be520c9e1b00ecdb89f664c20f"
+        }
+      ]
+    },
+    "ProMediate-Eval": {
+      "commit": "6b4b857d1304a9f18ef100511d53f9694762f597",
+      "parsedFiles": 27,
+      "syntaxFailures": [
+        {
+          "path": "setup.py",
+          "line": 15,
+          "error": "invalid syntax"
+        }
+      ],
+      "inventory": [
+        {
+          "path": "assets/asset.py",
+          "symbols": [],
+          "prompts": [],
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "multiparty_conversation_negotiate.py",
+          "symbols": [
+            "load_prompts",
+            "printing",
+            "run_conversation",
+            "main"
+          ],
+          "prompts": [],
+          "sha256": "cdcd33fa315f9c815e19e7cf254e331adf8eb32c7f84d64b8eb606573ec6b13c"
+        },
+        {
+          "path": "scripts/behavior_evaluation.py",
+          "symbols": [
+            "main"
+          ],
+          "prompts": [],
+          "sha256": "53f02965fddbf139b323b96470f7c3d99e577d34d885255509ebf063cd9b23ae"
+        },
+        {
+          "path": "scripts/consensus_agreement_pipeline.py",
+          "symbols": [
+            "check_attitude",
+            "calculate_consensus_score",
+            "load_index_dict",
+            "load_initial_opinions",
+            "main"
+          ],
+          "prompts": [],
+          "sha256": "13814614c5708ea50eaba2e7df49cae483f2bab7a6ed1c06521304d7cf8e820d"
+        },
+        {
+          "path": "scripts/download_spacy_model.py",
+          "symbols": [
+            "main"
+          ],
+          "prompts": [],
+          "sha256": "c70f4e1f0d528e91260fc9551b1389ecbc346c0214ef549445aa7907d1a3e02a"
+        },
+        {
+          "path": "scripts/evaluation.py",
+          "symbols": [
+            "evaluate_consensus_change",
+            "evaluate_frequency",
+            "evaluate_topic_level_efficiency",
+            "process_scores",
+            "get_slope",
+            "calculate_mediator_effect",
+            "evaluate_success_rate",
+            "evaluate_success_rate_max",
+            "intervene_yield",
+            "response_latency",
+            "main",
+            "get_average_behavior_scores",
+            "print_behavior_scores"
+          ],
+          "prompts": [],
+          "sha256": "419f15683d6b8359f7ba7353688411e3702e95576791388c7fcdd319da007f82"
+        },
+        {
+          "path": "scripts/visualize_agreement.py",
+          "symbols": [
+            "process_scores",
+            "smoothed_out",
+            "get_average",
+            "get_average",
+            "visualize_agreement"
+          ],
+          "prompts": [],
+          "sha256": "1fc08fceccc335fe1d6cfffdf87cccc922fc8c2efc7c91e21fe6b35bb3b9ffed"
+        },
+        {
+          "path": "thoughtful_agents/__init__.py",
+          "symbols": [],
+          "prompts": [],
+          "sha256": "847502e8fb55c7cfe42905bfb93d1248983aba398aeb6e0314ba27f9aebc4e99"
+        },
+        {
+          "path": "thoughtful_agents/models/__init__.py",
+          "symbols": [],
+          "prompts": [],
+          "sha256": "01befedf8df78e3318173401bc0bf28c0fe01ca93ae86c122eefc37f4ce0eb72"
+        },
+        {
+          "path": "thoughtful_agents/models/conversation.py",
+          "symbols": [
+            "Event",
+            "Conversation",
+            "__init__",
+            "_compute_embedding_sync",
+            "compute_embedding_async",
+            "compute_interpretation_embedding_async",
+            "has_interpretation",
+            "__init__",
+            "add_participant",
+            "remove_participant",
+            "record_event",
+            "consensus_upgrade",
+            "interpret_event",
+            "compute_interpretation_embedding",
+            "broadcast_event",
+            "get_last_n_events",
+            "get_agents",
+            "get_by_id",
+            "get_participant_by_id",
+            "get_participant_by_name"
+          ],
+          "prompts": [],
+          "sha256": "57f9e43e59b11ae0b1f8b910ce11b41d3d1ebb0f94effdc982a7bf39c3e7b557"
+        },
+        {
+          "path": "thoughtful_agents/models/enums.py",
+          "symbols": [
+            "MentalObjectType",
+            "EventType",
+            "ParticipantType"
+          ],
+          "prompts": [],
+          "sha256": "935a19324a35746cf4a075acb84e27f71e922ccec915ad9c261d4156b3ef0ce5"
+        },
+        {
+          "path": "thoughtful_agents/models/generic_mediator.py",
+          "symbols": [
+            "GenericMediator",
+            "__init__",
+            "act",
+            "decide_when",
+            "create_thought",
+            "decide_how",
+            "decide_when_and_how",
+            "recalibrate_saliency_for_event"
+          ],
+          "prompts": [],
+          "sha256": "0ecc8cc947e8cf274426e24ca66f672302b870a8a208173276ea8c8f9514b862"
+        },
+        {
+          "path": "thoughtful_agents/models/inner_thought_mediator.py",
+          "symbols": [
+            "InnerThoughtMediator",
+            "__init__",
+            "act",
+            "decide_when",
+            "generate_thoughts",
+            "evaluate_thought",
+            "decide_how",
+            "articulate_thought",
+            "create_thought",
+            "decide_when_and_how"
+          ],
+          "prompts": [],
+          "sha256": "a4aa56a9e818c8d11b9bd6756cc939b10ed8052d15af2e55786c4b549990040a"
+        },
+        {
+          "path": "thoughtful_agents/models/memory.py",
+          "symbols": [
+            "Memory",
+            "MemoryStore",
+            "__init__",
+            "__init__",
+            "add",
+            "remove",
+            "retrieve_top_k",
+            "get_by_id"
+          ],
+          "prompts": [],
+          "sha256": "695a5860e416f36348de41e76ef55fa9372dc891ebdff75aeb70087a59465694"
+        },
+        {
+          "path": "thoughtful_agents/models/mental_object.py",
+          "symbols": [
+            "MentalObject",
+            "__init__",
+            "_compute_embedding_sync",
+            "compute_embedding_async"
+          ],
+          "prompts": [],
+          "sha256": "5dff12e367d71139ae36870f6f964adf7b114006ef0022c2fe3db32a8b1a68c0"
+        },
+        {
+          "path": "thoughtful_agents/models/naive_mediator.py",
+          "symbols": [
+            "NaiveMediator",
+            "__init__",
+            "act",
+            "decide_when",
+            "decide_how",
+            "decide_when_and_how",
+            "recalibrate_saliency_for_event"
+          ],
+          "prompts": [],
+          "sha256": "3d05d0e8ccabf5aa85cbab1207331b597d4efefd2d4a9f6734f5385eac029502"
+        },
+        {
+          "path": "thoughtful_agents/models/participant.py",
+          "symbols": [
+            "Participant",
+            "Mediator",
+            "Human",
+            "__init__",
+            "send_message",
+            "__init__",
+            "prepare",
+            "initialize_memory",
+            "recalibrate_saliency_for_event",
+            "act",
+            "decide_when",
+            "decide_how",
+            "decide_when_and_how",
+            "__init__",
+            "think",
+            "check_consensus",
+            "check_intervene",
+            "recalibrate_saliency_for_event",
+            "generate_thoughts",
+            "evaluate_thoughts",
+            "articulate_thought",
+            "select_thoughts",
+            "add_event_to_memory",
+            "initialize_memory"
+          ],
+          "prompts": [],
+          "sha256": "51e49407755da03ec3a54c7ceb637da4f5d9ae667874a420e5d6d77f95644343"
+        },
+        {
+          "path": "thoughtful_agents/models/social_mediator.py",
+          "symbols": [
+            "SocialMediator",
+            "__init__",
+            "act",
+            "decide_when",
+            "generate_thoughts",
+            "evaluate_thought",
+            "decide_how",
+            "articulate_thought",
+            "create_thought",
+            "decide_when_and_how"
+          ],
+          "prompts": [],
+          "sha256": "ac683f72d0dbbe0d224c732e003b94efc4393a629bd3baecba8840a6b0cced45"
+        },
+        {
+          "path": "thoughtful_agents/models/thought.py",
+          "symbols": [
+            "Thought",
+            "ThoughtReservoir",
+            "__init__",
+            "__init__",
+            "add",
+            "remove",
+            "retrieve_top_k",
+            "get_selected_thoughts",
+            "get_by_id"
+          ],
+          "prompts": [],
+          "sha256": "4aaaa2867df3aabb9d8791003771e928ac19c1b8fbf4ff9835b808b4b22bad71"
+        },
+        {
+          "path": "thoughtful_agents/utils/__init__.py",
+          "symbols": [],
+          "prompts": [],
+          "sha256": "0987971de23450db42d79175fdaa839291f4fb09451bbb3c6617260b53350035"
+        },
+        {
+          "path": "thoughtful_agents/utils/llm_api.py",
+          "symbols": [
+            "LLMAPIError",
+            "get_client",
+            "get_completion",
+            "get_completion_sync",
+            "get_embedding_async",
+            "get_embedding_sync"
+          ],
+          "prompts": [],
+          "sha256": "bc684eb8e9df9aa8048b5d7283322f0ae776d9004b0f19672127e0098cc11fb3"
+        },
+        {
+          "path": "thoughtful_agents/utils/moderator_prompt.py",
+          "symbols": [],
+          "prompts": [],
+          "sha256": "6c064b4be5ee2ffe5924fb531565113b30eadb57d592590980b27f020bdcdeb9"
+        },
+        {
+          "path": "thoughtful_agents/utils/prompts.py",
+          "symbols": [],
+          "prompts": [],
+          "sha256": "80f832432d7f2e31dde2bc79b28e7ebd3017ccef572e05cb8d6746144d27ea20"
+        },
+        {
+          "path": "thoughtful_agents/utils/saliency.py",
+          "symbols": [
+            "compute_similarity",
+            "compute_saliency",
+            "recalibrate_all_saliency"
+          ],
+          "prompts": [],
+          "sha256": "1332f48333c2ee9dd1eaa994d88fca18c0b4b800722c89e7b4ce340fcb508c15"
+        },
+        {
+          "path": "thoughtful_agents/utils/text_splitter.py",
+          "symbols": [
+            "SentenceSplitter",
+            "__init__",
+            "split_sentences",
+            "split_paragraphs",
+            "split_text"
+          ],
+          "prompts": [],
+          "sha256": "1c7961567b3e89286b6601bbabfede987616df8a7344e3db022d3680a58bf1be"
+        },
+        {
+          "path": "thoughtful_agents/utils/thinking_engine.py",
+          "symbols": [
+            "generate_system1_thought",
+            "generate_system2_thoughts",
+            "evaluate_thought",
+            "articulate_thought",
+            "check_attitude",
+            "create_thought"
+          ],
+          "prompts": [],
+          "sha256": "1738094c223765beb5870afef1274b7f3a6d86a05153337bd1cf00fd1ee64abd"
+        },
+        {
+          "path": "thoughtful_agents/utils/turn_taking_engine.py",
+          "symbols": [
+            "predict_turn_taking_type",
+            "decide_next_speaker_and_utterance"
+          ],
+          "prompts": [],
+          "sha256": "edf71d12ba1be15b095018f38e2ff4a0975abf582fcafe600ffc3f60e767f831"
+        }
+      ]
+    }
+  },
+  "smokes": {
+    "ReqLens_missing_fake_decision": {
+      "uar": 1.0,
+      "hrr": 0.0,
+      "grr": 0.0,
+      "passed": true
+    },
+    "ReqLens_missing_defect_verdict": {
+      "dlr": 0.5,
+      "passed": true
+    },
+    "ProMediate_metrics": {
+      "success_checks_passed": true,
+      "no_mediator_frequency_observed": -0.5,
+      "limitation": "Upstream subtracts one mediator turn; not reused as a GuildFlow metric"
+    }
+  }
+}

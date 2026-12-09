@@ -1,0 +1,396 @@
+........................................................................ [ 29%]
+.....FFFFFFFFF.......................................................... [ 59%]
+........................................................................ [ 88%]
+............................                                             [100%]
+================================== FAILURES ===================================
+__________ test_scope_encodes_zero_value_anchor_for_fixed_lead_only ___________
+
+    def test_scope_encodes_zero_value_anchor_for_fixed_lead_only():
+>       checkpoint, live, deployment = inputs()
+                                       ^^^^^^^^
+
+tests\test_github_anchor_operator.py:23: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_github_anchor_operator.py:13: in inputs
+    json.loads((ROOT / path).read_text())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Programs\Python\Python312\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/USER/AppData/Local/Temp/GuildFlow-phase4-20261209/node/deployments/aevum/evidence.json')
+mode = 'r', buffering = -1, encoding = 'locale', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\USER\\AppData\\Local\\Temp\\GuildFlow-phase4-20261209\\node\\deployments\\aevum\\evidence.json'
+
+..\..\..\..\Programs\Python\Python312\Lib\pathlib.py:1013: FileNotFoundError
+_______ test_unverified_or_changed_scope_rejected[sourceVerified-False] _______
+
+field = 'sourceVerified', value = False
+
+    @pytest.mark.parametrize(
+        "field,value",
+        [
+            ("sourceVerified", False),
+            ("snapshotHashVerified", False),
+            ("independentMerkleProofVerified", False),
+            ("projectId", "00000000-0000-4000-8000-000000000001"),
+            ("milestoneId", "0x" + "00" * 32),
+            ("root", "0x" + "00" * 32),
+        ],
+    )
+    def test_unverified_or_changed_scope_rejected(field, value):
+>       checkpoint, live, deployment = copy.deepcopy(inputs())
+                                                     ^^^^^^^^
+
+tests\test_github_anchor_operator.py:45: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_github_anchor_operator.py:13: in inputs
+    json.loads((ROOT / path).read_text())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Programs\Python\Python312\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/USER/AppData/Local/Temp/GuildFlow-phase4-20261209/node/deployments/aevum/evidence.json')
+mode = 'r', buffering = -1, encoding = 'locale', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\USER\\AppData\\Local\\Temp\\GuildFlow-phase4-20261209\\node\\deployments\\aevum\\evidence.json'
+
+..\..\..\..\Programs\Python\Python312\Lib\pathlib.py:1013: FileNotFoundError
+____ test_unverified_or_changed_scope_rejected[snapshotHashVerified-False] ____
+
+field = 'snapshotHashVerified', value = False
+
+    @pytest.mark.parametrize(
+        "field,value",
+        [
+            ("sourceVerified", False),
+            ("snapshotHashVerified", False),
+            ("independentMerkleProofVerified", False),
+            ("projectId", "00000000-0000-4000-8000-000000000001"),
+            ("milestoneId", "0x" + "00" * 32),
+            ("root", "0x" + "00" * 32),
+        ],
+    )
+    def test_unverified_or_changed_scope_rejected(field, value):
+>       checkpoint, live, deployment = copy.deepcopy(inputs())
+                                                     ^^^^^^^^
+
+tests\test_github_anchor_operator.py:45: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_github_anchor_operator.py:13: in inputs
+    json.loads((ROOT / path).read_text())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Programs\Python\Python312\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/USER/AppData/Local/Temp/GuildFlow-phase4-20261209/node/deployments/aevum/evidence.json')
+mode = 'r', buffering = -1, encoding = 'locale', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\USER\\AppData\\Local\\Temp\\GuildFlow-phase4-20261209\\node\\deployments\\aevum\\evidence.json'
+
+..\..\..\..\Programs\Python\Python312\Lib\pathlib.py:1013: FileNotFoundError
+_ test_unverified_or_changed_scope_rejected[independentMerkleProofVerified-False] _
+
+field = 'independentMerkleProofVerified', value = False
+
+    @pytest.mark.parametrize(
+        "field,value",
+        [
+            ("sourceVerified", False),
+            ("snapshotHashVerified", False),
+            ("independentMerkleProofVerified", False),
+            ("projectId", "00000000-0000-4000-8000-000000000001"),
+            ("milestoneId", "0x" + "00" * 32),
+            ("root", "0x" + "00" * 32),
+        ],
+    )
+    def test_unverified_or_changed_scope_rejected(field, value):
+>       checkpoint, live, deployment = copy.deepcopy(inputs())
+                                                     ^^^^^^^^
+
+tests\test_github_anchor_operator.py:45: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_github_anchor_operator.py:13: in inputs
+    json.loads((ROOT / path).read_text())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Programs\Python\Python312\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/USER/AppData/Local/Temp/GuildFlow-phase4-20261209/node/deployments/aevum/evidence.json')
+mode = 'r', buffering = -1, encoding = 'locale', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\USER\\AppData\\Local\\Temp\\GuildFlow-phase4-20261209\\node\\deployments\\aevum\\evidence.json'
+
+..\..\..\..\Programs\Python\Python312\Lib\pathlib.py:1013: FileNotFoundError
+_ test_unverified_or_changed_scope_rejected[projectId-00000000-0000-4000-8000-000000000001] _
+
+field = 'projectId', value = '00000000-0000-4000-8000-000000000001'
+
+    @pytest.mark.parametrize(
+        "field,value",
+        [
+            ("sourceVerified", False),
+            ("snapshotHashVerified", False),
+            ("independentMerkleProofVerified", False),
+            ("projectId", "00000000-0000-4000-8000-000000000001"),
+            ("milestoneId", "0x" + "00" * 32),
+            ("root", "0x" + "00" * 32),
+        ],
+    )
+    def test_unverified_or_changed_scope_rejected(field, value):
+>       checkpoint, live, deployment = copy.deepcopy(inputs())
+                                                     ^^^^^^^^
+
+tests\test_github_anchor_operator.py:45: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_github_anchor_operator.py:13: in inputs
+    json.loads((ROOT / path).read_text())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Programs\Python\Python312\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/USER/AppData/Local/Temp/GuildFlow-phase4-20261209/node/deployments/aevum/evidence.json')
+mode = 'r', buffering = -1, encoding = 'locale', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\USER\\AppData\\Local\\Temp\\GuildFlow-phase4-20261209\\node\\deployments\\aevum\\evidence.json'
+
+..\..\..\..\Programs\Python\Python312\Lib\pathlib.py:1013: FileNotFoundError
+_ test_unverified_or_changed_scope_rejected[milestoneId-0x0000000000000000000000000000000000000000000000000000000000000000] _
+
+field = 'milestoneId'
+value = '0x0000000000000000000000000000000000000000000000000000000000000000'
+
+    @pytest.mark.parametrize(
+        "field,value",
+        [
+            ("sourceVerified", False),
+            ("snapshotHashVerified", False),
+            ("independentMerkleProofVerified", False),
+            ("projectId", "00000000-0000-4000-8000-000000000001"),
+            ("milestoneId", "0x" + "00" * 32),
+            ("root", "0x" + "00" * 32),
+        ],
+    )
+    def test_unverified_or_changed_scope_rejected(field, value):
+>       checkpoint, live, deployment = copy.deepcopy(inputs())
+                                                     ^^^^^^^^
+
+tests\test_github_anchor_operator.py:45: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_github_anchor_operator.py:13: in inputs
+    json.loads((ROOT / path).read_text())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Programs\Python\Python312\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/USER/AppData/Local/Temp/GuildFlow-phase4-20261209/node/deployments/aevum/evidence.json')
+mode = 'r', buffering = -1, encoding = 'locale', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\USER\\AppData\\Local\\Temp\\GuildFlow-phase4-20261209\\node\\deployments\\aevum\\evidence.json'
+
+..\..\..\..\Programs\Python\Python312\Lib\pathlib.py:1013: FileNotFoundError
+_ test_unverified_or_changed_scope_rejected[root-0x0000000000000000000000000000000000000000000000000000000000000000] _
+
+field = 'root'
+value = '0x0000000000000000000000000000000000000000000000000000000000000000'
+
+    @pytest.mark.parametrize(
+        "field,value",
+        [
+            ("sourceVerified", False),
+            ("snapshotHashVerified", False),
+            ("independentMerkleProofVerified", False),
+            ("projectId", "00000000-0000-4000-8000-000000000001"),
+            ("milestoneId", "0x" + "00" * 32),
+            ("root", "0x" + "00" * 32),
+        ],
+    )
+    def test_unverified_or_changed_scope_rejected(field, value):
+>       checkpoint, live, deployment = copy.deepcopy(inputs())
+                                                     ^^^^^^^^
+
+tests\test_github_anchor_operator.py:45: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_github_anchor_operator.py:13: in inputs
+    json.loads((ROOT / path).read_text())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Programs\Python\Python312\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/USER/AppData/Local/Temp/GuildFlow-phase4-20261209/node/deployments/aevum/evidence.json')
+mode = 'r', buffering = -1, encoding = 'locale', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\USER\\AppData\\Local\\Temp\\GuildFlow-phase4-20261209\\node\\deployments\\aevum\\evidence.json'
+
+..\..\..\..\Programs\Python\Python312\Lib\pathlib.py:1013: FileNotFoundError
+_________________ test_foreign_deployment_rejected[chainId-1] _________________
+
+field = 'chainId', value = 1
+
+    @pytest.mark.parametrize("field,value", [("chainId", 1), ("address", "0x" + "11" * 20)])
+    def test_foreign_deployment_rejected(field, value):
+>       checkpoint, live, deployment = inputs()
+                                       ^^^^^^^^
+
+tests\test_github_anchor_operator.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_github_anchor_operator.py:13: in inputs
+    json.loads((ROOT / path).read_text())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Programs\Python\Python312\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/USER/AppData/Local/Temp/GuildFlow-phase4-20261209/node/deployments/aevum/evidence.json')
+mode = 'r', buffering = -1, encoding = 'locale', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\USER\\AppData\\Local\\Temp\\GuildFlow-phase4-20261209\\node\\deployments\\aevum\\evidence.json'
+
+..\..\..\..\Programs\Python\Python312\Lib\pathlib.py:1013: FileNotFoundError
+_ test_foreign_deployment_rejected[address-0x1111111111111111111111111111111111111111] _
+
+field = 'address', value = '0x1111111111111111111111111111111111111111'
+
+    @pytest.mark.parametrize("field,value", [("chainId", 1), ("address", "0x" + "11" * 20)])
+    def test_foreign_deployment_rejected(field, value):
+>       checkpoint, live, deployment = inputs()
+                                       ^^^^^^^^
+
+tests\test_github_anchor_operator.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_github_anchor_operator.py:13: in inputs
+    json.loads((ROOT / path).read_text())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Programs\Python\Python312\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/USER/AppData/Local/Temp/GuildFlow-phase4-20261209/node/deployments/aevum/evidence.json')
+mode = 'r', buffering = -1, encoding = 'locale', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\USER\\AppData\\Local\\Temp\\GuildFlow-phase4-20261209\\node\\deployments\\aevum\\evidence.json'
+
+..\..\..\..\Programs\Python\Python312\Lib\pathlib.py:1013: FileNotFoundError
+============================== warnings summary ===============================
+..\..\venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\USER\AppData\Local\Temp\GuildFlow-phase4-20261209\venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_github_anchor_operator.py::test_scope_encodes_zero_value_anchor_for_fixed_lead_only
+FAILED tests/test_github_anchor_operator.py::test_unverified_or_changed_scope_rejected[sourceVerified-False]
+FAILED tests/test_github_anchor_operator.py::test_unverified_or_changed_scope_rejected[snapshotHashVerified-False]
+FAILED tests/test_github_anchor_operator.py::test_unverified_or_changed_scope_rejected[independentMerkleProofVerified-False]
+FAILED tests/test_github_anchor_operator.py::test_unverified_or_changed_scope_rejected[projectId-00000000-0000-4000-8000-000000000001]
+FAILED tests/test_github_anchor_operator.py::test_unverified_or_changed_scope_rejected[milestoneId-0x0000000000000000000000000000000000000000000000000000000000000000]
+FAILED tests/test_github_anchor_operator.py::test_unverified_or_changed_scope_rejected[root-0x0000000000000000000000000000000000000000000000000000000000000000]
+FAILED tests/test_github_anchor_operator.py::test_foreign_deployment_rejected[chainId-1]
+FAILED tests/test_github_anchor_operator.py::test_foreign_deployment_rejected[address-0x1111111111111111111111111111111111111111]
+9 failed, 235 passed, 1 warning in 438.07s (0:07:18)

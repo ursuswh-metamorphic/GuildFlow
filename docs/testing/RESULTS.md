@@ -1,5 +1,11 @@
 # Final P0 hardening checkpoint — 2026-11-29
 
+## Phase 4 advisory intelligence — 9 December 2026, in progress
+
+New functional/adversarial suite: **24 passed** in 22.52s, actual PostgreSQL with explicitly injected provider/registry doubles; see [log](phase4-python.txt). Lint/format and generated-client typecheck passed. Locked Node tests: 69 passed after building prerequisite contract artifacts; Foundry: 50 passed, 0 failed/skipped. Production builds passed. Additive migration history preservation is [verified by counts and content digests](phase4-history.json).
+
+No actual LLM run or new Aevum transaction is claimed. Model configuration/budget and human evaluation-label review remain open. Full regression/browser checks are still in progress. Retained failed full-suite attempts: [missing source-tree Node dependencies](phase4-full-first-failure.txt), [missing staged public deployment fixtures](phase4-full-stage-failure.txt). Research source inspection, executed pure metric smokes and limitations: [analysis](../ai/UPSTREAM_RESEARCH_ANALYSIS.md).
+
 Final replacement CI: implementation **1852a57c579a13e3f6e391304b54f588a1d3a486**, [run 46871125895](https://github.com/ursuswh-metamorphic/GuildFlow/actions/runs/46871125895), **completed/success**, every workflow gate passed. [Metadata](replacement-ci.json). Local exact counts remain 224 Python/69 Node/50 Solidity; no count is inferred or added from remote metadata. Later CI-record changes affect documentation/evidence only. Whole P0 remains PARTIAL for explicitly remaining live/manual/operational gates.
 
 2026-12-02 replacement continuation: **224 Python passed**, one warning/no skips/459.61s; **69 Node**, **50 Solidity** passed. Targeted 43 are included in 224, not added. Generated/type/format/Ruff, production Docker build, additive migration/count preservation and live OpenAPI identity checks passed. Browser replacement fixtures passed pending→confirmed/history/error at 1440/768/390, zero axe/page errors/overflow and zero wallet calls. Owner reconnect is manual owner-reported PASS. Actual post-rollout GitHub retry/DB dedup PASS. [Complete scope, failures, commands and evidence](TRANSACTION_REPLACEMENT_RESULTS.md). No actual MetaMask replacement, new public-chain transaction or whole-P0 completion claimed. Remote CI for this code must be observed separately.

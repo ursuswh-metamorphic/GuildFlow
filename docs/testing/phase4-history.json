@@ -1,0 +1,77 @@
+{
+  "before": {
+    "migration": "0008",
+    "history": {
+      "agreements": {
+        "count": 9,
+        "digest": "aa68ca014b225650765a792d1e5379ed"
+      },
+      "signatures": {
+        "count": 36,
+        "digest": "d65b38e88d1eefba9ce6e935162ee2e3"
+      },
+      "evidence_records": {
+        "count": 15,
+        "digest": "81b13f3256de142038051f5eb18f663e"
+      },
+      "evidence_batches": {
+        "count": 15,
+        "digest": "639bcfeeaeaf0495aa9fd88a35c1f5ea"
+      },
+      "evidence_proofs": {
+        "count": 15,
+        "digest": "1c67877d03cc8364351bca80eb4b4b6f"
+      },
+      "tx_intents": {
+        "count": 74,
+        "digest": "fba018c634bf50b052ddef63a62f7615"
+      },
+      "tx_broadcasts": {
+        "count": 15,
+        "digest": "fe087626583a3e46994b246fcfa76afb"
+      },
+      "chain_events": {
+        "count": 87,
+        "digest": "02b2347ca7c7c872b9d9a6540f2adc2b"
+      }
+    }
+  },
+  "after": {
+    "migration": "0009",
+    "history": {
+      "agreements": {
+        "count": 9,
+        "digest": "aa68ca014b225650765a792d1e5379ed"
+      },
+      "signatures": {
+        "count": 36,
+        "digest": "d65b38e88d1eefba9ce6e935162ee2e3"
+      },
+      "evidence_records": {
+        "count": 15,
+        "digest": "81b13f3256de142038051f5eb18f663e"
+      },
+      "evidence_batches": {
+        "count": 15,
+        "digest": "639bcfeeaeaf0495aa9fd88a35c1f5ea"
+      },
+      "evidence_proofs": {
+        "count": 15,
+        "digest": "1c67877d03cc8364351bca80eb4b4b6f"
+      },
+      "tx_intents": {
+        "count": 74,
+        "digest": "fba018c634bf50b052ddef63a62f7615"
+      },
+      "tx_broadcasts": {
+        "count": 15,
+        "digest": "fe087626583a3e46994b246fcfa76afb"
+      },
+      "chain_events": {
+        "count": 87,
+        "digest": "02b2347ca7c7c872b9d9a6540f2adc2b"
+      }
+    }
+  },
+  "historyPreserved": true
+}

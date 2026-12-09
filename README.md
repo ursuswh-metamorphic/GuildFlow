@@ -1,5 +1,7 @@
 # GuildFlow
 
+Phase 4 adds advisory agreement intelligence inside Modern Guild: project-scoped discussion, source-grounded requirement candidates, temporal obligation/evidence graphs, scope impacts, separate mediation decisions and human-reviewed proposals. AI is disabled until an owner configures a compatible structured-output provider; it has no signing, voting or settlement authority. See [architecture/configuration](docs/ai/ARCHITECTURE.md), [pinned research mapping](docs/ai/UPSTREAM_RESEARCH_ANALYSIS.md), [actual evaluation status](docs/ai/EVALUATION_RESULTS.md) and [current implementation status](docs/STATUS.md). Earlier P1 deferrals below describe historical checkpoints, not this explicit Phase 4 authorization.
+
 GitHub repository: [ursuswh-metamorphic/GuildFlow](https://github.com/ursuswh-metamorphic/GuildFlow).
 
 Testnet collaboration infrastructure: **Agreement → Task → Evidence → Acceptance → Settlement**.

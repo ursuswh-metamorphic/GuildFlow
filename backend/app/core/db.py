@@ -10,6 +10,7 @@ def load_models() -> None:
     from app.auth import models as auth  # noqa: F401
     from app.evidence import models as evidence  # noqa: F401
     from app.integrations import models as integrations  # noqa: F401
+    from app.intelligence import models as intelligence  # noqa: F401
     from app.projects import models as projects  # noqa: F401
     from app.reconciliation import models as reconciliation  # noqa: F401
     from app.settlement import models as settlement  # noqa: F401

@@ -349,6 +349,240 @@
         "title": "Allocation",
         "type": "object"
       },
+      "AnalysisCreate": {
+        "additionalProperties": false,
+        "properties": {
+          "baseVersion": {
+            "pattern": "^(0|[1-9][0-9]{0,77})$",
+            "title": "Baseversion",
+            "type": "string"
+          },
+          "expectedSequence": {
+            "minimum": 1.0,
+            "title": "Expectedsequence",
+            "type": "integer"
+          },
+          "issueId": {
+            "format": "uuid",
+            "title": "Issueid",
+            "type": "string"
+          },
+          "shareAuthorizedText": {
+            "const": true,
+            "title": "Shareauthorizedtext",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "issueId",
+          "expectedSequence",
+          "baseVersion",
+          "shareAuthorizedText"
+        ],
+        "title": "AnalysisCreate",
+        "type": "object"
+      },
+      "AnalysisOutput": {
+        "additionalProperties": false,
+        "properties": {
+          "questions": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 12,
+            "title": "Questions",
+            "type": "array"
+          },
+          "relations": {
+            "items": {
+              "$ref": "#/components/schemas/Relation"
+            },
+            "maxItems": 80,
+            "title": "Relations",
+            "type": "array"
+          },
+          "requirements": {
+            "items": {
+              "$ref": "#/components/schemas/Requirement"
+            },
+            "maxItems": 40,
+            "title": "Requirements",
+            "type": "array"
+          },
+          "scope": {
+            "$ref": "#/components/schemas/ScopeFinding"
+          }
+        },
+        "required": [
+          "requirements",
+          "relations",
+          "scope",
+          "questions"
+        ],
+        "title": "AnalysisOutput",
+        "type": "object"
+      },
+      "AnalysisResult": {
+        "additionalProperties": false,
+        "properties": {
+          "acceptedObligations": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 0,
+            "title": "Acceptedobligations",
+            "type": "array"
+          },
+          "analysis": {
+            "$ref": "#/components/schemas/AnalysisOutput"
+          },
+          "estimates": {
+            "additionalProperties": {
+              "type": "null"
+            },
+            "title": "Estimates",
+            "type": "object"
+          },
+          "evidenceAlignment": {
+            "const": "NOT_ASSESSED_PRIVATE_BYTES_WITHHELD",
+            "title": "Evidencealignment",
+            "type": "string"
+          },
+          "grounding": {
+            "$ref": "#/components/schemas/GroundingOutput"
+          },
+          "humanReviewRequired": {
+            "const": true,
+            "title": "Humanreviewrequired",
+            "type": "boolean"
+          },
+          "impacts": {
+            "items": {
+              "$ref": "#/components/schemas/ImpactView"
+            },
+            "title": "Impacts",
+            "type": "array"
+          },
+          "mediation": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/HowOutput"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "when": {
+            "$ref": "#/components/schemas/WhenOutput"
+          }
+        },
+        "required": [
+          "analysis",
+          "grounding",
+          "impacts",
+          "acceptedObligations",
+          "humanReviewRequired",
+          "estimates",
+          "evidenceAlignment",
+          "when",
+          "mediation"
+        ],
+        "title": "AnalysisResult",
+        "type": "object"
+      },
+      "AnalysisView": {
+        "additionalProperties": false,
+        "properties": {
+          "baseVersion": {
+            "title": "Baseversion",
+            "type": "string"
+          },
+          "contextHash": {
+            "title": "Contexthash",
+            "type": "string"
+          },
+          "createdAt": {
+            "title": "Createdat",
+            "type": "string"
+          },
+          "errorCode": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Errorcode"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "issueId": {
+            "format": "uuid",
+            "title": "Issueid",
+            "type": "string"
+          },
+          "model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model"
+          },
+          "promptVersion": {
+            "title": "Promptversion",
+            "type": "string"
+          },
+          "result": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AnalysisResult"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sequence": {
+            "title": "Sequence",
+            "type": "integer"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "trace": {
+            "additionalProperties": true,
+            "title": "Trace",
+            "type": "object"
+          }
+        },
+        "required": [
+          "id",
+          "issueId",
+          "status",
+          "contextHash",
+          "baseVersion",
+          "sequence",
+          "model",
+          "promptVersion",
+          "result",
+          "errorCode",
+          "trace",
+          "createdAt"
+        ],
+        "title": "AnalysisView",
+        "type": "object"
+      },
       "AuthorizationView": {
         "additionalProperties": false,
         "properties": {
@@ -586,6 +820,134 @@
         "title": "BroadcastView",
         "type": "object"
       },
+      "Citation": {
+        "additionalProperties": false,
+        "properties": {
+          "end": {
+            "exclusiveMinimum": 0.0,
+            "title": "End",
+            "type": "integer"
+          },
+          "quote": {
+            "maxLength": 4000,
+            "minLength": 1,
+            "title": "Quote",
+            "type": "string"
+          },
+          "sourceId": {
+            "maxLength": 180,
+            "minLength": 1,
+            "title": "Sourceid",
+            "type": "string"
+          },
+          "start": {
+            "minimum": 0.0,
+            "title": "Start",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "sourceId",
+          "start",
+          "end",
+          "quote"
+        ],
+        "title": "Citation",
+        "type": "object"
+      },
+      "ClaimRecommendation": {
+        "additionalProperties": false,
+        "properties": {
+          "client": {
+            "pattern": "^0x[0-9a-f]{40}$",
+            "title": "Client",
+            "type": "string"
+          },
+          "milestoneId": {
+            "pattern": "^0x[0-9a-f]{64}$",
+            "title": "Milestoneid",
+            "type": "string"
+          },
+          "payee": {
+            "pattern": "^0x[0-9a-f]{40}$",
+            "title": "Payee",
+            "type": "string"
+          },
+          "payeeUnits": {
+            "pattern": "^(0|[1-9][0-9]{0,77})$",
+            "title": "Payeeunits",
+            "type": "string"
+          },
+          "refundUnits": {
+            "pattern": "^(0|[1-9][0-9]{0,77})$",
+            "title": "Refundunits",
+            "type": "string"
+          },
+          "state": {
+            "enum": [
+              "ACCEPTED",
+              "RESOLVED"
+            ],
+            "title": "State",
+            "type": "string"
+          }
+        },
+        "required": [
+          "milestoneId",
+          "payee",
+          "client",
+          "payeeUnits",
+          "refundUnits",
+          "state"
+        ],
+        "title": "ClaimRecommendation",
+        "type": "object"
+      },
+      "ClaimRecommendations": {
+        "additionalProperties": false,
+        "properties": {
+          "advisoryOnly": {
+            "const": true,
+            "title": "Advisoryonly",
+            "type": "boolean"
+          },
+          "blockHash": {
+            "pattern": "^0x[0-9a-f]{64}$",
+            "title": "Blockhash",
+            "type": "string"
+          },
+          "chainId": {
+            "title": "Chainid",
+            "type": "integer"
+          },
+          "confirmedBlock": {
+            "title": "Confirmedblock",
+            "type": "integer"
+          },
+          "executionAuthorized": {
+            "const": false,
+            "title": "Executionauthorized",
+            "type": "boolean"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ClaimRecommendation"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "chainId",
+          "confirmedBlock",
+          "blockHash",
+          "items",
+          "advisoryOnly",
+          "executionAuthorized"
+        ],
+        "title": "ClaimRecommendations",
+        "type": "object"
+      },
       "ConfirmationRequest": {
         "additionalProperties": false,
         "properties": {
@@ -620,6 +982,100 @@
           "agreement"
         ],
         "title": "ConfirmationView",
+        "type": "object"
+      },
+      "DiscussionCreate": {
+        "additionalProperties": false,
+        "properties": {
+          "baseVersion": {
+            "pattern": "^(0|[1-9][0-9]{0,77})$",
+            "title": "Baseversion",
+            "type": "string"
+          },
+          "expectedSequence": {
+            "minimum": 0.0,
+            "title": "Expectedsequence",
+            "type": "integer"
+          },
+          "issueId": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Issueid"
+          },
+          "message": {
+            "maxLength": 8000,
+            "minLength": 1,
+            "title": "Message",
+            "type": "string"
+          }
+        },
+        "required": [
+          "expectedSequence",
+          "baseVersion",
+          "message"
+        ],
+        "title": "DiscussionCreate",
+        "type": "object"
+      },
+      "DiscussionView": {
+        "additionalProperties": false,
+        "properties": {
+          "baseVersion": {
+            "title": "Baseversion",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "issueId": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Issueid"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "observedAt": {
+            "title": "Observedat",
+            "type": "string"
+          },
+          "participantId": {
+            "format": "uuid",
+            "title": "Participantid",
+            "type": "string"
+          },
+          "sequence": {
+            "title": "Sequence",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "sequence",
+          "participantId",
+          "issueId",
+          "baseVersion",
+          "message",
+          "observedAt"
+        ],
+        "title": "DiscussionView",
         "type": "object"
       },
       "DisputeCase": {
@@ -780,6 +1236,47 @@
           "canonicalDocument"
         ],
         "title": "DocumentView",
+        "type": "object"
+      },
+      "DraftReview": {
+        "additionalProperties": false,
+        "properties": {
+          "decision": {
+            "enum": [
+              "REJECT",
+              "SAVE",
+              "SUBMIT"
+            ],
+            "title": "Decision",
+            "type": "string"
+          },
+          "expectedContextHash": {
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Expectedcontexthash",
+            "type": "string"
+          },
+          "proposal": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ProposalCreate"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "reviewed": {
+            "const": true,
+            "title": "Reviewed",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "expectedContextHash",
+          "decision",
+          "reviewed"
+        ],
+        "title": "DraftReview",
         "type": "object"
       },
       "ErrorResponse": {
@@ -1261,6 +1758,57 @@
         "title": "GithubConnectionView",
         "type": "object"
       },
+      "Grounding": {
+        "additionalProperties": false,
+        "properties": {
+          "explanation": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Explanation",
+            "type": "string"
+          },
+          "requirementId": {
+            "pattern": "^R[1-9][0-9]{0,2}$",
+            "title": "Requirementid",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "SUPPORTED",
+              "CONTRADICTED",
+              "AMBIGUOUS",
+              "INSUFFICIENT"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "requirementId",
+          "status",
+          "explanation"
+        ],
+        "title": "Grounding",
+        "type": "object"
+      },
+      "GroundingOutput": {
+        "additionalProperties": false,
+        "properties": {
+          "assessments": {
+            "items": {
+              "$ref": "#/components/schemas/Grounding"
+            },
+            "maxItems": 40,
+            "title": "Assessments",
+            "type": "array"
+          }
+        },
+        "required": [
+          "assessments"
+        ],
+        "title": "GroundingOutput",
+        "type": "object"
+      },
       "GuildCreate": {
         "additionalProperties": false,
         "properties": {
@@ -1323,6 +1871,51 @@
         "title": "GuildView",
         "type": "object"
       },
+      "HowOutput": {
+        "additionalProperties": false,
+        "properties": {
+          "message": {
+            "maxLength": 3000,
+            "minLength": 1,
+            "title": "Message",
+            "type": "string"
+          },
+          "options": {
+            "items": {
+              "$ref": "#/components/schemas/NegotiationOption"
+            },
+            "maxItems": 5,
+            "title": "Options",
+            "type": "array"
+          },
+          "proposal": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ProposalCreate"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "questions": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 8,
+            "title": "Questions",
+            "type": "array"
+          }
+        },
+        "required": [
+          "message",
+          "options",
+          "questions",
+          "proposal"
+        ],
+        "title": "HowOutput",
+        "type": "object"
+      },
       "IdentityView": {
         "properties": {
           "csrfToken": {
@@ -1348,6 +1941,66 @@
         "title": "IdentityView",
         "type": "object"
       },
+      "ImpactEdge": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "title": "Kind",
+            "type": "string"
+          },
+          "provenance": {
+            "title": "Provenance",
+            "type": "string"
+          },
+          "source": {
+            "title": "Source",
+            "type": "string"
+          },
+          "target": {
+            "title": "Target",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source",
+          "target",
+          "kind",
+          "provenance"
+        ],
+        "title": "ImpactEdge",
+        "type": "object"
+      },
+      "ImpactView": {
+        "additionalProperties": false,
+        "properties": {
+          "level": {
+            "enum": [
+              "DIRECT",
+              "INDIRECT"
+            ],
+            "title": "Level",
+            "type": "string"
+          },
+          "path": {
+            "items": {
+              "$ref": "#/components/schemas/ImpactEdge"
+            },
+            "title": "Path",
+            "type": "array"
+          },
+          "sourceId": {
+            "title": "Sourceid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "sourceId",
+          "level",
+          "path"
+        ],
+        "title": "ImpactView",
+        "type": "object"
+      },
       "InstallationView": {
         "additionalProperties": false,
         "properties": {
@@ -1360,6 +2013,55 @@
           "installationURL"
         ],
         "title": "InstallationView",
+        "type": "object"
+      },
+      "IntelligenceView": {
+        "additionalProperties": false,
+        "properties": {
+          "advisoryOnly": {
+            "const": true,
+            "default": true,
+            "title": "Advisoryonly",
+            "type": "boolean"
+          },
+          "analyses": {
+            "items": {
+              "$ref": "#/components/schemas/AnalysisView"
+            },
+            "title": "Analyses",
+            "type": "array"
+          },
+          "events": {
+            "items": {
+              "$ref": "#/components/schemas/DiscussionView"
+            },
+            "title": "Events",
+            "type": "array"
+          },
+          "issues": {
+            "items": {
+              "$ref": "#/components/schemas/IssueView"
+            },
+            "title": "Issues",
+            "type": "array"
+          },
+          "nextSequence": {
+            "title": "Nextsequence",
+            "type": "integer"
+          },
+          "providerConfigured": {
+            "title": "Providerconfigured",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "events",
+          "issues",
+          "analyses",
+          "providerConfigured",
+          "nextSequence"
+        ],
+        "title": "IntelligenceView",
         "type": "object"
       },
       "IntentCreate": {
@@ -1633,6 +2335,51 @@
           "expiresAt"
         ],
         "title": "InviteView",
+        "type": "object"
+      },
+      "IssueCreate": {
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "maxLength": 160,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "title": "IssueCreate",
+        "type": "object"
+      },
+      "IssueView": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "preferences": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Preferences",
+            "type": "array"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "preferences"
+        ],
+        "title": "IssueView",
         "type": "object"
       },
       "Liveness": {
@@ -1944,6 +2691,35 @@
           "requiresAmendment"
         ],
         "title": "MilestoneView",
+        "type": "object"
+      },
+      "NegotiationOption": {
+        "additionalProperties": false,
+        "properties": {
+          "description": {
+            "maxLength": 3000,
+            "minLength": 1,
+            "title": "Description",
+            "type": "string"
+          },
+          "id": {
+            "pattern": "^O[1-5]$",
+            "title": "Id",
+            "type": "string"
+          },
+          "title": {
+            "maxLength": 160,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "description"
+        ],
+        "title": "NegotiationOption",
         "type": "object"
       },
       "Page_AgreementView_": {
@@ -2283,6 +3059,44 @@
           "role"
         ],
         "title": "PartyInput",
+        "type": "object"
+      },
+      "PreferenceCreate": {
+        "additionalProperties": false,
+        "properties": {
+          "analysisId": {
+            "format": "uuid",
+            "title": "Analysisid",
+            "type": "string"
+          },
+          "decision": {
+            "enum": [
+              "PREFER",
+              "APPROVE",
+              "DISAGREE",
+              "WITHDRAW"
+            ],
+            "title": "Decision",
+            "type": "string"
+          },
+          "note": {
+            "default": "",
+            "maxLength": 2000,
+            "title": "Note",
+            "type": "string"
+          },
+          "optionId": {
+            "pattern": "^O[1-5]$",
+            "title": "Optionid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "analysisId",
+          "optionId",
+          "decision"
+        ],
+        "title": "PreferenceCreate",
         "type": "object"
       },
       "ProjectCreate": {
@@ -2680,6 +3494,144 @@
           "checks"
         ],
         "title": "Readiness",
+        "type": "object"
+      },
+      "Relation": {
+        "additionalProperties": false,
+        "properties": {
+          "explanation": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Explanation",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "DEPENDS_ON",
+              "DUPLICATES",
+              "CONTRADICTS",
+              "RELATES_TO"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "source": {
+            "maxLength": 180,
+            "minLength": 1,
+            "title": "Source",
+            "type": "string"
+          },
+          "target": {
+            "maxLength": 180,
+            "minLength": 1,
+            "title": "Target",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source",
+          "target",
+          "kind",
+          "explanation"
+        ],
+        "title": "Relation",
+        "type": "object"
+      },
+      "Requirement": {
+        "additionalProperties": false,
+        "properties": {
+          "citations": {
+            "items": {
+              "$ref": "#/components/schemas/Citation"
+            },
+            "maxItems": 8,
+            "minItems": 1,
+            "title": "Citations",
+            "type": "array"
+          },
+          "classification": {
+            "enum": [
+              "FUNCTIONAL",
+              "NON_FUNCTIONAL",
+              "CONSTRAINT"
+            ],
+            "title": "Classification",
+            "type": "string"
+          },
+          "id": {
+            "pattern": "^R[1-9][0-9]{0,2}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "statement": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Statement",
+            "type": "string"
+          },
+          "uncertainties": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 10,
+            "title": "Uncertainties",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "statement",
+          "classification",
+          "citations",
+          "uncertainties"
+        ],
+        "title": "Requirement",
+        "type": "object"
+      },
+      "ScopeFinding": {
+        "additionalProperties": false,
+        "properties": {
+          "affectedSourceIds": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 30,
+            "title": "Affectedsourceids",
+            "type": "array"
+          },
+          "agreementCitations": {
+            "items": {
+              "$ref": "#/components/schemas/Citation"
+            },
+            "maxItems": 8,
+            "title": "Agreementcitations",
+            "type": "array"
+          },
+          "explanation": {
+            "maxLength": 3000,
+            "minLength": 1,
+            "title": "Explanation",
+            "type": "string"
+          },
+          "label": {
+            "enum": [
+              "IN_SCOPE",
+              "OUT_OF_SCOPE",
+              "CONFLICTING",
+              "AMBIGUOUS",
+              "INSUFFICIENT_INFORMATION"
+            ],
+            "title": "Label",
+            "type": "string"
+          }
+        },
+        "required": [
+          "label",
+          "explanation",
+          "agreementCitations",
+          "affectedSourceIds"
+        ],
+        "title": "ScopeFinding",
         "type": "object"
       },
       "SettlementView": {
@@ -3460,6 +4412,42 @@
           "address"
         ],
         "title": "WalletView",
+        "type": "object"
+      },
+      "WhenOutput": {
+        "additionalProperties": false,
+        "properties": {
+          "decision": {
+            "enum": [
+              "NO_INTERVENTION",
+              "CLARIFY",
+              "SURFACE_CONFLICT",
+              "OFFER_OPTIONS"
+            ],
+            "title": "Decision",
+            "type": "string"
+          },
+          "explanation": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Explanation",
+            "type": "string"
+          },
+          "sourceIds": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 12,
+            "title": "Sourceids",
+            "type": "array"
+          }
+        },
+        "required": [
+          "decision",
+          "explanation",
+          "sourceIds"
+        ],
+        "title": "WhenOutput",
         "type": "object"
       }
     }
@@ -6045,6 +7033,282 @@
         "summary": "Authorize Identity",
         "tags": [
           "GitHub integration"
+        ]
+      }
+    },
+    "/api/v1/intelligence/analyses/{analysis_id}/preferences": {
+      "post": {
+        "operationId": "preference_api_v1_intelligence_analyses__analysis_id__preferences_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "analysis_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Analysis Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PreferenceCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Preference Api V1 Intelligence Analyses  Analysis Id  Preferences Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "Preference",
+        "tags": [
+          "advisory intelligence"
+        ]
+      }
+    },
+    "/api/v1/intelligence/analyses/{analysis_id}/reviews": {
+      "post": {
+        "operationId": "review_api_v1_intelligence_analyses__analysis_id__reviews_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "analysis_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Analysis Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DraftReview"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/ProposalView"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Response Review Api V1 Intelligence Analyses  Analysis Id  Reviews Post"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "Review",
+        "tags": [
+          "advisory intelligence"
         ]
       }
     },
@@ -9043,6 +10307,803 @@
         "summary": "Disconnect",
         "tags": [
           "GitHub integration"
+        ]
+      }
+    },
+    "/api/v1/projects/{project_id}/intelligence": {
+      "get": {
+        "operationId": "overview_api_v1_projects__project_id__intelligence_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Project Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IntelligenceView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "Overview",
+        "tags": [
+          "advisory intelligence"
+        ]
+      }
+    },
+    "/api/v1/projects/{project_id}/intelligence/analyses": {
+      "post": {
+        "operationId": "enqueue_api_v1_projects__project_id__intelligence_analyses_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Project Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnalysisCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalysisView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "Enqueue",
+        "tags": [
+          "advisory intelligence"
+        ]
+      }
+    },
+    "/api/v1/projects/{project_id}/intelligence/claim-recommendations": {
+      "get": {
+        "operationId": "claim_recommendations_api_v1_projects__project_id__intelligence_claim_recommendations_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Project Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClaimRecommendations"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "Claim Recommendations",
+        "tags": [
+          "advisory intelligence"
+        ]
+      }
+    },
+    "/api/v1/projects/{project_id}/intelligence/context": {
+      "get": {
+        "operationId": "context_preview_api_v1_projects__project_id__intelligence_context_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Project Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "issueId",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Issueid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Context Preview Api V1 Projects  Project Id  Intelligence Context Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "Context Preview",
+        "tags": [
+          "advisory intelligence"
+        ]
+      }
+    },
+    "/api/v1/projects/{project_id}/intelligence/discussion": {
+      "post": {
+        "operationId": "discuss_api_v1_projects__project_id__intelligence_discussion_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Project Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DiscussionCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DiscussionView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "Discuss",
+        "tags": [
+          "advisory intelligence"
+        ]
+      }
+    },
+    "/api/v1/projects/{project_id}/intelligence/issues": {
+      "post": {
+        "operationId": "create_issue_api_v1_projects__project_id__intelligence_issues_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Project Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IssueCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IssueView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "Create Issue",
+        "tags": [
+          "advisory intelligence"
         ]
       }
     },
