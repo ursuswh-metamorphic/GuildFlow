@@ -47,7 +47,7 @@ api = <fastapi.applications.FastAPI object at 0x000002D4D37DC350>
         api.state.github = GithubClient(s, httpx.MockTransport(github_fixture))
         api.state.github.app_token = lambda: "SYNTHETIC_APP_JWT"
         http = httpx.Client(timeout=10, follow_redirects=False)
-    
+
         def rpc(method, params):
             response = http.post(
                 "http://127.0.0.1:8545",
@@ -55,7 +55,7 @@ api = <fastapi.applications.FastAPI object at 0x000002D4D37DC350>
             ).json()
             assert "error" not in response, response.get("error")
             return response["result"]
-    
+
         assert rpc("eth_chainId", []) == "0x7a69"
         report = {
             "kind": "LOCAL_ANVIL_POSTGRES_SMTP_PROTECTED_PAYMENT",
@@ -67,7 +67,7 @@ api = <fastapi.applications.FastAPI object at 0x000002D4D37DC350>
             "status": "RUNNING",
             "productionUIImplemented": False,
         }
-    
+
         def mined(tx_hash, action):
             end = time.monotonic() + 35
             while time.monotonic() < end:
@@ -88,7 +88,7 @@ api = <fastapi.applications.FastAPI object at 0x000002D4D37DC350>
                         return receipt
                 time.sleep(0.1)
             raise AssertionError("Local transaction did not confirm in time")
-    
+
         people, _, project = setup_team(api)
         lead, _, _, client, resolver = people
         by_wallet = {p.wallet: p for p in people}
@@ -113,7 +113,7 @@ api = <fastapi.applications.FastAPI object at 0x000002D4D37DC350>
             ],
         )
         mined(tx, "LOCAL_MOCK_TOKEN_TRANSFER_TO_CLIENT")
-    
+
         def send(person, transaction, action):
             if person is None:
                 tx_hash = rpc(
@@ -157,7 +157,7 @@ api = <fastapi.applications.FastAPI object at 0x000002D4D37DC350>
                 tx_hash = rpc("eth_sendRawTransaction", ["0x" + signed.raw_transaction.hex()])
             mined(tx_hash, action)
             return tx_hash
-    
+
         def action(person, body):
             prepared = person.client.post(
                 f"/api/v1/projects/{project['id']}/tx-intents",
@@ -172,7 +172,7 @@ api = <fastapi.applications.FastAPI object at 0x000002D4D37DC350>
                 confirmed.text
             )
             return tx_hash
-    
+
         manifest = manifest_for(
             project, people, int(rpc("eth_getBlockByNumber", ["latest", False])["timestamp"], 16)
         )
@@ -208,7 +208,7 @@ api = <fastapi.applications.FastAPI object at 0x000002D4D37DC350>
                 )
                 assert response.status_code == 201, response.text
                 tasks[(m["milestoneId"], p.wallet)] = response.json()
-    
+
         def activate(payload, base, proposal=None):
             body = {"baseVersion": str(base), "manifest": payload}
             if proposal:
@@ -230,7 +230,7 @@ api = <fastapi.applications.FastAPI object at 0x000002D4D37DC350>
                 response.text
             )
             return candidate
-    
+
         one = activate(manifest, 0)
         action(client, {"action": "APPROVE_TOKEN", "milestoneId": m1["milestoneId"]})
         action(client, {"action": "FUND", "milestoneId": m1["milestoneId"]})
@@ -322,12 +322,12 @@ api = <fastapi.applications.FastAPI object at 0x000002D4D37DC350>
                 )
                 assert response.status_code == 201, response.text
                 batches[(m["milestoneId"], p.wallet)] = response.json()
-    
+
         def anchor_submit(p, mid):
             batch = batches[(mid, p.wallet)]
             action(p, {"action": "ANCHOR", "batchId": batch["id"]})
             action(p, {"action": "SUBMIT", "milestoneId": mid, "root": batch["root"]})
-    
+
         for p in payees:
             anchor_submit(p, m1["milestoneId"])
         for p in [payees[0], payees[2]]:
@@ -513,19 +513,19 @@ api = <fastapi.applications.FastAPI object at 0x000002D4D37DC350>
             "No Aevum transaction or live GitHub provenance.",
         )
         from uuid import UUID
-    
+
         from sqlalchemy import select
         from sqlalchemy.orm import Session
-    
+
         from app.projects.models import Project
         from app.reconciliation.service import sync_project
         from app.settlement.models import ChainEvent
-    
+
         with Session(api.state.engine) as db, db.begin():
 >           indexed = sync_project(db, db.get(Project, UUID(project["id"])), api.state.registry, 5000)
                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-tests\test_payment_e2e.py:540: 
+tests\test_payment_e2e.py:540:
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 app\reconciliation\service.py:281: in sync_project
     project_id=project.id, next_block=first_registry_block(rpc, project, target)

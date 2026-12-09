@@ -1,0 +1,14 @@
+{
+  "kind": "ACTUAL_LOCAL_QA_RUNTIME_CHECKS",
+  "date": "2026-12-09",
+  "api": "http://localhost:8001",
+  "web": "http://localhost:3001",
+  "observedProviderPromptVersion": "guildflow-intelligence-6",
+  "observedAiEnabledEnvironmentFlag": false,
+  "readiness": {"status": "ready", "checks": {"database": true, "worker": true, "rpc": true}},
+  "privateGroqConfigurationPreserved": true,
+  "isolatedAnvilQaStoppedAfterTests": true,
+  "originalAnvilReset": false,
+  "additionalProviderCallsAfterAllowance": 0,
+  "scope": "Only non-secret AI flag, public source version, readiness and named QA-container stop were inspected"
+}
