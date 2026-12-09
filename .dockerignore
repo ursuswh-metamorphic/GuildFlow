@@ -9,4 +9,10 @@ contracts/out
 contracts/cache
 .env
 .env.*
+**/.env
+**/.env.*
+**/*.pem
+**/*keystore*
+**/*cookie*
+**/storage-state*.json
 docs

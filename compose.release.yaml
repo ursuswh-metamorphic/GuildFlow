@@ -1,0 +1,82 @@
+# Isolated loopback-only reproducible demo. No owner env files, Aevum wallets or data.
+name: guildflow-release-demo
+services:
+  db:
+    image: postgres:17.7-bookworm@sha256:86e0b703649d7a792bd9243ee28afc9d8f7c6b2b5638077c9d6882d4d472bbfd
+    environment:
+      POSTGRES_DB: guildflow
+      POSTGRES_USER: guildflow
+      POSTGRES_PASSWORD: release_demo_local_only
+    volumes: ["database:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U guildflow -d guildflow"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  mailpit:
+    image: axllent/mailpit:v1.34.0@sha256:23a2ef85bc50853ab3093645d1d64679afd8887e89da5e48a88940c172591a4e
+    ports: ["127.0.0.1:28026:8025"]
+  anvil:
+    build: {context: ., dockerfile: infrastructure/anvil.Dockerfile}
+    command: ["--host", "0.0.0.0", "--port", "8545", "--chain-id", "31337", "--block-time", "2", "--quiet", "--state", "/state/chain.json", "--state-interval", "5"]
+    ports: ["127.0.0.1:8548:8545"]
+    volumes: ["chain:/state"]
+  init-chain:
+    build: {context: ., dockerfile: infrastructure/release-tools.Dockerfile}
+    network_mode: "service:anvil"
+    command: ["node", "scripts/release-deploy.mjs"]
+    depends_on: {anvil: {condition: service_started}}
+    volumes: ["configuration:/release"]
+  migrate:
+    build: {context: ., dockerfile: backend/Dockerfile}
+    command: [".venv/bin/alembic", "upgrade", "head"]
+    environment: &backend
+      GUILDFLOW_DATABASE_URL: postgresql+psycopg://guildflow:release_demo_local_only@db:5432/guildflow
+      GUILDFLOW_CHAIN_ID: "31337"
+      GUILDFLOW_RPC_URL: http://anvil:8545
+      GUILDFLOW_ALLOWED_ORIGIN: http://localhost:3100
+      GUILDFLOW_ALLOW_INSECURE_COOKIES: "true"
+      GUILDFLOW_SMTP_HOST: mailpit
+      GUILDFLOW_SMTP_PORT: "1025"
+      GUILDFLOW_SMTP_STARTTLS: "false"
+      GUILDFLOW_AI_ENABLED: "false"
+      GUILDFLOW_RELEASE_DEMO: "true"
+    depends_on:
+      db: {condition: service_healthy}
+      init-chain: {condition: service_completed_successfully}
+  api:
+    build: {context: ., dockerfile: backend/Dockerfile}
+    command: [".venv/bin/python", "-m", "scripts.release_entrypoint", "api"]
+    environment: *backend
+    ports: ["127.0.0.1:8100:8000"]
+    volumes: ["configuration:/release:ro"]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      mailpit: {condition: service_started}
+    healthcheck:
+      test: ["CMD", ".venv/bin/python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health/ready',timeout=5)"]
+      interval: 5s
+      timeout: 6s
+      retries: 30
+  worker:
+    build: {context: ., dockerfile: backend/Dockerfile}
+    command: [".venv/bin/python", "-m", "scripts.release_entrypoint", "worker"]
+    environment: *backend
+    volumes: ["configuration:/release:ro"]
+    depends_on: {migrate: {condition: service_completed_successfully}}
+  web:
+    build: {context: ., dockerfile: apps/web/Dockerfile}
+    environment: {GUILDFLOW_API_ORIGIN: "http://api:8000"}
+    ports: ["127.0.0.1:3100:3000"]
+    depends_on: {api: {condition: service_healthy}}
+  seed:
+    profiles: ["seed"]
+    build: {context: ., dockerfile: backend/Dockerfile}
+    command: [".venv/bin/python", "-m", "scripts.release_entrypoint", "seed"]
+    environment: *backend
+    volumes: ["configuration:/release"]
+    depends_on: {api: {condition: service_healthy}}
+volumes:
+  database:
+  chain:
+  configuration:

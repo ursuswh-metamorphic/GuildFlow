@@ -1,0 +1,30 @@
+{
+  "kind": "ACTUAL_LOOPBACK_RELEASE_FUNCTIONAL_VERIFICATION",
+  "scriptedSyntheticDemo": true,
+  "humanAcceptance": false,
+  "chainId": 31337,
+  "projectId": "4dba2fe1-37b5-42b4-9cf8-26b8fa56ac0e",
+  "partyCount": 5,
+  "agreementVersion": "1",
+  "agreementSignatures": 5,
+  "readiness": {
+    "status": "ready",
+    "checks": {
+      "database": true,
+      "worker": true,
+      "rpc": true
+    }
+  },
+  "authenticatedSmtpReadback": true,
+  "anonymousAccessDenied": true,
+  "summary": {
+    "budget": "2000000",
+    "outstanding": "2000000",
+    "paid": "0",
+    "refunded": "0"
+  },
+  "evidenceCount": 0,
+  "aiEnabled": false,
+  "providerRequests": 0,
+  "publicTransactions": 0
+}
