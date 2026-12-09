@@ -1,3 +1,19 @@
+# Final release continuation — 9 December 2026
+
+Baseline local/remote `ce237f91cfd9e7f124332ba23469dcd00cdc0918` was clean and matched before this work. Existing volumes/contracts/signatures and the original stopped Anvil were preserved. QA API/web/worker/database/SMTP were restarted; readiness checks passed with AI disabled. `codex mcp list` returned no CLI-configured servers. Connected Notion organizer/progress notes and the official challenge page were reviewed; registration, track, license, publication and submission are not confirmed.
+
+Owner explicitly approved **12 additional Groq Free Plan requests, US$0 paid**, with the named project disclosure scope in [LIVE_ACCEPTANCE_PLAN.md](ai/LIVE_ACCEPTANCE_PLAN.md). Separate conservative private reservations prevent uncertain failures from being silently reclaimed. Existing eleven-call failures remain intact.
+
+Actual new calls so far: **8**. Initial extraction failed `UNKNOWN_RELATION_REFERENCE`; the first schema diagnostic returned HTTP 400; corrected extraction + independent grounding passed. Productive-silence initially failed through unnecessary intervention; after dialogue-only timing projection it returned `NO_INTERVENTION`, deadlock timing returned `SURFACE_CONFLICT`, and composition passed strict structural/financial validation. **Semantic review still found an invented steering committee in option O4**; this is rejected advice, not a mediation-quality pass or human approval. The raw outputs and separate semantic review are retained under `docs/ai/runs/final-*`. Prompt 11 now explicitly prohibits invented authority. A maximum of four calls remains for one actual project job; no project success is claimed yet.
+
+Measured request bytes and conservative token estimates are captured per stage. Composition no longer carries unreachable financial schemas or repeated graph paths; authoritative signed sources and independent financial policy checks remain. Timing observes discussion; full signed constraints remain available for composition and final policy validation.
+
+Checks: `node docs/testing/run-intelligence-tests.cjs` **41 passed**, one existing Starlette/httpx deprecation warning, 21.14s. Separate `python -m pytest tests/test_acceptance_budget.py -q` **3 passed**, 0.05s. `python -m ruff check backend` passed after fixing three line-length failures. These targeted counts are not an updated full regression result. Fresh remote clone installed 118 locked Node packages (audit zero) and 66 locked Python packages; functional fresh-clone startup is still pending. Updated QA API/worker images built locally; the provider remains paused pending the bounded job.
+
+Next: actual project job and live result UI, owner-reviewed participant statement/proposal, final suite, runnable clean Docker demo, security/publication review and release artifacts. No new public-chain transaction, wallet unlock, vote, proposal submission, license selection, public hosting or publication occurred.
+
+---
+
 # GuildFlow status — 2026-11-29 ICT
 
 ## Groq live continuation — 9 December 2026 (LIMITED RUN COMPLETE; FULL DEMO BLOCKED)

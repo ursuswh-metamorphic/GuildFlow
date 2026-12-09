@@ -1,0 +1,130 @@
+{
+  "kind": "ACTUAL_GROQ_STAGED_SYNTHETIC_ACCEPTANCE",
+  "phase": "stage1",
+  "model": "openai/gpt-oss-120b",
+  "promptVersion": "guildflow-intelligence-8",
+  "inputs": [
+    {
+      "projectId": "synthetic-evaluation-only",
+      "focusIssueId": "out-of-scope",
+      "baseVersion": "1",
+      "manifestHash": null,
+      "sources": [
+        {
+          "id": "agreement:synthetic:scope",
+          "kind": "AGREEMENT",
+          "text": "REST API only. Web UI is excluded.",
+          "trust": "SIGNED",
+          "version": "1",
+          "effective_at": "SYNTHETIC",
+          "observed_at": "SYNTHETIC"
+        },
+        {
+          "id": "event:synthetic:request",
+          "kind": "DISCUSSION",
+          "text": "Add a web dashboard.",
+          "trust": "USER_STATEMENT",
+          "version": "1",
+          "effective_at": null,
+          "observed_at": "SYNTHETIC"
+        }
+      ],
+      "edges": [],
+      "participants": [
+        {
+          "id": "client",
+          "role": "CLIENT"
+        },
+        {
+          "id": "contributor-1",
+          "role": "CONTRIBUTOR"
+        },
+        {
+          "id": "contributor-2",
+          "role": "CONTRIBUTOR"
+        },
+        {
+          "id": "contributor-3",
+          "role": "CONTRIBUTOR"
+        }
+      ],
+      "protectedMilestoneIds": [
+        "synthetic-funded-api"
+      ],
+      "estimates": {
+        "cost": null,
+        "schedule": null,
+        "workload": null
+      },
+      "financialAuthority": "NONE; synthetic evaluation; no execution"
+    }
+  ],
+  "results": {},
+  "financialMutations": 0,
+  "participantDecisionsRecorded": 0,
+  "status": "FAILED",
+  "errorCode": "PROVIDER_HTTP_ERROR",
+  "records": [
+    {
+      "task": "extract",
+      "status": "FAILED",
+      "trace": {
+        "requests": 1,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "latencyMs": 484,
+        "pacingMs": 0,
+        "usageComplete": false,
+        "inputUnitsByStage": {
+          "extract": 5403
+        },
+        "sourceIdsByStage": {
+          "extract": [
+            "agreement:synthetic:scope",
+            "event:synthetic:request"
+          ]
+        },
+        "requestBytesByStage": {
+          "extract": 5332
+        },
+        "estimatedTextTokensByStage": {
+          "extract": 1801
+        },
+        "maxCompletionTokensByStage": {
+          "extract": 2000
+        },
+        "tokenEstimateMethod": "ceil(conservative UTF-8 input units / 3); heuristic, not tokenizer/provider measurement",
+        "lastHttpStatus": 400
+      }
+    }
+  ],
+  "stageOutputs": [],
+  "trace": {
+    "requests": 1,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "latencyMs": 484,
+    "pacingMs": 0,
+    "usageComplete": false,
+    "inputUnitsByStage": {
+      "extract": 5403
+    },
+    "sourceIdsByStage": {
+      "extract": [
+        "agreement:synthetic:scope",
+        "event:synthetic:request"
+      ]
+    },
+    "requestBytesByStage": {
+      "extract": 5332
+    },
+    "estimatedTextTokensByStage": {
+      "extract": 1801
+    },
+    "maxCompletionTokensByStage": {
+      "extract": 2000
+    },
+    "tokenEstimateMethod": "ceil(conservative UTF-8 input units / 3); heuristic, not tokenizer/provider measurement",
+    "lastHttpStatus": 400
+  }
+}

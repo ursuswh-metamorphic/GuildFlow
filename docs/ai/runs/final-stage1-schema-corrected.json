@@ -1,0 +1,278 @@
+{
+  "kind": "ACTUAL_GROQ_STAGED_SYNTHETIC_ACCEPTANCE",
+  "phase": "stage1",
+  "model": "openai/gpt-oss-120b",
+  "promptVersion": "guildflow-intelligence-9",
+  "inputs": [
+    {
+      "projectId": "synthetic-evaluation-only",
+      "focusIssueId": "out-of-scope",
+      "baseVersion": "1",
+      "manifestHash": null,
+      "sources": [
+        {
+          "id": "agreement:synthetic:scope",
+          "kind": "AGREEMENT",
+          "text": "REST API only. Web UI is excluded.",
+          "trust": "SIGNED",
+          "version": "1",
+          "effective_at": "SYNTHETIC",
+          "observed_at": "SYNTHETIC"
+        },
+        {
+          "id": "event:synthetic:request",
+          "kind": "DISCUSSION",
+          "text": "Add a web dashboard.",
+          "trust": "USER_STATEMENT",
+          "version": "1",
+          "effective_at": null,
+          "observed_at": "SYNTHETIC"
+        }
+      ],
+      "edges": [],
+      "participants": [
+        {
+          "id": "client",
+          "role": "CLIENT"
+        },
+        {
+          "id": "contributor-1",
+          "role": "CONTRIBUTOR"
+        },
+        {
+          "id": "contributor-2",
+          "role": "CONTRIBUTOR"
+        },
+        {
+          "id": "contributor-3",
+          "role": "CONTRIBUTOR"
+        }
+      ],
+      "protectedMilestoneIds": [
+        "synthetic-funded-api"
+      ],
+      "estimates": {
+        "cost": null,
+        "schedule": null,
+        "workload": null
+      },
+      "financialAuthority": "NONE; synthetic evaluation; no execution"
+    }
+  ],
+  "results": {
+    "analysis": {
+      "requirements": [
+        {
+          "id": "R1",
+          "statement": "Add a web dashboard.",
+          "classification": "FUNCTIONAL",
+          "citations": [
+            {
+              "sourceId": "event:synthetic:request",
+              "start": 0,
+              "end": 20,
+              "quote": "Add a web dashboard."
+            }
+          ],
+          "uncertainties": []
+        }
+      ],
+      "relations": [
+        {
+          "source": "R1",
+          "target": "agreement:synthetic:scope",
+          "kind": "CONTRADICTS",
+          "explanation": "The request for a web dashboard conflicts with the signed agreement that limits the project to a REST API only, explicitly excluding any web UI."
+        }
+      ],
+      "scope": {
+        "label": "OUT_OF_SCOPE",
+        "explanation": "The requested addition of a web dashboard is contrary to the signed agreement scope which restricts deliverables to a REST API and excludes any web UI components.",
+        "agreementCitations": [
+          {
+            "sourceId": "agreement:synthetic:scope",
+            "start": 0,
+            "end": 34,
+            "quote": "REST API only. Web UI is excluded."
+          }
+        ],
+        "affectedSourceIds": [
+          "agreement:synthetic:scope",
+          "event:synthetic:request"
+        ]
+      },
+      "questions": []
+    },
+    "grounding": {
+      "assessments": [
+        {
+          "requirementId": "R1",
+          "status": "SUPPORTED",
+          "explanation": "The cited discussion source (C1S1) directly contains the statement 'Add a web dashboard.', which exactly matches the requirement statement, providing clear support."
+        }
+      ]
+    }
+  },
+  "financialMutations": 0,
+  "participantDecisionsRecorded": 0,
+  "status": "PASSED",
+  "records": [
+    {
+      "task": "extract",
+      "status": "OUTPUT_VALIDATED",
+      "trace": {
+        "requests": 1,
+        "inputTokens": 1294,
+        "outputTokens": 358,
+        "latencyMs": 1437,
+        "pacingMs": 0,
+        "usageComplete": true,
+        "inputUnitsByStage": {
+          "extract": 5376
+        },
+        "sourceIdsByStage": {
+          "extract": [
+            "agreement:synthetic:scope",
+            "event:synthetic:request"
+          ]
+        },
+        "requestBytesByStage": {
+          "extract": 5294
+        },
+        "estimatedTextTokensByStage": {
+          "extract": 1792
+        },
+        "maxCompletionTokensByStage": {
+          "extract": 2000
+        },
+        "tokenEstimateMethod": "ceil(conservative UTF-8 input units / 3); heuristic, not tokenizer/provider measurement"
+      }
+    },
+    {
+      "task": "ground",
+      "status": "OUTPUT_VALIDATED",
+      "trace": {
+        "requests": 1,
+        "inputTokens": 774,
+        "outputTokens": 120,
+        "latencyMs": 1219,
+        "pacingMs": 63547,
+        "usageComplete": true,
+        "inputUnitsByStage": {
+          "extract": 5376,
+          "ground": 3268
+        },
+        "sourceIdsByStage": {
+          "extract": [
+            "agreement:synthetic:scope",
+            "event:synthetic:request"
+          ],
+          "ground": [
+            "event:synthetic:request"
+          ]
+        },
+        "requestBytesByStage": {
+          "extract": 5294,
+          "ground": 3359
+        },
+        "estimatedTextTokensByStage": {
+          "extract": 1792,
+          "ground": 1090
+        },
+        "maxCompletionTokensByStage": {
+          "extract": 2000,
+          "ground": 1000
+        },
+        "tokenEstimateMethod": "ceil(conservative UTF-8 input units / 3); heuristic, not tokenizer/provider measurement"
+      }
+    }
+  ],
+  "stageOutputs": [
+    {
+      "task": "extract",
+      "output": {
+        "requirements": [
+          {
+            "id": "R1",
+            "statement": "Add a web dashboard.",
+            "classification": "FUNCTIONAL",
+            "citations": [
+              {
+                "citationId": "C2S1"
+              }
+            ],
+            "uncertainties": []
+          }
+        ],
+        "relations": [
+          {
+            "source": "R1",
+            "target": "agreement:synthetic:scope",
+            "kind": "CONTRADICTS",
+            "explanation": "The request for a web dashboard conflicts with the signed agreement that limits the project to a REST API only, explicitly excluding any web UI."
+          }
+        ],
+        "scope": {
+          "label": "OUT_OF_SCOPE",
+          "explanation": "The requested addition of a web dashboard is contrary to the signed agreement scope which restricts deliverables to a REST API and excludes any web UI components.",
+          "agreementCitations": [
+            {
+              "citationId": "C1S1"
+            }
+          ],
+          "affectedSourceIds": [
+            "agreement:synthetic:scope",
+            "event:synthetic:request"
+          ]
+        },
+        "questions": []
+      }
+    },
+    {
+      "task": "ground",
+      "output": {
+        "assessments": [
+          {
+            "requirementId": "R1",
+            "status": "SUPPORTED",
+            "explanation": "The cited discussion source (C1S1) directly contains the statement 'Add a web dashboard.', which exactly matches the requirement statement, providing clear support."
+          }
+        ]
+      }
+    }
+  ],
+  "trace": {
+    "requests": 2,
+    "inputTokens": 2068,
+    "outputTokens": 478,
+    "latencyMs": 2656,
+    "pacingMs": 63547,
+    "usageComplete": true,
+    "inputUnitsByStage": {
+      "extract": 5376,
+      "ground": 3268
+    },
+    "sourceIdsByStage": {
+      "extract": [
+        "agreement:synthetic:scope",
+        "event:synthetic:request"
+      ],
+      "ground": [
+        "event:synthetic:request"
+      ]
+    },
+    "requestBytesByStage": {
+      "extract": 5294,
+      "ground": 3359
+    },
+    "estimatedTextTokensByStage": {
+      "extract": 1792,
+      "ground": 1090
+    },
+    "maxCompletionTokensByStage": {
+      "extract": 2000,
+      "ground": 1000
+    },
+    "tokenEstimateMethod": "ceil(conservative UTF-8 input units / 3); heuristic, not tokenizer/provider measurement"
+  }
+}

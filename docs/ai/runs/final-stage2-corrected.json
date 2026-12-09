@@ -1,0 +1,394 @@
+{
+  "kind": "ACTUAL_GROQ_STAGED_SYNTHETIC_ACCEPTANCE",
+  "phase": "stage2",
+  "model": "openai/gpt-oss-120b",
+  "promptVersion": "guildflow-intelligence-10",
+  "inputs": [
+    {
+      "projectId": "synthetic-evaluation-only",
+      "focusIssueId": "productive-silence",
+      "baseVersion": "1",
+      "manifestHash": null,
+      "sources": [
+        {
+          "id": "agreement:synthetic:scope",
+          "kind": "AGREEMENT",
+          "text": "REST API only. Web UI is excluded.",
+          "trust": "SIGNED",
+          "version": "1",
+          "effective_at": "SYNTHETIC",
+          "observed_at": "SYNTHETIC"
+        },
+        {
+          "id": "event:synthetic:request",
+          "kind": "DISCUSSION",
+          "text": "Client: Please add a dashboard.\nContributor 1: I will estimate this new milestone tomorrow.\nClient: That works; we can review the estimate then.",
+          "trust": "USER_STATEMENT",
+          "version": "1",
+          "effective_at": null,
+          "observed_at": "SYNTHETIC"
+        }
+      ],
+      "edges": [],
+      "participants": [
+        {
+          "id": "client",
+          "role": "CLIENT"
+        },
+        {
+          "id": "contributor-1",
+          "role": "CONTRIBUTOR"
+        },
+        {
+          "id": "contributor-2",
+          "role": "CONTRIBUTOR"
+        },
+        {
+          "id": "contributor-3",
+          "role": "CONTRIBUTOR"
+        }
+      ],
+      "protectedMilestoneIds": [
+        "synthetic-funded-api"
+      ],
+      "estimates": {
+        "cost": null,
+        "schedule": null,
+        "workload": null
+      },
+      "financialAuthority": "NONE; synthetic evaluation; no execution"
+    },
+    {
+      "projectId": "synthetic-evaluation-only",
+      "focusIssueId": "deadlock",
+      "baseVersion": "1",
+      "manifestHash": null,
+      "sources": [
+        {
+          "id": "agreement:synthetic:scope",
+          "kind": "AGREEMENT",
+          "text": "REST API only. Web UI is excluded.",
+          "trust": "SIGNED",
+          "version": "1",
+          "effective_at": "SYNTHETIC",
+          "observed_at": "SYNTHETIC"
+        },
+        {
+          "id": "event:synthetic:request",
+          "kind": "DISCUSSION",
+          "text": "Client: Include the dashboard in the funded API work.\nContributor 2: The dashboard was explicitly excluded.\nClient: I still expect it in the old budget.\nContributor 2: We disagree on scope.",
+          "trust": "USER_STATEMENT",
+          "version": "1",
+          "effective_at": null,
+          "observed_at": "SYNTHETIC"
+        }
+      ],
+      "edges": [],
+      "participants": [
+        {
+          "id": "client",
+          "role": "CLIENT"
+        },
+        {
+          "id": "contributor-1",
+          "role": "CONTRIBUTOR"
+        },
+        {
+          "id": "contributor-2",
+          "role": "CONTRIBUTOR"
+        },
+        {
+          "id": "contributor-3",
+          "role": "CONTRIBUTOR"
+        }
+      ],
+      "protectedMilestoneIds": [
+        "synthetic-funded-api"
+      ],
+      "estimates": {
+        "cost": null,
+        "schedule": null,
+        "workload": null
+      },
+      "financialAuthority": "NONE; synthetic evaluation; no execution"
+    }
+  ],
+  "results": {
+    "productive-silence": {
+      "when": {
+        "decision": "NO_INTERVENTION",
+        "explanation": "The request and response show agreement to estimate later; no disagreement or blocked decision is present.",
+        "sourceIds": [
+          "event:synthetic:request"
+        ]
+      }
+    },
+    "deadlock": {
+      "when": {
+        "decision": "SURFACE_CONFLICT",
+        "explanation": "The client insists the dashboard be part of the funded API work, while Contributor\u00a02 states it was explicitly excluded, leading to a scope disagreement and deadlock. This conflict requires mediation to resolve the differing interpretations of the agreement.",
+        "sourceIds": [
+          "event:synthetic:request"
+        ]
+      },
+      "how": {
+        "message": "A scope conflict has arisen: the client requests the dashboard to be included in the funded API work, while Contributor\u202f2 references the agreement that excludes any Web UI. Because the funded API milestone is protected, any change to the scope must be handled as an amendment and requires further clarification before any work can be adjusted.",
+        "options": [
+          {
+            "id": "O1",
+            "title": "Clarify Agreement Interpretation",
+            "description": "Organize a brief meeting with the client and Contributor\u202f2 to review the signed agreement clause (\u201cREST API only. Web UI is excluded.\u201d) and confirm whether the dashboard is considered part of the Web UI."
+          },
+          {
+            "id": "O2",
+            "title": "Define a Separate Funded Milestone for Dashboard",
+            "description": "If the dashboard is needed, propose creating a new, unfunded milestone for the dashboard that can later be approved and funded through a separate change request."
+          },
+          {
+            "id": "O3",
+            "title": "Offer a Limited Dashboard Prototype",
+            "description": "Provide a minimal, non\u2011functional prototype of the dashboard to illustrate feasibility, without counting it as funded work, pending agreement on scope and budget."
+          },
+          {
+            "id": "O4",
+            "title": "Escalate to Project Governance",
+            "description": "Submit the scope disagreement to the project steering committee for a binding decision on whether the dashboard can be re\u2011included under the current contract."
+          },
+          {
+            "id": "O5",
+            "title": "Maintain Current Scope",
+            "description": "Proceed with the funded API work as originally scoped, deferring the dashboard to a future phase after a new contract amendment is executed."
+          }
+        ],
+        "questions": [
+          "Can the client provide any written amendment or prior communication that explicitly adds the dashboard to the funded scope?",
+          "Does Contributor\u202f2 have a documented interpretation of the agreement that confirms the dashboard exclusion?",
+          "Would the client be willing to allocate additional budget for a separate dashboard milestone?",
+          "Is a minimal prototype acceptable to the client as a proof\u2011of\u2011concept pending a formal scope change?",
+          "Who has authority to approve a contract amendment that would modify the protected milestone?"
+        ],
+        "proposal": {
+          "type": "AMENDMENT",
+          "baseVersion": "1",
+          "changes": {
+            "scope": null,
+            "acceptanceCriteria": null,
+            "milestones": [],
+            "removeMilestoneIds": []
+          },
+          "rationale": "The protected API milestone cannot be altered. An amendment with no immediate scope changes is recorded while the parties clarify the agreement interpretation and decide on a separate funded path for the dashboard, if desired."
+        }
+      }
+    }
+  },
+  "financialMutations": 0,
+  "participantDecisionsRecorded": 0,
+  "status": "PASSED",
+  "records": [
+    {
+      "task": "when",
+      "status": "OUTPUT_VALIDATED",
+      "trace": {
+        "requests": 1,
+        "inputTokens": 768,
+        "outputTokens": 111,
+        "latencyMs": 1125,
+        "pacingMs": 0,
+        "usageComplete": true,
+        "inputUnitsByStage": {
+          "when": 3384
+        },
+        "sourceIdsByStage": {
+          "when": [
+            "event:synthetic:request"
+          ]
+        },
+        "requestBytesByStage": {
+          "when": 3474
+        },
+        "estimatedTextTokensByStage": {
+          "when": 1128
+        },
+        "maxCompletionTokensByStage": {
+          "when": 1000
+        },
+        "tokenEstimateMethod": "ceil(conservative UTF-8 input units / 3); heuristic, not tokenizer/provider measurement"
+      }
+    },
+    {
+      "task": "when",
+      "status": "OUTPUT_VALIDATED",
+      "trace": {
+        "requests": 1,
+        "inputTokens": 777,
+        "outputTokens": 140,
+        "latencyMs": 1016,
+        "pacingMs": 63875,
+        "usageComplete": true,
+        "inputUnitsByStage": {
+          "when": 3420
+        },
+        "sourceIdsByStage": {
+          "when": [
+            "event:synthetic:request"
+          ]
+        },
+        "requestBytesByStage": {
+          "when": 3511
+        },
+        "estimatedTextTokensByStage": {
+          "when": 1140
+        },
+        "maxCompletionTokensByStage": {
+          "when": 1000
+        },
+        "tokenEstimateMethod": "ceil(conservative UTF-8 input units / 3); heuristic, not tokenizer/provider measurement"
+      }
+    },
+    {
+      "task": "how",
+      "status": "OUTPUT_VALIDATED",
+      "trace": {
+        "requests": 1,
+        "inputTokens": 1190,
+        "outputTokens": 731,
+        "latencyMs": 2344,
+        "pacingMs": 63969,
+        "usageComplete": true,
+        "inputUnitsByStage": {
+          "when": 3420,
+          "how": 5162
+        },
+        "sourceIdsByStage": {
+          "when": [
+            "event:synthetic:request"
+          ],
+          "how": [
+            "agreement:synthetic:scope",
+            "event:synthetic:request"
+          ]
+        },
+        "requestBytesByStage": {
+          "when": 3511,
+          "how": 5177
+        },
+        "estimatedTextTokensByStage": {
+          "when": 1140,
+          "how": 1721
+        },
+        "maxCompletionTokensByStage": {
+          "when": 1000,
+          "how": 2000
+        },
+        "tokenEstimateMethod": "ceil(conservative UTF-8 input units / 3); heuristic, not tokenizer/provider measurement"
+      }
+    }
+  ],
+  "stageOutputs": [
+    {
+      "task": "when",
+      "output": {
+        "decision": "NO_INTERVENTION",
+        "explanation": "The request and response show agreement to estimate later; no disagreement or blocked decision is present.",
+        "sourceIds": [
+          "event:synthetic:request"
+        ]
+      }
+    },
+    {
+      "task": "when",
+      "output": {
+        "decision": "SURFACE_CONFLICT",
+        "explanation": "The client insists the dashboard be part of the funded API work, while Contributor\u00a02 states it was explicitly excluded, leading to a scope disagreement and deadlock. This conflict requires mediation to resolve the differing interpretations of the agreement.",
+        "sourceIds": [
+          "event:synthetic:request"
+        ]
+      }
+    },
+    {
+      "task": "how",
+      "output": {
+        "message": "A scope conflict has arisen: the client requests the dashboard to be included in the funded API work, while Contributor\u202f2 references the agreement that excludes any Web UI. Because the funded API milestone is protected, any change to the scope must be handled as an amendment and requires further clarification before any work can be adjusted.",
+        "options": [
+          {
+            "id": "O1",
+            "title": "Clarify Agreement Interpretation",
+            "description": "Organize a brief meeting with the client and Contributor\u202f2 to review the signed agreement clause (\u201cREST API only. Web UI is excluded.\u201d) and confirm whether the dashboard is considered part of the Web UI."
+          },
+          {
+            "id": "O2",
+            "title": "Define a Separate Funded Milestone for Dashboard",
+            "description": "If the dashboard is needed, propose creating a new, unfunded milestone for the dashboard that can later be approved and funded through a separate change request."
+          },
+          {
+            "id": "O3",
+            "title": "Offer a Limited Dashboard Prototype",
+            "description": "Provide a minimal, non\u2011functional prototype of the dashboard to illustrate feasibility, without counting it as funded work, pending agreement on scope and budget."
+          },
+          {
+            "id": "O4",
+            "title": "Escalate to Project Governance",
+            "description": "Submit the scope disagreement to the project steering committee for a binding decision on whether the dashboard can be re\u2011included under the current contract."
+          },
+          {
+            "id": "O5",
+            "title": "Maintain Current Scope",
+            "description": "Proceed with the funded API work as originally scoped, deferring the dashboard to a future phase after a new contract amendment is executed."
+          }
+        ],
+        "questions": [
+          "Can the client provide any written amendment or prior communication that explicitly adds the dashboard to the funded scope?",
+          "Does Contributor\u202f2 have a documented interpretation of the agreement that confirms the dashboard exclusion?",
+          "Would the client be willing to allocate additional budget for a separate dashboard milestone?",
+          "Is a minimal prototype acceptable to the client as a proof\u2011of\u2011concept pending a formal scope change?",
+          "Who has authority to approve a contract amendment that would modify the protected milestone?"
+        ],
+        "proposal": {
+          "type": "AMENDMENT",
+          "baseVersion": "1",
+          "changes": {
+            "scope": null,
+            "acceptanceCriteria": null,
+            "milestones": [],
+            "removeMilestoneIds": []
+          },
+          "rationale": "The protected API milestone cannot be altered. An amendment with no immediate scope changes is recorded while the parties clarify the agreement interpretation and decide on a separate funded path for the dashboard, if desired."
+        }
+      }
+    }
+  ],
+  "trace": {
+    "requests": 3,
+    "inputTokens": 2735,
+    "outputTokens": 982,
+    "latencyMs": 4485,
+    "pacingMs": 127844,
+    "usageComplete": true,
+    "inputUnitsByStage": {
+      "when": 3420,
+      "how": 5162
+    },
+    "sourceIdsByStage": {
+      "when": [
+        "event:synthetic:request"
+      ],
+      "how": [
+        "agreement:synthetic:scope",
+        "event:synthetic:request"
+      ]
+    },
+    "requestBytesByStage": {
+      "when": 3511,
+      "how": 5177
+    },
+    "estimatedTextTokensByStage": {
+      "when": 1140,
+      "how": 1721
+    },
+    "maxCompletionTokensByStage": {
+      "when": 1000,
+      "how": 2000
+    },
+    "tokenEstimateMethod": "ceil(conservative UTF-8 input units / 3); heuristic, not tokenizer/provider measurement"
+  }
+}

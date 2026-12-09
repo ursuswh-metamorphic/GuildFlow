@@ -622,6 +622,11 @@ def test_provider_citation_handles_resolve_exactly_and_reject_forgery(reference,
         payload = json.loads(request.content)
         schema = payload["response_format"]["json_schema"]["schema"]
         assert schema["$defs"]["Citation"]["properties"]["citationId"]["enum"] == ["C1S1"]
+        relation_ids = schema["$defs"]["Relation"]["properties"]["target"]["enum"]
+        assert "signed" in relation_ids and "R1" in relation_ids and "C1S1" not in relation_ids
+        assert schema["$defs"]["ScopeFinding"]["properties"]["affectedSourceIds"]["items"][
+            "enum"
+        ] == ["signed"]
         return httpx.Response(
             200,
             json={
@@ -734,6 +739,105 @@ def test_independent_grounding_excludes_prior_scope_judgement_and_uncited_baseli
     assert "scope" not in payload["candidates"] and "relations" not in payload["candidates"]
     assert payload["candidates"]["requirements"][0]["statement"] == "Add a dashboard."
     assert len(context["sources"]) == 2
+
+
+def test_how_wire_excludes_financial_schema_and_measures_exact_request_bytes():
+    captured = []
+
+    def respond(request):
+        captured.append(request)
+        body = json.loads(request.content)
+        schema = body["response_format"]["json_schema"]["schema"]
+        assert "Milestone" not in schema["$defs"]
+        changes = schema["$defs"]["ProposalChanges"]["properties"]
+        assert changes["milestones"]["maxItems"] == 0
+        assert changes["removeMilestoneIds"]["maxItems"] == 0
+        assert changes["scope"] == {"type": "null"}
+        return httpx.Response(
+            200,
+            json={
+                "choices": [
+                    {
+                        "finish_reason": "stop",
+                        "message": {
+                            "content": json.dumps(
+                                {
+                                    "message": "Review separately.",
+                                    "options": [],
+                                    "questions": [],
+                                    "proposal": None,
+                                }
+                            )
+                        },
+                    }
+                ]
+            },
+        )
+
+    settings = Settings(ai_enabled=True, ai_endpoint="https://model.invalid/v1", ai_model="test")
+    provider = StructuredProvider(settings, httpx.MockTransport(respond))
+    provider.complete(
+        "how", {"context": {"sources": [], "protectedMilestoneIds": ["funded"]}}, HowOutput
+    )
+    assert provider.trace["requestBytesByStage"]["how"] == len(captured[0].content)
+    assert provider.trace["estimatedTextTokensByStage"]["how"] > 0
+    assert captured[0].headers["content-type"] == "application/json"
+
+
+def test_mediation_wire_keeps_impacts_but_not_repeated_path_graph():
+    from app.intelligence.service import mediation_analysis, mediation_context
+
+    context = {
+        "sources": [{"id": "signed", "kind": "AGREEMENT"}],
+        "edges": [{"source": "signed", "target": "signed"}],
+        "protectedMilestoneIds": ["funded"],
+    }
+    result = {
+        "analysis": {"requirements": [], "scope": {"agreementCitations": []}},
+        "grounding": {"assessments": []},
+        "impacts": [{"sourceId": "signed", "level": "DIRECT", "path": context["edges"]}],
+        "estimates": {"cost": None},
+        "evidenceAlignment": "UNKNOWN",
+    }
+    assert mediation_context(context, result)["edges"] == []
+    assert mediation_analysis(result)["impacts"] == [{"sourceId": "signed", "level": "DIRECT"}]
+    assert result["impacts"][0]["path"] and context["edges"]
+
+
+def test_timing_projection_keeps_dialogue_and_constraints_for_composition():
+    from app.intelligence.service import timing_input
+    from scripts.evaluate_intelligence import synthetic_context
+
+    context = synthetic_context(
+        {"id": "productive", "discussion": ["We will estimate then review."]}
+    )
+    payload = timing_input(context)
+    assert [s["id"] for s in payload["context"]["sources"]] == ["event:synthetic:request"]
+    assert payload["context"]["signedBaselineReferences"] == ["agreement:synthetic:scope"]
+    assert len(context["sources"]) == 2 and context["protectedMilestoneIds"]
+
+
+def test_private_provider_error_is_bounded_redacted_and_absent_from_public_trace():
+    secret = "configured-test-provider-secret"
+    settings = Settings(
+        ai_enabled=True, ai_endpoint="https://model.invalid/v1", ai_model="test", ai_api_key=secret
+    )
+    transport = httpx.MockTransport(
+        lambda request: httpx.Response(400, text=secret + " gsk_syntheticmarker " + "x" * 12000)
+    )
+    for capture in [False, True]:
+        provider = StructuredProvider(settings, transport, capture_outputs=capture)
+        with pytest.raises(ProviderUnavailable, match="^PROVIDER_HTTP_ERROR$"):
+            provider.complete("when", {"context": {"sources": []}}, WhenOutput)
+        assert provider.trace["requests"] == 1 and provider.trace["usageComplete"] is False
+        assert secret not in json.dumps(provider.trace)
+        assert "untrustedProviderError" not in json.dumps(provider.trace)
+        if capture:
+            message = provider.private_errors[0]["untrustedProviderError"]
+            assert len(message) <= 3000 and "[REDACTED]" in message
+            assert secret not in message and "gsk_syntheticmarker" not in message
+        else:
+            assert provider.private_errors == []
 
 
 def test_snapshot_immutability_budget_and_cooldown(api):

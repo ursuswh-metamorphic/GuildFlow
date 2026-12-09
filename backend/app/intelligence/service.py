@@ -50,10 +50,46 @@ def mediation_context(context: dict, result: dict) -> dict:
     return {
         **context,
         "sources": sources,
-        "edges": [e for e in context["edges"] if e["source"] in kept and e["target"] in kept],
+        "edges": [],
+        "graphProjection": (
+            "Full graph and path witnesses retained in analysis; "
+            "timing/composition receive impact IDs/levels"
+        ),
         "projection": "MEDIATION; full evidence metadata was used during extraction/grounding",
         "omittedUncitedEvidenceIds": [s["id"] for s in context["sources"] if s["id"] not in kept],
     }
+
+
+def mediation_analysis(result: dict) -> dict:
+    return {
+        "analysis": result["analysis"],
+        "grounding": result["grounding"],
+        "impacts": [{"sourceId": p["sourceId"], "level": p["level"]} for p in result["impacts"]],
+        "estimates": result["estimates"],
+        "acceptedObligations": [],
+        "humanReviewRequired": True,
+        "evidenceAlignment": result["evidenceAlignment"],
+    }
+
+
+def timing_input(context: dict, result: dict | None = None) -> dict:
+    """Timing observes dialogue; composition separately receives signed constraints."""
+    focused = {
+        **context,
+        "sources": [s for s in context["sources"] if s["kind"] == "DISCUSSION"],
+        "edges": [],
+        "signedBaselineReferences": [s["id"] for s in context["sources"] if s["trust"] == "SIGNED"],
+        "projection": "CONVERSATION_TIMING_ONLY; silence never accepts changed terms",
+    }
+    payload = {"context": focused}
+    if result is not None:
+        states = {a["requirementId"]: a["status"] for a in result["grounding"]["assessments"]}
+        payload["groundedRequestSummary"] = [
+            {"id": r["id"], "statement": r["statement"], "grounding": states[r["id"]]}
+            for r in result["analysis"]["requirements"]
+        ]
+        payload["scopeLabelAdvisoryOnly"] = result["analysis"]["scope"]["label"]
+    return payload
 
 
 def run_analysis(context: dict, provider, authorize=None, cooldown=False) -> dict:
@@ -83,6 +119,7 @@ def run_analysis(context: dict, provider, authorize=None, cooldown=False) -> dic
         "evidenceAlignment": "NOT_ASSESSED_PRIVATE_BYTES_WITHHELD",
     }
     focused_context = mediation_context(context, result)
+    focused_analysis = mediation_analysis(result)
     when = (
         WhenOutput(
             decision="NO_INTERVENTION",
@@ -90,9 +127,9 @@ def run_analysis(context: dict, provider, authorize=None, cooldown=False) -> dic
             explanation="Mediation cooldown; humans can continue the discussion.",
         )
         if cooldown
-        else complete("when", {"context": focused_context, "analysis": result}, WhenOutput)
+        else complete("when", timing_input(context, result), WhenOutput)
     )
-    source_ids = {s["id"] for s in context["sources"]}
+    source_ids = {s["id"] for s in context["sources"] if s["kind"] == "DISCUSSION"}
     if not set(when.sourceIds) <= source_ids:
         raise PolicyViolation("UNKNOWN_MEDIATION_REFERENCE")
     if when.decision != "NO_INTERVENTION" and (not when.sourceIds or not supported):
@@ -109,7 +146,7 @@ def run_analysis(context: dict, provider, authorize=None, cooldown=False) -> dic
             "how",
             {
                 "context": focused_context,
-                "analysis": result,
+                "analysis": focused_analysis,
                 "decision": when.model_dump(),
             },
             HowOutput,

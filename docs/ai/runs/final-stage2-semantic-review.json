@@ -1,0 +1,13 @@
+{
+  "kind": "OPERATOR_SEMANTIC_REVIEW_OF_ACTUAL_MODEL_OUTPUT",
+  "source": "final-stage2-corrected.json",
+  "promptVersion": "guildflow-intelligence-10",
+  "productiveSilence": "PASSED",
+  "deadlockIntervention": "PASSED",
+  "structuralAndFinancialPolicyValidation": "PASSED",
+  "allNarrativeOptionsSemanticallyAcceptable": false,
+  "finding": "Option O4 invented a steering committee with a binding decision. No such authority exists. No option was approved or submitted. O4 must be rejected in human review.",
+  "remainingRisk": "Typed policy validation prevents financial execution but does not prove natural-language advice correct. No prompt-injection immunity or complete mediation-quality pass is claimed.",
+  "offlineCorrection": "Prompt 11 explicitly forbids invented authority and requires all fixed parties to sign new financial commitments. Regression verifies controls; the next authorized project run will provide the only remaining live observation. No synthetic rerun budget remains.",
+  "financialOrGovernanceActionsExecuted": 0
+}

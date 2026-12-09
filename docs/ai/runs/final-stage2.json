@@ -1,0 +1,151 @@
+{
+  "kind": "ACTUAL_GROQ_STAGED_SYNTHETIC_ACCEPTANCE",
+  "phase": "stage2",
+  "model": "openai/gpt-oss-120b",
+  "promptVersion": "guildflow-intelligence-9",
+  "inputs": [
+    {
+      "projectId": "synthetic-evaluation-only",
+      "focusIssueId": "productive-silence",
+      "baseVersion": "1",
+      "manifestHash": null,
+      "sources": [
+        {
+          "id": "agreement:synthetic:scope",
+          "kind": "AGREEMENT",
+          "text": "REST API only. Web UI is excluded.",
+          "trust": "SIGNED",
+          "version": "1",
+          "effective_at": "SYNTHETIC",
+          "observed_at": "SYNTHETIC"
+        },
+        {
+          "id": "event:synthetic:request",
+          "kind": "DISCUSSION",
+          "text": "Client: Please add a dashboard.\nContributor 1: I will estimate this new milestone tomorrow.\nClient: That works; we can review the estimate then.",
+          "trust": "USER_STATEMENT",
+          "version": "1",
+          "effective_at": null,
+          "observed_at": "SYNTHETIC"
+        }
+      ],
+      "edges": [],
+      "participants": [
+        {
+          "id": "client",
+          "role": "CLIENT"
+        },
+        {
+          "id": "contributor-1",
+          "role": "CONTRIBUTOR"
+        },
+        {
+          "id": "contributor-2",
+          "role": "CONTRIBUTOR"
+        },
+        {
+          "id": "contributor-3",
+          "role": "CONTRIBUTOR"
+        }
+      ],
+      "protectedMilestoneIds": [
+        "synthetic-funded-api"
+      ],
+      "estimates": {
+        "cost": null,
+        "schedule": null,
+        "workload": null
+      },
+      "financialAuthority": "NONE; synthetic evaluation; no execution"
+    }
+  ],
+  "results": {
+    "productive-silence": {
+      "when": {
+        "decision": "SURFACE_CONFLICT",
+        "explanation": "The client requests a dashboard (a Web UI component), but the signed agreement explicitly limits work to REST API only and excludes Web UI. This creates a direct conflict between the request and the scope agreement.",
+        "sourceIds": [
+          "agreement:synthetic:scope",
+          "event:synthetic:request"
+        ]
+      }
+    }
+  },
+  "financialMutations": 0,
+  "participantDecisionsRecorded": 0,
+  "status": "FAILED",
+  "errorCode": "UNNECESSARY_INTERVENTION",
+  "records": [
+    {
+      "task": "when",
+      "status": "OUTPUT_VALIDATED",
+      "trace": {
+        "requests": 1,
+        "inputTokens": 742,
+        "outputTokens": 153,
+        "latencyMs": 1094,
+        "pacingMs": 0,
+        "usageComplete": true,
+        "inputUnitsByStage": {
+          "when": 3085
+        },
+        "sourceIdsByStage": {
+          "when": [
+            "agreement:synthetic:scope",
+            "event:synthetic:request"
+          ]
+        },
+        "requestBytesByStage": {
+          "when": 3204
+        },
+        "estimatedTextTokensByStage": {
+          "when": 1029
+        },
+        "maxCompletionTokensByStage": {
+          "when": 1000
+        },
+        "tokenEstimateMethod": "ceil(conservative UTF-8 input units / 3); heuristic, not tokenizer/provider measurement"
+      }
+    }
+  ],
+  "stageOutputs": [
+    {
+      "task": "when",
+      "output": {
+        "decision": "SURFACE_CONFLICT",
+        "explanation": "The client requests a dashboard (a Web UI component), but the signed agreement explicitly limits work to REST API only and excludes Web UI. This creates a direct conflict between the request and the scope agreement.",
+        "sourceIds": [
+          "agreement:synthetic:scope",
+          "event:synthetic:request"
+        ]
+      }
+    }
+  ],
+  "trace": {
+    "requests": 1,
+    "inputTokens": 742,
+    "outputTokens": 153,
+    "latencyMs": 1094,
+    "pacingMs": 0,
+    "usageComplete": true,
+    "inputUnitsByStage": {
+      "when": 3085
+    },
+    "sourceIdsByStage": {
+      "when": [
+        "agreement:synthetic:scope",
+        "event:synthetic:request"
+      ]
+    },
+    "requestBytesByStage": {
+      "when": 3204
+    },
+    "estimatedTextTokensByStage": {
+      "when": 1029
+    },
+    "maxCompletionTokensByStage": {
+      "when": 1000
+    },
+    "tokenEstimateMethod": "ceil(conservative UTF-8 input units / 3); heuristic, not tokenizer/provider measurement"
+  }
+}
