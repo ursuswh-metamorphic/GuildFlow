@@ -2018,9 +2018,7 @@ export interface components {
              */
             id: string;
             /** Preferences */
-            preferences: {
-                [key: string]: unknown;
-            }[];
+            preferences: components["schemas"]["PreferenceView"][];
             /** Title */
             title: string;
         };
@@ -2258,6 +2256,28 @@ export interface components {
             note: string;
             /** Optionid */
             optionId: string;
+        };
+        /** PreferenceView */
+        PreferenceView: {
+            /**
+             * Analysisid
+             * Format: uuid
+             */
+            analysisId: string;
+            /**
+             * Decision
+             * @enum {string}
+             */
+            decision: "PREFER" | "APPROVE" | "DISAGREE" | "WITHDRAW";
+            /** Note */
+            note: string;
+            /** Optionid */
+            optionId: string;
+            /**
+             * Participantid
+             * Format: uuid
+             */
+            participantId: string;
         };
         /** ProjectCreate */
         ProjectCreate: {

@@ -1,0 +1,125 @@
+Project
+Choose a private project
+MetaMask P0 signing-only
+Aevum protected settlement 1cd15772413e
+Refresh
+Aevum protected settlement 1cd15772413e
+CLIENT · Chain 44005
+Chain index: SYNCING · confirmed through 4728591 · reorgs 0
+AGREEMENT INTELLIGENCE
+PROJECT DISCUSSION
+
+HUMAN DECISIONS / AI ASSISTANCE
+
+Requests, evidence and suggestions stay separate from signed commitments. Silence never counts as approval.
+
+OPEN A NEGOTIATION ISSUE
+Issue title
+Create issue
+Negotiation issue
+Choose an issue
+Phase 4 browser QA 1796808443975
+Phase 4 browser QA 1796808362677
+Phase 4 browser QA 1796808182427
+Phase 4 browser QA 1796807786811
+Phase 4 browser QA 1796807543244
+
+EVENT 4 · CLIENT · VERSION 1
+
+Synthetic QA request: add an offline CSV dashboard as new prospective work; keep all funded API terms fixed.
+
+12/9/2026, 4:27:23 PM
+ADD A REQUEST OR RESPONSE
+Your message
+Post to discussion
+Review the context shared with the model
+I authorize sharing this project text with the configured model for advisory analysis.
+Analyze scope and impacts
+
+Model provider unavailable. Discussion remains available; analysis requires owner configuration.
+
+AI AGREEMENT INTELLIGENCE
+
+AI-GENERATED ADVISORY · SUCCEEDED · BASE VERSION 1
+
+Model VISUAL_TEST_FIXTURE_NOT_AN_LLM · prompt fixture-only
+
+OUT OF SCOPE
+
+VISUAL TEST FIXTURE — API-only signed scope excludes a dashboard. This text is not actual model reasoning.
+
+API only.
+
+fixture:agreement:scope · characters 0–9
+CANDIDATE REQUIREMENTS
+R1 · FUNCTIONAL
+
+Add an offline CSV dashboard.
+
+GROUNDING: SUPPORTED · HUMAN REVIEW REQUIRED
+
+Source 1: fixture:request
+
+Uncertainty: Budget and schedule require human estimates.
+
+DEPENDENCIES & CONFLICTS
+
+No candidate relationships reported. This is not proof of completeness.
+
+IMPACT PATHS
+
+indirect: fixture:contributor-2
+
+fixture:agreement:scope → CONTAINS → fixture:task / fixture:task → ASSIGNED_TO → fixture:contributor-2
+
+Cost, schedule and workload estimates: unknown. No funded terms or contributor allocations were changed.
+
+Clarify: Who will estimate and review the new work?
+
+Evidence provenance is separate from semantic alignment, functional verification and client acceptance. Private snapshots were withheld from this analysis.
+
+Technical analysis record
+PROACTIVE MEDIATOR
+
+AI-GENERATED ADVISORY / OFFER OPTIONS
+
+VISUAL TEST FIXTURE — a grounded scope disagreement needs clarification.
+
+VISUAL TEST FIXTURE — consider keeping the signed scope or reviewing a separate prospective milestone.
+
+Which option should the parties discuss?
+
+KEEP CURRENT SCOPE
+
+Preserve all existing commitments.
+
+5 explicit decisions unresolved. Preferences and approvals here are advisory.
+
+YOUR RESPONSE TO KEEP CURRENT SCOPE
+Decision
+Prefer · not approval
+Explicit approval of this option
+Disagree
+Withdraw my decision
+Note
+Record my decision
+REVIEW NEW WORK
+
+Create a separately reviewed unfunded milestone; estimates remain unknown.
+
+5 explicit decisions unresolved. Preferences and approvals here are advisory.
+
+YOUR RESPONSE TO REVIEW NEW WORK
+Decision
+Prefer · not approval
+Explicit approval of this option
+Disagree
+Withdraw my decision
+Note
+Record my decision
+Review an agreement-change proposalReject draft
+VERIFIED SETTLEMENT REVIEW
+
+Read-only claim eligibility uses confirmed contract state. AI cannot sign, submit or release funds.
+
+Check confirmed claim eligibility

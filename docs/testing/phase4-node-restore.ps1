@@ -9,6 +9,8 @@ foreach ($name in @('apps','packages','scripts','contracts','tests')) {
     & robocopy (Join-Path 'G:\GuildFlow' $name) (Join-Path $stagePath $name) /E /XD node_modules .next out cache /NFL /NDL /NJH /NJS
     if ($LASTEXITCODE -ge 8) { throw "Staging $name failed" }
 }
+& robocopy G:\GuildFlow\docs\design (Join-Path $stagePath 'docs\design') /E /XD production phase4 /NFL /NDL /NJH /NJS
+if ($LASTEXITCODE -ge 8) { throw 'Design fixture staging failed' }
 Push-Location $stagePath
 try { if (-not $SkipInstall) { & npm.cmd ci --ignore-scripts; if ($LASTEXITCODE -ne 0) { throw 'Node restore failed' } } }
 finally { Pop-Location }

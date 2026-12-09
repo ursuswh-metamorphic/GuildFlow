@@ -7,7 +7,9 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    model_config = SettingsConfigDict(env_prefix="GUILDFLOW_", extra="ignore")
+    model_config = SettingsConfigDict(
+        env_prefix="GUILDFLOW_", extra="ignore", hide_input_in_errors=True
+    )
     database_url: str = "postgresql+psycopg://guildflow:local_only@127.0.0.1:15432/guildflow"
     rpc_url: str = "http://127.0.0.1:8545"
     chain_id: int = 31337
@@ -49,6 +51,13 @@ class Settings(BaseSettings):
     ai_max_output_tokens: int = 4000
     ai_max_input_tokens: int = 24000
     ai_daily_jobs_per_user: int = 4
+    ai_request_interval_seconds: int = 0
+    ai_reasoning_effort: Literal["low", "medium", "high"] | None = None
+
+    @field_validator("ai_reasoning_effort", mode="before")
+    @classmethod
+    def optional_reasoning_effort(cls, value):
+        return None if value == "" else value
 
     @model_validator(mode="after")
     def intelligence_configuration(self):
@@ -78,6 +87,7 @@ class Settings(BaseSettings):
             not 256 <= self.ai_max_output_tokens <= 8000
             or not 2000 <= self.ai_max_input_tokens <= 64000
             or not 1 <= self.ai_daily_jobs_per_user <= 20
+            or not 0 <= self.ai_request_interval_seconds <= 65
         ):
             raise ValueError("AI limits exceed the bounded MVP configuration")
         return self

@@ -1,0 +1,12 @@
+{
+  "kind": "ACTUAL_GITHUB_ACTIONS_METADATA",
+  "checkedAt": "2026-12-09T09:36:19.850Z",
+  "sha": "4d93dd65eba0c28b5b9642446aacb7c5636ea5eb",
+  "id": "48269959680",
+  "url": "https://github.com/ursuswh-metamorphic/GuildFlow/actions/runs/48269959680",
+  "status": "completed",
+  "conclusion": "success",
+  "verifiedJob": "verify",
+  "verifiedGates": ["Solidity and Node regressions", "PostgreSQL migration", "Python lint/format and full integration suite", "Generated artifacts", "Typecheck and build", "npm audit", "Playwright design suite"],
+  "scope": "Backend/research slice only; later UI/provider changes require their own checks"
+}

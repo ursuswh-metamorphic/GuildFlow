@@ -323,3 +323,57 @@ body[data-edition="assembly"] .dispatch > .paper {
     font-size: 13px;
   }
 }
+
+.intelligence-workspace {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.85fr) minmax(0, 1.4fr);
+  gap: 20px;
+  align-items: start;
+  overflow-wrap: anywhere;
+}
+.intelligence-workspace > .paper {
+  margin: 0;
+  min-width: 0;
+}
+.intelligence-analysis {
+  grid-column: 2;
+  grid-row: 1;
+}
+.intelligence-mediator {
+  grid-column: 2;
+  grid-row: 2;
+}
+.intelligence-settlement {
+  grid-column: 1;
+  grid-row: 2;
+}
+.intelligence-workspace blockquote {
+  border-left: 2px solid var(--accent);
+  margin: 16px 0;
+  padding-left: 14px;
+}
+.intelligence-workspace cite {
+  font-size: 12px;
+  color: var(--muted);
+  font-style: normal;
+}
+.discussion-records {
+  list-style: none;
+  padding: 0;
+}
+.discussion-records li {
+  border-top: 1px solid var(--border);
+  padding-block: 12px;
+}
+.discussion-records li p {
+  white-space: pre-wrap;
+}
+@media (max-width: 1000px) {
+  .intelligence-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .intelligence-workspace > .paper {
+    grid-column: auto;
+    grid-row: auto;
+  }
+}

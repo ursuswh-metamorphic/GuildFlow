@@ -307,6 +307,9 @@ def enqueue(
             AnalysisJob.project_id == project_id,
             AnalysisJob.issue_id == payload.issueId,
             AnalysisJob.context_hash == fingerprint,
+            AnalysisJob.model == settings.ai_model,
+            AnalysisJob.prompt_version == PROMPT_VERSION,
+            AnalysisJob.trace["providerId"].astext == digest({"endpoint": settings.ai_endpoint}),
             AnalysisJob.status.in_(["QUEUED", "RUNNING", "SUCCEEDED"]),
         )
         .order_by(AnalysisJob.created_at.desc())
@@ -327,6 +330,7 @@ def enqueue(
         graph={"nodes": context["sources"], "edges": context["edges"]},
         model=settings.ai_model,
         prompt_version=PROMPT_VERSION,
+        trace={"providerId": digest({"endpoint": settings.ai_endpoint})},
     )
     db.add(row)
     db.flush()

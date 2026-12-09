@@ -350,6 +350,34 @@ def test_oauth_state_session_replay_expiry_and_identity_immutability(api, gh_tea
         assert db.get(GithubIdentity, UUID(lead.user["id"])).account_id == 100
 
 
+def test_intelligence_reuses_proof_metadata_after_disconnect_without_private_bytes(api, gh_team):
+    people, project, task, connection, _ = gh_team
+    lead = people[0]
+    record = import_pr(lead, project, task, connection).json()
+    batch = lead.post(
+        f"/projects/{project['id']}/evidence/batches", {"recordIds": [record["id"]]}
+    ).json()
+    disconnected = lead.client.delete(
+        f"/api/v1/projects/{project['id']}/integrations/github/{connection['id']}",
+        headers={"Origin": ORIGIN, "X-CSRF-Token": lead.csrf},
+    )
+    assert disconnected.status_code == 200
+    response = lead.get(f"/projects/{project['id']}/intelligence/context")
+    assert response.status_code == 200, response.text
+    context = response.json()["context"]
+    evidence = next(s for s in context["sources"] if s["kind"] == "EVIDENCE")
+    metadata = json.loads(evidence["text"])
+    assert metadata["provenance"] == "SOURCE_VERIFIED"
+    assert metadata["inclusions"][0]["root"] == batch["root"]
+    assert metadata["inclusions"][0]["merkleProofVerified"] is True
+    assert metadata["inclusions"][0]["recordedAnchorStatus"] == "BUILT"
+    assert "Private snapshot withheld" in metadata["semanticContent"]
+    assert "snapshot_ciphertext" not in response.text and "private_key" not in response.text
+    assert any(
+        e["target"] == evidence["id"] and e["kind"] == "HAS_EVIDENCE" for e in context["edges"]
+    )
+
+
 def test_odd_batch_proofs_privacy_immutability_and_inert_export(api, gh_team):
     people, project, task, connection, transport = gh_team
     lead = people[0]

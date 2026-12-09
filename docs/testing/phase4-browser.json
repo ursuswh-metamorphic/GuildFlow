@@ -1,0 +1,66 @@
+{
+  "kind": "REAL_SERVICES_WITH_SEPARATE_RENDER_FIXTURES",
+  "origin": "http://localhost:3001",
+  "realModel": false,
+  "walletRequests": 0,
+  "broadcasts": 0,
+  "screens": [
+    {
+      "name": "real-discussion-unavailable",
+      "width": 1440,
+      "screenshot": "docs/design/phase4/real-discussion-unavailable-1440.png",
+      "overflow": false,
+      "axeViolations": 0
+    },
+    {
+      "name": "real-discussion-unavailable",
+      "width": 768,
+      "screenshot": "docs/design/phase4/real-discussion-unavailable-768.png",
+      "overflow": false,
+      "axeViolations": 0
+    },
+    {
+      "name": "real-discussion-unavailable",
+      "width": 390,
+      "screenshot": "docs/design/phase4/real-discussion-unavailable-390.png",
+      "overflow": false,
+      "axeViolations": 0
+    },
+    {
+      "name": "fixture-intelligence-review",
+      "width": 1440,
+      "screenshot": "docs/design/phase4/fixture-intelligence-review-1440.png",
+      "overflow": false,
+      "axeViolations": 0
+    },
+    {
+      "name": "fixture-intelligence-review",
+      "width": 768,
+      "screenshot": "docs/design/phase4/fixture-intelligence-review-768.png",
+      "overflow": false,
+      "axeViolations": 0
+    },
+    {
+      "name": "fixture-intelligence-review",
+      "width": 390,
+      "screenshot": "docs/design/phase4/fixture-intelligence-review-390.png",
+      "overflow": false,
+      "axeViolations": 0
+    }
+  ],
+  "pageErrors": [],
+  "realServices": {
+    "smtp": true,
+    "session": true,
+    "projectACL": true,
+    "clientDiscussion": true,
+    "providerUnavailable": true,
+    "sourcePreview": true,
+    "sequence": 7
+  },
+  "renderFixtures": {
+    "onlyBrowserInterception": true,
+    "realProviderCalls": 0,
+    "fixtureMutations": 0
+  }
+}

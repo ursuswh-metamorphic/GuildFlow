@@ -9,10 +9,10 @@ from app.auth.dependencies import Actor
 from app.auth.models import LoginSession, User
 from app.core.errors import APIError, conflict
 from app.intelligence.context import ProjectContextAssembler
-from app.intelligence.graph import candidate_graph, impact_paths
+from app.intelligence.graph import candidate_graph, digest, impact_paths
 from app.intelligence.models import AnalysisJob
 from app.intelligence.policy import AgentPolicyBoundary, PolicyViolation
-from app.intelligence.provider import ProviderUnavailable, StructuredProvider
+from app.intelligence.provider import PROMPT_VERSION, ProviderUnavailable, StructuredProvider
 from app.intelligence.schemas import AnalysisOutput, GroundingOutput, HowOutput, WhenOutput
 
 
@@ -117,7 +117,7 @@ def process_one(engine, settings, registry, provider_factory=None):
         )
         if job is None:
             return bool(expired)
-        job.status, job.lease_until = "RUNNING", now + timedelta(minutes=5)
+        job.status, job.lease_until = "RUNNING", now + timedelta(minutes=9)
         job_id, context = job.id, job.context
         recent = db.scalar(
             select(AnalysisJob)
@@ -138,7 +138,18 @@ def process_one(engine, settings, registry, provider_factory=None):
         def authorize():
             with Session(engine) as db, db.begin():
                 job = db.get(AnalysisJob, job_id)
+                if job.status != "RUNNING" or job.lease_until <= datetime.now(UTC):
+                    raise APIError(409, "ANALYSIS_LEASE_EXPIRED", "Analysis lease expired.")
+                if (
+                    job.model != settings.ai_model
+                    or job.prompt_version != PROMPT_VERSION
+                    or job.trace.get("providerId") != digest({"endpoint": settings.ai_endpoint})
+                ):
+                    raise ProviderUnavailable("PROVIDER_CONFIGURATION_CHANGED")
                 assert_current(db, job, registry, job_actor(db, job))
+
+        if isinstance(provider, StructuredProvider):
+            provider.before_request = authorize
 
         result = run_analysis(context, provider, authorize, cooldown)
     except PolicyViolation as exc:
@@ -158,7 +169,7 @@ def process_one(engine, settings, registry, provider_factory=None):
                 assert_current(db, job, registry, job_actor(db, job))
             except Exception:
                 error = "CONTEXT_CHANGED_DURING_ANALYSIS"
-        job.trace = provider.trace
+        job.trace = {**job.trace, **provider.trace}
         job.status = (
             "SUCCEEDED"
             if error is None

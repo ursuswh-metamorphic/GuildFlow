@@ -6,7 +6,8 @@ from sqlalchemy import select
 
 from app.agreements.models import AgreementCandidate
 from app.core.errors import APIError, conflict
-from app.evidence.models import Evidence
+from app.evidence.models import Evidence, EvidenceBatch, EvidenceProof
+from app.evidence.service import verify_record
 from app.intelligence.graph import Edge, Source, digest, source_dict
 from app.intelligence.models import DiscussionEvent
 from app.projects.access import project_access
@@ -124,6 +125,38 @@ class ProjectContextAssembler:
         for evidence in bounded(
             select(Evidence).where(Evidence.project_id == project.id).order_by(Evidence.id)
         ):
+            inclusions = []
+            proofs = db.execute(
+                select(EvidenceProof, EvidenceBatch)
+                .join(EvidenceBatch)
+                .where(
+                    EvidenceProof.evidence_id == evidence.id,
+                    EvidenceBatch.project_id == project.id,
+                )
+                .order_by(EvidenceBatch.id)
+                .limit(21)
+            ).all()
+            if len(proofs) > 20:
+                raise APIError(422, "AI_CONTEXT_LIMIT", "Too many evidence inclusion snapshots.")
+            for proof, batch in proofs:
+                try:
+                    verified = (
+                        batch.milestone_id == evidence.milestone_id
+                        and batch.contributor_wallet == evidence.contributor_wallet
+                        and verify_record(evidence, proof, batch.root)
+                    )
+                except Exception:
+                    verified = False
+                inclusions.append(
+                    {
+                        "batchId": str(batch.id),
+                        "root": batch.root,
+                        "merkleProofVerified": verified,
+                        "recordedAnchorStatus": batch.status,
+                        "recordedAnchorTx": batch.confirmed_tx,
+                        "canonicalAnchorRecheck": "Use the existing evidence proof API",
+                    }
+                )
             eid = add(
                 f"evidence:{evidence.id}",
                 "EVIDENCE",
@@ -134,6 +167,7 @@ class ProjectContextAssembler:
                         "recordHash": evidence.record_hash,
                         "contentHash": evidence.content_hash,
                         "provenance": evidence.verification_level,
+                        "inclusions": inclusions,
                         "semanticContent": "Private snapshot withheld; semantic alignment unknown",
                         "humanAcceptance": "Not implied by provenance or anchoring",
                     },

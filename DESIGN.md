@@ -27,4 +27,6 @@ Owner selected Concept C (assembly) on 29 November 2026. G-DESIGN is closed afte
 
 Use actual authenticated API records. Preserve unknown, loading, empty and failed reads. Restrict product navigation to the user's project role. Cookie sessions use HttpOnly storage and synchronizer CSRF. Keep full integer token precision. Show the chain, fixed recipients, signed timers and irreversible consequence before requesting the user's wallet.
 
-Review the complete manifest and recompute its commitments before EIP-712 signing. Task coordination, evidence provenance, inclusion, financial acceptance and confirmed settlement are distinct facts. Receipt submission stays pending until canonical backend verification. Read failures disable financial decisions. The owner approves public-chain broadcasts separately. P1 Copilot stays deferred.
+Review the complete manifest and recompute its commitments before EIP-712 signing. Task coordination, evidence provenance, inclusion, financial acceptance and confirmed settlement are distinct facts. Receipt submission stays pending until canonical backend verification. Read failures disable financial decisions. The owner approves public-chain broadcasts separately.
+
+Phase 4 owner authorization (9 December 2026) adds advisory agreement intelligence and mediation inside this visual system. Label generated content and uncertainty, show exact sources, preserve productive silence, and require explicit human proposal review. Intelligence has no signing, voting or settlement authority. Advanced autonomous execution remains deferred.

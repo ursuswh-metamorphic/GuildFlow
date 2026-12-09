@@ -1,7 +1,8 @@
 {
   "schemaVersion": "guildflow-ai-eval-1",
-  "labelStatus": "AGENT_DRAFT_REQUIRES_HUMAN_REVIEW",
-  "humanReviewer": null,
+  "labelStatus": "HUMAN_REVIEWED",
+  "humanReviewer": "Owner approval in chat, 2026-12-09: ok to the proposed 18-case labels",
+  "reviewMethod": "Single-owner approval of agent-drafted labels; no independent annotation or inter-rater validation claimed",
   "financialBroadcastsAllowed": false,
   "scenario": "Synthetic cafe API: one client, three contributors and one resolver. Signed scope: API only; web UI excluded. Funded milestone API must remain fixed.",
   "cases": [

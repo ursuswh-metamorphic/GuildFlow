@@ -1,0 +1,17 @@
+# Optional isolated browser origin when another owner project occupies localhost:3000.
+# Existing images, database and immutable Aevum configuration; no new paid service.
+services:
+  api-ai-qa:
+    extends: {file: compose.yaml, service: api}
+    image: guildflow-foundation-api:latest
+    environment:
+      GUILDFLOW_ALLOWED_ORIGIN: http://localhost:3001
+    ports: !override ["127.0.0.1:8001:8000"]
+    profiles: ["ai-qa"]
+  web-ai-qa:
+    extends: {file: compose.yaml, service: web}
+    image: guildflow-foundation-web:latest
+    environment:
+      GUILDFLOW_API_ORIGIN: http://api-ai-qa:8000
+    ports: !override ["127.0.0.1:3001:3000"]
+    profiles: ["ai-qa"]

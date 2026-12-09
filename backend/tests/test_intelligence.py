@@ -277,6 +277,7 @@ def test_stale_and_revoked_jobs_do_not_call_provider(api):
     provider = FixtureProvider()
     process_one(api.state.engine, api.state.settings, api.state.registry, lambda: provider)
     assert provider.trace["requests"] == 0
+
     assert lead.get(base).json()["analyses"][0]["status"] == "STALE"
     job = enqueue(api, lead, project, issue, sequence=2).json()
     with Session(api.state.engine) as db, db.begin():
@@ -289,6 +290,18 @@ def test_stale_and_revoked_jobs_do_not_call_provider(api):
         )
     process_one(api.state.engine, api.state.settings, api.state.registry, lambda: provider)
     assert provider.trace["requests"] == 0
+
+
+def test_provider_change_does_not_disclose_old_queued_context(api):
+    people, _, project = setup_team(api)
+    lead = people[0]
+    base, issue, _ = issue_and_event(lead, project)
+    enqueue(api, lead, project, issue)
+    api.state.settings.ai_model = "different-owner-model"
+    provider = FixtureProvider()
+    process_one(api.state.engine, api.state.settings, api.state.registry, lambda: provider)
+    job = lead.get(base).json()["analyses"][0]
+    assert provider.trace["requests"] == 0 and job["errorCode"] == "PROVIDER_CONFIGURATION_CHANGED"
 
 
 @pytest.mark.parametrize("attack", ["foreign_source", "quote", "scope_statement", "tool_field"])
@@ -452,6 +465,121 @@ def test_grounding_requires_exact_once_coverage():
                 ]
             ),
         )
+
+
+def test_provider_blocks_known_credentials_in_context_and_provider_echo():
+    secret = "SYNTHETIC_CREDENTIAL_FOR_BOUNDARY_TEST"
+    settings = Settings(
+        ai_enabled=True, ai_endpoint="https://model.invalid/v1", ai_model="test", ai_api_key=secret
+    )
+    called = []
+
+    def respond(_):
+        called.append(True)
+        return httpx.Response(
+            200,
+            json={
+                "choices": [
+                    {
+                        "finish_reason": "stop",
+                        "message": {
+                            "content": json.dumps(
+                                {
+                                    "assessments": [
+                                        {
+                                            "requirementId": "R1",
+                                            "status": "SUPPORTED",
+                                            "explanation": secret,
+                                        }
+                                    ]
+                                }
+                            )
+                        },
+                    }
+                ]
+            },
+        )
+
+    provider = StructuredProvider(settings, httpx.MockTransport(respond), capture_outputs=True)
+    with pytest.raises(ProviderUnavailable, match="CREDENTIAL_IN_CONTEXT"):
+        provider.complete("ground", {"message": secret}, GroundingOutput)
+    assert not called
+    with pytest.raises(ProviderUnavailable, match="CREDENTIAL_ECHO_BLOCKED"):
+        provider.complete("ground", {}, GroundingOutput)
+    assert provider.captured_outputs == [] and provider.trace["requests"] == 1
+    with pytest.raises(ValidationError) as invalid:
+        Settings(ai_enabled=True, ai_api_key=secret, ai_endpoint="file:///invalid", ai_model="test")
+    assert secret not in str(invalid.value)
+
+
+def test_evaluation_baselines_are_separate_and_spend_requires_explicit_flag(monkeypatch, tmp_path):
+    import sys
+
+    from scripts.evaluate_intelligence import baseline, main, synthetic_context
+
+    context = synthetic_context({"id": "synthetic", "request": "Add a CSV dashboard."})
+    counts = []
+    for mode in ["B0", "B1", "B2"]:
+        provider = FixtureProvider(no_intervention=True)
+        result = baseline(mode, context, provider)
+        assert result["analysis"]["requirements"]
+        counts.append(provider.trace["requests"])
+    assert counts == [1, 2, 3]
+    output = tmp_path / "must-not-exist.json"
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        ["evaluate_intelligence", "--config", "missing-private.env", "--output", str(output)],
+    )
+    with pytest.raises(SystemExit) as stopped:
+        main()
+    assert stopped.value.code == 2 and not output.exists()
+
+
+def test_provider_preindexed_unicode_spans_pacing_and_usage_on_invalid_output(monkeypatch):
+    from app.intelligence.provider import indexed_context
+
+    source = "Đây là yêu cầu 🦊" * 90
+    indexed = indexed_context({"context": {"sources": [{"id": "event:known", "text": source}]}})
+    spans = indexed["context"]["sources"][0]["spans"]
+    assert "".join(s["quote"] for s in spans) == source
+    assert all(source[s["start"] : s["end"]] == s["quote"] for s in spans)
+    calls, clock = [], [100.0]
+    monkeypatch.setattr("app.intelligence.provider.time.monotonic", lambda: clock[0])
+
+    def sleep(seconds):
+        calls.append("pace")
+        clock[0] += seconds
+
+    monkeypatch.setattr("app.intelligence.provider.time.sleep", sleep)
+    monkeypatch.setattr(StructuredProvider, "_last_request", 100.0)
+    settings = Settings(
+        ai_enabled=True,
+        ai_endpoint="https://model.invalid/v1",
+        ai_model="test",
+        ai_request_interval_seconds=65,
+        ai_reasoning_effort="low",
+    )
+
+    def respond(request):
+        calls.append("http")
+        assert json.loads(request.content)["reasoning_effort"] == "low"
+        return httpx.Response(
+            200,
+            json={
+                "choices": [
+                    {"finish_reason": "stop", "message": {"content": '{"unexpected":true}'}}
+                ],
+                "usage": {"prompt_tokens": 12, "completion_tokens": 8},
+            },
+        )
+
+    provider = StructuredProvider(settings, httpx.MockTransport(respond))
+    provider.before_request = lambda: calls.append("authorize")
+    with pytest.raises(ProviderUnavailable):
+        provider.complete("ground", {}, GroundingOutput)
+    assert calls == ["pace", "authorize", "http"]
+    assert provider.trace["usageComplete"] and provider.trace["inputTokens"] == 12
 
 
 def test_snapshot_immutability_budget_and_cooldown(api):

@@ -1,0 +1,632 @@
+"use client";
+import { useCallback, useEffect, useState } from "react";
+import { api, units, type Schema } from "../lib/api";
+import { Detail, Feedback, Field, Form, Json, Panel, text } from "./ui";
+import { ScopeWizard } from "./scope-wizard";
+
+type S<
+  K extends keyof import("../../../packages/shared/api").components["schemas"],
+> = Schema<K>;
+
+export function IntelligenceWorkspace({
+  project,
+  userId,
+  agreements,
+  drafts,
+  tasks,
+  settlement,
+  onProposalSubmitted,
+}: {
+  project: S<"ProjectView">;
+  userId: string;
+  agreements: S<"AgreementView">[];
+  drafts: S<"MilestoneView">[];
+  tasks: S<"TaskView">[];
+  settlement?: S<"SettlementView">;
+  onProposalSubmitted: () => void;
+}) {
+  const [data, setData] = useState<S<"IntelligenceView"> | null>(null);
+  const [issueId, setIssueId] = useState("");
+  const [error, setError] = useState<unknown>();
+  const [context, setContext] = useState<unknown>();
+  const [notice, setNotice] = useState("");
+  const [reviewId, setReviewId] = useState("");
+  const [sharing, setSharing] = useState(false);
+  const [autoAnalyze, setAutoAnalyze] = useState(false);
+  const [message, setMessage] = useState("");
+  const [claims, setClaims] = useState<S<"ClaimRecommendations">>();
+  const base = `/projects/${project.id}/intelligence`;
+  const refresh = useCallback(async () => {
+    try {
+      setData(await api<S<"IntelligenceView">>(base));
+      setError(undefined);
+    } catch (e) {
+      setError(e);
+    }
+  }, [base]);
+  useEffect(() => {
+    void refresh();
+  }, [refresh]);
+  const pending = data?.analyses.some((a) =>
+    ["QUEUED", "RUNNING"].includes(a.status),
+  );
+  useEffect(() => {
+    if (!pending) return;
+    const timer = setInterval(() => void refresh(), 5000);
+    return () => clearInterval(timer);
+  }, [pending, refresh]);
+  const selected = data?.issues.find((i) => i.id === issueId);
+  const job = data?.analyses.find((a) => a.issueId === issueId);
+  const result = job?.result;
+  const active = agreements.find(
+    (a) => a.status === "ACTIVE" && a.version === project.activeVersion,
+  );
+  const stale =
+    job &&
+    (job.baseVersion !== project.activeVersion ||
+      job.sequence !== data?.nextSequence);
+  const canPropose = project.parties.some(
+    (p) => p.userId === userId && p.role !== "RESOLVER",
+  );
+  const financialStateReady =
+    project.activeVersion === "0" || (!!active && !!settlement);
+  function personLabel(id: string) {
+    const party = project.parties.find((p) => p.userId === id);
+    if (!party) return "Project participant " + id.slice(0, 8);
+    if (id === project.leadUserId) return "Team lead";
+    return (
+      party.role.toLowerCase() +
+      " · " +
+      party.walletAddress.slice(0, 8) +
+      "…" +
+      party.walletAddress.slice(-4)
+    );
+  }
+  function sourceLabel(id: string) {
+    if (id.startsWith("agreement:"))
+      return id.endsWith(":criteria")
+        ? "Signed acceptance criteria"
+        : "Signed project scope";
+    if (id.startsWith("party:")) return personLabel(id.slice(6));
+    if (id.startsWith("task:"))
+      return (
+        tasks.find((t) => t.id === id.slice(5))?.title ||
+        "Project task " + id.slice(5, 13)
+      );
+    if (id.startsWith("milestone:"))
+      return (
+        active?.manifest.milestones.find((m) => m.milestoneId === id.slice(10))
+          ?.title || "Signed milestone"
+      );
+    if (id.startsWith("event:"))
+      return (
+        "Discussion event " +
+        (data?.events.find((e) => e.id === id.slice(6))?.sequence ||
+          id.slice(6, 14))
+      );
+    return id;
+  }
+  async function action(task: () => Promise<unknown>) {
+    setError(undefined);
+    setNotice("");
+    try {
+      await task();
+      await refresh();
+    } catch (e) {
+      setError(e);
+    }
+  }
+  async function requestAnalysis(expectedSequence: number) {
+    return api<S<"AnalysisView">>(
+      base + "/analyses",
+      "POST",
+      {
+        issueId,
+        expectedSequence,
+        baseVersion: project.activeVersion,
+        shareAuthorizedText: true,
+      },
+      crypto.randomUUID(),
+    );
+  }
+  if (!data)
+    return (
+      <Panel title="Agreement intelligence">
+        <Feedback error={error} />
+        <p role="status">Reading authorized project records…</p>
+        <button onClick={() => void refresh()}>Retry read</button>
+      </Panel>
+    );
+  return (
+    <div className="intelligence-workspace">
+      <Panel title="Project discussion" className="intelligence-discussion">
+        <p className="kicker">Human decisions / AI assistance</p>
+        <p>
+          Requests, evidence and suggestions stay separate from signed
+          commitments. Silence never counts as approval.
+        </p>
+        <Form
+          title="Open a negotiation issue"
+          submit="Create issue"
+          onSubmit={async (d) => {
+            const issue = await api<S<"IssueView">>(base + "/issues", "POST", {
+              title: text(d, "title"),
+            });
+            setIssueId(issue.id);
+            setContext(undefined);
+            setSharing(false);
+            setAutoAnalyze(false);
+            await refresh();
+          }}
+        >
+          <Field label="Issue title" name="title" />
+        </Form>
+        <label className="field">
+          Negotiation issue
+          <select
+            value={issueId}
+            onChange={(e) => {
+              setIssueId(e.target.value);
+              setReviewId("");
+              setContext(undefined);
+              setSharing(false);
+              setAutoAnalyze(false);
+              setMessage("");
+            }}
+          >
+            <option value="">Choose an issue</option>
+            {data.issues.map((i) => (
+              <option key={i.id} value={i.id}>
+                {i.title}
+              </option>
+            ))}
+          </select>
+        </label>
+        {selected && (
+          <>
+            <ol
+              className="discussion-records"
+              aria-label="Authenticated project discussion"
+            >
+              {data.events
+                .filter((e) => e.issueId === issueId)
+                .map((e) => (
+                  <li key={e.id}>
+                    <p className="kicker">
+                      Event {e.sequence} ·{" "}
+                      {project.parties.find((p) => p.userId === e.participantId)
+                        ?.role || "Project lead"}{" "}
+                      · version {e.baseVersion}
+                    </p>
+                    <p>{e.message}</p>
+                    <small>{new Date(e.observedAt).toLocaleString()}</small>
+                  </li>
+                ))}
+            </ol>
+            <Form
+              title="Add a request or response"
+              submit="Post to discussion"
+              onSubmit={async (d) => {
+                const posted = await api<S<"DiscussionView">>(
+                  base + "/discussion",
+                  "POST",
+                  {
+                    expectedSequence: data.nextSequence,
+                    baseVersion: project.activeVersion,
+                    issueId,
+                    message,
+                  },
+                );
+                setMessage("");
+                if (
+                  autoAnalyze &&
+                  sharing &&
+                  data.providerConfigured &&
+                  !pending
+                ) {
+                  await action(async () => {
+                    await requestAnalysis(posted.sequence);
+                  });
+                }
+                await refresh();
+              }}
+            >
+              <label className="field">
+                Your message
+                <textarea
+                  name="message"
+                  required
+                  maxLength={8000}
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                />
+              </label>
+            </Form>
+            <Detail title="Review the context shared with the model">
+              <p>
+                Only authorized agreement prose, task metadata, discussion,
+                governance and evidence metadata are included. Private evidence
+                bytes, credentials and signatures are withheld. The configured
+                provider receives this text only after your explicit request.
+              </p>
+              <button
+                onClick={() =>
+                  void action(async () =>
+                    setContext(await api(base + "/context?issueId=" + issueId)),
+                  )
+                }
+              >
+                Load exact context
+              </button>
+              {context !== undefined && <Json value={context} />}
+            </Detail>
+            <label className="choice-row">
+              <input
+                type="checkbox"
+                checked={sharing}
+                onChange={(e) => setSharing(e.target.checked)}
+              />
+              I authorize sharing this project text with the configured model
+              for advisory analysis.
+            </label>
+            <label className="choice-row">
+              <input
+                type="checkbox"
+                checked={autoAnalyze}
+                disabled={!sharing || !data.providerConfigured}
+                onChange={(e) => setAutoAnalyze(e.target.checked)}
+              />
+              Request bounded analysis after my new messages. The mediator
+              chooses whether to intervene; owner-configured request limits
+              apply.
+            </label>
+            <button
+              className="primary"
+              disabled={
+                !data.providerConfigured ||
+                !sharing ||
+                !!pending ||
+                data.nextSequence === 0
+              }
+              onClick={() =>
+                void action(async () => {
+                  const next = await requestAnalysis(data.nextSequence);
+                  setNotice(
+                    `Analysis ${next.status.toLowerCase()}. No proposal, vote or transaction was submitted.`,
+                  );
+                })
+              }
+            >
+              {pending ? "Analysis in progress…" : "Analyze scope and impacts"}
+            </button>
+          </>
+        )}
+        {!data.providerConfigured && (
+          <p role="status">
+            Model provider unavailable. Discussion remains available; analysis
+            requires owner configuration.
+          </p>
+        )}
+      </Panel>
+      {job && (
+        <Panel
+          title="AI agreement intelligence"
+          className="intelligence-analysis"
+        >
+          <p className="kicker">
+            AI-generated advisory · {job.status} · base version{" "}
+            {job.baseVersion}
+          </p>
+          <p>
+            Model {job.model || "unconfigured"} · prompt {job.promptVersion}
+          </p>
+          {stale && (
+            <p role="alert" className="error">
+              Project context changed. Refresh and request a new analysis before
+              acting.
+            </p>
+          )}
+          {job.errorCode && (
+            <p role="alert">
+              Analysis could not be verified: {job.errorCode}. No findings were
+              accepted.
+            </p>
+          )}
+          {result && (
+            <>
+              <h3>{result.analysis.scope.label.replaceAll("_", " ")}</h3>
+              <p>{result.analysis.scope.explanation}</p>
+              {result.analysis.scope.agreementCitations.map((c, i) => (
+                <blockquote key={i}>
+                  <p>{c.quote}</p>
+                  <cite>
+                    {sourceLabel(c.sourceId)} · characters {c.start}–{c.end}
+                  </cite>
+                </blockquote>
+              ))}
+              <h3>Candidate requirements</h3>
+              {result.analysis.requirements.map((r) => (
+                <section className="review-term" key={r.id}>
+                  <strong>
+                    {r.id} · {r.classification.replaceAll("_", " ")}
+                  </strong>
+                  <p>{r.statement}</p>
+                  <p className="kicker">
+                    Grounding:{" "}
+                    {result.grounding.assessments.find(
+                      (g) => g.requirementId === r.id,
+                    )?.status || "Insufficient"}{" "}
+                    · Human review required
+                  </p>
+                  {r.citations.map((c, i) => (
+                    <Detail
+                      title={`Source ${i + 1}: ${sourceLabel(c.sourceId)}`}
+                      key={i}
+                    >
+                      <blockquote>{c.quote}</blockquote>
+                      <code>{c.sourceId}</code>
+                      <p>
+                        Exact characters {c.start}–{c.end}; agreement version{" "}
+                        {job.baseVersion}.
+                      </p>
+                    </Detail>
+                  ))}
+                  {r.uncertainties.map((q) => (
+                    <p key={q}>Uncertainty: {q}</p>
+                  ))}
+                </section>
+              ))}
+              <h3>Dependencies & conflicts</h3>
+              {result.analysis.relations.length ? (
+                result.analysis.relations.map((r, i) => (
+                  <p key={i}>
+                    {sourceLabel(r.source)} → {sourceLabel(r.target)} · {r.kind}
+                    : {r.explanation} <small>AI candidate relationship</small>
+                  </p>
+                ))
+              ) : (
+                <p>
+                  No candidate relationships reported. This is not proof of
+                  completeness.
+                </p>
+              )}
+              <h3>Impact paths</h3>
+              {result.impacts.map((i) => (
+                <p key={i.sourceId}>
+                  <strong>{i.level.toLowerCase()}: </strong>
+                  {sourceLabel(i.sourceId)}
+                  <br />
+                  <small>
+                    {i.path
+                      .map(
+                        (e) =>
+                          `${sourceLabel(e.source)} → ${e.kind.replaceAll("_", " ").toLowerCase()} → ${sourceLabel(e.target)} (${e.provenance === "MODEL_CANDIDATE" ? "AI candidate link" : "stored project link"})`,
+                      )
+                      .join(" / ")}
+                  </small>
+                </p>
+              ))}
+              <p>
+                Cost, schedule and workload estimates: unknown. No funded terms
+                or contributor allocations were changed.
+              </p>
+              {result.analysis.questions.map((q) => (
+                <p key={q}>Clarify: {q}</p>
+              ))}
+              <p>
+                Evidence provenance is separate from semantic alignment,
+                functional verification and client acceptance. Private snapshots
+                were withheld from this analysis.
+              </p>
+            </>
+          )}
+          <Detail title="Technical analysis record">
+            <Json value={job} />
+          </Detail>
+        </Panel>
+      )}
+      {job && result && (
+        <Panel title="Proactive mediator" className="intelligence-mediator">
+          <p className="kicker">
+            AI-generated advisory / {result.when.decision.replaceAll("_", " ")}
+          </p>
+          <p>{result.when.explanation}</p>
+          {result.mediation && (
+            <>
+              <p>{result.mediation.message}</p>
+              {result.mediation.questions.map((q) => (
+                <p key={q}>{q}</p>
+              ))}
+              {result.mediation.options.map((option) => {
+                const decisions = (selected?.preferences || []).filter(
+                  (p) => p.analysisId === job.id && p.optionId === option.id,
+                );
+                const unresolved = project.parties.filter(
+                  (p) =>
+                    !decisions.some(
+                      (d) =>
+                        d.participantId === p.userId &&
+                        ["APPROVE", "DISAGREE"].includes(String(d.decision)),
+                    ),
+                );
+                return (
+                  <section key={option.id} className="review-term">
+                    <h3>{option.title}</h3>
+                    <p>{option.description}</p>
+                    <p>
+                      {unresolved.length} explicit decisions unresolved.
+                      Preferences and approvals here are advisory.
+                    </p>
+                    {decisions.map((d) => (
+                      <p key={String(d.participantId)}>
+                        {personLabel(d.participantId)} · {d.decision}{" "}
+                        {String(d.note || "")}
+                      </p>
+                    ))}
+                    <Form
+                      title={`Your response to ${option.title}`}
+                      submit="Record my decision"
+                      disabled={!!stale}
+                      onSubmit={async (d) => {
+                        await api(
+                          `/intelligence/analyses/${job.id}/preferences`,
+                          "POST",
+                          {
+                            analysisId: job.id,
+                            optionId: option.id,
+                            decision: text(d, "decision"),
+                            note: text(d, "note"),
+                          },
+                        );
+                        await refresh();
+                      }}
+                    >
+                      <Field label="Decision" name="decision">
+                        <option value="PREFER">Prefer · not approval</option>
+                        <option value="APPROVE">
+                          Explicit approval of this option
+                        </option>
+                        <option value="DISAGREE">Disagree</option>
+                        <option value="WITHDRAW">Withdraw my decision</option>
+                      </Field>
+                      <Field label="Note" name="note" required={false} />
+                    </Form>
+                  </section>
+                );
+              })}
+              {canPropose && (
+                <>
+                  <button
+                    disabled={!!stale || !financialStateReady}
+                    onClick={() => setReviewId(reviewId ? "" : job.id)}
+                  >
+                    Review an agreement-change proposal
+                  </button>
+                  {!financialStateReady && (
+                    <p role="status">
+                      Read the confirmed agreement and funding state before
+                      reviewing prospective changes.
+                    </p>
+                  )}
+                  <button
+                    disabled={!!stale}
+                    onClick={() =>
+                      void action(async () => {
+                        await api(
+                          `/intelligence/analyses/${job.id}/reviews`,
+                          "POST",
+                          {
+                            expectedContextHash: job.contextHash,
+                            decision: "REJECT",
+                            reviewed: true,
+                          },
+                        );
+                        setNotice(
+                          "Draft rejected. Signed agreements and funds remain unchanged.",
+                        );
+                      })
+                    }
+                  >
+                    Reject draft
+                  </button>
+                </>
+              )}
+            </>
+          )}
+          {reviewId === job.id && !stale && financialStateReady && (
+            <>
+              <div className="diff">
+                <section>
+                  <h3>Signed scope</h3>
+                  <p>{active?.manifest.scope || "No active signed scope"}</p>
+                  <p>{active?.manifest.acceptanceCriteria}</p>
+                </section>
+                <section>
+                  <h3>AI draft for review</h3>
+                  <p>
+                    {result.mediation?.proposal?.changes.scope ||
+                      "No shared-scope rewrite proposed"}
+                  </p>
+                  <p>{result.mediation?.proposal?.rationale}</p>
+                  <p>
+                    Budget and allocations require reviewed milestone drafts.
+                    Existing funded commitments stay fixed.
+                  </p>
+                </section>
+              </div>
+              <ScopeWizard
+                key={job.id}
+                project={project}
+                active={active?.manifest}
+                drafts={drafts}
+                settlement={settlement}
+                initial={result.mediation?.proposal || undefined}
+                save={async (proposal) => {
+                  const saved = await api<S<"ProposalView">>(
+                    `/intelligence/analyses/${job.id}/reviews`,
+                    "POST",
+                    {
+                      expectedContextHash: job.contextHash,
+                      decision: "SUBMIT",
+                      reviewed: true,
+                      proposal,
+                    },
+                  );
+                  setReviewId("");
+                  setNotice(
+                    `Advisory proposal ${saved.id} created. Continue in Agreement center; no signatures or payments were authorized.`,
+                  );
+                  onProposalSubmitted();
+                  await refresh();
+                }}
+              />
+            </>
+          )}
+        </Panel>
+      )}
+      <Feedback error={error} />
+      {notice && <p role="status">{notice}</p>}
+      <Panel
+        title="Verified settlement review"
+        className={job ? "intelligence-settlement" : ""}
+      >
+        <p>
+          Read-only claim eligibility uses confirmed contract state. AI cannot
+          sign, submit or release funds.
+        </p>
+        <button
+          onClick={() =>
+            void action(async () =>
+              setClaims(
+                await api<S<"ClaimRecommendations">>(
+                  base + "/claim-recommendations",
+                ),
+              ),
+            )
+          }
+        >
+          Check confirmed claim eligibility
+        </button>
+        {claims && (
+          <>
+            <p>
+              Chain {claims.chainId} · confirmed block {claims.confirmedBlock}
+            </p>
+            {claims.items.length ? (
+              claims.items.map((c) => (
+                <p key={c.milestoneId + c.payee}>
+                  {sourceLabel("milestone:" + c.milestoneId)} · fixed payee{" "}
+                  {c.payee} · {units(c.payeeUnits)} tUSD8 award /{" "}
+                  {units(c.refundUnits)} tUSD8 refund. Review in Escrow ledger
+                  before requesting your wallet.
+                </p>
+              ))
+            ) : (
+              <p>No eligible unpaid claims at this confirmed block.</p>
+            )}
+          </>
+        )}
+      </Panel>
+    </div>
+  );
+}

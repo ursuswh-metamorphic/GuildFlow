@@ -148,7 +148,15 @@ class AnalysisView(Input):
 class IssueView(Input):
     id: ApiUUID
     title: str
-    preferences: list[dict]
+    preferences: list["PreferenceView"]
+
+
+class PreferenceView(Input):
+    analysisId: ApiUUID
+    optionId: str
+    participantId: ApiUUID
+    decision: Literal["PREFER", "APPROVE", "DISAGREE", "WITHDRAW"]
+    note: str
 
 
 class IntelligenceView(Input):

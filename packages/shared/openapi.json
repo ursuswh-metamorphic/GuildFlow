@@ -2363,8 +2363,7 @@
           },
           "preferences": {
             "items": {
-              "additionalProperties": true,
-              "type": "object"
+              "$ref": "#/components/schemas/PreferenceView"
             },
             "title": "Preferences",
             "type": "array"
@@ -3097,6 +3096,48 @@
           "decision"
         ],
         "title": "PreferenceCreate",
+        "type": "object"
+      },
+      "PreferenceView": {
+        "additionalProperties": false,
+        "properties": {
+          "analysisId": {
+            "format": "uuid",
+            "title": "Analysisid",
+            "type": "string"
+          },
+          "decision": {
+            "enum": [
+              "PREFER",
+              "APPROVE",
+              "DISAGREE",
+              "WITHDRAW"
+            ],
+            "title": "Decision",
+            "type": "string"
+          },
+          "note": {
+            "title": "Note",
+            "type": "string"
+          },
+          "optionId": {
+            "title": "Optionid",
+            "type": "string"
+          },
+          "participantId": {
+            "format": "uuid",
+            "title": "Participantid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "analysisId",
+          "optionId",
+          "participantId",
+          "decision",
+          "note"
+        ],
+        "title": "PreferenceView",
         "type": "object"
       },
       "ProjectCreate": {

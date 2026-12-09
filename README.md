@@ -2,6 +2,8 @@
 
 Phase 4 adds advisory agreement intelligence inside Modern Guild: project-scoped discussion, source-grounded requirement candidates, temporal obligation/evidence graphs, scope impacts, separate mediation decisions and human-reviewed proposals. AI is disabled until an owner configures a compatible structured-output provider; it has no signing, voting or settlement authority. See [architecture/configuration](docs/ai/ARCHITECTURE.md), [pinned research mapping](docs/ai/UPSTREAM_RESEARCH_ANALYSIS.md), [actual evaluation status](docs/ai/EVALUATION_RESULTS.md) and [current implementation status](docs/STATUS.md). Earlier P1 deferrals below describe historical checkpoints, not this explicit Phase 4 authorization.
 
+Phase 4 local verification: 253 Python / 69 Node / 50 Solidity / 37 design tests passed; six responsive AI UI checks passed with labelled render fixtures. [Full evidence and limitations](docs/testing/PHASE_4_RESULTS.md). Local review uses **http://localhost:3001** while another owner project occupies 3000. Groq is selected, but actual model calls await private credential entry and quota/spend confirmation; [hidden-prompt setup](docs/ai/GROQ_SETUP.md). No real-model score is claimed.
+
 GitHub repository: [ursuswh-metamorphic/GuildFlow](https://github.com/ursuswh-metamorphic/GuildFlow).
 
 Testnet collaboration infrastructure: **Agreement → Task → Evidence → Acceptance → Settlement**.
@@ -14,7 +16,7 @@ Modern Guild full-stack testnet MVP: authentication, workspaces, guided agreemen
 - [Approved Modern Guild design](DESIGN.md), [final visual checkpoint](docs/design/production/FINAL_VISUAL_QA.md).
 - [Actual Aevum results](docs/testing/AEVUM_LIVE_RESULTS.md): three contracts, 25 confirmed transactions, **2 = 1.6 paid + 0.4 refunded**, zero outstanding/escrow/allowance. [Final P0 acceptance checkpoint](docs/testing/FINAL_P0_ACCEPTANCE.md) explicitly records remaining gates.
 
-Modern Guild is owner-approved and implemented. Earlier exploration concepts remain historical design evidence. Actual GitHub OAuth/source collection/Merkle proof/public anchor/project revocation and fresh webhook redelivery passed. Real MetaMask binding and EIP-712 signature are backend-verified; remaining extension transaction and operational acceptance are explicit in [the latest report](docs/testing/WEBHOOK_METAMASK_HARDENING.md). P0 is not declared complete. AI implementation has not started.
+Modern Guild is owner-approved and implemented. Earlier exploration concepts remain historical design evidence. Actual GitHub OAuth/source collection/Merkle proof/public anchor/project revocation and fresh webhook redelivery passed. Real MetaMask binding and EIP-712 signature are backend-verified; remaining extension transaction and operational acceptance are explicit in [the wallet report](docs/testing/WEBHOOK_METAMASK_HARDENING.md). P0 is not declared complete. The explicitly authorized Phase 4 advisory implementation and its remaining live-model gates are described above.
 
 ## Local environment
 

@@ -26,12 +26,14 @@ export function Detail({
 export function Panel({
   title,
   children,
+  className = "",
 }: {
   title: string;
   children: ReactNode;
+  className?: string;
 }) {
   return (
-    <section className="paper">
+    <section className={`paper ${className}`}>
       <h2>{title}</h2>
       {children}
     </section>

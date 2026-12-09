@@ -17,6 +17,7 @@ import { AgreementBuilder } from "./agreement-builder";
 import { ScopeWizard } from "./scope-wizard";
 import { PartyManager } from "./party-manager";
 import { CaseNarratives } from "./case-narratives";
+import { IntelligenceWorkspace } from "./intelligence-workspace";
 import { tokenUnits } from "../lib/authoring";
 type S<
   K extends keyof import("../../../packages/shared/api").components["schemas"],
@@ -30,6 +31,7 @@ type Section =
   | "escrow"
   | "client"
   | "dispute"
+  | "intelligence"
   | "settings";
 const labels: Record<Section, string> = {
   workspace: "Dispatch board",
@@ -39,6 +41,7 @@ const labels: Record<Section, string> = {
   escrow: "Escrow ledger",
   client: "Client acceptance",
   dispute: "Resolution file",
+  intelligence: "Agreement intelligence",
   settings: "Settings & integrations",
 };
 type Resources = {
@@ -362,11 +365,19 @@ export default function Workspace() {
     projectId && !project
       ? ["workspace", "settings"]
       : resolver
-        ? ["workspace", "dispute", "evidence", "agreement", "settings"]
+        ? [
+            "workspace",
+            "dispute",
+            "evidence",
+            "agreement",
+            "intelligence",
+            "settings",
+          ]
         : [
             "workspace",
             "project",
             "agreement",
+            "intelligence",
             "evidence",
             "escrow",
             ...(client ? ["client" as const] : []),
@@ -761,7 +772,10 @@ export default function Workspace() {
                           className="primary"
                           onClick={() =>
                             void run(async () => {
-                              const typed = agreementSigningPayload(a, project!);
+                              const typed = agreementSigningPayload(
+                                a,
+                                project!,
+                              );
                               const signer = await account(project!.chainId);
                               if (
                                 !identity?.wallets.some(
@@ -1315,13 +1329,20 @@ export default function Workspace() {
                   );
                   const supplied = text(d, "hash").trim().toLowerCase();
                   if (supplied && !/^0x[0-9a-f]{64}$/.test(supplied))
-                    throw Error("Enter the full transaction hash from your wallet.");
+                    throw Error(
+                      "Enter the full transaction hash from your wallet.",
+                    );
                   const replacementOf =
                     supplied && intent.txHash && supplied !== intent.txHash
                       ? intent.txHash
                       : undefined;
-                  if (replacementOf && !["PENDING", "UNKNOWN"].includes(intent.status))
-                    throw Error("Only a pending or unknown transaction can have a replacement recovered.");
+                  if (
+                    replacementOf &&
+                    !["PENDING", "UNKNOWN"].includes(intent.status)
+                  )
+                    throw Error(
+                      "Only a pending or unknown transaction can have a replacement recovered.",
+                    );
                   setTransaction({
                     tx: intent.transaction,
                     intent,
@@ -1913,6 +1934,17 @@ export default function Workspace() {
                 projectScreen()
               ) : section === "agreement" ? (
                 agreementScreen()
+              ) : section === "intelligence" ? (
+                <IntelligenceWorkspace
+                  key={project.id}
+                  project={project}
+                  userId={identity.user.id}
+                  agreements={resources.agreements?.items || []}
+                  drafts={resources.milestones?.items || []}
+                  tasks={resources.tasks?.items || []}
+                  settlement={resources.settlement}
+                  onProposalSubmitted={refresh}
+                />
               ) : section === "evidence" ? (
                 evidenceScreen()
               ) : section === "dispute" ? (
@@ -1996,8 +2028,9 @@ export default function Workspace() {
             <>
               {transaction.replacementOf && (
                 <p role="status">
-                  Verify this replacement of <code>{transaction.replacementOf}</code>.
-                  The original request and transaction history stay fixed.
+                  Verify this replacement of{" "}
+                  <code>{transaction.replacementOf}</code>. The original request
+                  and transaction history stay fixed.
                 </p>
               )}
               <code>{transaction.hash}</code>
@@ -2020,7 +2053,10 @@ export default function Workspace() {
                     <p key={item.txHash}>
                       <code>{item.txHash}</code> · nonce {item.nonce}
                       {item.replacesHash && (
-                        <> · replaces <code>{item.replacesHash}</code></>
+                        <>
+                          {" "}
+                          · replaces <code>{item.replacesHash}</code>
+                        </>
                       )}
                     </p>
                   ))}

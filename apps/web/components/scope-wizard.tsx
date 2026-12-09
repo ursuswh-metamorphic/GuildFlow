@@ -10,17 +10,23 @@ export function ScopeWizard({
   drafts,
   settlement,
   save,
+  initial,
 }: {
   project: Schema<"ProjectView">;
   active?: Schema<"AgreementManifest">;
   drafts: Schema<"MilestoneView">[];
   settlement?: Schema<"SettlementView">;
   save: (body: Schema<"ProposalCreate">) => Promise<unknown>;
+  initial?: Schema<"ProposalCreate">;
 }) {
   const [step, setStep] = useState(0),
-    [rationale, setRationale] = useState("");
-  const [scope, setScope] = useState(active?.scope || ""),
-    [criteria, setCriteria] = useState(active?.acceptanceCriteria || "");
+    [rationale, setRationale] = useState(initial?.rationale || "");
+  const [scope, setScope] = useState(
+      initial?.changes.scope || active?.scope || "",
+    ),
+    [criteria, setCriteria] = useState(
+      initial?.changes.acceptanceCriteria || active?.acceptanceCriteria || "",
+    );
   const [include, setInclude] = useState<Set<string>>(new Set()),
     [remove, setRemove] = useState<Set<string>>(new Set());
   const funded = new Set(settlement?.milestones.map((m) => m.milestoneId));
@@ -176,9 +182,20 @@ export function ScopeWizard({
             <p>Criteria: {changes.acceptanceCriteria}</p>
           )}
           {changes.milestones?.map((m) => (
-            <p key={m.milestoneId}>
-              Add/revise {m.title} · {units(m.budget)} tUSD8
-            </p>
+            <section className="review-term" key={m.milestoneId}>
+              <h4>
+                Add/revise {m.title} · {units(m.budget)} tUSD8
+              </h4>
+              <p>{m.scope}</p>
+              <p>Acceptance: {m.acceptanceCriteria}</p>
+              {m.allocations.map((a) => (
+                <p key={a.payee}>
+                  <code>{a.payee}</code>
+                  {units(a.amount)} tUSD8 · signed timeout award{" "}
+                  {a.fallbackPayeeBps}/10,000 basis points
+                </p>
+              ))}
+            </section>
           ))}
           {changes.removeMilestoneIds?.map((id) => (
             <p key={id}>
