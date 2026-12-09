@@ -1,0 +1,14 @@
+{
+  "kind": "ACTUAL_AUTHORIZED_CONTEXT_NO_MODEL_PREFLIGHT",
+  "checkedAt": "2026-12-09T12:11:32.910Z",
+  "projectId": "7ef0a3c1-6cb9-4920-b920-f957b51b782f",
+  "contextHash": "ea59b2c9e3ca2dc096348fb91b7832473fb0ffd1ed3ed4c1cecea53a195c5cf2",
+  "extractConservativeInputUnits": 16706,
+  "configuredSetupLimit": 24000,
+  "extractWithinSetupLimit": true,
+  "sources": 17,
+  "stage": "extract only; later generated payload sizes unknown",
+  "providerCalls": 0,
+  "analysisJobsCreated": 0,
+  "financialMutations": 0
+}

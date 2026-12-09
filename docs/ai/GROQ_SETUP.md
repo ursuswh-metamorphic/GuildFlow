@@ -10,9 +10,13 @@ The script selects GPT-OSS 120B, low reasoning effort, 2,000 completion tokens, 
 
 The application keeps one advisory lane while heartbeat/indexing continue. A nine-minute job lease accommodates bounded paced calls. Session/ACL/context are checked again after pacing immediately before disclosure. Configuration changes invalidate queued calls; cached results are isolated by project/issue/context, model, prompt version and provider identity.
 
+Non-spending preflight: `node docs/testing/phase4-context-preflight.cjs` reads an existing synthetic issue through authenticated local services and prints only context/hash/size metadata. The latest extract-stage check passed 16,706 conservative units against 24,000. This does not guarantee later payloads, account TPM availability or successful model reasoning. It never creates an analysis job or calls the provider.
+
 To activate for local QA, append the private env file **last** to the existing compose env-file list and recreate only `api-ai-qa` and `worker` with `--no-deps`; the images must already contain the current code. Do not print `docker inspect` environment arrays or `compose config` with resolved credentials. Production AI remains opt-in; posting can enqueue analysis only after an authenticated user enables explicit text sharing and analysis-after-posts.
 
 The small comparison command is prepared, not proof that it has run:
+
+After explicit owner quota/spend authorization, the application smoke operator is `node docs/testing/phase4-live-ai-smoke.cjs --owner-authorized-groq-smoke` from the repository root. It resumes a private checkpoint, requests at most four completions and preserves financial state. It never submits a proposal or vote. Do not restart with a new checkpoint to bypass a failed job or consume extra requests.
 
 ```powershell
 python -m scripts.evaluate_intelligence --config "$env:LOCALAPPDATA\GuildFlow\ai\groq.env" --case-id out-of-scope --max-requests 7 --authorize-api-spend --output ..\docs\ai\runs\groq-scope.json
