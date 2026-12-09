@@ -27,4 +27,3 @@
 <mxCell id="e11" value="root read" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#B2C2D1;fontColor=#F2F3EB;" edge="1" source="evidence" target="escrow" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
 <mxCell id="e12" value="canonical RPC" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#B2C2D1;fontColor=#F2F3EB;" edge="1" source="worker" target="escrow" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
 </root></mxGraphModel>
-

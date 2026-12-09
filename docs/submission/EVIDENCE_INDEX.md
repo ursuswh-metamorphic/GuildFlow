@@ -1,6 +1,6 @@
 # Release evidence index
 
-Cutoff: 10 December 2026 ICT. Latest committed product correction at preparation: `80c906f1a687de6a1cd7913a44d154fd4adbaf2b`. See the recorded CI file for the exact independently verified SHA; later report/operator commits must not be silently attributed to an earlier CI run.
+Cutoff: 10 December 2026 ICT. Pushed application/release revision: **95aa54ce3996b81b7754b3a452ae174341907e25**. See the recorded CI file for the exact independently verified SHA; later audit/report/operator commits must not be silently attributed to an earlier CI run.
 
 | Claim / gate | Direct evidence | Limit |
 |---|---|---|
@@ -13,6 +13,7 @@ Cutoff: 10 December 2026 ICT. Latest committed product correction at preparation
 | Software/security regression | [Final verification](../testing/FINAL_RELEASE_VERIFICATION.md), [270 Python log](../testing/phase4-full-python.txt), [69 Node](../testing/final-test.txt), [50 Solidity](../testing/final-test-contracts.txt), [security review](../security/FINAL_AGENT_SECURITY_REVIEW.md) | Fixtures are labeled; targeted tests not added to full counts; no formal audit/AgentDojo score |
 | Matching successful Actions run | [Recorded metadata](../testing/final-release-ci.json) | Exact `sha`, job/step outcomes and URL in the file; refresh after final implementation |
 | Independent clean-clone Docker core | [17 scripted action receipts](../testing/final-release-demo-seed.json), [functional readback](../testing/release-demo-verification.json), [restart/snapshot/proofs](../testing/final-release-restart.json), [commands](../operations/REPRODUCIBLE_DOCKER_DEMO.md) | Anvil 31337 / MOCK, not Aevum, model output or human acceptance; four local constructors separate |
+| Final pushed-source clone refresh | [Readback](../testing/final-release-source-readback.json), [runtime/clean-clone SHA](../testing/final-runtime-check.json) | Same successful project and volumes, no copied owner files/reseed/reset; flags explicitly inspected without env dump |
 | Actual authenticated responsive UI | [30-screen axe/overflow report](../testing/final-product-browser.json), [screenshots](../design/release), [focus diagnostic](../testing/final-focus-check.json) | Lead/client/resolver local records, no interception, no model/wallet action; selected screens manually inspected |
 | Actual Aevum failed-job and settled-state UI | [Nine-screen report](../testing/final-aevum-product-browser.json), [screenshots](../design/release) | Read-only actual 44005 records and retained failed model job, not successful AI acceptance; zero model/wallet/financial actions |
 | Original signed/evidence/transaction history | [Digest preservation](../testing/final-history-preservation.json) | Eight critical tables match migration-0009 baseline; no row bytes/signatures exported |

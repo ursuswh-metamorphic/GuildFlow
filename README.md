@@ -90,6 +90,6 @@ Actual current local regression: **270 Python, 69 Node, 50 Solidity**, with fuzz
 
 ## Release status and next steps
 
-The testnet core and runnable local payment package are demonstrated. Complete real-project AI acceptance, human-reviewed proposal, remaining extension-payment/operational checks and final responsive evidence are separately tracked in [TC01–TC21](docs/testing/FINAL_P0_ACCEPTANCE.md). Priorities are reliability and review, not autonomous signing, a new graph database or additional chains.
+The testnet core and runnable local payment package are demonstrated. Thirty local and nine Aevum read-only authenticated responsive views pass automated accessibility/overflow checks. Complete real-project AI acceptance, human-reviewed proposal, extension-payment/operational checks and manual assistive-technology review remain separately tracked in [TC01–TC21](docs/testing/FINAL_P0_ACCEPTANCE.md). Priorities are reliability and review, not autonomous signing, a new graph database or additional chains.
 
 Registration/team/track, source license, public repository approval, video access and final submission need owner confirmation. No public application hosting or hackathon submission has been performed. [Evidence index](docs/submission/EVIDENCE_INDEX.md) · [demo runbook](docs/operations/FINAL_DEMO_RUNBOOK.md) · [pitch](docs/submission/PITCH_CONTENT.md) · [video script](docs/submission/VIDEO_SCRIPT.md) · [submission checklist](docs/submission/FINAL_SUBMISSION_CHECKLIST.md) · [publication review](docs/security/PUBLICATION_REVIEW.md).

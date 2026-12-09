@@ -8,7 +8,7 @@ The additional owner-approved continuation observed **9 actual Groq requests** (
 |---|---|
 | Initial out-of-scope extraction | Correct label, but relation cited a citation handle as a source ID; deterministic validation rejected it |
 | First schema diagnostic | HTTP 400, cause unconfirmed; counted failed request, missing token usage |
-| Corrected extraction + source-only grounding | Exact citations, OUT_OF_SCOPE, independently SUPPORTED; one synthetic request, not a project benchmark |
+| Corrected extraction + source-only grounding | Exact citations, OUT_OF_SCOPE, independently SUPPORTED; one synthetic scenario / two provider calls, not a project benchmark |
 | Initial productive discussion timing | False intervention; failure retained |
 | Corrected productive/deadlock timing | NO_INTERVENTION / SURFACE_CONFLICT matched the two owner-reviewed synthetic labels, different prompt revision |
 | Actual synthetic composition | Typed/financial checks passed; operator rejected invented binding committee in O4. Not a complete semantic mediation pass |

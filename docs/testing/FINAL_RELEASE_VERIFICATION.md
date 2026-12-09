@@ -1,6 +1,6 @@
 # Final release verification — partial acceptance
 
-10 December 2026 ICT. Starting SHA `ce237f91cfd9e7f124332ba23469dcd00cdc0918`. Implementation `80c906f1a687de6a1cd7913a44d154fd4adbaf2b` passed [independent CI 48369220699](https://github.com/ursuswh-metamorphic/GuildFlow/actions/runs/48369220699). The [CI metadata](final-release-ci.json) records its exact checked SHA; subsequent error-copy/release-helper changes require their own exact run. This is not a completion certificate.
+10 December 2026 ICT. Starting SHA `ce237f91cfd9e7f124332ba23469dcd00cdc0918`. Application/release revision **95aa54ce3996b81b7754b3a452ae174341907e25** independently passed [CI 48375134107](https://github.com/ursuswh-metamorphic/GuildFlow/actions/runs/48375134107): every workflow gate completed/success. [Actual exact-SHA metadata](final-release-ci.json). Subsequent audit/report-only helper refinements have the local checks below; their later CI is not inferred from this run. This is not a completion certificate.
 
 | Command / environment | Actual result |
 |---|---|
@@ -22,6 +22,8 @@
 | Same helper `--aevum-readonly` | **Nine actual Aevum read-only screens**, same widths/checks, including retained failed-model job, evidence and settled ledger. [Report](final-aevum-product-browser.json) |
 | `node docs/testing/final-history-preservation.cjs` | All eight original financial/evidence history table digests/counts match migration-0009 baseline after local QA image refresh. [Evidence](final-history-preservation.json) |
 | `python -m scripts.publication_scan` | Latest [limited scan](final-publication-scan.json) records exact revision/counts; zero pattern/exact-known-config candidates. Current tracked/unignored plus all reachable local-ref blobs scanned, no matching bytes printed. Not proof every arbitrary secret/private datum is absent |
+| `node docs/testing/check-release-links.cjs`; `node --check` for seven new/updated CJS helpers | All scoped release-document local targets exist; helper syntax checks passed (actual counts printed by the command). The first staged whitespace check caught an extra diagram EOF blank line; repair helper now trims it and the corrected diff check passes |
+| Final remote-clone fast-forward/build, `--no-deps` API/worker/web refresh, same readback helper | Source **95aa54ce3996b81b7754b3a452ae174341907e25**, clean Git checkout, existing successful demo preserved; same settlement/snapshot/proof checks passed. [Readback](final-release-source-readback.json), [selected disabled-provider/runtime metadata](final-runtime-check.json). No reset, seed repeat, inference or transaction |
 
 ## Preserved failures
 

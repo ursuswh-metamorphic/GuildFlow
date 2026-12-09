@@ -1,13 +1,20 @@
 {
   "kind": "READ_ONLY_PUBLICATION_CANDIDATE_SCAN",
-  "revision": "80c906f1a687de6a1cd7913a44d154fd4adbaf2b",
+  "revision": "95aa54ce3996b81b7754b3a452ae174341907e25",
   "scope": "Current tracked/unignored files plus blobs reachable from all local refs",
   "scanned": {
-    "currentFiles": 876,
-    "reachableBlobs": 1207,
-    "reachableBlobBytes": 45975612
+    "currentFiles": 881,
+    "reachableBlobs": 1297,
+    "reachableBlobBytes": 53963576
   },
-  "knownPrivateConfigurationsCompared": 6,
+  "knownSecretRepresentationsCompared": 6,
+  "configuredSecretNamesCompared": [
+    "GUILDFLOW_AI_API_KEY",
+    "GUILDFLOW_EVIDENCE_ENCRYPTION_KEY",
+    "GUILDFLOW_GITHUB_APP_PRIVATE_KEY",
+    "GUILDFLOW_GITHUB_CLIENT_SECRET",
+    "GUILDFLOW_GITHUB_WEBHOOK_SECRET"
+  ],
   "candidates": [],
   "secretValuesPrinted": false,
   "historyRewritten": false,

@@ -1,0 +1,37 @@
+{
+  "kind": "ACTUAL_SELECTED_LOCAL_RUNTIME_AND_REMOTE_CLONE_METADATA",
+  "checkedAt": "2026-12-09T18:38:46.929Z",
+  "api": {
+    "aiEnabled": false,
+    "promptVersion": "guildflow-intelligence-12"
+  },
+  "worker": {
+    "aiEnabled": false,
+    "promptVersion": "guildflow-intelligence-12"
+  },
+  "releaseApi": {
+    "aiEnabled": false,
+    "promptVersion": "guildflow-intelligence-12"
+  },
+  "releaseWorker": {
+    "aiEnabled": false,
+    "promptVersion": "guildflow-intelligence-12"
+  },
+  "readiness": {
+    "status": "ready",
+    "checks": {
+      "database": true,
+      "worker": true,
+      "rpc": true
+    }
+  },
+  "clone": {
+    "sha": "95aa54ce3996b81b7754b3a452ae174341907e25",
+    "clean": true,
+    "updatedViaGitOnly": true
+  },
+  "providerRequests": 0,
+  "walletRequests": 0,
+  "publicTransactions": 0,
+  "secretValuesExported": false
+}

@@ -35,6 +35,7 @@ def git(*args):
 
 def main():
     known = []
+    compared_names = set()
     private_files = [
         *ROOT.glob(".env*"),
         Path(os.environ["LOCALAPPDATA"]) / "GuildFlow/ai/groq.env",
@@ -45,6 +46,7 @@ def main():
             continue
         for name, value in dotenv_values(path, interpolate=False).items():
             if name in SECRET_NAMES and value and len(value.strip()) >= 12:
+                compared_names.add(name)
                 known.append(value.strip().encode())
                 known.append(json.dumps(value.strip())[1:-1].encode())
     known = sorted(set(known))
@@ -97,7 +99,8 @@ def main():
         "revision": git("rev-parse", "HEAD").decode().strip(),
         "scope": "Current tracked/unignored files plus blobs reachable from all local refs",
         "scanned": scanned,
-        "knownPrivateConfigurationsCompared": len(known),
+        "knownSecretRepresentationsCompared": len(known),
+        "configuredSecretNamesCompared": sorted(compared_names),
         "candidates": matches,
         "secretValuesPrinted": False,
         "historyRewritten": False,
