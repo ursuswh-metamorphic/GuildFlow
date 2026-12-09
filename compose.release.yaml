@@ -45,6 +45,7 @@ services:
       db: {condition: service_healthy}
       init-chain: {condition: service_completed_successfully}
   api:
+    image: guildflow-release-demo-api:latest
     build: {context: ., dockerfile: backend/Dockerfile}
     command: [".venv/bin/python", "-m", "scripts.release_entrypoint", "api"]
     environment: *backend
@@ -70,6 +71,7 @@ services:
     ports: ["127.0.0.1:3100:3000"]
     depends_on: {api: {condition: service_healthy}}
   seed:
+    image: guildflow-release-demo-api:latest
     profiles: ["seed"]
     build: {context: ., dockerfile: backend/Dockerfile}
     command: [".venv/bin/python", "-m", "scripts.release_entrypoint", "seed"]

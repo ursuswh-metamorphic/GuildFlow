@@ -10,7 +10,7 @@ Prerequisites: Git, Docker Engine/Desktop with Linux containers, current Docker 
 git clone --branch foundation/phase-0 https://github.com/ursuswh-metamorphic/GuildFlow.git
 cd GuildFlow
 docker compose -f compose.release.yaml up -d --build
-docker compose -f compose.release.yaml --profile seed run --rm seed
+docker compose -f compose.release.yaml --profile seed run --build --rm seed
 docker compose -f compose.release.yaml ps
 ```
 
@@ -53,7 +53,7 @@ For actual Aevum, reuse verified public metadata and [deployment operations](AEV
 - Startup not ready: `docker compose -f compose.release.yaml ps` and service logs; never print configuration/env/keys. Check ports and Docker memory/disk.
 - Compiler TLS failure: release-tools installs OS CA certificates; do not disable certificate verification.
 - Missing upload idempotency: corrected seed generates the required header; API rejection was a script defect, not grounds to weaken validation.
-- Partial seed: preserve evidence of failure, inspect marker and isolated state, then intentionally reset only synthetic release volumes.
+- Partial seed: preserve evidence of failure, inspect marker and isolated state, then intentionally reset only synthetic release volumes. Seed shares the API image and `run --build` explicitly refreshes it; do not accidentally reuse an older profile-only seed image after updating Git.
 - AI HTTP 413/quota: retain failed jobs, reduce context offline, do not retry/upgrade or change actors to evade limits.
 - GitHub installation absent: local uploaded evidence stays RECORDED; never promote it to SOURCE_VERIFIED.
 
