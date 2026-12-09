@@ -91,11 +91,19 @@ def main():
                 }
             ],
         )
-        rpc("anvil_mine", ["0x2"])
-        receipt = rpc("eth_getTransactionReceipt", [tx])
-        if not receipt or receipt["status"] != "0x1":
-            raise RuntimeError("LOCAL_DEMO_TRANSACTION_FAILED")
+        deadline = time.monotonic() + 45
+        while time.monotonic() < deadline:
+            receipt = rpc("eth_getTransactionReceipt", [tx])
+            if receipt:
+                if receipt["status"] != "0x1":
+                    raise RuntimeError("LOCAL_DEMO_TRANSACTION_FAILED")
+                if int(rpc("eth_blockNumber", []), 16) >= int(receipt["blockNumber"], 16) + 1:
+                    break
+            time.sleep(0.2)
+        else:
+            raise RuntimeError("LOCAL_DEMO_CONFIRMATION_TIMEOUT")
         transactions.append({"action": action, "txHash": tx, "blockNumber": receipt["blockNumber"]})
+        print(json.dumps({"localConfirmedAction": action, "txHash": tx}), flush=True)
         return tx
 
     with ExitStack() as stack:
@@ -353,8 +361,21 @@ def main():
                 "decisionHash": decision["hash"],
             },
         )
-        rpc("evm_increaseTime", [61])
-        rpc("anvil_mine", ["0x2"])
+        current = call(lead["http"], "GET", prefix + "/settlement")["milestones"][0]
+        claim_deadline = max(
+            int(t["acceptedAt"]) + int(current["challengeSeconds"])
+            for t in current["tranches"]
+            if t["state"] == "ACCEPTED"
+        )
+        # Wait real block time; do not bypass RPC freshness through future timestamps.
+        wait_until = time.monotonic() + 125
+        while (
+            int(rpc("eth_getBlockByNumber", ["latest", False])["timestamp"], 16)
+            < claim_deadline + 4
+        ):
+            if time.monotonic() > wait_until:
+                raise RuntimeError("LOCAL_CHALLENGE_WINDOW_TIMEOUT")
+            time.sleep(1)
         for wallet in contributors:
             action(
                 lead, {"action": "CLAIM", "milestoneId": milestone["milestoneId"], "payee": wallet}

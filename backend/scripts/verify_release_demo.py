@@ -18,7 +18,18 @@ def main():
     origin = "http://localhost:3100"
     assert httpx.get(origin).status_code == 200
     ready = httpx.get("http://127.0.0.1:8100/health/ready").json()
-    assert ready["status"] == "ready"
+    if ready["status"] != "ready":
+        failure = {
+            "kind": "ACTUAL_LOOPBACK_RELEASE_READINESS_FAILURE",
+            "readiness": ready,
+            "financialReadback": "NOT_AVAILABLE_WHILE_READINESS_FAILED",
+            "providerRequests": 0,
+        }
+        (Path(__file__).parents[2] / "docs/testing" / args.output).write_text(
+            json.dumps(failure, indent=2) + "\n"
+        )
+        print(json.dumps(failure))
+        raise SystemExit(1)
     assert httpx.get(origin + "/api/v1/me").status_code == 401
     with synthetic_session("demo-lead@example.com", origin, "http://127.0.0.1:28026") as (
         client,
@@ -55,6 +66,7 @@ def main():
             "anonymousAccessDenied": True,
             "summary": settlement["summary"],
             "evidenceCount": len(get(prefix + "/evidence")["items"]),
+            "trancheStates": [t["state"] for m in settlement["milestones"] for t in m["tranches"]],
             "aiEnabled": False,
             "providerRequests": 0,
             "publicTransactions": 0,

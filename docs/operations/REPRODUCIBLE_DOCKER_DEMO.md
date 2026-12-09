@@ -20,7 +20,7 @@ Open **http://localhost:3100**. Sign in as `demo-lead@example.com` or `demo-clie
 
 Select **Synthetic Docker protected settlement**. Inspect one active version with five actual local EIP-712 signatures, three tasks, three inert encrypted uploads (RECORDED, not GitHub SOURCE_VERIFIED), scoped anchors/submissions, two accepted tranches and one partial dispute/resolver award. Scripted local final conservation is **2 mock units = 1.6 paid + 0.4 refunded**, no outstanding claim. The existing interface uses six-decimal tUSD8 formatting; on chain 31337 this is the explicitly synthetic **MOCK token**, never official tUSD8. AI remains unavailable until the operator supplies a separately authorized provider configuration. No actual model response is invented by the seed.
 
-The seed uses only Anvil's deliberately unlocked disposable accounts through its local Docker network. It neither generates/imports owner wallets nor exports keys. Its deterministic time advance is Anvil-only. Synthetic script signatures, decisions and dispute statements are not human negotiation acceptance. Do not reuse these identities or public demo credentials on a public network.
+The seed uses only Anvil's deliberately unlocked disposable accounts through its local Docker network. It neither generates/imports owner wallets nor exports keys. It waits for actual local block confirmations and challenge expiry, rather than fast-forwarding beyond the API's RPC-freshness limit; allow several minutes. Synthetic script signatures, decisions and dispute statements are not human negotiation acceptance. Do not reuse these identities or public demo credentials on a public network.
 
 ## Configuration and persistence
 

@@ -1,0 +1,13 @@
+{
+  "kind": "ACTUAL_LOOPBACK_RELEASE_READINESS_FAILURE",
+  "readiness": {
+    "status": "degraded",
+    "checks": {
+      "database": true,
+      "worker": true,
+      "rpc": false
+    }
+  },
+  "financialReadback": "NOT_AVAILABLE_WHILE_READINESS_FAILED",
+  "providerRequests": 0
+}
