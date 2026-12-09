@@ -1,0 +1,52 @@
+﻿
+> guildflow@0.0.0 test:design
+> playwright test
+
+[WebServer] (node:24032) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 37 tests using 1 worker
+
+(node:13200) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:13200) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 tests\design\concepts.spec.mjs:6:3 ΓÇ║ a overview at 1440 (958ms)
+  ok  2 tests\design\concepts.spec.mjs:6:3 ΓÇ║ a evidence at 1440 (765ms)
+  ok  3 tests\design\concepts.spec.mjs:6:3 ΓÇ║ a settlement at 1440 (751ms)
+  ok  4 tests\design\concepts.spec.mjs:6:3 ΓÇ║ a overview at 768 (788ms)
+  ok  5 tests\design\concepts.spec.mjs:6:3 ΓÇ║ a evidence at 768 (859ms)
+  ok  6 tests\design\concepts.spec.mjs:6:3 ΓÇ║ a settlement at 768 (772ms)
+  ok  7 tests\design\concepts.spec.mjs:6:3 ΓÇ║ a overview at 390 (839ms)
+  ok  8 tests\design\concepts.spec.mjs:6:3 ΓÇ║ a evidence at 390 (809ms)
+  ok  9 tests\design\concepts.spec.mjs:6:3 ΓÇ║ a settlement at 390 (790ms)
+  ok 10 tests\design\concepts.spec.mjs:6:3 ΓÇ║ b overview at 1440 (907ms)
+  ok 11 tests\design\concepts.spec.mjs:6:3 ΓÇ║ b evidence at 1440 (824ms)
+  ok 12 tests\design\concepts.spec.mjs:6:3 ΓÇ║ b settlement at 1440 (871ms)
+  ok 13 tests\design\concepts.spec.mjs:6:3 ΓÇ║ b overview at 768 (883ms)
+  ok 14 tests\design\concepts.spec.mjs:6:3 ΓÇ║ b evidence at 768 (803ms)
+  ok 15 tests\design\concepts.spec.mjs:6:3 ΓÇ║ b settlement at 768 (851ms)
+  ok 16 tests\design\concepts.spec.mjs:6:3 ΓÇ║ b overview at 390 (812ms)
+  ok 17 tests\design\concepts.spec.mjs:6:3 ΓÇ║ b evidence at 390 (827ms)
+  ok 18 tests\design\concepts.spec.mjs:6:3 ΓÇ║ b settlement at 390 (770ms)
+  ok 19 tests\design\concepts.spec.mjs:6:3 ΓÇ║ c overview at 1440 (913ms)
+  ok 20 tests\design\concepts.spec.mjs:6:3 ΓÇ║ c evidence at 1440 (861ms)
+  ok 21 tests\design\concepts.spec.mjs:6:3 ΓÇ║ c settlement at 1440 (813ms)
+  ok 22 tests\design\concepts.spec.mjs:6:3 ΓÇ║ c overview at 768 (896ms)
+  ok 23 tests\design\concepts.spec.mjs:6:3 ΓÇ║ c evidence at 768 (766ms)
+  ok 24 tests\design\concepts.spec.mjs:6:3 ΓÇ║ c settlement at 768 (816ms)
+  ok 25 tests\design\concepts.spec.mjs:6:3 ΓÇ║ c overview at 390 (898ms)
+  ok 26 tests\design\concepts.spec.mjs:6:3 ΓÇ║ c evidence at 390 (839ms)
+  ok 27 tests\design\concepts.spec.mjs:6:3 ΓÇ║ c settlement at 390 (761ms)
+  ok 28 tests\design\concepts.spec.mjs:22:3 ΓÇ║ a loading responsive and keyboard (1.2s)
+  ok 29 tests\design\concepts.spec.mjs:22:3 ΓÇ║ a empty responsive and keyboard (1.2s)
+  ok 30 tests\design\concepts.spec.mjs:22:3 ΓÇ║ a error responsive and keyboard (1.2s)
+  ok 31 tests\design\concepts.spec.mjs:22:3 ΓÇ║ b loading responsive and keyboard (1.2s)
+  ok 32 tests\design\concepts.spec.mjs:22:3 ΓÇ║ b empty responsive and keyboard (1.2s)
+  ok 33 tests\design\concepts.spec.mjs:22:3 ΓÇ║ b error responsive and keyboard (1.1s)
+  ok 34 tests\design\concepts.spec.mjs:22:3 ΓÇ║ c loading responsive and keyboard (1.2s)
+  ok 35 tests\design\concepts.spec.mjs:22:3 ΓÇ║ c empty responsive and keyboard (1.2s)
+  ok 36 tests\design\concepts.spec.mjs:22:3 ΓÇ║ c error responsive and keyboard (1.2s)
+  ok 37 tests\design\concepts.spec.mjs:37:1 ΓÇ║ selection and disabled financial actions (321ms)
+
+  37 passed (35.6s)

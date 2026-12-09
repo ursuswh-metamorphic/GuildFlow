@@ -612,13 +612,18 @@ export function IntelligenceWorkspace({
             <p>
               Chain {claims.chainId} · confirmed block {claims.confirmedBlock}
             </p>
+            <p className="hash">Canonical block {claims.blockHash}</p>
+            <p className="hash">Verified escrow {claims.escrow}</p>
+            <p className="hash">Token {claims.token}</p>
             {claims.items.length ? (
               claims.items.map((c) => (
                 <p key={c.milestoneId + c.payee}>
-                  {sourceLabel("milestone:" + c.milestoneId)} · fixed payee{" "}
+                  {sourceLabel("milestone:" + c.milestoneId)} · funded agreement v{c.agreementVersion} · fixed payee{" "}
                   {c.payee} · {units(c.payeeUnits)} tUSD8 award /{" "}
-                  {units(c.refundUnits)} tUSD8 refund. Review in Escrow ledger
-                  before requesting your wallet.
+                  {units(c.refundUnits)} tUSD8 refund. {c.state === "ACCEPTED"
+                    ? `Accepted challenge window elapsed at ${new Date(Number(c.relevantDeadline) * 1000).toLocaleString()}.`
+                    : "Resolved award is final; no remaining challenge deadline."}{" "}
+                  Review in Escrow ledger before authorizing with your wallet.
                 </p>
               ))
             ) : (

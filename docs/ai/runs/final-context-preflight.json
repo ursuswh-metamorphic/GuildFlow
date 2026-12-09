@@ -1,0 +1,19 @@
+{
+  "kind": "OFFLINE_INJECTED_TRANSPORT_WIRE_MEASUREMENT",
+  "outboundRequests": 0,
+  "measurements": {
+    "full": {
+      "wireBytes": 22318,
+      "estimatedTextTokens": 7064,
+      "sourceCount": 18,
+      "signedSourcesPreserved": 3
+    },
+    "scopeProjection": {
+      "wireBytes": 13698,
+      "estimatedTextTokens": 4443,
+      "sourceCount": 14,
+      "signedSourcesPreserved": 3
+    }
+  },
+  "providerLimitGuaranteed": false
+}

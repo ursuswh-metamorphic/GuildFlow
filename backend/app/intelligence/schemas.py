@@ -196,14 +196,21 @@ class AnalysisResult(Input):
 
 class ClaimRecommendation(Input):
     milestoneId: Bytes32
+    agreementVersion: UInt
     payee: Address
     client: Address
     payeeUnits: UInt
     refundUnits: UInt
     state: Literal["ACCEPTED", "RESOLVED"]
+    relevantDeadline: UInt | None
+    eligibilityReason: Literal["ACCEPTED_CHALLENGE_WINDOW_ELAPSED", "RESOLVED_AWARD_FINAL"]
+    requiredHumanAction: Literal["REVIEW_ESCROW_AND_AUTHORIZE_WALLET"]
 
 
 class ClaimRecommendations(Input):
+    projectId: ApiUUID
+    escrow: Address
+    token: Address
     chainId: int
     confirmedBlock: int
     blockHash: Bytes32

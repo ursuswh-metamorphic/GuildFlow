@@ -840,6 +840,25 @@ def test_private_provider_error_is_bounded_redacted_and_absent_from_public_trace
             assert provider.private_errors == []
 
 
+def test_extraction_projection_preserves_authoritative_text_and_server_graph():
+    from app.intelligence.service import extraction_context
+
+    sources = [
+        {"id": "scope", "kind": "AGREEMENT", "trust": "SIGNED", "text": "Fixed scope"},
+        {"id": "request", "kind": "DISCUSSION", "trust": "USER_STATEMENT", "text": "New request"},
+        {"id": "proof", "kind": "EVIDENCE", "trust": "SOURCE_VERIFIED", "text": "Proof metadata"},
+    ]
+    graph = [{"source": "scope", "target": "proof"}]
+    original = {"sources": sources, "edges": graph, "protectedMilestoneIds": ["fixed"]}
+    projected = extraction_context(original)
+    assert projected["sources"] == sources[:2] and projected["edges"] == []
+    assert projected["withheldEvidenceMetadata"] == [
+        {"sourceId": "proof", "provenance": "SOURCE_VERIFIED"}
+    ]
+    assert original["sources"] == sources and original["edges"] == graph
+    assert projected["protectedMilestoneIds"] == ["fixed"]
+
+
 def test_snapshot_immutability_budget_and_cooldown(api):
     people, project, _, _, base, issue, _, job = successful(api)
     lead = people[0]
@@ -895,6 +914,7 @@ def test_readonly_claim_recommendation_deadline_and_no_double_payout(state, now,
         "milestones": [
             {
                 "milestoneId": "signed",
+                "version": "1",
                 "client": "client",
                 "challengeSeconds": "60",
                 "tranches": [
@@ -913,3 +933,9 @@ def test_readonly_claim_recommendation_deadline_and_no_double_payout(state, now,
     assert bool(claims) is expected
     if claims:
         assert int(claims[0]["payeeUnits"]) + int(claims[0]["refundUnits"]) == 80
+        assert claims[0]["agreementVersion"] == "1"
+        assert claims[0]["requiredHumanAction"] == "REVIEW_ESCROW_AND_AUTHORIZE_WALLET"
+        assert claims[0]["relevantDeadline"] == ("160" if state == "ACCEPTED" else None)
+        assert claims[0]["eligibilityReason"] == (
+            "ACCEPTED_CHALLENGE_WINDOW_ELAPSED" if state == "ACCEPTED" else "RESOLVED_AWARD_FINAL"
+        )

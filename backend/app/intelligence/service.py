@@ -16,6 +16,29 @@ from app.intelligence.provider import PROMPT_VERSION, ProviderUnavailable, Struc
 from app.intelligence.schemas import AnalysisOutput, GroundingOutput, HowOutput, WhenOutput
 
 
+def extraction_context(context: dict) -> dict:
+    """Scope extraction does not need provenance blobs or repeated graph edges.
+
+    Keep every signed clause, discussion, task, party and advisory proposal intact.
+    Evidence semantic bytes were never available to the model. Full metadata and
+    the stored graph remain in the immutable job for deterministic impact paths.
+    """
+    return {
+        **context,
+        "sources": [s for s in context["sources"] if s["kind"] != "EVIDENCE"],
+        "edges": [],
+        "projection": (
+            "SCOPE_EXTRACTION; signed and coordination text intact; full graph retained server-side"
+        ),
+        "withheldEvidenceMetadata": [
+            {"sourceId": s["id"], "provenance": s["trust"]}
+            for s in context["sources"]
+            if s["kind"] == "EVIDENCE"
+        ],
+        "evidenceMeaning": "Metadata does not establish requested scope, authorship or quality",
+    }
+
+
 def grounding_input(context: dict, analysis: AnalysisOutput) -> dict:
     """Independent entailment sees cited sources, not earlier scope conclusions."""
     cited = {c.sourceId for r in analysis.requirements for c in r.citations}
@@ -99,7 +122,7 @@ def run_analysis(context: dict, provider, authorize=None, cooldown=False) -> dic
         return provider.complete(task, data, schema)
 
     boundary = AgentPolicyBoundary()
-    analysis = complete("extract", {"context": context}, AnalysisOutput)
+    analysis = complete("extract", {"context": extraction_context(context)}, AnalysisOutput)
     boundary.analysis(analysis, context)
     grounding = complete(
         "ground",

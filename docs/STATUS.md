@@ -1,5 +1,17 @@
 # Final release continuation — 9 December 2026
 
+## Latest checkpoint — 10 December 2026 ICT
+
+Implementation slice `2a880aef98691f52d51e59c39c43fed1d48a4363` was pushed and independently passed [all CI gates](https://github.com/ursuswh-metamorphic/GuildFlow/actions/runs/48354861780). The new actual project job `50b5a019-4ad8-4141-a225-8bf2955ef12f` failed HTTP 413 on its first request (22,358 wire bytes). The owner-approved Lead statement was authenticated at sequence 9; no votes, proposal or financial decision were inferred. The continuation observed **9 calls**, conservatively reserving all 12 slots. AI was paused. A separate owner-approved four-call follow-up is unused and waits for the Client's existing daily window, just after **10 December 21:51:41.533 ICT**. No quota increase or actor substitution.
+
+Prompt-12 scope projection keeps every signed source and discussion/task/party/proposal text, retaining the full graph/evidence metadata server-side. Offline measured extraction is 13,698 bytes; this does not guarantee Groq acceptance. Claim recommendations now include funded agreement version, eligibility reason/deadline, exact escrow/token/block references and required human action. Eligibility and fixed financial amounts are unchanged.
+
+Updated local checks: **270 Python passed**, one existing warning, 550.68s; **69 Node**, **50 Solidity** including fuzz/invariants, **37 design tests**, npm audit zero, generated consistency/typecheck/production build/Solidity format/Ruff passed. Targeted 42 AI/proof and four ledger tests are included, not additive. Foundry's nonfatal stderr warning initially stopped the PowerShell harness; using the actual native exit status fixed the harness and all 50 tests passed. Current public-chain readback independently verified **26 canonical receipts**, code/bindings and **2 = 1.6 paid + 0.4 refunded**, zero escrow/allowance/outstanding; no broadcast. [Read-only report](testing/final-aevum-read.json).
+
+Docker release startup passed migration/readiness and authenticated SMTP/signature/funding through real local services. First synthetic seed stopped at upload because its script omitted an idempotency header; API correctly rejected it. The header is fixed and failure readback retained. Only the newly created synthetic release volumes were reset after exact ownership/31337 checks. Fresh-clone complete settlement/visual verification remains pending. No complete AI negotiation or final-release claim.
+
+## Starting baseline and first slice
+
 Baseline local/remote `ce237f91cfd9e7f124332ba23469dcd00cdc0918` was clean and matched before this work. Existing volumes/contracts/signatures and the original stopped Anvil were preserved. QA API/web/worker/database/SMTP were restarted; readiness checks passed with AI disabled. `codex mcp list` returned no CLI-configured servers. Connected Notion organizer/progress notes and the official challenge page were reviewed; registration, track, license, publication and submission are not confirmed.
 
 Owner explicitly approved **12 additional Groq Free Plan requests, US$0 paid**, with the named project disclosure scope in [LIVE_ACCEPTANCE_PLAN.md](ai/LIVE_ACCEPTANCE_PLAN.md). Separate conservative private reservations prevent uncertain failures from being silently reclaimed. Existing eleven-call failures remain intact.

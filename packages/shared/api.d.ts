@@ -1473,8 +1473,15 @@ export interface components {
         };
         /** ClaimRecommendation */
         ClaimRecommendation: {
+            /** Agreementversion */
+            agreementVersion: string;
             /** Client */
             client: string;
+            /**
+             * Eligibilityreason
+             * @enum {string}
+             */
+            eligibilityReason: "ACCEPTED_CHALLENGE_WINDOW_ELAPSED" | "RESOLVED_AWARD_FINAL";
             /** Milestoneid */
             milestoneId: string;
             /** Payee */
@@ -1483,6 +1490,13 @@ export interface components {
             payeeUnits: string;
             /** Refundunits */
             refundUnits: string;
+            /** Relevantdeadline */
+            relevantDeadline: string | null;
+            /**
+             * Requiredhumanaction
+             * @constant
+             */
+            requiredHumanAction: "REVIEW_ESCROW_AND_AUTHORIZE_WALLET";
             /**
              * State
              * @enum {string}
@@ -1502,6 +1516,8 @@ export interface components {
             chainId: number;
             /** Confirmedblock */
             confirmedBlock: number;
+            /** Escrow */
+            escrow: string;
             /**
              * Executionauthorized
              * @constant
@@ -1509,6 +1525,13 @@ export interface components {
             executionAuthorized: false;
             /** Items */
             items: components["schemas"]["ClaimRecommendation"][];
+            /**
+             * Projectid
+             * Format: uuid
+             */
+            projectId: string;
+            /** Token */
+            token: string;
         };
         /** ConfirmationRequest */
         ConfirmationRequest: {

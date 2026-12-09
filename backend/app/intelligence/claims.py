@@ -21,11 +21,23 @@ def eligible_claims(snapshot, timestamp):
             items.append(
                 {
                     "milestoneId": milestone["milestoneId"],
+                    "agreementVersion": milestone["version"],
                     "payee": tranche["payee"],
                     "payeeUnits": str(award),
                     "refundUnits": str(amount - award),
                     "client": milestone["client"],
                     "state": state,
+                    "relevantDeadline": (
+                        str(int(tranche["acceptedAt"]) + int(milestone["challengeSeconds"]))
+                        if state == "ACCEPTED"
+                        else None
+                    ),
+                    "eligibilityReason": (
+                        "ACCEPTED_CHALLENGE_WINDOW_ELAPSED"
+                        if state == "ACCEPTED"
+                        else "RESOLVED_AWARD_FINAL"
+                    ),
+                    "requiredHumanAction": "REVIEW_ESCROW_AND_AUTHORIZE_WALLET",
                 }
             )
     return items
@@ -37,6 +49,9 @@ def recommend_claims(rpc, project):
     if not block or block["hash"] != snapshot["blockHash"]:
         raise APIError(503, "CHAIN_CHANGED", "Canonical claim state changed; retry later.")
     return {
+        "projectId": str(project.id),
+        "escrow": snapshot["escrow"],
+        "token": snapshot["token"],
         "confirmedBlock": snapshot["confirmedBlock"],
         "blockHash": snapshot["blockHash"],
         "chainId": snapshot["chainId"],

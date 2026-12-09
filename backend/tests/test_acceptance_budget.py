@@ -41,3 +41,15 @@ def test_busy_or_altered_budget_fails_before_reservation(tmp_path):
     budget.write(state)
     with pytest.raises(BudgetError, match="CONFIGURATION_CHANGED"):
         budget.reserve("stage1", "extract")
+
+
+def test_followup_is_a_separate_four_call_ledger(tmp_path):
+    from scripts.acceptance_budget import ProjectFollowupBudget
+
+    budget = ProjectFollowupBudget(tmp_path / "followup.json")
+    budget.initialize()
+    budget.reserve("project", "one new job", 4)
+    with pytest.raises(BudgetError, match="EXHAUSTED"):
+        budget.reserve("project", "no extra job")
+    with pytest.raises(BudgetError, match="CONFIGURATION_CHANGED"):
+        AcceptanceBudget(budget.path).read()

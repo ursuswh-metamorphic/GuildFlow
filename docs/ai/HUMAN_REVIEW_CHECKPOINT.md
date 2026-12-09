@@ -8,7 +8,7 @@ The existing client request proposes mobile onboarding and a scheduling calendar
 
 > Owner-approved synthetic demo statement (Team Lead): I do not agree to add mobile onboarding or a scheduling calendar to the existing funded milestone. Please help us compare a separate new unfunded milestone with deferring this request. Budget, schedule, allocation and contributor consent remain unresolved. Preserve all existing signed and funded rights.
 
-Status: **DRAFT — awaiting the owner's explicit approval or edit**. It has not been posted as a participant decision. If authorized, the operator may post this exact text through the authenticated synthetic Team Lead account, clearly attributing the demo statement to the owner. This does not represent three independent contributors' consent, a vote, a signed amendment or permission to fund work.
+Status: **OWNER APPROVED AND POSTED** through the authenticated synthetic Team Lead account, discussion sequence **9**. The owner explicitly replied “Duyệt phát biểu demo này”. The exact text above was posted; this does not represent three independent contributors' consent, a vote, a signed amendment or permission to fund work.
 
 ## Next review after actual model analysis
 

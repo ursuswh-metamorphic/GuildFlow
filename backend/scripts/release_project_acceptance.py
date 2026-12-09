@@ -7,7 +7,7 @@ import time
 from pathlib import Path
 from uuid import uuid4
 
-from scripts.acceptance_budget import AcceptanceBudget, private_root
+from scripts.acceptance_budget import AcceptanceBudget, ProjectFollowupBudget, private_root
 from scripts.operator_http import synthetic_session
 
 PROJECT = "7ef0a3c1-6cb9-4920-b920-f957b51b782f"
@@ -42,12 +42,24 @@ def financial(view):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--owner-authorized-12-free-requests", action="store_true", required=True)
+    approval = parser.add_mutually_exclusive_group(required=True)
+    approval.add_argument("--owner-authorized-12-free-requests", action="store_true")
+    approval.add_argument("--owner-authorized-followup-4", action="store_true")
+    parser.add_argument("--preflight-only", action="store_true")
     parser.add_argument("--post-owner-approved-lead-statement", action="store_true")
     args = parser.parse_args()
     root = private_root()
+    if args.owner_authorized_followup_4:
+        root = root / "followup-4-20261210"
+        root.mkdir(exist_ok=True)
     checkpoint = root / "project-checkpoint.json"
-    budget = AcceptanceBudget(root / "budget.json")
+    budget = (
+        ProjectFollowupBudget(root / "budget.json")
+        if args.owner_authorized_followup_4
+        else AcceptanceBudget(root / "budget.json")
+    )
+    if args.owner_authorized_followup_4 and not budget.path.exists():
+        budget.initialize()
     handle = os.open(root / "project.lock", os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
     try:
         if args.post_owner_approved_lead_statement:
@@ -79,6 +91,20 @@ def main():
             print("Existing result recorded; no provider call or enqueue repeated")
             return
         with synthetic_session("aevum-client-1cd15772413e@example.com") as (client, user):
+            if args.preflight_only:
+                overview = api(client, "GET", PREFIX + "/intelligence")
+                print(
+                    json.dumps(
+                        {
+                            "providerConfigured": overview["providerConfigured"],
+                            "existingJobs": [
+                                {"id": j["id"], "createdAt": j["createdAt"], "status": j["status"]}
+                                for j in overview["analyses"]
+                            ],
+                        }
+                    )
+                )
+                return
             project = api(client, "GET", PREFIX)
             if project["chainId"] != 44005 or not any(
                 p["role"] == "CLIENT" and p["userId"] == user["id"] for p in project["parties"]
@@ -154,7 +180,12 @@ def main():
                 else None,
                 "when": job["result"]["when"]["decision"] if job["result"] else None,
             }
-            (reports / "final-project.json").write_text(json.dumps(report, indent=2) + "\n")
+            filename = (
+                "final-project-followup.json"
+                if args.owner_authorized_followup_4
+                else "final-project.json"
+            )
+            (reports / filename).write_text(json.dumps(report, indent=2) + "\n")
             print(json.dumps(report))
             if job["status"] != "SUCCEEDED":
                 raise SystemExit(1)

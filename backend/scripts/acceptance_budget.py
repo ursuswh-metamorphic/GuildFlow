@@ -15,6 +15,14 @@ class BudgetError(RuntimeError):
 
 
 class AcceptanceBudget:
+    limit = 12
+    phase_limits = PHASE_LIMITS
+    schema = "guildflow-final-acceptance-budget-1"
+    authorization = (
+        "Owner explicitly approved 12 additional Free Plan requests "
+        "and named project payload, 2026-12-09"
+    )
+
     def __init__(self, path: Path):
         self.path = path
         self.lock = path.with_suffix(".lock")
@@ -22,14 +30,11 @@ class AcceptanceBudget:
     def initialize(self):
         self.path.parent.mkdir(parents=True, exist_ok=True)
         state = {
-            "schema": "guildflow-final-acceptance-budget-1",
-            "limit": 12,
-            "phaseLimits": PHASE_LIMITS,
+            "schema": self.schema,
+            "limit": self.limit,
+            "phaseLimits": self.phase_limits,
             "authorizedPaidSpendUSD": 0,
-            "authorization": (
-                "Owner explicitly approved 12 additional Free Plan requests "
-                "and named project payload, 2026-12-09"
-            ),
+            "authorization": self.authorization,
             "createdAt": datetime.now(UTC).isoformat(),
             "reservations": [],
         }
@@ -50,7 +55,11 @@ class AcceptanceBudget:
 
     def read(self):
         state = json.loads(self.path.read_text(encoding="utf-8"))
-        if state["limit"] != 12 or state["phaseLimits"] != PHASE_LIMITS:
+        if (
+            state["limit"] != self.limit
+            or state["phaseLimits"] != self.phase_limits
+            or state["schema"] != self.schema
+        ):
             raise BudgetError("BUDGET_CONFIGURATION_CHANGED")
         return state
 
@@ -60,15 +69,15 @@ class AcceptanceBudget:
         temporary.replace(self.path)
 
     def reserve(self, phase, purpose, count=1):
-        if phase not in PHASE_LIMITS or type(count) is not int or count < 1:
+        if phase not in self.phase_limits or type(count) is not int or count < 1:
             raise BudgetError("INVALID_RESERVATION")
         with self.locked():
             state = self.read()
             rows = state["reservations"]
             if (
-                sum(r["reserved"] for r in rows) + count > 12
+                sum(r["reserved"] for r in rows) + count > self.limit
                 or sum(r["reserved"] for r in rows if r["phase"] == phase) + count
-                > PHASE_LIMITS[phase]
+                > self.phase_limits[phase]
             ):
                 raise BudgetError("APPROVED_ALLOWANCE_EXHAUSTED")
             identity = str(uuid4())
@@ -100,3 +109,13 @@ class AcceptanceBudget:
 
 def private_root():
     return Path(os.environ["LOCALAPPDATA"]) / "GuildFlow/ai/final-release-acceptance-20261209"
+
+
+class ProjectFollowupBudget(AcceptanceBudget):
+    limit = 4
+    phase_limits = {"project": 4}
+    schema = "guildflow-final-project-followup-1"
+    authorization = (
+        "Owner explicitly approved one additional project job, at most four Free Plan requests, "
+        "US$0 paid, same project data scope; no daily-quota bypass, 2026-12-10 ICT"
+    )

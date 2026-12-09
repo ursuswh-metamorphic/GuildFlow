@@ -1,0 +1,63 @@
+{
+  "kind": "ACTUAL_AUTHENTICATED_GROQ_PROJECT_ACCEPTANCE",
+  "projectId": "7ef0a3c1-6cb9-4920-b920-f957b51b782f",
+  "issueId": "eb4e2bc8-d3fc-4b06-85ac-e64b4f4ccf74",
+  "jobId": "50b5a019-4ad8-4141-a225-8bf2955ef12f",
+  "status": "FAILED",
+  "errorCode": "PROVIDER_HTTP_ERROR",
+  "model": "openai/gpt-oss-120b",
+  "promptVersion": "guildflow-intelligence-11",
+  "trace": {
+    "pacingMs": 0,
+    "requests": 1,
+    "latencyMs": 262,
+    "providerId": "969f53190ce6339b44ceb5c3abce0498e50e274414c548b3704f6b3bf894023c",
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "requestLimit": 4,
+    "usageComplete": false,
+    "lastHttpStatus": 413,
+    "sourceIdsByStage": {
+      "extract": [
+        "agreement:774fde32-35ce-42f7-9dfa-b8affccb8b71:scope",
+        "agreement:774fde32-35ce-42f7-9dfa-b8affccb8b71:criteria",
+        "milestone:0x0101010101010101010101010101010101010101010101010101010101010101",
+        "party:0afca39e-7c91-43b6-998b-bbb1dd2d837d",
+        "party:0ccbed75-6b3b-4653-a2c2-b1d2930e56c9",
+        "party:1c648f89-87e2-4e38-b434-dc307dab11c7",
+        "party:b98bf4ff-db67-4a71-9fcc-0a1f3a3b006d",
+        "party:cd93ae57-40e0-4295-b23d-bf8d458060bb",
+        "task:15b1ba86-4b8e-44cb-9a7e-39616e7d704c",
+        "task:4fe3fb85-aed6-44ef-bc97-a2bdc512c8a9",
+        "task:6e979c4f-7704-4d21-bc66-a179a3dd33f6",
+        "task:d6de0275-997f-41a8-a631-1afd6aa7feaa",
+        "evidence:0x32ead19e22b9dc2a814b3592d554fb82f7a1dc97abba8208234d2934754056f0",
+        "evidence:0x696df6a6bc2f7ff80c47b04ddf35444ff3ae0406bdbd6ed7b30e9d6590a2ac9e",
+        "evidence:0x858a7ae2cf299d5173ce1e3f231c4245c84dcc0c516d4eed1fc5dca258e64f26",
+        "evidence:0xea57e30adf391566e8e5b5bc8961d658b68a70ad1a7fb16a22cc8e58f784e905",
+        "event:3384ab2f-5b25-4e24-a64a-1dcc188165f0",
+        "event:e1664444-0202-40e5-a8cd-a4b71da10e08"
+      ]
+    },
+    "inputUnitsByStage": {
+      "extract": 21190
+    },
+    "retryAfterSeconds": 3,
+    "requestBytesByStage": {
+      "extract": 22358
+    },
+    "tokenEstimateMethod": "ceil(conservative UTF-8 input units / 3); heuristic, not tokenizer/provider measurement",
+    "estimatedTextTokensByStage": {
+      "extract": 7064
+    },
+    "maxCompletionTokensByStage": {
+      "extract": 2000
+    }
+  },
+  "contextHash": "bcf2f67235b15fadd4e4d02567a81adc06b707f0b362b40c74d2a5216439a2ee",
+  "financialStateUnchanged": true,
+  "publicTransactionsSent": 0,
+  "humanNegotiationComplete": false,
+  "scopeLabel": null,
+  "when": null
+}
