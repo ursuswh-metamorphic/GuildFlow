@@ -7,7 +7,7 @@ from pathlib import Path
 import httpx
 from eth_hash.auto import keccak
 
-from app.protocol.hashing import evidence_leaf, verify_proof
+from app.protocol.hashing import evidence_leaf, record_hash, verify_proof
 from scripts.operator_http import synthetic_session
 
 
@@ -63,8 +63,11 @@ def main():
             batch = get("/evidence/" + item["id"] + "/proof")
             inclusion = next(r for r in batch["records"] if r["id"] == item["id"])
             assert batch["status"] == "CONFIRMED"
+            digest = record_hash(inclusion["record"])
+            assert "0x" + digest.hex() == item["recordHash"]
+            assert "0x" + evidence_leaf(digest).hex() == inclusion["leaf"]
             assert verify_proof(
-                evidence_leaf(inclusion["record"]),
+                evidence_leaf(digest),
                 [bytes.fromhex(p[2:]) for p in inclusion["proof"]],
                 bytes.fromhex(batch["root"][2:]),
             )

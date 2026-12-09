@@ -119,6 +119,7 @@ small {
   overflow: hidden;
 }
 .skip:focus {
+  transition: none;
   position: absolute;
   z-index: 10;
   background: white;
