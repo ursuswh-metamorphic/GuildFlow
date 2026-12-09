@@ -12,6 +12,7 @@ contracts/out/
 contracts/cache/
 test-results/
 playwright-report/
+.playwright-cli/
 infrastructure/data/
 docs/research/downloads/
 *.log

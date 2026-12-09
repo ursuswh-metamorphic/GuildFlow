@@ -10,6 +10,7 @@ No reference-product logos or screenshots are copied into the application. All c
 | Foundry 1.7.1 | https://github.com/foundry-rs/foundry / MIT or Apache-2.0 | Build/test tools; no source copied. |
 | MinIO source 9e49d5e7a648f00e26f2246f4dc28e6b07f8c84a | https://github.com/minio/minio / AGPL-3.0 | Separate optional local development container, synthetic data only; license included in image. Not linked into app. Review maintenance/security before any real evidence use. |
 | PostgreSQL | https://www.postgresql.org/ / PostgreSQL License | Local database container. |
+| DM Sans / Barlow Condensed | Packaged SIL Open Font License 1.1 in [DM Sans](apps/web/public/fonts/dmsans/OFL.txt) and [Barlow Condensed](apps/web/public/fonts/barlowcondensed/OFL.txt) | Approved Modern Guild application fonts; original notices retained. Additional exploration fonts retain their adjacent OFL files under docs/design/v2/prototypes/fonts. |
 | Mailpit 1.34.0 | https://github.com/axllent/mailpit / MIT | Pinned local-only synthetic SMTP inbox. |
 | eth-account / eth-abi / eth-keys | https://github.com/ethereum / MIT | EIP-191/EIP-712 encoding and signature recovery; application does not hold user signing keys. |
 | PyJWT 2.15.1 / cryptography 50.0.2 / python-multipart 0.0.34 | https://github.com/jpadilla/pyjwt / https://github.com/pyca/cryptography / https://github.com/Kludex/python-multipart; MIT / Apache-2.0 or BSD-3-Clause / Apache-2.0 | App RS256 authentication, snapshot encryption and multipart text uploads. No user wallet signing. |

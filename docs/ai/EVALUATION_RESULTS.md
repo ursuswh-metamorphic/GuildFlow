@@ -1,4 +1,25 @@
-# Evaluation status — 9 December 2026
+# Evaluation status — 10 December 2026 ICT
+
+## Latest measured continuation
+
+The additional owner-approved continuation observed **9 actual Groq requests** (eight synthetic, one actual project extraction). Its four project slots remain conservatively reserved even though HTTP 413 stopped that job after one call. The separate newly approved **four-call follow-up is unused** and must wait for the existing Client daily window after **10 December 21:51:41.533 ICT**. No paid tier, actor substitution, quota increase or automatic retry is authorized. Provider is paused.
+
+| Actual case | Outcome and limit |
+|---|---|
+| Initial out-of-scope extraction | Correct label, but relation cited a citation handle as a source ID; deterministic validation rejected it |
+| First schema diagnostic | HTTP 400, cause unconfirmed; counted failed request, missing token usage |
+| Corrected extraction + source-only grounding | Exact citations, OUT_OF_SCOPE, independently SUPPORTED; one synthetic request, not a project benchmark |
+| Initial productive discussion timing | False intervention; failure retained |
+| Corrected productive/deadlock timing | NO_INTERVENTION / SURFACE_CONFLICT matched the two owner-reviewed synthetic labels, different prompt revision |
+| Actual synthetic composition | Typed/financial checks passed; operator rejected invented binding committee in O4. Not a complete semantic mediation pass |
+| Actual full-project attempt | Job `50b5a019-4ad8-4141-a225-8bf2955ef12f` failed first call HTTP 413 at 22,358 bytes; no full pipeline, impact result or human proposal generated |
+| Offline prompt-12 projection | 13,698 measured bytes, all three signed sources retained; no outbound request and no provider-limit guarantee |
+
+[Computed traces](runs/final-budget-summary.json): **6,728 input / 2,070 output tokens reported**, a lower bound because the two HTTP failures have no usage. Aggregate HTTP/model latency **10,653 ms**, intentional pacing **191,391 ms**, not end-to-end product latency. Free Plan is owner-confirmed; no billing receipt independently inspected. No B0/B1/B2 comparison or 18-case aggregate accuracy is available. Extraction F1, unsupported acceptance, impact F1 and real-model injection success remain unmeasured.
+
+The eighteen labels remain **single-owner-reviewed synthetic labels**, not independent adjudication. New local engineering regressions (270 Python, 69 Node, 50 Solidity) are software evidence and cannot substitute for model-quality measurements. [Raw actual attempts](runs), [human checkpoint](HUMAN_REVIEW_CHECKPOINT.md), [security review](../security/FINAL_AGENT_SECURITY_REVIEW.md). A complete real project result, application display and human-reviewed proposal are still required. The historical account below is retained for audit.
+
+## Historical eleven-request allowance
 
 Actual **Groq GPT-OSS 120B Free Plan** calls have now been executed: 7 approved project requests and 4 synthetic requests, exhausting the owner's 11-request allowance. Local provider execution is paused. [Full real outcomes, failures and corrective code](../testing/GROQ_LIVE_RESULTS.md), [computed usage/budget](../testing/phase4-groq-budget.json). All full project attempts and the small B2 run FAILED; a final single-source grounding diagnostic returned SUPPORTED for a verbatim operator candidate. No successful full project pipeline, human negotiation or complete benchmark is claimed. Fixture outputs remain separate and cannot be selected through production configuration.
 

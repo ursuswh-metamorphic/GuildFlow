@@ -1,0 +1,31 @@
+{
+  "kind": "COMPUTED_ACTUAL_ADDITIONAL_GROQ_TRACE_SUMMARY",
+  "traceFiles": [
+    "final-stage1.json",
+    "final-stage1-corrected.json",
+    "final-stage1-schema-corrected.json",
+    "final-stage2.json",
+    "final-stage2-corrected.json",
+    "final-project.json"
+  ],
+  "totals": {
+    "requests": 9,
+    "inputTokens": 6728,
+    "outputTokens": 2070,
+    "latencyMs": 10653,
+    "pacingMs": 191391
+  },
+  "usageComplete": false,
+  "failedHttpRequests": 2,
+  "projectJobsSucceeded": 0,
+  "projectJobsFailed": 1,
+  "syntheticTimingCorrected": [
+    "NO_INTERVENTION",
+    "SURFACE_CONFLICT"
+  ],
+  "semanticCompositionReview": "O4 invented binding authority; not accepted",
+  "followupOwnerApprovedMaximum": 4,
+  "followupObservedRequests": 0,
+  "paidSpendAuthorizedUSD": 0,
+  "billingReceiptIndependentlyVerified": false
+}

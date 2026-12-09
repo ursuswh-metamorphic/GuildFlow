@@ -1,0 +1,24 @@
+{
+  "kind": "ACTUAL_ANONYMOUS_FOCUS_DIAGNOSTIC",
+  "colors": [
+    {
+      "color": "rgb(0, 0, 0)",
+      "background": "rgb(255, 255, 255)",
+      "transition": "none",
+      "focused": true
+    },
+    {
+      "color": "rgb(0, 0, 0)",
+      "background": "rgb(255, 255, 255)",
+      "transition": "none",
+      "focused": true
+    },
+    {
+      "color": "rgb(0, 0, 0)",
+      "background": "rgb(255, 255, 255)",
+      "transition": "none",
+      "focused": true
+    }
+  ],
+  "violations": []
+}

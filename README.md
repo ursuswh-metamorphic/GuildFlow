@@ -1,81 +1,78 @@
 # GuildFlow
 
-Phase 4 adds advisory agreement intelligence inside Modern Guild: project-scoped discussion, source-grounded requirement candidates, temporal obligation/evidence graphs, scope impacts, separate mediation decisions and human-reviewed proposals. AI is disabled until an owner configures a compatible structured-output provider; it has no signing, voting or settlement authority. See [architecture/configuration](docs/ai/ARCHITECTURE.md), [pinned research mapping](docs/ai/UPSTREAM_RESEARCH_ANALYSIS.md), [actual evaluation status](docs/ai/EVALUATION_RESULTS.md) and [current implementation status](docs/STATUS.md). Earlier P1 deferrals below describe historical checkpoints, not this explicit Phase 4 authorization.
+**Agree on changing work, verify contributions, and protect each contributor's payment.**
 
-Phase 4 initial verification: 253 Python / 69 Node / 50 Solidity / 37 design tests passed; six responsive AI UI checks passed with labelled render fixtures. [Implementation evidence](docs/testing/PHASE_4_RESULTS.md). The subsequent owner-approved Groq Free Plan run used 11 requests and exposed real source/grounding/context/provider failures; the final single-source diagnostic passed, but full live-model acceptance remains blocked. [Actual outcomes and latest checks](docs/testing/GROQ_LIVE_RESULTS.md). Local review uses **http://localhost:3001**. Groq execution is paused after the authorized allowance; [private setup and operational limits](docs/ai/GROQ_SETUP.md). No complete model benchmark is claimed.
+GuildFlow is an Aevum testnet collaboration MVP for independent software teams and their clients. It brings requirements, responsibilities, evidence and payment decisions into one reviewed workflow. It is not a production financial service; all demonstrated assets are test assets.
 
-GitHub repository: [ursuswh-metamorphic/GuildFlow](https://github.com/ursuswh-metamorphic/GuildFlow).
+The protected Aevum payment flow is real: **three contracts, 26 confirmed public transactions, 2 tUSD8 funded = 1.6 paid + 0.4 refunded**, with zero outstanding balance. Advisory AI is implemented and has real component-level Groq results, but **complete live project AI/negotiation acceptance is still pending**. [Current release gates](docs/FINAL_RELEASE_REPORT.md).
 
-Testnet collaboration infrastructure: **Agreement → Task → Evidence → Acceptance → Settlement**.
-Modern Guild full-stack testnet MVP: authentication, workspaces, guided agreements, evidence, independent escrow tranches and continuous reconciliation. Actual Aevum deployment and the first 2 tUSD8 settlement are verified. This is not a production financial service; no mainnet or real funds.
+![Modern Guild authenticated workspace — scripted synthetic local demonstration](docs/design/release/lead-workspace-1440.png)
 
-## Review first
+This screenshot uses actual local application records on Anvil, a synthetic MOCK token and scripted test participants. It is not a live LLM result, independent human consensus or a new Aevum transaction. The approved [Modern Guild visual system](DESIGN.md) uses original survey artwork, Barlow Condensed and DM Sans.
 
-- [Current status](docs/STATUS.md), [approved C01/D01 ADR](docs/architecture/adr/0001-agreement-candidates-and-previous-hash.md), [actual tests](docs/testing/RESULTS.md).
-- [Registry walkthrough](docs/operations/REGISTRY_VERTICAL_SLICE.md), [Evidence and protected settlement](docs/operations/EVIDENCE_PROTECTED_SETTLEMENT.md), [Aevum deployment and wallet requirements](docs/operations/AEVUM_DEPLOYMENT.md).
-- [Approved Modern Guild design](DESIGN.md), [final visual checkpoint](docs/design/production/FINAL_VISUAL_QA.md).
-- [Actual Aevum results](docs/testing/AEVUM_LIVE_RESULTS.md): three contracts, 25 confirmed transactions, **2 = 1.6 paid + 0.4 refunded**, zero outstanding/escrow/allowance. [Final P0 acceptance checkpoint](docs/testing/FINAL_P0_ACCEPTANCE.md) explicitly records remaining gates.
+## The workflow
 
-Modern Guild is owner-approved and implemented. Earlier exploration concepts remain historical design evidence. Actual GitHub OAuth/source collection/Merkle proof/public anchor/project revocation and fresh webhook redelivery passed. Real MetaMask binding and EIP-712 signature are backend-verified; remaining extension transaction and operational acceptance are explicit in [the wallet report](docs/testing/WEBHOOK_METAMASK_HARDENING.md). P0 is not declared complete. The explicitly authorized Phase 4 advisory implementation and its remaining live-model gates are described above.
+1. **Agree:** verified accounts bind wallets; a client, 2–5 contributors and a resolver review versioned manifests. All fixed parties sign financial commitments using EIP-712. Votes are advisory.
+2. **Coordinate:** define tasks, exact allocations, acceptance criteria and deadlines. A funded milestone's terms and recipients stay immutable across later amendments.
+3. **Record evidence:** collect an authorized GitHub PR through a read-only App, or upload inert text privately. Verify canonical hashes and independent scoped Merkle proofs. Recorded, source verified, accepted and paid are distinct states.
+4. **Review change:** advisory intelligence extracts cited requests, independently checks grounding, compares signed scope, traverses stored impact paths and separates intervention timing from composition. Humans review/edit/reject/submit proposals through existing governance.
+5. **Settle independently:** each contributor has a separate tranche with submission, acceptance, challenge, bounded dispute resolution and deterministic timeout. Fixed-recipient claims cannot pay twice.
 
-## Local environment
+## Run the reproducible Docker demo
 
-Verified tools: Node 22.14.0/npm 10.9.2, Python 3.12.2, uv 0.13.7, Docker Desktop engine 29.2.1; pinned Foundry 1.7.1, Solidity 0.8.30 / Paris and OpenZeppelin 5.4.0. Aevum's MCOPY incompatibility and dependency decision are recorded in ADR 0003. Exact npm/uv dependencies and immutable CI action references are committed.
+Requires Git, Docker with Linux containers and Compose v2. It needs no owner database, wallet keystore, Groq key, OAuth credential or copied dependency folder. Published ports bind loopback only.
 
-**Windows G: is exFAT. npm workspace links require NTFS.** Keep source here, prepare a dedicated local development copy using:
-
-```powershell
-pwsh -File .\scripts\prepare-windows-dev.ps1
+```sh
+git clone --branch foundation/phase-0 https://github.com/ursuswh-metamorphic/GuildFlow.git
+cd GuildFlow
+docker compose -f compose.release.yaml up -d --build
+docker compose -f compose.release.yaml --profile seed run --build --rm --no-deps seed
 ```
 
-This copies project source to `$env:TEMP\GuildFlow-phase0-20261129` without deleting source files, then installs locked dependencies using Git Bash for Foundry's POSIX postinstall (`npm ci` refreshes that copy’s dependency directory). Intentional source changes and generated/QA outputs must be copied back to G:. Prefer a normal NTFS Git checkout for ongoing work. Do not put keys in either location.
+Open **http://localhost:3100**, sign in as `demo-lead@example.com` or `demo-client@example.com`, and retrieve the one-use code from **http://localhost:28026**. Select **Synthetic Docker protected settlement**. Allow several minutes for real local confirmations/challenge expiry. The seed demonstrates actual HTTP/SMTP/database/local-chain activation, evidence, funding, partial dispute and conservation; all participant decisions are explicitly scripted synthetic actions. AI defaults **off** and seed makes **zero model requests**.
 
-On NTFS/Linux/macOS from the repo root:
+The local chain is **31337 / MOCK**, separate from official **44005 / tUSD8**. Repeated completed seed returns the existing workspace. `docker compose -f compose.release.yaml down` preserves data. [Configuration, migrations, persistence, guarded reset and troubleshooting](docs/operations/REPRODUCIBLE_DOCKER_DEMO.md). Until owner-approved publication, access to the private GitHub repository is required.
+
+## Architecture and security
+
+Next.js/TypeScript forms and same-origin proxy connect to a modular-monolith FastAPI service. PostgreSQL stores private encrypted snapshots, immutable histories and durable jobs. A worker handles authenticated GitHub delivery processing, event backfill/indexing, canonical block checks and reorg recovery. OpenAPI types and contract ABIs are generated.
+
+Owner-approved model context crosses a separate advisory boundary: strict structured outputs, exact citation handles, independent grounding, deterministic graph traversal, current-version/ACL rechecks, resource budgets and human proposal review. The model has **no wallet, shell, SQL or arbitrary HTTP tools**, and cannot accept evidence, cast votes, adjudicate disputes or release funds. Read-only claim recommendations derive from confirmed contract state. No autonomous executor is enabled.
+
+[Editable architecture diagram](docs/architecture/guildflow-release.drawio) · [AI architecture](docs/ai/ARCHITECTURE.md) · [final agent security review](docs/security/FINAL_AGENT_SECURITY_REVIEW.md) · [financial specifications](docs/07_SMART_CONTRACT_SPEC.md) · [nonce-bound recovery](docs/testing/TRANSACTION_REPLACEMENT_RESULTS.md).
+
+The research methods are inspired by [ReqLens](https://github.com/pld4kor-dot/ReqLens/tree/17630ea3150a86c1183346611564095254d5c346) and [ProMediate-Eval](https://github.com/microsoft/ProMediate-Eval/tree/6b4b857d1304a9f18ef100511d53f9694762f597). This is an independent bounded implementation, not a full reproduction or a claim of academic novelty. CaMeL/AgentDojo inform boundary/testing principles; no benchmark equivalence or immunity is claimed. [Pinned research mapping](docs/ai/UPSTREAM_RESEARCH_ANALYSIS.md), [third-party notices](NOTICE.md).
+
+## Actual Aevum evidence
+
+Solidity **0.8.30**, EVM **Paris**, OpenZeppelin **5.4.0**. Reuse existing deployments; do not rerun a deployment operator as setup.
+
+| Contract / asset | Verified Aevum address |
+|---|---|
+| AgreementRegistry | [0x516d806ef09673c69ad2835a03ff4ef52d8a3735](https://explorer-test.qday.info/address/0x516d806ef09673c69ad2835a03ff4ef52d8a3735) |
+| EvidenceRegistry | [0xd8785373b0176ba990e19f8b4e0e3d29e5b9a5a8](https://explorer-test.qday.info/address/0xd8785373b0176ba990e19f8b4e0e3d29e5b9a5a8) |
+| MilestoneEscrow | [0x63a2adc3eda77d00e7839adfc5af8b52760ffb01](https://explorer-test.qday.info/address/0x63a2adc3eda77d00e7839adfc5af8b52760ffb01) |
+| Official tUSD8, six decimals | [0x456569838f1d43009a91eba4263147afd7233483](https://explorer-test.qday.info/address/0x456569838f1d43009a91eba4263147afd7233483) |
+
+[26 freshly checked canonical receipts, runtime/bindings and conservation](docs/testing/final-aevum-read.json) · [public payment walkthrough](docs/testing/AEVUM_LIVE_RESULTS.md) · [actual GitHub-source anchor transaction](https://explorer-test.qday.info/tx/0x910c8064af0763442c5cf681baefdadd4eb4bd0b6c00d415e4cf990ec822e969) · [independent Merkle verification](docs/testing/github-anchor-independent.json).
+
+GitHub OAuth, numeric source identity, PR collection, anchor, redelivery/dedup and project revocation were verified. The project grant remains intentionally revoked; reauthorization is needed only for future imports. Hash/provenance does not prove authorship or work quality. No new public transaction is needed to inspect existing evidence.
+
+## AI provider and measured results
+
+Groq Free Plan, `openai/gpt-oss-120b`, explicit owner data-sharing/request allowance only. Keys stay in private local configuration outside Git; never paste credentials into issues/chat. [Setup](docs/ai/GROQ_SETUP.md), [bounded acceptance plan](docs/ai/LIVE_ACCEPTANCE_PLAN.md).
+
+The latest continuation observed **9 requests**, including HTTP 400/413 failures. Corrected synthetic extraction/grounding and two timing decisions passed; one composition option invented authority and was rejected at semantic review. The actual project job failed HTTP 413; prompt-12 projection is tested offline and awaits its authorized follow-up. No complete B2 workflow, 18-case benchmark score or human negotiation success is claimed. [Measured evaluation and raw outputs](docs/ai/EVALUATION_RESULTS.md).
+
+## Development and verification
+
+Pinned tools: Node **22.14.0**, npm **10.9.2**, Python **3.12.2**, uv **0.13.7**, Foundry **1.7.1**. Dependencies are locked in `package-lock.json` and `backend/uv.lock`. On Windows use NTFS for host npm workspace links; Docker avoids this host-link requirement.
 
 ```sh
 npm ci
-cd backend
-uv sync --frozen
-cd ..
-```
-
-On Windows use `npm ci --script-shell "C:\Program Files\Git\bin\bash.exe"`. No MCP installation is needed.
-
-## Run foundation stack
-
-```sh
-docker compose up -d --build
-docker compose --profile storage up -d --build objects
-node scripts/smoke-compose.mjs
-```
-
-| Service | Local address / purpose |
-|---|---|
-| Web | http://127.0.0.1:3000 — Modern Guild application |
-| API | http://127.0.0.1:8000/docs — authentication, wallet, workspace, agreement and health routes |
-| PostgreSQL | 127.0.0.1:15432 — local-only credentials in Compose/.env.example |
-| Anvil | http://127.0.0.1:8545 — chain 31337, public disposable test accounts |
-| Mailpit | http://127.0.0.1:18025 inbox; SMTP :11025 — synthetic local email |
-| Private S3 (optional) | http://127.0.0.1:19000; console :19001 |
-
-This Windows machine currently uses Mailpit http://localhost:28025 because Windows reserved the default port range. Set `GUILDFLOW_MAILPIT_HTTP_PORT=28025` in an ignored local environment file and pass it to the Mailpit-only Compose command; default CI/other environments remain 18025. SMTP stays 11025. See [local owner setup and receiver recovery](docs/operations/P0_BROWSER_OWNER_SETUP.md). Do not replace the running Aevum API/worker configuration with a port-only file.
-
-API readiness requires DB, fresh worker heartbeat, expected RPC chain and fresh latest block. It does not prove email delivery or financial finality. Worker processes bounded durable GitHub deliveries and continuous historical/event reconciliation with canonical checks and reorg recovery. Ports are loopback-bound; Compose credentials are public local examples.
-
-First run `docker compose build migrate api worker`, then compile contracts and run `node scripts/deploy-local-registry.mjs`. Generate an ignored local encryption key with `node scripts/configure-local-evidence.mjs`. Start the API with `docker compose --env-file .env.local-registry --env-file .env.local-evidence up -d --no-deps migrate api worker` while DB/Anvil/Mailpit are running. Avoid `up --build` afterward: it can recreate ephemeral Anvil. The deployer creates actual local AgreementRegistry, MOCK token, EvidenceRegistry and MilestoneEscrow. See the walkthroughs for real local signatures, funding, anchoring and protected settlement. No private key is accepted by the API.
-
-Official MinIO Docker Hub/Quay images were inaccessible. Optional storage builds a pinned official source commit (see Dockerfile/NOTICE); build needs network. It is synthetic infrastructure smoke only. This slice stores bounded AES-GCM-encrypted snapshots in private PostgreSQL. Production retention/erasure, scanning, access audit, key rotation and storage selection remain open.
-
-Stop without deleting data: `docker compose --profile storage down`. Anvil state is ephemeral. Do not run volume-removal commands unless you intend to discard local data.
-
-## Verify and regenerate
-
-Run from the NTFS development copy (or supported checkout):
-
-```sh
+uv sync --frozen --project backend
 npm run test:contracts
 npm test
-npm run format:check
 npm run check:generated
 npm run typecheck
 npm run build
@@ -84,23 +81,15 @@ npm audit --audit-level=moderate
 cd backend
 uv run --frozen ruff check .
 uv run --frozen ruff format --check .
-uv run --frozen alembic upgrade head
-uv run --frozen python -m pytest -q
-uv run --frozen python -m scripts.smoke_storage
+uv run --frozen pytest -q
 ```
 
-Set `GUILDFLOW_TEST_DATABASE_URL` to the local database URL from .env.example to enable PostgreSQL integration tests; absent that variable they are explicitly skipped. Set `GUILDFLOW_RUN_CHAIN_E2E=1` with Anvil and Mailpit running for the actual SMTP/PostgreSQL/Anvil registry E2E. Tests migrate isolated random database schemas and remove only their own schemas. Python uses GUILDFLOW_ environment variables; `.env.example` is documentation, not automatically loaded. Private-S3 smoke uses its own random synthetic bucket, verifies an authenticated round trip and anonymous 403, then removes only that bucket.
+For full integration set `GUILDFLOW_TEST_DATABASE_URL`, `GUILDFLOW_TEST_RPC_URL`, `GUILDFLOW_RUN_CHAIN_E2E=1` and SMTP/Mailpit ports as documented in [final verification](docs/testing/FINAL_RELEASE_VERIFICATION.md). Tests migrate isolated schemas; use a disposable Anvil, never reset the original history. Compile contracts before Node deployment-verifier tests. Generate OpenAPI/types/ABI together; see [artifact plan](docs/architecture/SHARED_ARTIFACTS.md).
 
-Keep the shown order on a fresh clone: contract tests compile the artifacts consumed by the Node deployment-verifier tests. Running `npm test` first fails when `contracts/out` does not exist. `python -m pytest` also avoids relying on a generated pytest launcher that this Windows machine's application-control policy rejects; no host security policy change is needed. [Actual fresh-clone install/build/smoke evidence](docs/testing/FRESH_CLONE_RESULTS.md).
+Actual current local regression: **270 Python, 69 Node, 50 Solidity**, with fuzz/invariants and real local payment integration. Generated consistency, typecheck/build and audits passed. [Exact commands, CI, screenshots, failures and evidence limits](docs/testing/FINAL_RELEASE_VERIFICATION.md). These counts are software tests, not model-quality metrics.
 
-`npm run smoke:anvil` deploys a local MOCK ERC20 and checks 72/63/45 transfers using unlocked Anvil accounts. It refuses non-31337 chains. It is **not escrow or Aevum acceptance**. Run it on a fresh local chain, since its fixture expects initially zero recipient token balances.
+## Release status and next steps
 
-`npm run smoke:aevum` is read-only. `npm run aevum:suite -- preflight` simulates constructors; prepare/record validates sequential deployment receipts and bindings. Existing actual deployments are under deployments/aevum; reuse them. The separate owner-authorized encrypted-keystore operator has already completed the bounded public-chain smoke. Never rerun it as a generic setup step. See the [demo runbook](docs/operations/DEMO_RUNBOOK.md), [hosted preparation](docs/operations/PRODUCTION_DEPLOYMENT.md) and [AI integration readiness](docs/architecture/AI_AGENT_INTEGRATION_READINESS.md).
+The testnet core and runnable local payment package are demonstrated. Complete real-project AI acceptance, human-reviewed proposal, remaining extension-payment/operational checks and final responsive evidence are separately tracked in [TC01–TC21](docs/testing/FINAL_P0_ACCEPTANCE.md). Priorities are reliability and review, not autonomous signing, a new graph database or additional chains.
 
-Schema/fixture generation order: [shared artifact plan](docs/architecture/SHARED_ARTIFACTS.md). No hand-written duplicate API types; registry and test-only ABIs come from Solidity artifacts. The user-supplied repository is configured as `origin`; the review branch is `foundation/phase-0`. Publication and CI verification status are recorded in [STATUS.md](docs/STATUS.md). The owner authorizes pushing new code after each completed work turn, following the checks and reporting rules in AGENTS.md.
-
-## Scope and limitations
-
-Implemented: authentication/wallet/ACL, unanimous registry commitments, scoped evidence roots, immutable per-contributor escrow, claims/disputes/timeouts, amendment safety, GitHub collector/provenance, independent proofs, task/milestone/proposal/voting APIs, guided Modern Guild UI and persistent chain reconciliation. Actual local and Aevum payment evidence is recorded in [RESULTS.md](docs/testing/RESULTS.md). The existing read-only GitHub App has completed actual numeric-author source collection, independent proof, public anchoring, project disconnection and webhook retry/dedup. The project grant remains intentionally disconnected after that test; future imports need reauthorization. Real MetaMask bind/signature passed; extension transaction/recovery, hosted operations and full TC01–21 acceptance remain partial. No AI features, proof of work quality, legal enforceability or production security are claimed. See [security review](docs/security/P0_SECURITY_REVIEW.md), [specs](docs) and [AGENTS.md](AGENTS.md).
-
-The existing GitHub repository was supplied by the owner. No registration, deployment, submission or source license has been created on the owner's behalf. Third-party notices: [NOTICE.md](NOTICE.md).
+Registration/team/track, source license, public repository approval, video access and final submission need owner confirmation. No public application hosting or hackathon submission has been performed. [Evidence index](docs/submission/EVIDENCE_INDEX.md) · [demo runbook](docs/operations/FINAL_DEMO_RUNBOOK.md) · [pitch](docs/submission/PITCH_CONTENT.md) · [video script](docs/submission/VIDEO_SCRIPT.md) · [submission checklist](docs/submission/FINAL_SUBMISSION_CHECKLIST.md) · [publication review](docs/security/PUBLICATION_REVIEW.md).

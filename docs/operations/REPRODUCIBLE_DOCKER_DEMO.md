@@ -10,7 +10,7 @@ Prerequisites: Git, Docker Engine/Desktop with Linux containers, current Docker 
 git clone --branch foundation/phase-0 https://github.com/ursuswh-metamorphic/GuildFlow.git
 cd GuildFlow
 docker compose -f compose.release.yaml up -d --build
-docker compose -f compose.release.yaml --profile seed run --build --rm seed
+docker compose -f compose.release.yaml --profile seed run --build --rm --no-deps seed
 docker compose -f compose.release.yaml ps
 ```
 
@@ -18,7 +18,7 @@ Until owner-approved publication, GitHub access to this private repository is re
 
 Open **http://localhost:3100**. Sign in as `demo-lead@example.com` or `demo-client@example.com`; retrieve the current one-use sign-in code at **http://localhost:28026**. Other scripted test identities: `demo-contributor-2@example.com`, `demo-contributor-3@example.com`, `demo-resolver@example.com`. Never treat possession of this deliberately public local inbox as hosted authentication security.
 
-Select **Synthetic Docker protected settlement**. Inspect one active version with five actual local EIP-712 signatures, three tasks, three inert encrypted uploads (RECORDED, not GitHub SOURCE_VERIFIED), scoped anchors/submissions, two accepted tranches and one partial dispute/resolver award. Scripted local final conservation is **2 mock units = 1.6 paid + 0.4 refunded**, no outstanding claim. The existing interface uses six-decimal tUSD8 formatting; on chain 31337 this is the explicitly synthetic **MOCK token**, never official tUSD8. AI remains unavailable until the operator supplies a separately authorized provider configuration. No actual model response is invented by the seed.
+Select **Synthetic Docker protected settlement**. Inspect one active version with five actual local EIP-712 signatures, three tasks, three inert encrypted uploads (RECORDED, not GitHub SOURCE_VERIFIED), scoped anchors/submissions, two accepted tranches and one partial dispute/resolver award. Scripted local final conservation is **2 MOCK = 1.6 paid + 0.4 refunded**, no outstanding claim. The interface labels this local 31337 token **MOCK**, with six-decimal amounts. Official tUSD8 labels require the matching configured Aevum chain/token. AI remains unavailable until the operator supplies a separately authorized provider configuration. No actual model response is invented by the seed.
 
 The seed uses only Anvil's deliberately unlocked disposable accounts through its local Docker network. It neither generates/imports owner wallets nor exports keys. It waits for actual local block confirmations and challenge expiry, rather than fast-forwarding beyond the API's RPC-freshness limit; allow several minutes. Synthetic script signatures, decisions and dispute statements are not human negotiation acceptance. Do not reuse these identities or public demo credentials on a public network.
 

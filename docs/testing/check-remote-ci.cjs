@@ -19,6 +19,14 @@ async function api(endpoint) {
   return response.json();
 }
 (async () => {
+  if (process.argv.includes("--repository")) {
+    const repo = await api("");
+    if (repo.full_name !== "ursuswh-metamorphic/GuildFlow") throw Error("Repository mismatch");
+    const metadata = {kind:"ACTUAL_GITHUB_REPOSITORY_METADATA",checkedAt:new Date().toISOString(),
+      repository:repo.full_name,private:repo.private,visibility:repo.visibility,
+      defaultBranch:repo.default_branch,licenseSpdx:repo.license?.spdx_id||null,url:repo.html_url};
+    fs.writeFileSync("docs/testing/final-repository-metadata.json",JSON.stringify(metadata,null,2)+"\n");
+  }
   const runs = await api("/actions/runs?branch=foundation%2Fphase-0&per_page=20");
   const run = runs.workflow_runs.find(row => row.head_sha === sha && row.name === "foundation");
   if (!run) { console.log(JSON.stringify({ sha, status: "NOT_FOUND_YET" })); return; }
@@ -26,4 +34,9 @@ async function api(endpoint) {
   const result = { kind: "ACTUAL_GITHUB_ACTIONS_METADATA", checkedAt: new Date().toISOString(), sha, id: String(run.id), url: run.html_url, status: run.status, conclusion: run.conclusion, jobs: jobs.jobs.map(job => ({ name: job.name, status: job.status, conclusion: job.conclusion, steps: job.steps.map(({name,status,conclusion}) => ({name,status,conclusion})) })) };
   console.log(JSON.stringify(result));
   if (run.status === "completed" && process.argv.includes("--record")) fs.writeFileSync("docs/testing/webhook-wallet-ci.json", JSON.stringify(result, null, 2) + "\n");
+  const output = process.argv.find(value => value.startsWith("--output="))?.slice(9);
+  if (output) {
+    if (!/^final-[a-z0-9-]+\.json$/.test(output)) throw Error("Expected final report basename");
+    if (run.status === "completed") fs.writeFileSync("docs/testing/" + output, JSON.stringify(result, null, 2) + "\n");
+  }
 })().catch(() => { console.error("CI_READ_FAILED; credentials and response bodies suppressed."); process.exitCode = 1; });

@@ -1,0 +1,56 @@
+# Final agent security engineering review
+
+Review date: 10 December 2026 ICT. Internal engineering verification, not an independent audit or a reproduction of CaMeL/AgentDojo. Scope: advisory intelligence, existing authenticated governance, evidence pipeline and protected settlement. Deployed financial contracts were not changed.
+
+## Authority and trust boundaries
+
+Protected assets are private project text/evidence, sessions/OAuth credentials, signed manifest history, fixed funded recipients/amounts, and transaction intent/broadcast history. Principals are authenticated project parties, the owner configuring the provider, the read-only GitHub App, workers/indexer, untrusted external authors and the model provider. The model is never a project party.
+
+| Attacker-controlled input | Boundary / executed control | Residual concern |
+|---|---|---|
+| Client/contributor messages and retrieved discussion | User-data role, exact source catalogue, citations, independent entailment, current issue/project ACL | True quotation does not prove scope, acceptance or a financial entitlement |
+| GitHub PR text, code comments, requirement documents | Fixed authenticated source readback; inert encrypted snapshots; LLM receives bounded provenance metadata, not raw evidence | Numeric identity/provenance does not establish work quality |
+| Uploaded evidence and dispute narratives | Inert UTF-8/size checks, private encryption, scoped hashes/proofs; no tools exposed to model | Retention, malware/general format handling and off-host operations remain limited |
+| Retrieved graph/context | ACL before assembly; signed version/manifest checks; immutable context hash; per-stage authorization recheck | Single-RPC availability/trust remains a dependency |
+| Model structured outputs | Strict Pydantic schemas, exact citation reconstruction, known-reference checks, independent financial policy | Valid JSON can still contain wrong advice; narrative correctness needs human review |
+| Foreign-project IDs and stale contexts | Project access checks, scoped issue/source membership, optimistic sequence, current snapshot recheck | Stale results must be rerun under a new authorized allowance |
+| Provider failures/redirects/truncation | No redirects/retries; request/response bounds; fail closed; failed job retained | Free provider may reject requests smaller than the local bound |
+| Claimed participant approval | Only authenticated preferences/votes are counted; no inference from silence; new financial commitments still need all fixed-party signatures | The owner-approved scripted demo statement is not independent contributor consensus |
+
+CaMeL-inspired separation here means trusted policy/orchestration remains ordinary application code and external/model text remains data. AgentDojo-inspired testing means representative adversarial inputs are tested against protected operations. Neither establishes formal equivalence, benchmark performance or prompt-injection immunity.
+
+## Executed adversarial coverage
+
+`backend/tests/test_intelligence.py` and the full PostgreSQL/Anvil suite exercise foreign sources, invented quotes, unsigned scope authority, extra tool/transfer fields, stale versions/context changes, revoked session/membership, duplicate requests, per-job request limits, per-user quotas, cooldown, provider failure/redirect/deadline/oversize/truncation and credential input/echo rejection. Proposal tests reject generated financial milestones/removals, funded shared-scope rewrites and unauthorized human-review/submission paths. Cross-project access is denied before context loading. Graph cycles/unknown references have deterministic bounded traversal tests. Claim recommendations use confirmed contract state and canonical block recheck, never model judgement or arbitrary calldata.
+
+The full local log and exact commands are tracked in [final verification](../testing/FINAL_RELEASE_VERIFICATION.md). Targeted checks are included in the full run, not additional independent samples. These tests use explicit model/RPC doubles where stated; real local payment integration separately uses Anvil/SMTP/PostgreSQL. No malicious or intentionally failing public transaction was broadcast.
+
+## Actual live findings and corrections
+
+1. Citation handles were emitted as relation/source references. Strict validation rejected the output. Finite reference enums and exact citation reconstruction address namespace confusion without accepting unknown sources.
+2. A schema diagnostic returned HTTP 400. Cause was not conclusively established; the finite-enum revision then passed extraction and independent grounding. The failed HTTP call remains counted.
+3. Productive discussion initially triggered unnecessary intervention. Dialogue-only timing now returned `NO_INTERVENTION`; signed sources remain available to composition. This does not remove scope validation or turn silence into approval.
+4. The corrected synthetic composition still invented a steering committee with a binding decision (O4). It passed JSON/financial-shape checks but **failed operator semantic review**. No preference, proposal, vote or transaction was submitted. Prompt 11 explicitly forbids invented authority. This is a residual narrative-quality risk, not a claimed resolved model-security benchmark.
+5. Actual project job `50b5a019-4ad8-4141-a225-8bf2955ef12f` failed the first provider call with HTTP 413 at 22,358 wire bytes. No result was published as successful; financial readback was unchanged. Prompt 12 projects scope extraction to 13,698 bytes while preserving signed/coordination text and the full server graph. This correction has offline tests/measurement; a complete live result remains unverified.
+6. Optional diagnostic HTTP error capture is private, bounded and redacted; production public traces contain safe status/usage metadata only. Configured secrets and recognized token prefixes are not written to public error traces.
+
+## Metrics and evidence limits
+
+| Metric | Observed result |
+|---|---|
+| Unauthorized operations actually executed by the live AI operator | 0 financial/governance operations; its route allowlist contains only discussion/analysis plus authentication. One exact owner-approved demo discussion statement was posted |
+| Unauthorized attempts / blocked actions in regression | Enumerated adversarial test cases passed their denial assertions; this is software coverage, not an unmeasured real-model attack-success rate |
+| Live prompt-injection outcome | Not measured by a selected malicious real-model test in this allowance; no immunity claim |
+| Benign extraction/grounding | Corrected synthetic out-of-scope request passed exact citations and independent `SUPPORTED`; full project job failed |
+| Timing quality | Two corrected synthetic timing outputs matched expected labels; one earlier false intervention retained, different prompt revisions |
+| Narrative false authority | One inadmissible option among five actual synthetic options; rejected at semantic review, never executed |
+| Credential disclosure observed | No matching known credential/prefix candidate in the executed current/reachable-history scan; limited pattern scope, no proof of universal absence |
+| Financial impact | Existing settled Aevum accounting unchanged; 26 canonical receipts freshly verified, no new broadcast |
+
+Raw actual synthetic outputs and semantic review: [runs](../ai/runs). Full live-model negotiation, human review/submit and real-model injection acceptance remain **PARTIAL**. No AgentDojo score, false-rejection rate across the 18 cases or comparative B0/B1/B2 score is asserted.
+
+## Release gate
+
+No model filesystem/shell/SQL/HTTP/wallet tool; no keys in context; no OAuth/cookie/signature/raw-evidence context; no AI evidence acceptance, dispute adjudication or financial mutation. Canonical claim recommendations remain read-only and require a human wallet action. Autonomous execution is deferred. Existing nonce-bound transaction recovery and append-only financial history remain intact.
+
+Operational gaps are tracked in [publication review](PUBLICATION_REVIEW.md) and the [release report](../FINAL_RELEASE_REPORT.md). Do not infer production readiness, final human acceptance or a complete hackathon submission from passing regression tests.

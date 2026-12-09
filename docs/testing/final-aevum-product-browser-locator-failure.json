@@ -1,0 +1,31 @@
+{
+  "kind": "ACTUAL_AUTHENTICATED_APPLICATION_BROWSER_REVIEW",
+  "screens": [],
+  "pageErrors": [],
+  "modelCalls": 0,
+  "walletRequests": 0,
+  "financialMutations": 0,
+  "renderInterception": false,
+  "failureHeadings": [
+    "Agreement intelligence",
+    "Project discussion",
+    "Open a negotiation issue",
+    "Add a request or response",
+    "AI agreement intelligence",
+    "Verified settlement review"
+  ],
+  "failureLabels": [
+    "ProjectChoose a private projectMetaMask P0 signing-onlyAevum protected settlement 1cd15772413e",
+    "Issue title",
+    "Negotiation issueChoose an issueGroq smoke: prospective mobile onboardingPhase 4 browser QA 1796817538872Phase 4 browser QA 1796816967473Phase 4 browser QA 1796808481810Phase 4 browser QA 1796808443975Phase 4 browser QA 1796808362677Phase 4 browser QA 1796808182427Phase 4 browser QA 1796807786811Phase 4 browser QA 1796807543244",
+    "Your message",
+    "I authorize sharing this project text with the configured model for advisory analysis.",
+    "Request bounded analysis after my new messages. The mediator chooses whether to intervene; owner-configured request limits apply."
+  ],
+  "failureAlerts": [
+    "The project context exceeded a model input limit. No findings were accepted. Review the shared context and remaining authorized request allowance before requesting another analysis.",
+    ""
+  ],
+  "status": "FAILED",
+  "error": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByText('The project context exceeded a model input limit.', { exact: true }) to be visible\u001b[22m\n"
+}

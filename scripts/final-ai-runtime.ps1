@@ -6,10 +6,10 @@ if (!(Test-Path -LiteralPath '.env.aevum-runtime')) { throw 'Existing Aevum runt
 $composeArguments = @('compose','--env-file','.env.aevum-runtime','--env-file',$privateConfigPath,'-f','compose.yaml','-f','compose.ai-qa.yaml','--profile','ai-qa')
 try {
     if ($Action -eq 'Build') {
-        & docker @composeArguments build api-ai-qa worker
+        & docker @composeArguments build api-ai-qa worker web-ai-qa
     } else {
         $env:GUILDFLOW_AI_ENABLED = if ($Action -eq 'Enable') { 'true' } else { 'false' }
-        & docker @composeArguments up -d --no-deps api-ai-qa worker
+        & docker @composeArguments up -d --no-deps api-ai-qa worker web-ai-qa
     }
     if ($LASTEXITCODE -ne 0) { throw 'Bounded QA runtime operation failed.' }
 } finally { Remove-Item Env:\GUILDFLOW_AI_ENABLED -ErrorAction SilentlyContinue }

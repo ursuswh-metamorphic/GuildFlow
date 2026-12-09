@@ -1,5 +1,13 @@
 # Final P0 hardening checkpoint — 2026-11-29
 
+## Final release checkpoint — 10 December 2026 ICT
+
+**270 Python / 69 Node / 50 Solidity / 37 design tests passed**; targeted subsets are included, not added. Generated clients, typecheck, production builds, Solidity formatting and Ruff passed (137 Python files formatted in the latest check). npm and 52 pinned production Python packages had zero known advisories. [Commands, logs, exact CI and failures](FINAL_RELEASE_VERIFICATION.md).
+
+The independent fresh-clone Docker package ran a complete actual local synthetic payment/evidence/dispute flow, then retained the same state across restart with three snapshot hashes/proof paths checked. **30 authenticated local responsive screens and nine actual Aevum read-only screens passed**, zero axe/page errors/overflow, no rendering interception, wallet requests or model calls. Public readback confirmed **26 existing canonical receipts** and **2 tUSD8 = 1.6 paid + 0.4 refunded**, zero outstanding/held/allowance. Original eight financial/evidence table digests remain unchanged. [Final report](../FINAL_RELEASE_REPORT.md).
+
+Actual model continuation: nine requests, corrected synthetic extraction/grounding/timing pass, one semantically inadmissible composition option rejected, newest full project job HTTP 413. Four more Free requests approved but unused; daily job window opens after **10 December 21:51:41.533 ICT**. No quota bypass or full AI/human-proposal acceptance. Overall P0/release remains **PARTIAL / submission NO-GO** for the explicitly listed owner and real-integration gates. Historical results below retain their original scope.
+
 ## Actual Groq Free Plan continuation — 9 December 2026
 
 **11 actual requests** (7 project/4 synthetic), all within explicit owner allowance; paid budget US$0, no plan upgrade. Three full project attempts FAILED (source span, context size, provider HTTP 413). Synthetic B2 also FAILED despite correct out-of-scope extraction; grounding confused scope with entailment and when returned invalid source IDs. Final source-only one-request project diagnostic returned SUPPORTED for a verbatim operator candidate, not an end-to-end AI success. [Actual results and raw synthetic outputs](GROQ_LIVE_RESULTS.md), [computed request/usage totals](phase4-groq-budget.json).

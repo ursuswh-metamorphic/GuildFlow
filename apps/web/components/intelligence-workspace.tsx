@@ -329,10 +329,18 @@ export function IntelligenceWorkspace({
             </p>
           )}
           {job.errorCode && (
-            <p role="alert">
-              Analysis could not be verified: {job.errorCode}. No findings were
-              accepted.
-            </p>
+            <>
+              <p role="alert">
+                {job.trace.lastHttpStatus === 413 || job.errorCode === "CONTEXT_LIMIT"
+                  ? "The project context exceeded a model input limit."
+                  : "The analysis could not be verified."}{" "}
+                No findings were accepted. Review the shared context and remaining
+                authorized request allowance before requesting another analysis.
+              </p>
+              <Detail title="Technical failure details">
+                <p>{job.errorCode}{job.trace.lastHttpStatus ? ` · HTTP ${job.trace.lastHttpStatus}` : ""}</p>
+              </Detail>
+            </>
           )}
           {result && (
             <>

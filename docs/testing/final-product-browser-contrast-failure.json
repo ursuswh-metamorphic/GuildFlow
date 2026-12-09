@@ -1,0 +1,56 @@
+{
+  "kind": "ACTUAL_AUTHENTICATED_APPLICATION_BROWSER_REVIEW",
+  "screens": [
+    {
+      "role": "lead",
+      "name": "Agreement intelligence",
+      "width": 1440,
+      "chainId": 31337,
+      "source": "ACTUAL_SCRIPTED_SYNTHETIC_DOCKER_RECORDS",
+      "screenshot": "docs/design/release/lead-agreement-intelligence-1440.png",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "role": "lead",
+      "name": "Agreement intelligence",
+      "width": 768,
+      "chainId": 31337,
+      "source": "ACTUAL_SCRIPTED_SYNTHETIC_DOCKER_RECORDS",
+      "screenshot": "docs/design/release/lead-agreement-intelligence-768.png",
+      "overflow": false,
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1
+        }
+      ]
+    }
+  ],
+  "pageErrors": [],
+  "modelCalls": 0,
+  "walletRequests": 0,
+  "financialMutations": 0,
+  "renderInterception": false,
+  "failureHeadings": [
+    "Agreement intelligence",
+    "Project discussion",
+    "Open a negotiation issue",
+    "Add a request or response",
+    "Verified settlement review"
+  ],
+  "failureLabels": [
+    "ProjectChoose a private projectSynthetic Docker protected settlement",
+    "Issue title",
+    "Negotiation issueChoose an issueSynthetic prospective mobile and calendar scope change",
+    "Your message",
+    "I authorize sharing this project text with the configured model for advisory analysis.",
+    "Request bounded analysis after my new messages. The mediator chooses whether to intervene; owner-configured request limits apply."
+  ],
+  "failureAlerts": [
+    ""
+  ],
+  "status": "FAILED",
+  "error": "lead/Agreement intelligence/768 accessibility\n+ actual - expected\n\n+ [\n+   {\n+     id: 'color-contrast',\n+     impact: 'serious',\n+     nodes: 1\n+   }\n+ ]\n- []\n"
+}

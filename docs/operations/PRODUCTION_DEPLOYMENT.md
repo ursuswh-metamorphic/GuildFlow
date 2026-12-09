@@ -19,3 +19,16 @@ Actual local restore drill passed into an isolated disposable PostgreSQL databas
 Provider assessment: Render's free database expires after 30 days and free web services block outbound SMTP ports 25/465/587; these constraints conflict with durable data and the current SMTP configuration. Continuous indexing needs a persistent worker, not request-only execution. A paid managed service or owner-managed Docker host requires budget/hostname approval. Fly volumes are not automatically replicated, so volumes alone are not a backup plan. Sources: [Render free limitations](https://render.com/docs/free), [Render workers](https://render.com/docs/background-workers), [Fly volume durability](https://fly.io/docs/volumes/overview/). No provider was provisioned, priced or purchased.
 
 Unverified: approved hosting provider, actual TLS ingress, managed DB, SMTP delivery, off-host restore drill, fresh-clone hosted smoke and load tests. Do not label this template deployed or production-ready. Owner configuration is required before public exposure.
+
+## Release decision — 10 December 2026
+
+The independently cloned [isolated Docker package](REPRODUCIBLE_DOCKER_DEMO.md) now passes migrations, API/worker/web/SMTP health, complete scripted local settlement, restart and three snapshot/proof checks. It binds loopback, labels Anvil/MOCK and disables AI; it is the verified runnable alternative, not hosted deployment or live-model acceptance.
+
+| Option | Practical fit / verified limit | Decision |
+|---|---|---|
+| Existing owner-managed Docker host | Can retain PostgreSQL, continuous worker and matching encryption-key storage with the current topology. No approved host/HTTPS/SMTP/backup policy has been supplied | Prefer existing approved capacity if owner provides it; otherwise use verified local package |
+| Render Free | Web sleeps after 15 idle minutes; free DB expires after 30 days; free web outbound SMTP ports are blocked. Free selection excludes other service types, including the current continuous worker. [Official limits](https://render.com/docs/free) | Unsuitable as an unchanged durable end-to-end free deployment |
+| Vercel Hobby frontend plus separate backend/data | Potential Next.js hosting; current plan documentation includes backend features, but this particular FastAPI/PostgreSQL/worker/encrypted-evidence topology has not been ported or verified there. [Official plan](https://vercel.com/docs/plans/hobby) | Splitting platforms adds origin/OAuth/secrets/SMTP coordination; defer before deadline |
+| Supabase Free PostgreSQL plus separate app/worker | 500 MB database; pauses after one inactive week. Does not itself establish compatibility of the complete existing application or supply its SMTP/worker configuration. [Official pricing](https://supabase.com/pricing) | Possible managed data component, not a verified whole-product deployment |
+
+Any public path still needs exact HTTPS origin/callback, verified SMTP, private DB TLS, persistent encrypted storage/key custody, continuous indexing and backups. No service was provisioned, purchased or exposed, and no provider pricing guarantee is inferred from a Free label.
