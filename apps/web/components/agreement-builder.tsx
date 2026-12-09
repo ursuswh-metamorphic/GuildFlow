@@ -3,6 +3,7 @@ import { useState } from "react";
 import { units, type Schema } from "../lib/api";
 import { localTime, milestoneSet, unixTime } from "../lib/authoring";
 import { Detail, Field, Form, Json, text } from "./ui";
+import { tokenLabel } from "../lib/token-display";
 
 export function AgreementBuilder({
   project,
@@ -22,6 +23,7 @@ export function AgreementBuilder({
   const active = agreements.find(
     (a) => a.version === project.activeVersion && a.status === "ACTIVE",
   );
+  const currency = tokenLabel(project);
   const [proposalId, setProposalId] = useState("");
   const [excluded, setExcluded] = useState<Set<string>>(new Set());
   const [preview, setPreview] = useState<Schema<"FreezeRequest">>();
@@ -129,7 +131,7 @@ export function AgreementBuilder({
           {preview.manifest.milestones.map((m) => (
             <section key={m.milestoneId} className="review-term">
               <h4>
-                {m.title} · {units(m.budget)} tUSD8
+                {m.title} · {units(m.budget)} {currency}
               </h4>
               <p>{m.scope}</p>
               <p>{m.acceptanceCriteria}</p>
@@ -141,7 +143,7 @@ export function AgreementBuilder({
               </p>
               {m.allocations.map((a) => (
                 <p key={a.payee}>
-                  <code>{a.payee}</code> {units(a.amount)} tUSD8 · fallback
+                  <code>{a.payee}</code> {units(a.amount)} {currency} · fallback
                   payee {Number(a.fallbackPayeeBps) / 100}%
                 </p>
               ))}
@@ -239,7 +241,7 @@ export function AgreementBuilder({
                 }
               />
               <span>
-                {m.title} · {units(m.budget)} tUSD8{" "}
+                {m.title} · {units(m.budget)} {currency}{" "}
                 {funded.has(m.milestoneId)
                   ? "· funded terms locked"
                   : "· prospective work"}

@@ -42,10 +42,12 @@ export function AllocationEditor({
   rows,
   change,
   locked = false,
+  symbol,
 }: {
   rows: ShareDraft[];
   change: (rows: ShareDraft[]) => void;
   locked?: boolean;
+  symbol: string;
 }) {
   let total: string | undefined;
   try {
@@ -78,7 +80,7 @@ export function AllocationEditor({
             <code>{r.payee}</code>
             <div className="form-grid">
               <label className="field">
-                Allocation in tUSD8
+                Allocation in {symbol}
                 <input
                   inputMode="decimal"
                   value={r.amount}
@@ -122,7 +124,7 @@ export function AllocationEditor({
         <strong>
           {total === undefined
             ? "Check allocation amounts"
-            : units(total) + " tUSD8"}
+            : units(total) + " " + symbol}
         </strong>
       </p>
       <p>

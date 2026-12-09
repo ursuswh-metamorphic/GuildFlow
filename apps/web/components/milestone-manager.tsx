@@ -8,6 +8,7 @@ import {
   initialShares,
 } from "./allocation-editor";
 import { Field, Form, Detail, Json, text } from "./ui";
+import { tokenLabel } from "../lib/token-display";
 
 function DurationField({
   name,
@@ -130,7 +131,7 @@ export function MilestoneForm({
             {preview.challengeSeconds}s · resolution {preview.resolutionSeconds}
             s
           </p>
-          <AllocationEditor rows={shares} change={setShares} locked />
+          <AllocationEditor rows={shares} change={setShares} locked symbol={tokenLabel(project)} />
           <p>
             This saves an unsigned draft. It does not amend an agreement or fund
             a payment.
@@ -183,7 +184,7 @@ export function MilestoneForm({
               maximum={90}
             />
           </div>
-          <AllocationEditor rows={shares} change={setShares} />
+          <AllocationEditor rows={shares} change={setShares} symbol={tokenLabel(project)} />
         </fieldset>
       )}
     </Form>

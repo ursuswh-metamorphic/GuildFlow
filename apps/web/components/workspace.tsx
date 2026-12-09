@@ -19,6 +19,7 @@ import { PartyManager } from "./party-manager";
 import { CaseNarratives } from "./case-narratives";
 import { IntelligenceWorkspace } from "./intelligence-workspace";
 import { tokenUnits } from "../lib/authoring";
+import { tokenLabel } from "../lib/token-display";
 type S<
   K extends keyof import("../../../packages/shared/api").components["schemas"],
 > = Schema<K>;
@@ -74,6 +75,7 @@ export default function Workspace() {
     [project, setProject] = useState<S<"ProjectView"> | null>(null);
   const [resources, setResources] = useState<Partial<Resources>>({}),
     [errors, setErrors] = useState<Record<string, unknown>>({});
+  const currency = tokenLabel(project);
   const [version, setVersion] = useState(0),
     [loading, setLoading] = useState(false),
     [error, setError] = useState<unknown>(),
@@ -550,7 +552,7 @@ export default function Workspace() {
           <div className="line" key={k}>
             <span>{k}</span>
             <strong>
-              {units(v)} <small>tUSD8</small>
+              {units(v)} <small>{currency}</small>
             </strong>
           </div>
         ))}
@@ -578,7 +580,7 @@ export default function Workspace() {
                     >
                       <p>{m.milestone.scope}</p>
                       <p>{m.milestone.acceptanceCriteria}</p>
-                      <strong>{units(m.milestone.budget)} tUSD8</strong>
+                      <strong>{units(m.milestone.budget)} {currency}</strong>
                       <Json value={m.milestone} />
                     </Detail>
                   ))
@@ -719,7 +721,7 @@ export default function Workspace() {
                     {a.manifest.milestones.map((m) => (
                       <Detail
                         key={m.milestoneId}
-                        title={m.title + " · " + units(m.budget) + " tUSD8"}
+                        title={m.title + " · " + units(m.budget) + " " + currency}
                       >
                         <p>{m.scope}</p>
                         <p>{m.acceptanceCriteria}</p>
@@ -736,7 +738,7 @@ export default function Workspace() {
                           <div key={x.payee}>
                             <code>{x.payee}</code>
                             <p>
-                              {units(x.amount)} tUSD8 · timeout award{" "}
+                              {units(x.amount)} {currency} · timeout award{" "}
                               {x.fallbackPayeeBps} basis points
                             </p>
                           </div>
@@ -1237,7 +1239,7 @@ export default function Workspace() {
                     )?.milestone.title || m.milestoneId}
                   </h3>
                   <p>
-                    Funded under v{m.version} · {units(m.budget)} tUSD8
+                    Funded under v{m.version} · {units(m.budget)} {currency}
                   </p>
                   <p>
                     Review {m.reviewSeconds}s · challenge {m.challengeSeconds}s
@@ -1247,12 +1249,12 @@ export default function Workspace() {
                     <div className="tranche" key={t.payee}>
                       <code>{t.payee}</code>
                       <div className="line">
-                        <strong>{units(t.amount)} tUSD8</strong>
+                        <strong>{units(t.amount)} {currency}</strong>
                         <span>{t.state}</span>
                       </div>
                       <p>
                         Paid {units(t.paid)} · refunded {units(t.refunded)}{" "}
-                        tUSD8
+                        {currency}
                       </p>
                       <Detail title="Submission and signed timeout policy">
                         <p>Root {t.submissionRoot}</p>
@@ -1383,7 +1385,7 @@ export default function Workspace() {
                 >
                   <h3>{d.tranche.state}</h3>
                   <code>{d.tranche.payee}</code>
-                  <p>{units(d.tranche.amount)} tUSD8</p>
+                  <p>{units(d.tranche.amount)} {currency}</p>
                   <CaseNarratives
                     project={project!}
                     milestoneId={d.milestoneId}
@@ -1392,11 +1394,11 @@ export default function Workspace() {
                   />
                   <div className="line">
                     <span>Paid to contributor</span>
-                    <strong>{units(d.tranche.paid)} tUSD8</strong>
+                    <strong>{units(d.tranche.paid)} {currency}</strong>
                   </div>
                   <div className="line">
                     <span>Returned to client</span>
-                    <strong>{units(d.tranche.refunded)} tUSD8</strong>
+                    <strong>{units(d.tranche.refunded)} {currency}</strong>
                   </div>
                   <Detail title="Canonical chain facts">
                     <Json value={d.tranche} />
@@ -1454,7 +1456,7 @@ export default function Workspace() {
                     </p>
                     <p className="narrative-text">{body.rationale}</p>
                     {body.awardPayeeUnits && (
-                      <p>Payee award {units(body.awardPayeeUnits)} tUSD8</p>
+                      <p>Payee award {units(body.awardPayeeUnits)} {currency}</p>
                     )}
                     <p>
                       Commitment <code>{doc.hash}</code>
@@ -1481,12 +1483,12 @@ export default function Workspace() {
                         key={m.milestoneId + t.payee}
                         value={m.milestoneId + "|" + t.payee}
                       >
-                        {t.payee} · {units(t.amount)} tUSD8
+                        {t.payee} · {units(t.amount)} {currency}
                       </option>
                     )),
                 )}
               </Field>
-              {resolver && <Field name="award" label="Payee award (tUSD8)" />}
+              {resolver && <Field name="award" label={"Payee award (" + currency + ")"} />}
               <Field name="rationale" label="Rationale" type="textarea" />
               <Field
                 name="evidence"
@@ -1768,7 +1770,7 @@ export default function Workspace() {
             ? "Acceptance opens the signed challenge window"
             : "Review the fixed financial commitment"}
         </div>
-        <strong className="amount">{units(value)} tUSD8</strong>
+        <strong className="amount">{units(value)} {currency}</strong>
         {tranche && (
           <p>
             Fixed payee <code>{tranche.payee}</code>
@@ -1783,13 +1785,13 @@ export default function Workspace() {
         {award !== undefined && (
           <p>
             Payee award {units(award)} · client refund{" "}
-            {units((BigInt(value) - BigInt(award)).toString())} tUSD8
+            {units((BigInt(value) - BigInt(award)).toString())} {currency}
           </p>
         )}
         {fundedTerms?.allocations.map((a) => (
           <p key={a.payee}>
             Fixed payee <code>{a.payee}</code>
-            {units(a.amount)} tUSD8
+            {units(a.amount)} {currency}
           </p>
         ))}
       </section>

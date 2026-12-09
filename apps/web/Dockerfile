@@ -7,6 +7,7 @@ COPY packages/blockchain/package.json packages/blockchain/package.json
 RUN npm ci
 COPY apps/web/ apps/web/
 COPY packages/shared/ packages/shared/
+COPY packages/blockchain/chains/ packages/blockchain/chains/
 RUN npm run build
 ENV GUILDFLOW_API_ORIGIN=http://api:8000
 USER node

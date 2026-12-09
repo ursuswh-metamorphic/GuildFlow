@@ -3,6 +3,7 @@ import { useState } from "react";
 import { units, type Schema } from "../lib/api";
 import { milestoneSet } from "../lib/authoring";
 import { Form, Detail, Json } from "./ui";
+import { tokenLabel } from "../lib/token-display";
 
 export function ScopeWizard({
   project,
@@ -30,6 +31,7 @@ export function ScopeWizard({
   const [include, setInclude] = useState<Set<string>>(new Set()),
     [remove, setRemove] = useState<Set<string>>(new Set());
   const funded = new Set(settlement?.milestones.map((m) => m.milestoneId));
+  const currency = tokenLabel(project);
   const terms = milestoneSet(active, drafts, funded);
   const changes: Schema<"ProposalChanges"> = {
     milestones: terms.filter((m) => include.has(m.milestoneId)),
@@ -138,7 +140,7 @@ export function ScopeWizard({
           {terms.map((m) => (
             <section className="review-term" key={m.milestoneId}>
               <h4>
-                {m.title} · {units(m.budget)} tUSD8
+                {m.title} · {units(m.budget)} {currency}
               </h4>
               <p>{m.scope}</p>
               {funded.has(m.milestoneId) ? (
@@ -184,14 +186,14 @@ export function ScopeWizard({
           {changes.milestones?.map((m) => (
             <section className="review-term" key={m.milestoneId}>
               <h4>
-                Add/revise {m.title} · {units(m.budget)} tUSD8
+                Add/revise {m.title} · {units(m.budget)} {currency}
               </h4>
               <p>{m.scope}</p>
               <p>Acceptance: {m.acceptanceCriteria}</p>
               {m.allocations.map((a) => (
                 <p key={a.payee}>
                   <code>{a.payee}</code>
-                  {units(a.amount)} tUSD8 · signed timeout award{" "}
+                  {units(a.amount)} {currency} · signed timeout award{" "}
                   {a.fallbackPayeeBps}/10,000 basis points
                 </p>
               ))}

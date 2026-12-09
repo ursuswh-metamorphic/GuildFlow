@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from "react";
 import { api, units, type Schema } from "../lib/api";
 import { Detail, Feedback, Field, Form, Json, Panel, text } from "./ui";
 import { ScopeWizard } from "./scope-wizard";
+import { tokenLabel } from "../lib/token-display";
 
 type S<
   K extends keyof import("../../../packages/shared/api").components["schemas"],
@@ -36,6 +37,7 @@ export function IntelligenceWorkspace({
   const [message, setMessage] = useState("");
   const [claims, setClaims] = useState<S<"ClaimRecommendations">>();
   const base = `/projects/${project.id}/intelligence`;
+  const currency = tokenLabel(project);
   const refresh = useCallback(async () => {
     try {
       setData(await api<S<"IntelligenceView">>(base));
@@ -619,8 +621,8 @@ export function IntelligenceWorkspace({
               claims.items.map((c) => (
                 <p key={c.milestoneId + c.payee}>
                   {sourceLabel("milestone:" + c.milestoneId)} · funded agreement v{c.agreementVersion} · fixed payee{" "}
-                  {c.payee} · {units(c.payeeUnits)} tUSD8 award /{" "}
-                  {units(c.refundUnits)} tUSD8 refund. {c.state === "ACCEPTED"
+                  {c.payee} · {units(c.payeeUnits)} {currency} award /{" "}
+                  {units(c.refundUnits)} {currency} refund. {c.state === "ACCEPTED"
                     ? `Accepted challenge window elapsed at ${new Date(Number(c.relevantDeadline) * 1000).toLocaleString()}.`
                     : "Resolved award is final; no remaining challenge deadline."}{" "}
                   Review in Escrow ledger before authorizing with your wallet.

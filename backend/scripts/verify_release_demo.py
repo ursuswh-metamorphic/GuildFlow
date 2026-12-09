@@ -5,7 +5,9 @@ import json
 from pathlib import Path
 
 import httpx
+from eth_hash.auto import keccak
 
+from app.protocol.hashing import evidence_leaf, verify_proof
 from scripts.operator_http import synthetic_session
 
 
@@ -52,6 +54,20 @@ def main():
         intelligence = get(prefix + "/intelligence")
         assert intelligence["providerConfigured"] is False
         agreement = next(a for a in get(prefix + "/agreements")["items"] if a["status"] == "ACTIVE")
+        evidence = get(prefix + "/evidence")["items"]
+        for item in evidence:
+            raw = client.get("/api/v1/evidence/" + item["id"] + "/snapshot")
+            assert (
+                raw.status_code == 200 and "0x" + keccak(raw.content).hex() == item["contentHash"]
+            )
+            batch = get("/evidence/" + item["id"] + "/proof")
+            inclusion = next(r for r in batch["records"] if r["id"] == item["id"])
+            assert batch["status"] == "CONFIRMED"
+            assert verify_proof(
+                evidence_leaf(inclusion["record"]),
+                [bytes.fromhex(p[2:]) for p in inclusion["proof"]],
+                bytes.fromhex(batch["root"][2:]),
+            )
         report = {
             "kind": "ACTUAL_LOOPBACK_RELEASE_FUNCTIONAL_VERIFICATION",
             "scriptedSyntheticDemo": True,
@@ -66,6 +82,8 @@ def main():
             "anonymousAccessDenied": True,
             "summary": settlement["summary"],
             "evidenceCount": len(get(prefix + "/evidence")["items"]),
+            "decryptedSnapshotHashesVerified": len(evidence),
+            "independentMerkleProofsVerified": len(evidence),
             "trancheStates": [t["state"] for m in settlement["milestones"] for t in m["tranches"]],
             "aiEnabled": False,
             "providerRequests": 0,

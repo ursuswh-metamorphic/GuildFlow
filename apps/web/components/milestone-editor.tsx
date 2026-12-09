@@ -1,6 +1,7 @@
 "use client";
 import type { Schema } from "../lib/api";
 import { Field, Form, text } from "./ui";
+import { tokenLabel } from "../lib/token-display";
 function amount(value: string) {
   if (!/^\d+(\.\d{1,6})?$/.test(value))
     throw Error("Use a positive amount with at most six decimal places.");
@@ -99,7 +100,7 @@ export function MilestoneEditor({
             <code>{p.walletAddress}</code>
             <Field
               name={p.walletAddress}
-              label="Allocation in tUSD8"
+              label={"Allocation in " + tokenLabel(project)}
               value="0"
             />
             <Field
