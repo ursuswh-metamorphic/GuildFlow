@@ -125,3 +125,41 @@ def test_operator_bounds_fail_before_disclosure_or_consuming_a_request(limits):
         provider.complete("when", {"context": {"sources": []}}, WhenOutput)
     assert calls == [] and provider.trace["requests"] == 0
     assert "when" in provider.trace["localLimitByStage"]
+
+
+@pytest.mark.parametrize(
+    "value", ["gsk_" + "a" * 32, "ghp_" + "b" * 36, "-----BEGIN PRIVATE KEY-----"]
+)
+def test_unknown_credential_format_is_blocked_before_request(value):
+    calls = []
+    provider = StructuredProvider(
+        Settings(ai_enabled=True, ai_endpoint="https://model.invalid/v1", ai_model="test"),
+        httpx.MockTransport(lambda request: calls.append(request)),
+    )
+    with pytest.raises(ProviderUnavailable, match="CREDENTIAL_IN_CONTEXT"):
+        provider.complete("when", {"untrustedMessage": value}, WhenOutput)
+    assert calls == [] and provider.trace["requests"] == 0
+
+
+def test_unknown_credential_echo_never_reaches_captured_output():
+    output = {"decision": "NO_INTERVENTION", "sourceIds": [], "explanation": "gsk_" + "x" * 32}
+    provider = StructuredProvider(
+        Settings(ai_enabled=True, ai_endpoint="https://model.invalid/v1", ai_model="test"),
+        httpx.MockTransport(
+            lambda _: httpx.Response(
+                200,
+                json={
+                    "choices": [
+                        {
+                            "finish_reason": "stop",
+                            "message": {"content": json.dumps(output)},
+                        }
+                    ]
+                },
+            )
+        ),
+        capture_outputs=True,
+    )
+    with pytest.raises(ProviderUnavailable, match="CREDENTIAL_ECHO_BLOCKED"):
+        provider.complete("when", {"context": {"sources": []}}, WhenOutput)
+    assert provider.captured_outputs == [] and provider.trace["requests"] == 1

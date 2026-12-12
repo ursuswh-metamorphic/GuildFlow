@@ -38,6 +38,7 @@ class GithubHTTPFixture:
         self.actor = 100
         self.head = "aa" * 20
         self.fail = False
+        self.fail_status = 503
         self.name = "synthetic/authorized"
         self.calls = []
 
@@ -45,7 +46,7 @@ class GithubHTTPFixture:
         self.calls.append((request.method, str(request.url)))
         assert request.url.host in {"github.com", "api.github.com"}
         if self.fail:
-            return httpx.Response(503, json={"error": "Synthetic service unavailable"})
+            return httpx.Response(self.fail_status, json={"error": "Synthetic source unavailable"})
         path = request.url.path
         if path == "/login/oauth/access_token":
             payload = json.loads(request.content)
@@ -215,6 +216,30 @@ def test_github_server_readback_numeric_identity_private_bytes_and_dedup(api, gh
     assert all("169.254" not in url for _, url in transport.calls)
     outsider = sign_in(api, "evidence-outsider@example.com")
     assert outsider.get(f"/evidence/{data['id']}/snapshot").status_code == 404
+
+
+def test_deleted_source_preserves_private_snapshot_and_canonical_record(api, gh_team):
+    people, project, task, connection, transport = gh_team
+    lead = people[0]
+    first = import_pr(lead, project, task, connection).json()
+    before = lead.get(f"/evidence/{first['id']}/snapshot")
+    assert before.status_code == 200
+    with Session(api.state.engine) as db:
+        row = db.get(Evidence, first["id"])
+        immutable = (row.canonical_jcs, row.record_hash, row.content_hash, row.snapshot_ciphertext)
+    transport.fail, transport.fail_status = True, 404
+    assert import_pr(lead, project, task, connection).status_code == 503
+    after = lead.get(f"/evidence/{first['id']}/snapshot")
+    assert after.status_code == 200 and after.content == before.content
+    with Session(api.state.engine) as db:
+        row = db.get(Evidence, first["id"])
+        assert immutable == (
+            row.canonical_jcs,
+            row.record_hash,
+            row.content_hash,
+            row.snapshot_ciphertext,
+        )
+        assert db.scalar(select(func.count()).select_from(Evidence)) == 1
 
 
 def test_unmatched_claim_is_recorded_then_new_verified_record_supersedes(api, gh_team):

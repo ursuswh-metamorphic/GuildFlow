@@ -1,5 +1,13 @@
 # Final P0 hardening checkpoint — 2026-11-29
 
+## Product continuation — 12 December 2026
+
+Actual full-project Groq prompt-14 workflow/app PASS, four HTTP200 calls, 11,493/1,363 reported tokens; [trace](../ai/runs/product-project.json). Nine authenticated actual responsive screenshots, zero axe/page-error/overflow, no intercepts/model/wallet/financial writes; [report](product-browser.json). Complete preference-memory suite **306 passed**, warning 1, 546.44s. **69 Node / 50 Solidity / 37 design** passed separately; generated API/ABI/fixtures, TS, Next production build, Ruff and npm audit zero passed. Later executor-inclusive final run is recorded when complete, not inferred.
+
+Isolated executor **44 deterministic tests + one actual separate-chain acceptance** passed; one original claim, no replacement/public broadcast, fixed .8 MOCK payout/1.2 outstanding, fee below cap. [Exact details and failed attempts](AGENTIC_SETTLEMENT_RESULTS.md). No existing wallet/key/financial state was replaced. Additional source-deletion/alignment/proposal target: **15 passed**, warning 1, 5.49s. Credential/alignment/proposal target with no DB env: **25 passed, 1 skipped**, warning 1, 0.11s; these overlapping targets are not summed into full counts. An initial target command used a nonexistent test filename and ran zero tests; corrected filename passed.
+
+Actual synthetic comparison: 12 calls, 11 validated runs/one strict alignment rejection; no benchmark F1 claim. Actual Option 1 preparation: one call, 3,817/892 tokens, no governance write, selected output [here](../ai/runs/option-one-preparation.json). Its semantic issues were curated for owner review, not passed through as new acceptance authority. [Measured evaluation and limitations](../ai/EVALUATION_RESULTS.md).
+
 ## Final release checkpoint — 10 December 2026 ICT
 
 **270 Python / 69 Node / 50 Solidity / 37 design tests passed**; targeted subsets are included, not added. Generated clients, typecheck, production builds, Solidity formatting and Ruff passed (137 Python files formatted in the latest check). npm and 52 pinned production Python packages had zero known advisories. [Commands, logs, exact CI and failures](FINAL_RELEASE_VERIFICATION.md).

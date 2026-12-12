@@ -1,0 +1,183 @@
+{
+  "kind": "ACTUAL_GROQ_OPTION_ONE_PREPARATION",
+  "sourceCommit": "c8056e21a059f1c23f55629dff3b9c529a4d8215",
+  "basisJobId": "7b7f3d0e-7600-41bf-8dbf-f5bc2d380b69",
+  "contextHash": "bcf2f67235b15fadd4e4d02567a81adc06b707f0b362b40c74d2a5216439a2ee",
+  "promptVersion": "guildflow-intelligence-15",
+  "model": "openai/gpt-oss-120b",
+  "trace": {
+    "requests": 1,
+    "inputTokens": 3817,
+    "outputTokens": 892,
+    "latencyMs": 3000,
+    "pacingMs": 0,
+    "usageComplete": true,
+    "inputUnitsByStage": {
+      "how": 12682
+    },
+    "sourceIdsByStage": {
+      "how": [
+        "agreement:774fde32-35ce-42f7-9dfa-b8affccb8b71:scope",
+        "agreement:774fde32-35ce-42f7-9dfa-b8affccb8b71:criteria",
+        "milestone:0x0101010101010101010101010101010101010101010101010101010101010101",
+        "party:0afca39e-7c91-43b6-998b-bbb1dd2d837d",
+        "party:0ccbed75-6b3b-4653-a2c2-b1d2930e56c9",
+        "party:1c648f89-87e2-4e38-b434-dc307dab11c7",
+        "party:b98bf4ff-db67-4a71-9fcc-0a1f3a3b006d",
+        "party:cd93ae57-40e0-4295-b23d-bf8d458060bb",
+        "task:15b1ba86-4b8e-44cb-9a7e-39616e7d704c",
+        "task:4fe3fb85-aed6-44ef-bc97-a2bdc512c8a9",
+        "task:6e979c4f-7704-4d21-bc66-a179a3dd33f6",
+        "task:d6de0275-997f-41a8-a631-1afd6aa7feaa",
+        "event:3384ab2f-5b25-4e24-a64a-1dcc188165f0",
+        "event:e1664444-0202-40e5-a8cd-a4b71da10e08"
+      ]
+    },
+    "requestBytesByStage": {
+      "how": 13343
+    },
+    "estimatedTextTokensByStage": {
+      "how": 4228
+    },
+    "maxCompletionTokensByStage": {
+      "how": 2000
+    },
+    "requestPartsByStage": {
+      "how": {
+        "systemBytes": 2001,
+        "userContextBytes": 8507,
+        "schemaBytes": 1766,
+        "serializedRequestBytes": 13343,
+        "estimatedInputTokens": 4228,
+        "outputTokenBudget": 2000
+      }
+    },
+    "tokenEstimateMethod": "ceil(conservative UTF-8 input units / 3); heuristic, not tokenizer/provider measurement",
+    "httpByStage": {
+      "how": {
+        "httpStatus": 200,
+        "tokenLimitPerMinute": 8000,
+        "remainingTokens": 3873,
+        "requestLimitPerDay": 1000,
+        "remainingRequests": 994
+      }
+    }
+  },
+  "draft": {
+    "scope": "Propose a separate unfunded milestone to develop a mobile onboarding flow and an in\u2011app scheduling calendar, limited to responsive web implementation without native app, external calendar OAuth, AI, wallet, or payment changes.",
+    "deliverables": [
+      {
+        "title": "Mobile onboarding flow prototype",
+        "acceptanceCriteria": [
+          "Responsive design works on common mobile browsers",
+          "Onboarding steps mirror existing web flow",
+          "Accessibility WCAG AA compliance",
+          "No native code or external OAuth required",
+          "User testing report with at least 5 participants",
+          "Documentation of integration points"
+        ],
+        "dependencies": [
+          "Existing funded web onboarding components",
+          "Design assets from client",
+          "Contributor availability confirmation"
+        ],
+        "suggestedResponsibleParticipantId": "0afca39e-7c91-43b6-998b-bbb1dd2d837d"
+      },
+      {
+        "title": "In\u2011app scheduling calendar prototype",
+        "acceptanceCriteria": [
+          "Calendar UI displays available slots",
+          "User can select and confirm a slot",
+          "Data stored in existing backend without new payment integration",
+          "Responsive layout for mobile browsers",
+          "Accessibility WCAG AA compliance",
+          "Test report covering edge cases"
+        ],
+        "dependencies": [
+          "Backend scheduling API (if any)",
+          "Existing funded UI components",
+          "Contributor availability confirmation"
+        ],
+        "suggestedResponsibleParticipantId": "1c648f89-87e2-4e38-b434-dc307dab11c7"
+      },
+      {
+        "title": "Integration and accessibility test suite",
+        "acceptanceCriteria": [
+          "Automated tests cover both prototypes on major browsers",
+          "Manual accessibility audit completed",
+          "All tests pass in CI environment",
+          "Test results documented and shared with client",
+          "No regression on funded deliverables",
+          "Sign\u2011off from resolver"
+        ],
+        "dependencies": [
+          "Both prototype deliverables",
+          "Existing CI/CD pipeline",
+          "Resolver participation"
+        ],
+        "suggestedResponsibleParticipantId": "cd93ae57-40e0-4295-b23d-bf8d458060bb"
+      }
+    ],
+    "illustrativeBudgetUnits": "2000000",
+    "illustrativeSubmissionDeadline": "2027-01-15T23:59:00Z",
+    "assumptions": [
+      "Client will provide separate budget approval for this unfunded milestone.",
+      "Contributors will give explicit consent before work begins.",
+      "No changes to the existing funded milestone or its rights are required.",
+      "All work will remain within the scope boundary defined in the request."
+    ],
+    "unresolvedDecisions": [
+      "Exact budget amount and unit allocation for the new milestone.",
+      "Final submission deadline after client approval.",
+      "Formal consent from each listed contributor.",
+      "Allocation of payment units among participants.",
+      "Any additional dependencies not yet identified."
+    ],
+    "sourceIds": [
+      "agreement:774fde32-35ce-42f7-9dfa-b8affccb8b71:scope",
+      "agreement:774fde32-35ce-42f7-9dfa-b8affccb8b71:criteria",
+      "event:3384ab2f-5b25-4e24-a64a-1dcc188165f0",
+      "event:e1664444-0202-40e5-a8cd-a4b71da10e08"
+    ],
+    "rationale": "The client has explicitly requested that the mobile onboarding flow and scheduling calendar be treated as separate unfunded work, preserving all existing funded rights. Creating a distinct milestone allows the team to scope, estimate, and obtain consent without altering the protected funded milestone.",
+    "humanFinancialApproval": false
+  },
+  "reviewPlaceholders": {
+    "status": "AGENT_SUGGESTED_REVIEW_PLACEHOLDERS_NOT_APPROVED_OR_ESTIMATED",
+    "newMilestoneOnly": true,
+    "preserveExistingFundedRights": true,
+    "illustrativeBudgetUnits": "2000000",
+    "token": "0x456569838f1d43009a91eba4263147afd7233483",
+    "tokenDecimals": 6,
+    "allocations": [
+      {
+        "participantId": "0afca39e-7c91-43b6-998b-bbb1dd2d837d",
+        "payee": "0x0f12709ae4bb04d12ff4a40d8832ccefac5a3ff9",
+        "units": "800000"
+      },
+      {
+        "participantId": "1c648f89-87e2-4e38-b434-dc307dab11c7",
+        "payee": "0x2cfa0c5219c3130e2b3e01b25cc89e13d8df057e",
+        "units": "500000"
+      },
+      {
+        "participantId": "cd93ae57-40e0-4295-b23d-bf8d458060bb",
+        "payee": "0xe59264f89ac10fa40e5e3e0aaf09e876014a6562",
+        "units": "700000"
+      }
+    ],
+    "illustrativeSubmissionDeadline": "2027-01-15T23:59:00Z",
+    "reviewSeconds": "3600",
+    "challengeSeconds": "60",
+    "resolutionSeconds": "3600",
+    "fallbackPayeeBps": "5000",
+    "revenueSharingBeyondTranches": "NONE_PROPOSED",
+    "suggestedScopeBoundary": "Responsive web onboarding and in-app scheduling; no native app, external calendar OAuth or AI/wallet/payment changes",
+    "responsibilities": "Suggest mobile onboarding, in-app calendar, and integration/accessibility tests across the three existing contributor IDs; availability is unconfirmed",
+    "decisionNeeded": "Scope, criteria, dependencies, roles, date, price, allocations and timeout terms all require explicit human review"
+  },
+  "financialStateUnchanged": true,
+  "governanceWrites": 0,
+  "publicTransactions": 0,
+  "approval": "DIRECTION_ONLY_FINANCIAL_TERMS_PENDING"
+}

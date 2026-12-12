@@ -1,5 +1,13 @@
 # Final agent security engineering review
 
+## Superseding local product review — 12 December 2026
+
+Actual full prompt-14 project analysis/app acceptance passed; [evidence](../ai/runs/product-project.json). Subsequent one-call Option 1 preparation passed structure but semantic review rejected unsupported existing-funded-UI dependencies and a new resolver sign-off requirement. [Curated draft and exclusions](../ai/OPTION_ONE_PROPOSAL_REVIEW.md). No participant preferences/votes/signatures, funding or proposal submission were inferred. Actual synthetic defended injection extracted zero requirements; the 12-call comparison is a small development diagnostic, not a security benchmark or immunity claim.
+
+Prompt 16 adds explicit evidence-ID closure guidance after the version-aware C2 finding was rejected; validation is unchanged. Known configured secrets remain blocked, and recognizable Groq/GitHub token/private-key-header formats now fail before outbound disclosure or output capture even when absent from local config. Four new representative regressions passed. This does not detect every unknown credential, encoded secret or seed phrase; conservative matching may reject benign examples. The existing narrative guard is English/lexical and remains incomplete; source/version/financial controls and human semantic review stay independent.
+
+The owner separately approved one **isolated Anvil 31337 claim prototype**, not AI signing or Aevum. [Actual mandate/receipt and adversarial results](../testing/AGENTIC_SETTLEMENT_RESULTS.md): fixed beneficiaries/amounts, zero native value, 2 MOCK bound, 0.005 simulated ETH cumulative fee bound, two-hour grant, zero replacements, no owner keystores. The executor has a separate operator CLI, no model tool or HTTP endpoint. Original PostgreSQL/chain history remains intact. Local node/unlocked gas signer, journal custody and off-chain revocation are explicit trust limits; public execution and production custody remain unapproved/unverified.
+
 Review date: 10 December 2026 ICT. Internal engineering verification, not an independent audit or a reproduction of CaMeL/AgentDojo. Scope: advisory intelligence, existing authenticated governance, evidence pipeline and protected settlement. Deployed financial contracts were not changed.
 
 ## Authority and trust boundaries
