@@ -9,10 +9,11 @@ from pydantic import Field, model_validator
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from app.api.schemas import Input
+from app.api.schemas import ApiUUID, Input
 from app.core.errors import APIError, conflict
 from app.evidence.models import Evidence
 from app.intelligence.alignment import AlignmentOutput, assess_alignment, evidence_matrix
+from app.intelligence.contribution import SelectedSpan, selected_source, selected_witnesses
 from app.intelligence.graph import digest
 from app.intelligence.models import AlignmentJob, AnalysisJob
 from app.intelligence.policy import PolicyViolation
@@ -25,17 +26,32 @@ from app.protocol.schemas import Bytes32, EvidenceRecord
 class AssessmentSelection(Input):
     obligationId: str = Field(min_length=1, max_length=180)
     evidenceIds: list[Bytes32] = Field(min_length=1, max_length=8)
+    selectedSpans: list[SelectedSpan] = Field(default_factory=list, max_length=8)
+    witnessIds: list[ApiUUID] = Field(default_factory=list, max_length=8)
 
     @model_validator(mode="after")
     def unique_sources(self):
         if len(set(self.evidenceIds)) != len(self.evidenceIds):
             raise ValueError("Select each evidence record once")
+        if len(set(self.witnessIds)) != len(self.witnessIds):
+            raise ValueError("Select each witness once")
+        if sum(span.end - span.start for span in self.selectedSpans) > 8000 or any(
+            span.evidenceId not in self.evidenceIds for span in self.selectedSpans
+        ):
+            raise ValueError("Select at most 8000 characters from selected evidence")
         return self
 
 
 class AssessmentConsent(AssessmentSelection):
     previewHash: str = Field(pattern=r"^[a-f0-9]{64}$")
     shareReviewedMetadata: Literal[True]
+    shareSelectedContent: bool = False
+
+    @model_validator(mode="after")
+    def content_consent(self):
+        if (self.selectedSpans or self.witnessIds) and not self.shareSelectedContent:
+            raise ValueError("Explicit selected-content disclosure consent required")
+        return self
 
 
 class AssessmentPreview(Input):
@@ -48,7 +64,8 @@ class AssessmentPreview(Input):
     acceptanceCriterion: str
     metadata: list["DisclosureMetadata"]
     maximumProviderRequests: Literal[1] = 1
-    privateBytesShared: Literal[False] = False
+    privateBytesShared: bool = False
+    selectedSources: list[dict] = Field(default_factory=list)
     financialAuthority: Literal[False] = False
 
 
@@ -68,6 +85,8 @@ class AssessmentView(Input):
     agreementVersion: str
     obligationId: str
     evidenceIds: list[Bytes32]
+    selectedSpans: list[SelectedSpan] = Field(default_factory=list)
+    witnessIds: list[ApiUUID] = Field(default_factory=list)
     createdBy: UUID
     createdAt: str
     model: str
@@ -154,6 +173,14 @@ def preview(db, project_id, identity, registry, settings, selection):
         ],
         "sources": sources,
     }
+    selected = [selected_source(db, project_id, settings, span) for span in selection.selectedSpans]
+    selected.extend(selected_witnesses(db, project_id, selection, matrix.agreementVersion))
+    if len({source["id"] for source in selected}) != len(selected):
+        raise conflict("Select each source span once.")
+    # Once content is selected, send only exact reviewed spans/witnesses plus the
+    # signed criterion. Metadata remains visible locally but is not amplified.
+    if selected:
+        payload["sources"] = selected
     fingerprint = digest(
         {
             "payload": payload,
@@ -172,6 +199,8 @@ def preview(db, project_id, identity, registry, settings, selection):
         payload=payload,
         acceptanceCriterion=row.acceptanceCriterion,
         metadata=metadata,
+        privateBytesShared=bool(selected),
+        selectedSources=selected,
     )
 
 

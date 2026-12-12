@@ -50,6 +50,8 @@ class MatrixEvidence(Input):
     sourceAuthentication: Literal["RECORDED", "SOURCE_VERIFIED"]
     integrity: Literal["VERIFIED_SNAPSHOT_AND_RECORD", "UNAVAILABLE", "MISMATCH"]
     recordHash: Bytes32
+    contentHash: Bytes32
+    sourceRevision: str
     semanticAlignment: Literal["NOT_ASSESSED"] = "NOT_ASSESSED"
     functionalVerification: Literal["NOT_ASSESSED"] = "NOT_ASSESSED"
     humanAcceptance: Literal["CHECK_SEPARATE_SETTLEMENT"] = "CHECK_SEPARATE_SETTLEMENT"
@@ -126,6 +128,8 @@ def evidence_matrix(db, project_id, identity, registry, settings):
                     sourceAuthentication=record.verification_level,
                     integrity=integrity,
                     recordHash=record.record_hash,
+                    contentHash=record.content_hash,
+                    sourceRevision=record.source_revision,
                 )
             )
         rows.append(

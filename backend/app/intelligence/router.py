@@ -25,11 +25,19 @@ from app.intelligence.assessment import (
 )
 from app.intelligence.claims import recommend_claims
 from app.intelligence.context import ProjectContextAssembler
+from app.intelligence.contribution import (
+    WitnessCreate,
+    WitnessReview,
+    WitnessView,
+    create_witness,
+    witness_view,
+)
 from app.intelligence.graph import digest
 from app.intelligence.models import (
     AlignmentJob,
     AnalysisJob,
     DiscussionEvent,
+    FunctionalWitness,
     NegotiationIssue,
     ParticipantPreference,
     ProposalReview,
@@ -56,6 +64,88 @@ from app.work_items.router import create_proposal
 from app.work_items.schemas import ProposalView
 
 router = APIRouter(prefix="/api/v1", tags=["advisory intelligence"])
+
+
+@router.get("/projects/{project_id}/intelligence/witnesses", response_model=list[WitnessView])
+def witnesses(project_id: UUID, identity: Actor = Depends(actor), db: Session = Depends(database)):
+    project_access(db, project_id, identity)
+    rows = db.scalars(
+        select(FunctionalWitness)
+        .where(FunctionalWitness.project_id == project_id)
+        .order_by(FunctionalWitness.created_at.desc(), FunctionalWitness.id)
+        .limit(100)
+    )
+    return [witness_view(row) for row in rows]
+
+
+@router.post(
+    "/projects/{project_id}/intelligence/witnesses", response_model=WitnessView, status_code=201
+)
+def record_witness(
+    project_id: UUID,
+    payload: WitnessCreate,
+    request: Request,
+    identity: Actor = Depends(mutation),
+    db: Session = Depends(database),
+):
+    project = project_access(db, project_id, identity, lock=True)
+    matrix = evidence_matrix(
+        db, project_id, identity, request.app.state.registry, request.app.state.settings
+    )
+    return create_witness(db, project, identity, payload, matrix)
+
+
+@router.post(
+    "/projects/{project_id}/intelligence/witness-reviews",
+    response_model=WitnessView,
+    status_code=201,
+)
+def review_witness(
+    project_id: UUID,
+    payload: WitnessReview,
+    identity: Actor = Depends(mutation),
+    db: Session = Depends(database),
+):
+    project = project_access(db, project_id, identity, lock=True)
+    witness = db.get(FunctionalWitness, payload.witnessId)
+    if not witness or witness.project_id != project_id:
+        raise missing()
+    if project.status == "ARCHIVED" or witness.report.get("kind") != "TEST_REPORT":
+        raise conflict("Select an existing report in an active project.")
+    if (
+        len(
+            list(
+                db.scalars(
+                    select(FunctionalWitness.id)
+                    .where(FunctionalWitness.project_id == project_id)
+                    .limit(100)
+                )
+            )
+        )
+        >= 100
+    ):
+        raise conflict("Witness quota reached.")
+    report = {
+        **payload.model_dump(mode="json"),
+        "kind": "HUMAN_REVIEW",
+        "reviewedReportHash": witness.report_hash,
+    }
+    fingerprint = digest(report)
+    prior = db.scalar(
+        select(FunctionalWitness).where(
+            FunctionalWitness.project_id == project_id,
+            FunctionalWitness.created_by == identity.user.id,
+            FunctionalWitness.report_hash == fingerprint,
+        )
+    )
+    if prior:
+        return witness_view(prior)
+    row = FunctionalWitness(
+        project_id=project_id, created_by=identity.user.id, report=report, report_hash=fingerprint
+    )
+    db.add(row)
+    db.flush()
+    return witness_view(row)
 
 
 @router.get("/projects/{project_id}/intelligence/evidence-matrix", response_model=EvidenceMatrix)
@@ -100,7 +190,10 @@ def enqueue_assessment(
 ):
     project = project_access(db, project_id, identity, lock=True)
     selection = AssessmentSelection(
-        obligationId=payload.obligationId, evidenceIds=sorted(payload.evidenceIds)
+        obligationId=payload.obligationId,
+        evidenceIds=sorted(payload.evidenceIds),
+        selectedSpans=payload.selectedSpans,
+        witnessIds=payload.witnessIds,
     )
     request_hash = digest({"key": str(idempotency_key)})
     existing = db.scalar(
@@ -113,7 +206,7 @@ def enqueue_assessment(
     settings = request.app.state.settings
     if existing:
         if (
-            existing.selection != selection.model_dump()
+            AssessmentSelection.model_validate(existing.selection) != selection
             or existing.context_hash != payload.previewHash
         ):
             raise conflict("Idempotency key belongs to a different assessment.")
@@ -136,7 +229,7 @@ def enqueue_assessment(
         session_id=identity.session.id,
         request_hash=request_hash,
         context_hash=reviewed.previewHash,
-        selection=selection.model_dump(),
+        selection=selection.model_dump(mode="json"),
         base_version=reviewed.agreementVersion,
         model=settings.ai_model,
         provider_id=digest({"endpoint": settings.ai_endpoint}),

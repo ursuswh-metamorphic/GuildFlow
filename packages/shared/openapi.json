@@ -760,10 +760,32 @@
             "title": "Previewhash",
             "type": "string"
           },
+          "selectedSpans": {
+            "items": {
+              "$ref": "#/components/schemas/SelectedSpan"
+            },
+            "maxItems": 8,
+            "title": "Selectedspans",
+            "type": "array"
+          },
           "shareReviewedMetadata": {
             "const": true,
             "title": "Sharereviewedmetadata",
             "type": "boolean"
+          },
+          "shareSelectedContent": {
+            "default": false,
+            "title": "Shareselectedcontent",
+            "type": "boolean"
+          },
+          "witnessIds": {
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "maxItems": 8,
+            "title": "Witnessids",
+            "type": "array"
           }
         },
         "required": [
@@ -826,7 +848,6 @@
             "type": "string"
           },
           "privateBytesShared": {
-            "const": false,
             "default": false,
             "title": "Privatebytesshared",
             "type": "boolean"
@@ -845,6 +866,14 @@
               }
             ],
             "title": "Providerendpoint"
+          },
+          "selectedSources": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Selectedsources",
+            "type": "array"
           }
         },
         "required": [
@@ -878,6 +907,23 @@
             "minLength": 1,
             "title": "Obligationid",
             "type": "string"
+          },
+          "selectedSpans": {
+            "items": {
+              "$ref": "#/components/schemas/SelectedSpan"
+            },
+            "maxItems": 8,
+            "title": "Selectedspans",
+            "type": "array"
+          },
+          "witnessIds": {
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "maxItems": 8,
+            "title": "Witnessids",
+            "type": "array"
           }
         },
         "required": [
@@ -977,6 +1023,13 @@
               }
             ]
           },
+          "selectedSpans": {
+            "items": {
+              "$ref": "#/components/schemas/SelectedSpan"
+            },
+            "title": "Selectedspans",
+            "type": "array"
+          },
           "status": {
             "enum": [
               "QUEUED",
@@ -993,6 +1046,14 @@
             "additionalProperties": true,
             "title": "Trace",
             "type": "object"
+          },
+          "witnessIds": {
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "title": "Witnessids",
+            "type": "array"
           }
         },
         "required": [
@@ -3052,6 +3113,11 @@
       "MatrixEvidence": {
         "additionalProperties": false,
         "properties": {
+          "contentHash": {
+            "pattern": "^0x[0-9a-f]{64}$",
+            "title": "Contenthash",
+            "type": "string"
+          },
           "functionalVerification": {
             "const": "NOT_ASSESSED",
             "default": "NOT_ASSESSED",
@@ -3096,13 +3162,19 @@
             ],
             "title": "Sourceauthentication",
             "type": "string"
+          },
+          "sourceRevision": {
+            "title": "Sourcerevision",
+            "type": "string"
           }
         },
         "required": [
           "id",
           "sourceAuthentication",
           "integrity",
-          "recordHash"
+          "recordHash",
+          "contentHash",
+          "sourceRevision"
         ],
         "title": "MatrixEvidence",
         "type": "object"
@@ -4359,6 +4431,48 @@
         "title": "ScopeFinding",
         "type": "object"
       },
+      "SelectedSpan": {
+        "additionalProperties": false,
+        "properties": {
+          "contentHash": {
+            "pattern": "^0x[0-9a-f]{64}$",
+            "title": "Contenthash",
+            "type": "string"
+          },
+          "end": {
+            "exclusiveMinimum": 0.0,
+            "maximum": 262144.0,
+            "title": "End",
+            "type": "integer"
+          },
+          "evidenceId": {
+            "pattern": "^0x[0-9a-f]{64}$",
+            "title": "Evidenceid",
+            "type": "string"
+          },
+          "sourceRevision": {
+            "maxLength": 256,
+            "minLength": 1,
+            "title": "Sourcerevision",
+            "type": "string"
+          },
+          "start": {
+            "maximum": 262144.0,
+            "minimum": 0.0,
+            "title": "Start",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "evidenceId",
+          "contentHash",
+          "sourceRevision",
+          "start",
+          "end"
+        ],
+        "title": "SelectedSpan",
+        "type": "object"
+      },
       "SettlementView": {
         "additionalProperties": false,
         "properties": {
@@ -5234,6 +5348,199 @@
           "sourceIds"
         ],
         "title": "WhenOutput",
+        "type": "object"
+      },
+      "WitnessCreate": {
+        "additionalProperties": false,
+        "properties": {
+          "agreementVersion": {
+            "pattern": "^[1-9][0-9]{0,77}$",
+            "title": "Agreementversion",
+            "type": "string"
+          },
+          "artifactHash": {
+            "pattern": "^0x[0-9a-f]{64}$",
+            "title": "Artifacthash",
+            "type": "string"
+          },
+          "contentHash": {
+            "pattern": "^0x[0-9a-f]{64}$",
+            "title": "Contenthash",
+            "type": "string"
+          },
+          "environmentId": {
+            "maxLength": 160,
+            "minLength": 1,
+            "title": "Environmentid",
+            "type": "string"
+          },
+          "evidenceId": {
+            "pattern": "^0x[0-9a-f]{64}$",
+            "title": "Evidenceid",
+            "type": "string"
+          },
+          "exitCode": {
+            "maximum": 255.0,
+            "minimum": 0.0,
+            "title": "Exitcode",
+            "type": "integer"
+          },
+          "finishedAt": {
+            "format": "date-time",
+            "title": "Finishedat",
+            "type": "string"
+          },
+          "obligationId": {
+            "maxLength": 180,
+            "minLength": 1,
+            "title": "Obligationid",
+            "type": "string"
+          },
+          "result": {
+            "enum": [
+              "PASS",
+              "FAIL",
+              "INCOMPLETE"
+            ],
+            "title": "Result",
+            "type": "string"
+          },
+          "sourceRevision": {
+            "maxLength": 256,
+            "minLength": 1,
+            "title": "Sourcerevision",
+            "type": "string"
+          },
+          "startedAt": {
+            "format": "date-time",
+            "title": "Startedat",
+            "type": "string"
+          },
+          "summary": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Summary",
+            "type": "string"
+          },
+          "testIds": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 20,
+            "minItems": 1,
+            "title": "Testids",
+            "type": "array"
+          }
+        },
+        "required": [
+          "obligationId",
+          "agreementVersion",
+          "evidenceId",
+          "contentHash",
+          "sourceRevision",
+          "artifactHash",
+          "environmentId",
+          "testIds",
+          "result",
+          "exitCode",
+          "startedAt",
+          "finishedAt",
+          "summary"
+        ],
+        "title": "WitnessCreate",
+        "type": "object"
+      },
+      "WitnessReview": {
+        "additionalProperties": false,
+        "properties": {
+          "decision": {
+            "enum": [
+              "CORROBORATES",
+              "CHALLENGES",
+              "INSUFFICIENT"
+            ],
+            "title": "Decision",
+            "type": "string"
+          },
+          "note": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Note",
+            "type": "string"
+          },
+          "witnessId": {
+            "format": "uuid",
+            "title": "Witnessid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "witnessId",
+          "decision",
+          "note"
+        ],
+        "title": "WitnessReview",
+        "type": "object"
+      },
+      "WitnessView": {
+        "additionalProperties": false,
+        "properties": {
+          "createdAt": {
+            "title": "Createdat",
+            "type": "string"
+          },
+          "createdBy": {
+            "format": "uuid",
+            "title": "Createdby",
+            "type": "string"
+          },
+          "financialAuthority": {
+            "const": false,
+            "default": false,
+            "title": "Financialauthority",
+            "type": "boolean"
+          },
+          "humanAcceptance": {
+            "const": false,
+            "default": false,
+            "title": "Humanacceptance",
+            "type": "boolean"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "projectId": {
+            "format": "uuid",
+            "title": "Projectid",
+            "type": "string"
+          },
+          "report": {
+            "additionalProperties": true,
+            "title": "Report",
+            "type": "object"
+          },
+          "reportHash": {
+            "title": "Reporthash",
+            "type": "string"
+          },
+          "trust": {
+            "const": "USER_REPORTED_NOT_ATTESTED",
+            "default": "USER_REPORTED_NOT_ATTESTED",
+            "title": "Trust",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "projectId",
+          "createdBy",
+          "createdAt",
+          "reportHash",
+          "report"
+        ],
+        "title": "WitnessView",
         "type": "object"
       }
     }
@@ -12668,6 +12975,397 @@
           }
         },
         "summary": "Create Issue",
+        "tags": [
+          "advisory intelligence"
+        ]
+      }
+    },
+    "/api/v1/projects/{project_id}/intelligence/witness-reviews": {
+      "post": {
+        "operationId": "review_witness_api_v1_projects__project_id__intelligence_witness_reviews_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Project Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WitnessReview"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WitnessView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "Review Witness",
+        "tags": [
+          "advisory intelligence"
+        ]
+      }
+    },
+    "/api/v1/projects/{project_id}/intelligence/witnesses": {
+      "get": {
+        "operationId": "witnesses_api_v1_projects__project_id__intelligence_witnesses_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Project Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/WitnessView"
+                  },
+                  "title": "Response Witnesses Api V1 Projects  Project Id  Intelligence Witnesses Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "Witnesses",
+        "tags": [
+          "advisory intelligence"
+        ]
+      },
+      "post": {
+        "operationId": "record_witness_api_v1_projects__project_id__intelligence_witnesses_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Project Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WitnessCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WitnessView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "Record Witness",
         "tags": [
           "advisory intelligence"
         ]

@@ -100,3 +100,14 @@ class AlignmentJob(Base):
     trace: Mapped[dict] = mapped_column(JSONB, default=dict)
     lease_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
+class FunctionalWitness(Base):
+    __tablename__ = "functional_witnesses"
+    __table_args__ = (UniqueConstraint("project_id", "created_by", "report_hash"),)
+    id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid4)
+    project_id: Mapped[UUID] = mapped_column(ForeignKey("projects.id"), index=True)
+    created_by: Mapped[UUID] = mapped_column(ForeignKey("users.id"))
+    report_hash: Mapped[str] = mapped_column(String(64))
+    report: Mapped[dict] = mapped_column(JSONB)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())

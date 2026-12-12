@@ -234,3 +234,5 @@ Baseline verified clean at `680f166565be66bdcc9ca0b2a33b2a79af5f535f`, active re
 
 First slice adds authenticated durable executor journals, restricted persistent operator custody, encrypted atomic backups and readback-only restores. Existing financial/executor policy remains unchanged; consumed owner claim is not renewed. Final targeted run: 60 passing tests, one existing warning, 15.90s; separate five-process private NTFS custody drill passed with zero RPC/transactions. [Results, including corrected failures](testing/AGENTIC_SETTLEMENT_RESULTS.md). Rich private-source workflow and other requested workstreams remain in progress; no full engineering-completion claim.
 
+Selected-content backend slice: 29 targeted content/witness/metadata alignment tests pass against separate synthetic PostgreSQL15433 (48.71s), Ruff passed; API schema/types regenerated. [Details](ai/CONTRIBUTION_INTELLIGENCE.md). No new model call or owner data/financial action. UI integration and broader regression are in progress.
+

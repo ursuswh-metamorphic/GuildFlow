@@ -924,6 +924,41 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/projects/{project_id}/intelligence/witness-reviews": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Review Witness */
+        post: operations["review_witness_api_v1_projects__project_id__intelligence_witness_reviews_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/projects/{project_id}/intelligence/witnesses": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Witnesses */
+        get: operations["witnesses_api_v1_projects__project_id__intelligence_witnesses_get"];
+        put?: never;
+        /** Record Witness */
+        post: operations["record_witness_api_v1_projects__project_id__intelligence_witnesses_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/projects/{project_id}/milestones": {
         parameters: {
             query?: never;
@@ -1528,11 +1563,20 @@ export interface components {
             obligationId: string;
             /** Previewhash */
             previewHash: string;
+            /** Selectedspans */
+            selectedSpans?: components["schemas"]["SelectedSpan"][];
             /**
              * Sharereviewedmetadata
              * @constant
              */
             shareReviewedMetadata: true;
+            /**
+             * Shareselectedcontent
+             * @default false
+             */
+            shareSelectedContent: boolean;
+            /** Witnessids */
+            witnessIds?: string[];
         };
         /** AssessmentPreview */
         AssessmentPreview: {
@@ -1565,13 +1609,16 @@ export interface components {
             /**
              * Privatebytesshared
              * @default false
-             * @constant
              */
-            privateBytesShared: false;
+            privateBytesShared: boolean;
             /** Promptversion */
             promptVersion: string;
             /** Providerendpoint */
             providerEndpoint: string | null;
+            /** Selectedsources */
+            selectedSources?: {
+                [key: string]: unknown;
+            }[];
         };
         /** AssessmentSelection */
         AssessmentSelection: {
@@ -1579,6 +1626,10 @@ export interface components {
             evidenceIds: string[];
             /** Obligationid */
             obligationId: string;
+            /** Selectedspans */
+            selectedSpans?: components["schemas"]["SelectedSpan"][];
+            /** Witnessids */
+            witnessIds?: string[];
         };
         /** AssessmentView */
         AssessmentView: {
@@ -1630,6 +1681,8 @@ export interface components {
             /** Promptversion */
             promptVersion: string;
             result: components["schemas"]["AlignmentOutput"] | null;
+            /** Selectedspans */
+            selectedSpans?: components["schemas"]["SelectedSpan"][];
             /**
              * Status
              * @enum {string}
@@ -1639,6 +1692,8 @@ export interface components {
             trace: {
                 [key: string]: unknown;
             };
+            /** Witnessids */
+            witnessIds?: string[];
         };
         /** AuthorizationView */
         AuthorizationView: {
@@ -2392,6 +2447,8 @@ export interface components {
         };
         /** MatrixEvidence */
         MatrixEvidence: {
+            /** Contenthash */
+            contentHash: string;
             /**
              * Functionalverification
              * @default NOT_ASSESSED
@@ -2424,6 +2481,8 @@ export interface components {
              * @enum {string}
              */
             sourceAuthentication: "RECORDED" | "SOURCE_VERIFIED";
+            /** Sourcerevision */
+            sourceRevision: string;
         };
         /** MemberView */
         MemberView: {
@@ -2849,6 +2908,19 @@ export interface components {
              */
             label: "IN_SCOPE" | "OUT_OF_SCOPE" | "CONFLICTING" | "AMBIGUOUS" | "INSUFFICIENT_INFORMATION";
         };
+        /** SelectedSpan */
+        SelectedSpan: {
+            /** Contenthash */
+            contentHash: string;
+            /** End */
+            end: number;
+            /** Evidenceid */
+            evidenceId: string;
+            /** Sourcerevision */
+            sourceRevision: string;
+            /** Start */
+            start: number;
+        };
         /** SettlementView */
         SettlementView: {
             /** Blockhash */
@@ -3158,6 +3230,103 @@ export interface components {
             explanation: string;
             /** Sourceids */
             sourceIds: string[];
+        };
+        /** WitnessCreate */
+        WitnessCreate: {
+            /** Agreementversion */
+            agreementVersion: string;
+            /** Artifacthash */
+            artifactHash: string;
+            /** Contenthash */
+            contentHash: string;
+            /** Environmentid */
+            environmentId: string;
+            /** Evidenceid */
+            evidenceId: string;
+            /** Exitcode */
+            exitCode: number;
+            /**
+             * Finishedat
+             * Format: date-time
+             */
+            finishedAt: string;
+            /** Obligationid */
+            obligationId: string;
+            /**
+             * Result
+             * @enum {string}
+             */
+            result: "PASS" | "FAIL" | "INCOMPLETE";
+            /** Sourcerevision */
+            sourceRevision: string;
+            /**
+             * Startedat
+             * Format: date-time
+             */
+            startedAt: string;
+            /** Summary */
+            summary: string;
+            /** Testids */
+            testIds: string[];
+        };
+        /** WitnessReview */
+        WitnessReview: {
+            /**
+             * Decision
+             * @enum {string}
+             */
+            decision: "CORROBORATES" | "CHALLENGES" | "INSUFFICIENT";
+            /** Note */
+            note: string;
+            /**
+             * Witnessid
+             * Format: uuid
+             */
+            witnessId: string;
+        };
+        /** WitnessView */
+        WitnessView: {
+            /** Createdat */
+            createdAt: string;
+            /**
+             * Createdby
+             * Format: uuid
+             */
+            createdBy: string;
+            /**
+             * Financialauthority
+             * @default false
+             * @constant
+             */
+            financialAuthority: false;
+            /**
+             * Humanacceptance
+             * @default false
+             * @constant
+             */
+            humanAcceptance: false;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Projectid
+             * Format: uuid
+             */
+            projectId: string;
+            /** Report */
+            report: {
+                [key: string]: unknown;
+            };
+            /** Reporthash */
+            reportHash: string;
+            /**
+             * Trust
+             * @default USER_REPORTED_NOT_ATTESTED
+             * @constant
+             */
+            trust: "USER_REPORTED_NOT_ATTESTED";
         };
     };
     responses: never;
@@ -8989,6 +9158,323 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["IssueView"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Request Entity Too Large */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    review_witness_api_v1_projects__project_id__intelligence_witness_reviews_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WitnessReview"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WitnessView"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Request Entity Too Large */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    witnesses_api_v1_projects__project_id__intelligence_witnesses_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WitnessView"][];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Request Entity Too Large */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    record_witness_api_v1_projects__project_id__intelligence_witnesses_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WitnessCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WitnessView"];
                 };
             };
             /** @description Bad Request */
