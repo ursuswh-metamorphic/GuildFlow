@@ -1,0 +1,34 @@
+{
+  "kind": "ACTUAL_STORED_ADVISORY_PROPOSAL_READBACK",
+  "savedByThisRun": false,
+  "submittedByThisRun": false,
+  "modelCalls": 0,
+  "walletRequests": 0,
+  "governanceRequests": [],
+  "screens": [
+    {
+      "width": 1440,
+      "screenshot": "docs/design/product/option-one-open-proposal-1440.png",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "width": 768,
+      "screenshot": "docs/design/product/option-one-open-proposal-768.png",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "width": 390,
+      "screenshot": "docs/design/product/option-one-open-proposal-390.png",
+      "overflow": false,
+      "violations": []
+    }
+  ],
+  "pageErrors": [],
+  "proposalId": "86f6ac18-b502-4884-a433-7923c40ee42e",
+  "proposalStatus": "OPEN",
+  "votes": 0,
+  "milestoneRecordsUnchanged": true,
+  "status": "PASSED"
+}

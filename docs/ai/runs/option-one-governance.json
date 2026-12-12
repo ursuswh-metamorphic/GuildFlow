@@ -1,0 +1,99 @@
+{
+  "kind": "OWNER_AUTHORIZED_SYNTHETIC_TEAM_LEAD_GOVERNANCE_SUBMISSION",
+  "basisJobId": "7b7f3d0e-7600-41bf-8dbf-f5bc2d380b69",
+  "milestoneDraft": {
+    "id": "b12bff5a-43f6-4aeb-bd21-c541a2622c92",
+    "revision": 1,
+    "milestone": {
+      "milestoneId": "0x0202020202020202020202020202020202020202020202020202020202020202",
+      "title": "Mobile onboarding and in-app scheduling \u2014 synthetic governance demo",
+      "scope": "New unfunded milestone only: responsive web onboarding and an in-app scheduling prototype, preserving Modern Guild. No native app, external calendar/OAuth, wallet, payment, AI or funded-milestone changes. Suggested responsibilities: Team Lead 0afca39e-7c91-43b6-998b-bbb1dd2d837d for onboarding; 1c648f89-87e2-4e38-b434-dc307dab11c7 for calendar; cd93ae57-40e0-4295-b23d-bf8d458060bb for integration/accessibility verification. These are owner-reviewed demo suggestions, not individual participant consent.",
+      "acceptanceCriteria": "Onboarding: Client reviews sequence/fields; complete/back/retry preserves input; 390/768/1440 layouts, keyboard labels/focus and automated WCAG A/AA checks. Calendar: display/select/confirm synthetic slots, persist UTC with explicit timezone; reject unauthorized, duplicate and conflicting requests; loading/error/retry and mobile/keyboard support. Verification: functional browser E2E for both flows and unauthorized/duplicate paths; documented manual keyboard review, CI/screenshots and no settlement/evidence regression. Dependencies requiring confirmation: Client fields/copy/assets; auth/scheduling API, timezone, slot duration/ownership/collision policy; contributor availability and Client review. Do not assume existing funded onboarding or add resolver sign-off.",
+      "token": "0x456569838f1d43009a91eba4263147afd7233483",
+      "budget": "2000000",
+      "submissionDeadline": "1800057540",
+      "reviewSeconds": "3600",
+      "challengeSeconds": "60",
+      "resolutionSeconds": "3600",
+      "allocations": [
+        {
+          "payee": "0x0f12709ae4bb04d12ff4a40d8832ccefac5a3ff9",
+          "amount": "800000",
+          "fallbackPayeeBps": "5000"
+        },
+        {
+          "payee": "0x2cfa0c5219c3130e2b3e01b25cc89e13d8df057e",
+          "amount": "500000",
+          "fallbackPayeeBps": "5000"
+        },
+        {
+          "payee": "0xe59264f89ac10fa40e5e3e0aaf09e876014a6562",
+          "amount": "700000",
+          "fallbackPayeeBps": "5000"
+        }
+      ]
+    },
+    "requiresAmendment": true
+  },
+  "proposal": {
+    "type": "AMENDMENT",
+    "baseVersion": "1",
+    "changes": {
+      "scope": null,
+      "acceptanceCriteria": null,
+      "milestones": [
+        {
+          "milestoneId": "0x0202020202020202020202020202020202020202020202020202020202020202",
+          "title": "Mobile onboarding and in-app scheduling \u2014 synthetic governance demo",
+          "scope": "New unfunded milestone only: responsive web onboarding and an in-app scheduling prototype, preserving Modern Guild. No native app, external calendar/OAuth, wallet, payment, AI or funded-milestone changes. Suggested responsibilities: Team Lead 0afca39e-7c91-43b6-998b-bbb1dd2d837d for onboarding; 1c648f89-87e2-4e38-b434-dc307dab11c7 for calendar; cd93ae57-40e0-4295-b23d-bf8d458060bb for integration/accessibility verification. These are owner-reviewed demo suggestions, not individual participant consent.",
+          "acceptanceCriteria": "Onboarding: Client reviews sequence/fields; complete/back/retry preserves input; 390/768/1440 layouts, keyboard labels/focus and automated WCAG A/AA checks. Calendar: display/select/confirm synthetic slots, persist UTC with explicit timezone; reject unauthorized, duplicate and conflicting requests; loading/error/retry and mobile/keyboard support. Verification: functional browser E2E for both flows and unauthorized/duplicate paths; documented manual keyboard review, CI/screenshots and no settlement/evidence regression. Dependencies requiring confirmation: Client fields/copy/assets; auth/scheduling API, timezone, slot duration/ownership/collision policy; contributor availability and Client review. Do not assume existing funded onboarding or add resolver sign-off.",
+          "token": "0x456569838f1d43009a91eba4263147afd7233483",
+          "budget": "2000000",
+          "submissionDeadline": "1800057540",
+          "reviewSeconds": "3600",
+          "challengeSeconds": "60",
+          "resolutionSeconds": "3600",
+          "allocations": [
+            {
+              "payee": "0x0f12709ae4bb04d12ff4a40d8832ccefac5a3ff9",
+              "amount": "800000",
+              "fallbackPayeeBps": "5000"
+            },
+            {
+              "payee": "0x2cfa0c5219c3130e2b3e01b25cc89e13d8df057e",
+              "amount": "500000",
+              "fallbackPayeeBps": "5000"
+            },
+            {
+              "payee": "0xe59264f89ac10fa40e5e3e0aaf09e876014a6562",
+              "amount": "700000",
+              "fallbackPayeeBps": "5000"
+            }
+          ]
+        }
+      ],
+      "removeMilestoneIds": []
+    },
+    "rationale": "OWNER_APPROVED_OPTION_ONE_PROPOSAL_20261212: owner-authorized synthetic Team Lead submission. Actual analysis 7b7f3d0e-7600-41bf-8dbf-f5bc2d380b69; actual one-call preparation and semantic curation in docs/ai/OPTION_ONE_PROPOSAL_REVIEW.md. New unfunded work only; affected existing three contributors, no funded/shared edits. Source: signed agreement scope/criteria and discussion events 8/9. Owner approved these test terms for advisory submission only; participant consent, votes, signatures, activation and funding remain ungranted. Feasibility/availability/dependency details require review.",
+    "id": "86f6ac18-b502-4884-a433-7923c40ee42e",
+    "status": "OPEN",
+    "votes": [],
+    "electorate": [
+      "0afca39e-7c91-43b6-998b-bbb1dd2d837d",
+      "1c648f89-87e2-4e38-b434-dc307dab11c7",
+      "cd93ae57-40e0-4295-b23d-bf8d458060bb"
+    ],
+    "advisoryOnly": true
+  },
+  "recoveredExisting": false,
+  "approvalScope": "UNFUNDED_ADVISORY_PROPOSAL_ONLY",
+  "authenticatedIndependentHumans": false,
+  "ownerDelegatedDemoAction": true,
+  "financialStateUnchanged": true,
+  "discussionPreferencesUnchanged": true,
+  "newVotes": 0,
+  "newSignatures": 0,
+  "activation": false,
+  "funding": false,
+  "publicTransactions": 0
+}

@@ -1,5 +1,12 @@
 # 08 — API specification
 
+## Product reliability additions — 12 December 2026
+
+- `GET /api/v1/intelligence/analyses/{id}/freshness`: project ACL before RPC; CURRENT/STALE/UNAVAILABLE/INCOMPLETE plus `actionable`. Computes the same full context fingerprint used by protected action routes, excluding the job's own option responses. Proposal/task/preference changes can stale advice without changing version/discussion sequence. Readback does not alter a terminal job, call a model or authorize execution; action routes independently recheck current state.
+- `GET /api/v1/projects/{id}/intelligence/evidence-matrix`: authenticated active-version criterion/evidence mapping; independent source authentication, local integrity, semantic, functional and human-acceptance fields. Default semantic/functional state is NOT_ASSESSED. No raw snapshot disclosure or automatic model call.
+- Analysis views expose typed `stageResults` from additive migration 0010. Validated observations append and cannot overwrite; incomplete jobs cannot supply preference/proposal actions. Generated OpenAPI/types are updated with the source.
+- The separately approved isolated-local executor is an operator CLI/library, **not an API/model tool**. Existing HTTP financial prepare/confirm contracts and signature requirements are unchanged. Its local authorization does not grant public execution.
+
 ## Phase 4 advisory intelligence contract — 9 December 2026
 
 The owner authorized bounded advisory intelligence after P0. All new routes retain authenticated project ACLs; mutations retain Origin, CSRF and rate limits. Generated OpenAPI/TypeScript specify exact payloads.

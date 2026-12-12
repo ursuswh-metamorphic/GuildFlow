@@ -40,6 +40,7 @@ export function IntelligenceWorkspace({
   const [claims, setClaims] = useState<S<"ClaimRecommendations">>();
   const [evidenceMatrix, setEvidenceMatrix] = useState<S<"EvidenceMatrix">>();
   const [matrixError, setMatrixError] = useState<unknown>();
+  const [freshness, setFreshness] = useState<S<"AnalysisFreshness">>();
   const base = `/projects/${project.id}/intelligence`;
   const currency = tokenLabel(project);
   const refresh = useCallback(async () => {
@@ -73,13 +74,31 @@ export function IntelligenceWorkspace({
   const selected = data?.issues.find((i) => i.id === issueId);
   const job = data?.analyses.find((a) => a.issueId === issueId);
   const result = job?.result;
+  useEffect(() => {
+    setFreshness(undefined);
+    if (!job || job.status !== "SUCCEEDED") return;
+    let current = true;
+    const id = job.id;
+    const check = async () => {
+      try {
+        const value = await api<S<"AnalysisFreshness">>(`/intelligence/analyses/${id}/freshness`);
+        if (current) setFreshness(value);
+      } catch {
+        if (current) setFreshness({analysisId:id,state:"UNAVAILABLE",actionable:false});
+      }
+    };
+    void check();
+    const timer = setInterval(() => void check(), 30000);
+    return () => { current = false; clearInterval(timer); };
+  }, [job?.id, data, project.activeVersion]);
   const active = agreements.find(
     (a) => a.status === "ACTIVE" && a.version === project.activeVersion,
   );
   const stale =
-    job &&
+    job && job.status === "SUCCEEDED" &&
     (job.baseVersion !== project.activeVersion ||
-      job.sequence !== data?.nextSequence);
+      job.sequence !== data?.nextSequence ||
+      freshness?.analysisId !== job.id || freshness?.actionable !== true);
   const canPropose = project.parties.some(
     (p) => p.userId === userId && p.role !== "RESOLVER",
   );
@@ -337,8 +356,10 @@ export function IntelligenceWorkspace({
           </p>
           {stale && (
             <p role="alert" className="error">
-              Project context changed. Refresh and request a new analysis before
-              acting.
+              {freshness?.state === "UNAVAILABLE"
+                ? "Current project and chain state cannot be verified. Actions remain disabled."
+                : !freshness ? "Checking current project and chain state before enabling actions."
+                : "Project context changed. Refresh and request a new analysis before acting."}
             </p>
           )}
           {job.errorCode && (

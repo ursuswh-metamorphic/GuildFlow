@@ -1,5 +1,7 @@
 # Human review checkpoint — synthetic demo, not a signed change
 
+Latest 12 December: owner approved the curated Option 1 terms **for Team Lead advisory submission only**. Saved one unsigned milestone and proposal `86f6ac18-b502-4884-a433-7923c40ee42e` (OPEN, 0/3 contributor votes). [Actual record](runs/option-one-governance.json). No new preferences, votes, signatures, activation, funding or public transaction; existing financial/history digests unchanged. Earlier pending-review statements below are historical.
+
 Project: Aevum protected settlement `1cd15772413e`, issue `eb4e2bc8-d3fc-4b06-85ac-e64b4f4ccf74`.
 
 The existing client request proposes mobile onboarding and a scheduling calendar as new unfunded work. No price, deadline, contributor consent or acceptance has been established. The settled 2 tUSD8 milestone remains unchanged.

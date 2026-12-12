@@ -147,6 +147,12 @@ class AnalysisView(Input):
     createdAt: str
 
 
+class AnalysisFreshness(Input):
+    analysisId: ApiUUID
+    state: Literal["CURRENT", "STALE", "UNAVAILABLE", "INCOMPLETE"]
+    actionable: bool
+
+
 class IssueView(Input):
     id: ApiUUID
     title: str

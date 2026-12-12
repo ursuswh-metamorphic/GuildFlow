@@ -101,7 +101,12 @@
     "id": "7b7f3d0e-7600-41bf-8dbf-f5bc2d380b69",
     "status": "SUCCEEDED",
     "promptVersion": "guildflow-intelligence-14",
-    "requests": 4
+    "requests": 4,
+    "freshness": {
+      "analysisId": "7b7f3d0e-7600-41bf-8dbf-f5bc2d380b69",
+      "state": "STALE",
+      "actionable": false
+    }
   },
   "status": "PASSED"
 }

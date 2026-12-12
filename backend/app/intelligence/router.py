@@ -24,6 +24,7 @@ from app.intelligence.policy import explicit_consensus
 from app.intelligence.provider import PROMPT_VERSION
 from app.intelligence.schemas import (
     AnalysisCreate,
+    AnalysisFreshness,
     AnalysisView,
     ClaimRecommendations,
     DiscussionCreate,
@@ -358,6 +359,34 @@ def enqueue(
     db.add(row)
     db.flush()
     return analysis_view(row)
+
+
+@router.get("/intelligence/analyses/{analysis_id}/freshness", response_model=AnalysisFreshness)
+def analysis_freshness(
+    analysis_id: UUID,
+    request: Request,
+    identity: Actor = Depends(actor),
+    db: Session = Depends(database),
+):
+    job = db.get(AnalysisJob, analysis_id)
+    if job is None:
+        raise missing()
+    project = project_access(db, job.project_id, identity)  # ACL before RPC/context assembly
+    state = "INCOMPLETE"
+    if project.status == "ARCHIVED":
+        state = "STALE"
+    elif job.status == "SUCCEEDED":
+        try:
+            assert_current(db, job, request.app.state.registry, identity)
+            state = "CURRENT"
+        except APIError as exc:
+            if exc.status == 409:
+                state = "STALE"
+            elif exc.status == 503:
+                state = "UNAVAILABLE"
+            else:
+                raise
+    return AnalysisFreshness(analysisId=job.id, state=state, actionable=state == "CURRENT")
 
 
 def usable_job(db, analysis_id, identity, registry):

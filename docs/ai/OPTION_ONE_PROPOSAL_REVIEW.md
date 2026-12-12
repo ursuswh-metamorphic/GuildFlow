@@ -1,6 +1,6 @@
 # Option 1 — proposed new unfunded milestone
 
-12 December 2026. **DRAFT FOR OWNER REVIEW. Not submitted, voted, signed, activated or funded.** Direction only was approved. The current signed/funded agreement remains authoritative. New prices, allocations, dates, responsibilities and criteria below are **suggested test terms**, not estimates, authenticated participant preferences or an accepted commitment.
+12 December 2026. **OWNER APPROVED FOR ADVISORY SUBMISSION ONLY; submitted OPEN.** Proposal `86f6ac18-b502-4884-a433-7923c40ee42e`, new unsigned milestone draft, zero votes/signatures/activation/funding. [Actual authenticated delegated-demo events](runs/option-one-governance.json). Owner explicitly approved the concrete terms below after reviewing this draft; individual participants have not accepted a financial commitment. The current signed/funded agreement remains authoritative. Values remain synthetic test terms, not effort/price estimates or independent participant preferences.
 
 ## Sources and semantic review
 

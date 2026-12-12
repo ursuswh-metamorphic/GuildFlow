@@ -58,6 +58,12 @@ async function login(context,origin,mailpit,email) {
             if(product) {
               const job=intelligence.analyses.find(j=>j.issueId==='eb4e2bc8-d3fc-4b06-85ac-e64b4f4ccf74');
               report.actualAnalysis={id:job.id,status:job.status,promptVersion:job.promptVersion,requests:job.trace.requests};
+              if(job.status==='SUCCEEDED'&&fs.existsSync('docs/ai/runs/option-one-governance.json')) {
+                const current=await context.request.get(origin+`/api/v1/intelligence/analyses/${job.id}/freshness`);
+                assert.equal(current.status(),200);report.actualAnalysis.freshness=await current.json();
+                assert.equal(report.actualAnalysis.freshness.state,'STALE');
+                await page.getByText('Project context changed. Refresh and request a new analysis before acting.',{exact:true}).waitFor();
+              }
               if(job.status==='FAILED'&&job.errorCode==='CONTEXT_LIMIT') {
                 await page.getByText('Analysis stopped before the next model request exceeded its input or output budget.',{exact:false}).waitFor();
               } else if(job.status==='SUCCEEDED') {

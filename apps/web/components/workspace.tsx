@@ -15,6 +15,7 @@ import { VersionComparison } from "./version-comparison";
 import { MilestoneManager } from "./milestone-manager";
 import { AgreementBuilder } from "./agreement-builder";
 import { ScopeWizard } from "./scope-wizard";
+import { ProposalReview } from "./proposal-review";
 import { PartyManager } from "./party-manager";
 import { CaseNarratives } from "./case-narratives";
 import { IntelligenceWorkspace } from "./intelligence-workspace";
@@ -844,13 +845,13 @@ export default function Workspace() {
             <>
               {p.items.map((v) => (
                 <Detail key={v.id} title={v.type + " · " + v.status}>
-                  <p>{v.rationale}</p>
-                  <p>
-                    Based on v{v.baseVersion}. Votes are advisory. Financial
-                    changes require unanimous signatures.
-                  </p>
-                  <Json value={v.changes} />
-                  <Json value={v.votes} />
+                  <ProposalReview
+                    proposal={v}
+                    baseline={resources.agreements?.items.find(
+                      (a) => a.version === v.baseVersion && a.status === "ACTIVE",
+                    )?.manifest}
+                    currency={currency}
+                  />
                   {contributor && (
                     <Form
                       title="Cast your advisory vote"
