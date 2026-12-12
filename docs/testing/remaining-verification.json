@@ -6,7 +6,7 @@
     "pythonComplete": 438,
     "pythonSkipped": 0,
     "pythonWarnings": 1,
-    "subsequentOverlappingTargets": 16,
+    "subsequentOverlappingTargets": 19,
     "node": 69,
     "solidity": 50,
     "design": 37
@@ -23,19 +23,19 @@
   "files": [
     {
       "file": "remaining-full-python.txt",
-      "sha256": "0b1442006134083b772fa4358da09287c8a5d0919d27d0252c48a8a96ca3641b"
+      "sha256": "0b4986d4ad73a45cd4b7115d7e521b72d6a4882bfa03fa2a464b4de80fbd34ef"
     },
     {
       "file": "remaining-node.txt",
-      "sha256": "da41cb0838630c5203195869a50832c158e08f02d2f3559e29884d87ae950518"
+      "sha256": "18ea9efe69be82d855a27a45aab16f18b2612cb6b0e3473ded639d6cfc613cf4"
     },
     {
       "file": "remaining-solidity.txt",
-      "sha256": "271f11eee9fc693cfabf902f5abe1213141475e8c17aaedc6244d18d80bd1869"
+      "sha256": "6ade9b18740b6fb02545a38765878400ce83ad93af7b30d4d4e75d93b0b012cf"
     },
     {
       "file": "remaining-design.txt",
-      "sha256": "0e6d9781cbb2398bfba91ff555774d39244bde92a73a63b342a0d0c687580aeb"
+      "sha256": "71e8dc5dbf39bc0b57f79de967413ff44ac8edbb7ed99fdebd23043cc159db0e"
     },
     {
       "file": "remaining-clean-recovery.json",
@@ -51,11 +51,11 @@
     },
     {
       "file": "remaining-backup-restore.json",
-      "sha256": "5c81e04cc4db98a3ae0cc2926ccc3db5587aaf7e40528bcaaca2ad5bb951a0af"
+      "sha256": "9d6c632a488644087cb81aac85590c8fdeb99f9ea66b9cfac0b5bedddde82760"
     },
     {
       "file": "remaining-executor-synthetic-final.json",
-      "sha256": "8fe9d478c231c31f475d4e11968271f16712f4b135fcbb0da78b996a8d4d6b2a"
+      "sha256": "f9872dabf3d1b378ed1e3698b14d2b9e583a2559e4e82133b3218cdd05e703d2"
     },
     {
       "file": "remaining-python-advisory.json",
@@ -63,11 +63,35 @@
     },
     {
       "file": "remaining-npm-advisory.json",
-      "sha256": "3cc7cda7d1518896613d6ff13af5aaa9715b4660886cafcd151aaaf299f5477e"
+      "sha256": "b338e8172408e335bf0fcc26f2ded5050ed953d60d45bfdf907d9e36c10d889d"
     },
     {
       "file": "remaining-option-one-readback.json",
-      "sha256": "001f7d690da3af621fdfc5a0d968d9ed9fceefea1ad334503077cfba98f95a46"
+      "sha256": "bc6125cd59a1cc32b84a8e8641c5f71f293b28486c53c30949f7636dee426ba1"
+    },
+    {
+      "file": "remaining-load.json",
+      "sha256": "a2fe692607b38729bb464246b2546bd71db90a9d422f0e6fbcf79a996a4ca3bb"
+    },
+    {
+      "file": "remaining-operations.json",
+      "sha256": "e73024225b85f8e4012c5ff7629f25dfd97a9cb023bdd51c95b446adc77e41fa"
+    },
+    {
+      "file": "remaining-worker-probe.json",
+      "sha256": "6e47619bda06fe80b0ae114b37954d58991fbac82da6ae0368da0e17c0d5acdb"
+    },
+    {
+      "file": "remaining-backup-health.json",
+      "sha256": "cfbe6be59b87af3f918606cb2c816078974f3dda76652277bba8f7857f972033"
+    },
+    {
+      "file": "remaining-journal-health.json",
+      "sha256": "7b7cb3811254dcb551aea6712d0c77ef1234081989ed546b96f04756bc46bc78"
+    },
+    {
+      "file": "remaining-operations-tests.txt",
+      "sha256": "83a6d14496f866d020113132dc593fb88d6ba5a0a318d02ea8336100aeb9d7c4"
     }
   ],
   "screens": [
@@ -287,5 +311,8 @@
       "file": "docs/design/remaining-outage/lead-service-recovered-390.png",
       "sha256": "85d41183de731ecf075b52fa6db22e542ed2d72382c5deafef029fcae5c2356b"
     }
-  ]
+  ],
+  "operationalRevision": "1eec6f315ec8fb0ca38e4721c13a1b1813030bed",
+  "hashDomain": "GIT_BLOB_BYTES_AT_MANIFEST_SOURCE_REVISION; text normalized LF by Git",
+  "manifestSourceRevision": "1eec6f315ec8fb0ca38e4721c13a1b1813030bed"
 }

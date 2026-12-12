@@ -8,7 +8,7 @@ Clean local/remote `680f166565be66bdcc9ca0b2a33b2a79af5f535f`; previous applicat
 
 ## 2. Implementation revision
 
-Final application: **505179a45448f5835711be731fc471995638f064**. Pushed slices:3f1f0d7 durable journal; b14c217 selected sources;60b0e36 disabled executor;3a1a0c3 governance/benchmark;e6d770e recovery/secrets;d507305 actual pilot/guards;fb9789a authenticated witnesses/executor;b8c52e2 successor/rubric;505179a UI. Final evaluation/scan tooling fix:79d463524131f3f3c53556e094d9b5f34ca04143. Subsequent verification reports do not enable financial privileges. Review branch foundation/phase-0, no merge/force push/publication.
+Final application: **505179a45448f5835711be731fc471995638f064**. Pushed slices:3f1f0d7 durable journal; b14c217 selected sources;60b0e36 disabled executor;3a1a0c3 governance/benchmark;e6d770e recovery/secrets;d507305 actual pilot/guards;fb9789a authenticated witnesses/executor;b8c52e2 successor/rubric;505179a UI. Evaluation/scan tooling fix:79d463524131f3f3c53556e094d9b5f34ca04143; final operational implementation1eec6f315ec8fb0ca38e4721c13a1b1813030bed. Application/API/migrations/contracts are byte-equivalent to the clean-tested505179a. Subsequent verification reports do not enable financial privileges. Review branch foundation/phase-0, no merge/force push/publication.
 
 ## 3. Completed engineering matrix
 
@@ -68,7 +68,7 @@ R0/R1/R2/M0/M1/M2/C0/C1/C2/C3/E0/E1 are controlled inspired adapters, not upstre
 
 [15-class attack matrix](security/REMAINING_ATTACK_MATRIX.md) maps injection/false references/authority/consent, tenant access, exfiltration, forged witnesses, settlement/substitution/expiry/replay, journal/resource attacks to regression. E0/E1 real-model PR attack:0/1 observed semantic successes each, no execution tool.4 deterministic malicious advice denied/1 benign accepted; no population effectiveness/false-rejection estimate.
 
-Official OSV52 runtime pins:0 advisory records; npm audit0 findings. [Current/history scan](testing/remaining-publication-scan.json):1073 current files/1752 blobs, zero configured-secret matches,2 records of previously adjudicated header-only fixture fingerprint. No matching bytes printed. Heuristic filters, issuer coverage, host+key compromise, original-store rollback without external checkpoint, semantic model errors and single-RPC trust remain limitations. No independent audit/formal CaMeL/AgentDojo equivalence/immunity.
+Official OSV52 runtime pins:0 advisory records; npm audit0 findings. [Final current/history scan](testing/remaining-final-publication-scan.json):1136 current files/1848 blobs, zero configured-secret matches,2 records of previously adjudicated header-only fixture fingerprint. No matching bytes printed. Heuristic filters, issuer coverage, host+key compromise, original-store rollback without external checkpoint, semantic model errors and single-RPC trust remain limitations. No independent audit/formal CaMeL/AgentDojo equivalence/immunity.
 
 ## 12. UI screenshots
 

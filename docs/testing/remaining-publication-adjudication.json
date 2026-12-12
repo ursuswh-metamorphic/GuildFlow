@@ -1,0 +1,12 @@
+{
+  "kind": "EXACT_PRIOR_FIXTURE_FINGERPRINT_REVIEW",
+  "revision": "1eec6f315ec8fb0ca38e4721c13a1b1813030bed",
+  "currentFiles": 1136,
+  "reachableBlobs": 1848,
+  "candidateRecords": 2,
+  "matchingPriorAdjudicatedFingerprint": "12fd61003ad3b0ec6f2180e512227e5a67318f077a87f9f67309fccfd148fd32",
+  "classification": "SYNTHETIC_HEADER_ONLY_REGRESSION_INPUT_NO_PRIVATE_KEY_BODY",
+  "knownConfiguredSecretMatches": 0,
+  "rawMatchingBytesPrinted": false,
+  "publicPublicationAuthorized": false
+}

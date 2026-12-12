@@ -1,0 +1,48 @@
+{
+  "kind": "READ_ONLY_PUBLICATION_CANDIDATE_SCAN",
+  "revision": "1eec6f315ec8fb0ca38e4721c13a1b1813030bed",
+  "scope": "Current tracked/unignored files plus blobs reachable from all local refs",
+  "scanned": {
+    "currentFiles": 1136,
+    "reachableBlobs": 1848,
+    "reachableBlobBytes": 91915827
+  },
+  "knownSecretRepresentationsCompared": 6,
+  "configuredSecretNamesCompared": [
+    "GUILDFLOW_AI_API_KEY",
+    "GUILDFLOW_EVIDENCE_ENCRYPTION_KEY",
+    "GUILDFLOW_GITHUB_APP_PRIVATE_KEY",
+    "GUILDFLOW_GITHUB_CLIENT_SECRET",
+    "GUILDFLOW_GITHUB_WEBHOOK_SECRET"
+  ],
+  "candidates": [
+    {
+      "origin": "CURRENT_TRACKED_OR_UNIGNORED",
+      "path": "backend/tests/test_provider_diagnostics.py",
+      "object": null,
+      "rules": [
+        "private-key-header"
+      ],
+      "contentFingerprint": "12fd61003ad3b0ec6f2180e512227e5a67318f077a87f9f67309fccfd148fd32",
+      "classification": "REQUIRES_REVIEW_NO_MATCHING_CONTENT_DISCLOSED"
+    },
+    {
+      "origin": "REACHABLE_GIT_HISTORY",
+      "path": "backend/tests/test_provider_diagnostics.py",
+      "object": "11f8ce9ffa6455c75f5e632069301918e23d973d",
+      "rules": [
+        "private-key-header"
+      ],
+      "contentFingerprint": "12fd61003ad3b0ec6f2180e512227e5a67318f077a87f9f67309fccfd148fd32",
+      "classification": "REQUIRES_REVIEW_NO_MATCHING_CONTENT_DISCLOSED"
+    }
+  ],
+  "secretValuesPrinted": false,
+  "historyRewritten": false,
+  "limits": [
+    "Patterns cannot prove all secrets absent",
+    "Binary images require visual inspection",
+    "Private data and licenses need separate owner/editorial review",
+    "Unreachable Git objects not scanned"
+  ]
+}
