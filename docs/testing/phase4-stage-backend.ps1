@@ -6,7 +6,7 @@ if ($LASTEXITCODE -ge 8) { throw 'Backend staging failed' }
 if ($LASTEXITCODE -ge 8) { throw 'Test fixture staging failed' }
 $taskAiFixtureDirectory = Join-Path $stagePath 'docs\ai'
 New-Item -ItemType Directory -Path $taskAiFixtureDirectory -Force | Out-Null
-foreach ($taskAiFixture in @('benchmark-v2.json','benchmark-v2-freeze.json','evaluation-cases.json','evaluation-partitions.json')) {
+foreach ($taskAiFixture in @('benchmark-v2.json','benchmark-v2-freeze.json','benchmark-v3.json','benchmark-v3-freeze.json','evaluation-cases.json','evaluation-partitions.json')) {
     Copy-Item -LiteralPath (Join-Path 'G:\GuildFlow\docs\ai' $taskAiFixture) -Destination $taskAiFixtureDirectory -Force
 }
 foreach ($name in @('README.md','AGENTS.md','DESIGN.md','.env.example')) {

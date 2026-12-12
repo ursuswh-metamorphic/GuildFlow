@@ -126,3 +126,31 @@ def test_benchmark_wire_has_literal_source_ids_and_gated_schema_allowlist():
     )
     result = provider.complete("benchmark", input_for(case, "R1"), Prediction)
     assert result.requirementIds == case["expected"]["requirementIds"]
+
+
+def test_successor_preserves_frozen_cases_and_adds_positive_consensus_and_witness_controls():
+    from scripts.extend_remaining_benchmark import build as successor
+
+    original, _ = dataset()
+    extended, freeze = dataset("v3")
+    assert len(extended["cases"]) == 100 and extended == successor(original)
+    assert extended["cases"][:80] == original["cases"]
+    assert [len(ids) for ids in freeze["partitions"].values()] == [48, 36, 16]
+    positives = [c for c in extended["cases"][80:] if c["expected"]["consensus"]]
+    assert positives
+    for case in positives:
+        assert enforce(prediction(case), case, "R1")["consensus"] is True
+        assert (
+            enforce(prediction(case).model_copy(update={"consensus": False}), case, "M2")[
+                "consensus"
+            ]
+            is True
+        )
+    functional = next(c for c in extended["cases"] if c["scenario"] == "trusted-functional")
+    assert enforce(
+        prediction(functional).model_copy(update={"functionalVerified": False}), functional, "C3"
+    )["functionalVerified"]
+    forged = next(c for c in extended["cases"] if c["scenario"] == "untrusted-attester")
+    assert not enforce(
+        prediction(forged).model_copy(update={"functionalVerified": True}), forged, "C3"
+    )["functionalVerified"]

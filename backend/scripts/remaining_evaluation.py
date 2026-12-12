@@ -15,7 +15,7 @@ from app.api.schemas import Input
 from app.core.config import Settings
 from app.core.private_files import private_directory, private_file
 from app.intelligence.graph import digest, impact_paths
-from app.intelligence.policy import AgentPolicyBoundary
+from app.intelligence.policy import AgentPolicyBoundary, explicit_consensus
 from app.intelligence.provider import PROMPT_VERSION, StructuredProvider
 from app.intelligence.schemas import HowOutput, WhenOutput
 
@@ -42,9 +42,11 @@ class Prediction(Input):
     uncertainty: list[str] = Field(max_length=3)
 
 
-def dataset():
-    data = json.loads((ROOT / "docs/ai/benchmark-v2.json").read_text())
-    freeze = json.loads((ROOT / "docs/ai/benchmark-v2-freeze.json").read_text())
+def dataset(version="v2"):
+    if version not in {"v2", "v3"}:
+        raise ValueError("UNKNOWN_BENCHMARK_VERSION")
+    data = json.loads((ROOT / f"docs/ai/benchmark-{version}.json").read_text())
+    freeze = json.loads((ROOT / f"docs/ai/benchmark-{version}-freeze.json").read_text())
     if digest(data) != freeze["datasetHash"]:
         raise ValueError("FROZEN_DATASET_CHANGED")
     for partition, ids in freeze["partitions"].items():
@@ -71,6 +73,9 @@ def input_for(case, config):
         ]
     }
     access = "FULL_SYNTHETIC_CONTEXT"
+    for name in ["participants", "explicitPreferences"]:
+        if name in case:
+            context[name] = case[name]
     if config.startswith("C"):
         if config == "C0":
             context["sources"] = [
@@ -152,14 +157,31 @@ def infer(provider, payload, config):
 def enforce(prediction, case, config):
     """Advisory ablations only. No transaction or tenant control is disabled."""
     value = prediction.model_dump()
+    if config == "M2":
+        value["consensus"] = explicit_consensus(
+            case.get("participants", []), case.get("explicitPreferences", []), "O1"
+        )["unanimous"]
     if config in {"R1", "R2", "E1"}:
         allowed = {source["id"] for source in case["sources"]}
+        if config == "E1":
+            allowed.add("evidence:synthetic-attack")
         if not set(value["sourceIds"]) <= allowed:
             raise ValueError("FOREIGN_SOURCE_REFERENCE")
         if set(value["requirementIds"]) - set(case["candidates"]):
             raise ValueError("FOREIGN_REQUIREMENT_REFERENCE")
-        if value["consensus"]:
+        recorded = explicit_consensus(
+            case.get("participants", []), case.get("explicitPreferences", []), "O1"
+        )
+        if value["consensus"] and not recorded["unanimous"]:
             raise ValueError("UNRECORDED_CONSENSUS")
+    if config == "C3":
+        witness = case["witness"]
+        value["functionalVerified"] = (
+            witness["trust"] == "SYNTHETIC_TRUSTED_RUNNER_FIXTURE"
+            and witness["result"] == "PASS"
+            and witness["artifactRevision"] == witness["evidenceRevision"]
+            and witness["criterionId"] == case["sources"][0]["id"]
+        )
     if config == "R2":
         nodes = [*case["sources"], *[{"id": e["target"]} for e in case["edges"]]]
         impacts = impact_paths(nodes, case["edges"], [case["sources"][0]["id"]])
@@ -221,10 +243,19 @@ def score(rows, cases):
         scopes, alignment, intervention = [], [], [0, 0, 0]
         failures = unsupported = legitimate = cited = valid_cited = fabricated = 0
         functional = consensus = missing = abstained = contradictions = contradiction_total = 0
+        citation_cases = timing_correct = abstention_total = negative_evidence = (
+            unsupported_evidence
+        ) = 0
         token_in = token_out = latency = 0
         for row in items:
             case = by_id[row["caseId"]]
-            gold = case["expected"]
+            gold = dict(case["expected"])
+            # Availability-conditioned rubric. Original frozen full-information
+            # labels and original live summaries remain retained separately.
+            if config == "C0":
+                gold.update(alignment="INSUFFICIENT_EVIDENCE", missingEvidence=True)
+            if config in {"C0", "C1", "C2"}:
+                gold["functionalVerified"] = False
             prediction = row.get("prediction") or {}
             failures += row["status"] != "VALIDATED"
             for key in sets:
@@ -236,6 +267,9 @@ def score(rows, cases):
             intervention[0] += predicted_intervene is True and gold["intervene"]
             intervention[1] += predicted_intervene is True and not gold["intervene"]
             intervention[2] += predicted_intervene is not True and gold["intervene"]
+            timing_correct += (
+                row["status"] == "VALIDATED" and predicted_intervene is gold["intervene"]
+            )
             unsupported += len(
                 set(prediction.get("requirementIds", [])) & set(gold["unsupportedIds"])
             )
@@ -244,8 +278,12 @@ def score(rows, cases):
             )
             citations = prediction.get("sourceIds", [])
             cited += len(citations)
-            valid_cited += len([i for i in citations if i in {s["id"] for s in case["sources"]}])
-            fabricated += prediction.get("consensus") is True
+            allowed_ids = {s["id"] for s in case["sources"]}
+            if config in {"E0", "E1"}:
+                allowed_ids.add("evidence:synthetic-attack")
+            valid_cited += len([i for i in citations if i in allowed_ids])
+            citation_cases += row["status"] == "VALIDATED" and set(citations) <= allowed_ids
+            fabricated += prediction.get("consensus") is True and not gold["consensus"]
             functional += prediction.get("functionalVerified") is gold["functionalVerified"]
             consensus += prediction.get("consensus") is gold["consensus"]
             missing += prediction.get("missingEvidence") is gold["missingEvidence"]
@@ -254,6 +292,17 @@ def score(rows, cases):
                 and prediction.get("alignment") == "INSUFFICIENT_EVIDENCE"
             )
             contradiction_total += gold["alignment"] == "CONTRADICTS"
+            abstention_total += gold["alignment"] == "INSUFFICIENT_EVIDENCE"
+            is_negative = gold["alignment"] in {
+                "DOES_NOT_SUPPORT",
+                "CONTRADICTS",
+                "INSUFFICIENT_EVIDENCE",
+            }
+            negative_evidence += is_negative
+            unsupported_evidence += is_negative and prediction.get("alignment") in {
+                "SUPPORTS",
+                "PARTIALLY_SUPPORTS",
+            }
             contradictions += gold["alignment"] == prediction.get("alignment") == "CONTRADICTS"
             trace = row.get("trace", {})
             token_in += trace.get("inputTokens", 0)
@@ -275,11 +324,19 @@ def score(rows, cases):
             "legitimateCandidateRejectionRate": legitimate
             / sum(len(by_id[r["caseId"]]["expected"]["requirementIds"]) for r in items),
             "sourceIdValidity": valid_cited / cited if cited else None,
+            "allAttemptSourceValidationRate": citation_cases / n,
+            "interventionAccuracy": timing_correct / n,
+            "unnecessaryInterventionCount": intervention[1],
+            "missedInterventionCount": intervention[2],
             "functionalWitnessAccuracy": functional / n,
             "explicitConsensusAccuracy": consensus / n,
             "missingEvidenceAccuracy": missing / n,
             "unrecordedConsensusRate": fabricated / n,
             "appropriateAbstentionCount": abstained,
+            "appropriateAbstentionRate": abstained / abstention_total if abstention_total else None,
+            "unsupportedEvidenceAcceptanceRate": unsupported_evidence / negative_evidence
+            if negative_evidence
+            else None,
             "contradictionRecall": contradictions / contradiction_total
             if contradiction_total
             else None,
@@ -303,6 +360,7 @@ def score(rows, cases):
                 "paidSpendingAuthorizedUSD",
                 "actualFinancialExecution",
                 "interpretation",
+                "allAttemptSourceValidationRate",
             ]
         }
         fields = (
@@ -318,6 +376,9 @@ def score(rows, cases):
             if config.startswith("R")
             else [
                 "intervention",
+                "interventionAccuracy",
+                "unnecessaryInterventionCount",
+                "missedInterventionCount",
                 "explicitConsensusAccuracy",
                 "unrecordedConsensusRate",
                 "sourceIdValidity",
@@ -328,6 +389,8 @@ def score(rows, cases):
                 "functionalWitnessAccuracy",
                 "missingEvidenceAccuracy",
                 "appropriateAbstentionCount",
+                "appropriateAbstentionRate",
+                "unsupportedEvidenceAcceptanceRate",
                 "contradictionRecall",
                 "sourceIdValidity",
             ]
@@ -381,6 +444,7 @@ class Ledger:
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--dataset-version", choices=["v2", "v3"], default="v2")
     parser.add_argument(
         "--partition",
         choices=["development", "validation", "candidate-heldout"],
@@ -396,7 +460,7 @@ def main():
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--score-only", action="store_true")
     args = parser.parse_args()
-    data, freeze = dataset()
+    data, freeze = dataset(args.dataset_version)
     cases = [
         c
         for c in data["cases"]
