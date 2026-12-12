@@ -2,6 +2,7 @@
 
 import json
 import os
+import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from copy import deepcopy
 from pathlib import Path
@@ -16,6 +17,13 @@ from scripts.executor_fixture import prepare
     not os.getenv("GUILDFLOW_EXECUTOR_RPC_URL"), reason="Separate executor Anvil required"
 )
 def test_actual_bounded_local_claim_conservation_and_recovery(tmp_path):
+    configured = os.environ.get("GUILDFLOW_EXECUTOR_ACCEPTANCE_DIR")
+    if not os.environ.get("CI"):
+        if not configured:
+            pytest.skip("Manual acceptance requires a private persistent journal directory")
+        destination = Path(configured).resolve()
+        if destination.is_relative_to(Path(tempfile.gettempdir()).resolve()):
+            pytest.fail("Manual financial acceptance journal must be outside temporary storage")
     executor, mandate, _, setup_receipts = prepare(
         os.environ["GUILDFLOW_EXECUTOR_RPC_URL"],
         Path(os.environ.get("GUILDFLOW_EXECUTOR_ACCEPTANCE_DIR", str(tmp_path)))

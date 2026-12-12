@@ -2,16 +2,31 @@
 
 import json
 import secrets
+import time
 from pathlib import Path
 from uuid import uuid4
 
 from eth_abi import encode
+from eth_account import Account
+from eth_account.messages import encode_typed_data
 from eth_hash.auto import keccak
 
 from app.agreements.chain import activation_data, selector
-from app.agreements.manifest import AgreementManifest, commitments
+from app.agreements.manifest import AGREEMENT_FIELDS, AgreementManifest, commitments
 from app.settlement.chain import TERMS_TYPE
 from app.settlement.executor import FEE_CAP, Executor, Journal, LocalRPC, Mandate
+
+
+def wait_receipt(rpc, transaction_hash, attempts=100, pause=time.sleep):
+    """Poll one sent hash. Pending is not a revert and never authorizes resend."""
+    for _ in range(attempts):
+        receipt = rpc("eth_getTransactionReceipt", [transaction_hash])
+        if receipt:
+            if int(receipt["status"], 16) != 1:
+                raise RuntimeError("LOCAL_FIXTURE_REVERTED")
+            return receipt
+        pause(0.1)
+    raise RuntimeError("LOCAL_FIXTURE_PENDING_NO_RESEND")
 
 
 def prepare(url, journal_path):
@@ -54,9 +69,7 @@ def prepare(url, journal_path):
         if to:
             tx["to"] = to
         tx_hash = rpc("eth_sendTransaction", [tx])
-        receipt = rpc("eth_getTransactionReceipt", [tx_hash])
-        if not receipt or int(receipt["status"], 16) != 1:
-            raise RuntimeError("LOCAL_FIXTURE_REVERTED")
+        receipt = wait_receipt(rpc, tx_hash)
         receipts.append({"transactionHash": tx_hash, "blockHash": receipt["blockHash"]})
         return receipt
 
@@ -111,10 +124,44 @@ def prepare(url, journal_path):
         }
     )
     committed = commitments(manifest)
-    signatures = [
-        rpc("eth_signTypedData_v4", [a, json.dumps(committed["typedData"])])
-        for a in [client, *payees, resolver]
+    typed = committed["typedData"]
+    typed["types"]["EIP712Domain"] = [
+        {"name": name, "type": kind}
+        for name, kind in [
+            ("name", "string"),
+            ("version", "string"),
+            ("chainId", "uint256"),
+            ("verifyingContract", "address"),
+        ]
     ]
+    signable = encode_typed_data(full_message=typed)
+    digest = keccak(b"\x19" + signable.version + signable.header + signable.body)
+    types = [field["type"] for field in AGREEMENT_FIELDS]
+    values = [
+        bytes.fromhex(typed["message"][field["name"]][2:])
+        if field["type"] == "bytes32"
+        else int(typed["message"][field["name"]])
+        for field in AGREEMENT_FIELDS
+    ]
+    contract_digest = rpc(
+        "eth_call",
+        [
+            {
+                "to": registry,
+                "data": selector("agreementDigest((" + ",".join(types) + "))")
+                + encode(["(" + ",".join(types) + ")"], [values]).hex(),
+            },
+            "latest",
+        ],
+    )
+    if contract_digest != "0x" + digest.hex():
+        raise RuntimeError("LOCAL_FIXTURE_DOMAIN_DIGEST_MISMATCH")
+    signatures = []
+    for account in [client, *payees, resolver]:
+        signature = rpc("eth_signTypedData_v4", [account, json.dumps(typed)])
+        if Account.recover_message(signable, signature=signature).lower() != account:
+            raise RuntimeError("LOCAL_FIXTURE_SIGNATURE_DOMAIN_MISMATCH")
+        signatures.append(signature)
     send(
         deployer,
         registry,
@@ -194,6 +241,7 @@ def prepare(url, journal_path):
     rpc("evm_mine", [])
     rpc("anvil_setBalance", [executor, hex(FEE_CAP)])
     # No keys imported/generated/exported. Only this disposable node can sign.
+    grant_now = int(time.time())
     mandate = Mandate.model_validate(
         {
             "mandateId": uuid4(),
@@ -229,8 +277,8 @@ def prepare(url, journal_path):
             "award": 800000,
             "maxSettlement": 2_000_000,
             "action": "claim",
-            "issuedAt": now,
-            "expiresAt": now + 7200,
+            "issuedAt": grant_now,
+            "expiresAt": grant_now + 7200,
             "maxGas": 300000,
             "maxGasPrice": 10_000_000_000,
             "cumulativeFeeBudget": FEE_CAP,

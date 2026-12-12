@@ -1,0 +1,19 @@
+{
+  "kind": "LOCAL_EXECUTOR_ARTIFACT_RETENTION_REVIEW",
+  "privateNTFSDirectory": "%LOCALAPPDATA%/GuildFlow/executor-acceptance-20261212",
+  "acl": "PROTECTED_CURRENT_USER_AND_SYSTEM_ONLY",
+  "originalSQLiteArchive": "FAILED_SOURCE_REMOVED_BY_PYTEST_RETENTION",
+  "canonicalReceiptReverified": true,
+  "currentTotals": [
+    2000000,
+    1200000,
+    800000,
+    0
+  ],
+  "readbackOnlyArchiveWritten": true,
+  "originalGrantRetired": true,
+  "additionalBroadcasts": 0,
+  "ownerDataChanged": false,
+  "offHostBackup": false,
+  "followup": "Manual harness now requires journal outside TEMP; no fresh claim was authorized or run"
+}

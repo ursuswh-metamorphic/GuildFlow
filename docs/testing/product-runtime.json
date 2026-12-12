@@ -1,0 +1,24 @@
+{
+  "kind": "ACTUAL_FINAL_QA_RUNTIME_METADATA",
+  "checkedAt": "2026-12-12T05:21:16.2099832Z",
+  "api": {
+    "aiEnabled": false,
+    "promptVersion": "guildflow-intelligence-16"
+  },
+  "worker": {
+    "aiEnabled": false,
+    "promptVersion": "guildflow-intelligence-16"
+  },
+  "readiness": {
+    "status": "ready",
+    "checks": {
+      "database": true,
+      "worker": true,
+      "rpc": true
+    }
+  },
+  "providerCalls": 0,
+  "walletRequests": 0,
+  "publicTransactions": 0,
+  "secretValuesExported": false
+}
