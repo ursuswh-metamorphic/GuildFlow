@@ -1,0 +1,23 @@
+{
+  "kind": "ACTUAL_EXACT_REVISION_CI_SUMMARIES_ONLY",
+  "sha": "fd70686273a244531389172df5a3e4dec9b51fe3",
+  "runId": "48974640161",
+  "url": "https://github.com/ursuswh-metamorphic/GuildFlow/actions/runs/48974640161",
+  "conclusion": "success",
+  "summaries": {
+    "python": [
+      "443 passed, 1 warning in 280.70s"
+    ],
+    "node": [
+      "# pass 69"
+    ],
+    "solidity": [
+      "Ran 7 test suites in 5.26s (8.47s CPU time): 50 tests passed, 0 failed, 0 skipped (50 total tests)"
+    ],
+    "design": [
+      "37 passed (25.4s)"
+    ]
+  },
+  "rawLogsExported": false,
+  "credentialsPrinted": false
+}

@@ -1,3 +1,10 @@
+# Current verified checkpoint — 12 December2026
+
+**Final implementation fd70686273a244531389172df5a3e4dec9b51fe3 has successful exact CI:**443Python/0skips/1existing warning (280.70s),69Node,50Solidity,37design; generated/types/build/audit/format gates pass. [CI](https://github.com/ursuswh-metamorphic/GuildFlow/actions/runs/48974640161), [sanitized counts](testing/remaining-ci-test-summary.json). Clean application505179a is unchanged in backend/app, migrations, contracts and web through the final implementation; independent remote clone/full settlement/restart/proofs verified.54 accepted responsive screenshots;60 authenticated load reads/concurrency4; encrypted original-data/journal backup health; original8histories/15snapshots and actual26Aevum receipts preserved. No new public broadcasts/owner-keystore access/retired-grant replay.
+
+[18-part completion report](REMAINING_ENGINEERING_COMPLETION.md), [exact owner-only actions](OWNER_ACTIONS_REQUIRED.md), [verification manifest](testing/remaining-verification.json), [operations](operations/OBSERVABILITY_AND_LOAD.md). Recommendation: supervised local synthetic private beta, AI opt-in, product execution disabled. Actual Option1 OPEN/0votes/activev1; new private disclosure, actual governance/financial decisions, fresh owner/public signing, MetaMask payments/replacements, external hosting/custody/publication remain separate.24 actual synthetic GroqHTTP200 calls include a retained failed when/how adapter run; corrected offline without retry, semantic limitations retained. No broad AI effectiveness/production acceptance claim.
+
+The dated implementation log below is historical and superseded by this checkpoint for current counts/status.
 # Final release continuation — 9 December 2026
 
 ## Product completion continuation — 12 December 2026 ICT
