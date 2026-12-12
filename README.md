@@ -6,6 +6,8 @@ GuildFlow is an Aevum testnet collaboration MVP for independent software teams a
 
 The protected Aevum payment flow is real: **three contracts, 26 confirmed public transactions, 2 tUSD8 funded = 1.6 paid + 0.4 refunded**, with zero outstanding balance. A complete actual Groq Free project analysis now succeeds and is visible in Modern Guild; human proposal/negotiation acceptance and broader product gates remain incomplete. [Actual AI trace](docs/ai/runs/product-project.json), [current status](docs/STATUS.md).
 
+Owner-reviewed Option 1 is now an **OPEN unfunded advisory proposal, 0 votes**, with readable terms and explicit stale-data handling. A bounded local-only claim prototype completed one isolated Anvil payout; it has no public/model signing authority and retains a documented journal-retention gap. [Product completion report and remaining gates](docs/PRODUCT_COMPLETION_REPORT.md). Production hosting, public execution/publication and full multi-party/browser-wallet acceptance remain incomplete.
+
 ![Modern Guild authenticated workspace — scripted synthetic local demonstration](docs/design/release/lead-workspace-1440.png)
 
 This screenshot uses actual local application records on Anvil, a synthetic MOCK token and scripted test participants. It is not a live LLM result, independent human consensus or a new Aevum transaction. The approved [Modern Guild visual system](DESIGN.md) uses original survey artwork, Barlow Condensed and DM Sans.

@@ -1,11 +1,11 @@
 {
   "kind": "READ_ONLY_PUBLICATION_CANDIDATE_SCAN",
-  "revision": "10bb983bb61af521ae8a6961e245569ee6fd3566",
+  "revision": "50a849e5224bf4c5f0e988da51457c6523e6d40b",
   "scope": "Current tracked/unignored files plus blobs reachable from all local refs",
   "scanned": {
-    "currentFiles": 945,
-    "reachableBlobs": 1442,
-    "reachableBlobBytes": 61994682
+    "currentFiles": 954,
+    "reachableBlobs": 1496,
+    "reachableBlobBytes": 67752677
   },
   "knownSecretRepresentationsCompared": 6,
   "configuredSecretNamesCompared": [

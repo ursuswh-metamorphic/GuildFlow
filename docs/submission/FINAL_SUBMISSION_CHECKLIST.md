@@ -1,5 +1,7 @@
 # Aevum submission checklist — 10 December 2026 ICT
 
+12 December: the original deadline elapsed. This checklist is retained as historical preparation, not evidence of submission/extension/eligibility. Current objective and partial product/production gates are in [the product report](../PRODUCT_COMPLETION_REPORT.md). No submission, license selection, repository visibility change or public app deployment is authorized/performed by this continuation.
+
 Status is evidence-specific. No entry has been submitted or repository made public by this work. Official rules: [QDay Builder Challenge](https://qday.io/builder-challenge), reviewed with the owner-accessible progress/organizer notes. The DoraHacks detail page and starter Drive download were not accessible to the browsing tool; an existing local official starter V2 PDF was read. No organizer exception is inferred from inaccessible pages.
 
 | Requirement | Status | Evidence / exact next action |

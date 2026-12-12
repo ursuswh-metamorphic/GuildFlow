@@ -1,12 +1,14 @@
 # Publication review — private review branch only
 
+12 December continuation: current/reachable-history scan examined 954 current files and 1,496 reachable blobs at `50a849e`, comparing configured private values only in memory. It returned **two records for the same immutable test fixture**, current plus historical: a deliberately synthetic private-key header without any key body in `test_provider_diagnostics.py`. [Exact fingerprint adjudication](../testing/product-publication-adjudication.json); no configured credential match, raw matching content or real key was printed. The hits are retained, not silently excluded from the scanner. This does not prove universal secret absence. Current application/proposal screenshots were inspected; full historical raster/privacy/rights review and owner source-license/public-visibility decisions remain open. The repository is still private, license unset; no publication/hosting permission was inferred.
+
 10 December 2026 ICT. This is preparation for owner review, **not permission to publish**. Current GitHub visibility and root-license metadata are [read directly](../testing/final-repository-metadata.json). The repository remains private until the owner explicitly authorizes a visibility change. No force push, history rewrite, public app hosting or submission was performed.
 
 ## Executed checks
 
 | Area | Observed scope / outcome |
 |---|---|
-| Current source and reachable Git history | [Scanner report](../testing/final-publication-scan.json): metadata-only pattern scan plus exact in-memory comparison with configured Groq, evidence and GitHub secrets. Zero matching candidates at the recorded revision. Counts and exact SHA are in the report; refresh after final artifacts |
+| Current source and reachable Git history | [Scanner report](../testing/final-publication-scan.json): metadata-only pattern scan plus exact in-memory comparison with configured Groq, evidence and GitHub secrets. Two intentional header-only fixture records, zero exact configured-secret matches. Counts and exact SHA are in the report; this supersedes the historical zero-candidate result |
 | Secret formats | PEM private-key headers, recognized Groq/GitHub token prefixes, encrypted keystore ciphertext patterns and actual configured secret representations. Never prints matching bytes. This cannot prove every arbitrary secret format absent |
 | Environment files | Real root env files are ignored. Tracked examples contain explicitly public local defaults or public chain metadata. Release example uses a deliberately local demo DB password, never a hosted credential |
 | Models / traces | Full actual project inputs/outputs remain outside Git in private configuration storage. Public summaries contain IDs, sizes, safe status/usage metadata and errors. Raw committed model outputs are synthetic acceptance cases; no key, cookie, OAuth, wallet signature or raw private evidence was authorized in their payloads |

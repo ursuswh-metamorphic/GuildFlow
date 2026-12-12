@@ -1,5 +1,7 @@
 # Final release report — partial, not submission-complete
 
+Superseding 12 December product checkpoint: [PRODUCT_COMPLETION_REPORT](PRODUCT_COMPLETION_REPORT.md). Actual full-project Groq analysis and UI now succeed; owner reviewed/submitted an OPEN unfunded proposal, with no votes/signatures/funding inferred. A separately approved local claim prototype has actual receipt evidence and an explicit test-journal-retention limitation; public execution remains unauthorized. Earlier dated failure/submission statements below are historical. Original deadline elapsed; no submission, extension or eligibility is assumed.
+
 Cutoff: 10 December 2026 ICT. **NO-GO for final submission at this checkpoint.** The Aevum payment core and reproducible local product are demonstrated. The required complete real-project AI/human-proposal story is not yet accepted, and owner-only eligibility/license/publication/video/submission decisions remain.
 
 ## Revision and baseline

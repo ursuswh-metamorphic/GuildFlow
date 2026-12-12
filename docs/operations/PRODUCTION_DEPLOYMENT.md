@@ -1,5 +1,15 @@
 # Hosted testnet deployment preparation
 
+## Product checkpoint — 12 December 2026
+
+The former submission deadline elapsed; current work targets reliability/private-beta preparation, not assumed submission eligibility. [Product gates](../PRODUCT_COMPLETION_REPORT.md) include actual full-project AI and an owner-reviewed OPEN unfunded proposal. This is still a testnet MVP, not production financial-service acceptance.
+
+An independent clean application checkout builds frozen backend/web images; [exact metadata](../testing/product-clean-checkout.json). The retained QA stack starts the final API/worker/frontend, reads preserved data, shows the real stored model output and reports readiness with AI paused. It is not a fresh-checkout reexecution of private model inference or hosted acceptance. [Optional AI overlay](../../compose.release-ai.yaml) reads credentials externally and defaults disabled. Keep production signing absent; the claim executor is an explicitly authorized isolated-local CLI only.
+
+Before hosting: approve exact HTTPS hostname/ingress, DB TLS/persistence, SMTP and callback origins; keep DB/Mailpit/admin endpoints private; use persistent supervised indexing/AI workers, bounded requests/rate limits, monitoring/alerting and synchronized clocks. Back up PostgreSQL **and** evidence encryption/key custody with authenticated encryption, separate off-host retention and a tested isolated restore. Record restore integrity, access checks, recovery point/time and key recovery; a restart or local copy is not that drill. Authorization journals also require private persistent storage outside OS/test TEMP; a removed trial journal is retired, never reconstructed to authorize resend.
+
+Existing-capacity Docker hosting is the lowest-complexity topology if the owner approves/operates it; managed app/DB/worker options below require fresh plan/cost/retention checks before purchase. No infrastructure, domain, SMTP account, encrypted off-host destination or paid model tier was provisioned. [Private-beta onboarding and feedback](PRIVATE_BETA_ONBOARDING.md) is preparation only, not market validation.
+
 This is not mainnet or production financial-service acceptance. No public application, domain purchase or provider provisioning is authorized or performed. Current local Aevum deployments/history remain unchanged. A runnable localhost Docker package is the fallback.
 
 Use compose.yaml plus compose.hosted.yaml only after owner approves the hostname/provider. The override requires explicit HTTPS application origin, HTTPS GitHub callback and hosted SMTP configuration. It disables insecure cookies, enables SMTP STARTTLS and persistent service restart. Existing Settings rejects non-HTTPS hosted origins and insecure hosted cookies. Ports remain loopback; the override does not expose databases, Mailpit, administrative services or signing.

@@ -1,6 +1,6 @@
 {
   "kind": "ACTUAL_FINAL_QA_RUNTIME_METADATA",
-  "checkedAt": "2026-12-12T05:21:16.2099832Z",
+  "checkedAt": "2026-12-12T08:28:27.793Z",
   "api": {
     "aiEnabled": false,
     "promptVersion": "guildflow-intelligence-16"
