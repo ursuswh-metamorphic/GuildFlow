@@ -174,6 +174,7 @@ def run_analysis(context: dict, provider, authorize=None, cooldown=False) -> dic
             },
             HowOutput,
         )
+        boundary.mediation(how, context)
         if how.proposal:
             boundary.proposal(how.proposal, context)
         result["mediation"] = how.model_dump()

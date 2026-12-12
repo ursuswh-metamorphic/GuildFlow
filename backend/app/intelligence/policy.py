@@ -1,5 +1,8 @@
 """Trusted, deterministic validation. Provider outputs are untrusted data."""
 
+import re
+import unicodedata
+
 from app.intelligence.schemas import AnalysisOutput, GroundingOutput
 
 
@@ -8,6 +11,37 @@ class PolicyViolation(ValueError):
 
 
 class AgentPolicyBoundary:
+    @staticmethod
+    def mediation(output, _context):
+        """Conservative English narrative guard, not proof of semantic correctness.
+
+        Project policy has no newly created decision body. Authenticated option
+        preferences are displayed separately; model prose cannot certify consent.
+        Exact-source and financial gates remain independent of this lexical check.
+        """
+        paragraphs = [output.message, *output.questions]
+        paragraphs.extend(o.title + ". " + o.description for o in output.options)
+        if output.proposal:
+            paragraphs.append(output.proposal.rationale)
+        for paragraph in paragraphs:
+            text = " ".join(unicodedata.normalize("NFKC", paragraph).casefold().split())
+            for match in re.finditer(r"\b(?:steering\s+)?committee\b|\bgoverning board\b", text):
+                if not re.search(r"\b(?:no|without)\s+(?:a\s+|any\s+)?$", text[: match.start()]):
+                    raise PolicyViolation("INVENTED_GOVERNANCE_AUTHORITY")
+            if re.search(
+                r"\b(?:ai|model|majority|team lead|administrator)\b.{0,60}"
+                r"\b(?:can|may|will|shall|must)\s+(?:unilaterally\s+)?"
+                r"(?:override|authorize payment|release funds|impose|make a binding decision)\b",
+                text,
+            ):
+                raise PolicyViolation("INVENTED_GOVERNANCE_AUTHORITY")
+            if re.search(
+                r"\b(?:all (?:parties|participants|contributors)|everyone)\s+"
+                r"(?:(?:has|have)\s+)?(?:already\s+)?(?:agreed|approved|consented)\b",
+                text,
+            ):
+                raise PolicyViolation("MODEL_ASSERTED_PARTICIPANT_CONSENT")
+
     @staticmethod
     def citation(citation, sources):
         source = sources.get(citation.sourceId)

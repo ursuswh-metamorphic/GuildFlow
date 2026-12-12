@@ -1,0 +1,44 @@
+{
+  "kind": "OFFLINE_TRANSPORT_PAYLOAD_SIZING_NOT_MODEL_ACCEPTANCE",
+  "contextHash": "bcf2f67235b15fadd4e4d02567a81adc06b707f0b362b40c74d2a5216439a2ee",
+  "sourceCount": 18,
+  "signedSourceCount": 3,
+  "assumption": "One full discussion-text candidate and a forced mediation branch; actual generated size can differ and must be checked per call",
+  "mockRequests": 4,
+  "outboundModelRequests": 0,
+  "parts": {
+    "extract": {
+      "systemBytes": 1341,
+      "userContextBytes": 6878,
+      "schemaBytes": 4561,
+      "serializedRequestBytes": 13738,
+      "estimatedInputTokens": 4443,
+      "outputTokenBudget": 2000
+    },
+    "ground": {
+      "systemBytes": 1391,
+      "userContextBytes": 2323,
+      "schemaBytes": 655,
+      "serializedRequestBytes": 4824,
+      "estimatedInputTokens": 1561,
+      "outputTokenBudget": 1000
+    },
+    "when": {
+      "systemBytes": 1644,
+      "userContextBytes": 3165,
+      "schemaBytes": 525,
+      "serializedRequestBytes": 5828,
+      "estimatedInputTokens": 1877,
+      "outputTokenBudget": 1000
+    },
+    "how": {
+      "systemBytes": 2001,
+      "userContextBytes": 8879,
+      "schemaBytes": 1698,
+      "serializedRequestBytes": 13693,
+      "estimatedInputTokens": 4331,
+      "outputTokenBudget": 2000
+    }
+  },
+  "financialMutations": 0
+}
