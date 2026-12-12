@@ -9,14 +9,14 @@ from app.core.errors import APIError, conflict
 from app.evidence.models import Evidence, EvidenceBatch, EvidenceProof
 from app.evidence.service import verify_record
 from app.intelligence.graph import Edge, Source, digest, source_dict
-from app.intelligence.models import DiscussionEvent
+from app.intelligence.models import AnalysisJob, DiscussionEvent, ParticipantPreference
 from app.projects.access import project_access
 from app.projects.models import ProjectParty
 from app.work_items.models import Proposal, Task, Vote
 
 
 class ProjectContextAssembler:
-    def assemble(self, db, project_id, identity, registry, issue_id=None):
+    def assemble(self, db, project_id, identity, registry, issue_id=None, exclude_analysis_id=None):
         project = project_access(db, project_id, identity)
         chain = registry.snapshot(project, confirmed=True)
         version = str(int(project.active_version))
@@ -216,6 +216,59 @@ class ProjectContextAssembler:
                 continue
             add(f"event:{event.id}", "DISCUSSION", event.message, "USER_STATEMENT", event)
             sources[-1]["version"] = event.base_version
+        # Historical preferences are explicit statements about a particular option,
+        # never votes/signatures. Exclude a job's own responses on freshness checks:
+        # recording the first response must not invalidate the remaining parties.
+        history = (
+            select(ParticipantPreference)
+            .join(AnalysisJob)
+            .where(
+                AnalysisJob.project_id == project.id,
+                AnalysisJob.status == "SUCCEEDED",
+            )
+        )
+        if issue_id is not None:
+            history = history.where(AnalysisJob.issue_id == issue_id)
+        if exclude_analysis_id is not None:
+            history = history.where(AnalysisJob.id != exclude_analysis_id)
+        for preference in bounded(
+            history.order_by(
+                ParticipantPreference.analysis_id,
+                ParticipantPreference.option_id,
+                ParticipantPreference.participant_id,
+            )
+        ):
+            prior = db.get(AnalysisJob, preference.analysis_id)
+            option = next(
+                (
+                    o
+                    for o in (prior.result.get("mediation") or {}).get("options", [])
+                    if o["id"] == preference.option_id
+                ),
+                None,
+            )
+            if option is None:
+                raise conflict("Historical preference has no matching option.")
+            add(
+                f"preference:{prior.id}:{preference.option_id}:{preference.participant_id}",
+                "PREFERENCE",
+                json.dumps(
+                    {
+                        "analysisId": str(prior.id),
+                        "optionId": preference.option_id,
+                        "participantId": str(preference.participant_id),
+                        "decision": preference.decision,
+                        "note": preference.note,
+                        "option": option,
+                        "financialAuthorization": False,
+                    },
+                    sort_keys=True,
+                ),
+                "AUTHENTICATED_ADVISORY_PREFERENCE",
+                preference,
+            )
+            sources[-1]["version"] = prior.base_version
+            sources[-1]["observed_at"] = preference.updated_at.isoformat()
         funded = registry.funded_snapshot(project)["milestones"]
         context = {
             "projectId": str(project.id),

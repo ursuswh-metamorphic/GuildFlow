@@ -2,6 +2,8 @@
 
 Baseline: clean matching local/remote `54a018dd25eec6109d11854f119c0f9caf143a25`. The former hackathon deadline elapsed; no submission, extension or eligibility is assumed. Preserve all previous failed jobs and request ledgers. This report separates observed causes from hypotheses.
 
+**Actual correction verified:** prompt-14 job `7b7f3d0e` at `bc4eb5d` completed all four stages HTTP 200. Composition measured 13,712 bytes, heuristic 4,343 input + 2,000 output under 7,200. Provider-reported total 11,493 input / 1,363 output, 5,554ms provider latency / 174,758ms pacing. See [actual trace](runs/product-project.json) and [actual UI evidence](../testing/product-browser.json). G2's full-project/app path now works; one successful job does not establish a provider failure rate or explain the old unobserved 413 response. One combined mobile/calendar candidate remains a granularity limitation; extraction F1 is unmeasured. Nine impact paths indicate stored dependency exposure, not a quantified workload or newly accepted entitlement.
+
 | Failure | Evidence-supported cause / uncertainty | Correction and regression |
 |---|---|---|
 | INVALID_SOURCE_SPAN | Model supplied offsets/quotes that did not exactly match the immutable source | Existing exact citation catalogue/materialization; forged references/Unicode/caller offsets fail closed |

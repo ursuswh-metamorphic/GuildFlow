@@ -4,7 +4,7 @@
 
 GuildFlow is an Aevum testnet collaboration MVP for independent software teams and their clients. It brings requirements, responsibilities, evidence and payment decisions into one reviewed workflow. It is not a production financial service; all demonstrated assets are test assets.
 
-The protected Aevum payment flow is real: **three contracts, 26 confirmed public transactions, 2 tUSD8 funded = 1.6 paid + 0.4 refunded**, with zero outstanding balance. Advisory AI is implemented and has real component-level Groq results, but **complete live project AI/negotiation acceptance is still pending**. [Current release gates](docs/FINAL_RELEASE_REPORT.md).
+The protected Aevum payment flow is real: **three contracts, 26 confirmed public transactions, 2 tUSD8 funded = 1.6 paid + 0.4 refunded**, with zero outstanding balance. A complete actual Groq Free project analysis now succeeds and is visible in Modern Guild; human proposal/negotiation acceptance and broader product gates remain incomplete. [Actual AI trace](docs/ai/runs/product-project.json), [current status](docs/STATUS.md).
 
 ![Modern Guild authenticated workspace — scripted synthetic local demonstration](docs/design/release/lead-workspace-1440.png)
 

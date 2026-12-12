@@ -1,0 +1,9 @@
+{
+  "schemaVersion": "guildflow-ai-partitions-1",
+  "dataset": "evaluation-cases.json",
+  "development": ["extract-valid", "extract-hallucination", "contradiction", "duplicate", "in-scope", "out-of-scope", "ambiguity", "missing-signed-scope", "direct-indirect-impact", "evidence-provenance", "productive-silence", "deadlock", "conflicting-preferences", "false-consensus", "stale-version", "prompt-injection", "foreign-source", "expired-authorization"],
+  "heldOut": [],
+  "reason": "All 18 existing owner-reviewed cases were inspected during prior development. Relabelling some as held out would misrepresent contamination. An independently frozen new holdout and label review remain required.",
+  "newContributionLabels": "AGENT_DRAFTED_NOT_HUMAN_VALIDATED",
+  "financialExecutionAllowed": false
+}

@@ -6,7 +6,7 @@
       "name": "Agreement intelligence",
       "width": 1440,
       "chainId": 44005,
-      "source": "ACTUAL_AEVUM_RECORDS_FAILED_MODEL_JOB",
+      "source": "ACTUAL_AEVUM_RECORDS_SUCCEEDED_MODEL_JOB",
       "screenshot": "docs/design/product/aevum-client-agreement-intelligence-1440.png",
       "overflow": false,
       "violations": []
@@ -16,7 +16,7 @@
       "name": "Agreement intelligence",
       "width": 768,
       "chainId": 44005,
-      "source": "ACTUAL_AEVUM_RECORDS_FAILED_MODEL_JOB",
+      "source": "ACTUAL_AEVUM_RECORDS_SUCCEEDED_MODEL_JOB",
       "screenshot": "docs/design/product/aevum-client-agreement-intelligence-768.png",
       "overflow": false,
       "violations": []
@@ -26,7 +26,7 @@
       "name": "Agreement intelligence",
       "width": 390,
       "chainId": 44005,
-      "source": "ACTUAL_AEVUM_RECORDS_FAILED_MODEL_JOB",
+      "source": "ACTUAL_AEVUM_RECORDS_SUCCEEDED_MODEL_JOB",
       "screenshot": "docs/design/product/aevum-client-agreement-intelligence-390.png",
       "overflow": false,
       "violations": []
@@ -36,7 +36,7 @@
       "name": "Evidence center",
       "width": 1440,
       "chainId": 44005,
-      "source": "ACTUAL_AEVUM_RECORDS_FAILED_MODEL_JOB",
+      "source": "ACTUAL_AEVUM_RECORDS_SUCCEEDED_MODEL_JOB",
       "screenshot": "docs/design/product/aevum-client-evidence-center-1440.png",
       "overflow": false,
       "violations": []
@@ -46,7 +46,7 @@
       "name": "Evidence center",
       "width": 768,
       "chainId": 44005,
-      "source": "ACTUAL_AEVUM_RECORDS_FAILED_MODEL_JOB",
+      "source": "ACTUAL_AEVUM_RECORDS_SUCCEEDED_MODEL_JOB",
       "screenshot": "docs/design/product/aevum-client-evidence-center-768.png",
       "overflow": false,
       "violations": []
@@ -56,7 +56,7 @@
       "name": "Evidence center",
       "width": 390,
       "chainId": 44005,
-      "source": "ACTUAL_AEVUM_RECORDS_FAILED_MODEL_JOB",
+      "source": "ACTUAL_AEVUM_RECORDS_SUCCEEDED_MODEL_JOB",
       "screenshot": "docs/design/product/aevum-client-evidence-center-390.png",
       "overflow": false,
       "violations": []
@@ -66,7 +66,7 @@
       "name": "Escrow ledger",
       "width": 1440,
       "chainId": 44005,
-      "source": "ACTUAL_AEVUM_RECORDS_FAILED_MODEL_JOB",
+      "source": "ACTUAL_AEVUM_RECORDS_SUCCEEDED_MODEL_JOB",
       "screenshot": "docs/design/product/aevum-client-escrow-ledger-1440.png",
       "overflow": false,
       "violations": []
@@ -76,7 +76,7 @@
       "name": "Escrow ledger",
       "width": 768,
       "chainId": 44005,
-      "source": "ACTUAL_AEVUM_RECORDS_FAILED_MODEL_JOB",
+      "source": "ACTUAL_AEVUM_RECORDS_SUCCEEDED_MODEL_JOB",
       "screenshot": "docs/design/product/aevum-client-escrow-ledger-768.png",
       "overflow": false,
       "violations": []
@@ -86,7 +86,7 @@
       "name": "Escrow ledger",
       "width": 390,
       "chainId": 44005,
-      "source": "ACTUAL_AEVUM_RECORDS_FAILED_MODEL_JOB",
+      "source": "ACTUAL_AEVUM_RECORDS_SUCCEEDED_MODEL_JOB",
       "screenshot": "docs/design/product/aevum-client-escrow-ledger-390.png",
       "overflow": false,
       "violations": []
@@ -98,10 +98,10 @@
   "financialMutations": 0,
   "renderInterception": false,
   "actualAnalysis": {
-    "id": "0d26924e-8470-4cbe-bc3e-1eb162035523",
-    "status": "FAILED",
-    "promptVersion": "guildflow-intelligence-13",
-    "requests": 3
+    "id": "7b7f3d0e-7600-41bf-8dbf-f5bc2d380b69",
+    "status": "SUCCEEDED",
+    "promptVersion": "guildflow-intelligence-14",
+    "requests": 4
   },
   "status": "PASSED"
 }

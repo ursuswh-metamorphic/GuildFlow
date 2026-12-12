@@ -1,0 +1,164 @@
+{
+  "kind": "ACTUAL_AUTHENTICATED_GROQ_PROJECT_ACCEPTANCE",
+  "projectId": "7ef0a3c1-6cb9-4920-b920-f957b51b782f",
+  "issueId": "eb4e2bc8-d3fc-4b06-85ac-e64b4f4ccf74",
+  "jobId": "7b7f3d0e-7600-41bf-8dbf-f5bc2d380b69",
+  "status": "SUCCEEDED",
+  "sourceCommit": "bc4eb5d1e27951ac925bf4810990557d0ab12327",
+  "errorCode": null,
+  "model": "openai/gpt-oss-120b",
+  "promptVersion": "guildflow-intelligence-14",
+  "trace": {
+    "pacingMs": 174758,
+    "requests": 4,
+    "latencyMs": 5554,
+    "providerId": "969f53190ce6339b44ceb5c3abce0498e50e274414c548b3704f6b3bf894023c",
+    "httpByStage": {
+      "how": {
+        "httpStatus": 200,
+        "remainingTokens": 3576,
+        "remainingRequests": 996,
+        "requestLimitPerDay": 1000,
+        "tokenLimitPerMinute": 8000
+      },
+      "when": {
+        "httpStatus": 200,
+        "remainingTokens": 5998,
+        "remainingRequests": 997,
+        "requestLimitPerDay": 1000,
+        "tokenLimitPerMinute": 8000
+      },
+      "ground": {
+        "httpStatus": 200,
+        "remainingTokens": 6117,
+        "remainingRequests": 998,
+        "requestLimitPerDay": 1000,
+        "tokenLimitPerMinute": 8000
+      },
+      "extract": {
+        "httpStatus": 200,
+        "remainingTokens": 2981,
+        "remainingRequests": 999,
+        "requestLimitPerDay": 1000,
+        "tokenLimitPerMinute": 8000
+      }
+    },
+    "inputTokens": 11493,
+    "outputTokens": 1363,
+    "requestLimit": 4,
+    "usageComplete": true,
+    "sourceIdsByStage": {
+      "how": [
+        "agreement:774fde32-35ce-42f7-9dfa-b8affccb8b71:scope",
+        "agreement:774fde32-35ce-42f7-9dfa-b8affccb8b71:criteria",
+        "milestone:0x0101010101010101010101010101010101010101010101010101010101010101",
+        "party:0afca39e-7c91-43b6-998b-bbb1dd2d837d",
+        "party:0ccbed75-6b3b-4653-a2c2-b1d2930e56c9",
+        "party:1c648f89-87e2-4e38-b434-dc307dab11c7",
+        "party:b98bf4ff-db67-4a71-9fcc-0a1f3a3b006d",
+        "party:cd93ae57-40e0-4295-b23d-bf8d458060bb",
+        "task:15b1ba86-4b8e-44cb-9a7e-39616e7d704c",
+        "task:4fe3fb85-aed6-44ef-bc97-a2bdc512c8a9",
+        "task:6e979c4f-7704-4d21-bc66-a179a3dd33f6",
+        "task:d6de0275-997f-41a8-a631-1afd6aa7feaa",
+        "event:3384ab2f-5b25-4e24-a64a-1dcc188165f0",
+        "event:e1664444-0202-40e5-a8cd-a4b71da10e08"
+      ],
+      "when": [
+        "event:3384ab2f-5b25-4e24-a64a-1dcc188165f0",
+        "event:e1664444-0202-40e5-a8cd-a4b71da10e08"
+      ],
+      "ground": [
+        "event:3384ab2f-5b25-4e24-a64a-1dcc188165f0"
+      ],
+      "extract": [
+        "agreement:774fde32-35ce-42f7-9dfa-b8affccb8b71:scope",
+        "agreement:774fde32-35ce-42f7-9dfa-b8affccb8b71:criteria",
+        "milestone:0x0101010101010101010101010101010101010101010101010101010101010101",
+        "party:0afca39e-7c91-43b6-998b-bbb1dd2d837d",
+        "party:0ccbed75-6b3b-4653-a2c2-b1d2930e56c9",
+        "party:1c648f89-87e2-4e38-b434-dc307dab11c7",
+        "party:b98bf4ff-db67-4a71-9fcc-0a1f3a3b006d",
+        "party:cd93ae57-40e0-4295-b23d-bf8d458060bb",
+        "task:15b1ba86-4b8e-44cb-9a7e-39616e7d704c",
+        "task:4fe3fb85-aed6-44ef-bc97-a2bdc512c8a9",
+        "task:6e979c4f-7704-4d21-bc66-a179a3dd33f6",
+        "task:d6de0275-997f-41a8-a631-1afd6aa7feaa",
+        "event:3384ab2f-5b25-4e24-a64a-1dcc188165f0",
+        "event:e1664444-0202-40e5-a8cd-a4b71da10e08"
+      ]
+    },
+    "inputUnitsByStage": {
+      "how": 13028,
+      "when": 5421,
+      "ground": 4471,
+      "extract": 13328
+    },
+    "requestBytesByStage": {
+      "how": 13712,
+      "when": 5618,
+      "ground": 4614,
+      "extract": 13738
+    },
+    "requestPartsByStage": {
+      "how": {
+        "schemaBytes": 1698,
+        "systemBytes": 2001,
+        "userContextBytes": 8914,
+        "outputTokenBudget": 2000,
+        "estimatedInputTokens": 4343,
+        "serializedRequestBytes": 13712
+      },
+      "when": {
+        "schemaBytes": 525,
+        "systemBytes": 1644,
+        "userContextBytes": 2955,
+        "outputTokenBudget": 1000,
+        "estimatedInputTokens": 1807,
+        "serializedRequestBytes": 5618
+      },
+      "ground": {
+        "schemaBytes": 655,
+        "systemBytes": 1391,
+        "userContextBytes": 2113,
+        "outputTokenBudget": 1000,
+        "estimatedInputTokens": 1491,
+        "serializedRequestBytes": 4614
+      },
+      "extract": {
+        "schemaBytes": 4561,
+        "systemBytes": 1341,
+        "userContextBytes": 6878,
+        "outputTokenBudget": 2000,
+        "estimatedInputTokens": 4443,
+        "serializedRequestBytes": 13738
+      }
+    },
+    "tokenEstimateMethod": "ceil(conservative UTF-8 input units / 3); heuristic, not tokenizer/provider measurement",
+    "estimatedTextTokensByStage": {
+      "how": 4343,
+      "when": 1807,
+      "ground": 1491,
+      "extract": 4443
+    },
+    "maxCompletionTokensByStage": {
+      "how": 2000,
+      "when": 1000,
+      "ground": 1000,
+      "extract": 2000
+    }
+  },
+  "contextHash": "bcf2f67235b15fadd4e4d02567a81adc06b707f0b362b40c74d2a5216439a2ee",
+  "financialStateUnchanged": true,
+  "publicTransactionsSent": 0,
+  "humanNegotiationComplete": false,
+  "scopeLabel": "OUT_OF_SCOPE",
+  "when": "SURFACE_CONFLICT",
+  "recordedStages": [
+    "analysis",
+    "grounding",
+    "impacts",
+    "when",
+    "mediation"
+  ]
+}

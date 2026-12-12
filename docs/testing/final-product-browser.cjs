@@ -77,7 +77,7 @@ async function login(context,origin,mailpit,email) {
             const violations=axe.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.length,details:v.nodes.map(n=>({target:n.target,html:n.html,failureSummary:n.failureSummary}))}));
             const file=`${out}/${aevum?'aevum-':''}${role}-${name.toLowerCase().replace(/[^a-z]+/g,'-')}-${width}.png`;
             await page.screenshot({path:file,fullPage:true});
-            report.screens.push({role,name,width,chainId:aevum?44005:31337,source:aevum?'ACTUAL_AEVUM_RECORDS_FAILED_MODEL_JOB':'ACTUAL_SCRIPTED_SYNTHETIC_DOCKER_RECORDS',screenshot:file,overflow,violations});
+            report.screens.push({role,name,width,chainId:aevum?44005:31337,source:aevum?(report.actualAnalysis?.status==='SUCCEEDED'?'ACTUAL_AEVUM_RECORDS_SUCCEEDED_MODEL_JOB':'ACTUAL_AEVUM_RECORDS_FAILED_MODEL_JOB'):'ACTUAL_SCRIPTED_SYNTHETIC_DOCKER_RECORDS',screenshot:file,overflow,violations});
             assert.equal(overflow,false,`${role}/${name}/${width} overflow`);
             assert.deepEqual(violations,[],`${role}/${name}/${width} accessibility`);
           }

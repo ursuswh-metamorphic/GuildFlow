@@ -116,7 +116,7 @@ def timing_input(context: dict, result: dict | None = None) -> dict:
     """Timing observes dialogue; composition separately receives signed constraints."""
     focused = {
         **context,
-        "sources": [s for s in context["sources"] if s["kind"] == "DISCUSSION"],
+        "sources": [s for s in context["sources"] if s["kind"] in {"DISCUSSION", "PREFERENCE"}],
         "edges": [],
         "signedBaselineReferences": [s["id"] for s in context["sources"] if s["trust"] == "SIGNED"],
         "projection": "CONVERSATION_TIMING_ONLY; silence never accepts changed terms",
@@ -173,7 +173,7 @@ def run_analysis(context: dict, provider, authorize=None, cooldown=False, checkp
         if cooldown
         else complete("when", timing_input(context, result), WhenOutput)
     )
-    source_ids = {s["id"] for s in context["sources"] if s["kind"] == "DISCUSSION"}
+    source_ids = {s["id"] for s in context["sources"] if s["kind"] in {"DISCUSSION", "PREFERENCE"}}
     if not set(when.sourceIds) <= source_ids:
         raise PolicyViolation("UNKNOWN_MEDIATION_REFERENCE")
     if when.decision != "NO_INTERVENTION" and (not when.sourceIds or not supported):
@@ -208,7 +208,7 @@ def run_analysis(context: dict, provider, authorize=None, cooldown=False, checkp
 
 def assert_current(db, job, registry, identity):
     context, fingerprint = ProjectContextAssembler().assemble(
-        db, job.project_id, identity, registry, job.issue_id
+        db, job.project_id, identity, registry, job.issue_id, exclude_analysis_id=job.id
     )
     if fingerprint != job.context_hash:
         raise conflict("Analysis is stale; request analysis of the current project context.")
