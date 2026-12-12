@@ -1,0 +1,23 @@
+{
+  "kind": "ACTUAL_CI_LOG_NUMERIC_SUMMARIES_ONLY",
+  "sourceCommit": "4ab5c284dfbdd090d9e1d3c8e116b5bb02bd5e2b",
+  "runId": "48956453763",
+  "python": [
+    {
+      "passed": 382,
+      "skipped": 0,
+      "warnings": 1,
+      "seconds": 325.17
+    }
+  ],
+  "nodePass": [
+    69
+  ],
+  "solidityPass": [
+    50
+  ],
+  "designSummaries": [
+    "37 passed (39.0s)"
+  ],
+  "rawLogsExported": false
+}

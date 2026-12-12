@@ -5,8 +5,9 @@ const {chromium}=require(path.join(stage,'node_modules/playwright'));
 const AxeBuilder=require(path.join(stage,'node_modules/@axe-core/playwright')).default;
 const origin='http://localhost:3001',projectId='7ef0a3c1-6cb9-4920-b920-f957b51b782f';
 const base=`/api/v1/projects/${projectId}/intelligence`;
-const saved=process.argv.includes('--saved-assessment');
-const reportFile=saved?'docs/testing/alignment-live-browser.json':'docs/testing/alignment-browser.json';
+const keyboard=process.argv.includes('--keyboard-check');
+const saved=keyboard||process.argv.includes('--saved-assessment');
+const reportFile=keyboard?'docs/testing/alignment-keyboard.json':saved?'docs/testing/alignment-live-browser.json':'docs/testing/alignment-browser.json';
 const report={kind:saved?'ACTUAL_SAVED_METADATA_ASSESSMENT_BROWSER_READBACK':'ACTUAL_METADATA_DISCLOSURE_PREVIEW_BROWSER_REVIEW',projectId,screens:[],pageErrors:[],requests:[],providerCalls:0,submittedJobs:0,walletRequests:0,financialMutations:0,renderInterception:false};
 if(fs.existsSync(reportFile)) {
   const old=JSON.parse(fs.readFileSync(reportFile,'utf8'));
@@ -66,7 +67,22 @@ if(fs.existsSync(reportFile)) {
       await panel.getByText('INSUFFICIENT EVIDENCE',{exact:true}).waitFor();
       await panel.getByText('The model did not enumerate a missing-evidence checklist. Review its uncertainty and source records.',{exact:true}).waitFor();
     }
-    for(const width of [1440,768,390]) {
+    if(keyboard){
+      await panel.getByRole('button',{name:'Review data to share',exact:true}).focus();
+      await page.keyboard.press('Tab');
+      assert.equal(await page.evaluate(()=>document.activeElement?.textContent),'Inspect exact technical payload');
+      await page.keyboard.press('Enter');assert.equal(await panel.locator('pre:visible').count(),1);
+      await page.keyboard.press('Enter');assert.equal(await panel.locator('pre:visible').count(),0);
+      await page.keyboard.press('Tab');
+      assert.equal(await page.evaluate(()=>document.activeElement?.getAttribute('type')),'checkbox');
+      await page.keyboard.press('Space');
+      assert.equal(await panel.getByLabel('I allow this signed criterion and selected metadata to be sent once to the provider above.',{exact:true}).isChecked(),false);
+      await page.keyboard.press('Space');
+      await page.keyboard.press('Tab');
+      assert.equal(await page.evaluate(()=>document.activeElement?.textContent),'Inspect saved advisory result');
+      report.keyboard={technicalInspectionEnterOpenClose:true,consentTabAndSpace:true,disabledSubmissionSkipped:true};
+    }
+    for(const width of (keyboard?[]:[1440,768,390])) {
       await page.setViewportSize({width,height:1000});await page.evaluate(()=>document.fonts.ready);
       const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth);
       const axe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
@@ -76,10 +92,12 @@ if(fs.existsSync(reportFile)) {
       report.screens.push({width,file,scope:'Actual authenticated disclosure component',overflow,violations});
       assert.equal(overflow,false);assert.equal(violations.length,0);
     }
-    await panel.locator('fieldset input:checked').first().uncheck();
+    await panel.locator('fieldset input:checked').first().focus();
+    await page.keyboard.press('Space');
     assert.equal(await panel.getByRole('heading',{name:'Review this disclosure',exact:true}).count(),0);
     assert(await panel.getByRole('button',{name:'Review data to share',exact:true}).isDisabled());
     report.selectionChangeClearsConsent=true;
+    report.selectionSpaceClearsConsent=true;
     const after=await(await context.request.get(origin+base+'/assessments')).json();assert.deepEqual(after,before);
     assert.deepEqual([...new Set(report.requests)],[base+'/assessments/preview']);
     assert.equal(report.pageErrors.length,0);report.status='PASSED';

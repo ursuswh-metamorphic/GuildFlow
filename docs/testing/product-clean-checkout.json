@@ -1,12 +1,12 @@
 {
   "kind": "ACTUAL_INDEPENDENT_REMOTE_CHECKOUT_DOCKER_BUILDS",
-  "sourceCommit": "2e4ea0bc5e830b6e42920cbc9612bd991a7b344b",
+  "sourceCommit": "4ab5c284dfbdd090d9e1d3c8e116b5bb02bd5e2b",
   "clean": true,
   "ownerEnvCopied": false,
   "ownerDependenciesCopied": false,
   "ownerDataCopied": false,
-  "backendImage": "sha256:474855f9e680004bad2a6b767ab4c8e2b4b2477e3c15c82ecab2ffe12cbad4a1",
-  "webImage": "sha256:1d9e1ac3b9459196f04febd8aca8994d1b0fd4fd7b9b197c4b613907f07ba7c3",
+  "backendImage": "sha256:aed57b153a5dc8ef0cd45c4880fd45fdf5762a514ce066cf28f6943cd071f3cc",
+  "webImage": "sha256:54a0c574f775f798260758cf0cc19f4bcddd029d5add76242de37136f3a13f6f",
   "providerDisabledImportCheck": "PASSED",
   "promptVersion": "guildflow-intelligence-16",
   "localExecutorChain": 31337,
@@ -16,5 +16,5 @@
   "newModelCalls": 0,
   "newChainTransactions": 0,
   "fullFreshAIWorkflowReexecuted": false,
-  "scope": "Frozen builds/network-disabled import, exact consent API present. Retained QA preview separately verified; no fresh model/payment seed replay."
+  "scope": "Final readable-result application frozen builds and network-disabled consent/API import; owner config/data not copied. Actual one-call model job used retained QA, not this clean checkout."
 }

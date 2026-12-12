@@ -1,0 +1,32 @@
+{
+  "kind": "ACTUAL_AEVUM_POST_ALIGNMENT_READBACK",
+  "chainId": 44005,
+  "confirmedBlock": 5475779,
+  "blockHash": "0xd352867bebd419f878f328508dda2e3dc2f3ee035015062068417e1c73c6027e",
+  "summary": {
+    "budget": "2000000",
+    "outstanding": "0",
+    "paid": "1600000",
+    "refunded": "400000"
+  },
+  "globalTokenBalance": "0",
+  "globalOutstanding": "0",
+  "proposalId": "86f6ac18-b502-4884-a433-7923c40ee42e",
+  "proposalStatus": "OPEN",
+  "votes": 0,
+  "activeAgreementVersion": "1",
+  "newMilestoneUnfunded": true,
+  "fundedTerms": [
+    {
+      "milestoneId": "0x0101010101010101010101010101010101010101010101010101010101010101",
+      "version": "1",
+      "termsHash": "0x6bff5f5a379fca3461b0fdab60ec55e537bd092d4c69f646cb1504fda76db5da",
+      "budget": "2000000"
+    }
+  ],
+  "newModelCalls": 0,
+  "newTransactions": 0,
+  "checkedAt": "2026-12-12T09:21:14.670Z",
+  "fundedTermsMatchOriginalAevumFixture": true,
+  "originalFixture": "aevum-live.json"
+}

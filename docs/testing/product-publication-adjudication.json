@@ -1,6 +1,6 @@
 {
   "kind": "MANUAL_ENGINEERING_PUBLICATION_CANDIDATE_REVIEW",
-  "scanRevision": "2e4ea0bc5e830b6e42920cbc9612bd991a7b344b",
+  "scanRevision": "4ab5c284dfbdd090d9e1d3c8e116b5bb02bd5e2b",
   "candidateRecords": 2,
   "reviewedContentFingerprint": "12fd61003ad3b0ec6f2180e512227e5a67318f077a87f9f67309fccfd148fd32",
   "path": "backend/tests/test_provider_diagnostics.py",
