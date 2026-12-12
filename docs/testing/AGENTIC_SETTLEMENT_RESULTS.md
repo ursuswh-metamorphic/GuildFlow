@@ -31,3 +31,5 @@ Final slice command: `python -m pytest tests/test_executor.py tests/test_journal
 
 Five independent offline processes verified private NTFS retention, restart, authenticated encrypted backup and readback-only restore. Zero RPC requests or transactions. [Evidence](journal-custody-synthetic.json), [operating procedure](../operations/EXECUTOR_JOURNAL_CUSTODY.md). No new owner-side or Aevum acceptance is claimed.
 
+Disabled product orchestration: 11 tests passed (5.04s; one existing warning), including immutable API reviews and signed-mandate scope, recipient, amount, expiry, network, fee and gas denials. Zero RPC sends/signatures by the service; all model/HTTP execution remains disabled. Initial fixture-field typo failed one test; corrected. [Boundary, trust limits and future Aevum plan](../ai/EXECUTOR_PRODUCT_BOUNDARY.md).
+

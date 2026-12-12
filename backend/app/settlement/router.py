@@ -14,7 +14,9 @@ from app.projects.access import project_access
 from app.protocol.hashing import canonical_bytes
 from app.protocol.schemas import Address, Bytes32
 from app.settlement import chain, service
-from app.settlement.models import DisputeDocument, TransactionIntent
+from app.settlement.models import DisputeDocument, ExecutionReview, TransactionIntent
+from app.settlement.orchestration import ExecutionReviewCreate, ExecutionReviewView, prepare_review
+from app.settlement.orchestration import view as execution_review_view
 from app.settlement.schemas import (
     DisputeDraft,
     DisputePage,
@@ -25,6 +27,54 @@ from app.settlement.schemas import (
 )
 
 router = APIRouter(prefix="/api/v1", tags=["protected settlement"])
+
+
+@router.get("/projects/{project_id}/execution-reviews", response_model=list[ExecutionReviewView])
+def execution_reviews(
+    project_id: UUID, identity: Actor = Depends(actor), db: Session = Depends(database)
+):
+    project_access(db, project_id, identity)
+    return [
+        execution_review_view(row)
+        for row in db.scalars(
+            select(ExecutionReview)
+            .where(ExecutionReview.project_id == project_id)
+            .order_by(ExecutionReview.created_at.desc(), ExecutionReview.id)
+            .limit(50)
+        )
+    ]
+
+
+@router.post(
+    "/projects/{project_id}/execution-reviews", response_model=ExecutionReviewView, status_code=201
+)
+def execution_review(
+    project_id: UUID,
+    payload: ExecutionReviewCreate,
+    request: Request,
+    idempotency_key: UUID = Header(alias="Idempotency-Key"),
+    identity: Actor = Depends(mutation),
+    db: Session = Depends(database),
+):
+    return prepare_review(
+        db, project_id, identity, request.app.state.registry, payload, idempotency_key
+    )
+
+
+@router.post("/projects/{project_id}/execution-reviews/{review_id}/execute")
+def disabled_execution(
+    project_id: UUID,
+    review_id: UUID,
+    identity: Actor = Depends(mutation),
+    db: Session = Depends(database),
+):
+    project_access(db, project_id, identity)
+    row = db.get(ExecutionReview, review_id)
+    if row is None or row.project_id != project_id:
+        raise missing()
+    raise APIError(
+        403, "PRODUCT_EXECUTOR_DISABLED", "Review-only; separate execution authorization required."
+    )
 
 
 @router.get("/projects/{project_id}/settlement", response_model=SettlementView)

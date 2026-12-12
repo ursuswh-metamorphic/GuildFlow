@@ -236,3 +236,5 @@ First slice adds authenticated durable executor journals, restricted persistent 
 
 Selected-content backend slice: 29 targeted content/witness/metadata alignment tests pass against separate synthetic PostgreSQL15433 (48.71s), Ruff passed; API schema/types regenerated. [Details](ai/CONTRIBUTION_INTELLIGENCE.md). No new model call or owner data/financial action. UI integration and broader regression are in progress.
 
+Disabled execution-review backend passes11 targeted API/policy tests (5.04s). Canonical eligibility and optional bounded local mandate simulation are connected; no journal reservation/signing/broadcast is exposed. [Boundary and public acceptance prerequisites](ai/EXECUTOR_PRODUCT_BOUNDARY.md). Modern Guild review UI is under verification.
+

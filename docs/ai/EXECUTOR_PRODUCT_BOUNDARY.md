@@ -1,0 +1,19 @@
+# Disabled settlement orchestration
+
+Authenticated `POST/GET /projects/{id}/execution-reviews` links an optional current advisory analysis to an exact canonical eligible claim. Amounts and beneficiaries come from confirmed escrow state, never model output. The append-only dry-run review records RECOMMENDED → CANONICALLY_ELIGIBLE → AWAITING_AUTHORIZATION. Idempotent reads return the historical observation, not renewed chain eligibility; prepare a new review to refresh state.
+
+An optional principal-signed **local31337** mandate is validated against the fixed project client, bound wallet, exact project/contracts/version/milestone/payee/amount/award, expiry, runtime hashes and constructor bindings using the existing executor policy. Only fixed claim calldata is constructed. Gas price, maximum gas and cumulative fee budget are bounded; `eth_call`/estimate may record SIMULATED. This neither registers a mandate nor reserves a nonce. The API cannot access a journal, unlocked signing interface or keystores. It stores a mandate summary/hash, not its signature.
+
+`POST .../execution-reviews/{id}/execute` is unconditionally403 `PRODUCT_EXECUTOR_DISABLED` after tenant checks. No configuration flag enables signing. Existing human-wallet transaction intents remain a separate, explicitly reviewed path. Model tools and background workers cannot invoke the standalone operator executor. SIMULATED is not AUTHORIZED, RESERVED, PENDING or CONFIRMED. The old one-claim authorization is consumed.
+
+Application enforcement covers API ACL/CSRF, typed allowlists, mandate checks, local identity/code pins and gas limits. On-chain escrow separately enforces fixed recipients, funded terms, eligibility and payout accounting. A compromised local node/key is outside this application boundary. No AP2/ERC-7710/ERC-7715 compliance is claimed.
+
+Product reviews intentionally do not claim a journal-backed revocation/remaining-budget status: `journalVerified=false`, `NOT_RESERVED_BY_THIS_REVIEW`, `JOURNAL_REVOCATION_NOT_CHECKED`. The separately authorized offline journal remains authoritative for signed revocation, reservations, replay protection, uncertainty and canonical receipts. A future enabled product integration needs a separately approved custody/authentication design; it is **not enabled by this work**.
+
+Verification: 11 tests passed, one existing warning, 5.04s. Includes PostgreSQL/API idempotency/ACL/history guards and isolated signed-mandate/RPC doubles for recipient/amount/chain/signature/expiry/gas/fee attacks. Every RPC double asserts zero sends. First attempt had one fixture key typo (`escrowAddress` versus actual `escrow`), corrected. Broad regression and UI verification are separate.
+
+## Prepared future Aevum acceptance
+
+Current existing project `7ef0a3c1-6cb9-4920-b920-f957b51b782f` has no unpaid eligible claim: its2tUSD8 is already1.6paid+.4refunded. Therefore an executable public mandate cannot honestly be prepared for that settled tranche. No fresh public wallet or eligible claim is invented.
+
+Before any future approval, assemble a **new unsigned review package** from canonical44005 state: exact project/version/manifest/terms hashes; deployed registry/evidence/escrow bytecode pins; exact eligible milestone/payee/client; original fixed award/refund; distinct public executor identity and verified local encrypted custody; nonce, maximum original count1/replacements0, expiry≤2hours, reviewed amount≤2tUSD8 and total fee cap≤0.001tQDAY (tighten to actual estimate). These are proposed upper bounds, not approved financial terms or authorization. If no eligible tranche exists, new unanimous terms/funding/participant decisions require their own approvals first. Preserve prior settled rights and all26 receipts. Public product signing remains structurally disabled.

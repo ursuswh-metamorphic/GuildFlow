@@ -2356,6 +2356,149 @@
         "title": "EvidenceView",
         "type": "object"
       },
+      "ExecutionReviewCreate": {
+        "additionalProperties": false,
+        "properties": {
+          "mandate": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SignedMandate"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "milestoneId": {
+            "pattern": "^0x[0-9a-f]{64}$",
+            "title": "Milestoneid",
+            "type": "string"
+          },
+          "payee": {
+            "pattern": "^0x[0-9a-f]{40}$",
+            "title": "Payee",
+            "type": "string"
+          },
+          "sourceAnalysisId": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sourceanalysisid"
+          }
+        },
+        "required": [
+          "milestoneId",
+          "payee"
+        ],
+        "title": "ExecutionReviewCreate",
+        "type": "object"
+      },
+      "ExecutionReviewView": {
+        "additionalProperties": false,
+        "properties": {
+          "applicationLimits": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Applicationlimits",
+            "type": "array"
+          },
+          "canonical": {
+            "additionalProperties": true,
+            "title": "Canonical",
+            "type": "object"
+          },
+          "createdAt": {
+            "title": "Createdat",
+            "type": "string"
+          },
+          "createdBy": {
+            "format": "uuid",
+            "title": "Createdby",
+            "type": "string"
+          },
+          "executionEnabled": {
+            "const": false,
+            "default": false,
+            "title": "Executionenabled",
+            "type": "boolean"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "mandate": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mandate"
+          },
+          "observations": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Observations",
+            "type": "array"
+          },
+          "projectId": {
+            "format": "uuid",
+            "title": "Projectid",
+            "type": "string"
+          },
+          "requiredApproval": {
+            "title": "Requiredapproval",
+            "type": "string"
+          },
+          "state": {
+            "enum": [
+              "AWAITING_AUTHORIZATION",
+              "SIMULATED",
+              "REVOKED"
+            ],
+            "title": "State",
+            "type": "string"
+          },
+          "transactionIntent": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Transactionintent"
+          }
+        },
+        "required": [
+          "id",
+          "projectId",
+          "createdBy",
+          "state",
+          "observations",
+          "canonical",
+          "mandate",
+          "createdAt",
+          "requiredApproval"
+        ],
+        "title": "ExecutionReviewView",
+        "type": "object"
+      },
       "FreezeRequest": {
         "additionalProperties": false,
         "properties": {
@@ -3108,6 +3251,228 @@
           "token"
         ],
         "title": "LoginVerify",
+        "type": "object"
+      },
+      "Mandate": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "const": "claim",
+            "title": "Action",
+            "type": "string"
+          },
+          "agreementVersion": {
+            "maximum": 1000000000.0,
+            "minimum": 1.0,
+            "title": "Agreementversion",
+            "type": "integer"
+          },
+          "amount": {
+            "exclusiveMinimum": 0.0,
+            "maximum": 2000000.0,
+            "title": "Amount",
+            "type": "integer"
+          },
+          "authorizationNonce": {
+            "pattern": "^0x[0-9a-f]{64}$",
+            "title": "Authorizationnonce",
+            "type": "string"
+          },
+          "award": {
+            "maximum": 2000000.0,
+            "minimum": 0.0,
+            "title": "Award",
+            "type": "integer"
+          },
+          "chainId": {
+            "const": 31337,
+            "title": "Chainid",
+            "type": "integer"
+          },
+          "client": {
+            "pattern": "^0x[0-9a-f]{40}$",
+            "title": "Client",
+            "type": "string"
+          },
+          "cumulativeFeeBudget": {
+            "exclusiveMinimum": 0.0,
+            "maximum": 5000000000000000.0,
+            "title": "Cumulativefeebudget",
+            "type": "integer"
+          },
+          "escrow": {
+            "pattern": "^0x[0-9a-f]{40}$",
+            "title": "Escrow",
+            "type": "string"
+          },
+          "escrowCodeHash": {
+            "pattern": "^0x[0-9a-f]{64}$",
+            "title": "Escrowcodehash",
+            "type": "string"
+          },
+          "evidence": {
+            "pattern": "^0x[0-9a-f]{40}$",
+            "title": "Evidence",
+            "type": "string"
+          },
+          "evidenceCodeHash": {
+            "pattern": "^0x[0-9a-f]{64}$",
+            "title": "Evidencecodehash",
+            "type": "string"
+          },
+          "executor": {
+            "pattern": "^0x[0-9a-f]{40}$",
+            "title": "Executor",
+            "type": "string"
+          },
+          "expiresAt": {
+            "exclusiveMinimum": 0.0,
+            "maximum": 9999999999.0,
+            "title": "Expiresat",
+            "type": "integer"
+          },
+          "genesisHash": {
+            "pattern": "^0x[0-9a-f]{64}$",
+            "title": "Genesishash",
+            "type": "string"
+          },
+          "idempotencyId": {
+            "format": "uuid",
+            "title": "Idempotencyid",
+            "type": "string"
+          },
+          "issuedAt": {
+            "exclusiveMinimum": 0.0,
+            "maximum": 9999999999.0,
+            "title": "Issuedat",
+            "type": "integer"
+          },
+          "mandateId": {
+            "format": "uuid",
+            "title": "Mandateid",
+            "type": "string"
+          },
+          "manifestHash": {
+            "pattern": "^0x[0-9a-f]{64}$",
+            "title": "Manifesthash",
+            "type": "string"
+          },
+          "maxGas": {
+            "exclusiveMinimum": 21000.0,
+            "maximum": 300000.0,
+            "title": "Maxgas",
+            "type": "integer"
+          },
+          "maxGasPrice": {
+            "exclusiveMinimum": 0.0,
+            "maximum": 1000000000000.0,
+            "title": "Maxgasprice",
+            "type": "integer"
+          },
+          "maxSettlement": {
+            "exclusiveMinimum": 0.0,
+            "maximum": 2000000.0,
+            "title": "Maxsettlement",
+            "type": "integer"
+          },
+          "maximumOriginalExecutions": {
+            "const": 1,
+            "default": 1,
+            "title": "Maximumoriginalexecutions",
+            "type": "integer"
+          },
+          "maximumReplacements": {
+            "const": 0,
+            "default": 0,
+            "title": "Maximumreplacements",
+            "type": "integer"
+          },
+          "milestoneId": {
+            "pattern": "^0x[0-9a-f]{64}$",
+            "title": "Milestoneid",
+            "type": "string"
+          },
+          "payee": {
+            "pattern": "^0x[0-9a-f]{40}$",
+            "title": "Payee",
+            "type": "string"
+          },
+          "principal": {
+            "pattern": "^0x[0-9a-f]{40}$",
+            "title": "Principal",
+            "type": "string"
+          },
+          "projectId": {
+            "pattern": "^0x[0-9a-f]{64}$",
+            "title": "Projectid",
+            "type": "string"
+          },
+          "purpose": {
+            "const": "GUILDFLOW_ISOLATED_LOCAL_CLAIM",
+            "title": "Purpose",
+            "type": "string"
+          },
+          "registry": {
+            "pattern": "^0x[0-9a-f]{40}$",
+            "title": "Registry",
+            "type": "string"
+          },
+          "registryCodeHash": {
+            "pattern": "^0x[0-9a-f]{64}$",
+            "title": "Registrycodehash",
+            "type": "string"
+          },
+          "termsHash": {
+            "pattern": "^0x[0-9a-f]{64}$",
+            "title": "Termshash",
+            "type": "string"
+          },
+          "token": {
+            "pattern": "^0x[0-9a-f]{40}$",
+            "title": "Token",
+            "type": "string"
+          },
+          "tokenCodeHash": {
+            "pattern": "^0x[0-9a-f]{64}$",
+            "title": "Tokencodehash",
+            "type": "string"
+          }
+        },
+        "required": [
+          "mandateId",
+          "idempotencyId",
+          "authorizationNonce",
+          "purpose",
+          "chainId",
+          "genesisHash",
+          "principal",
+          "executor",
+          "registry",
+          "evidence",
+          "escrow",
+          "token",
+          "registryCodeHash",
+          "evidenceCodeHash",
+          "escrowCodeHash",
+          "tokenCodeHash",
+          "projectId",
+          "milestoneId",
+          "payee",
+          "client",
+          "action",
+          "agreementVersion",
+          "manifestHash",
+          "termsHash",
+          "amount",
+          "award",
+          "maxSettlement",
+          "issuedAt",
+          "expiresAt",
+          "maxGas",
+          "maxGasPrice",
+          "cumulativeFeeBudget"
+        ],
+        "title": "Mandate",
         "type": "object"
       },
       "MatrixEvidence": {
@@ -4576,6 +4941,25 @@
           "signature"
         ],
         "title": "SignatureView",
+        "type": "object"
+      },
+      "SignedMandate": {
+        "additionalProperties": false,
+        "properties": {
+          "document": {
+            "$ref": "#/components/schemas/Mandate"
+          },
+          "signature": {
+            "pattern": "^0x[0-9a-fA-F]{130}$",
+            "title": "Signature",
+            "type": "string"
+          }
+        },
+        "required": [
+          "document",
+          "signature"
+        ],
+        "title": "SignedMandate",
         "type": "object"
       },
       "StageResults": {
@@ -10982,6 +11366,405 @@
         "summary": "Upload",
         "tags": [
           "private evidence"
+        ]
+      }
+    },
+    "/api/v1/projects/{project_id}/execution-reviews": {
+      "get": {
+        "operationId": "execution_reviews_api_v1_projects__project_id__execution_reviews_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Project Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ExecutionReviewView"
+                  },
+                  "title": "Response Execution Reviews Api V1 Projects  Project Id  Execution Reviews Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "Execution Reviews",
+        "tags": [
+          "protected settlement"
+        ]
+      },
+      "post": {
+        "operationId": "execution_review_api_v1_projects__project_id__execution_reviews_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Project Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExecutionReviewCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExecutionReviewView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "Execution Review",
+        "tags": [
+          "protected settlement"
+        ]
+      }
+    },
+    "/api/v1/projects/{project_id}/execution-reviews/{review_id}/execute": {
+      "post": {
+        "operationId": "disabled_execution_api_v1_projects__project_id__execution_reviews__review_id__execute_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Project Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "review_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Review Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "Disabled Execution",
+        "tags": [
+          "protected settlement"
         ]
       }
     },
