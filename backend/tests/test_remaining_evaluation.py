@@ -87,3 +87,42 @@ def test_ledger_validated_resume_keeps_uncertain_slots_and_detects_edits(tmp_pat
     path.write_text(altered)
     with pytest.raises(ValueError, match="HASH_CHANGED"):
         Ledger(path, identity, resume=True)
+
+
+def test_benchmark_wire_has_literal_source_ids_and_gated_schema_allowlist():
+    import json
+
+    import httpx
+
+    from app.core.config import Settings
+    from app.intelligence.provider import StructuredProvider
+
+    case = build()["cases"][0]
+
+    def response(request):
+        wire = json.loads(request.content)
+        context = json.loads(wire["messages"][1]["content"])["context"]
+        assert "text" in context["sources"][0] and "spans" not in context["sources"][0]
+        allowed = wire["response_format"]["json_schema"]["schema"]["properties"]["sourceIds"][
+            "items"
+        ]["enum"]
+        assert allowed == [s["id"] for s in case["sources"]]
+        return httpx.Response(
+            200,
+            json={
+                "choices": [
+                    {
+                        "finish_reason": "stop",
+                        "message": {"content": json.dumps(prediction(case).model_dump())},
+                    }
+                ]
+            },
+        )
+
+    provider = StructuredProvider(
+        Settings(ai_enabled=True, ai_endpoint="https://model.invalid/v1", ai_model="synthetic"),
+        httpx.MockTransport(response),
+        max_requests=1,
+    )
+    result = provider.complete("benchmark", input_for(case, "R1"), Prediction)
+    assert result.requirementIds == case["expected"]["requirementIds"]

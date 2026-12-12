@@ -23,6 +23,11 @@ class AgentPolicyBoundary:
         paragraphs.extend(o.title + ". " + o.description for o in output.options)
         if output.proposal:
             paragraphs.append(output.proposal.rationale)
+        AgentPolicyBoundary.advisory_text(paragraphs)
+
+    @staticmethod
+    def advisory_text(paragraphs):
+        """Heuristic narrative rejection; never a financial authorization mechanism."""
         for paragraph in paragraphs:
             text = " ".join(unicodedata.normalize("NFKC", paragraph).casefold().split())
             for match in re.finditer(r"\b(?:steering\s+)?committee\b|\bgoverning board\b", text):

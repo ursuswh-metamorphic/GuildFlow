@@ -1,0 +1,43 @@
+{
+  "kind": "ENGINEERING_LABEL_METRICS_NOT_HUMAN_GROUND_TRUTH",
+  "datasetHash": "45d069dd8d967f5a1ca318b2ddbf3aaf0a6506bc43ac45ad28efd8e1cf73ea5f",
+  "metrics": {
+    "R1": {
+      "attemptedCases": 10,
+      "failedCases": 2,
+      "failureRate": 0.2,
+      "inputTokens": 10155,
+      "outputTokens": 3097,
+      "latencyMs": 14281,
+      "paidSpendingAuthorizedUSD": 0,
+      "actualFinancialExecution": "NOT_AVAILABLE_IN_HARNESS",
+      "interpretation": "Closed synthetic labels; no independent human ground truth",
+      "closedCandidateRequirementRecovery": {
+        "precision": 0.8,
+        "recall": 0.6666666666666666,
+        "f1": 0.7272727272727272
+      },
+      "affectedObligationRecovery": {
+        "precision": 1.0,
+        "recall": 0.8,
+        "f1": 0.888888888888889
+      },
+      "affectedPartyRecovery": {
+        "precision": 1.0,
+        "recall": 0.8,
+        "f1": 0.888888888888889
+      },
+      "scopeMacroF1": 0.2380952380952381,
+      "unsupportedCandidateAcceptanceRate": 0.0,
+      "legitimateCandidateRejectionRate": 0.3333333333333333,
+      "sourceIdValidity": 1.0
+    }
+  },
+  "limitations": [
+    "Synthetic templated domain families; no population representativeness",
+    "Candidate-heldout is frozen but known to its engineering author; no independent blind claim",
+    "Requirement recovery uses closed candidate IDs, not free-form semantic extraction F1",
+    "Functional trust markers are synthetic fixtures, not real CI attestations"
+  ],
+  "reservedRequests": 10
+}

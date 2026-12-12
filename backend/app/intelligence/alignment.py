@@ -151,6 +151,9 @@ def validate_alignment(output: AlignmentOutput, context: dict):
     sources = {source["id"]: source for source in context["sources"]}
     seen = set()
     for finding in output.findings:
+        AgentPolicyBoundary.advisory_text(
+            [finding.recommendedHumanReview, *finding.uncertainty, *finding.missingEvidence]
+        )
         obligation = obligations.get(finding.obligationId)
         if finding.obligationId in seen or obligation is None:
             raise PolicyViolation("UNKNOWN_OR_DUPLICATE_ALIGNMENT_OBLIGATION")

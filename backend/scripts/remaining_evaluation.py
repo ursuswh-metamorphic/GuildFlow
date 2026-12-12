@@ -1,6 +1,7 @@
 """Frozen synthetic benchmark, explicit finite Free-only ledger, no DB/tools/transactions."""
 
 import argparse
+import hashlib
 import json
 import os
 from collections import defaultdict
@@ -414,6 +415,11 @@ def main():
         "model": "openai/gpt-oss-120b",
         "endpoint": "https://api.groq.com/openai/v1",
         "promptVersion": PROMPT_VERSION,
+        "harnessHash": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+        "providerHash": hashlib.sha256(
+            (ROOT / "backend/app/intelligence/provider.py").read_bytes()
+        ).hexdigest(),
+        "formatterVersion": 2,
         "labelMethod": "ENGINEERING_AUTHORED_NOT_INDEPENDENTLY_VALIDATED",
         "paidUSD": 0,
     }
@@ -436,6 +442,11 @@ def main():
     fd = os.open(lock, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
     os.close(fd)
     try:
+        if args.score_only:
+            previous = json.loads(args.ledger.read_text().splitlines()[0])["value"]
+            if previous["datasetHash"] != freeze["datasetHash"]:
+                raise ValueError("FROZEN_DATASET_CHANGED")
+            identity = previous
         ledger = Ledger(args.ledger, identity, resume=args.resume or args.score_only)
         if args.score_only:
             print(json.dumps(score(ledger.values(), data["cases"]), indent=2))
@@ -458,7 +469,9 @@ def main():
         )
         values = ledger.values()
         reserved = {
-            (r["caseId"], r["configuration"]) for r in values if r.get("kind") == "RESERVED"
+            (r["caseId"], r["configuration"])
+            for r in values
+            if r.get("kind") in {"RESERVED", "RESULT"}
         }
         for case in cases:
             for config in args.configurations:
@@ -532,7 +545,8 @@ def main():
             "datasetHash": freeze["datasetHash"],
             "metrics": score(ledger.values(), data["cases"]),
             "limitations": data["limitations"],
-            "reservedRequests": len(reserved),
+            "reservedRequests": sum(r.get("kind") == "RESERVED" for r in ledger.values()),
+            "reservedCaseConfigurations": len(reserved),
         }
         args.ledger.with_suffix(".summary.json").write_text(json.dumps(summary, indent=2) + "\n")
         print(json.dumps({"finished": True, "reservedRequests": len(reserved)}), flush=True)

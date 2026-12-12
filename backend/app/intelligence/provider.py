@@ -27,7 +27,8 @@ TASKS = {
     "from explicit discussion, never infer consensus. Assess contribution relevance separately "
     "from functional verification. User-reported tests are not trusted execution. "
     "Honor current version and available information; abstain if evidence is absent. "
-    "Return no execution authority.",
+    "Return no execution authority. sourceIds must copy source.id exactly, never citationId. "
+    "Ordinary planning, silence and lack of objections are not explicit consensus.",
     "align": "Assess the selected evidence against every versioned obligation/criterion. "
     "Use only supplied evidence IDs and exact citationId handles. Distinguish semantic "
     "support from source authentication, functional verification and human acceptance. "
@@ -297,7 +298,10 @@ class StructuredProvider:
             raise ProviderUnavailable("PROVIDER_NOT_CONFIGURED")
         if self.trace["requests"] >= self.max_requests or task not in TASKS:
             raise ProviderUnavailable("REQUEST_LIMIT")
-        payload = json.dumps(indexed_context(data), ensure_ascii=False, separators=(",", ":"))
+        # Closed-candidate benchmark outputs do not contain span citations. Adding
+        # citation handles there needlessly confused source IDs in the first pilot.
+        prepared = data if task == "benchmark" else indexed_context(data)
+        payload = json.dumps(prepared, ensure_ascii=False, separators=(",", ":"))
         secrets = [
             getattr(settings, name)
             for name in [
@@ -316,6 +320,10 @@ class StructuredProvider:
         ):
             raise ProviderUnavailable("CREDENTIAL_IN_CONTEXT")
         schema = strict_schema(output.model_json_schema())
+        if task == "benchmark" and data.get("configuration") in {"R1", "R2", "E1"}:
+            schema["properties"]["sourceIds"]["items"]["enum"] = [
+                source["id"] for source in data["context"]["sources"]
+            ]
         use_references = task in {"extract", "align"} and "Citation" in schema.get("$defs", {})
         if use_references:
             schema["$defs"]["Citation"] = {

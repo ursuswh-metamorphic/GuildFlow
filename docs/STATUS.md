@@ -242,3 +242,5 @@ Synthetic governance lifecycle now passes its normal-service API test with real 
 
 Operations slice: actual encrypted local backup/isolated restore matches original migration0011,8 critical history digests and15 restored snapshot hashes, with zero source writes/off-host transfers.8 synthetic backup/secret-file/probe tests passed; hosted file-secret template rendered after a corrected inheritance failure.20/20 local health probes passed. [Procedure and limits](operations/LOCAL_BACKUP_RESTORE.md). Hosting and external retention remain unapproved.
 
+Actual finite Groq Free validation pilot completed10 requests:8 validated/2 deterministic policy rejections, retained in full. Closed-candidate F1=.727 and scope macro-F1=.238 against engineering-authored labels show remaining semantic limits; no human-validated effectiveness claim. [Results and corrected benchmark formatter](ai/EVALUATION_RESULTS.md).14 security/harness fixtures pass; production financial/tenant controls stay enforced.
+
