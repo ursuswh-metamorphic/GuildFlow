@@ -76,3 +76,27 @@ class ProposalReview(Base):
     payload: Mapped[dict | None] = mapped_column(JSONB)
     proposal_id: Mapped[UUID | None] = mapped_column(ForeignKey("proposals.id"))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
+class AlignmentJob(Base):
+    """Consent-bound metadata review; never contains decrypted snapshot bytes."""
+
+    __tablename__ = "ai_alignment_jobs"
+    __table_args__ = (UniqueConstraint("project_id", "created_by", "request_hash"),)
+    id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid4)
+    project_id: Mapped[UUID] = mapped_column(ForeignKey("projects.id"), index=True)
+    created_by: Mapped[UUID] = mapped_column(ForeignKey("users.id"))
+    session_id: Mapped[UUID] = mapped_column(ForeignKey("sessions.id"))
+    request_hash: Mapped[str] = mapped_column(String(64))
+    context_hash: Mapped[str] = mapped_column(String(64))
+    selection: Mapped[dict] = mapped_column(JSONB)
+    base_version: Mapped[str] = mapped_column(String(78))
+    model: Mapped[str] = mapped_column(String(160))
+    provider_id: Mapped[str] = mapped_column(String(64))
+    prompt_version: Mapped[str] = mapped_column(String(80))
+    status: Mapped[str] = mapped_column(String(24), default="QUEUED")
+    result: Mapped[dict | None] = mapped_column(JSONB)
+    error_code: Mapped[str | None] = mapped_column(String(64))
+    trace: Mapped[dict] = mapped_column(JSONB, default=dict)
+    lease_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())

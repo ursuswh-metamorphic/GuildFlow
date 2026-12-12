@@ -1,13 +1,15 @@
 {
   "kind": "ACTUAL_FINAL_QA_RUNTIME_METADATA",
-  "checkedAt": "2026-12-12T08:28:27.793Z",
+  "checkedAt": "2026-12-12T08:54:32.900Z",
   "api": {
     "aiEnabled": false,
-    "promptVersion": "guildflow-intelligence-16"
+    "promptVersion": "guildflow-intelligence-16",
+    "evidenceKeyConfigured": true
   },
   "worker": {
     "aiEnabled": false,
-    "promptVersion": "guildflow-intelligence-16"
+    "promptVersion": "guildflow-intelligence-16",
+    "evidenceKeyConfigured": true
   },
   "readiness": {
     "status": "ready",
@@ -16,6 +18,12 @@
       "worker": true,
       "rpc": true
     }
+  },
+  "integrity": {
+    "snapshotsVerified": 15,
+    "records": 15,
+    "assessmentJobs": 0,
+    "rawBytesExported": 0
   },
   "providerCalls": 0,
   "walletRequests": 0,

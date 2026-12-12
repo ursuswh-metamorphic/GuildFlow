@@ -339,6 +339,17 @@ body[data-edition="assembly"] .dispatch > .paper {
   grid-column: 2;
   grid-row: 1;
 }
+.alignment-review {
+  grid-column: 1 / -1;
+}
+.metadata-key {
+  display: block;
+  color: var(--muted);
+}
+.alignment-review .review-term > button {
+  display: block;
+  margin-top: 16px;
+}
 .intelligence-mediator {
   grid-column: 2;
   grid-row: 2;

@@ -1,0 +1,28 @@
+{
+  "kind": "ACTUAL_METADATA_PREVIEW_INITIAL_FAILURES",
+  "observations": [
+    {
+      "stage": "choose verified snapshot",
+      "result": "FAILED",
+      "screens": 0,
+      "reason": "No VERIFIED_SNAPSHOT_AND_RECORD row; existing evidence key was not wired into QA",
+      "secretValuesPrinted": false
+    },
+    {
+      "stage": "immediate login after container restart",
+      "result": "FAILED",
+      "screens": 0,
+      "httpStatus": 503,
+      "correction": "Wait for actual API/worker readiness before SMTP authentication"
+    },
+    {
+      "stage": "browser journey",
+      "result": "FAILED",
+      "screens": 0,
+      "reason": "locator.selectOption: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('section.paper').filter({ has: getByRole('heading', { name: 'Review selected evidence metadata', exact: true }) }).getByLabel('Signed criterion', { exact: true })\u001b[22m\n"
+    }
+  ],
+  "modelCalls": 0,
+  "submittedJobs": 0,
+  "publicTransactions": 0
+}

@@ -13,6 +13,7 @@ from app.core.db import load_models
 from app.core.models import WorkerHeartbeat
 from app.integrations.collector import process_one
 from app.integrations.github import GithubClient
+from app.intelligence.assessment import process_one as assess_one
 from app.intelligence.service import process_one as analyze_one
 from app.reconciliation.service import process_one as sync_one
 
@@ -26,6 +27,9 @@ def main() -> None:
     # One bounded advisory lane keeps provider latency out of heartbeat/chain indexing.
     analysis_pool = ThreadPoolExecutor(max_workers=1, thread_name_prefix="advisory")
     analysis_future = None
+
+    def advisory_one():
+        return analyze_one(engine, settings, rpc) or assess_one(engine, settings, rpc)
 
     def heartbeat():
         with engine.begin() as conn:
@@ -66,7 +70,7 @@ def main() -> None:
             if analysis_future is None or analysis_future.done():
                 if analysis_future is not None:
                     analysis_future.result()
-                analysis_future = analysis_pool.submit(analyze_one, engine, settings, rpc)
+                analysis_future = analysis_pool.submit(advisory_one)
         except Exception:
             print("Advisory analysis unavailable; inspect redacted job status", flush=True)
             analysis_future = None

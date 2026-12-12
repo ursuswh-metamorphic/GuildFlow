@@ -4,6 +4,7 @@ import { api, units, type Schema } from "../lib/api";
 import { Detail, Feedback, Field, Form, Json, Panel, text } from "./ui";
 import { ScopeWizard } from "./scope-wizard";
 import { tokenLabel } from "../lib/token-display";
+import { AlignmentReview } from "./alignment-review";
 
 type S<
   K extends keyof import("../../../packages/shared/api").components["schemas"],
@@ -517,7 +518,7 @@ export function IntelligenceWorkspace({
                 <code>{record.id}</code>
                 <p>Source: {record.sourceAuthentication.replaceAll("_", " ")} at collection.</p>
                 <p>Integrity: {record.integrity.replaceAll("_", " ")}.</p>
-                <p>Semantic alignment and functional verification: not assessed.</p>
+                <p>Semantic reviews appear separately in assessment history. Functional verification: not assessed.</p>
                 <p>Human acceptance: review the separate scoped settlement record.</p>
               </div>
             ))}
@@ -526,6 +527,8 @@ export function IntelligenceWorkspace({
         ))}
         <button type="button" onClick={onEvidenceReview}>Review source evidence and proofs</button>
       </Panel>
+      <AlignmentReview key={project.id} projectId={project.id} matrix={evidenceMatrix}
+        providerConfigured={data?.providerConfigured ?? false} userId={userId} />
       {job && result && (
         <Panel title="Proactive mediator" className="intelligence-mediator">
           <p className="kicker">

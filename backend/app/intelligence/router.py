@@ -1,4 +1,4 @@
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, datetime
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, Header, Query, Request
@@ -10,10 +10,24 @@ from app.auth.models import User
 from app.core.db import database
 from app.core.errors import APIError, conflict, missing
 from app.intelligence.alignment import EvidenceMatrix, evidence_matrix
+from app.intelligence.assessment import (
+    AssessmentConsent,
+    AssessmentPreview,
+    AssessmentSelection,
+    AssessmentView,
+    daily_jobs,
+)
+from app.intelligence.assessment import (
+    preview as assessment_preview,
+)
+from app.intelligence.assessment import (
+    view as assessment_view,
+)
 from app.intelligence.claims import recommend_claims
 from app.intelligence.context import ProjectContextAssembler
 from app.intelligence.graph import digest
 from app.intelligence.models import (
+    AlignmentJob,
     AnalysisJob,
     DiscussionEvent,
     NegotiationIssue,
@@ -53,6 +67,137 @@ def evidence_review_matrix(
 ):
     return evidence_matrix(
         db, project_id, identity, request.app.state.registry, request.app.state.settings
+    )
+
+
+@router.post(
+    "/projects/{project_id}/intelligence/assessments/preview", response_model=AssessmentPreview
+)
+def preview_assessment(
+    project_id: UUID,
+    payload: AssessmentSelection,
+    request: Request,
+    identity: Actor = Depends(mutation),
+    db: Session = Depends(database),
+):
+    return assessment_preview(
+        db, project_id, identity, request.app.state.registry, request.app.state.settings, payload
+    )
+
+
+@router.post(
+    "/projects/{project_id}/intelligence/assessments",
+    response_model=AssessmentView,
+    status_code=202,
+)
+def enqueue_assessment(
+    project_id: UUID,
+    payload: AssessmentConsent,
+    request: Request,
+    idempotency_key: UUID = Header(alias="Idempotency-Key"),
+    identity: Actor = Depends(mutation),
+    db: Session = Depends(database),
+):
+    project = project_access(db, project_id, identity, lock=True)
+    selection = AssessmentSelection(
+        obligationId=payload.obligationId, evidenceIds=sorted(payload.evidenceIds)
+    )
+    request_hash = digest({"key": str(idempotency_key)})
+    existing = db.scalar(
+        select(AlignmentJob).where(
+            AlignmentJob.project_id == project_id,
+            AlignmentJob.created_by == identity.user.id,
+            AlignmentJob.request_hash == request_hash,
+        )
+    )
+    settings = request.app.state.settings
+    if existing:
+        if (
+            existing.selection != selection.model_dump()
+            or existing.context_hash != payload.previewHash
+        ):
+            raise conflict("Idempotency key belongs to a different assessment.")
+        return assessment_view(db, existing, identity, request.app.state.registry, settings)
+    if project.status == "ARCHIVED":
+        raise conflict("Archived projects cannot request an assessment.")
+    if not settings.ai_enabled:
+        raise APIError(503, "AI_NOT_CONFIGURED", "An owner-configured provider is required.")
+    db.scalar(select(User.id).where(User.id == identity.user.id).with_for_update())
+    if daily_jobs(db, identity.user.id) >= settings.ai_daily_jobs_per_user:
+        raise APIError(429, "AI_BUDGET_LIMIT", "Daily analysis request limit reached.")
+    reviewed = assessment_preview(
+        db, project_id, identity, request.app.state.registry, settings, selection
+    )
+    if reviewed.previewHash != payload.previewHash:
+        raise conflict("Disclosure preview changed; review it again before sharing.")
+    row = AlignmentJob(
+        project_id=project_id,
+        created_by=identity.user.id,
+        session_id=identity.session.id,
+        request_hash=request_hash,
+        context_hash=reviewed.previewHash,
+        selection=selection.model_dump(),
+        base_version=reviewed.agreementVersion,
+        model=settings.ai_model,
+        provider_id=digest({"endpoint": settings.ai_endpoint}),
+        prompt_version=PROMPT_VERSION,
+        trace={"requestLimit": 1},
+    )
+    db.add(row)
+    db.flush()
+    return assessment_view(db, row, identity, request.app.state.registry, settings)
+
+
+@router.get("/projects/{project_id}/intelligence/assessments", response_model=list[AssessmentView])
+def assessments(
+    project_id: UUID,
+    request: Request,
+    identity: Actor = Depends(actor),
+    db: Session = Depends(database),
+):
+    project_access(db, project_id, identity)
+    rows = db.scalars(
+        select(AlignmentJob)
+        .where(AlignmentJob.project_id == project_id)
+        .order_by(AlignmentJob.created_at.desc(), AlignmentJob.id)
+        .limit(20)
+    )
+    return [
+        assessment_view(db, row, identity, request.app.state.registry, request.app.state.settings)
+        for row in rows
+    ]
+
+
+@router.post(
+    "/projects/{project_id}/intelligence/assessments/{assessment_id}/cancel",
+    response_model=AssessmentView,
+)
+def cancel_assessment(
+    project_id: UUID,
+    assessment_id: UUID,
+    request: Request,
+    identity: Actor = Depends(mutation),
+    db: Session = Depends(database),
+):
+    project_access(db, project_id, identity, lock=True)
+    row = db.scalar(
+        select(AlignmentJob)
+        .where(AlignmentJob.id == assessment_id, AlignmentJob.project_id == project_id)
+        .with_for_update()
+    )
+    if row is None:
+        raise missing()
+    if row.created_by != identity.user.id:
+        raise APIError(
+            403, "ASSESSMENT_OWNER_REQUIRED", "Only the requester can cancel this disclosure."
+        )
+    if row.status != "CANCELLED":
+        if row.status != "QUEUED":
+            raise conflict("This assessment has started; disclosure cannot be recalled.")
+        row.status, row.error_code = "CANCELLED", "OWNER_CANCELLED_BEFORE_DISCLOSURE"
+        db.flush()
+    return assessment_view(
+        db, row, identity, request.app.state.registry, request.app.state.settings
     )
 
 
@@ -293,14 +438,7 @@ def enqueue(
         raise APIError(503, "AI_NOT_CONFIGURED", "An owner-configured model provider is required.")
     # Serialize the per-user budget across different project locks.
     db.scalar(select(User.id).where(User.id == identity.user.id).with_for_update())
-    daily = db.scalar(
-        select(func.count())
-        .select_from(AnalysisJob)
-        .where(
-            AnalysisJob.created_by == identity.user.id,
-            AnalysisJob.created_at > datetime.now(UTC) - timedelta(days=1),
-        )
-    )
+    daily = daily_jobs(db, identity.user.id)
     if daily >= settings.ai_daily_jobs_per_user:
         raise APIError(429, "AI_BUDGET_LIMIT", "Daily analysis request limit reached.")
     context, fingerprint = ProjectContextAssembler().assemble(
