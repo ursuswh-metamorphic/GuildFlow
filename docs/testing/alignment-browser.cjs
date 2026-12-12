@@ -5,9 +5,11 @@ const {chromium}=require(path.join(stage,'node_modules/playwright'));
 const AxeBuilder=require(path.join(stage,'node_modules/@axe-core/playwright')).default;
 const origin='http://localhost:3001',projectId='7ef0a3c1-6cb9-4920-b920-f957b51b782f';
 const base=`/api/v1/projects/${projectId}/intelligence`;
-const report={kind:'ACTUAL_METADATA_DISCLOSURE_PREVIEW_BROWSER_REVIEW',projectId,screens:[],pageErrors:[],requests:[],providerCalls:0,submittedJobs:0,walletRequests:0,financialMutations:0,renderInterception:false};
-if(fs.existsSync('docs/testing/alignment-browser.json')) {
-  const old=JSON.parse(fs.readFileSync('docs/testing/alignment-browser.json','utf8'));
+const saved=process.argv.includes('--saved-assessment');
+const reportFile=saved?'docs/testing/alignment-live-browser.json':'docs/testing/alignment-browser.json';
+const report={kind:saved?'ACTUAL_SAVED_METADATA_ASSESSMENT_BROWSER_READBACK':'ACTUAL_METADATA_DISCLOSURE_PREVIEW_BROWSER_REVIEW',projectId,screens:[],pageErrors:[],requests:[],providerCalls:0,submittedJobs:0,walletRequests:0,financialMutations:0,renderInterception:false};
+if(fs.existsSync(reportFile)) {
+  const old=JSON.parse(fs.readFileSync(reportFile,'utf8'));
   if(old.status==='FAILED') {
     const failures=JSON.parse(fs.readFileSync('docs/testing/alignment-browser-failures.json','utf8'));
     if(!failures.observations.some(item=>item.reason===old.error)) failures.observations.push({stage:'browser journey',result:'FAILED',screens:old.screens.length,reason:old.error});
@@ -31,6 +33,12 @@ if(fs.existsSync('docs/testing/alignment-browser.json')) {
     const token=mail.Text.replaceAll('\r\n','\n').match(/\n\n([A-Za-z0-9_-]{43})\n\n/)?.[1];assert(token);
     assert.equal((await context.request.post(origin+'/api/v1/auth/login-verify',{headers:{Origin:origin},data:{token}})).status(),200);
     const before=await(await context.request.get(origin+base+'/assessments')).json();assert(Array.isArray(before));
+    if(saved){
+      const job=before.find(j=>j.id==='3899d4e8-977a-4688-86e7-96409041df9f');assert(job);
+      assert.equal(job.status,'SUCCEEDED');assert.equal(job.freshness,'CURRENT');assert.equal(job.trace.requests,1);
+      assert.equal(job.result.findings[0].judgement,'INSUFFICIENT_EVIDENCE');
+      report.observedActualJob={id:job.id,status:job.status,freshness:job.freshness,requests:1,judgement:job.result.findings[0].judgement};
+    }
     const overview=await(await context.request.get(origin+base)).json();assert.equal(overview.providerConfigured,false);
     const matrix=await(await context.request.get(origin+base+'/evidence-matrix')).json();
     const row=matrix.rows.find(r=>r.evidence.some(e=>e.integrity==='VERIFIED_SNAPSHOT_AND_RECORD'));assert(row);
@@ -54,12 +62,16 @@ if(fs.existsSync('docs/testing/alignment-browser.json')) {
     await panel.getByLabel('I allow this signed criterion and selected metadata to be sent once to the provider above.',{exact:true}).check();
     assert(await panel.getByRole('button',{name:'Request advisory assessment',exact:true}).isDisabled());
     assert.equal(await panel.locator('pre:visible').count(),0);
+    if(saved){
+      await panel.getByText('INSUFFICIENT EVIDENCE',{exact:true}).waitFor();
+      await panel.getByText('The model did not enumerate a missing-evidence checklist. Review its uncertainty and source records.',{exact:true}).waitFor();
+    }
     for(const width of [1440,768,390]) {
       await page.setViewportSize({width,height:1000});await page.evaluate(()=>document.fonts.ready);
       const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth);
       const axe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
       const violations=axe.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.map(n=>({target:n.target,failureSummary:n.failureSummary}))}));
-      const file=`docs/design/product/metadata-disclosure-${width}.png`;
+      const file=`docs/design/product/${saved?'metadata-assessment':'metadata-disclosure'}-${width}.png`;
       await panel.screenshot({path:file});
       report.screens.push({width,file,scope:'Actual authenticated disclosure component',overflow,violations});
       assert.equal(overflow,false);assert.equal(violations.length,0);
@@ -75,7 +87,7 @@ if(fs.existsSync('docs/testing/alignment-browser.json')) {
     report.observedHeadings=await page.getByRole('heading').allTextContents();
     report.status='FAILED';report.error=error.message;process.exitCode=1;
   } finally {
-    fs.writeFileSync('docs/testing/alignment-browser.json',JSON.stringify(report,null,2)+'\n');
+    fs.writeFileSync(reportFile,JSON.stringify(report,null,2)+'\n');
     await context.close();await browser.close();console.log(JSON.stringify({status:report.status,screens:report.screens.length,pageErrors:report.pageErrors.length,error:report.error}));
   }
 })().catch(()=>{console.error('Browser review failed; credentials suppressed');process.exitCode=1});

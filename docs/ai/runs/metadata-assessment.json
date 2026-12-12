@@ -1,0 +1,118 @@
+{
+  "kind": "ACTUAL_OWNER_APPROVED_METADATA_ASSESSMENT",
+  "applicationCommit": "2e4ea0bc5e830b6e42920cbc9612bd991a7b344b",
+  "projectId": "7ef0a3c1-6cb9-4920-b920-f957b51b782f",
+  "actor": "EXISTING_SYNTHETIC_TEAM_LEAD",
+  "ownerDelegatedDemoAction": true,
+  "independentParticipantApproval": false,
+  "status": "SUCCEEDED",
+  "previewHash": "07044b3c75adcbff148661e9201c880fc9375964fdc4c7be075f9157c08b8981",
+  "evidenceId": "0x858a7ae2cf299d5173ce1e3f231c4245c84dcc0c516d4eed1fc5dca258e64f26",
+  "idempotencyKey": "03725290-9afd-496f-b60a-d99758ce3eed",
+  "maximumProviderRequests": 1,
+  "allowedEndpoint": "https://api.groq.com/openai/v1",
+  "allowedModel": "openai/gpt-oss-120b",
+  "paidBudgetUsd": 0,
+  "rawSnapshotsShared": false,
+  "walletRequests": 0,
+  "financialMutations": 0,
+  "publicTransactions": 0,
+  "selection": {
+    "obligationId": "agreement:774fde32-35ce-42f7-9dfa-b8affccb8b71:milestone:0x0101010101010101010101010101010101010101010101010101010101010101",
+    "evidenceIds": [
+      "0x858a7ae2cf299d5173ce1e3f231c4245c84dcc0c516d4eed1fc5dca258e64f26"
+    ]
+  },
+  "jobId": "3899d4e8-977a-4688-86e7-96409041df9f",
+  "job": {
+    "id": "3899d4e8-977a-4688-86e7-96409041df9f",
+    "status": "SUCCEEDED",
+    "freshness": "CURRENT",
+    "agreementVersion": "1",
+    "obligationId": "agreement:774fde32-35ce-42f7-9dfa-b8affccb8b71:milestone:0x0101010101010101010101010101010101010101010101010101010101010101",
+    "evidenceIds": [
+      "0x858a7ae2cf299d5173ce1e3f231c4245c84dcc0c516d4eed1fc5dca258e64f26"
+    ],
+    "createdBy": "0afca39e-7c91-43b6-998b-bbb1dd2d837d",
+    "createdAt": "2026-12-12T09:05:10.576701+00:00",
+    "model": "openai/gpt-oss-120b",
+    "promptVersion": "guildflow-intelligence-16",
+    "result": {
+      "findings": [
+        {
+          "obligationId": "agreement:774fde32-35ce-42f7-9dfa-b8affccb8b71:milestone:0x0101010101010101010101010101010101010101010101010101010101010101",
+          "agreementVersion": "1",
+          "acceptanceCriterion": "Two accepted shares; one partial dispute.",
+          "judgement": "INSUFFICIENT_EVIDENCE",
+          "evidenceReferences": [
+            "0x858a7ae2cf299d5173ce1e3f231c4245c84dcc0c516d4eed1fc5dca258e64f26"
+          ],
+          "citations": [
+            {
+              "sourceId": "evidence:0x858a7ae2cf299d5173ce1e3f231c4245c84dcc0c516d4eed1fc5dca258e64f26",
+              "start": 0,
+              "end": 336,
+              "quote": "{\"limitation\": \"Recorded metadata only; private snapshot and functional tests withheld\", \"recordHash\": \"0xbda4ce3ddd313d223fa84a764f0ea2ad769bf97b36dc6f9c187f30bef068d168\", \"sourceId\": \"upload:512f6f41eb6a13d67278253675407093e150613c625a2cc1c711b4c661f7206f\", \"sourceRevision\": \"1\", \"summary\": \"Synthetic testnet integration evidence.\"}"
+            }
+          ],
+          "contradictoryEvidence": [],
+          "missingEvidence": [],
+          "uncertainty": [
+            "The provided evidence contains only recorded metadata and lacks substantive proof of the required shares or disputes."
+          ],
+          "recommendedHumanReview": "Human reviewer should obtain concrete evidence of the two accepted shares and the partial dispute (e.g., transaction records, dispute logs) to determine compliance with the acceptance criterion."
+        }
+      ]
+    },
+    "errorCode": null,
+    "trace": {
+      "pacingMs": 0,
+      "requests": 1,
+      "latencyMs": 1435,
+      "httpByStage": {
+        "align": {
+          "httpStatus": 200,
+          "remainingTokens": 6436,
+          "remainingRequests": 999,
+          "requestLimitPerDay": 1000,
+          "tokenLimitPerMinute": 8000
+        }
+      },
+      "inputTokens": 1267,
+      "outputTokens": 394,
+      "requestLimit": 1,
+      "usageComplete": true,
+      "sourceIdsByStage": {
+        "align": [
+          "evidence:0x858a7ae2cf299d5173ce1e3f231c4245c84dcc0c516d4eed1fc5dca258e64f26"
+        ]
+      },
+      "inputUnitsByStage": {
+        "align": 4903
+      },
+      "requestBytesByStage": {
+        "align": 4863
+      },
+      "requestPartsByStage": {
+        "align": {
+          "schemaBytes": 1797,
+          "systemBytes": 1714,
+          "userContextBytes": 985,
+          "outputTokenBudget": 2000,
+          "estimatedInputTokens": 1635,
+          "serializedRequestBytes": 4863
+        }
+      },
+      "tokenEstimateMethod": "ceil(conservative UTF-8 input units / 3); heuristic, not tokenizer/provider measurement",
+      "estimatedTextTokensByStage": {
+        "align": 1635
+      },
+      "maxCompletionTokensByStage": {
+        "align": 2000
+      }
+    },
+    "financialAuthority": false,
+    "functionalVerification": "NOT_ASSESSED",
+    "humanAcceptance": "CHECK_SEPARATE_SETTLEMENT"
+  }
+}

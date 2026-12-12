@@ -3,6 +3,18 @@ import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { api, type Schema } from "../lib/api";
 import { Detail, Feedback, Json, Panel } from "./ui";
 
+function readableSpan(quote: string) {
+  try {
+    const value: unknown = JSON.parse(quote);
+    if (value && typeof value === "object" && "summary" in value &&
+        "limitation" in value && typeof value.summary === "string" &&
+        typeof value.limitation === "string") {
+      return value.summary + " " + value.limitation;
+    }
+  } catch { /* Plain text spans already have a readable representation. */ }
+  return quote;
+}
+
 export function AlignmentReview({ projectId, matrix, providerConfigured, userId }: {
   projectId: string;
   matrix?: Schema<"EvidenceMatrix">;
@@ -126,11 +138,13 @@ export function AlignmentReview({ projectId, matrix, providerConfigured, userId 
       {job.result?.findings.map(finding => <div key={finding.obligationId}>
         <p><strong>{finding.judgement.replaceAll("_", " ")}</strong> · {finding.acceptanceCriterion}</p>
         {finding.missingEvidence.map((item, i) => <p key={`missing-${i}`}>Missing evidence: {item}</p>)}
+        {finding.judgement === "INSUFFICIENT_EVIDENCE" && finding.missingEvidence.length === 0 &&
+          <p>The model did not enumerate a missing-evidence checklist. Review its uncertainty and source records.</p>}
         {finding.uncertainty.map((item, i) => <p key={`uncertain-${i}`}>Uncertainty: {item}</p>)}
         {finding.citations.map((citation, i) =>
-          <blockquote key={`source-${i}`}><p>Source span: {citation.quote}</p><cite>{citation.sourceId}</cite></blockquote>)}
+          <blockquote key={`source-${i}`}><p>Source span: {readableSpan(citation.quote)}</p><cite>{citation.sourceId}</cite></blockquote>)}
         {finding.contradictoryEvidence.map((citation, i) =>
-          <blockquote key={`conflict-${i}`}><p>Conflicting span: {citation.quote}</p><cite>{citation.sourceId}</cite></blockquote>)}
+          <blockquote key={`conflict-${i}`}><p>Conflicting span: {readableSpan(citation.quote)}</p><cite>{citation.sourceId}</cite></blockquote>)}
         <p>Human review: {finding.recommendedHumanReview}</p>
       </div>)}
       <p>Functional verification: not assessed. Human acceptance: check the separate settlement record.</p>

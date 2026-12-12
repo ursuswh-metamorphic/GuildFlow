@@ -1,6 +1,6 @@
 {
   "kind": "ACTUAL_FINAL_QA_RUNTIME_METADATA",
-  "checkedAt": "2026-12-12T08:54:32.900Z",
+  "checkedAt": "2026-12-12T09:11:34.968Z",
   "api": {
     "aiEnabled": false,
     "promptVersion": "guildflow-intelligence-16",
@@ -22,11 +22,20 @@
   "integrity": {
     "snapshotsVerified": 15,
     "records": 15,
-    "assessmentJobs": 0,
+    "assessmentJobs": 1,
+    "observedAssessment": {
+      "id": "3899d4e8-977a-4688-86e7-96409041df9f",
+      "status": "SUCCEEDED",
+      "requests": 1,
+      "createdBy": "0afca39e-7c91-43b6-998b-bbb1dd2d837d"
+    },
+    "queuedOrRunning": 0,
     "rawBytesExported": 0
   },
   "providerCalls": 0,
   "walletRequests": 0,
   "publicTransactions": 0,
+  "scope": "Read-only check made zero calls; observed previously approved one-call assessment is separate",
+  "ownerMetadataApprovalConsumed": true,
   "secretValuesExported": false
 }

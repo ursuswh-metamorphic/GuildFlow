@@ -1,0 +1,64 @@
+{
+  "kind": "ACTUAL_SAVED_METADATA_ASSESSMENT_BROWSER_READBACK",
+  "projectId": "7ef0a3c1-6cb9-4920-b920-f957b51b782f",
+  "screens": [
+    {
+      "width": 1440,
+      "file": "docs/design/product/metadata-assessment-1440.png",
+      "scope": "Actual authenticated disclosure component",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "width": 768,
+      "file": "docs/design/product/metadata-assessment-768.png",
+      "scope": "Actual authenticated disclosure component",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "width": 390,
+      "file": "docs/design/product/metadata-assessment-390.png",
+      "scope": "Actual authenticated disclosure component",
+      "overflow": false,
+      "violations": []
+    }
+  ],
+  "pageErrors": [],
+  "requests": [
+    "/api/v1/projects/7ef0a3c1-6cb9-4920-b920-f957b51b782f/intelligence/assessments/preview"
+  ],
+  "providerCalls": 0,
+  "submittedJobs": 0,
+  "walletRequests": 0,
+  "financialMutations": 0,
+  "renderInterception": false,
+  "observedActualJob": {
+    "id": "3899d4e8-977a-4688-86e7-96409041df9f",
+    "status": "SUCCEEDED",
+    "freshness": "CURRENT",
+    "requests": 1,
+    "judgement": "INSUFFICIENT_EVIDENCE"
+  },
+  "reviewedDisclosure": {
+    "previewHash": "07044b3c75adcbff148661e9201c880fc9375964fdc4c7be075f9157c08b8981",
+    "agreementVersion": "1",
+    "providerEndpoint": "https://api.groq.com/openai/v1",
+    "model": "openai/gpt-oss-120b",
+    "acceptanceCriterion": "Two accepted shares; one partial dispute.",
+    "metadata": [
+      {
+        "evidenceId": "0x858a7ae2cf299d5173ce1e3f231c4245c84dcc0c516d4eed1fc5dca258e64f26",
+        "summary": "Synthetic testnet integration evidence.",
+        "recordHash": "0xbda4ce3ddd313d223fa84a764f0ea2ad769bf97b36dc6f9c187f30bef068d168",
+        "sourceId": "upload:512f6f41eb6a13d67278253675407093e150613c625a2cc1c711b4c661f7206f",
+        "sourceRevision": "1",
+        "sourceAuthentication": "RECORDED"
+      }
+    ],
+    "maximumProviderRequests": 1,
+    "privateBytesShared": false
+  },
+  "selectionChangeClearsConsent": true,
+  "status": "PASSED"
+}

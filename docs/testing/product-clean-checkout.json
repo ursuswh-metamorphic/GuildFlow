@@ -1,18 +1,20 @@
 {
   "kind": "ACTUAL_INDEPENDENT_REMOTE_CHECKOUT_DOCKER_BUILDS",
-  "sourceCommit": "50a849e5224bf4c5f0e988da51457c6523e6d40b",
+  "sourceCommit": "2e4ea0bc5e830b6e42920cbc9612bd991a7b344b",
   "clean": true,
   "ownerEnvCopied": false,
   "ownerDependenciesCopied": false,
   "ownerDataCopied": false,
-  "backendImage": "sha256:18409b64bf8051dc5a64419d88ffd8c0cab4a214761f04f179e5fee0fa86ee54",
-  "webImage": "sha256:12ac4a576aba394dda8d55ce4eb12061f5d250706b28952b69c4f24a3915d91f",
+  "backendImage": "sha256:474855f9e680004bad2a6b767ab4c8e2b4b2477e3c15c82ecab2ffe12cbad4a1",
+  "webImage": "sha256:1d9e1ac3b9459196f04febd8aca8994d1b0fd4fd7b9b197c4b613907f07ba7c3",
   "providerDisabledImportCheck": "PASSED",
   "promptVersion": "guildflow-intelligence-16",
   "localExecutorChain": 31337,
   "localExecutorAction": "claim",
+  "reviewedMetadataConsentRequired": true,
+  "maximumAssessmentRequests": 1,
   "newModelCalls": 0,
   "newChainTransactions": 0,
   "fullFreshAIWorkflowReexecuted": false,
-  "scope": "Builds and network-disabled import; retained QA app separately verified. Earlier full Docker seed/payment restart evidence preserved."
+  "scope": "Frozen builds/network-disabled import, exact consent API present. Retained QA preview separately verified; no fresh model/payment seed replay."
 }

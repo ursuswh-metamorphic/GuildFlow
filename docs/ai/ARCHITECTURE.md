@@ -1,5 +1,7 @@
 # Advisory intelligence architecture
 
+Metadata live checkpoint: one separately owner-approved disclosure ran through the actual API/worker as the existing synthetic Team Lead under the shared budget. Job3899d4e8 SUCCEEDED/CURRENT, one HTTP200,1,267/394tokens, INSUFFICIENT_EVIDENCE; no private snapshot/functional verification/financial authority. Actual saved-result UI is verified, with exact spans retained in technical inspection and empty missing-checklist omission visible. Provider is disabled and that one-call approval is consumed. [Actual evidence](../testing/ALIGNMENT_WORKFLOW_RESULTS.md).
+
 12 December update: actual prompt-14 full project/app acceptance passed ([trace](runs/product-project.json)). Prompt 15 adds issue/version/option-specific authenticated preference memory; own-job responses do not self-invalidate freshness, while edits to prior preferences stale later analyses. Preferences remain advisory, not financial consent. The separately approved **local-only** executor is an operator boundary ([mandate](SETTLEMENT_MANDATE.md)), inaccessible from intelligence/model tools; deployed contracts and AI execution denial remain unchanged.
 
 ## Product reliability update — 12 December 2026
