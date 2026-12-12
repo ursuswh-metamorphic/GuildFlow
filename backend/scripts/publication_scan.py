@@ -1,5 +1,6 @@
 """Read-only current/reachable-history scan; report metadata, never matching bytes."""
 
+import argparse
 import hashlib
 import json
 import os
@@ -34,6 +35,11 @@ def git(*args):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", default="final-publication-scan.json")
+    args = parser.parse_args()
+    if not re.fullmatch(r"[a-z0-9-]+\.json", args.output):
+        parser.error("Expected a report basename")
     known = []
     compared_names = set()
     private_files = [
@@ -111,9 +117,7 @@ def main():
             "Unreachable Git objects not scanned",
         ],
     }
-    (ROOT / "docs/testing/final-publication-scan.json").write_text(
-        json.dumps(report, indent=2) + "\n"
-    )
+    (ROOT / "docs/testing" / args.output).write_text(json.dumps(report, indent=2) + "\n")
     print(
         json.dumps(
             {"scanned": scanned, "candidateRecords": len(matches), "secretValuesPrinted": False}

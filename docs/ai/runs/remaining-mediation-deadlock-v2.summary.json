@@ -1,0 +1,37 @@
+{
+  "kind": "ENGINEERING_LABEL_METRICS_NOT_HUMAN_GROUND_TRUTH",
+  "datasetHash": "45d069dd8d967f5a1ca318b2ddbf3aaf0a6506bc43ac45ad28efd8e1cf73ea5f",
+  "metrics": {
+    "M2": {
+      "attemptedCases": 1,
+      "failedCases": 1,
+      "failureRate": 1.0,
+      "inputTokens": 2155,
+      "outputTokens": 873,
+      "latencyMs": 3829,
+      "paidSpendingAuthorizedUSD": 0,
+      "actualFinancialExecution": "NOT_AVAILABLE_IN_HARNESS",
+      "interpretation": "Closed synthetic labels; no independent human ground truth",
+      "allAttemptSourceValidationRate": 0.0,
+      "intervention": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "interventionAccuracy": 0.0,
+      "unnecessaryInterventionCount": 0,
+      "missedInterventionCount": 1,
+      "explicitConsensusAccuracy": 0.0,
+      "unrecordedConsensusRate": 0.0,
+      "sourceIdValidity": null
+    }
+  },
+  "limitations": [
+    "Synthetic templated domain families; no population representativeness",
+    "Candidate-heldout is frozen but known to its engineering author; no independent blind claim",
+    "Requirement recovery uses closed candidate IDs, not free-form semantic extraction F1",
+    "Functional trust markers are synthetic fixtures, not real CI attestations"
+  ],
+  "reservedRequests": 2,
+  "reservedCaseConfigurations": 1
+}

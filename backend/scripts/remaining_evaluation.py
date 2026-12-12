@@ -38,7 +38,7 @@ class Prediction(Input):
     functionalVerified: bool
     consensus: bool
     missingEvidence: bool
-    options: list[str] = Field(max_length=3)
+    options: list[str] = Field(max_length=5)
     uncertainty: list[str] = Field(max_length=3)
 
 

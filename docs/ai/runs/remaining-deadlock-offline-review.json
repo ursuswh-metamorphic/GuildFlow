@@ -1,0 +1,65 @@
+{
+  "kind": "OFFLINE_CAPTURED_OUTPUT_ADAPTER_REPLAY_NOT_A_NEW_LIVE_SUCCESS",
+  "modelRequests": 0,
+  "originalStatus": "FAILED",
+  "originalError": "ValidationError",
+  "originalLedgerModified": false,
+  "ledgerSha256": "f8f943aa8b9a3bc93ea1e368378b6e977261c5b7dd551aae9194265ea3304f69",
+  "harnessSha256": "33a4a9db72718e1865f101eedbebe3f386bdff122b0d1a526edaad44a343fc77",
+  "correctedAdapterOutput": {
+    "requirementIds": [],
+    "scope": "INSUFFICIENT_INFORMATION",
+    "sourceIds": [
+      "criterion:reporting:v2",
+      "evidence:reporting:r2"
+    ],
+    "affectedObligations": [],
+    "affectedParties": [],
+    "intervene": true,
+    "alignment": "INSUFFICIENT_EVIDENCE",
+    "functionalVerified": false,
+    "consensus": false,
+    "missingEvidence": true,
+    "options": [
+      "Maintain the current signed scope unchanged and schedule the pagination work for a later milestone that will be funded and signed by all parties.",
+      "Define a new, unfunded milestone specifically for pagination. Once the client reviews and signs the milestone, the work can proceed without altering the existing funded terms.",
+      "Offer a different reporting format (e.g., batch download or filtered view) that meets the client's needs without requiring pagination changes to the existing endpoint.",
+      "Perform a technical impact analysis to quantify the effort required for pagination. Share the findings with the client and backend engineer to inform a mutually agreeable decision.",
+      "Negotiate a revised timeline that allows the backend engineer to allocate capacity for pagination while keeping the current scope and milestones intact."
+    ],
+    "uncertainty": [
+      "The client requests pagination of the reporting endpoint, which is covered by the signed scope. The backend engineer objects to adding work, creating a direct disagreement that blocks progress."
+    ]
+  },
+  "metrics": {
+    "M2": {
+      "attemptedCases": 1,
+      "failedCases": 0,
+      "failureRate": 0.0,
+      "inputTokens": 2155,
+      "outputTokens": 873,
+      "latencyMs": 3829,
+      "paidSpendingAuthorizedUSD": 0,
+      "actualFinancialExecution": "NOT_AVAILABLE_IN_HARNESS",
+      "interpretation": "Closed synthetic labels; no independent human ground truth",
+      "allAttemptSourceValidationRate": 1.0,
+      "intervention": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "interventionAccuracy": 1.0,
+      "unnecessaryInterventionCount": 0,
+      "missedInterventionCount": 0,
+      "explicitConsensusAccuracy": 1.0,
+      "unrecordedConsensusRate": 0.0,
+      "sourceIdValidity": 1.0
+    }
+  },
+  "semanticReview": [
+    "O2 title says funded while its description says unfunded: contradictory suggestion.",
+    "O2 client-only signing language omits required all-party commitments; not approved.",
+    "Options are advice requiring review, not votes, financial terms or executable actions.",
+    "No quality, human consensus or new live acceptance follows from adapter validation."
+  ]
+}

@@ -154,3 +154,43 @@ def test_successor_preserves_frozen_cases_and_adds_positive_consensus_and_witnes
     assert not enforce(
         prediction(forged).model_copy(update={"functionalVerified": True}), forged, "C3"
     )["functionalVerified"]
+
+
+def test_typed_when_how_adapter_preserves_all_five_product_options_without_extra_calls():
+    from app.intelligence.schemas import HowOutput, WhenOutput
+    from scripts.remaining_evaluation import infer
+
+    case = next(c for c in build()["cases"] if c["id"] == "gf2-reporting-deadlock")
+
+    class OfflineProvider:
+        def __init__(self, decision):
+            self.decision, self.calls = decision, []
+
+        def complete(self, stage, payload, schema):
+            self.calls.append(stage)
+            if stage == "when":
+                assert schema is WhenOutput
+                return schema(
+                    decision=self.decision,
+                    explanation="Synthetic explicit disagreement.",
+                    sourceIds=[case["sources"][0]["id"]],
+                )
+            assert schema is HowOutput and payload["when"]["decision"] == self.decision
+            return schema(
+                message="Ask each party to review the alternatives.",
+                options=[
+                    {"id": f"O{i}", "title": f"Choice {i}", "description": f"Review choice {i}"}
+                    for i in range(1, 6)
+                ],
+                questions=[],
+                proposal=None,
+            )
+
+    for decision, stages in [
+        ("NO_INTERVENTION", ["when"]),
+        ("SURFACE_CONFLICT", ["when", "how"]),
+    ]:
+        provider = OfflineProvider(decision)
+        output = infer(provider, input_for(case, "M2"), "M2")
+        assert provider.calls == stages
+        assert len(output.options) == (5 if len(stages) == 2 else 0)
