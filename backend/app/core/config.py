@@ -1,8 +1,9 @@
 from functools import lru_cache
+from pathlib import Path
 from typing import Literal
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, urlsplit
 
-from pydantic import SecretStr, field_validator, model_validator
+from pydantic import Field, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -10,7 +11,9 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(
         env_prefix="GUILDFLOW_", extra="ignore", hide_input_in_errors=True
     )
-    database_url: str = "postgresql+psycopg://guildflow:local_only@127.0.0.1:15432/guildflow"
+    database_url: str = Field(
+        default="postgresql+psycopg://guildflow:local_only@127.0.0.1:15432/guildflow", repr=False
+    )
     rpc_url: str = "http://127.0.0.1:8545"
     chain_id: int = 31337
     allowed_origin: str = "http://localhost:3000"
@@ -170,4 +173,30 @@ class Settings(BaseSettings):
 
 @lru_cache
 def get_settings() -> Settings:
-    return Settings()
+    # Docker secret files stay outside image/env/Compose rendering. Explicitly
+    # required mode fails before constructing Settings rather than falling back.
+    import os
+
+    directory = Path("/run/secrets")
+    if os.environ.get("GUILDFLOW_SECRET_FILES_REQUIRED") == "true":
+        for name in ["database_url", "evidence_encryption_key", "smtp_password"]:
+            if not (directory / ("GUILDFLOW_" + name.upper())).is_file():
+                raise ValueError("REQUIRED_RUNTIME_SECRET_FILE_MISSING")
+    settings = Settings(_secrets_dir=directory if directory.is_dir() else None)
+    if os.environ.get("GUILDFLOW_SECRET_FILES_REQUIRED") == "true":
+        validate_hosted_files(settings, directory)
+    return settings
+
+
+def validate_hosted_files(settings, directory):
+    database = urlsplit(settings.database_url)
+    query = parse_qs(database.query)
+    if (
+        database.scheme not in {"postgresql", "postgresql+psycopg"}
+        or query.get("sslmode") != ["verify-full"]
+        or query.get("sslrootcert") != [str(directory / "db-root.crt")]
+        or not (directory / "db-root.crt").is_file()
+        or not settings.smtp_password
+        or not settings.smtp_password.get_secret_value()
+    ):
+        raise ValueError("VERIFIED_TLS_DATABASE_AND_SMTP_SECRET_REQUIRED")

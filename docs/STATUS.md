@@ -240,3 +240,5 @@ Disabled execution-review backend passes11 targeted API/policy tests (5.04s). Ca
 
 Synthetic governance lifecycle now passes its normal-service API test with real newly generated EIP-712 fixture signatures and explicit model/registry doubles (1 test,2.73s). Preferences gain append-only observed history without reconstructing old decisions; actual Option1 remains untouched. New80-case authored benchmark is frozen40/30/10;7 harness mechanics tests passed. [Evaluation protocol](ai/BENCHMARK_V2.md). No live model results are claimed yet.
 
+Operations slice: actual encrypted local backup/isolated restore matches original migration0011,8 critical history digests and15 restored snapshot hashes, with zero source writes/off-host transfers.8 synthetic backup/secret-file/probe tests passed; hosted file-secret template rendered after a corrected inheritance failure.20/20 local health probes passed. [Procedure and limits](operations/LOCAL_BACKUP_RESTORE.md). Hosting and external retention remain unapproved.
+

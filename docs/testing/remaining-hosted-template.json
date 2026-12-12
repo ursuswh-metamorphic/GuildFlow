@@ -1,0 +1,13 @@
+{
+  "kind": "SYNTHETIC_SECRET_FILE_HOSTED_TEMPLATE_RENDER_ONLY",
+  "apiWorkerMigrateUseFiles": true,
+  "embeddedCredentialValues": false,
+  "databaseCertificateMounted": true,
+  "productSigningEnabled": false,
+  "servicesStarted": 0,
+  "publicExposure": false,
+  "correctedFailure": "Nested reset tags did not remove inherited env; replaced entire environment map",
+  "limitations": [
+    "No actual hosting, certificate, database TLS or SMTP acceptance"
+  ]
+}

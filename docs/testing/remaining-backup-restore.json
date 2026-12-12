@@ -1,0 +1,28 @@
+{
+  "kind": "ACTUAL_LOCAL_ENCRYPTED_BACKUP_ISOLATED_RESTORE",
+  "sourceMigration": "0011",
+  "sourceHistoryUnchanged": true,
+  "restoredHistoryMatches": true,
+  "restoredSnapshotHashesVerified": 15,
+  "archiveManifest": {
+    "createdAt": "2026-12-12T10:28:42.727619+00:00",
+    "dumpBytes": 1197245,
+    "dumpSha256": "c08d0058469be60bedc4694c9a52e04969af8a8050e4ad206efea8334eeda04e",
+    "evidenceKeyIncluded": true,
+    "formatVersion": 1,
+    "source": "guildflow-foundation-db-1"
+  },
+  "offHostTransfers": 0,
+  "originalDatabaseWrites": 0,
+  "ownerKeystoresAccessed": 0,
+  "historyCounts": {
+    "agreements": 9,
+    "signatures": 36,
+    "evidence_records": 15,
+    "evidence_batches": 15,
+    "evidence_proofs": 15,
+    "tx_intents": 74,
+    "tx_broadcasts": 15,
+    "chain_events": 87
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "kind": "ACTUAL_BOUNDED_LOCAL_READ_ONLY_PROBE",
+  "origin": "http://127.0.0.1:8102",
+  "requests": 20,
+  "concurrency": 2,
+  "successful": 20,
+  "p50Ms": 250,
+  "p95Ms": 297,
+  "maxMs": 297,
+  "rows": [
+    {
+      "status": 200,
+      "latencyMs": 281,
+      "ready": true
+    },
+    {
+      "status": 200,
+      "latencyMs": 297,
+      "ready": true
+    },
+    {
+      "status": 200,
+      "latencyMs": 266,
+      "ready": true
+    },
+    {
+      "status": 200,
+      "latencyMs": 266,
+      "ready": true
+    },
+    {
+      "status": 200,
+      "latencyMs": 250,
+      "ready": true
+    },
+    {
+      "status": 200,
+      "latencyMs": 250,
+      "ready": true
+    },
+    {
+      "status": 200,
+      "latencyMs": 234,
+      "ready": true
+    },
+    {
+      "status": 200,
+      "latencyMs": 250,
+      "ready": true
+    },
+    {
+      "status": 200,
+      "latencyMs": 235,
+      "ready": true
+    },
+    {
+      "status": 200,
+      "latencyMs": 281,
+      "ready": true
+    },
+    {
+      "status": 200,
+      "latencyMs": 250,
+      "ready": true
+    },
+    {
+      "status": 200,
+      "latencyMs": 265,
+      "ready": true
+    },
+    {
+      "status": 200,
+      "latencyMs": 235,
+      "ready": true
+    },
+    {
+      "status": 200,
+      "latencyMs": 266,
+      "ready": true
+    },
+    {
+      "status": 200,
+      "latencyMs": 234,
+      "ready": true
+    },
+    {
+      "status": 200,
+      "latencyMs": 266,
+      "ready": true
+    },
+    {
+      "status": 200,
+      "latencyMs": 234,
+      "ready": true
+    },
+    {
+      "status": 200,
+      "latencyMs": 265,
+      "ready": true
+    },
+    {
+      "status": 200,
+      "latencyMs": 250,
+      "ready": true
+    },
+    {
+      "status": 200,
+      "latencyMs": 235,
+      "ready": true
+    }
+  ],
+  "mutations": 0,
+  "limitation": "Health endpoints only; not throughput or authenticated workflow capacity"
+}

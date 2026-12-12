@@ -1,0 +1,73 @@
+# PREPARATION ONLY: no service is exposed or started by this template.
+# Pair with compose.yaml after exact hosting/TLS/SMTP/backup owner approval.
+x-settings: &file-settings
+  GUILDFLOW_SECRET_FILES_REQUIRED: "true"
+  GUILDFLOW_ENVIRONMENT: testnet
+  GUILDFLOW_ALLOW_INSECURE_COOKIES: "false"
+  GUILDFLOW_ALLOWED_ORIGIN: ${GUILDFLOW_HOSTED_ORIGIN:?Approved exact HTTPS origin required}
+  GUILDFLOW_SMTP_HOST: ${GUILDFLOW_HOSTED_SMTP_HOST:?Approved SMTP host required}
+  GUILDFLOW_SMTP_PORT: "587"
+  GUILDFLOW_SMTP_STARTTLS: "true"
+  GUILDFLOW_SMTP_USERNAME: ${GUILDFLOW_HOSTED_SMTP_USERNAME:?SMTP username required}
+  GUILDFLOW_GITHUB_CALLBACK_URL: ${GUILDFLOW_HOSTED_CALLBACK:?Approved HTTPS callback required}
+  GUILDFLOW_AI_ENABLED: "false"
+  GUILDFLOW_CHAIN_ID: "44005"
+  GUILDFLOW_RPC_URL: https://rpc-test.qday.info
+  GUILDFLOW_REGISTRY_ADDRESS: ${GUILDFLOW_REGISTRY_ADDRESS:-}
+  GUILDFLOW_REGISTRY_CODE_HASH: ${GUILDFLOW_REGISTRY_CODE_HASH:-}
+  GUILDFLOW_ESCROW_ADDRESS: ${GUILDFLOW_ESCROW_ADDRESS:-}
+  GUILDFLOW_ESCROW_CODE_HASH: ${GUILDFLOW_ESCROW_CODE_HASH:-}
+  GUILDFLOW_EVIDENCE_ADDRESS: ${GUILDFLOW_EVIDENCE_ADDRESS:-}
+  GUILDFLOW_EVIDENCE_CODE_HASH: ${GUILDFLOW_EVIDENCE_CODE_HASH:-}
+  GUILDFLOW_TOKEN_ADDRESS: ${GUILDFLOW_TOKEN_ADDRESS:-}
+  GUILDFLOW_GITHUB_APP_ID: ${GUILDFLOW_GITHUB_APP_ID:-0}
+  GUILDFLOW_GITHUB_APP_SLUG: ${GUILDFLOW_GITHUB_APP_SLUG:-}
+  GUILDFLOW_GITHUB_CLIENT_ID: ${GUILDFLOW_GITHUB_CLIENT_ID:-}
+x-files: &runtime-files
+  - source: database_url
+    target: GUILDFLOW_DATABASE_URL
+  - source: evidence_key
+    target: GUILDFLOW_EVIDENCE_ENCRYPTION_KEY
+  - source: smtp_password
+    target: GUILDFLOW_SMTP_PASSWORD
+  - source: app_key
+    target: GUILDFLOW_GITHUB_APP_PRIVATE_KEY
+  - source: client_secret
+    target: GUILDFLOW_GITHUB_CLIENT_SECRET
+  - source: webhook_secret
+    target: GUILDFLOW_GITHUB_WEBHOOK_SECRET
+  - source: database_ca
+    target: db-root.crt
+services:
+  api:
+    environment: !override {<<: *file-settings}
+    secrets: *runtime-files
+    depends_on: !override {migrate: {condition: service_completed_successfully}}
+    restart: unless-stopped
+    init: true
+  worker:
+    environment: !override {<<: *file-settings}
+    secrets: *runtime-files
+    restart: unless-stopped
+    init: true
+  migrate:
+    environment: !override {<<: *file-settings}
+    secrets: *runtime-files
+    depends_on: !reset {}
+  web:
+    restart: unless-stopped
+    init: true
+  db:
+    profiles: [local-only]
+  mailpit:
+    profiles: [local-only]
+  anvil:
+    profiles: [local-only]
+secrets:
+  database_url: {file: "${GUILDFLOW_DATABASE_SECRET_FILE:?Private TLS database URL file required}"}
+  evidence_key: {file: "${GUILDFLOW_EVIDENCE_SECRET_FILE:?Existing evidence key file required}"}
+  smtp_password: {file: "${GUILDFLOW_SMTP_SECRET_FILE:?SMTP secret file required}"}
+  app_key: {file: "${GUILDFLOW_APP_KEY_FILE:?App key file required}"}
+  client_secret: {file: "${GUILDFLOW_CLIENT_SECRET_FILE:?OAuth secret file required}"}
+  webhook_secret: {file: "${GUILDFLOW_WEBHOOK_SECRET_FILE:?Webhook secret file required}"}
+  database_ca: {file: "${GUILDFLOW_DB_CA_FILE:?Verified database root certificate file required}"}
