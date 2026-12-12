@@ -27,6 +27,7 @@ jobs:
       GUILDFLOW_DATABASE_URL: postgresql+psycopg://guildflow:local_only@127.0.0.1:15432/guildflow
       GUILDFLOW_TEST_DATABASE_URL: postgresql+psycopg://guildflow:local_only@127.0.0.1:15432/guildflow
       GUILDFLOW_RUN_CHAIN_E2E: "1"
+      GUILDFLOW_EXECUTOR_RPC_URL: http://127.0.0.1:8550
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6, verified 2026-11-29
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
@@ -49,6 +50,13 @@ jobs:
             sleep 1
           done
           npm run smoke:anvil
+      - name: Start separate isolated executor Anvil
+        run: |
+          node scripts/foundry.mjs anvil --host 127.0.0.1 --port 8550 --chain-id 31337 --quiet > /tmp/guildflow-executor-anvil.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl -fsS -X POST -H 'Content-Type: application/json' --data '{"jsonrpc":"2.0","id":1,"method":"eth_chainId","params":[]}' http://127.0.0.1:8550; then break; fi
+            sleep 1
+          done
       - run: uv run --frozen alembic upgrade head
         working-directory: backend
       - run: uv run --frozen ruff check . && uv run --frozen ruff format --check . && uv run --frozen pytest -q

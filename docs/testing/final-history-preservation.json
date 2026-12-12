@@ -1,6 +1,6 @@
 {
   "kind": "ORIGINAL_FOUNDATION_HISTORY_DIGEST_READBACK",
-  "checkedAt": "2026-12-12T03:58:31.148Z",
+  "checkedAt": "2026-12-12T04:45:48.113Z",
   "baseline": "phase4-history.json after migration 0009",
   "current": {
     "migration": "0010",

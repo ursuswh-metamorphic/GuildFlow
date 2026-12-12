@@ -1,5 +1,7 @@
 # Advisory intelligence architecture
 
+12 December update: actual prompt-14 full project/app acceptance passed ([trace](runs/product-project.json)). Prompt 15 adds issue/version/option-specific authenticated preference memory; own-job responses do not self-invalidate freshness, while edits to prior preferences stale later analyses. Preferences remain advisory, not financial consent. The separately approved **local-only** executor is an operator boundary ([mandate](SETTLEMENT_MANDATE.md)), inaccessible from intelligence/model tools; deployed contracts and AI execution denial remain unchanged.
+
 ## Product reliability update — 12 December 2026
 
 Prompt **guildflow-intelligence-14** preserves signed sources/full server graph while composition receives compact candidate/citation/grounding-status/uncertainty facts instead of repeated earlier-model explanations. Numeric HTTP diagnostics distinguish observed rate headers from body-size hypotheses; raw provider prose/credentials are not public trace fields. Exact component sizes and explicit conservative wire/input-plus-output bounds fail before sending an over-budget request.

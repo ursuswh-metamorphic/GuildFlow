@@ -1,0 +1,15 @@
+# Optional local advisory AI. Keep the credential file outside the checkout.
+# Including this overlay alone does not enable calls; consent is still per job.
+services:
+  api:
+    env_file: ["${GUILDFLOW_RELEASE_AI_ENV:?Provide an external private AI env file}"]
+    environment: &advisory
+      GUILDFLOW_AI_ENABLED: "${GUILDFLOW_RELEASE_AI_ENABLE:-false}"
+      GUILDFLOW_AI_ENDPOINT: https://api.groq.com/openai/v1
+      GUILDFLOW_AI_MODEL: openai/gpt-oss-120b
+      GUILDFLOW_AI_REQUEST_INTERVAL_SECONDS: "65"
+      GUILDFLOW_AI_MAX_REQUEST_BYTES: "24576"
+      GUILDFLOW_AI_ESTIMATED_REQUEST_TOKEN_BUDGET: "7200"
+  worker:
+    env_file: ["${GUILDFLOW_RELEASE_AI_ENV:?Provide an external private AI env file}"]
+    environment: *advisory
