@@ -50,7 +50,7 @@ def test_evidence_protected_payments_amendments_partial_dispute_and_fallback(api
     ]:
         setattr(s, field, deployment[key])
     s.smtp_host = "127.0.0.1"
-    s.smtp_port = 11025
+    s.smtp_port = int(os.getenv("GUILDFLOW_TEST_SMTP_PORT", "11025"))
     s.smtp_starttls = False
     api.state.registry = RegistryRPC(s)
     api.state.mailer = SMTPInbox(s)

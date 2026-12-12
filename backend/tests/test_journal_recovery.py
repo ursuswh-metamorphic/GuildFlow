@@ -3,6 +3,7 @@
 import os
 import sqlite3
 from concurrent.futures import ThreadPoolExecutor
+from uuid import uuid4
 
 import pytest
 from test_executor import Chain, mandate, signed
@@ -50,6 +51,9 @@ def test_authenticated_backup_restore_is_complete_private_and_readback_only(stor
         Executor(reopened, chain).execute(m.mandateId)
     assert chain.sent == 0
     assert journal.inspect() == original  # backup/restore never edits source authorization
+    new = m.model_copy(update={"mandateId": uuid4(), "authorizationNonce": "0x" + "02" * 32})
+    with pytest.raises(Denied, match="READBACK_ONLY"):
+        reopened.register(new, signed(new))
 
 
 def test_restore_uncertain_broadcast_recovers_same_nonce_without_second_send(store):

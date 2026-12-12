@@ -26,6 +26,7 @@ from app.intelligence.assessment import (
 from app.intelligence.claims import recommend_claims
 from app.intelligence.context import ProjectContextAssembler
 from app.intelligence.contribution import (
+    WitnessAttestation,
     WitnessCreate,
     WitnessReview,
     WitnessView,
@@ -94,6 +95,25 @@ def record_witness(
         db, project_id, identity, request.app.state.registry, request.app.state.settings
     )
     return create_witness(db, project, identity, payload, matrix)
+
+
+@router.post(
+    "/projects/{project_id}/intelligence/witness-attestations",
+    response_model=WitnessView,
+    status_code=201,
+)
+def attest_witness(
+    project_id: UUID,
+    payload: WitnessAttestation,
+    request: Request,
+    identity: Actor = Depends(mutation),
+    db: Session = Depends(database),
+):
+    project = project_access(db, project_id, identity, lock=True)
+    matrix = evidence_matrix(
+        db, project_id, identity, request.app.state.registry, request.app.state.settings
+    )
+    return create_witness(db, project, identity, payload, matrix, request.app.state.settings)
 
 
 @router.post(

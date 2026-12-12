@@ -55,6 +55,7 @@ class AssessmentConsent(AssessmentSelection):
 
 
 class AssessmentPreview(Input):
+    projectId: UUID
     previewHash: str
     agreementVersion: str
     providerEndpoint: str | None
@@ -80,6 +81,7 @@ class DisclosureMetadata(Input):
 
 class AssessmentView(Input):
     id: UUID
+    projectId: UUID
     status: Literal["QUEUED", "RUNNING", "SUCCEEDED", "FAILED", "STALE", "CANCELLED"]
     freshness: Literal["CURRENT", "STALE", "UNAVAILABLE", "INCOMPLETE"]
     agreementVersion: str
@@ -174,7 +176,11 @@ def preview(db, project_id, identity, registry, settings, selection):
         "sources": sources,
     }
     selected = [selected_source(db, project_id, settings, span) for span in selection.selectedSpans]
-    selected.extend(selected_witnesses(db, project_id, selection, matrix.agreementVersion))
+    selected.extend(
+        selected_witnesses(
+            db, project_id, selection, matrix.agreementVersion, row.acceptanceCriterion, settings
+        )
+    )
     if len({source["id"] for source in selected}) != len(selected):
         raise conflict("Select each source span once.")
     # Once content is selected, send only exact reviewed spans/witnesses plus the
@@ -191,6 +197,7 @@ def preview(db, project_id, identity, registry, settings, selection):
         }
     )
     return AssessmentPreview(
+        projectId=project_id,
         previewHash=fingerprint,
         agreementVersion=matrix.agreementVersion,
         providerEndpoint=settings.ai_endpoint,
@@ -231,6 +238,7 @@ def view(db, row, identity, registry, settings):
             freshness = "STALE" if exc.status == 409 else "UNAVAILABLE"
     return AssessmentView(
         id=row.id,
+        projectId=row.project_id,
         status=row.status,
         freshness=freshness,
         agreementVersion=row.base_version,
@@ -291,6 +299,10 @@ def process_one(engine, settings, registry, provider_factory=None):
         if isinstance(provider, StructuredProvider):
             provider.before_request = authorize  # recheck after provider pacing
         result = assess_alignment(reviewed.payload, provider).model_dump()
+        for finding in result["findings"]:
+            finding["projectId"] = str(
+                reviewed.projectId
+            )  # trusted server annotation, never model authority
         authorize()  # never expose current success after access/context changed mid-call
     except (PolicyViolation, ProviderUnavailable) as exc:
         error = str(exc)

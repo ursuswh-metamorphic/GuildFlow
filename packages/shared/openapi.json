@@ -386,6 +386,18 @@
             "title": "Obligationid",
             "type": "string"
           },
+          "projectId": {
+            "anyOf": [
+              {
+                "maxLength": 64,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Projectid"
+          },
           "recommendedHumanReview": {
             "maxLength": 2000,
             "minLength": 1,
@@ -852,6 +864,11 @@
             "title": "Privatebytesshared",
             "type": "boolean"
           },
+          "projectId": {
+            "format": "uuid",
+            "title": "Projectid",
+            "type": "string"
+          },
           "promptVersion": {
             "title": "Promptversion",
             "type": "string"
@@ -877,6 +894,7 @@
           }
         },
         "required": [
+          "projectId",
           "previewHash",
           "agreementVersion",
           "providerEndpoint",
@@ -1009,6 +1027,11 @@
             "title": "Obligationid",
             "type": "string"
           },
+          "projectId": {
+            "format": "uuid",
+            "title": "Projectid",
+            "type": "string"
+          },
           "promptVersion": {
             "title": "Promptversion",
             "type": "string"
@@ -1058,6 +1081,7 @@
         },
         "required": [
           "id",
+          "projectId",
           "status",
           "freshness",
           "agreementVersion",
@@ -5734,6 +5758,142 @@
         "title": "WhenOutput",
         "type": "object"
       },
+      "WitnessAttestation": {
+        "additionalProperties": false,
+        "properties": {
+          "agreementVersion": {
+            "pattern": "^[1-9][0-9]{0,77}$",
+            "title": "Agreementversion",
+            "type": "string"
+          },
+          "artifactHash": {
+            "pattern": "^0x[0-9a-f]{64}$",
+            "title": "Artifacthash",
+            "type": "string"
+          },
+          "attestationSignature": {
+            "pattern": "^[a-f0-9]{128}$",
+            "title": "Attestationsignature",
+            "type": "string"
+          },
+          "contentHash": {
+            "pattern": "^0x[0-9a-f]{64}$",
+            "title": "Contenthash",
+            "type": "string"
+          },
+          "criterionHash": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Criterionhash",
+            "type": "string"
+          },
+          "environmentId": {
+            "maxLength": 160,
+            "minLength": 1,
+            "title": "Environmentid",
+            "type": "string"
+          },
+          "evidenceId": {
+            "pattern": "^0x[0-9a-f]{64}$",
+            "title": "Evidenceid",
+            "type": "string"
+          },
+          "exitCode": {
+            "maximum": 255.0,
+            "minimum": 0.0,
+            "title": "Exitcode",
+            "type": "integer"
+          },
+          "expiresAt": {
+            "exclusiveMinimum": 0.0,
+            "title": "Expiresat",
+            "type": "integer"
+          },
+          "finishedAt": {
+            "format": "date-time",
+            "title": "Finishedat",
+            "type": "string"
+          },
+          "issuerId": {
+            "pattern": "^[a-z0-9-]{1,64}$",
+            "title": "Issuerid",
+            "type": "string"
+          },
+          "obligationId": {
+            "maxLength": 180,
+            "minLength": 1,
+            "title": "Obligationid",
+            "type": "string"
+          },
+          "projectId": {
+            "format": "uuid",
+            "title": "Projectid",
+            "type": "string"
+          },
+          "result": {
+            "enum": [
+              "PASS",
+              "FAIL",
+              "INCOMPLETE"
+            ],
+            "title": "Result",
+            "type": "string"
+          },
+          "runId": {
+            "pattern": "^[a-zA-Z0-9._-]{1,128}$",
+            "title": "Runid",
+            "type": "string"
+          },
+          "sourceRevision": {
+            "maxLength": 256,
+            "minLength": 1,
+            "title": "Sourcerevision",
+            "type": "string"
+          },
+          "startedAt": {
+            "format": "date-time",
+            "title": "Startedat",
+            "type": "string"
+          },
+          "summary": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Summary",
+            "type": "string"
+          },
+          "testIds": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 20,
+            "minItems": 1,
+            "title": "Testids",
+            "type": "array"
+          }
+        },
+        "required": [
+          "obligationId",
+          "agreementVersion",
+          "evidenceId",
+          "contentHash",
+          "sourceRevision",
+          "artifactHash",
+          "environmentId",
+          "testIds",
+          "result",
+          "exitCode",
+          "startedAt",
+          "finishedAt",
+          "summary",
+          "projectId",
+          "issuerId",
+          "runId",
+          "criterionHash",
+          "expiresAt",
+          "attestationSignature"
+        ],
+        "title": "WitnessAttestation",
+        "type": "object"
+      },
       "WitnessCreate": {
         "additionalProperties": false,
         "properties": {
@@ -5910,8 +6070,11 @@
             "type": "string"
           },
           "trust": {
-            "const": "USER_REPORTED_NOT_ATTESTED",
             "default": "USER_REPORTED_NOT_ATTESTED",
+            "enum": [
+              "USER_REPORTED_NOT_ATTESTED",
+              "AUTHENTICATED_EXECUTION_RECORD"
+            ],
             "title": "Trust",
             "type": "string"
           }
@@ -13886,6 +14049,139 @@
           }
         },
         "summary": "Create Issue",
+        "tags": [
+          "advisory intelligence"
+        ]
+      }
+    },
+    "/api/v1/projects/{project_id}/intelligence/witness-attestations": {
+      "post": {
+        "operationId": "attest_witness_api_v1_projects__project_id__intelligence_witness_attestations_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Project Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WitnessAttestation"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WitnessView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "Attest Witness",
         "tags": [
           "advisory intelligence"
         ]

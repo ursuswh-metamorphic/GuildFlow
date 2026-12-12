@@ -9,7 +9,13 @@ from app.core.config import Settings, validate_hosted_files
 from scripts.local_health_probe import probe
 
 
-def test_settings_reads_private_runtime_files_without_environment_values(tmp_path):
+def test_settings_reads_private_runtime_files_without_environment_values(tmp_path, monkeypatch):
+    for name in [
+        "GUILDFLOW_DATABASE_URL",
+        "GUILDFLOW_EVIDENCE_ENCRYPTION_KEY",
+        "GUILDFLOW_SMTP_PASSWORD",
+    ]:
+        monkeypatch.delenv(name, raising=False)
     (tmp_path / "GUILDFLOW_EVIDENCE_ENCRYPTION_KEY").write_text(
         base64.b64encode(b"s" * 32).decode()
     )

@@ -29,7 +29,7 @@ def wait_receipt(rpc, transaction_hash, attempts=100, pause=time.sleep):
     raise RuntimeError("LOCAL_FIXTURE_PENDING_NO_RESEND")
 
 
-def prepare(url, journal_path):
+def prepare(url, journal_path, journal_factory=Journal):
     rpc = LocalRPC(url)
     if (
         int(rpc("eth_chainId", []), 16) != 31337
@@ -37,7 +37,7 @@ def prepare(url, journal_path):
     ):
         raise RuntimeError("ISOLATED_ANVIL_REQUIRED")
     if Path(journal_path).exists():
-        journal = Journal(journal_path)
+        journal = journal_factory(journal_path)
         with journal.connection() as db:
             rows = db.execute(
                 "SELECT document,signature FROM mandates WHERE id NOT IN "
@@ -284,7 +284,7 @@ def prepare(url, journal_path):
             "cumulativeFeeBudget": FEE_CAP,
         }
     )
-    journal = Journal(journal_path)
+    journal = journal_factory(journal_path)
     signature = rpc("eth_sign", [client, "0x" + mandate.message().body.hex()])
     journal.register(mandate, signature)
     return Executor(journal, rpc), mandate, signature, receipts

@@ -35,3 +35,6 @@ Export restricted ZIP: manifest versions, signatures, evidence canonical records
 # Phase 3 collector clarification
 
 The collector chooses the current source-scoped supersession head by immutable links (no successor), not wall-clock timestamp ordering. Clock rollback or equal timestamps must not fork the record chain. Ambiguous multiple heads fail closed for review. New revisions append; deduplication returns the existing record. Account mapping/source reauthentication and evidence verification levels remain unchanged. A deterministic three-revision clock-rollback test covers this behavior.
+## Advisory selected-content and functional witnesses — 12 December2026
+
+Raw snapshots remain immutable/private. Explicitly selected bounded Unicode spans pin content hash/revision and require destination/model preview plus consent fingerprint; this does not alter the canonical evidence record or Merkle leaf. Append-only functional reports distinguish user claims from an authenticated execution record signed by a configured nonfinancial issuer. Exact artifact/criterion/version mapping and signature/run-replay checks are independent of AI relevance, source collection authentication and Client acceptance. No issuer trust or test report creates payment rights. Details: `docs/ai/CONTRIBUTION_INTELLIGENCE.md`; contract interfaces/hash vectors are unchanged.

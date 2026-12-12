@@ -4,6 +4,11 @@ $stagePath = Join-Path $env:LOCALAPPDATA 'Temp\GuildFlow-phase4-20261209\node'
 if ($LASTEXITCODE -ge 8) { throw 'Backend staging failed' }
 & robocopy G:\GuildFlow\docs\testing (Join-Path $stagePath 'docs\testing') /E /NFL /NDL /NJH /NJS
 if ($LASTEXITCODE -ge 8) { throw 'Test fixture staging failed' }
+$taskAiFixtureDirectory = Join-Path $stagePath 'docs\ai'
+New-Item -ItemType Directory -Path $taskAiFixtureDirectory -Force | Out-Null
+foreach ($taskAiFixture in @('benchmark-v2.json','benchmark-v2-freeze.json','evaluation-cases.json','evaluation-partitions.json')) {
+    Copy-Item -LiteralPath (Join-Path 'G:\GuildFlow\docs\ai' $taskAiFixture) -Destination $taskAiFixtureDirectory -Force
+}
 foreach ($name in @('README.md','AGENTS.md','DESIGN.md','.env.example')) {
     Copy-Item -LiteralPath (Join-Path 'G:\GuildFlow' $name) -Destination $stagePath -Force
 }

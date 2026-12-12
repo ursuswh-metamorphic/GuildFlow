@@ -40,6 +40,7 @@ class Settings(BaseSettings):
     mail_from: str = "noreply@guildflow.invalid"
     body_limit_bytes: int = 262144
     evidence_encryption_key: SecretStr | None = None
+    functional_verification_public_keys: dict[str, str] = Field(default_factory=dict)
     github_app_id: int | None = None
     github_app_slug: str | None = None
     github_app_private_key: SecretStr | None = None

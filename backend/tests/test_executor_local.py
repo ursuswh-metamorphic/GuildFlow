@@ -24,10 +24,18 @@ def test_actual_bounded_local_claim_conservation_and_recovery(tmp_path):
         destination = Path(configured).resolve()
         if destination.is_relative_to(Path(tempfile.gettempdir()).resolve()):
             pytest.fail("Manual financial acceptance journal must be outside temporary storage")
+    key_file = os.environ.get("GUILDFLOW_EXECUTOR_SYNTHETIC_KEY_FILE")
+
+    def open_journal(path):
+        if key_file:
+            return Journal.operator(path, key_file, create=not Path(path).exists())
+        return Journal(path)
+
     executor, mandate, _, setup_receipts = prepare(
         os.environ["GUILDFLOW_EXECUTOR_RPC_URL"],
         Path(os.environ.get("GUILDFLOW_EXECUTOR_ACCEPTANCE_DIR", str(tmp_path)))
         / "acceptance.sqlite",
+        journal_factory=open_journal,
     )
     real = executor.rpc
     before = executor.snapshot(mandate)
@@ -51,7 +59,7 @@ def test_actual_bounded_local_claim_conservation_and_recovery(tmp_path):
         real("anvil_mine", ["0x2"])
     finally:
         real("anvil_setAutomine", [True])
-    restarted = Executor(Journal(executor.journal.path), real)
+    restarted = Executor(open_journal(executor.journal.path), real)
     confirmed = restarted.reconcile(mandate.mandateId)
     assert confirmed["state"] == "CONFIRMED", confirmed
     assert confirmed["actualFee"] <= mandate.cumulativeFeeBudget
@@ -98,8 +106,34 @@ def test_actual_bounded_local_claim_conservation_and_recovery(tmp_path):
     with executor.journal.connection() as db:
         rows = [dict(r) for r in db.execute("SELECT sequence,state FROM events ORDER BY sequence")]
         assert db.execute("SELECT count(*) FROM executions").fetchone()[0] == 1
+    custody = None
+    if key_file:
+        from app.settlement.journal_backup import backup, protection_key, restore
+
+        directory = Path(key_file).parent
+        encryption = protection_key(directory / "backup.key")
+        backup(executor.journal, directory / "confirmed.gfb", encryption)
+        restore(
+            directory / "confirmed.gfb",
+            directory / "restored.sqlite",
+            encryption,
+            protection_key(key_file),
+            "operator",
+        )
+        readback = Executor(Journal.operator(directory / "restored.sqlite", key_file), real)
+        assert readback.execute(mandate.mandateId)["state"] == "CONFIRMED"
+        assert send_count == 1
+        custody = {
+            "authenticated": True,
+            "persistent": True,
+            "restoredReadbackOnly": True,
+            "restoredCanonicalReceipt": "CONFIRMED",
+        }
     report = {
-        "kind": "ACTUAL_ISOLATED_LOCAL_EXECUTOR_ACCEPTANCE",
+        "kind": "ACTUAL_NEW_SYNTHETIC_EXECUTOR_REGRESSION"
+        if key_file
+        else "ACTUAL_ISOLATED_LOCAL_EXECUTOR_ACCEPTANCE",
+        "custody": custody,
         "chainId": 31337,
         "mandateId": str(mandate.mandateId),
         "projectId": mandate.projectId,

@@ -2,10 +2,13 @@
 
 import json
 import re
+import time
 from datetime import datetime
 from typing import Literal
 from uuid import UUID
 
+from cryptography.exceptions import InvalidSignature
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 from pydantic import Field, field_validator, model_validator
 from sqlalchemy import select
 
@@ -21,7 +24,7 @@ MAX_SOURCE_BYTES = 256 * 1024
 MAX_SELECTED_CHARS = 8000
 SENSITIVE = re.compile(
     r"-----BEGIN .*PRIVATE KEY-----|\b(?:gh[pousr]_|github_pat_|gsk_|sk-live-)[A-Za-z0-9_]+"
-    r"|\b(?:api[_ -]?key|password|secret|access[_ -]?token)\s*[=:]\s*[^\s,;]+"
+    r"|\b(?:api[_ -]?key|password|secret|access[_ -]?token)[\"']?\s*[=:]\s*[\"']?[^\s,;\"'}]+"
     r"|\b(?:private[_ -]?key|seed[_ -]?phrase|mnemonic)\b",
     re.IGNORECASE,
 )
@@ -97,9 +100,46 @@ class WitnessView(Input):
     createdAt: str
     reportHash: str
     report: dict
-    trust: Literal["USER_REPORTED_NOT_ATTESTED"] = "USER_REPORTED_NOT_ATTESTED"
+    trust: Literal["USER_REPORTED_NOT_ATTESTED", "AUTHENTICATED_EXECUTION_RECORD"] = (
+        "USER_REPORTED_NOT_ATTESTED"
+    )
     humanAcceptance: Literal[False] = False
     financialAuthority: Literal[False] = False
+
+
+class WitnessAttestation(WitnessCreate):
+    projectId: ApiUUID
+    issuerId: str = Field(pattern=r"^[a-z0-9-]{1,64}$")
+    runId: str = Field(pattern=r"^[a-zA-Z0-9._-]{1,128}$")
+    criterionHash: str = Field(pattern=r"^[a-f0-9]{64}$")
+    expiresAt: int = Field(gt=0)
+    attestationSignature: str = Field(pattern=r"^[a-f0-9]{128}$")
+
+
+def verify_attestation(payload, criterion_text, settings, *, historical=False):
+    import hashlib
+
+    public = settings.functional_verification_public_keys.get(payload.issuerId)
+    if not public:
+        raise APIError(403, "UNTRUSTED_WITNESS_ISSUER", "This execution issuer is not configured.")
+    now = int(time.time())
+    if (
+        (not historical and not now < payload.expiresAt <= now + 3600)
+        or payload.finishedAt.timestamp() > now + 60
+        or payload.criterionHash != hashlib.sha256(criterion_text.encode()).hexdigest()
+    ):
+        raise conflict("Execution attestation is expired or maps a different criterion.")
+    report = payload.model_dump(mode="json", exclude={"attestationSignature"})
+    try:
+        Ed25519PublicKey.from_public_bytes(bytes.fromhex(public)).verify(
+            bytes.fromhex(payload.attestationSignature),
+            b"GuildFlow/FunctionalWitness/v1\n" + digest(report).encode(),
+        )
+    except (ValueError, InvalidSignature):
+        raise APIError(
+            422, "INVALID_WITNESS_ATTESTATION", "Execution attestation signature is invalid."
+        ) from None
+    return report
 
 
 def ensure_safe(text):
@@ -150,10 +190,13 @@ def witness_view(row):
         createdAt=row.created_at.isoformat(),
         reportHash=row.report_hash,
         report=row.report,
+        trust="AUTHENTICATED_EXECUTION_RECORD"
+        if row.report.get("attestationVerified") is True
+        else "USER_REPORTED_NOT_ATTESTED",
     )
 
 
-def selected_witnesses(db, project_id, selection, version):
+def selected_witnesses(db, project_id, selection, version, criterion_text, settings):
     sources = []
     for witness_id in sorted(selection.witnessIds, key=str):
         row = db.get(FunctionalWitness, witness_id)
@@ -177,19 +220,31 @@ def selected_witnesses(db, project_id, selection, version):
             or record.source_revision != report["sourceRevision"]
         ):
             raise conflict("Witness revision does not match immutable evidence.")
+        if report.get("attestationVerified") is True:
+            parsed = WitnessAttestation.model_validate_json(
+                json.dumps(
+                    {k: v for k, v in report.items() if k not in {"kind", "attestationVerified"}}
+                )
+            )
+            try:
+                verify_attestation(parsed, criterion_text, settings, historical=True)
+            except APIError:
+                raise conflict("Witness issuer trust or exact criterion changed.") from None
         sources.append(
             {
                 "id": "witness:" + str(row.id),
                 "evidenceId": report["evidenceId"],
                 "kind": "FUNCTIONAL_WITNESS",
-                "trust": "USER_REPORTED_NOT_ATTESTED",
-                "text": json.dumps(report, sort_keys=True),
+                "trust": witness_view(row).trust,
+                "text": json.dumps(
+                    {k: v for k, v in report.items() if k != "attestationSignature"}, sort_keys=True
+                ),
             }
         )
     return sources
 
 
-def create_witness(db, project, identity, payload, matrix):
+def create_witness(db, project, identity, payload, matrix, settings=None):
     if project.status == "ARCHIVED":
         raise conflict("Archived projects cannot record new witnesses.")
     criterion = next((r for r in matrix.rows if r.obligationId == payload.obligationId), None)
@@ -220,6 +275,24 @@ def create_witness(db, project, identity, payload, matrix):
     ):
         raise conflict("Witness quota reached.")
     report = {**payload.model_dump(mode="json"), "kind": "TEST_REPORT"}
+    if isinstance(payload, WitnessAttestation):
+        if payload.projectId != project.id:
+            raise conflict("Execution attestation belongs to another project.")
+        if settings is None:
+            raise conflict("An execution trust configuration is required.")
+        verify_attestation(payload, criterion.acceptanceCriterion, settings)
+        report["attestationVerified"] = True
+        # One issuer/run identity cannot be rebound to another revision/project.
+        previous = db.scalar(
+            select(FunctionalWitness)
+            .where(
+                FunctionalWitness.report["issuerId"].astext == payload.issuerId,
+                FunctionalWitness.report["runId"].astext == payload.runId,
+            )
+            .limit(1)
+        )
+        if previous and previous.report != report:
+            raise conflict("Execution issuer/run ID already belongs to another immutable report.")
     fingerprint = digest(report)
     existing = db.scalar(
         select(FunctionalWitness).where(

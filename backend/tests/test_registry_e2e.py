@@ -75,7 +75,7 @@ def test_auth_to_unanimous_registry_activation_and_v2(api):
     settings.evidence_code_hash = deployment["evidenceCodeHash"]
     settings.token_address = deployment["token"]
     settings.smtp_host = "127.0.0.1"
-    settings.smtp_port = 11025
+    settings.smtp_port = int(os.getenv("GUILDFLOW_TEST_SMTP_PORT", "11025"))
     settings.smtp_starttls = False
     api.state.registry = RegistryRPC(settings)
     api.state.mailer = SMTPInbox(settings)

@@ -1,7 +1,17 @@
 from datetime import datetime
 from uuid import UUID, uuid4
 
-from sqlalchemy import DateTime, ForeignKey, Integer, String, Text, UniqueConstraint, func, text
+from sqlalchemy import (
+    DateTime,
+    ForeignKey,
+    Index,
+    Integer,
+    String,
+    Text,
+    UniqueConstraint,
+    func,
+    text,
+)
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -79,7 +89,7 @@ class ProposalReview(Base):
 
 
 class AlignmentJob(Base):
-    """Consent-bound metadata review; never contains decrypted snapshot bytes."""
+    """Consent-bound review; selection is IDs/spans, results may retain consented quotes."""
 
     __tablename__ = "ai_alignment_jobs"
     __table_args__ = (UniqueConstraint("project_id", "created_by", "request_hash"),)
@@ -104,7 +114,16 @@ class AlignmentJob(Base):
 
 class FunctionalWitness(Base):
     __tablename__ = "functional_witnesses"
-    __table_args__ = (UniqueConstraint("project_id", "created_by", "report_hash"),)
+    __table_args__ = (
+        UniqueConstraint("project_id", "created_by", "report_hash"),
+        Index(
+            "uq_witness_issuer_run",
+            text("(report->>'issuerId')"),
+            text("(report->>'runId')"),
+            unique=True,
+            postgresql_where=text("report->>'attestationVerified'='true'"),
+        ),
+    )
     id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid4)
     project_id: Mapped[UUID] = mapped_column(ForeignKey("projects.id"), index=True)
     created_by: Mapped[UUID] = mapped_column(ForeignKey("users.id"))

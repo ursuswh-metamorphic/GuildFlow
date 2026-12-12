@@ -29,6 +29,7 @@ AlignmentLabel = Literal[
 
 
 class AlignmentFinding(Input):
+    projectId: str | None = Field(default=None, max_length=64)
     obligationId: str = Field(min_length=1, max_length=180)
     agreementVersion: str = Field(pattern=r"^(0|[1-9][0-9]{0,77})$")
     acceptanceCriterion: str = Field(min_length=1, max_length=32000)
@@ -151,6 +152,8 @@ def validate_alignment(output: AlignmentOutput, context: dict):
     sources = {source["id"]: source for source in context["sources"]}
     seen = set()
     for finding in output.findings:
+        if finding.projectId is not None and finding.projectId != context.get("projectId"):
+            raise PolicyViolation("FOREIGN_ALIGNMENT_PROJECT")
         AgentPolicyBoundary.advisory_text(
             [finding.recommendedHumanReview, *finding.uncertainty, *finding.missingEvidence]
         )

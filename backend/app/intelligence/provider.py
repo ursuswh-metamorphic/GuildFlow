@@ -324,6 +324,9 @@ class StructuredProvider:
             schema["properties"]["sourceIds"]["items"]["enum"] = [
                 source["id"] for source in data["context"]["sources"]
             ]
+        if task == "align":
+            # Project identity is annotated by the authenticated worker, not inferred.
+            schema["$defs"]["AlignmentFinding"]["properties"]["projectId"] = {"type": "null"}
         use_references = task in {"extract", "align"} and "Citation" in schema.get("$defs", {})
         if use_references:
             schema["$defs"]["Citation"] = {

@@ -976,6 +976,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/projects/{project_id}/intelligence/witness-attestations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Attest Witness */
+        post: operations["attest_witness_api_v1_projects__project_id__intelligence_witness_attestations_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/projects/{project_id}/intelligence/witness-reviews": {
         parameters: {
             query?: never;
@@ -1481,6 +1498,8 @@ export interface components {
             missingEvidence: string[];
             /** Obligationid */
             obligationId: string;
+            /** Projectid */
+            projectId?: string | null;
             /** Recommendedhumanreview */
             recommendedHumanReview: string;
             /** Uncertainty */
@@ -1663,6 +1682,11 @@ export interface components {
              * @default false
              */
             privateBytesShared: boolean;
+            /**
+             * Projectid
+             * Format: uuid
+             */
+            projectId: string;
             /** Promptversion */
             promptVersion: string;
             /** Providerendpoint */
@@ -1730,6 +1754,11 @@ export interface components {
             model: string;
             /** Obligationid */
             obligationId: string;
+            /**
+             * Projectid
+             * Format: uuid
+             */
+            projectId: string;
             /** Promptversion */
             promptVersion: string;
             result: components["schemas"]["AlignmentOutput"] | null;
@@ -3444,6 +3473,59 @@ export interface components {
             /** Sourceids */
             sourceIds: string[];
         };
+        /** WitnessAttestation */
+        WitnessAttestation: {
+            /** Agreementversion */
+            agreementVersion: string;
+            /** Artifacthash */
+            artifactHash: string;
+            /** Attestationsignature */
+            attestationSignature: string;
+            /** Contenthash */
+            contentHash: string;
+            /** Criterionhash */
+            criterionHash: string;
+            /** Environmentid */
+            environmentId: string;
+            /** Evidenceid */
+            evidenceId: string;
+            /** Exitcode */
+            exitCode: number;
+            /** Expiresat */
+            expiresAt: number;
+            /**
+             * Finishedat
+             * Format: date-time
+             */
+            finishedAt: string;
+            /** Issuerid */
+            issuerId: string;
+            /** Obligationid */
+            obligationId: string;
+            /**
+             * Projectid
+             * Format: uuid
+             */
+            projectId: string;
+            /**
+             * Result
+             * @enum {string}
+             */
+            result: "PASS" | "FAIL" | "INCOMPLETE";
+            /** Runid */
+            runId: string;
+            /** Sourcerevision */
+            sourceRevision: string;
+            /**
+             * Startedat
+             * Format: date-time
+             */
+            startedAt: string;
+            /** Summary */
+            summary: string;
+            /** Testids */
+            testIds: string[];
+        };
         /** WitnessCreate */
         WitnessCreate: {
             /** Agreementversion */
@@ -3537,9 +3619,9 @@ export interface components {
             /**
              * Trust
              * @default USER_REPORTED_NOT_ATTESTED
-             * @constant
+             * @enum {string}
              */
-            trust: "USER_REPORTED_NOT_ATTESTED";
+            trust: "USER_REPORTED_NOT_ATTESTED" | "AUTHENTICATED_EXECUTION_RECORD";
         };
     };
     responses: never;
@@ -9792,6 +9874,113 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["IssueView"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Request Entity Too Large */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    attest_witness_api_v1_projects__project_id__intelligence_witness_attestations_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WitnessAttestation"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WitnessView"];
                 };
             };
             /** @description Bad Request */

@@ -283,6 +283,7 @@ class Journal:
                 if prior["digest"] != fingerprint:
                     raise Denied("MANDATE_SUBSTITUTION")
                 return
+            self.permit_original(db)
             try:
                 db.execute(
                     "INSERT INTO mandates VALUES(?,?,?,?,?,?)",

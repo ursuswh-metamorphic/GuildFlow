@@ -1,0 +1,33 @@
+{
+  "kind": "ACTUAL_ISOLATED_SYNTHETIC_FUNCTIONAL_EXECUTION",
+  "image": "python:3.12.12-slim-bookworm@sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c",
+  "sourceArtifactSha256": "145e3b4935fc6c22d6eb263a992a0e9f139bddc437d2e429eb93da59e1d05b50",
+  "sourceContentHash": "0xa2634493e685ac1b5483f2c333c4c58a3718fc49f2ae2b82baa1c0df98d29455",
+  "sourceRevision": "synthetic-csv-v1:145e3b4935fc6c22d6eb263a992a0e9f139bddc437d2e429eb93da59e1d05b50",
+  "criterion": "CSV export has a header, sorted columns and quoted-value round trips",
+  "executionEnvironmentId": "oci:sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c",
+  "startedAtUnix": 1797072625.125934,
+  "finishedAtUnix": 1797072630.1917791,
+  "exitCode": 0,
+  "tests": [
+    {
+      "id": "header-and-sorted-columns",
+      "result": "PASS"
+    },
+    {
+      "id": "quoted-values-round-trip",
+      "result": "PASS"
+    }
+  ],
+  "result": "PASS",
+  "network": "none",
+  "hostMounts": 0,
+  "credentialsProvided": 0,
+  "memoryMiB": 64,
+  "cpus": 0.5,
+  "pids": 32,
+  "timeoutSeconds": 15,
+  "humanAcceptance": false,
+  "financialAuthority": false,
+  "limitation": "Fixed synthetic fixture, not arbitrary contributor code or real-project acceptance"
+}

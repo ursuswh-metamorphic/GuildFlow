@@ -196,7 +196,13 @@ def test_consent_freshness_cancel_and_session_revocation_before_disclosure(api):
 def test_sensitive_span_filter_and_unicode_bounds_are_deterministic():
     from app.intelligence.contribution import SelectedSpan, ensure_safe
 
-    for secret in ["password=synthetic", "gsk_syntheticcredential", "PRIVATE KEY", "seed phrase"]:
+    for secret in [
+        "password=synthetic",
+        "gsk_syntheticcredential",
+        "PRIVATE KEY",
+        "seed phrase",
+        '{"password":"synthetic"}',
+    ]:
         with pytest.raises(ValueError):
             ensure_safe(secret)
     with pytest.raises(ValueError):

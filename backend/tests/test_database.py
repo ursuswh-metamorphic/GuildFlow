@@ -11,8 +11,8 @@ from app.core.readiness import database_checks
 @pytest.mark.skipif(
     not os.getenv("GUILDFLOW_TEST_DATABASE_URL"), reason="PostgreSQL not configured"
 )
-def test_worker_freshness_with_real_postgres():
-    settings = Settings(database_url=os.environ["GUILDFLOW_TEST_DATABASE_URL"])
+def test_worker_freshness_with_real_postgres(database_url):
+    settings = Settings(database_url=database_url)
     engine = create_engine(settings.database_url)
     try:
         for delta, expected in [(0, True), (-120, False), (120, False)]:
