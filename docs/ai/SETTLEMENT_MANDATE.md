@@ -37,3 +37,7 @@ Reject foreign principal/project/chain/contract, stale version/hash, arbitrary s
 This is an internal design review, not an independent audit. Owner approval was received before implementation. Separate explicit signing/broadcast approval is required for Aevum; no real-money/mainnet path is proposed.
 
 The implementation is a separate operator CLI/library, not an enabled AI or HTTP executor. Principal-signed local grants use the domain `GuildFlow Local Mandate v1`, strict bounded integer JCS authorization fields, exact genesis/contract/terms bindings and a distinct revocation signature. Agreement/evidence encodings/hashes are unchanged. SQLite WAL/FULL journals remain separate from PostgreSQL; immutable grants, single-use reservations, signed revocations and all observations are append-only. Preserve the journal after restart/uncertain send. Missing/ambiguous state never authorizes another send. The grant pins maxGas (300,000 in the corrected fixture), price and reserved fees; simulation receives bounded gas too.
+# Durable custody update — 12 December 2026
+
+Operator execution now requires an authenticated version-1 journal in a private persistent directory outside TEMP and Git. Missing/empty/legacy files fail closed. Linked state MACs, schema checks and encrypted atomic backups preserve observations; every restored journal is readback-only and cannot reserve/send an original claim. [Procedure and trust limits](../operations/EXECUTOR_JOURNAL_CUSTODY.md). This engineering does not renew the retired owner grant or authorize public execution.
+

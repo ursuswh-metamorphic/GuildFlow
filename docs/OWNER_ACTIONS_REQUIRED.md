@@ -1,0 +1,13 @@
+# Owner-dependent actions — prepared review register
+
+The engineering agent continues all independent implementation, synthetic tests and local recovery work. The actions below are not requests to perform those engineering tasks. None is approved by this register; exact plans/results are added before requesting a decision. Previous one-call metadata and owner-side one-claim approvals are consumed.
+
+| Action | Reason / affected scope | Required permission and maximum exposure | Prepared verification / expected result | If declined |
+|---|---|---|---|---|
+| Selected private-source inference | New snapshot/diff/report text for a named criterion/project | Exact bounded excerpts/hash/provider/model/request cap; paid budgetUS$0; no credentials | Local synthetic workflow first; exact disclosure fingerprint and post-call version/ACL checks | Feature remains locally verified; no private bytes leave |
+| Actual Option1 participant decisions | OPEN proposal86f6ac18, new unfunded milestone only | Each participant's explicit preference/vote; financial signatures/funding require separate concrete approval | Existing authenticated APIs; record actual decisions, preserve fundedv1 | Proposal remains OPEN/unfunded, no fabricated consensus |
+| Fresh owner-side executor acceptance | A new mandate after durable-journal engineering | Exact identity/chain/action/recipients/amount/fee/expiry and one original; no access to six keys inferred | New persistent private journal, simulation and canonical receipt verification | Synthetic fixtures/dry-run integration remain usable; retired grant never reused |
+| Public Aevum executor or wallet replacement | Owner browser signing/public test assets | Separate exact bounded plan, signer and gas/test-token exposure; no mainnet | Review canonical eligibility/fees; owner signing; verify actual receipts/conservation | No public broadcast, no failed acceptance relabelled PASS |
+| GitHub reconnect/new collection | Intentionally revoked project repository grant | Normal OAuth/exact repository approval, minimum read-only access | Installation/identity/provenance/dedup checks | Historical snapshots remain reviewable; no new fetch |
+| External encrypted backup transfer | Retained private database/evidence/journal artifacts | Named destination, credentials/custodian/retention; exact encrypted artifact manifest | Local isolated restore first, then approved transfer/readback drill | Encrypted local backups/procedures only |
+| Hosted beta/publication/license | Public origin/SMTP/OAuth and repository/artifact rights | Exact hostname/budget/data/privacy/license and revision approval | Local reproducible package, configuration/readiness/recovery evidence first | Private local alpha/beta preparation continues |

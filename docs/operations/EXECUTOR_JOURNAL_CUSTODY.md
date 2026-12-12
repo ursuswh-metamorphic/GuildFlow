@@ -1,0 +1,17 @@
+# Local executor journal custody
+
+Version 1 separates `fixture` journals from authenticated `operator` journals. The operator CLI requires a persistent private directory outside the repository and TEMP. On Windows it requires NTFS, protected directory inheritance and FullControl for only the current numeric SID and SYSTEM. POSIX requires the current owner and no group/other access. Existing historical or empty files are never initialized or migrated implicitly.
+
+From `backend`, with the locked Python environment, use `python -m scripts.journal_admin initialize --directory <new-private-directory>` only for a **new synthetic store or separately authorized new grant**. Initialization creates independent random integrity and backup encryption keys; neither is a blockchain key. No command imports wallets, contacts RPC or signs/broadcasts. Never initialize the retired owner acceptance directory.
+
+Other commands use the same `--directory`: `inspect`, `backup --archive <new-file.gfb>`, `verify --archive <file.gfb>`, and `restore --archive <file.gfb> --new-restored-journal <new-file.sqlite>`. Targets must be new; keep them in verified private directories. The original operator executor additionally requires `--protection-key-file` and explicit `--initialize-new-journal` only for new registration. These flags do not confer financial authorization.
+
+SQLite FULL synchronization and immediate reservations retain the original nonce boundary. Critical rows and observations are append-only; every mutation appends a linked SHA-256 state seal with HMAC using the separate integrity key. Schema/application IDs, latest state and all linked MACs are checked on entry/exit. Fixture journals without a key have checksums only. Seals detect tampering relative to the retained key, **not compromise of the host user and key together**, or rollback of an entire original store without an external trusted checkpoint.
+
+Backups use SQLite's consistent WAL-inclusive backup into RAM, then AES-256-GCM with authenticated version/header/identity/state/counts/size/digest. No plaintext temporary backup is written. [SQLite's documented rollback-format normalization](https://www.sqlite.org/c3ref/deserialize.html) permits safe in-memory verification of the WAL snapshot. Exclusive atomic publication refuses overwrite; partial temporary output cannot become a valid archive.
+
+Every restore appends a recovery seal and is permanently **READBACK_ONLY**. A restored pre-broadcast snapshot cannot authorize an original send. A restored recorded nonce may be reconciled, never resent/replaced automatically. Missing, unversioned, corrupted or unauthenticated history fails closed; do not reconstruct missing authorization from receipts. The retired original claim remains retired.
+
+Keep both protection keys under separate restricted custody; a backup without the keys is intentionally unrecoverable. This implementation provides local backup, not off-host disaster recovery. External transfer and key-custody policy remain owner decisions.
+
+Actual new synthetic drill: [machine-readable evidence](../testing/journal-custody-synthetic.json). Five separate processes initialized, reopened, encrypted, verified and restored a new private NTFS journal outside TEMP. Zero RPC requests/transactions, no owner journal or keystore access. This empty-store operational drill is separate from mandate/replay/concurrency unit fixtures and from the consumed owner-side on-chain acceptance.

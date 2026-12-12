@@ -228,3 +228,9 @@ Review the committed settlement contracts and local evidence. Complete owner-aut
 ## Publication
 
 Implementation, generated artifacts, specifications and results were committed as `5bf78ae2c423fb09314dd717cad797adb6616dd1` and pushed successfully to `origin/foundation/phase-0`. Local HEAD and `git ls-remote origin refs/heads/foundation/phase-0` both matched that SHA; the working tree was clean. This publication note is a subsequent documentation-only commit, also pushed and checked. GitHub CLI is unavailable, so remote Actions outcome remains unverified. No merge, history rewrite, public-chain deployment or application publication occurred.
+# Remaining engineering implementation — 12 December 2026
+
+Baseline verified clean at `680f166565be66bdcc9ca0b2a33b2a79af5f535f`, active review branch `foundation/phase-0`. [Remaining-work matrix](REMAINING_ENGINEERING_COMPLETION.md), [owner decisions register](OWNER_ACTIONS_REQUIRED.md).
+
+First slice adds authenticated durable executor journals, restricted persistent operator custody, encrypted atomic backups and readback-only restores. Existing financial/executor policy remains unchanged; consumed owner claim is not renewed. Final targeted run: 60 passing tests, one existing warning, 15.90s; separate five-process private NTFS custody drill passed with zero RPC/transactions. [Results, including corrected failures](testing/AGENTIC_SETTLEMENT_RESULTS.md). Rich private-source workflow and other requested workstreams remain in progress; no full engineering-completion claim.
+

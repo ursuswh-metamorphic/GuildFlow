@@ -19,6 +19,8 @@ def main():
     parser.add_argument("--rpc", required=True)
     parser.add_argument("--mandate-id", type=UUID)
     parser.add_argument("--signed-document", type=Path)
+    parser.add_argument("--protection-key-file", type=Path, required=True)
+    parser.add_argument("--initialize-new-journal", action="store_true")
     parser.add_argument("--owner-authorized-isolated-local", action="store_true")
     args = parser.parse_args()
     if not args.owner_authorized_isolated_local:
@@ -29,7 +31,11 @@ def main():
     ):
         parser.error("Use the existing durable isolated-local journal")
     rpc = LocalRPC(args.rpc)
-    journal = Journal(args.journal)
+    journal = Journal.operator(
+        args.journal,
+        args.protection_key_file,
+        create=args.action == "register" and args.initialize_new_journal,
+    )
     executor = Executor(journal, rpc)
     try:
         if args.action == "register":

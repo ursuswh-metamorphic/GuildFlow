@@ -5,6 +5,7 @@ revoke permissionless contract calls or protect against a compromised local node
 """
 
 import json
+import os
 import sqlite3
 import time
 from contextlib import contextmanager
@@ -24,6 +25,7 @@ from pydantic import ConfigDict, Field, model_validator
 from app.agreements.chain import selector
 from app.api.schemas import Input
 from app.protocol.schemas import Address, Bytes32
+from app.settlement import journal_integrity as integrity
 from app.settlement.chain import MILESTONE_TYPE, TRANCHE_TYPE
 
 FEE_CAP = 5_000_000_000_000_000
@@ -132,10 +134,53 @@ class LocalRPC:
 class Journal:
     """One local durable authorization store, separate from owner PostgreSQL."""
 
-    def __init__(self, path):
-        self.path = str(Path(path))
-        with self.connection() as db:
-            db.executescript("""
+    def __init__(self, path, *, integrity_key=None, environment="fixture", create=True):
+        if environment not in {"fixture", "operator"}:
+            raise Denied("JOURNAL_ENVIRONMENT_MISMATCH")
+        if (integrity_key is not None and len(integrity_key) != 32) or (
+            environment == "operator" and integrity_key is None
+        ):
+            raise Denied("JOURNAL_PROTECTION_KEY_REQUIRED")
+        target = Path(path)
+        if target.is_symlink() or not target.parent.is_dir():
+            raise Denied("JOURNAL_PATH_UNSAFE")
+        self.path, self.integrity_key, self.environment = (
+            str(target.resolve()),
+            integrity_key,
+            environment,
+        )
+        if not target.exists():
+            if not create:
+                raise Denied("JOURNAL_MISSING_NO_RECONSTRUCTION")
+            # Exclusive create: a missing/empty historical file is never initialized.
+            descriptor = os.open(self.path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
+            os.close(descriptor)
+            db = self._connect()
+            try:
+                self._initialize(db)
+            finally:
+                db.close()
+        with self.connection():
+            pass
+
+    @classmethod
+    def operator(cls, path, key_file, *, create=False):
+        from app.core.private_files import PrivateFileError, private_directory, private_file
+        from app.settlement.journal_backup import protection_key
+
+        try:
+            private_directory(Path(path).parent, operator=True)
+            key = protection_key(key_file)
+            if Path(path).exists():
+                private_file(path)
+            result = cls(path, integrity_key=key, environment="operator", create=create)
+            private_file(path)
+            return result
+        except (PrivateFileError, integrity.JournalFault) as exc:
+            raise Denied(str(exc)) from None
+
+    def _initialize(self, db):
+        db.executescript("""
                 PRAGMA journal_mode=WAL;
                 CREATE TABLE IF NOT EXISTS mandates (
                     id TEXT PRIMARY KEY, digest TEXT NOT NULL, document TEXT NOT NULL,
@@ -153,26 +198,50 @@ class Journal:
                     sequence INTEGER PRIMARY KEY AUTOINCREMENT, mandate_id TEXT NOT NULL,
                     state TEXT NOT NULL, at INTEGER NOT NULL, data TEXT NOT NULL);
             """)
-            for table in ["mandates", "revocations", "executions", "events"]:
-                for verb in ["UPDATE", "DELETE"]:
-                    db.execute(
-                        f"CREATE TRIGGER IF NOT EXISTS immutable_{table}_{verb} "
-                        f"BEFORE {verb} ON {table} BEGIN "
-                        "SELECT RAISE(ABORT,'append-only executor history'); END"
-                    )
+        integrity.initialize(db, self.environment)
+        for table in [*integrity.TABLES, "integrity_seals"]:
+            for verb in ["UPDATE", "DELETE"]:
+                db.execute(
+                    f"CREATE TRIGGER IF NOT EXISTS immutable_{table}_{verb} "
+                    f"BEFORE {verb} ON {table} BEGIN "
+                    "SELECT RAISE(ABORT,'append-only executor history'); END"
+                )
+        integrity.seal(db, self.integrity_key)
 
-    @contextmanager
-    def connection(self):
+    def _connect(self):
         db = sqlite3.connect(self.path, timeout=20, isolation_level=None)
         db.row_factory = sqlite3.Row
         db.execute("PRAGMA synchronous=FULL")
+        return db
+
+    @contextmanager
+    def connection(self):
+        # Refuse deletion/empty recreation even after an instance has been opened.
+        if not Path(self.path).is_file() or Path(self.path).stat().st_size == 0:
+            raise Denied("JOURNAL_MISSING_NO_RECONSTRUCTION")
+        if any(
+            Path(p).exists() and Path(p).stat().st_size > 32 * 1024 * 1024
+            for p in [self.path, self.path + "-wal"]
+        ):
+            raise Denied("JOURNAL_RESOURCE_LIMIT")
+        db = self._connect()
         try:
+            integrity.verify(db, self.integrity_key, self.environment)
             yield db
+            integrity.verify(db, self.integrity_key, self.environment)
+        except integrity.JournalFault as exc:
+            raise Denied(str(exc)) from None
+        except sqlite3.DatabaseError as exc:
+            if isinstance(exc, sqlite3.IntegrityError):
+                raise
+            raise Denied("JOURNAL_CORRUPT") from None
         finally:
             db.close()
 
-    @staticmethod
-    def event(db, mandate_id, state, data=None):
+    def event(self, db, mandate_id, state, data=None):
+        owns_transaction = not db.in_transaction
+        if owns_transaction:
+            db.execute("BEGIN IMMEDIATE")
         db.execute(
             "INSERT INTO events(mandate_id,state,at,data) VALUES(?,?,?,?)",
             (
@@ -182,6 +251,17 @@ class Journal:
                 json.dumps(data or {}, sort_keys=True),
             ),
         )
+        integrity.seal(db, self.integrity_key)
+        if owns_transaction:
+            db.execute("COMMIT")
+
+    def inspect(self):
+        with self.connection() as db:
+            return integrity.verify(db, self.integrity_key, self.environment)
+
+    def permit_original(self, db):
+        if db.execute("SELECT 1 FROM recoveries LIMIT 1").fetchone():
+            raise Denied("RESTORED_JOURNAL_READBACK_ONLY")
 
     def register(self, mandate, signature):
         try:
@@ -395,6 +475,8 @@ class Executor:
             previous = db.execute(
                 "SELECT id FROM executions WHERE mandate_id=?", (str(mandate_id),)
             ).fetchone()
+            if not previous:
+                self.journal.permit_original(db)
         if previous:
             return self.reconcile(mandate_id)  # never signs/sends again
         before = self.snapshot(mandate)
@@ -439,6 +521,7 @@ class Executor:
         tx["gas"] = hex(gas)
         with self.journal.connection() as db:
             db.execute("BEGIN IMMEDIATE")
+            self.journal.permit_original(db)
             if db.execute("SELECT 1 FROM revocations WHERE id=?", (str(mandate_id),)).fetchone():
                 raise Denied("MANDATE_REVOKED")
             if db.execute(

@@ -1,0 +1,21 @@
+{
+  "purpose": "NEW_SYNTHETIC_OFFLINE_CUSTODY_ONLY",
+  "privateDirectory": "C:\\Users\\USER\\AppData\\Local\\GuildFlow\\journal-synthetic-3a969fb0857d",
+  "processes": 5,
+  "schemaVersion": 1,
+  "authenticated": true,
+  "restartIntegrity": true,
+  "encryptedBackupVerified": true,
+  "restoreReadbackOnly": true,
+  "rpcRequests": 0,
+  "transactions": 0,
+  "ownerHistoryTouched": false,
+  "counts": {
+    "journal_identity": 1,
+    "mandates": 0,
+    "revocations": 0,
+    "executions": 0,
+    "events": 0,
+    "recoveries": 1
+  }
+}
