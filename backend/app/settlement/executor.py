@@ -319,6 +319,18 @@ class Executor:
             tag,
         )[0]
         if (
+            mandate.executor == m[9]
+            or self.call(
+                mandate.registry,
+                "isContributor(bytes32,address)",
+                ["bytes32", "address"],
+                [project, mandate.executor],
+                ["bool"],
+                tag,
+            )[0]
+        ):
+            raise Denied("EXECUTOR_MUST_BE_SEPARATE_IDENTITY")
+        if (
             version != mandate.agreementVersion
             or "0x" + commitment[0].hex() != mandate.manifestHash
             or not m[0]

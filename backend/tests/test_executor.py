@@ -20,6 +20,7 @@ from app.settlement.executor import FEE_CAP, Denied, Executor, Journal, LocalRPC
 PRINCIPAL = Account.from_key((1).to_bytes(32))  # deliberately public synthetic fixture only
 EXECUTOR, PAYEE, OTHER = ["0x" + f"{n:040x}" for n in [2, 3, 4]]
 REGISTRY, EVIDENCE, ESCROW, TOKEN = ["0x" + f"{n:040x}" for n in [5, 6, 7, 8]]
+RESOLVER = "0x" + f"{9:040x}"
 HASH, GENESIS = "0x" + "aa" * 32, "0x" + "bb" * 32
 CODE_HASH = "0x" + keccak(bytes.fromhex("6000")).hex()
 
@@ -124,6 +125,9 @@ class Chain:
                 result = 6
             elif key == selector("activeVersion(bytes32)"):
                 result = 1
+            elif key == selector("isContributor(bytes32,address)"):
+                who = decode(["bytes32", "address"], bytes.fromhex(data[10:]))[1]
+                return "0x" + encode(["bool"], [who in {PAYEE, OTHER}]).hex()
             elif key == selector("getVersion(bytes32,uint256)"):
                 return "0x" + encode(["(bytes32,bytes32)"], [(bytes.fromhex(HASH[2:]),) * 2]).hex()
             elif key == selector("getMilestone(bytes32,bytes32)"):
@@ -137,7 +141,7 @@ class Chain:
                     60,
                     3600,
                     m.client,
-                    OTHER,
+                    RESOLVER,
                     [PAYEE, OTHER],
                     2000000,
                     0,
@@ -385,4 +389,16 @@ def test_stale_block_and_malformed_identity_never_send(harness):
     )
     with pytest.raises(Denied, match="STALE_CHAIN_TIME"):
         executor.execute(m.mandateId)
+    assert chain.sent == 0
+
+
+@pytest.mark.parametrize("party", [OTHER, RESOLVER])
+def test_gas_executor_cannot_be_another_contributor_or_resolver(tmp_path, party):
+    original = mandate()
+    modified = original.model_copy(update={"executor": party})
+    journal = Journal(tmp_path / "separate-identity.sqlite")
+    journal.register(modified, signed(modified))
+    chain = Chain(original)
+    with pytest.raises(Denied, match="EXECUTOR_MUST_BE_SEPARATE_IDENTITY"):
+        Executor(journal, chain).execute(modified.mandateId)
     assert chain.sent == 0

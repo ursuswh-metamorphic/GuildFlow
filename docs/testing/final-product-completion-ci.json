@@ -1,16 +1,16 @@
 {
   "kind": "ACTUAL_GITHUB_ACTIONS_METADATA",
-  "checkedAt": "2026-12-12T05:21:19.555Z",
-  "sha": "33c156ffa467820d981f8f992c2ca390ef25f8a2",
-  "id": "48935026253",
-  "url": "https://github.com/ursuswh-metamorphic/GuildFlow/actions/runs/48935026253",
+  "checkedAt": "2026-12-12T05:35:49.449Z",
+  "sha": "0f4d6239031b56448470b4b80ec29b5181310e46",
+  "id": "48936263875",
+  "url": "https://github.com/ursuswh-metamorphic/GuildFlow/actions/runs/48936263875",
   "status": "completed",
-  "conclusion": "failure",
+  "conclusion": "success",
   "jobs": [
     {
       "name": "verify",
       "status": "completed",
-      "conclusion": "failure",
+      "conclusion": "success",
       "steps": [
         {
           "name": "Set up job",
@@ -75,37 +75,37 @@
         {
           "name": "Run uv run --frozen ruff check . && uv run --frozen ruff format --check . && uv run --frozen pytest -q",
           "status": "completed",
-          "conclusion": "failure"
+          "conclusion": "success"
         },
         {
           "name": "Run npm run check:generated && npm run typecheck && npm run build",
           "status": "completed",
-          "conclusion": "skipped"
+          "conclusion": "success"
         },
         {
           "name": "Run npm audit --audit-level=moderate",
           "status": "completed",
-          "conclusion": "skipped"
+          "conclusion": "success"
         },
         {
           "name": "Run npx playwright install --with-deps chromium",
           "status": "completed",
-          "conclusion": "skipped"
+          "conclusion": "success"
         },
         {
           "name": "Run npm run test:design",
           "status": "completed",
-          "conclusion": "skipped"
+          "conclusion": "success"
         },
         {
           "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
           "status": "completed",
-          "conclusion": "skipped"
+          "conclusion": "success"
         },
         {
           "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
           "status": "completed",
-          "conclusion": "skipped"
+          "conclusion": "success"
         },
         {
           "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
