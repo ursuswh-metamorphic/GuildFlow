@@ -593,7 +593,10 @@ def main():
                             "caseId": case["id"],
                             "configuration": config,
                             "status": row["status"],
-                            "reserved": len(reserved),
+                            "reservedRequests": sum(
+                                r.get("kind") == "RESERVED" for r in ledger.values()
+                            ),
+                            "reservedCaseConfigurations": len(reserved),
                         }
                     ),
                     flush=True,
@@ -613,7 +616,16 @@ def main():
             "reservedCaseConfigurations": len(reserved),
         }
         args.ledger.with_suffix(".summary.json").write_text(json.dumps(summary, indent=2) + "\n")
-        print(json.dumps({"finished": True, "reservedRequests": len(reserved)}), flush=True)
+        print(
+            json.dumps(
+                {
+                    "finished": True,
+                    "reservedRequests": summary["reservedRequests"],
+                    "reservedCaseConfigurations": len(reserved),
+                }
+            ),
+            flush=True,
+        )
     finally:
         lock.unlink()
 
