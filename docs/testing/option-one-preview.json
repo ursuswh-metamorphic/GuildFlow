@@ -1,0 +1,31 @@
+{
+  "kind": "ACTUAL_UNSAVED_OPTION_ONE_FORM_PREVIEW",
+  "saved": false,
+  "submitted": false,
+  "modelCalls": 0,
+  "walletRequests": 0,
+  "governanceRequests": [],
+  "screens": [
+    {
+      "width": 1440,
+      "screenshot": "docs/design/product/option-one-unsaved-review-1440.png",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "width": 768,
+      "screenshot": "docs/design/product/option-one-unsaved-review-768.png",
+      "overflow": false,
+      "violations": []
+    },
+    {
+      "width": 390,
+      "screenshot": "docs/design/product/option-one-unsaved-review-390.png",
+      "overflow": false,
+      "violations": []
+    }
+  ],
+  "pageErrors": [],
+  "milestoneRecordsUnchanged": true,
+  "status": "PASSED"
+}

@@ -1,0 +1,142 @@
+{
+  "kind": "ACTUAL_SYNTHETIC_VERSION_ALIGNMENT_FOLLOWUP",
+  "sourceCommit": "9be36a33bf02367d7257a6eb5a412629c0200fab",
+  "promptVersion": "guildflow-intelligence-16",
+  "model": "openai/gpt-oss-120b",
+  "priorRun": "product-comparison.json:C2_version_aware",
+  "maximumRequests": 1,
+  "paidSpendingAuthorizedUSD": 0,
+  "input": {
+    "context": {
+      "baseVersion": "2",
+      "obligations": [
+        {
+          "obligationId": "synthetic:export",
+          "acceptanceCriterion": "Export PDF",
+          "evidenceIds": [
+            "0x1111111111111111111111111111111111111111111111111111111111111111"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "snapshot:synthetic",
+          "evidenceId": "0x1111111111111111111111111111111111111111111111111111111111111111",
+          "kind": "EVIDENCE",
+          "text": "Version 1 synthetic test: CSV export returns 200.",
+          "trust": "SYNTHETIC_TEST_STATEMENT_NOT_EXECUTED",
+          "version": "1",
+          "effective_at": null,
+          "observed_at": "SYNTHETIC"
+        }
+      ],
+      "sourceAuthentication": "SYNTHETIC",
+      "financialAuthority": "NONE"
+    }
+  },
+  "result": {
+    "findings": [
+      {
+        "obligationId": "synthetic:export",
+        "agreementVersion": "2",
+        "acceptanceCriterion": "Export PDF",
+        "judgement": "DOES_NOT_SUPPORT",
+        "evidenceReferences": [
+          "0x1111111111111111111111111111111111111111111111111111111111111111"
+        ],
+        "citations": [
+          {
+            "sourceId": "snapshot:synthetic",
+            "start": 0,
+            "end": 49,
+            "quote": "Version 1 synthetic test: CSV export returns 200."
+          }
+        ],
+        "contradictoryEvidence": [],
+        "missingEvidence": [],
+        "uncertainty": [
+          "The provided evidence describes a CSV export returning a 200 response, which does not address the requirement to export a PDF."
+        ],
+        "recommendedHumanReview": "Verify whether a separate piece of evidence exists that demonstrates PDF export functionality. If not, the obligation remains unmet."
+      }
+    ]
+  },
+  "status": "OUTPUT_VALIDATED",
+  "humanLabelStatus": "AGENT_DRAFTED_NOT_HUMAN_VALIDATED",
+  "financialAuthority": false,
+  "publicBroadcasts": 0,
+  "trace": {
+    "requests": 1,
+    "inputTokens": 1078,
+    "outputTokens": 278,
+    "latencyMs": 1469,
+    "pacingMs": 0,
+    "usageComplete": true,
+    "inputUnitsByStage": {
+      "align": 4543
+    },
+    "sourceIdsByStage": {
+      "align": [
+        "snapshot:synthetic"
+      ]
+    },
+    "requestBytesByStage": {
+      "align": 4481
+    },
+    "estimatedTextTokensByStage": {
+      "align": 1515
+    },
+    "maxCompletionTokensByStage": {
+      "align": 2000
+    },
+    "requestPartsByStage": {
+      "align": {
+        "systemBytes": 1714,
+        "userContextBytes": 625,
+        "schemaBytes": 1797,
+        "serializedRequestBytes": 4481,
+        "estimatedInputTokens": 1515,
+        "outputTokenBudget": 2000
+      }
+    },
+    "tokenEstimateMethod": "ceil(conservative UTF-8 input units / 3); heuristic, not tokenizer/provider measurement",
+    "httpByStage": {
+      "align": {
+        "httpStatus": 200,
+        "tokenLimitPerMinute": 8000,
+        "remainingTokens": 6536,
+        "requestLimitPerDay": 1000,
+        "remainingRequests": 996
+      }
+    }
+  },
+  "stageOutputs": [
+    {
+      "task": "align",
+      "output": {
+        "findings": [
+          {
+            "obligationId": "synthetic:export",
+            "agreementVersion": "2",
+            "acceptanceCriterion": "Export PDF",
+            "judgement": "DOES_NOT_SUPPORT",
+            "evidenceReferences": [
+              "0x1111111111111111111111111111111111111111111111111111111111111111"
+            ],
+            "citations": [
+              {
+                "citationId": "C1S1"
+              }
+            ],
+            "contradictoryEvidence": [],
+            "missingEvidence": [],
+            "uncertainty": [
+              "The provided evidence describes a CSV export returning a 200 response, which does not address the requirement to export a PDF."
+            ],
+            "recommendedHumanReview": "Verify whether a separate piece of evidence exists that demonstrates PDF export functionality. If not, the obligation remains unmet."
+          }
+        ]
+      }
+    }
+  ]
+}

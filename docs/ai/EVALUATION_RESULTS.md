@@ -2,6 +2,8 @@
 
 ## Actual product continuation — 12 December 2026
 
+After an offline prompt-16 evidence-ID clarification, a **separate one-call synthetic follow-up** passed with DOES_NOT_SUPPORT for the v2 PDF criterion against the v1 CSV statement, exact evidence membership and version checks intact. [Actual output](runs/alignment-version-followup.json): 1,078 input / 278 output tokens. The original failed C2 remains preserved and included in the 12-call batch; it is not relabelled as a pass. This single agent-labelled case does not establish alignment F1 or live private-project contribution acceptance.
+
 [Synthetic development comparison](runs/product-comparison.json), source `0194c3a`, prompt 15, Groq `openai/gpt-oss-120b`, temperature 0: **12 actual requests**, **13,285 input / 3,941 output tokens**, 11 structurally/policy validated runs, one rejected. Permitted synthetic inputs/raw outputs, usage/latency/sizes and failures are retained. No automatic retry, tool/DB/governance action or public broadcast. This small diagnostic comparison is not a benchmark/generalization result.
 
 | Comparison | Actual observation | Limits |
