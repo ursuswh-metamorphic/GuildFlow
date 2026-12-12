@@ -1,0 +1,127 @@
+{
+  "kind": "ACTUAL_SYNTHETIC_POSTGRES_DISABLED_WORKER_CONTROL_THROUGHPUT",
+  "fixtureJobs": 10,
+  "processedFailClosed": 10,
+  "providerCalls": 0,
+  "elapsedSeconds": 0.13207530000363477,
+  "jobsPerSecond": 75.71438414090142,
+  "before": {
+    "kind": "READ_ONLY_LOCAL_OPERATOR_AGGREGATES",
+    "jobs": {
+      "analysis": {
+        "statusCounts": {},
+        "sampleLimit": 1000,
+        "sampleRows": 0,
+        "traceRows": 0,
+        "sampleProviderTotals": {
+          "requests": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "latencyMs": 0
+        },
+        "sampleProviderHttpResponses": 0,
+        "sampleProviderHttpFailures": 0,
+        "sampleProviderHttpFailureRate": null,
+        "oldestSampleQueuedAgeSeconds": null,
+        "terminalFailureRate": null
+      },
+      "alignment": {
+        "statusCounts": {
+          "QUEUED": 10
+        },
+        "sampleLimit": 1000,
+        "sampleRows": 10,
+        "traceRows": 10,
+        "sampleProviderTotals": {
+          "requests": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "latencyMs": 0
+        },
+        "sampleProviderHttpResponses": 0,
+        "sampleProviderHttpFailures": 0,
+        "sampleProviderHttpFailureRate": null,
+        "oldestSampleQueuedAgeSeconds": 0.717023,
+        "terminalFailureRate": null
+      }
+    },
+    "migration": "0015",
+    "webhookQueue": {},
+    "chainIndexer": {},
+    "settlementIntents": {},
+    "snapshotStorage": {
+      "records": 1,
+      "shortCiphertexts": 0,
+      "failureTelemetry": "REDACTED_WORKER_OR_API_LOGS_NOT_PERSISTED_AS_ZERO"
+    },
+    "aggregateQueryMs": 11.45,
+    "limits": [
+      "Operator-wide aggregate, not a tenant API; no raw trace, identifiers or content emitted.",
+      "Provider latency is reported HTTP latency, not end-to-end completion time.",
+      "Queue ages/tokens use newest1000 per lane; historical counters may exceed this sample.",
+      "Failure rate is terminal job failure, not a measured provider-only HTTP failure rate.",
+      "Backup integrity requires separate private_backup/journal_admin verify commands.",
+      "Indexer status and readiness must be checked together; neither proves payment finality."
+    ]
+  },
+  "after": {
+    "kind": "READ_ONLY_LOCAL_OPERATOR_AGGREGATES",
+    "jobs": {
+      "analysis": {
+        "statusCounts": {},
+        "sampleLimit": 1000,
+        "sampleRows": 0,
+        "traceRows": 0,
+        "sampleProviderTotals": {
+          "requests": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "latencyMs": 0
+        },
+        "sampleProviderHttpResponses": 0,
+        "sampleProviderHttpFailures": 0,
+        "sampleProviderHttpFailureRate": null,
+        "oldestSampleQueuedAgeSeconds": null,
+        "terminalFailureRate": null
+      },
+      "alignment": {
+        "statusCounts": {
+          "FAILED": 10
+        },
+        "sampleLimit": 1000,
+        "sampleRows": 10,
+        "traceRows": 10,
+        "sampleProviderTotals": {
+          "requests": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "latencyMs": 0
+        },
+        "sampleProviderHttpResponses": 0,
+        "sampleProviderHttpFailures": 0,
+        "sampleProviderHttpFailureRate": null,
+        "oldestSampleQueuedAgeSeconds": null,
+        "terminalFailureRate": 1.0
+      }
+    },
+    "migration": "0015",
+    "webhookQueue": {},
+    "chainIndexer": {},
+    "settlementIntents": {},
+    "snapshotStorage": {
+      "records": 1,
+      "shortCiphertexts": 0,
+      "failureTelemetry": "REDACTED_WORKER_OR_API_LOGS_NOT_PERSISTED_AS_ZERO"
+    },
+    "aggregateQueryMs": 8.785,
+    "limits": [
+      "Operator-wide aggregate, not a tenant API; no raw trace, identifiers or content emitted.",
+      "Provider latency is reported HTTP latency, not end-to-end completion time.",
+      "Queue ages/tokens use newest1000 per lane; historical counters may exceed this sample.",
+      "Failure rate is terminal job failure, not a measured provider-only HTTP failure rate.",
+      "Backup integrity requires separate private_backup/journal_admin verify commands.",
+      "Indexer status and readiness must be checked together; neither proves payment finality."
+    ]
+  },
+  "limit": "Disabled lane control throughput, not live inference throughput"
+}

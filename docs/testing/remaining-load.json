@@ -1,0 +1,48 @@
+{
+  "kind": "ACTUAL_BOUNDED_ISOLATED_AUTHENTICATED_LOAD",
+  "status": "PASSED",
+  "metrics": {
+    "project": {
+      "requests": 20,
+      "concurrency": 4,
+      "p50Ms": 61.00739999999996,
+      "p95Ms": 105.6004999999999,
+      "maxMs": 111.7236999999999
+    },
+    "matrix": {
+      "requests": 20,
+      "concurrency": 4,
+      "p50Ms": 198.42509999999993,
+      "p95Ms": 242.47299999999996,
+      "maxMs": 250.2156
+    },
+    "settlement": {
+      "requests": 20,
+      "concurrency": 4,
+      "p50Ms": 88.96879999999965,
+      "p95Ms": 96.72389999999996,
+      "maxMs": 104.3449999999998
+    }
+  },
+  "readRequests": 60,
+  "maximumConcurrency": 4,
+  "syntheticUploadsCreated": 1,
+  "uploadBytesAccepted": 65536,
+  "duplicateCreatesAdditionalRecord": false,
+  "uploadBytesRejected": 65537,
+  "oversizeStatus": 413,
+  "disabledAnalysisQueueStatus": 503,
+  "providerCalls": 0,
+  "publicRpcLoadRequests": 0,
+  "financialMutations": 0,
+  "summary": {
+    "budget": "2000000",
+    "outstanding": "0",
+    "paid": "1600000",
+    "refunded": "400000"
+  },
+  "limits": [
+    "Small local acceptance, not capacity/SLA or live-model throughput.",
+    "One inert synthetic upload appended after recorded three-proof restart drill."
+  ]
+}
