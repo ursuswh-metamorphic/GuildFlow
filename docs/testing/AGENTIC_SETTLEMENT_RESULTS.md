@@ -35,3 +35,7 @@ Disabled product orchestration: 11 tests passed (5.04s; one existing warning), i
 
 New separately authorized **synthetic regression**, not owner-grant renewal: [actual local evidence](remaining-executor-synthetic-first.json). A new isolated Anvil8552 fixture and new persistent authenticated NTFS journal completed one original claim, zero replacements, uncertain-response nonce recovery, four concurrent requests and canonical restart/backup/restore readback.2MOCK=.8paid+1.2outstanding; unrelated tranches unchanged. The source journal/keys remain outside TEMP. Original consumed owner receipt/journal evidence and the existing owner Anvil8550 were not reused. Later unit coverage also refuses fresh mandate registration into restored journals. This is not public Aevum or manual owner-side acceptance.
 
+
+## Final persistent synthetic regression
+
+Final full local438 includes a new synthetic executor8554/private authenticated persistent journal,1 original/0 replacement, same-nonce uncertain-response/concurrency recovery, canonical claim and readback-only authenticated backup/restore.2MOCK=.8paid+1.2outstanding, unrelated tranches unchanged. [Final retained evidence](remaining-executor-synthetic-final.json). Original owner grant, deleted journal and8550 were not reused. API/UI review remains disabled, execute403; no keystore/public transaction/new owner-side claim. Actual clean release payment/proofs/restart additionally pass; those scripted normal-wallet demo claims are separate from executor authority.

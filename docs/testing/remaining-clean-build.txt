@@ -1,0 +1,273 @@
+ Image guildflow-remaining-clean-anvil Building 
+ Image guildflow-remaining-api:clean Building 
+ Image guildflow-remaining-api:clean Building 
+ Image guildflow-remaining-web:clean Building 
+ Image guildflow-remaining-tools:clean Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 2.81kB done
+#1 DONE 0.0s
+
+#2 [init-chain internal] load build definition from release-tools.Dockerfile
+#2 transferring dockerfile: 827B 0.0s done
+#2 DONE 0.1s
+
+#3 [anvil internal] load build definition from anvil.Dockerfile
+#3 transferring dockerfile: 431B done
+#3 DONE 0.1s
+
+#4 [api internal] load build definition from Dockerfile
+#4 transferring dockerfile: 486B done
+#4 DONE 0.1s
+
+#5 [web internal] load build definition from Dockerfile
+#5 transferring dockerfile: 636B done
+#5 DONE 0.1s
+
+#6 [api internal] load metadata for ghcr.io/astral-sh/uv:0.13.7
+#6 ...
+
+#7 [auth] library/python:pull token for registry-1.docker.io
+#7 DONE 0.0s
+
+#8 [auth] library/node:pull token for registry-1.docker.io
+#8 DONE 0.0s
+
+#9 [web internal] load metadata for docker.io/library/node:22.14.0-bookworm-slim@sha256:1c18d9ab3af4585870b92e4dbc5cac5a0dc77dd13df1a5905cea89fc720eb05b
+#9 ...
+
+#10 [api internal] load metadata for docker.io/library/python:3.12.12-slim-bookworm
+#10 DONE 1.6s
+
+#9 [init-chain internal] load metadata for docker.io/library/node:22.14.0-bookworm-slim@sha256:1c18d9ab3af4585870b92e4dbc5cac5a0dc77dd13df1a5905cea89fc720eb05b
+#9 DONE 1.6s
+
+#11 [init-chain internal] load .dockerignore
+#11 transferring context: 251B done
+#11 DONE 0.0s
+
+#12 [anvil 1/4] FROM docker.io/library/node:22.14.0-bookworm-slim@sha256:1c18d9ab3af4585870b92e4dbc5cac5a0dc77dd13df1a5905cea89fc720eb05b
+#12 resolve docker.io/library/node:22.14.0-bookworm-slim@sha256:1c18d9ab3af4585870b92e4dbc5cac5a0dc77dd13df1a5905cea89fc720eb05b 0.0s done
+#12 DONE 0.0s
+
+#13 [anvil 3/4] RUN npm install --save-exact @foundry-rs/anvil@1.7.1
+#13 CACHED
+
+#14 [anvil 2/4] WORKDIR /tools
+#14 CACHED
+
+#15 [anvil 4/4] RUN mkdir /state && chown node:node /state
+#15 CACHED
+
+#16 [anvil] exporting to image
+#16 exporting layers done
+#16 exporting manifest sha256:d5559a3b7eb5f792f17bb21bca1f33444aba2bdce0870d5afccb231c21853e0b 0.0s done
+#16 exporting config sha256:9b1dd780365ab716199e567cc14ce0eaec9f8f39158b8aebf0a6f7633cfb9d18
+#16 ...
+
+#17 [init-chain internal] load build context
+#17 transferring context: 181.30kB 0.0s done
+#17 DONE 0.1s
+
+#18 [init-chain  5/11] COPY apps/web/package.json apps/web/package.json
+#18 CACHED
+
+#19 [init-chain  7/11] COPY packages/blockchain/package.json packages/blockchain/package.json
+#19 CACHED
+
+#20 [init-chain 10/11] COPY scripts/foundry.mjs scripts/deploy-local-registry.mjs scripts/release-deploy.mjs scripts/
+#20 CACHED
+
+#21 [init-chain  9/11] COPY contracts/ contracts/
+#21 CACHED
+
+#22 [init-chain  2/11] WORKDIR /repo
+#22 CACHED
+
+#23 [init-chain  4/11] COPY package.json package-lock.json ./
+#23 CACHED
+
+#24 [init-chain  3/11] RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates && rm -rf /var/lib/apt/lists/*
+#24 CACHED
+
+#25 [init-chain  6/11] COPY packages/shared/package.json packages/shared/package.json
+#25 CACHED
+
+#26 [init-chain  8/11] RUN npm ci
+#26 CACHED
+
+#27 [init-chain 11/11] RUN node scripts/foundry.mjs forge build --root contracts
+#27 CACHED
+
+#16 [anvil] exporting to image
+#16 exporting config sha256:9b1dd780365ab716199e567cc14ce0eaec9f8f39158b8aebf0a6f7633cfb9d18 0.0s done
+#16 exporting attestation manifest sha256:734c5718ddc2c46b39dd35b3cdeff0dc81e4c298fcf5fa9ed1dc4d2e118a0c4e 0.0s done
+#16 exporting manifest list sha256:6406650a682b5f6a5e76a1937a39dcc1c88d213ffcd5422801c7d0cb6b02f99d 0.0s done
+#16 naming to docker.io/library/guildflow-remaining-clean-anvil:latest done
+#16 unpacking to docker.io/library/guildflow-remaining-clean-anvil:latest 0.0s done
+#16 DONE 0.2s
+
+#28 [web internal] load build context
+#28 transferring context: 1.59MB 0.1s done
+#28 DONE 0.2s
+
+#29 [web  6/11] COPY packages/blockchain/package.json packages/blockchain/package.json
+#29 CACHED
+
+#22 [web  2/11] WORKDIR /repo
+#22 CACHED
+
+#30 [web  5/11] COPY packages/shared/package.json packages/shared/package.json
+#30 CACHED
+
+#31 [web  3/11] COPY package.json package-lock.json ./
+#31 CACHED
+
+#32 [web  4/11] COPY apps/web/package.json apps/web/package.json
+#32 CACHED
+
+#33 [web  7/11] RUN npm ci
+#33 CACHED
+
+#34 [init-chain] exporting to image
+#34 exporting layers done
+#34 exporting manifest sha256:851834b7ff6180d3419715dc1f118534bb9b1056ad931dcf7ae32af3cf009bd5 0.0s done
+#34 exporting config sha256:e5ad7fd9c273529e9787ef4babe67523fcf1f1e6bdf3d4d17d696def565d802a 0.0s done
+#34 exporting attestation manifest sha256:dae298442231a4a70dd104a9c8faad9e50f31ad987ee97a2fdd5716e793f0502 0.1s done
+#34 exporting manifest list sha256:8367d7daba80e9d31bb89079163ef107a4381a429ba98487cd94233bba4defde 0.0s done
+#34 naming to docker.io/library/guildflow-remaining-tools:clean
+#34 naming to docker.io/library/guildflow-remaining-tools:clean done
+#34 unpacking to docker.io/library/guildflow-remaining-tools:clean 0.0s done
+#34 DONE 0.2s
+
+#35 [anvil] resolving provenance for metadata file
+#35 DONE 0.0s
+
+#36 [web  8/11] COPY apps/web/ apps/web/
+#36 DONE 0.1s
+
+#37 [web  9/11] COPY packages/shared/ packages/shared/
+#37 DONE 0.1s
+
+#38 [web 10/11] COPY packages/blockchain/chains/ packages/blockchain/chains/
+#38 DONE 0.0s
+
+#6 [api internal] load metadata for ghcr.io/astral-sh/uv:0.13.7
+#6 ...
+
+#39 [init-chain] resolving provenance for metadata file
+#39 DONE 0.0s
+
+#6 [api internal] load metadata for ghcr.io/astral-sh/uv:0.13.7
+#6 DONE 2.3s
+
+#40 [web 11/11] RUN npm run build
+#40 ...
+
+#11 [api internal] load .dockerignore
+#11 transferring context: 251B done
+#11 DONE 0.0s
+
+#41 [api stage-1 1/7] FROM docker.io/library/python:3.12.12-slim-bookworm@sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c
+#41 resolve docker.io/library/python:3.12.12-slim-bookworm@sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c 0.0s done
+#41 DONE 0.0s
+
+#42 [api uv 1/1] FROM ghcr.io/astral-sh/uv:0.13.7@sha256:96f40d3904aad8d0bd010539001d36c8e2188b981e1334471a90c4a1d93bb490
+#42 resolve ghcr.io/astral-sh/uv:0.13.7@sha256:96f40d3904aad8d0bd010539001d36c8e2188b981e1334471a90c4a1d93bb490 0.0s done
+#42 DONE 0.1s
+
+#43 [api internal] load build context
+#43 transferring context: 1.30MB 0.1s done
+#43 DONE 0.1s
+
+#44 [api stage-1 2/7] COPY --from=uv /uv /usr/local/bin/uv
+#44 CACHED
+
+#45 [api stage-1 4/7] COPY backend/pyproject.toml backend/uv.lock ./
+#45 CACHED
+
+#46 [api stage-1 3/7] WORKDIR /app
+#46 CACHED
+
+#47 [api stage-1 5/7] RUN uv sync --frozen --no-dev
+#47 CACHED
+
+#48 [api stage-1 6/7] COPY backend/ ./
+#48 DONE 0.0s
+
+#40 [web 11/11] RUN npm run build
+#40 0.447 
+#40 0.447 > guildflow@0.0.0 build
+#40 0.447 > npm run build -w @guildflow/web
+#40 0.447 
+#40 0.558 
+#40 0.558 > @guildflow/web@0.0.0 build
+#40 0.558 > next build
+#40 0.558 
+#40 ...
+
+#49 [api stage-1 7/7] RUN useradd --create-home --uid 10001 guildflow
+#49 DONE 0.2s
+
+#50 [api] exporting to image
+#50 exporting layers 0.1s done
+#50 exporting manifest sha256:37412c7a3bbfdba9e4790599f3dcaba93344dd51d2093a3280ebd908ee18df4a done
+#50 exporting config sha256:7a185c37dbca8a2c59d57d17ab3896b34283803bb62f537c1f0aec8f818a484d done
+#50 exporting attestation manifest sha256:9f2feba38b2ec03076d5f9e9fcd52a7de38d7a29cc11f420273ec49f9d1fc83b 0.0s done
+#50 exporting manifest list sha256:7117596da160c525f1b99ad636a84e32b366531fcc0e78e909213e41d3835dc1 done
+#50 naming to docker.io/library/guildflow-remaining-api:clean done
+#50 unpacking to docker.io/library/guildflow-remaining-api:clean 0.1s done
+#50 DONE 0.2s
+
+#40 [web 11/11] RUN npm run build
+#40 1.072 ▲ Next.js 16.4.6 (Turbopack)
+#40 ...
+
+#51 [api] resolving provenance for metadata file
+#51 DONE 0.0s
+
+#40 [web 11/11] RUN npm run build
+#40 1.202 ✓ Running next.config.ts took 129ms
+#40 1.207 Attention: Next.js now collects completely anonymous telemetry regarding usage.
+#40 1.207 This information is used to shape Next.js' roadmap and prioritize features.
+#40 1.207 You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+#40 1.207 https://nextjs.org/telemetry
+#40 1.207 
+#40 1.257 
+#40 1.278   Creating an optimized production build ...
+#40 4.034 ✓ Compiled successfully in 2.8s
+#40 4.037   Running TypeScript ...
+#40 8.869   Finished TypeScript in 4.8s ...
+#40 8.874   Collecting page data using 5 workers ...
+#40 9.362   Generating static pages using 5 workers (0/3) ...
+#40 9.764 ✓ Generating static pages using 5 workers (3/3) in 402ms
+#40 9.769   Finalizing page optimization ...
+#40 9.780 
+#40 9.782 Route (app)
+#40 9.782 ┌ ○ /
+#40 9.782 ├ ○ /_not-found
+#40 9.782 └ ƒ /api/v1/[...path]
+#40 9.782 
+#40 9.782 
+#40 9.782 ○  (Static)   prerendered as static content
+#40 9.782 ƒ  (Dynamic)  server-rendered on demand
+#40 9.782 
+#40 DONE 10.1s
+
+#52 [web] exporting to image
+#52 exporting layers
+#52 exporting layers 1.0s done
+#52 exporting manifest sha256:ce587d1a246038357cc77471dc04c80dfb62ff73d485d3290af9afe7d7a8b9ec 0.0s done
+#52 exporting config sha256:70430d986115fabaf0033c4d11d152d792bb51afdc1e029dc15d5e394a374490 done
+#52 exporting attestation manifest sha256:197c847c87be887dbbbf4272324356db8df23406ee56ffdf3821b2443859fe64 0.0s done
+#52 exporting manifest list sha256:a051af36dbe8d96276c8cff5bbb4ecd139662ff5bf847ef66dd9d4c77ad37fc8 done
+#52 naming to docker.io/library/guildflow-remaining-web:clean done
+#52 unpacking to docker.io/library/guildflow-remaining-web:clean
+#52 unpacking to docker.io/library/guildflow-remaining-web:clean 0.2s done
+#52 DONE 1.4s
+
+#53 [web] resolving provenance for metadata file
+#53 DONE 0.0s
+ Image guildflow-remaining-api:clean Built 
+ Image guildflow-remaining-web:clean Built 
+ Image guildflow-remaining-tools:clean Built 
+ Image guildflow-remaining-clean-anvil Built 

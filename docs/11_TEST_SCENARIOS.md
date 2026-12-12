@@ -53,3 +53,8 @@ Auth tests cover actual PostgreSQL one-use/expiry/concurrent redemption, secret 
 Registry fuzz/stateful tests exercise valid activations, replay and wrong signers while checking sequential authorization, immutable version history and parties. Shared frozen signatures are recovered in Python/JS and activated in Solidity. The separate E2E uses real local SMTP/PostgreSQL/Anvil with five signers and a separate relayer, confirms v1 then v2, and records actual local hashes. Deployment preparation/receipt-verification unit tests use explicitly labeled RPC fixtures; the actual Aevum preflight only performs read calls. Current exact results are in testing/RESULTS.md.
 
 This covers the registry portions of TC02/09/13/17/19/20. It does not satisfy complete TC01–21, escrow conservation/timeout/dispute cases, live TC08 or production UI TC21.
+
+
+## Remaining-engineering implementation addendum — 12 December2026
+
+Remaining-engineering verification extends TC15/16/19/21 without relabelling owner gates. Complete local438 tests plus overlapping16 final harness/security targets; actual chain/SMTP/PostgreSQL, canonical receipts/independent proofs, persistent journal recovery, isolated retained-data restore,54 responsive actual captures. Real browser payment/replacement, off-host DR, manual assistive technology and broad AI effectiveness stay partial. See testing/RESULTS.md and REMAINING_ENGINEERING_COMPLETION.md for exact evidence.

@@ -58,3 +58,8 @@ docs/
 AGENTS.md
 ```
 Generate TS API types from OpenAPI; ABI from Foundry artifacts. One schema definition per domain, shared test vectors for evidence/hash. ADRs for deviations. Use mock token locally only, official tUSD8 on Aevum. Deploy output JSON includes chainId, addresses, deployment block, commit and ABI version. Never guess gas/EVM target; smoke deploy and verify opcodes/RPC.
+
+
+## Remaining-engineering implementation addendum — 12 December2026
+
+Selected-content assessment extends the modular monolith with exact-span consent/freshness, optional authenticated execution records and separate human observations. Standalone authenticated SQLite executor custody remains outside API/worker/model; product execution reviews are dry-run only and execute403. See ai/CONTRIBUTION_INTELLIGENCE.md and ai/EXECUTOR_PRODUCT_BOUNDARY.md.

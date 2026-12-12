@@ -46,3 +46,8 @@ Candidate UUIDs are immutable and are never reused. Partial unique indexes enfor
 
 ### First vertical slice storage
 Add `login_tokens` (email, token_hash, expiry, used_at), `rate_limits` (hashed bucket key, count, expiry), and session-bound wallet challenges (nonce_hash, message_hash, domain/chain/address/session, expiry, used_at). Only high-entropy secret hashes are persisted. Project drafts may have no chain_project_id until their client is assigned; once allocated it is client-address-prefixed with a random 96-bit suffix (ADR 0002). Projects snapshot deployment registry/escrow/token configuration. Accepted project invites create explicit party access; guild membership by itself grants no private-project access. Frozen agreement payload columns and project-party updates after activation are protected in PostgreSQL, not merely by route conventions.
+
+
+## Remaining-engineering implementation addendum — 12 December2026
+
+Additive migrations0012–0015: immutable functional_witnesses and witness reviews; immutable execution_reviews with actor/request idempotency; append-only observed preference history; global partial unique authenticated issuer/run identity. No original financial/evidence history is rewritten or reconstructed. Synthetic0015 and original0011 retained backup/history digests verified; generated OpenAPI/types describe exact fields.

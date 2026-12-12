@@ -58,3 +58,7 @@ Test identifiers refer to docs/11_TEST_SCENARIOS.md. Solidity names are in contr
 ## Required owner gates
 
 Contributor OAuth/exact-repository grant, live collection/proof/anchor and project revocation were completed. The project grant is intentionally disconnected after its revocation test; reauthorization is needed only for future imports. Browser-only wallet is bound and has signed the separate unactivated candidate; do not request these completed steps again or import any keystore key into MetaMask. Remaining actual wallet transactions require an exact test plan and local owner signing. Public hosting, repository licensing/publication policy and hackathon submission require separate owner decisions. This document is not a P0 completion certificate.
+
+## Remaining-engineering final scope
+
+TC15 now additionally has actual encrypted retained-data local restore (8 histories/15 snapshots), persistent executor backup/readback-only restore and clean release restart/proof checks. No off-host DR or real source deletion claimed. TC16 has actual small R1/E0/E1/when-how pilots with retained semantic/adapter failures, plus deterministic15-class adversaries; broad effectiveness remains partial. TC19 real extension payment/replacement remains owner-signing dependent. TC21 richer content/witness/disabled executor UI has54 actual responsive captures including real503/200 recovery, zero axe violations; manual assistive technology and public signing remain separate. [Current report](../REMAINING_ENGINEERING_COMPLETION.md).

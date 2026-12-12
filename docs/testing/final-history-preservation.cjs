@@ -9,5 +9,7 @@ const baseline=JSON.parse(fs.readFileSync('docs/testing/phase4-history.json','ut
 const expectedMigration=process.argv[2]||'0009';assert.match(expectedMigration,/^\d{4}$/);
 assert.equal(current.migration,expectedMigration);assert.deepEqual(current.history,baseline.history);
 const report={kind:'ORIGINAL_FOUNDATION_HISTORY_DIGEST_READBACK',checkedAt:new Date().toISOString(),baseline:'phase4-history.json after migration 0009',current,historyPreserved:true,rowsExported:0};
-fs.writeFileSync('docs/testing/final-history-preservation.json',JSON.stringify(report,null,2)+'\n');
+const output=process.argv.find(arg=>arg.startsWith('--output='))?.slice(9)||'final-history-preservation.json';
+assert.match(output,/^[a-z0-9-]+\.json$/);
+fs.writeFileSync('docs/testing/'+output,JSON.stringify(report,null,2)+'\n');
 console.log(JSON.stringify({historyPreserved:true,migration:current.migration,counts:Object.fromEntries(Object.entries(current.history).map(([k,v])=>[k,v.count]))}));

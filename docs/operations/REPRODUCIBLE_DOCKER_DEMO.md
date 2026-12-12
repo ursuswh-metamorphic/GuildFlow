@@ -62,3 +62,9 @@ For actual Aevum, reuse verified public metadata and [deployment operations](AEV
 - GitHub installation absent: local uploaded evidence stays RECORDED; never promote it to SOURCE_VERIFIED.
 
 Current results, initial failures and remaining gates are in [final verification](../testing/FINAL_RELEASE_VERIFICATION.md). A successful image build alone is not functional acceptance.
+
+## Independent remaining-engineering release verification
+
+Clean remote checkout505179a, new project guildflow-remaining-clean, API/web/tools/Anvil frozen builds, migration0015,17 actual local transactions passed.2MOCK=1.6paid+.4refunded; five-service restart preserved3 snapshot hashes/independent Merkle anchors and17 canonical receipts.24 actual authenticated clean-stack Chrome captures plus6 actual service-outage/recovery captures pass responsive/axe checks. Owner env/data/wallets never copied; provider off, no public transactions. [Machine-readable recovery](../testing/remaining-clean-recovery.json), [complete report](../REMAINING_ENGINEERING_COMPLETION.md).
+
+For this recorded drill, the tracked remaining-QA override was copied outside the clone and only loopback ports/origin3102→3112,8102→8112,8551→8561,28027→28037 and image suffix qa→clean were changed. Build context was the unmodified remote clone, new project/volumes, --env-file .env.example. Commands: `docker compose --env-file .env.example -p guildflow-remaining-clean -f compose.release.yaml -f <external-override> build api web init-chain anvil`, `up -d --no-build --wait`, then `--profile seed run --rm --no-deps seed`. The new origin is read from configuration by the seed. Re-running seed after success reads the same stored result; it does not create new obligations.

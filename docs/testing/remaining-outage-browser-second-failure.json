@@ -1,0 +1,12 @@
+{
+  "kind": "ACTUAL_SYNTHETIC_APPLICATION_BROWSER_REVIEW",
+  "screens": [],
+  "pageErrors": [],
+  "modelRequests": 0,
+  "walletRequests": 0,
+  "financialMutations": 0,
+  "responseSubstitution": false,
+  "checks": {},
+  "status": "FAILED",
+  "error": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('alert').filter({ hasText: 'service' }).first() to be visible\u001b[22m\n"
+}

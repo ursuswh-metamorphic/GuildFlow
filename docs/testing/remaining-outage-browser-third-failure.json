@@ -1,0 +1,39 @@
+{
+  "kind": "ACTUAL_SYNTHETIC_APPLICATION_BROWSER_REVIEW",
+  "screens": [
+    {
+      "role": "lead",
+      "screen": "Service unavailable",
+      "width": 1440,
+      "file": "docs/design/remaining-outage/lead-service-unavailable-1440.png",
+      "axeViolations": 0,
+      "horizontalOverflow": false
+    },
+    {
+      "role": "lead",
+      "screen": "Service unavailable",
+      "width": 768,
+      "file": "docs/design/remaining-outage/lead-service-unavailable-768.png",
+      "axeViolations": 0,
+      "horizontalOverflow": false
+    },
+    {
+      "role": "lead",
+      "screen": "Service unavailable",
+      "width": 390,
+      "file": "docs/design/remaining-outage/lead-service-unavailable-390.png",
+      "axeViolations": 0,
+      "horizontalOverflow": false
+    }
+  ],
+  "pageErrors": [],
+  "modelRequests": 0,
+  "walletRequests": 0,
+  "financialMutations": 0,
+  "responseSubstitution": false,
+  "checks": {
+    "actualServiceUnavailable": ""
+  },
+  "status": "FAILED",
+  "error": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Review data to share', exact: true }) to be visible\u001b[22m\n"
+}

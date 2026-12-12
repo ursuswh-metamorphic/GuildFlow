@@ -38,3 +38,8 @@ G0: verify official rules; `eth_chainId=0xABE5`, token code and decimals, faucet
 3. Implement small commits with tests and update `docs/STATUS.md`: done, tested, failing, decisions, next action. Run CI for each change.
 4. Integrate real wallet and backend with actual chain; no mock production/demo claims. Record exact deployment commit and addresses.
 5. Independent review and bugfix loop; document scope changes and residual risks. Do not claim testnet smoke if network unavailable.
+
+
+## Remaining-engineering implementation addendum — 12 December2026
+
+Remaining-engineering slices are implemented and verified in the required sequence: durable custody, selected evidence/witnesses, disabled executor boundary, isolated governance, frozen benchmark/pilots/security, Modern Guild integration, encrypted recovery and independent clean release. Owner decisions remain separate from implementation. Product signing/public execution stays disabled; original owner runtime0011 is preserved while synthetic release0015 is verified. See REMAINING_ENGINEERING_COMPLETION.md and OWNER_ACTIONS_REQUIRED.md; no entire-P0/production effectiveness claim.

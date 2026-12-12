@@ -32,3 +32,7 @@ The provider is off by default. Authorized project text sharing is explicit, fin
 8. What would you change first? Would you use this again for a test project? Explain without assuming willingness to pay.
 
 Report feedback as actual observations with consent/sample size and limitations. An engineering test pass is not user satisfaction or market validation. No email, external invitation, recording or public deployment is authorized by this document.
+
+## Local private-beta gate
+
+Remaining engineering verifies a supervised local synthetic beta only: clean checkout/full payment/restart/proof/UI checks pass, retained encrypted backup restores correctly, default provider and product execution remain disabled. Original owner runtime stays0011 and is not silently upgraded; schedule release migration/rollout with the tested retained backup and before/after history digests. No database reset is needed. New synthetic stack is0015. Public hosting/SMTP/TLS/off-host retention and independent security/assistive-technology acceptance remain separate. [Current18-part report](../REMAINING_ENGINEERING_COMPLETION.md), [owner decisions](../OWNER_ACTIONS_REQUIRED.md).

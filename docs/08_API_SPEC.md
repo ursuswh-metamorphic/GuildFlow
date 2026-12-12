@@ -116,3 +116,8 @@ Provider prompt v3 uses enumerated citation handles from the authorized snapshot
 Existing assessment preview/queue/history/cancel endpoints accept exact `selectedSpans` and `witnessIds`; content requires `shareSelectedContent=true`, with unchanged per-user budget and freshness checks. `.../intelligence/witnesses`, `.../witness-reviews` and `.../witness-attestations` record immutable claimed reports, separate human observations and configured-issuer execution attestations. New findings receive authenticated server project identity; model project identity is null on the wire. `GET /intelligence/analyses/{id}/preference-history` returns new append-only observations without historical reconstruction.
 
 `POST/GET /projects/{id}/execution-reviews` provides canonical eligibility, bounded optional local mandate validation and simulation only. `POST .../{review_id}/execute` always403 after ACL checks. It never reserves, signs or broadcasts. These states are distinct from existing human-wallet transaction intents and offline operator-journal observations. Generated OpenAPI/types are authoritative; no contract ABI or financial rule changes.
+
+
+## Remaining-engineering implementation addendum — 12 December2026
+
+Assessment preview/queue/history/cancel accept exact selectedSpans and witnessIds with new shareSelectedContent consent. Witness/report review/attestation endpoints enforce project/criterion/hash/revision/trust checks. Preference-history GET exposes observed records only. Execution-review POST/GET optionally validate/simulate a signed local31337 mandate; execute always403 after tenant checks. Generated packages/shared/openapi.json and api.d.ts are authoritative implementation schemas; no model signing route.

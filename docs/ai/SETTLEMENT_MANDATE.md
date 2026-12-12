@@ -41,3 +41,7 @@ The implementation is a separate operator CLI/library, not an enabled AI or HTTP
 
 Operator execution now requires an authenticated version-1 journal in a private persistent directory outside TEMP and Git. Missing/empty/legacy files fail closed. Linked state MACs, schema checks and encrypted atomic backups preserve observations; every restored journal is readback-only and cannot reserve/send an original claim. [Procedure and trust limits](../operations/EXECUTOR_JOURNAL_CUSTODY.md). This engineering does not renew the retired owner grant or authorize public execution.
 
+
+## Product boundary and final recovery
+
+[Disabled integration](EXECUTOR_PRODUCT_BOUNDARY.md) exposes canonical recommendations/optional local simulation only. Model/API/worker cannot sign, reserve a journal nonce or broadcast. Remaining authorization/revocation require the separate operator's authenticated journal and are not inferred from a UI status. Every restore is readback-only, including refusal to register a new grant. Final separately synthetic claim/backup/restore/conservation passed; original consumed grant stays retired. No new public mandate can be prepared for the already-settled existing project; see exact prerequisites before any future approval.

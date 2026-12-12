@@ -60,3 +60,8 @@ The first actual Groq extraction was rejected for `INVALID_SOURCE_SPAN`; no unsu
 ## Recovery, witness and disclosure boundaries — 12 December2026
 
 New selected source bytes require current project/session authorization, exact source/version bounds, sensitive-data checks and immutable preview consent. External content and model text remain data. Functional attestation public keys default empty; only configured issuers may authenticate execution records, and none can accept work or authorize settlement. Product executor routes remain dry-run/disabled, with no keystore or signing access. Authenticated journal backups restore readback-only and cannot admit fresh grants; missing history is never reconstructed. Private local backup/restore, runtime secret-file/TLS checks and their explicit host-custody limits are documented in `docs/operations/LOCAL_BACKUP_RESTORE.md` and `EXECUTOR_JOURNAL_CUSTODY.md`. These are engineering controls, not independent audit or formal protocol-compliance claims.
+
+
+## Remaining-engineering implementation addendum — 12 December2026
+
+Selected bytes are bounded untrusted data, require exact provider/payload consent, heuristic sensitive-data checks and worker access/version revalidation. Trust roots default empty; authenticated records prove issuer statements, not acceptance. Operator journals require private persistent custody, integrity seals and authenticated atomic backups; every restore readback-only. See security/REMAINING_ATTACK_MATRIX.md for15 classes/actual limited model outcomes and operations/EXECUTOR_JOURNAL_CUSTODY.md for host/key/rollback limits. Financial05–07 invariants unchanged.

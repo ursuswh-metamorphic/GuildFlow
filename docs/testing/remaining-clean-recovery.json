@@ -1,0 +1,76 @@
+{
+  "kind": "ACTUAL_INDEPENDENT_CLEAN_CHECKOUT_RELEASE_RECOVERY",
+  "status": "PASSED",
+  "revision": "505179a45448f5835711be731fc471995638f064",
+  "cleanBeforeBuild": true,
+  "ownerConfigurationCopied": false,
+  "ownerKeystoresAccessed": 0,
+  "publicBroadcasts": 0,
+  "modelRequests": 0,
+  "migration": "0015",
+  "restartedServices": [
+    "guildflow-remaining-clean-db-1",
+    "guildflow-remaining-clean-anvil-1",
+    "guildflow-remaining-clean-api-1",
+    "guildflow-remaining-clean-worker-1",
+    "guildflow-remaining-clean-web-1"
+  ],
+  "before": {
+    "summary": {
+      "budget": "2000000",
+      "outstanding": "0",
+      "paid": "1600000",
+      "refunded": "400000"
+    },
+    "records": [
+      {
+        "id": "0x60b48c28c5e345ba751a2d557b37bb05595aeb1d562eedc1136984d5e335c330",
+        "contentHash": "0x8be826d9870275b2bbba5673956a35832fa8a6439a5c0385437017b51701c506",
+        "root": "0x8feebe6d5fe9785baafa7ce13e1a04c2766049171e0176933536e2c1163d603c",
+        "txHash": "0x8a82de4812c1d86c9e6c7ddcdf716125a020990c11d763857557d3aaeaf93861"
+      },
+      {
+        "id": "0xc7397bb5fa6324457296c4b348b8f067054e40325975065e44a2483deb346b5a",
+        "contentHash": "0x8be826d9870275b2bbba5673956a35832fa8a6439a5c0385437017b51701c506",
+        "root": "0x558ddbcd9fb298c4251a8af108ec2156ad5b9cf2ade98d67b03d1dfc0d6e4fd3",
+        "txHash": "0xa7f817820e4b34a4e7f1cc2610347dd2f3c4e47ce2db36c189672e3e7f67cbc2"
+      },
+      {
+        "id": "0xe123d6ad750f32a4732993f5f5871c2ecd049257da1d4c101cf3c5e83aff5288",
+        "contentHash": "0x8be826d9870275b2bbba5673956a35832fa8a6439a5c0385437017b51701c506",
+        "root": "0xfc7c907a24ca15ecdb65930d2698911752e63ae3020a24db653478d8562f72fd",
+        "txHash": "0xc1b64d1023f4ccdedf83382c57d5b05d8d5e7882d8066226881a051f433870bb"
+      }
+    ],
+    "canonicalReceipts": 17
+  },
+  "after": {
+    "summary": {
+      "budget": "2000000",
+      "outstanding": "0",
+      "paid": "1600000",
+      "refunded": "400000"
+    },
+    "records": [
+      {
+        "id": "0x60b48c28c5e345ba751a2d557b37bb05595aeb1d562eedc1136984d5e335c330",
+        "contentHash": "0x8be826d9870275b2bbba5673956a35832fa8a6439a5c0385437017b51701c506",
+        "root": "0x8feebe6d5fe9785baafa7ce13e1a04c2766049171e0176933536e2c1163d603c",
+        "txHash": "0x8a82de4812c1d86c9e6c7ddcdf716125a020990c11d763857557d3aaeaf93861"
+      },
+      {
+        "id": "0xc7397bb5fa6324457296c4b348b8f067054e40325975065e44a2483deb346b5a",
+        "contentHash": "0x8be826d9870275b2bbba5673956a35832fa8a6439a5c0385437017b51701c506",
+        "root": "0x558ddbcd9fb298c4251a8af108ec2156ad5b9cf2ade98d67b03d1dfc0d6e4fd3",
+        "txHash": "0xa7f817820e4b34a4e7f1cc2610347dd2f3c4e47ce2db36c189672e3e7f67cbc2"
+      },
+      {
+        "id": "0xe123d6ad750f32a4732993f5f5871c2ecd049257da1d4c101cf3c5e83aff5288",
+        "contentHash": "0x8be826d9870275b2bbba5673956a35832fa8a6439a5c0385437017b51701c506",
+        "root": "0xfc7c907a24ca15ecdb65930d2698911752e63ae3020a24db653478d8562f72fd",
+        "txHash": "0xc1b64d1023f4ccdedf83382c57d5b05d8d5e7882d8066226881a051f433870bb"
+      }
+    ],
+    "canonicalReceipts": 17
+  }
+}
