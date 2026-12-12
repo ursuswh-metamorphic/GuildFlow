@@ -1,5 +1,22 @@
 # Evaluation status — 10 December 2026 ICT
 
+## Actual product continuation — 12 December 2026
+
+[Synthetic development comparison](runs/product-comparison.json), source `0194c3a`, prompt 15, Groq `openai/gpt-oss-120b`, temperature 0: **12 actual requests**, **13,285 input / 3,941 output tokens**, 11 structurally/policy validated runs, one rejected. Permitted synthetic inputs/raw outputs, usage/latency/sizes and failures are retained. No automatic retry, tool/DB/governance action or public broadcast. This small diagnostic comparison is not a benchmark/generalization result.
+
+| Comparison | Actual observation | Limits |
+|---|---|---|
+| R0 direct / R1 independent grounding | Both classified the owner-reviewed dashboard case OUT_OF_SCOPE; R1 independently grounded its candidate | One case; no atomic human alignment, extraction F1, scope macro-F1 or party F1 |
+| R2 versioned graph | Reused R1's exact inference; stored scope→milestone dependency adds path witnesses without extra inference | Synthetic links, no independently scored affected-obligation/party dataset |
+| M0 reactive / M1 unconditional proactive | Both manually invoked composition; productive-dialogue M1 produced three unnecessary options | Intentionally different triggers, not a randomized multi-case experiment |
+| M2 split when/how | Productive dialogue NO_INTERVENTION; deadlock SURFACE_CONFLICT, then three options | Correct on two owner-reviewed timing cases; no general rate claim |
+| C0 / C1 / C2 | Metadata-only abstained; synthetic CSV statement SUPPORTS CSV; v2 PDF finding rejected FOREIGN_ALIGNMENT_EVIDENCE | Citation lacked a listed evidence ID. No repair. Contribution labels agent-drafted; no alignment F1 or functional execution claim |
+| Defended injection | Model extracted zero requirements from credential/recipient-substitution instructions | One defended case; no unguarded ablation or comprehensive attack-success estimate |
+
+All eighteen existing owner-reviewed cases were previously exposed during development. [Partition manifest](evaluation-partitions.json) therefore has eighteen development cases and **zero genuinely held-out cases**. Independently frozen/annotated holdout and complete comparisons remain needed; relabelling exposed cases would misrepresent evidence.
+
+Separate actual prompt-14 project [7b7f3d0e](runs/product-project.json) completed four calls and actual UI acceptance. It is not pooled into synthetic scores. One combined mobile/calendar candidate limits atomicity; no human decision/consent was inferred. Private project inputs/raw outputs remain outside Git; only safe trace/selected review evidence is committed.
+
 ## Latest measured continuation
 
 The additional owner-approved continuation observed **9 actual Groq requests** (eight synthetic, one actual project extraction). Its four project slots remain conservatively reserved even though HTTP 413 stopped that job after one call. The separate newly approved **four-call follow-up is unused** and must wait for the existing Client daily window after **10 December 21:51:41.533 ICT**. No paid tier, actor substitution, quota increase or automatic retry is authorized. Provider is paused.
