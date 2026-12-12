@@ -1,0 +1,216 @@
+{
+  "kind": "ACTUAL_SYNTHETIC_APPLICATION_BROWSER_REVIEW",
+  "screens": [
+    {
+      "role": "lead",
+      "screen": "Contribution review",
+      "width": 1440,
+      "file": "docs/design/remaining/lead-contribution-review-1440.png",
+      "axeViolations": 0,
+      "horizontalOverflow": false
+    },
+    {
+      "role": "lead",
+      "screen": "Contribution review",
+      "width": 768,
+      "file": "docs/design/remaining/lead-contribution-review-768.png",
+      "axeViolations": 0,
+      "horizontalOverflow": false
+    },
+    {
+      "role": "lead",
+      "screen": "Contribution review",
+      "width": 390,
+      "file": "docs/design/remaining/lead-contribution-review-390.png",
+      "axeViolations": 0,
+      "horizontalOverflow": false
+    },
+    {
+      "role": "lead",
+      "screen": "Context refreshed",
+      "width": 1440,
+      "file": "docs/design/remaining/lead-context-refreshed-1440.png",
+      "axeViolations": 0,
+      "horizontalOverflow": false
+    },
+    {
+      "role": "lead",
+      "screen": "Context refreshed",
+      "width": 768,
+      "file": "docs/design/remaining/lead-context-refreshed-768.png",
+      "axeViolations": 0,
+      "horizontalOverflow": false
+    },
+    {
+      "role": "lead",
+      "screen": "Context refreshed",
+      "width": 390,
+      "file": "docs/design/remaining/lead-context-refreshed-390.png",
+      "axeViolations": 0,
+      "horizontalOverflow": false
+    },
+    {
+      "role": "lead",
+      "screen": "Consent cleared",
+      "width": 1440,
+      "file": "docs/design/remaining/lead-consent-cleared-1440.png",
+      "axeViolations": 0,
+      "horizontalOverflow": false
+    },
+    {
+      "role": "lead",
+      "screen": "Consent cleared",
+      "width": 768,
+      "file": "docs/design/remaining/lead-consent-cleared-768.png",
+      "axeViolations": 0,
+      "horizontalOverflow": false
+    },
+    {
+      "role": "lead",
+      "screen": "Consent cleared",
+      "width": 390,
+      "file": "docs/design/remaining/lead-consent-cleared-390.png",
+      "axeViolations": 0,
+      "horizontalOverflow": false
+    },
+    {
+      "role": "lead",
+      "screen": "Executor review",
+      "width": 1440,
+      "file": "docs/design/remaining/lead-executor-review-1440.png",
+      "axeViolations": 0,
+      "horizontalOverflow": false
+    },
+    {
+      "role": "lead",
+      "screen": "Executor review",
+      "width": 768,
+      "file": "docs/design/remaining/lead-executor-review-768.png",
+      "axeViolations": 0,
+      "horizontalOverflow": false
+    },
+    {
+      "role": "lead",
+      "screen": "Executor review",
+      "width": 390,
+      "file": "docs/design/remaining/lead-executor-review-390.png",
+      "axeViolations": 0,
+      "horizontalOverflow": false
+    },
+    {
+      "role": "lead",
+      "screen": "Evidence center",
+      "width": 1440,
+      "file": "docs/design/remaining/lead-evidence-center-1440.png",
+      "axeViolations": 0,
+      "horizontalOverflow": false
+    },
+    {
+      "role": "lead",
+      "screen": "Evidence center",
+      "width": 768,
+      "file": "docs/design/remaining/lead-evidence-center-768.png",
+      "axeViolations": 0,
+      "horizontalOverflow": false
+    },
+    {
+      "role": "lead",
+      "screen": "Evidence center",
+      "width": 390,
+      "file": "docs/design/remaining/lead-evidence-center-390.png",
+      "axeViolations": 0,
+      "horizontalOverflow": false
+    },
+    {
+      "role": "lead",
+      "screen": "Escrow ledger",
+      "width": 1440,
+      "file": "docs/design/remaining/lead-escrow-ledger-1440.png",
+      "axeViolations": 0,
+      "horizontalOverflow": false
+    },
+    {
+      "role": "lead",
+      "screen": "Escrow ledger",
+      "width": 768,
+      "file": "docs/design/remaining/lead-escrow-ledger-768.png",
+      "axeViolations": 0,
+      "horizontalOverflow": false
+    },
+    {
+      "role": "lead",
+      "screen": "Escrow ledger",
+      "width": 390,
+      "file": "docs/design/remaining/lead-escrow-ledger-390.png",
+      "axeViolations": 0,
+      "horizontalOverflow": false
+    },
+    {
+      "role": "client",
+      "screen": "Client acceptance",
+      "width": 1440,
+      "file": "docs/design/remaining/client-client-acceptance-1440.png",
+      "axeViolations": 0,
+      "horizontalOverflow": false
+    },
+    {
+      "role": "client",
+      "screen": "Client acceptance",
+      "width": 768,
+      "file": "docs/design/remaining/client-client-acceptance-768.png",
+      "axeViolations": 0,
+      "horizontalOverflow": false
+    },
+    {
+      "role": "client",
+      "screen": "Client acceptance",
+      "width": 390,
+      "file": "docs/design/remaining/client-client-acceptance-390.png",
+      "axeViolations": 0,
+      "horizontalOverflow": false
+    },
+    {
+      "role": "resolver",
+      "screen": "Resolution file",
+      "width": 1440,
+      "file": "docs/design/remaining/resolver-resolution-file-1440.png",
+      "axeViolations": 0,
+      "horizontalOverflow": false
+    },
+    {
+      "role": "resolver",
+      "screen": "Resolution file",
+      "width": 768,
+      "file": "docs/design/remaining/resolver-resolution-file-768.png",
+      "axeViolations": 0,
+      "horizontalOverflow": false
+    },
+    {
+      "role": "resolver",
+      "screen": "Resolution file",
+      "width": 390,
+      "file": "docs/design/remaining/resolver-resolution-file-390.png",
+      "axeViolations": 0,
+      "horizontalOverflow": false
+    }
+  ],
+  "pageErrors": [],
+  "modelRequests": 0,
+  "walletRequests": 0,
+  "financialMutations": 0,
+  "responseSubstitution": false,
+  "checks": {
+    "selectedPrivateSpanPreview": true,
+    "providerDisabledNoEgress": true,
+    "claimedWitnessRecordedThroughUi": true,
+    "humanReviewIsSeparate": true,
+    "contextChangeClearsConsent": true,
+    "consentPreviewCleared": true,
+    "keyboardFocusable": {
+      "tag": "BUTTON",
+      "visible": true
+    },
+    "settledTrancheNotReoffered": true
+  },
+  "status": "PASSED"
+}

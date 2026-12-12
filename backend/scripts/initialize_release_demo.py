@@ -13,7 +13,7 @@ from eth_abi import encode
 
 from app.agreements.chain import selector
 
-ORIGIN = "http://localhost:3100"
+ORIGIN = os.environ.get("GUILDFLOW_ALLOWED_ORIGIN", "http://localhost:3100")
 RPC = "http://anvil:8545"
 API = "http://api:8000/api/v1"
 MAIL = "http://mailpit:8025"

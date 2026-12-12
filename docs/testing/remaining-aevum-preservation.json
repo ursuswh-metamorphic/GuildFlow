@@ -1,0 +1,280 @@
+{
+  "kind": "FRESH_PUBLIC_AEVUM_READ_ONLY_RELEASE_VERIFICATION",
+  "checkedAt": "2026-12-12T11:03:44.128Z",
+  "status": "PASSED",
+  "chainId": 44005,
+  "snapshotBlock": "5481818",
+  "snapshotHash": "0x68c46b976aeffe98a9ca358b8d730fd8a4d058edfcfeda1ea00ccfcc305bed7b",
+  "contracts": {
+    "registry": {
+      "address": "0x516d806ef09673c69ad2835a03ff4ef52d8a3735",
+      "codeHash": "0x23b31b22c399e77e67a5830c670668a74c8e3d99593ee5bafe23f612ee8fa8b6",
+      "explorer": "https://explorer-test.qday.info/tx/0xd70ef083d07aa24b6a9c1a53be4fb7d4f6d9ad9bb900006dce0bea946a7228f8"
+    },
+    "evidence": {
+      "address": "0xd8785373b0176ba990e19f8b4e0e3d29e5b9a5a8",
+      "codeHash": "0x9eadbbc30870b774efc89c47ad922811f8e90ebf9ec582247ef1bd0be42c3d41",
+      "explorer": "https://explorer-test.qday.info/tx/0xe84ac5dc9fcfc6f593c6b83a8e933ceacd6c82e7948fb6308915edbf6d0a87c2"
+    },
+    "escrow": {
+      "address": "0x63a2adc3eda77d00e7839adfc5af8b52760ffb01",
+      "codeHash": "0x8ca47689aa21809ea0e71f3003612b760d29bde35f7ae47eb139c5995a8658ff",
+      "explorer": "https://explorer-test.qday.info/tx/0x11f292db841440652f56ffbb6605ac90751ca86a3cbd687df8c0918ce453fd95"
+    }
+  },
+  "receipts": [
+    {
+      "action": "GAS_client",
+      "txHash": "0x94f50bac77d6cac1bbb2e1133f6e1c79e5a15d1bcd7ff6b3fddbe6901a180a2d",
+      "blockNumber": "4435717",
+      "blockHash": "0xa6ee3fdd6e388bef298472efcde7aef2aa058456df8ce058ba0ffe69ce695843",
+      "feeUnits": "21000000000000",
+      "explorer": "https://explorer-test.qday.info/tx/0x94f50bac77d6cac1bbb2e1133f6e1c79e5a15d1bcd7ff6b3fddbe6901a180a2d"
+    },
+    {
+      "action": "GAS_contributor-1-lead",
+      "txHash": "0x5099179109c93f56cb30fb76a2177c7fae82b09c4769bdc1daa055b0fee09c87",
+      "blockNumber": "4435720",
+      "blockHash": "0xbb7e4d114b6f0d4171968c511ea2042d07cfc839e8cba2b33da130f87c544afa",
+      "feeUnits": "21000000000000",
+      "explorer": "https://explorer-test.qday.info/tx/0x5099179109c93f56cb30fb76a2177c7fae82b09c4769bdc1daa055b0fee09c87"
+    },
+    {
+      "action": "GAS_contributor-2",
+      "txHash": "0xfa340990e66f2e8e7a60aacc78a10beee3e7dd656711f9cfb29f9f6b9699758b",
+      "blockNumber": "4435724",
+      "blockHash": "0x0f2fde5b1c9eeb7c6a4d7299095848fce5839e6d419cecccd8d65935740cf553",
+      "feeUnits": "21000000000000",
+      "explorer": "https://explorer-test.qday.info/tx/0xfa340990e66f2e8e7a60aacc78a10beee3e7dd656711f9cfb29f9f6b9699758b"
+    },
+    {
+      "action": "GAS_contributor-3",
+      "txHash": "0xd07cba1ae745a178402e3e04f3d0743b3ad344d49db4752f0a29440a7bec3a4c",
+      "blockNumber": "4435728",
+      "blockHash": "0xb88c3175f570a8af088569ea70c097a3532643702c2344d1b99ce3c4d49c43a7",
+      "feeUnits": "21000000000000",
+      "explorer": "https://explorer-test.qday.info/tx/0xd07cba1ae745a178402e3e04f3d0743b3ad344d49db4752f0a29440a7bec3a4c"
+    },
+    {
+      "action": "GAS_resolver",
+      "txHash": "0x21c6b12bc870464544c1b3a940811eb951b7d206a13f2af706e70fa153a60e6e",
+      "blockNumber": "4435731",
+      "blockHash": "0x8ede18809250b61634a0adbef7bbc32c58e8cd7968e46c11e6f1dd919c8cfb63",
+      "feeUnits": "21000000000000",
+      "explorer": "https://explorer-test.qday.info/tx/0x21c6b12bc870464544c1b3a940811eb951b7d206a13f2af706e70fa153a60e6e"
+    },
+    {
+      "action": "TOKEN_TO_CLIENT",
+      "txHash": "0x7b5d8be6a58e6aab23c161401e608ad836299803edb174b7b7b242f6bf6e65cc",
+      "blockNumber": "4435734",
+      "blockHash": "0x65b40c487f0ecf1190c2de6e26527a8a36d5038929584dd6fd5f38d43bd3b43a",
+      "feeUnits": "62383000000000",
+      "explorer": "https://explorer-test.qday.info/tx/0x7b5d8be6a58e6aab23c161401e608ad836299803edb174b7b7b242f6bf6e65cc"
+    },
+    {
+      "action": "DEPLOY_AgreementRegistry",
+      "txHash": "0xd70ef083d07aa24b6a9c1a53be4fb7d4f6d9ad9bb900006dce0bea946a7228f8",
+      "blockNumber": "4435737",
+      "blockHash": "0xb1dc42cf6be982b8e7359223a2efd8243e53e1f5cec1040fb52f5380eb46c7e5",
+      "feeUnits": "1211907000000000",
+      "explorer": "https://explorer-test.qday.info/tx/0xd70ef083d07aa24b6a9c1a53be4fb7d4f6d9ad9bb900006dce0bea946a7228f8"
+    },
+    {
+      "action": "DEPLOY_EvidenceRegistry",
+      "txHash": "0xe84ac5dc9fcfc6f593c6b83a8e933ceacd6c82e7948fb6308915edbf6d0a87c2",
+      "blockNumber": "4435741",
+      "blockHash": "0xeeb2ce1d2f1f6e45357f8a622640446eded6f335395622735815ef62ddf1f9a4",
+      "feeUnits": "371188000000000",
+      "explorer": "https://explorer-test.qday.info/tx/0xe84ac5dc9fcfc6f593c6b83a8e933ceacd6c82e7948fb6308915edbf6d0a87c2"
+    },
+    {
+      "action": "DEPLOY_MilestoneEscrow",
+      "txHash": "0x11f292db841440652f56ffbb6605ac90751ca86a3cbd687df8c0918ce453fd95",
+      "blockNumber": "4435746",
+      "blockHash": "0x0a1eb26d01fd81d58e235916291f63fbc7fbe192e3929c3ea83e5ffbf4075d3e",
+      "feeUnits": "2785225000000000",
+      "explorer": "https://explorer-test.qday.info/tx/0x11f292db841440652f56ffbb6605ac90751ca86a3cbd687df8c0918ce453fd95"
+    },
+    {
+      "action": "ACTIVATE",
+      "txHash": "0x20e32391f1341e77ed6d893469bd238eee9c4c11465aab2c84ff8cd908e17176",
+      "blockNumber": "4435814",
+      "blockHash": "0x454c1e494d8e84bf024ab7ca7e68d20e72218ab6bb00986d501decbbb5648104",
+      "feeUnits": "368996000000000",
+      "explorer": "https://explorer-test.qday.info/tx/0x20e32391f1341e77ed6d893469bd238eee9c4c11465aab2c84ff8cd908e17176"
+    },
+    {
+      "action": "APPROVE",
+      "txHash": "0x005cd801d7774e964b57edcf12dcca66fa3546654c4b0d3f861c6264723fb7c8",
+      "blockNumber": "4435823",
+      "blockHash": "0x90927f23558fec395d8cd7cfe003849f6e87e2512e3bbef65d62a2ba03691eec",
+      "feeUnits": "55568000000000",
+      "explorer": "https://explorer-test.qday.info/tx/0x005cd801d7774e964b57edcf12dcca66fa3546654c4b0d3f861c6264723fb7c8"
+    },
+    {
+      "action": "FUND",
+      "txHash": "0x5c27478d97698a428f5a6cd1d32cd978f2220bfe26e70d4ba02b8b2658a3a38a",
+      "blockNumber": "4435829",
+      "blockHash": "0x0f96df73bc1817f96748d45ebb51404f0b8b742218b365eea248105d604f09bb",
+      "feeUnits": "635164000000000",
+      "explorer": "https://explorer-test.qday.info/tx/0x5c27478d97698a428f5a6cd1d32cd978f2220bfe26e70d4ba02b8b2658a3a38a"
+    },
+    {
+      "action": "ANCHOR_contributor-1-lead",
+      "txHash": "0xddef159bdf5f74c60c124512f3b4a4d77fca3969412b211199dcb554ddfd45f3",
+      "blockNumber": "4435841",
+      "blockHash": "0xb954894ba27c73f4a8dd26b388e9a2e778d653d5bb4b6a946bb4ee63f0896ea1",
+      "feeUnits": "79298000000000",
+      "explorer": "https://explorer-test.qday.info/tx/0xddef159bdf5f74c60c124512f3b4a4d77fca3969412b211199dcb554ddfd45f3"
+    },
+    {
+      "action": "SUBMIT_contributor-1-lead",
+      "txHash": "0x4f6290cf5d77c305d8833020f4213208d0f85314b3a41c6b6c1d4b06171b3248",
+      "blockNumber": "4435847",
+      "blockHash": "0xcb48bce56b850ab6afd83def732956f1f4afb14b87bbd9eafb6ca9e02ade1278",
+      "feeUnits": "89990000000000",
+      "explorer": "https://explorer-test.qday.info/tx/0x4f6290cf5d77c305d8833020f4213208d0f85314b3a41c6b6c1d4b06171b3248"
+    },
+    {
+      "action": "ANCHOR_contributor-2",
+      "txHash": "0xf929c229c2dd4375fd87a4c09c7e67abc9711f928797bd97f811f804181c94c4",
+      "blockNumber": "4435857",
+      "blockHash": "0x2945184b6ec243f5722b3956412b82fab1d7570307eb4e7c0af8cd3b1889943b",
+      "feeUnits": "79298000000000",
+      "explorer": "https://explorer-test.qday.info/tx/0xf929c229c2dd4375fd87a4c09c7e67abc9711f928797bd97f811f804181c94c4"
+    },
+    {
+      "action": "SUBMIT_contributor-2",
+      "txHash": "0xd86d427a35abb756e3fafd2510fa213eae6c9bd40fd0fd5f1fec682bb330168a",
+      "blockNumber": "4435875",
+      "blockHash": "0xb1b47c3faec53244ccc46f31e65d37bd4ea3d2ea07a004a055bb04c3e544b94d",
+      "feeUnits": "89990000000000",
+      "explorer": "https://explorer-test.qday.info/tx/0xd86d427a35abb756e3fafd2510fa213eae6c9bd40fd0fd5f1fec682bb330168a"
+    },
+    {
+      "action": "ANCHOR_contributor-3",
+      "txHash": "0x2f5d97218a4afd09352b532ba1b3162aebbd6c33ca9eb9458efa6f2501eb2534",
+      "blockNumber": "4435897",
+      "blockHash": "0x9f24bad6dc361f56a5f3d88219110b82dffdac9011b9d43e8418cc5169cafb0d",
+      "feeUnits": "79298000000000",
+      "explorer": "https://explorer-test.qday.info/tx/0x2f5d97218a4afd09352b532ba1b3162aebbd6c33ca9eb9458efa6f2501eb2534"
+    },
+    {
+      "action": "SUBMIT_contributor-3",
+      "txHash": "0xbc89f2b11bdfec55674e342e2495aae512a078685478890c3ddd1a2acd47df79",
+      "blockNumber": "4435904",
+      "blockHash": "0xe46e875fa5f276c10637c65e91fbc627198612ac89cd3213e59046a493be2618",
+      "feeUnits": "89990000000000",
+      "explorer": "https://explorer-test.qday.info/tx/0xbc89f2b11bdfec55674e342e2495aae512a078685478890c3ddd1a2acd47df79"
+    },
+    {
+      "action": "ACCEPT_contributor-1-lead",
+      "txHash": "0xc8e127da981ddb3a4cd065127ece7a0c4945916906d4efbff274b5be60a3971d",
+      "blockNumber": "4435921",
+      "blockHash": "0x9d20ce0aee78c3a808b9b57477d005e58bd8351ff46967cb71c6f6cd9fbdf945",
+      "feeUnits": "66242000000000",
+      "explorer": "https://explorer-test.qday.info/tx/0xc8e127da981ddb3a4cd065127ece7a0c4945916906d4efbff274b5be60a3971d"
+    },
+    {
+      "action": "ACCEPT_contributor-3",
+      "txHash": "0x631151d69c9fb8af916538587861697233d1627df17431d7a1e8b3b0b3cd542d",
+      "blockNumber": "4435926",
+      "blockHash": "0x1d50281f24a2671c5429d70720ba481a4390b3c9376468c0a90a488693e8a0b7",
+      "feeUnits": "66242000000000",
+      "explorer": "https://explorer-test.qday.info/tx/0x631151d69c9fb8af916538587861697233d1627df17431d7a1e8b3b0b3cd542d"
+    },
+    {
+      "action": "DISPUTE",
+      "txHash": "0x53ab187f32b5fadc78d6b8184c7d69e6e7ea371c03da6d3dd7471a7374376544",
+      "blockNumber": "4435932",
+      "blockHash": "0xce7e6e528963b655e544e857410f3f08587b1a0bd099ea018e2783dedbfc5f18",
+      "feeUnits": "89311000000000",
+      "explorer": "https://explorer-test.qday.info/tx/0x53ab187f32b5fadc78d6b8184c7d69e6e7ea371c03da6d3dd7471a7374376544"
+    },
+    {
+      "action": "CLAIM_contributor-1-lead",
+      "txHash": "0xc5967fab083350f0be36c0198555975f2bac20b4601d1eac59b1ef5c03c71152",
+      "blockNumber": "4435994",
+      "blockHash": "0x8616c4d09b5fa07b26400f1c126273dcadd6aab76683019bf7a09d2be36f1e0b",
+      "feeUnits": "201675000000000",
+      "explorer": "https://explorer-test.qday.info/tx/0xc5967fab083350f0be36c0198555975f2bac20b4601d1eac59b1ef5c03c71152"
+    },
+    {
+      "action": "CLAIM_contributor-3",
+      "txHash": "0xdad7d98de8a103f707f9aba71bf80f449fa5bcf66a393180d40496c51d931bcd",
+      "blockNumber": "4436002",
+      "blockHash": "0xff30c23e422ce38e1ca732b4e97b6046dce74ce16d3d329b82af1e1dd1b15f11",
+      "feeUnits": "167475000000000",
+      "explorer": "https://explorer-test.qday.info/tx/0xdad7d98de8a103f707f9aba71bf80f449fa5bcf66a393180d40496c51d931bcd"
+    },
+    {
+      "action": "RESOLVE",
+      "txHash": "0xf2f7b61e0cd9731413ccff9ac9f2c37770996b95ef00b9b51ae3a8e326f5085e",
+      "blockNumber": "4436027",
+      "blockHash": "0x1ca24744eb9c678682ace411597ee56128315b68c7306834558b26379f87ea04",
+      "feeUnits": "89485000000000",
+      "explorer": "https://explorer-test.qday.info/tx/0xf2f7b61e0cd9731413ccff9ac9f2c37770996b95ef00b9b51ae3a8e326f5085e"
+    },
+    {
+      "action": "CLAIM_contributor-2",
+      "txHash": "0x6790d4650333cd7f0c8ac997ed490adcc7e95e8d78ab9bb04f56b90de1b04c6c",
+      "blockNumber": "4436047",
+      "blockHash": "0xd9f4f9e26f81893a1fb86624225cc52d3502301ad0b88ff9c1920d8903d74f97",
+      "feeUnits": "223860000000000",
+      "explorer": "https://explorer-test.qday.info/tx/0x6790d4650333cd7f0c8ac997ed490adcc7e95e8d78ab9bb04f56b90de1b04c6c"
+    },
+    {
+      "action": "GITHUB_SOURCE_ANCHOR",
+      "txHash": "0x910c8064af0763442c5cf681baefdadd4eb4bd0b6c00d415e4cf990ec822e969",
+      "blockNumber": "4669375",
+      "blockHash": "0xd9795c76e0a78fee1a9389b1cf9812fc99d5d8a8ab37137daafafd1f28e4fba0",
+      "feeUnits": "79298000000000",
+      "explorer": "https://explorer-test.qday.info/tx/0x910c8064af0763442c5cf681baefdadd4eb4bd0b6c00d415e4cf990ec822e969"
+    }
+  ],
+  "accounting": {
+    "totalFunded": "2000000",
+    "totalOutstanding": "0",
+    "totalPaid": "1600000",
+    "totalRefunded": "400000"
+  },
+  "escrowTokenUnits": "0",
+  "clientAllowanceUnits": "0",
+  "balances": {
+    "deployer": {
+      "address": "0xa0de621ab649ec66fe9e27f145fd4c519d52a90c",
+      "nativeUnits": "895095301000000000",
+      "tokenUnits": "3000000"
+    },
+    "client": {
+      "address": "0xa010c0ec690b94febf22a92e7ef2f49819a9383e",
+      "nativeUnits": "19087473000000000",
+      "tokenUnits": "400000"
+    },
+    "contributor-1-lead": {
+      "address": "0x0f12709ae4bb04d12ff4a40d8832ccefac5a3ff9",
+      "nativeUnits": "19549739000000000",
+      "tokenUnits": "800000"
+    },
+    "contributor-2": {
+      "address": "0xe59264f89ac10fa40e5e3e0aaf09e876014a6562",
+      "nativeUnits": "19606852000000000",
+      "tokenUnits": "300000"
+    },
+    "contributor-3": {
+      "address": "0x2cfa0c5219c3130e2b3e01b25cc89e13d8df057e",
+      "nativeUnits": "19663237000000000",
+      "tokenUnits": "500000"
+    },
+    "resolver": {
+      "address": "0x9bf1b664091cbcce6932f5898c716edcfcd910c2",
+      "nativeUnits": "19910515000000000",
+      "tokenUnits": "0"
+    }
+  },
+  "totalGasFeesUnits": "7086883000000000",
+  "nativeConservation": true,
+  "tokenConservation": true,
+  "transactionsBroadcast": 0,
+  "scope": "Fresh canonical receipts/code/bindings/accounting. Existing independent GitHub Merkle verification retained separately; no GitHub reauthentication."
+}

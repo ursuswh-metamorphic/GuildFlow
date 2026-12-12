@@ -5,6 +5,7 @@ import { Detail, Feedback, Field, Form, Json, Panel, text } from "./ui";
 import { ScopeWizard } from "./scope-wizard";
 import { tokenLabel } from "../lib/token-display";
 import { AlignmentReview } from "./alignment-review";
+import { ExecutionReview } from "./execution-review";
 
 type S<
   K extends keyof import("../../../packages/shared/api").components["schemas"],
@@ -39,8 +40,10 @@ export function IntelligenceWorkspace({
   const [autoAnalyze, setAutoAnalyze] = useState(false);
   const [message, setMessage] = useState("");
   const [claims, setClaims] = useState<S<"ClaimRecommendations">>();
+  const [preferenceHistory, setPreferenceHistory] = useState<{analysisId:string;rows:Record<string,unknown>[]}>();
   const [evidenceMatrix, setEvidenceMatrix] = useState<S<"EvidenceMatrix">>();
   const [matrixError, setMatrixError] = useState<unknown>();
+  const [matrixRevision, setMatrixRevision] = useState(0);
   const [freshness, setFreshness] = useState<S<"AnalysisFreshness">>();
   const base = `/projects/${project.id}/intelligence`;
   const currency = tokenLabel(project);
@@ -63,7 +66,7 @@ export function IntelligenceWorkspace({
       .then((value) => { if (current) setEvidenceMatrix(value); })
       .catch((reason) => { if (current) setMatrixError(reason); });
     return () => { current = false; };
-  }, [base]);
+  }, [base,project.activeVersion,matrixRevision]);
   const pending = data?.analyses.some((a) =>
     ["QUEUED", "RUNNING"].includes(a.status),
   );
@@ -500,6 +503,7 @@ export function IntelligenceWorkspace({
         </Panel>
       )}
       <Panel title="Requirement & evidence matrix">
+        <button type="button" onClick={() => setMatrixRevision(value => value+1)}>Refresh criteria and evidence</button>
         <p>
           Source, integrity, semantic relevance, functional verification and human
           acceptance are separate. This read-only review makes no model request
@@ -513,15 +517,18 @@ export function IntelligenceWorkspace({
             <h3>Signed criterion · agreement v{row.agreementVersion}</h3>
             <p>{row.acceptanceCriterion}</p>
             {row.evidence.length === 0 && <p>Missing evidence: no record in this milestone scope.</p>}
-            {row.evidence.map((record) => (
-              <div key={record.id}>
-                <code>{record.id}</code>
-                <p>Source: {record.sourceAuthentication.replaceAll("_", " ")} at collection.</p>
-                <p>Integrity: {record.integrity.replaceAll("_", " ")}.</p>
-                <p>Semantic reviews appear separately in assessment history. Functional verification: not assessed.</p>
-                <p>Human acceptance: review the separate scoped settlement record.</p>
+            {row.evidence.map((record,index) => (
+              <div className="review-term" key={record.id}>
+                <h4>Evidence {index+1} · {record.sourceAuthentication.replaceAll("_", " ")}</h4>
+                <p>Integrity: {record.integrity.replaceAll("_", " ").toLowerCase()}.</p>
+                <Detail title={`Evidence ${index+1} exact identity and revision`}>
+                  <p className="hash">Record {record.id}</p>
+                  <p className="hash">Content {record.contentHash}</p>
+                  <p>Source revision {record.sourceRevision}</p>
+                </Detail>
               </div>
             ))}
+            <p>Semantic reviews and claimed functional reports appear below. Human acceptance stays in the separate settlement record.</p>
             <p>Uncertainty remains. Source verification, a merged PR or a hash is not proof of quality.</p>
           </section>
         ))}
@@ -598,6 +605,19 @@ export function IntelligenceWorkspace({
                   </section>
                 );
               })}
+              <Detail title="Recorded preference history">
+                <p>New observations are append-only. Earlier latest decisions are shown separately; missing history is not reconstructed.</p>
+                <button type="button" onClick={() => void action(async () => {
+                  const rows=await api<Record<string,unknown>[]>(`/intelligence/analyses/${job.id}/preference-history`);
+                  setPreferenceHistory({analysisId:job.id,rows});
+                })}>Read preference observations</button>
+                {preferenceHistory?.analysisId === job.id && (preferenceHistory.rows.length ? preferenceHistory.rows.map(row =>
+                  <article className="review-term" key={String(row.id)}>
+                    <p>{String(row.decision)} · option {String(row.optionId)} · agreement v{String(row.agreementVersion)}</p>
+                    <p>Participant {String(row.participantId)} · observed {new Date(String(row.observedAt)).toLocaleString()}</p>
+                    <p>{String(row.note)}</p>
+                  </article>) : <p>No append-only preference observations recorded.</p>)}
+              </Detail>
               {canPropose && (
                 <>
                   <button
@@ -692,7 +712,7 @@ export function IntelligenceWorkspace({
       {notice && <p role="status">{notice}</p>}
       <Panel
         title="Verified settlement review"
-        className={job ? "intelligence-settlement" : ""}
+        className="intelligence-settlement"
       >
         <p>
           Read-only claim eligibility uses confirmed contract state. AI cannot
@@ -735,6 +755,7 @@ export function IntelligenceWorkspace({
             )}
           </>
         )}
+        <ExecutionReview projectId={project.id} claims={claims} currency={currency} />
       </Panel>
     </div>
   );

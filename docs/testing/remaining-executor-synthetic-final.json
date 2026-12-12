@@ -1,0 +1,162 @@
+{
+  "kind": "ACTUAL_NEW_SYNTHETIC_EXECUTOR_REGRESSION",
+  "custody": {
+    "authenticated": true,
+    "persistent": true,
+    "restoredReadbackOnly": true,
+    "restoredCanonicalReceipt": "CONFIRMED"
+  },
+  "chainId": 31337,
+  "mandateId": "3f44dfa9-75b9-4e0e-b7a4-d27e1afbe45a",
+  "projectId": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8b883bad567b983a1c38421c6",
+  "milestoneId": "0xabababababababababababababababababababababababababababababababab",
+  "payee": "0x15d34aaf54267db7d7c367839aaf71a00a2c6a65",
+  "client": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+  "executor": "0xa0ee7a142d267c1f36714e4a8f75612f20a79720",
+  "escrow": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
+  "token": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+  "tokenSymbol": "MOCK",
+  "setupReceipts": [
+    {
+      "transactionHash": "0x591fb5a1cfd6a204c450c49c01b7aa5405b2db23e626d4417a93aceb95853967",
+      "blockHash": "0x8d14b44e5429a8b86353555f481df93ea7d408c5868adb7215ada18d49c429ef"
+    },
+    {
+      "transactionHash": "0x4c8f84e81de5bedfd46ba0faf1b303aa8149ff29b3ff366656ace3e564f731aa",
+      "blockHash": "0xde29be1e666056ef130913bde9a56e7f4c5c1cd184ce6a1b3d63d65d4ec411f3"
+    },
+    {
+      "transactionHash": "0x3abebb7dcf208caf2d075302f1bf006bb2e63f7e8e8480f6e36817ac5856642b",
+      "blockHash": "0xd1c3847fcc3b9d1d5e2b3438a401fe257cbdde5fc4fd22131aba7d043abebbd9"
+    },
+    {
+      "transactionHash": "0xb818f2e8a67c9ba452a3d288625f05b5ef17a55c857a15f50e6827e9827d55f5",
+      "blockHash": "0x7d5185a3d5f5e863d11ac10dffca251793c11085966b48099112048cca5fca75"
+    },
+    {
+      "transactionHash": "0xc0761a3dfeed88a1d0cd0aa7db0f1545cecf304d049f79d12a108448a88e63bf",
+      "blockHash": "0x61fd047adedd539fd1f58b4c74d2af94285c6a34440bf09a7eb11e305842da7b"
+    },
+    {
+      "transactionHash": "0x073896017780bd0f6835c34cd85d092c32adb44fb28830acf39417d8a23e262b",
+      "blockHash": "0x70fdfdbfb8bc988330339058ea180910cf8aeb116592aab340228e9da6be8a30"
+    },
+    {
+      "transactionHash": "0xdf09b0502390569c8c5c4cfec81290af5eb36c34d32eb889256b027cc3609a5d",
+      "blockHash": "0x7acac4efb506dfe8be8a0a21c9dad36a2abd77da898ca79654b4a78e55208cb8"
+    },
+    {
+      "transactionHash": "0x164e101ca43c37dd4ab5b526aa316767b2cb02cd65bedd654a3093c96d8f2655",
+      "blockHash": "0x1b6c9fd2b822f08e9e0294c8d5504d00d3f15577f1f2c1a7c7d7687273944053"
+    },
+    {
+      "transactionHash": "0x7f82e8156cba9656d3d97ac8dbedd5534e55bdccb596a9b96bbd5784a8642b99",
+      "blockHash": "0xa8c53503cdfa8938b833d511184e5f77825198650b5fb574494a98b7cfd0a22e"
+    },
+    {
+      "transactionHash": "0xcc0759a698955c886d38cd4d6d9a814f069c9fd15d48ca4046b1d8355da862ba",
+      "blockHash": "0x3d0ba4f9c0078c84bb5cd5af0100f5e5fe9de28b0ec360e230903cf14b780f0a"
+    },
+    {
+      "transactionHash": "0x13a7c7bbb7f1af24513a2ced5ef49f9ef86a9c395b8cecb8ad1b4e2cb05b1a80",
+      "blockHash": "0xb98cc523e25abd414eefc86d9826406788802e76fa08cead0bfd6cfe4fe92f05"
+    }
+  ],
+  "claim": {
+    "state": "CONFIRMED",
+    "transactionHash": "0x24c6ad5d3a14de9ba27013e5a7a05bf0cc29b6c92a9f3939f797d56379444bfd",
+    "actualFee": 227758151058064,
+    "blockHash": "0xe8dfae67d86c2c6671bd5f6b1f5f3390eaa6911245da742a235f6da8c6be1fa9"
+  },
+  "originalBroadcasts": 1,
+  "replacementBroadcasts": 0,
+  "beforeTotals": [
+    2000000,
+    2000000,
+    0,
+    0
+  ],
+  "afterTotals": [
+    2000000,
+    1200000,
+    800000,
+    0
+  ],
+  "unrelatedTranchesUnchanged": true,
+  "executorTokenBalance": 0,
+  "concurrentRequests": 4,
+  "uncertainSendRecoveredByNonce": true,
+  "restartReconciliation": "CONFIRMED",
+  "rpcFixtureAdversaries": {
+    "reorg": "UNAVAILABLE",
+    "revert": "REVERTED",
+    "fee": "UNAVAILABLE",
+    "payload": "CONFLICT",
+    "unavailable": "UNAVAILABLE"
+  },
+  "appendOnlyStates": [
+    {
+      "sequence": 1,
+      "state": "AUTHORIZED"
+    },
+    {
+      "sequence": 2,
+      "state": "RESERVED"
+    },
+    {
+      "sequence": 3,
+      "state": "UNAVAILABLE"
+    },
+    {
+      "sequence": 4,
+      "state": "PENDING"
+    },
+    {
+      "sequence": 5,
+      "state": "PENDING"
+    },
+    {
+      "sequence": 6,
+      "state": "PENDING"
+    },
+    {
+      "sequence": 7,
+      "state": "PENDING"
+    },
+    {
+      "sequence": 8,
+      "state": "CONFIRMED"
+    },
+    {
+      "sequence": 9,
+      "state": "CONFIRMED"
+    },
+    {
+      "sequence": 10,
+      "state": "UNAVAILABLE"
+    },
+    {
+      "sequence": 11,
+      "state": "REVERTED"
+    },
+    {
+      "sequence": 12,
+      "state": "UNAVAILABLE"
+    },
+    {
+      "sequence": 13,
+      "state": "CONFLICT"
+    },
+    {
+      "sequence": 14,
+      "state": "UNAVAILABLE"
+    },
+    {
+      "sequence": 15,
+      "state": "CONFIRMED"
+    }
+  ],
+  "ownerKeystoresAccessed": 0,
+  "publicBroadcasts": 0,
+  "status": "PASSED"
+}

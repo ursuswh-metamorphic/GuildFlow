@@ -1,0 +1,28 @@
+# Use with compose.release.yaml and -p guildflow-remaining-qa; new synthetic volumes only.
+services:
+  anvil:
+    ports: !override ["127.0.0.1:8551:8545"]
+  mailpit:
+    ports: !override ["127.0.0.1:28027:8025"]
+  init-chain:
+    image: guildflow-remaining-tools:qa
+  migrate:
+    image: guildflow-remaining-api:qa
+    environment:
+      GUILDFLOW_ALLOWED_ORIGIN: http://localhost:3102
+  api:
+    image: guildflow-remaining-api:qa
+    ports: !override ["127.0.0.1:8102:8000"]
+    environment:
+      GUILDFLOW_ALLOWED_ORIGIN: http://localhost:3102
+  worker:
+    image: guildflow-remaining-api:qa
+    environment:
+      GUILDFLOW_ALLOWED_ORIGIN: http://localhost:3102
+  web:
+    image: guildflow-remaining-web:qa
+    ports: !override ["127.0.0.1:3102:3000"]
+  seed:
+    image: guildflow-remaining-api:qa
+    environment:
+      GUILDFLOW_ALLOWED_ORIGIN: http://localhost:3102

@@ -1,0 +1,85 @@
+{
+  "kind": "ACTUAL_SYNTHETIC_APPLICATION_BROWSER_REVIEW",
+  "screens": [
+    {
+      "role": "lead",
+      "screen": "Contribution review",
+      "width": 1440,
+      "file": "docs/design/remaining/lead-contribution-review-1440.png",
+      "axeViolations": 0,
+      "horizontalOverflow": false
+    },
+    {
+      "role": "lead",
+      "screen": "Contribution review",
+      "width": 768,
+      "file": "docs/design/remaining/lead-contribution-review-768.png",
+      "axeViolations": 0,
+      "horizontalOverflow": false
+    },
+    {
+      "role": "lead",
+      "screen": "Contribution review",
+      "width": 390,
+      "file": "docs/design/remaining/lead-contribution-review-390.png",
+      "axeViolations": 0,
+      "horizontalOverflow": false
+    },
+    {
+      "role": "lead",
+      "screen": "Executor review",
+      "width": 1440,
+      "file": "docs/design/remaining/lead-executor-review-1440.png",
+      "axeViolations": 0,
+      "horizontalOverflow": false
+    },
+    {
+      "role": "lead",
+      "screen": "Executor review",
+      "width": 768,
+      "file": "docs/design/remaining/lead-executor-review-768.png",
+      "axeViolations": 0,
+      "horizontalOverflow": false
+    },
+    {
+      "role": "lead",
+      "screen": "Executor review",
+      "width": 390,
+      "file": "docs/design/remaining/lead-executor-review-390.png",
+      "axeViolations": 0,
+      "horizontalOverflow": false
+    }
+  ],
+  "pageErrors": [],
+  "modelRequests": 0,
+  "walletRequests": 0,
+  "financialMutations": 0,
+  "responseSubstitution": false,
+  "checks": {
+    "selectedPrivateSpanPreview": true,
+    "providerDisabledNoEgress": true,
+    "claimedWitnessRecordedThroughUi": true,
+    "keyboardFocusable": {
+      "tag": "SUMMARY",
+      "visible": true
+    },
+    "settledTrancheNotReoffered": true
+  },
+  "accessibilityFailures": [
+    {
+      "id": "target-size",
+      "screen": "Evidence center",
+      "width": 1440,
+      "nodes": [
+        {
+          "target": [
+            ".jump"
+          ],
+          "summary": "Fix any of the following:\n  Target has insufficient size (228.9px by 19.2px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 23.2px instead of at least 24px."
+        }
+      ]
+    }
+  ],
+  "status": "FAILED",
+  "error": "Evidence center axe 1440\n+ actual - expected\n\n+ [\n+   {\n+     id: 'target-size',\n+     nodes: 1\n+   }\n+ ]\n- []\n"
+}

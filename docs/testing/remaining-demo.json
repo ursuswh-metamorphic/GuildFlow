@@ -1,0 +1,111 @@
+{
+  "kind": "SCRIPTED_SYNTHETIC_DOCKER_DEMO_NOT_HUMAN_ACCEPTANCE",
+  "status": "PASSED",
+  "chainId": 31337,
+  "projectId": "3157f868-6a2c-4500-a40a-c5b2f0c56f33",
+  "agreementId": "0e9ee9bc-b461-4d55-bfc7-56605ea95519",
+  "issueId": "c5fcf05c-c8f8-407b-bf86-fe3e754340e9",
+  "emails": [
+    "demo-lead@example.com",
+    "demo-contributor-2@example.com",
+    "demo-contributor-3@example.com",
+    "demo-client@example.com",
+    "demo-resolver@example.com"
+  ],
+  "transactions": [
+    {
+      "action": "ACTIVATE_LOCAL_V1",
+      "txHash": "0xf085ed17cf1467c0b00e6fe16fe59cf18a376cf3c5d59113a21d92fce82acfaf",
+      "blockNumber": "0x26"
+    },
+    {
+      "action": "TRANSFER_MOCK_TOKEN",
+      "txHash": "0x656c13dcb6a1b1d0a40fd2257e5eb3efa7ce5448489da23707e1aca40e0b448a",
+      "blockNumber": "0x28"
+    },
+    {
+      "action": "APPROVE_TOKEN",
+      "txHash": "0x49bcd4bbeae9a223173222f385e04720560f289b78b5cbe3beffcc7465467481",
+      "blockNumber": "0x2a"
+    },
+    {
+      "action": "FUND",
+      "txHash": "0xb59da657f2e17afb6411f0bdfdf5872ff8b0faf175fc275e058e2ea1c17d0697",
+      "blockNumber": "0x2c"
+    },
+    {
+      "action": "ANCHOR",
+      "txHash": "0xfad6c73e426dc2d139e5b4f5f13bb7bfe3651bea009464ab866ae2105637b2a7",
+      "blockNumber": "0x2e"
+    },
+    {
+      "action": "SUBMIT",
+      "txHash": "0x55f06fb0bd5d024eb9fa0d1e450c1972093194cc3de5bf397017861d9b3ad32b",
+      "blockNumber": "0x30"
+    },
+    {
+      "action": "ANCHOR",
+      "txHash": "0x510c5c073cf16b07235d61d1f685f8485a161b3daa0057dd9ed31c239c903a4c",
+      "blockNumber": "0x32"
+    },
+    {
+      "action": "SUBMIT",
+      "txHash": "0x54ec9e8908f39bff5c72e6aa8e39c9803ab0cae1a398158c71ddb760d57d8887",
+      "blockNumber": "0x34"
+    },
+    {
+      "action": "ANCHOR",
+      "txHash": "0x389e66dcbb1d9958d7ac318e545f78dd139147871e236fc8e1a7916692fc398a",
+      "blockNumber": "0x36"
+    },
+    {
+      "action": "SUBMIT",
+      "txHash": "0xff4e52a471d296ccc33524d5f66da499648ad48598bdcafb65983fbecd9f74a1",
+      "blockNumber": "0x38"
+    },
+    {
+      "action": "ACCEPT",
+      "txHash": "0x0312b51304282fc57300c184592414cb37c47224437088c6a7caed6bc5e3d3ce",
+      "blockNumber": "0x3a"
+    },
+    {
+      "action": "ACCEPT",
+      "txHash": "0x418b2f4776b6a626367066e790b1ab6df59d4cd837618dfa74ec91c7564f46b9",
+      "blockNumber": "0x3c"
+    },
+    {
+      "action": "DISPUTE",
+      "txHash": "0xfe6e05c76f35be7d42831a668f4972a9cca512e32922f0f7cfd706c7bfa31b21",
+      "blockNumber": "0x3e"
+    },
+    {
+      "action": "RESOLVE",
+      "txHash": "0x24955387fa2663f6334fc9d965b03f70668086fd734599e9d3209e29aff71403",
+      "blockNumber": "0x40"
+    },
+    {
+      "action": "CLAIM",
+      "txHash": "0x6cdaca35d881913ee4a433c94caf43e619dcce9df4d9264edcfdb58e1d87c325",
+      "blockNumber": "0x5c"
+    },
+    {
+      "action": "CLAIM",
+      "txHash": "0x2c99946673eb4143d1943a2a899c194008e577e29d1ab6edd455fd7ea6d38d95",
+      "blockNumber": "0x5e"
+    },
+    {
+      "action": "CLAIM",
+      "txHash": "0x17195fd6d0606c23f2aef6cda7dd9bd25eb75a220b79266e0cc300e5a5cfe866",
+      "blockNumber": "0x60"
+    }
+  ],
+  "summary": {
+    "budget": "2000000",
+    "outstanding": "0",
+    "paid": "1600000",
+    "refunded": "400000"
+  },
+  "actualLlmCalls": 0,
+  "publicChainTransactions": 0,
+  "githubSourceVerified": false
+}

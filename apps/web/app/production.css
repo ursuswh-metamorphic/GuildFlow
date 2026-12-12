@@ -388,3 +388,7 @@ body[data-edition="assembly"] .dispatch > .paper {
     grid-row: auto;
   }
 }
+.paper a.jump {
+  min-height: 44px;
+  padding-block: 8px;
+}

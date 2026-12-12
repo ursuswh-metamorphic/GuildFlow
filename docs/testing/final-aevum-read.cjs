@@ -3,6 +3,8 @@ const fs=require('node:fs'), path=require('node:path'), assert=require('node:ass
 const stage=path.join(process.env.LOCALAPPDATA,'Temp/GuildFlow-phase4-20261209/node');
 const {createPublicClient,http,keccak256,parseAbi}=require(path.join(stage,'node_modules/viem'));
 const read=file=>JSON.parse(fs.readFileSync(file,'utf8'));
+const output=process.argv.find(value=>value.startsWith('--output='))?.slice(9)||'final-aevum-read.json';
+assert.match(output,/^(?:final|remaining)-[a-z0-9-]+\.json$/,'Expected safe report basename');
 (async()=>{
   const client=createPublicClient({transport:http('https://rpc-test.qday.info',{retryCount:0,timeout:20000})});
   assert.equal(await client.getChainId(),44005);
@@ -52,6 +54,6 @@ const read=file=>JSON.parse(fs.readFileSync(file,'utf8'));
     snapshotBlock:String(block.number),snapshotHash:block.hash,contracts:Object.fromEntries(Object.entries(manifests).map(([k,v])=>[k,{address:v.address,codeHash:v.codeHash,explorer:v.explorer}])),
     receipts,accounting,escrowTokenUnits:String(held),clientAllowanceUnits:String(allowance),balances,totalGasFeesUnits:String(fees),nativeConservation:true,tokenConservation:true,
     transactionsBroadcast:0,scope:'Fresh canonical receipts/code/bindings/accounting. Existing independent GitHub Merkle verification retained separately; no GitHub reauthentication.'};
-  fs.writeFileSync('docs/testing/final-aevum-read.json',JSON.stringify(report,null,2)+'\n');
+  fs.writeFileSync('docs/testing/'+output,JSON.stringify(report,null,2)+'\n');
   console.log(JSON.stringify({status:report.status,receipts:receipts.length,block:report.snapshotBlock,accounting,transactionsBroadcast:0}));
 })().catch(error=>{console.error('READ_ONLY_AEVUM_VERIFICATION_FAILED: '+error.name);process.exitCode=1;});
