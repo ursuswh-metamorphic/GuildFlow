@@ -821,6 +821,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/projects/{project_id}/intelligence/evidence-matrix": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Evidence Review Matrix */
+        get: operations["evidence_review_matrix_api_v1_projects__project_id__intelligence_evidence_matrix_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/projects/{project_id}/intelligence/issues": {
         parameters: {
             query?: never;
@@ -1287,6 +1304,32 @@ export interface components {
             /** Version */
             version: string;
         };
+        /** AlignmentFinding */
+        AlignmentFinding: {
+            /** Acceptancecriterion */
+            acceptanceCriterion: string;
+            /** Agreementversion */
+            agreementVersion: string;
+            /** Citations */
+            citations: components["schemas"]["Citation"][];
+            /** Contradictoryevidence */
+            contradictoryEvidence: components["schemas"]["Citation"][];
+            /** Evidencereferences */
+            evidenceReferences: string[];
+            /**
+             * Judgement
+             * @enum {string}
+             */
+            judgement: "SUPPORTS" | "PARTIALLY_SUPPORTS" | "DOES_NOT_SUPPORT" | "CONTRADICTS" | "INSUFFICIENT_EVIDENCE";
+            /** Missingevidence */
+            missingEvidence: string[];
+            /** Obligationid */
+            obligationId: string;
+            /** Recommendedhumanreview */
+            recommendedHumanReview: string;
+            /** Uncertainty */
+            uncertainty: string[];
+        };
         /** Allocation */
         Allocation: {
             /** Amount */
@@ -1380,6 +1423,7 @@ export interface components {
             result: components["schemas"]["AnalysisResult"] | null;
             /** Sequence */
             sequence: number;
+            stageResults?: components["schemas"]["StageResults"];
             /** Status */
             status: string;
             /** Trace */
@@ -1736,6 +1780,53 @@ export interface components {
                 [key: string]: unknown;
             };
         };
+        /** EvidenceMatrix */
+        EvidenceMatrix: {
+            /** Agreementversion */
+            agreementVersion: string;
+            /** Contexthash */
+            contextHash: string;
+            /**
+             * Financialauthority
+             * @default false
+             * @constant
+             */
+            financialAuthority: false;
+            /**
+             * Privatebytesshared
+             * @default false
+             * @constant
+             */
+            privateBytesShared: false;
+            /**
+             * Providerrequests
+             * @default 0
+             * @constant
+             */
+            providerRequests: 0;
+            /** Rows */
+            rows: components["schemas"]["EvidenceMatrixRow"][];
+        };
+        /** EvidenceMatrixRow */
+        EvidenceMatrixRow: {
+            /** Acceptancecriterion */
+            acceptanceCriterion: string;
+            /** Agreementversion */
+            agreementVersion: string;
+            /** Evidence */
+            evidence: components["schemas"]["MatrixEvidence"][];
+            finding?: components["schemas"]["AlignmentFinding"] | null;
+            /** Milestoneid */
+            milestoneId: string;
+            /** Obligationid */
+            obligationId: string;
+            /**
+             * Reviewrequired
+             * @default true
+             * @constant
+             */
+            reviewRequired: true;
+        };
         /** EvidencePage */
         EvidencePage: {
             /** Items */
@@ -2071,6 +2162,41 @@ export interface components {
         LoginVerify: {
             /** Token */
             token: string;
+        };
+        /** MatrixEvidence */
+        MatrixEvidence: {
+            /**
+             * Functionalverification
+             * @default NOT_ASSESSED
+             * @constant
+             */
+            functionalVerification: "NOT_ASSESSED";
+            /**
+             * Humanacceptance
+             * @default CHECK_SEPARATE_SETTLEMENT
+             * @constant
+             */
+            humanAcceptance: "CHECK_SEPARATE_SETTLEMENT";
+            /** Id */
+            id: string;
+            /**
+             * Integrity
+             * @enum {string}
+             */
+            integrity: "VERIFIED_SNAPSHOT_AND_RECORD" | "UNAVAILABLE" | "MISMATCH";
+            /** Recordhash */
+            recordHash: string;
+            /**
+             * Semanticalignment
+             * @default NOT_ASSESSED
+             * @constant
+             */
+            semanticAlignment: "NOT_ASSESSED";
+            /**
+             * Sourceauthentication
+             * @enum {string}
+             */
+            sourceAuthentication: "RECORDED" | "SOURCE_VERIFIED";
         };
         /** MemberView */
         MemberView: {
@@ -2532,6 +2658,15 @@ export interface components {
             signature: string;
             /** Signer */
             signer: string;
+        };
+        /** StageResults */
+        StageResults: {
+            analysis?: components["schemas"]["AnalysisOutput"] | null;
+            grounding?: components["schemas"]["GroundingOutput"] | null;
+            /** Impacts */
+            impacts?: components["schemas"]["ImpactView"][] | null;
+            mediation?: components["schemas"]["HowOutput"] | null;
+            when?: components["schemas"]["WhenOutput"] | null;
         };
         /** SyncView */
         SyncView: {
@@ -7891,6 +8026,109 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["DiscussionView"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Request Entity Too Large */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    evidence_review_matrix_api_v1_projects__project_id__intelligence_evidence_matrix_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EvidenceMatrix"];
                 };
             };
             /** @description Bad Request */

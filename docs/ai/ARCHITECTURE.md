@@ -1,5 +1,15 @@
 # Advisory intelligence architecture
 
+## Product reliability update — 12 December 2026
+
+Prompt **guildflow-intelligence-14** preserves signed sources/full server graph while composition receives compact candidate/citation/grounding-status/uncertainty facts instead of repeated earlier-model explanations. Numeric HTTP diagnostics distinguish observed rate headers from body-size hypotheses; raw provider prose/credentials are not public trace fields. Exact component sizes and explicit conservative wire/input-plus-output bounds fail before sending an over-budget request.
+
+Migration **0010** adds typed validated-stage observations. They append after stage policy validation and current-context/authorization checks, cannot overwrite prior observations, and remain immutable after terminal status. Failed jobs are never reopened automatically and incomplete observations cannot supply preferences/proposals. Historical failed outputs that were not recorded are not reconstructed. Generated API/types are updated atomically.
+
+The authenticated read-only evidence matrix maps canonical active-version milestone criteria to immutable milestone-scoped evidence. It checks local canonical-record/snapshot integrity without exporting/decrypting bytes into model context. Source authentication, integrity, semantic alignment, functional verification and human acceptance remain five separate facts. The pure optional alignment adapter has five **GuildFlow product labels**, exact source handles, criterion/version/evidence membership/coverage gates and no financial output. It is not connected to an automatic provider-triggering API/worker; live semantic evaluation/new raw-evidence disclosure are not claimed. Matrix semantic/functional fields remain NOT_ASSESSED until an appropriately authorized assessment exists.
+
+PAIChecker was statically inspected at `0f0a2aee87a3cfb40c92120c47225c4d83cb3dd7`; its issue/PR mismatch distinction informs this small independent adapter. Its multi-agent shell/code-validation runner was not installed/executed. No AP2/ERC executor compatibility or autonomous settlement exists. [Current root causes](RELIABILITY_ROOT_CAUSE.md).
+
 Phase 4 extends the modular monolith. The workflow is request → authorized context → typed extraction → independent grounding → deterministic source gate → graph impacts → decide when → optionally decide how → human preferences/review → existing proposals/votes/signatures. It never signs or broadcasts.
 
 | Module | Responsibility |

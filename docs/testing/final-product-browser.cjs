@@ -3,9 +3,10 @@ const fs=require('node:fs'), path=require('node:path'), assert=require('node:ass
 const stage=path.join(process.env.LOCALAPPDATA,'Temp/GuildFlow-phase4-20261209/node');
 const {chromium}=require(path.join(stage,'node_modules/playwright'));
 const AxeBuilder=require(path.join(stage,'node_modules/@axe-core/playwright')).default;
-const aevum=process.argv.includes('--aevum-readonly');
-const reportFile=aevum?'docs/testing/final-aevum-product-browser.json':'docs/testing/final-product-browser.json';
-const out='docs/design/release';fs.mkdirSync(out,{recursive:true});
+const product=process.argv.includes('--product-review');
+const aevum=product||process.argv.includes('--aevum-readonly');
+const reportFile=product?'docs/testing/product-browser.json':aevum?'docs/testing/final-aevum-product-browser.json':'docs/testing/final-product-browser.json';
+const out=product?'docs/design/product':'docs/design/release';fs.mkdirSync(out,{recursive:true});
 const report={kind:'ACTUAL_AUTHENTICATED_APPLICATION_BROWSER_REVIEW',screens:[],pageErrors:[],modelCalls:0,walletRequests:0,financialMutations:0,renderInterception:false};
 async function login(context,origin,mailpit,email) {
   const headers={Origin:origin};
@@ -54,7 +55,15 @@ async function login(context,origin,mailpit,email) {
           if(name==='Agreement intelligence') {
             const intelligence=await(await context.request.get(origin+`/api/v1/projects/${project.id}/intelligence`)).json();
             await page.getByLabel(/^Negotiation issue/).selectOption(aevum?'eb4e2bc8-d3fc-4b06-85ac-e64b4f4ccf74':intelligence.issues[0].id);
-            if(aevum) await page.getByText('The project context exceeded a model input limit.',{exact:false}).waitFor();
+            if(product) {
+              const job=intelligence.analyses.find(j=>j.issueId==='eb4e2bc8-d3fc-4b06-85ac-e64b4f4ccf74');
+              report.actualAnalysis={id:job.id,status:job.status,promptVersion:job.promptVersion,requests:job.trace.requests};
+              if(job.status==='FAILED'&&job.errorCode==='CONTEXT_LIMIT') {
+                await page.getByText('Analysis stopped before the next model request exceeded its input or output budget.',{exact:false}).waitFor();
+              } else if(job.status==='SUCCEEDED') {
+                await page.getByRole('heading',{name:'Candidate requirements',exact:true}).waitFor();
+              } else throw Error('Expected the actual retained failed or successful project job');
+            } else if(aevum) await page.getByText('The project context exceeded a model input limit.',{exact:false}).waitFor();
             await page.getByRole('button',{name:'Check confirmed claim eligibility',exact:true}).click();
             await page.getByText('No eligible unpaid claims at this confirmed block.',{exact:true}).waitFor();
             assert(await page.getByRole('button',{name:'Analyze scope and impacts',exact:true}).isDisabled());

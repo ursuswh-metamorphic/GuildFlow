@@ -141,6 +141,7 @@ class AnalysisView(Input):
     model: str | None
     promptVersion: str
     result: "AnalysisResult | None"
+    stageResults: "StageResults" = Field(default_factory=lambda: StageResults())
     errorCode: str | None
     trace: dict
     createdAt: str
@@ -180,6 +181,14 @@ class ImpactView(Input):
     sourceId: str
     level: Literal["DIRECT", "INDIRECT"]
     path: list[ImpactEdge]
+
+
+class StageResults(Input):
+    analysis: AnalysisOutput | None = None
+    grounding: GroundingOutput | None = None
+    impacts: list[ImpactView] | None = None
+    when: WhenOutput | None = None
+    mediation: HowOutput | None = None
 
 
 class AnalysisResult(Input):

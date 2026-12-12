@@ -78,15 +78,32 @@ def mediation_context(context: dict, result: dict) -> dict:
             "Full graph and path witnesses retained in analysis; "
             "timing/composition receive impact IDs/levels"
         ),
-        "projection": "MEDIATION; full evidence metadata was used during extraction/grounding",
+        "projection": (
+            "MEDIATION; full evidence metadata remains server-side, private bytes withheld"
+        ),
         "omittedUncitedEvidenceIds": [s["id"] for s in context["sources"] if s["id"] not in kept],
     }
 
 
 def mediation_analysis(result: dict) -> dict:
+    # Source text/financial constraints remain in mediation_context. Prior model
+    # explanations and relation prose add token cost but establish no authority.
+    # Preserve complete analysis/grounding/path witnesses in the server result.
+    scope = result["analysis"]["scope"]
     return {
-        "analysis": result["analysis"],
-        "grounding": result["grounding"],
+        "analysis": {
+            "requirements": [
+                {key: r[key] for key in ["id", "statement", "citations", "uncertainties"]}
+                for r in result["analysis"]["requirements"]
+            ],
+            "scope": {key: value for key, value in scope.items() if key != "explanation"},
+        },
+        "grounding": {
+            "assessments": [
+                {key: a[key] for key in ["requirementId", "status"]}
+                for a in result["grounding"].get("assessments", [])
+            ]
+        },
         "impacts": [{"sourceId": p["sourceId"], "level": p["level"]} for p in result["impacts"]],
         "estimates": result["estimates"],
         "acceptedObligations": [],
@@ -115,7 +132,7 @@ def timing_input(context: dict, result: dict | None = None) -> dict:
     return payload
 
 
-def run_analysis(context: dict, provider, authorize=None, cooldown=False) -> dict:
+def run_analysis(context: dict, provider, authorize=None, cooldown=False, checkpoint=None) -> dict:
     def complete(task, data, schema):
         if authorize:
             authorize()
@@ -124,6 +141,8 @@ def run_analysis(context: dict, provider, authorize=None, cooldown=False) -> dic
     boundary = AgentPolicyBoundary()
     analysis = complete("extract", {"context": extraction_context(context)}, AnalysisOutput)
     boundary.analysis(analysis, context)
+    if checkpoint:
+        checkpoint({"analysis": analysis.model_dump()})
     grounding = complete(
         "ground",
         grounding_input(context, analysis),
@@ -141,6 +160,8 @@ def run_analysis(context: dict, provider, authorize=None, cooldown=False) -> dic
         "estimates": context["estimates"],
         "evidenceAlignment": "NOT_ASSESSED_PRIVATE_BYTES_WITHHELD",
     }
+    if checkpoint:
+        checkpoint({"grounding": grounding.model_dump(), "impacts": result["impacts"]})
     focused_context = mediation_context(context, result)
     focused_analysis = mediation_analysis(result)
     when = (
@@ -163,6 +184,8 @@ def run_analysis(context: dict, provider, authorize=None, cooldown=False) -> dic
             explanation="No grounded candidate; human clarification required.",
         )
     result["when"] = when.model_dump()
+    if checkpoint:
+        checkpoint({"when": when.model_dump()})
     result["mediation"] = None
     if when.decision != "NO_INTERVENTION":
         how = complete(
@@ -178,6 +201,8 @@ def run_analysis(context: dict, provider, authorize=None, cooldown=False) -> dic
         if how.proposal:
             boundary.proposal(how.proposal, context)
         result["mediation"] = how.model_dump()
+        if checkpoint:
+            checkpoint({"mediation": how.model_dump()})
     return result
 
 
@@ -255,7 +280,17 @@ def process_one(engine, settings, registry, provider_factory=None):
         if isinstance(provider, StructuredProvider):
             provider.before_request = authorize
 
-        result = run_analysis(context, provider, authorize, cooldown)
+        def checkpoint(values):
+            authorize()
+            with Session(engine) as db, db.begin():
+                row = db.scalar(
+                    select(AnalysisJob).where(AnalysisJob.id == job_id).with_for_update()
+                )
+                if row.status != "RUNNING":
+                    raise PolicyViolation("ANALYSIS_NOT_RUNNING")
+                row.stage_results = {**(row.stage_results or {}), **values}
+
+        result = run_analysis(context, provider, authorize, cooldown, checkpoint)
     except PolicyViolation as exc:
         error = str(exc)
     except ProviderUnavailable as exc:

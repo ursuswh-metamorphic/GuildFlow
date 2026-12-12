@@ -17,6 +17,7 @@ export function IntelligenceWorkspace({
   tasks,
   settlement,
   onProposalSubmitted,
+  onEvidenceReview,
 }: {
   project: S<"ProjectView">;
   userId: string;
@@ -25,6 +26,7 @@ export function IntelligenceWorkspace({
   tasks: S<"TaskView">[];
   settlement?: S<"SettlementView">;
   onProposalSubmitted: () => void;
+  onEvidenceReview: () => void;
 }) {
   const [data, setData] = useState<S<"IntelligenceView"> | null>(null);
   const [issueId, setIssueId] = useState("");
@@ -36,6 +38,8 @@ export function IntelligenceWorkspace({
   const [autoAnalyze, setAutoAnalyze] = useState(false);
   const [message, setMessage] = useState("");
   const [claims, setClaims] = useState<S<"ClaimRecommendations">>();
+  const [evidenceMatrix, setEvidenceMatrix] = useState<S<"EvidenceMatrix">>();
+  const [matrixError, setMatrixError] = useState<unknown>();
   const base = `/projects/${project.id}/intelligence`;
   const currency = tokenLabel(project);
   const refresh = useCallback(async () => {
@@ -49,6 +53,15 @@ export function IntelligenceWorkspace({
   useEffect(() => {
     void refresh();
   }, [refresh]);
+  useEffect(() => {
+    setEvidenceMatrix(undefined);
+    setMatrixError(undefined);
+    let current = true;
+    api<S<"EvidenceMatrix">>(base + "/evidence-matrix")
+      .then((value) => { if (current) setEvidenceMatrix(value); })
+      .catch((reason) => { if (current) setMatrixError(reason); });
+    return () => { current = false; };
+  }, [base]);
   const pending = data?.analyses.some((a) =>
     ["QUEUED", "RUNNING"].includes(a.status),
   );
@@ -331,16 +344,45 @@ export function IntelligenceWorkspace({
           {job.errorCode && (
             <>
               <p role="alert">
-                {job.trace.lastHttpStatus === 413 || job.errorCode === "CONTEXT_LIMIT"
-                  ? "The project context exceeded a model input limit."
-                  : "The analysis could not be verified."}{" "}
-                No findings were accepted. Review the shared context and remaining
+                {job.errorCode === "CONTEXT_LIMIT"
+                  ? "Analysis stopped before the next model request exceeded its input or output budget."
+                  : job.errorCode === "INVENTED_GOVERNANCE_AUTHORITY"
+                    ? "A recommendation claimed authority the project does not grant."
+                    : job.errorCode === "MODEL_ASSERTED_PARTICIPANT_CONSENT"
+                      ? "A recommendation claimed participant consent without verified decisions."
+                      : job.trace.lastHttpStatus === 413
+                        ? "The model provider rejected the request size or token budget."
+                        : "The analysis could not be verified."}{" "}
+                No complete recommendation was accepted. Review the shared context and remaining
                 authorized request allowance before requesting another analysis.
               </p>
               <Detail title="Technical failure details">
                 <p>{job.errorCode}{job.trace.lastHttpStatus ? ` · HTTP ${job.trace.lastHttpStatus}` : ""}</p>
               </Detail>
             </>
+          )}
+          {!result && job.stageResults?.analysis && (
+            <Detail title="Recorded preliminary stages">
+              <p>
+                This analysis is incomplete. These observations cannot be used for
+                preferences, proposal submission, agreement approval or payment.
+                A new analysis requires a new explicit request and allowance.
+              </p>
+              <p>
+                Extraction recorded · {job.stageResults.analysis.requirements.length}{" "}
+                candidate requirements. Grounding{" "}
+                {job.stageResults.grounding ? "recorded" : "not completed"};
+                mediation timing {job.stageResults.when ? "recorded" : "not completed"};
+                composition {job.stageResults.mediation ? "recorded" : "not completed"}.
+              </p>
+              {job.stageResults.analysis.requirements.map((requirement) => (
+                <section className="review-term" key={requirement.id}>
+                  <strong>{requirement.id} · Preliminary candidate</strong>
+                  <p>{requirement.statement}</p>
+                  <p>Human review required; no accepted obligation.</p>
+                </section>
+              ))}
+            </Detail>
           )}
           {result && (
             <>
@@ -435,6 +477,34 @@ export function IntelligenceWorkspace({
           </Detail>
         </Panel>
       )}
+      <Panel title="Requirement & evidence matrix">
+        <p>
+          Source, integrity, semantic relevance, functional verification and human
+          acceptance are separate. This read-only review makes no model request
+          and shares no private snapshot bytes.
+        </p>
+        <Feedback error={matrixError} />
+        {!evidenceMatrix && !matrixError && <p>Loading signed criteria and evidence…</p>}
+        {evidenceMatrix?.rows.length === 0 && <p>No active signed milestone criteria yet.</p>}
+        {evidenceMatrix?.rows.map((row) => (
+          <section className="review-term" key={row.obligationId}>
+            <h3>Signed criterion · agreement v{row.agreementVersion}</h3>
+            <p>{row.acceptanceCriterion}</p>
+            {row.evidence.length === 0 && <p>Missing evidence: no record in this milestone scope.</p>}
+            {row.evidence.map((record) => (
+              <div key={record.id}>
+                <code>{record.id}</code>
+                <p>Source: {record.sourceAuthentication.replaceAll("_", " ")} at collection.</p>
+                <p>Integrity: {record.integrity.replaceAll("_", " ")}.</p>
+                <p>Semantic alignment and functional verification: not assessed.</p>
+                <p>Human acceptance: review the separate scoped settlement record.</p>
+              </div>
+            ))}
+            <p>Uncertainty remains. Source verification, a merged PR or a hash is not proof of quality.</p>
+          </section>
+        ))}
+        <button type="button" onClick={onEvidenceReview}>Review source evidence and proofs</button>
+      </Panel>
       {job && result && (
         <Panel title="Proactive mediator" className="intelligence-mediator">
           <p className="kicker">

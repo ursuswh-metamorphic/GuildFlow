@@ -1,9 +1,9 @@
 {
   "kind": "ORIGINAL_FOUNDATION_HISTORY_DIGEST_READBACK",
-  "checkedAt": "2026-12-12T03:41:22.046Z",
+  "checkedAt": "2026-12-12T03:58:31.148Z",
   "baseline": "phase4-history.json after migration 0009",
   "current": {
-    "migration": "0009",
+    "migration": "0010",
     "history": {
       "agreements": {
         "count": 9,

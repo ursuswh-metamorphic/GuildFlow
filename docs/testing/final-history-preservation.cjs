@@ -6,7 +6,8 @@ const parts=tables.map(t=>`'${t}',(SELECT json_build_object('count',count(*),'di
 const sql=`SELECT json_build_object('migration',(SELECT version_num FROM alembic_version),'history',json_build_object(${parts.join(',')}));`;
 const current=JSON.parse(execFileSync('docker',['exec','guildflow-foundation-db-1','psql','-U','guildflow','-d','guildflow','-At','-c',sql],{encoding:'utf8',timeout:30000}));
 const baseline=JSON.parse(fs.readFileSync('docs/testing/phase4-history.json','utf8')).after;
-assert.equal(current.migration,'0009');assert.deepEqual(current.history,baseline.history);
+const expectedMigration=process.argv[2]||'0009';assert.match(expectedMigration,/^\d{4}$/);
+assert.equal(current.migration,expectedMigration);assert.deepEqual(current.history,baseline.history);
 const report={kind:'ORIGINAL_FOUNDATION_HISTORY_DIGEST_READBACK',checkedAt:new Date().toISOString(),baseline:'phase4-history.json after migration 0009',current,historyPreserved:true,rowsExported:0};
 fs.writeFileSync('docs/testing/final-history-preservation.json',JSON.stringify(report,null,2)+'\n');
 console.log(JSON.stringify({historyPreserved:true,migration:current.migration,counts:Object.fromEntries(Object.entries(current.history).map(([k,v])=>[k,v.count]))}));

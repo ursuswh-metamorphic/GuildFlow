@@ -322,6 +322,100 @@
         "title": "AgreementView",
         "type": "object"
       },
+      "AlignmentFinding": {
+        "additionalProperties": false,
+        "properties": {
+          "acceptanceCriterion": {
+            "maxLength": 32000,
+            "minLength": 1,
+            "title": "Acceptancecriterion",
+            "type": "string"
+          },
+          "agreementVersion": {
+            "pattern": "^(0|[1-9][0-9]{0,77})$",
+            "title": "Agreementversion",
+            "type": "string"
+          },
+          "citations": {
+            "items": {
+              "$ref": "#/components/schemas/Citation"
+            },
+            "maxItems": 8,
+            "title": "Citations",
+            "type": "array"
+          },
+          "contradictoryEvidence": {
+            "items": {
+              "$ref": "#/components/schemas/Citation"
+            },
+            "maxItems": 8,
+            "title": "Contradictoryevidence",
+            "type": "array"
+          },
+          "evidenceReferences": {
+            "items": {
+              "pattern": "^0x[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "maxItems": 20,
+            "title": "Evidencereferences",
+            "type": "array"
+          },
+          "judgement": {
+            "enum": [
+              "SUPPORTS",
+              "PARTIALLY_SUPPORTS",
+              "DOES_NOT_SUPPORT",
+              "CONTRADICTS",
+              "INSUFFICIENT_EVIDENCE"
+            ],
+            "title": "Judgement",
+            "type": "string"
+          },
+          "missingEvidence": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 10,
+            "title": "Missingevidence",
+            "type": "array"
+          },
+          "obligationId": {
+            "maxLength": 180,
+            "minLength": 1,
+            "title": "Obligationid",
+            "type": "string"
+          },
+          "recommendedHumanReview": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Recommendedhumanreview",
+            "type": "string"
+          },
+          "uncertainty": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 10,
+            "title": "Uncertainty",
+            "type": "array"
+          }
+        },
+        "required": [
+          "obligationId",
+          "agreementVersion",
+          "acceptanceCriterion",
+          "judgement",
+          "evidenceReferences",
+          "citations",
+          "contradictoryEvidence",
+          "missingEvidence",
+          "uncertainty",
+          "recommendedHumanReview"
+        ],
+        "title": "AlignmentFinding",
+        "type": "object"
+      },
       "Allocation": {
         "additionalProperties": false,
         "properties": {
@@ -562,6 +656,9 @@
           "sequence": {
             "title": "Sequence",
             "type": "integer"
+          },
+          "stageResults": {
+            "$ref": "#/components/schemas/StageResults"
           },
           "status": {
             "title": "Status",
@@ -1530,6 +1627,105 @@
         "title": "EvidenceInclusion",
         "type": "object"
       },
+      "EvidenceMatrix": {
+        "additionalProperties": false,
+        "properties": {
+          "agreementVersion": {
+            "title": "Agreementversion",
+            "type": "string"
+          },
+          "contextHash": {
+            "title": "Contexthash",
+            "type": "string"
+          },
+          "financialAuthority": {
+            "const": false,
+            "default": false,
+            "title": "Financialauthority",
+            "type": "boolean"
+          },
+          "privateBytesShared": {
+            "const": false,
+            "default": false,
+            "title": "Privatebytesshared",
+            "type": "boolean"
+          },
+          "providerRequests": {
+            "const": 0,
+            "default": 0,
+            "title": "Providerrequests",
+            "type": "integer"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/EvidenceMatrixRow"
+            },
+            "title": "Rows",
+            "type": "array"
+          }
+        },
+        "required": [
+          "contextHash",
+          "agreementVersion",
+          "rows"
+        ],
+        "title": "EvidenceMatrix",
+        "type": "object"
+      },
+      "EvidenceMatrixRow": {
+        "additionalProperties": false,
+        "properties": {
+          "acceptanceCriterion": {
+            "title": "Acceptancecriterion",
+            "type": "string"
+          },
+          "agreementVersion": {
+            "title": "Agreementversion",
+            "type": "string"
+          },
+          "evidence": {
+            "items": {
+              "$ref": "#/components/schemas/MatrixEvidence"
+            },
+            "title": "Evidence",
+            "type": "array"
+          },
+          "finding": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AlignmentFinding"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "milestoneId": {
+            "pattern": "^0x[0-9a-f]{64}$",
+            "title": "Milestoneid",
+            "type": "string"
+          },
+          "obligationId": {
+            "title": "Obligationid",
+            "type": "string"
+          },
+          "reviewRequired": {
+            "const": true,
+            "default": true,
+            "title": "Reviewrequired",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "obligationId",
+          "agreementVersion",
+          "milestoneId",
+          "acceptanceCriterion",
+          "evidence"
+        ],
+        "title": "EvidenceMatrixRow",
+        "type": "object"
+      },
       "EvidencePage": {
         "additionalProperties": false,
         "properties": {
@@ -2480,6 +2676,64 @@
           "token"
         ],
         "title": "LoginVerify",
+        "type": "object"
+      },
+      "MatrixEvidence": {
+        "additionalProperties": false,
+        "properties": {
+          "functionalVerification": {
+            "const": "NOT_ASSESSED",
+            "default": "NOT_ASSESSED",
+            "title": "Functionalverification",
+            "type": "string"
+          },
+          "humanAcceptance": {
+            "const": "CHECK_SEPARATE_SETTLEMENT",
+            "default": "CHECK_SEPARATE_SETTLEMENT",
+            "title": "Humanacceptance",
+            "type": "string"
+          },
+          "id": {
+            "pattern": "^0x[0-9a-f]{64}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "integrity": {
+            "enum": [
+              "VERIFIED_SNAPSHOT_AND_RECORD",
+              "UNAVAILABLE",
+              "MISMATCH"
+            ],
+            "title": "Integrity",
+            "type": "string"
+          },
+          "recordHash": {
+            "pattern": "^0x[0-9a-f]{64}$",
+            "title": "Recordhash",
+            "type": "string"
+          },
+          "semanticAlignment": {
+            "const": "NOT_ASSESSED",
+            "default": "NOT_ASSESSED",
+            "title": "Semanticalignment",
+            "type": "string"
+          },
+          "sourceAuthentication": {
+            "enum": [
+              "RECORDED",
+              "SOURCE_VERIFIED"
+            ],
+            "title": "Sourceauthentication",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "sourceAuthentication",
+          "integrity",
+          "recordHash"
+        ],
+        "title": "MatrixEvidence",
         "type": "object"
       },
       "MemberView": {
@@ -3837,6 +4091,67 @@
           "signature"
         ],
         "title": "SignatureView",
+        "type": "object"
+      },
+      "StageResults": {
+        "additionalProperties": false,
+        "properties": {
+          "analysis": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AnalysisOutput"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "grounding": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/GroundingOutput"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "impacts": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/ImpactView"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Impacts"
+          },
+          "mediation": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/HowOutput"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "when": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/WhenOutput"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "title": "StageResults",
         "type": "object"
       },
       "SyncView": {
@@ -11069,6 +11384,129 @@
           }
         },
         "summary": "Discuss",
+        "tags": [
+          "advisory intelligence"
+        ]
+      }
+    },
+    "/api/v1/projects/{project_id}/intelligence/evidence-matrix": {
+      "get": {
+        "operationId": "evidence_review_matrix_api_v1_projects__project_id__intelligence_evidence_matrix_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Project Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EvidenceMatrix"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "Evidence Review Matrix",
         "tags": [
           "advisory intelligence"
         ]

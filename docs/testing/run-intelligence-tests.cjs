@@ -8,7 +8,7 @@ if (full && staged && fs.existsSync("docs/testing/phase4-full-python.txt") && !f
 else if(full && staged && fs.existsSync("docs/testing/phase4-full-python.txt") && !fs.existsSync("docs/testing/phase4-full-stage-failure.txt")) {
   fs.copyFileSync("docs/testing/phase4-full-python.txt", "docs/testing/phase4-full-stage-failure.txt");
 }
-const python = path.join(process.env.LOCALAPPDATA, "Temp/GuildFlow-phase4-20261209/venv/Scripts/python.exe");
+const python = process.env.GUILDFLOW_PYTHON || path.join(process.env.LOCALAPPDATA, "Temp/GuildFlow-phase4-20261209/venv/Scripts/python.exe");
 const result = spawnSync(python, ["-m", "pytest", ...(full ? [] : ["tests/test_intelligence.py", "tests/test_github_evidence.py::test_intelligence_reuses_proof_metadata_after_disconnect_without_private_bytes"]), "-q"], {
   cwd: staged ? path.join(process.env.LOCALAPPDATA, "Temp/GuildFlow-phase4-20261209/node/backend") : path.resolve("backend"), encoding: "utf8", timeout: 900000,
   env: { ...process.env,

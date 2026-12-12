@@ -33,10 +33,10 @@
     },
     "how": {
       "systemBytes": 2001,
-      "userContextBytes": 8879,
+      "userContextBytes": 8732,
       "schemaBytes": 1698,
-      "serializedRequestBytes": 13693,
-      "estimatedInputTokens": 4331,
+      "serializedRequestBytes": 13530,
+      "estimatedInputTokens": 4282,
       "outputTokenBudget": 2000
     }
   },

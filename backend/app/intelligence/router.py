@@ -9,6 +9,7 @@ from app.auth.dependencies import Actor, actor, mutation
 from app.auth.models import User
 from app.core.db import database
 from app.core.errors import APIError, conflict, missing
+from app.intelligence.alignment import EvidenceMatrix, evidence_matrix
 from app.intelligence.claims import recommend_claims
 from app.intelligence.context import ProjectContextAssembler
 from app.intelligence.graph import digest
@@ -40,6 +41,18 @@ from app.work_items.router import create_proposal
 from app.work_items.schemas import ProposalView
 
 router = APIRouter(prefix="/api/v1", tags=["advisory intelligence"])
+
+
+@router.get("/projects/{project_id}/intelligence/evidence-matrix", response_model=EvidenceMatrix)
+def evidence_review_matrix(
+    project_id: UUID,
+    request: Request,
+    identity: Actor = Depends(actor),
+    db: Session = Depends(database),
+):
+    return evidence_matrix(
+        db, project_id, identity, request.app.state.registry, request.app.state.settings
+    )
 
 
 @router.get(
@@ -84,6 +97,7 @@ def analysis_view(row):
         model=row.model,
         promptVersion=row.prompt_version,
         result=row.result,
+        stageResults=row.stage_results or {},
         errorCode=row.error_code,
         trace=row.trace,
         createdAt=row.created_at.isoformat(),

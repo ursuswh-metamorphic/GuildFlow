@@ -1,7 +1,7 @@
 from datetime import datetime
 from uuid import UUID, uuid4
 
-from sqlalchemy import DateTime, ForeignKey, Integer, String, Text, UniqueConstraint, func
+from sqlalchemy import DateTime, ForeignKey, Integer, String, Text, UniqueConstraint, func, text
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -48,6 +48,9 @@ class AnalysisJob(Base):
     model: Mapped[str | None] = mapped_column(String(160))
     prompt_version: Mapped[str] = mapped_column(String(80))
     result: Mapped[dict | None] = mapped_column(JSONB)
+    stage_results: Mapped[dict] = mapped_column(
+        JSONB, default=dict, server_default=text("'{}'::jsonb")
+    )
     error_code: Mapped[str | None] = mapped_column(String(64))
     trace: Mapped[dict] = mapped_column(JSONB, default=dict)
     lease_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))

@@ -3,11 +3,17 @@
 import argparse
 import json
 import os
+import subprocess
 import time
 from pathlib import Path
 from uuid import uuid4
 
-from scripts.acceptance_budget import AcceptanceBudget, ProjectFollowupBudget, private_root
+from scripts.acceptance_budget import (
+    AcceptanceBudget,
+    ProductAcceptanceBudget,
+    ProjectFollowupBudget,
+    private_root,
+)
 from scripts.operator_http import synthetic_session
 
 PROJECT = "7ef0a3c1-6cb9-4920-b920-f957b51b782f"
@@ -45,20 +51,27 @@ def main():
     approval = parser.add_mutually_exclusive_group(required=True)
     approval.add_argument("--owner-authorized-12-free-requests", action="store_true")
     approval.add_argument("--owner-authorized-followup-4", action="store_true")
+    approval.add_argument("--owner-authorized-product-4", action="store_true")
     parser.add_argument("--preflight-only", action="store_true")
     parser.add_argument("--post-owner-approved-lead-statement", action="store_true")
     args = parser.parse_args()
     root = private_root()
-    if args.owner_authorized_followup_4:
-        root = root / "followup-4-20261210"
+    if args.owner_authorized_followup_4 or args.owner_authorized_product_4:
+        root = root / (
+            "product-4-20261212" if args.owner_authorized_product_4 else "followup-4-20261210"
+        )
         root.mkdir(exist_ok=True)
     checkpoint = root / "project-checkpoint.json"
     budget = (
-        ProjectFollowupBudget(root / "budget.json")
+        ProductAcceptanceBudget(root / "budget.json")
+        if args.owner_authorized_product_4
+        else ProjectFollowupBudget(root / "budget.json")
         if args.owner_authorized_followup_4
         else AcceptanceBudget(root / "budget.json")
     )
-    if args.owner_authorized_followup_4 and not budget.path.exists():
+    if (
+        args.owner_authorized_followup_4 or args.owner_authorized_product_4
+    ) and not budget.path.exists():
         budget.initialize()
     handle = os.open(root / "project.lock", os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
     try:
@@ -124,6 +137,11 @@ def main():
                     "baseVersion": project["activeVersion"],
                     "before": before,
                     "contextHash": context["contextHash"],
+                    "sourceCommit": subprocess.check_output(
+                        ["git", "-c", "safe.directory=G:/GuildFlow", "rev-parse", "HEAD"],
+                        cwd=Path(__file__).parents[2],
+                        text=True,
+                    ).strip(),
                 }
                 checkpoint.write_text(json.dumps(state, indent=2))
                 (root / "project-input.json").write_text(json.dumps(context, indent=2))
@@ -167,6 +185,7 @@ def main():
                 "issueId": ISSUE,
                 "jobId": job["id"],
                 "status": job["status"],
+                "sourceCommit": state.get("sourceCommit"),
                 "errorCode": job["errorCode"],
                 "model": job["model"],
                 "promptVersion": job["promptVersion"],
@@ -179,9 +198,14 @@ def main():
                 if job["result"]
                 else None,
                 "when": job["result"]["when"]["decision"] if job["result"] else None,
+                "recordedStages": [
+                    key for key, value in job.get("stageResults", {}).items() if value is not None
+                ],
             }
             filename = (
-                "final-project-followup.json"
+                "product-project.json"
+                if args.owner_authorized_product_4
+                else "final-project-followup.json"
                 if args.owner_authorized_followup_4
                 else "final-project.json"
             )

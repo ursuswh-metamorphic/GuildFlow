@@ -53,3 +53,19 @@ def test_followup_is_a_separate_four_call_ledger(tmp_path):
         budget.reserve("project", "no extra job")
     with pytest.raises(BudgetError, match="CONFIGURATION_CHANGED"):
         AcceptanceBudget(budget.path).read()
+
+
+def test_product_job_does_not_reclaim_old_followup_or_allow_extra_calls(tmp_path):
+    from scripts.acceptance_budget import ProductAcceptanceBudget, ProjectFollowupBudget
+
+    old = ProjectFollowupBudget(tmp_path / "old.json")
+    old.initialize()
+    identity = old.reserve("project", "failed previous job", 4)
+    old.finish(identity, 3, "FAILED", {"requests": 3})
+    before = old.path.read_bytes()
+    current = ProductAcceptanceBudget(tmp_path / "product.json")
+    current.initialize()
+    current.reserve("project", "new explicitly authorized job", 4)
+    with pytest.raises(BudgetError, match="EXHAUSTED"):
+        current.reserve("project", "no implicit extra job")
+    assert old.path.read_bytes() == before

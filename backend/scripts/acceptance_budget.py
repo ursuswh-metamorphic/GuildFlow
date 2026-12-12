@@ -119,3 +119,12 @@ class ProjectFollowupBudget(AcceptanceBudget):
         "Owner explicitly approved one additional project job, at most four Free Plan requests, "
         "US$0 paid, same project data scope; no daily-quota bypass, 2026-12-10 ICT"
     )
+
+
+class ProductAcceptanceBudget(ProjectFollowupBudget):
+    schema = "guildflow-product-acceptance-20261212"
+    authorization = (
+        "Explicit owner approval is required for one new product acceptance job, "
+        "at most four Groq Free requests, US$0 paid; same named project/data/provider/model. "
+        "This command flag attests that approval; no old reservation is recycled."
+    )

@@ -1946,6 +1946,7 @@ export default function Workspace() {
                   tasks={resources.tasks?.items || []}
                   settlement={resources.settlement}
                   onProposalSubmitted={refresh}
+                  onEvidenceReview={() => navigate("evidence")}
                 />
               ) : section === "evidence" ? (
                 evidenceScreen()
