@@ -238,3 +238,5 @@ Selected-content backend slice: 29 targeted content/witness/metadata alignment t
 
 Disabled execution-review backend passes11 targeted API/policy tests (5.04s). Canonical eligibility and optional bounded local mandate simulation are connected; no journal reservation/signing/broadcast is exposed. [Boundary and public acceptance prerequisites](ai/EXECUTOR_PRODUCT_BOUNDARY.md). Modern Guild review UI is under verification.
 
+Synthetic governance lifecycle now passes its normal-service API test with real newly generated EIP-712 fixture signatures and explicit model/registry doubles (1 test,2.73s). Preferences gain append-only observed history without reconstructing old decisions; actual Option1 remains untouched. New80-case authored benchmark is frozen40/30/10;7 harness mechanics tests passed. [Evaluation protocol](ai/BENCHMARK_V2.md). No live model results are claimed yet.
+

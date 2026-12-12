@@ -21,6 +21,13 @@ candidate requirement ID R1, R2, etc. affectedSourceIds/sourceIds use source.id.
 Return uncertainty or insufficient information where evidence is missing.
 Your output always requires human review and never authorizes financial actions."""
 TASKS = {
+    "benchmark": "Evaluate only this synthetic advisory case in the requested configuration. "
+    "Recover requested atomic requirement IDs from the candidate inventory, classify scope, "
+    "cite supplied source IDs, and identify graph impacts. Decide whether mediation is useful "
+    "from explicit discussion, never infer consensus. Assess contribution relevance separately "
+    "from functional verification. User-reported tests are not trusted execution. "
+    "Honor current version and available information; abstain if evidence is absent. "
+    "Return no execution authority.",
     "align": "Assess the selected evidence against every versioned obligation/criterion. "
     "Use only supplied evidence IDs and exact citationId handles. Distinguish semantic "
     "support from source authentication, functional verification and human acceptance. "

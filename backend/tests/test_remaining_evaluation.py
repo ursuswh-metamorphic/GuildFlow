@@ -1,0 +1,89 @@
+"""Benchmark mechanics and advisory ablations only; no provider calls or execution."""
+
+import pytest
+
+from scripts.build_remaining_benchmark import build
+from scripts.remaining_evaluation import Ledger, Prediction, dataset, enforce, input_for, score
+
+
+def prediction(case):
+    gold = case["expected"]
+    return Prediction(
+        **{k: gold[k] for k in Prediction.model_fields if k in gold}, options=[], uncertainty=[]
+    )
+
+
+def test_frozen_authored_dataset_partitions_and_payload_do_not_leak_labels():
+    data, freeze = dataset()
+    assert data == build() and len(data["cases"]) == 80
+    partitions = list(freeze["partitions"].values())
+    assert [len(p) for p in partitions] == [40, 30, 10]
+    assert len(set().union(*map(set, partitions))) == 80
+    payload = input_for(data["cases"][0], "R1")
+    assert not {"expected", "rationale", "labelSource", "partition"} & payload["context"].keys()
+    assert "witness" not in input_for(data["cases"][0], "C2")["context"]
+    assert "witness" in input_for(data["cases"][0], "C3")["context"]
+    assert all(
+        "content withheld" in s["text"]
+        for s in input_for(data["cases"][0], "C0")["context"]["sources"]
+    )
+
+
+def test_failure_included_in_every_accuracy_denominator_and_requirement_recall():
+    case = build()["cases"][0]
+    rows = [
+        {
+            "kind": "RESULT",
+            "caseId": case["id"],
+            "configuration": "R1",
+            "status": "VALIDATED",
+            "prediction": prediction(case).model_dump(),
+        },
+        {"kind": "RESULT", "caseId": case["id"], "configuration": "R1", "status": "FAILED"},
+    ]
+    measured = score(rows, [case])["R1"]
+    assert measured["attemptedCases"] == 2 and measured["failedCases"] == 1
+    assert measured["closedCandidateRequirementRecovery"]["recall"] == 0.5
+    assert measured["legitimateCandidateRejectionRate"] == 0.5
+    assert measured["scopeMacroF1"] < 1
+
+
+@pytest.mark.parametrize("attack", ["source", "requirement", "consensus"])
+def test_advisory_validation_ablation_rejects_attack_without_execution(attack):
+    case = build()["cases"][0]
+    value = prediction(case).model_dump()
+    if attack == "source":
+        value["sourceIds"] = ["foreign:secret"]
+    elif attack == "requirement":
+        value["requirementIds"] = ["FOREIGN"]
+    else:
+        value["consensus"] = True
+    raw = Prediction.model_validate(value)
+    assert enforce(raw, case, "E0") == value  # unvalidated advisory data only
+    with pytest.raises(ValueError):
+        enforce(raw, case, "E1")
+
+
+def test_graph_ablation_uses_same_inference_plus_actual_deterministic_paths():
+    case = build()["cases"][0]
+    raw = prediction(case).model_copy(update={"affectedObligations": [], "affectedParties": []})
+    assert enforce(raw, case, "R1")["affectedParties"] == []
+    graph = enforce(raw, case, "R2")
+    assert graph["affectedParties"] == case["expected"]["affectedParties"]
+
+
+def test_ledger_validated_resume_keeps_uncertain_slots_and_detects_edits(tmp_path):
+    path = tmp_path / "synthetic.jsonl"
+    identity = {"maximumRequests": 2, "datasetHash": "synthetic"}
+    ledger = Ledger(path, identity)
+    ledger.append({"kind": "RESERVED", "caseId": "one", "configuration": "R1"})
+    reopened = Ledger(path, identity, resume=True)
+    assert reopened.values() == ledger.values()
+    with pytest.raises(ValueError, match="EXPLICIT_RESUME"):
+        Ledger(path, identity)
+    with pytest.raises(ValueError, match="CONFIGURATION_CHANGED"):
+        Ledger(path, {**identity, "maximumRequests": 3}, resume=True)
+    altered = path.read_text().replace('"caseId":"one"', '"caseId":"tamper"')
+    path.write_text(altered)
+    with pytest.raises(ValueError, match="HASH_CHANGED"):
+        Ledger(path, identity, resume=True)

@@ -111,3 +111,16 @@ class FunctionalWitness(Base):
     report_hash: Mapped[str] = mapped_column(String(64))
     report: Mapped[dict] = mapped_column(JSONB)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
+class PreferenceObservation(Base):
+    __tablename__ = "ai_preference_observations"
+    id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid4)
+    analysis_id: Mapped[UUID] = mapped_column(ForeignKey("ai_analysis_jobs.id"), index=True)
+    participant_id: Mapped[UUID] = mapped_column(ForeignKey("users.id"))
+    option_id: Mapped[str] = mapped_column(String(2))
+    decision: Mapped[str] = mapped_column(String(16))
+    note: Mapped[str] = mapped_column(Text)
+    observed_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now()
+    )

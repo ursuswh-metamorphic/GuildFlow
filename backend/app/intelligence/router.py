@@ -40,6 +40,7 @@ from app.intelligence.models import (
     FunctionalWitness,
     NegotiationIssue,
     ParticipantPreference,
+    PreferenceObservation,
     ProposalReview,
 )
 from app.intelligence.policy import explicit_consensus
@@ -654,6 +655,15 @@ def preference(
         )
         db.add(row)
     row.decision, row.note, row.updated_at = payload.decision, payload.note, datetime.now(UTC)
+    db.add(
+        PreferenceObservation(
+            analysis_id=job.id,
+            participant_id=identity.user.id,
+            option_id=payload.optionId,
+            decision=payload.decision,
+            note=payload.note,
+        )
+    )
     db.flush()
     parties = [
         str(p)
@@ -668,6 +678,35 @@ def preference(
         )
     ]
     return explicit_consensus(parties, preferences, payload.optionId)
+
+
+@router.get("/intelligence/analyses/{analysis_id}/preference-history", response_model=list[dict])
+def preference_history(
+    analysis_id: UUID, identity: Actor = Depends(actor), db: Session = Depends(database)
+):
+    job = db.get(AnalysisJob, analysis_id)
+    if job is None:
+        raise missing()
+    project_access(db, job.project_id, identity)
+    return [
+        {
+            "id": str(row.id),
+            "participantId": str(row.participant_id),
+            "optionId": row.option_id,
+            "decision": row.decision,
+            "note": row.note,
+            "observedAt": row.observed_at.isoformat(),
+            "agreementVersion": job.base_version,
+            "analysisId": str(job.id),
+            "historicalBackfill": False,
+        }
+        for row in db.scalars(
+            select(PreferenceObservation)
+            .where(PreferenceObservation.analysis_id == analysis_id)
+            .order_by(PreferenceObservation.observed_at, PreferenceObservation.id)
+            .limit(200)
+        )
+    ]
 
 
 @router.post("/intelligence/analyses/{analysis_id}/reviews", response_model=ProposalView | None)
