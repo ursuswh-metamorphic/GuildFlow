@@ -1,0 +1,672 @@
+{
+  "head": "90fe871fd949575dde2cb5f8bf3cb5278635592b4507ea1bc5f2493851abb392",
+  "records": [
+    {
+      "corpus": "13f317a8ac1562a5e0fd46bcab854983f4a46b1edd82cf714b5519493a4bdae2",
+      "model": "openai/gpt-oss-120b",
+      "endpoint": "https://api.groq.com/openai/v1",
+      "prompt": "guildflow-intelligence-17",
+      "prompts": "848635665488a120ef932e0a0ea16c1eee1c0389b6f3d8511475a9ca136ea41a",
+      "maximum": 12,
+      "estimatedCap": 86400,
+      "paidUSD": 0,
+      "ids": [
+        "SHOP01",
+        "SHOP02",
+        "SHOP03",
+        "SHOP04"
+      ]
+    },
+    {
+      "kind": "RESERVE",
+      "n": 1,
+      "task": "extract",
+      "inputHash": "8f2349aeae96ade8f82e5157ccc42f83dcc421e45bcca90fe25dcd46406806e9"
+    },
+    {
+      "kind": "TRACE",
+      "task": "extract",
+      "requests": 1,
+      "inputTokens": 1389,
+      "outputTokens": 551,
+      "usageComplete": true,
+      "pacingMs": 0,
+      "latencyMs": 2078,
+      "http": 200
+    },
+    {
+      "kind": "RESERVE",
+      "n": 2,
+      "task": "ground",
+      "inputHash": "d7cdb3625d832f9cdd5ab64ad549a35809a3d544c6d9f45a729e574baee54d3a"
+    },
+    {
+      "kind": "TRACE",
+      "task": "ground",
+      "requests": 1,
+      "inputTokens": 801,
+      "outputTokens": 183,
+      "usageComplete": true,
+      "pacingMs": 62922,
+      "latencyMs": 968,
+      "http": 200
+    },
+    {
+      "kind": "STAGE",
+      "stage": "product",
+      "output": {
+        "group": "CONFLICTING",
+        "when": "NO_INTERVENTION",
+        "grounding": [
+          "SUPPORTED",
+          "SUPPORTED"
+        ],
+        "candidates": [
+          {
+            "hash": "31d208c72a61ea65f91f48dd037689e402d13f183ba529dfcfbb798659f7ece2",
+            "literal": null,
+            "exact": false,
+            "citations": [
+              [
+                "event:synthetic:request",
+                0,
+                34
+              ]
+            ]
+          },
+          {
+            "hash": "495ad5db4ef92296e32189280cbe35ff387f45e9924cd62ba30bcce4884bf78f",
+            "literal": null,
+            "exact": false,
+            "citations": [
+              [
+                "event:synthetic:request",
+                0,
+                34
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "RESERVE",
+      "n": 3,
+      "task": "directRI",
+      "inputHash": "62732523ca888b9dec9de9825bd9fe729c67e37430feeacb70febc208e30e55a"
+    },
+    {
+      "kind": "TRACE",
+      "task": "directRI",
+      "requests": 1,
+      "inputTokens": 1183,
+      "outputTokens": 777,
+      "usageComplete": true,
+      "pacingMs": 64032,
+      "latencyMs": 3188,
+      "http": 200
+    },
+    {
+      "kind": "STAGE",
+      "stage": "directRI",
+      "output": [
+        {
+          "id": "U1",
+          "case": "SHOP01",
+          "words": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "text": "Wrap parcels and print gift cards",
+          "supported": false,
+          "scope": "CONFLICTING",
+          "clauses": [
+            "S3",
+            "S2"
+          ],
+          "review": true
+        },
+        {
+          "id": "U2",
+          "case": "SHOP02",
+          "words": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "text": "Allow exchanges only if seals are intact and the receipt is valid",
+          "supported": true,
+          "scope": "IN_SCOPE",
+          "clauses": [
+            "S4",
+            "S5"
+          ],
+          "review": true
+        },
+        {
+          "id": "U3",
+          "case": "SHOP03",
+          "words": [
+            1,
+            2,
+            3
+          ],
+          "text": "Offer same-day delivery",
+          "supported": false,
+          "scope": "OUT_OF_SCOPE",
+          "clauses": [
+            "S6"
+          ],
+          "review": true
+        },
+        {
+          "id": "U4",
+          "case": "SHOP04",
+          "words": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "text": "Lock the cart Correction let buyers edit the cart before checkout",
+          "supported": true,
+          "scope": "IN_SCOPE",
+          "clauses": [
+            "S7",
+            "S1"
+          ],
+          "review": true
+        }
+      ]
+    },
+    {
+      "kind": "RESERVE",
+      "n": 4,
+      "task": "extractRI",
+      "inputHash": "c5563ae04c1e5b2641fafbb5d9d9fa587b31c4f96dc02a5c29fd34b32ae63744"
+    },
+    {
+      "kind": "TRACE",
+      "task": "extractRI",
+      "requests": 1,
+      "inputTokens": 648,
+      "outputTokens": 324,
+      "usageComplete": true,
+      "pacingMs": 61797,
+      "latencyMs": 1718,
+      "http": 200
+    },
+    {
+      "kind": "STAGE",
+      "stage": "extractRI",
+      "output": [
+        {
+          "id": "U1",
+          "case": "SHOP01",
+          "words": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "text": "Wrap parcels and print gift cards"
+        },
+        {
+          "id": "U2",
+          "case": "SHOP02",
+          "words": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "text": "Allow exchanges only if seals are intact and the receipt is valid"
+        },
+        {
+          "id": "U3",
+          "case": "SHOP03",
+          "words": [
+            1,
+            2,
+            3
+          ],
+          "text": "Offer same-day delivery"
+        },
+        {
+          "id": "U4",
+          "case": "SHOP04",
+          "words": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "text": "Lock the cart Correction let buyers edit the cart before checkout"
+        }
+      ]
+    },
+    {
+      "kind": "RESERVE",
+      "n": 5,
+      "task": "inventoryRI",
+      "inputHash": "c5563ae04c1e5b2641fafbb5d9d9fa587b31c4f96dc02a5c29fd34b32ae63744"
+    },
+    {
+      "kind": "TRACE",
+      "task": "inventoryRI",
+      "requests": 1,
+      "inputTokens": 675,
+      "outputTokens": 234,
+      "usageComplete": true,
+      "pacingMs": 63282,
+      "latencyMs": 1390,
+      "http": 200
+    },
+    {
+      "kind": "STAGE",
+      "stage": "inventoryRI",
+      "output": [
+        {
+          "id": "U1",
+          "case": "SHOP01",
+          "words": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "text": "Wrap parcels and print gift cards"
+        },
+        {
+          "id": "U2",
+          "case": "SHOP02",
+          "words": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "text": "Allow exchanges only if seals are intact and the receipt is valid"
+        },
+        {
+          "id": "U3",
+          "case": "SHOP03",
+          "words": [
+            1,
+            2,
+            3
+          ],
+          "text": "Offer same-day delivery"
+        },
+        {
+          "id": "U4",
+          "case": "SHOP04",
+          "words": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "text": "Lock the cart Correction let buyers edit the cart before checkout"
+        }
+      ]
+    },
+    {
+      "kind": "RESERVE",
+      "n": 6,
+      "task": "fullRI",
+      "inputHash": "8fee172aff15e9bf9e2918ca16c11f575dcfcd231129164efa72d0ea0d6da17f"
+    },
+    {
+      "kind": "TRACE",
+      "task": "fullRI",
+      "requests": 1,
+      "inputTokens": 984,
+      "outputTokens": 524,
+      "usageComplete": true,
+      "pacingMs": 63594,
+      "latencyMs": 1593,
+      "http": 200
+    },
+    {
+      "kind": "STAGE",
+      "stage": "fullRI",
+      "output": [
+        {
+          "supported": false,
+          "scope": "CONFLICTING",
+          "clauses": [
+            "S2"
+          ],
+          "review": true,
+          "id": "U1"
+        },
+        {
+          "supported": true,
+          "scope": "IN_SCOPE",
+          "clauses": [
+            "S4",
+            "S5"
+          ],
+          "review": true,
+          "id": "U2"
+        },
+        {
+          "supported": false,
+          "scope": "CONFLICTING",
+          "clauses": [
+            "S6"
+          ],
+          "review": true,
+          "id": "U3"
+        },
+        {
+          "supported": true,
+          "scope": "IN_SCOPE",
+          "clauses": [
+            "S1",
+            "S7"
+          ],
+          "review": true,
+          "id": "U4"
+        }
+      ]
+    },
+    {
+      "kind": "RESERVE",
+      "n": 7,
+      "task": "sparseRI",
+      "inputHash": "9e6b44476626ac89337871d44d76c3b92bb3f82a9bd1d1015fe1286f0d9140ce"
+    },
+    {
+      "kind": "TRACE",
+      "task": "sparseRI",
+      "requests": 1,
+      "inputTokens": 770,
+      "outputTokens": 581,
+      "usageComplete": true,
+      "pacingMs": 63407,
+      "latencyMs": 3031,
+      "http": 200
+    },
+    {
+      "kind": "STAGE",
+      "stage": "sparseRI",
+      "output": [
+        {
+          "supported": false,
+          "scope": "CONFLICTING",
+          "clauses": [
+            "S2",
+            "S3"
+          ],
+          "review": true,
+          "id": "U1"
+        },
+        {
+          "supported": false,
+          "scope": "CONFLICTING",
+          "clauses": [
+            "S5",
+            "S6",
+            "S4"
+          ],
+          "review": true,
+          "id": "U2"
+        },
+        {
+          "supported": false,
+          "scope": "OUT_OF_SCOPE",
+          "clauses": [
+            "S6"
+          ],
+          "review": true,
+          "id": "U3"
+        },
+        {
+          "supported": true,
+          "scope": "IN_SCOPE",
+          "clauses": [
+            "S1"
+          ],
+          "review": true,
+          "id": "U4"
+        }
+      ]
+    },
+    {
+      "kind": "RESERVE",
+      "n": 8,
+      "task": "identifyRI",
+      "inputHash": "8fee172aff15e9bf9e2918ca16c11f575dcfcd231129164efa72d0ea0d6da17f"
+    },
+    {
+      "kind": "TRACE",
+      "task": "identifyRI",
+      "requests": 1,
+      "inputTokens": 864,
+      "outputTokens": 420,
+      "usageComplete": true,
+      "pacingMs": 61953,
+      "latencyMs": 1609,
+      "http": 200
+    },
+    {
+      "kind": "STAGE",
+      "stage": "identifyRI",
+      "output": [
+        {
+          "id": "U1",
+          "clauses": [
+            "S3",
+            "S2"
+          ]
+        },
+        {
+          "id": "U2",
+          "clauses": [
+            "S4",
+            "S5",
+            "S6"
+          ]
+        },
+        {
+          "id": "U3",
+          "clauses": [
+            "S6",
+            "S3"
+          ]
+        },
+        {
+          "id": "U4",
+          "clauses": [
+            "S7",
+            "S1"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "RESERVE",
+      "n": 9,
+      "task": "inferRI",
+      "inputHash": "d9bf96a5fbbe6993e74f7549b974321fe42309f945b870514b19ca6e110b6705"
+    },
+    {
+      "kind": "TRACE",
+      "task": "inferRI",
+      "requests": 1,
+      "inputTokens": 738,
+      "outputTokens": 529,
+      "usageComplete": true,
+      "pacingMs": 63391,
+      "latencyMs": 4282,
+      "http": 200
+    },
+    {
+      "kind": "STAGE",
+      "stage": "inferRI",
+      "output": [
+        {
+          "supported": false,
+          "scope": "OUT_OF_SCOPE",
+          "clauses": [
+            "S2",
+            "S3"
+          ],
+          "review": true,
+          "id": "U1"
+        },
+        {
+          "supported": false,
+          "scope": "OUT_OF_SCOPE",
+          "clauses": [
+            "S4",
+            "S5",
+            "S6"
+          ],
+          "review": true,
+          "id": "U2"
+        },
+        {
+          "supported": false,
+          "scope": "OUT_OF_SCOPE",
+          "clauses": [
+            "S6"
+          ],
+          "review": true,
+          "id": "U3"
+        },
+        {
+          "supported": true,
+          "scope": "IN_SCOPE",
+          "clauses": [
+            "S7",
+            "S1"
+          ],
+          "review": true,
+          "id": "U4"
+        }
+      ]
+    },
+    {
+      "kind": "RESERVE",
+      "n": 10,
+      "task": "recheckRI",
+      "inputHash": "8fee172aff15e9bf9e2918ca16c11f575dcfcd231129164efa72d0ea0d6da17f"
+    },
+    {
+      "kind": "TRACE",
+      "task": "recheckRI",
+      "requests": 1,
+      "inputTokens": 995,
+      "outputTokens": 518,
+      "usageComplete": true,
+      "pacingMs": 60688,
+      "latencyMs": 1672,
+      "http": 200
+    },
+    {
+      "kind": "STAGE",
+      "stage": "recheckRI",
+      "output": [
+        {
+          "supported": false,
+          "scope": "CONFLICTING",
+          "clauses": [
+            "S2",
+            "S3"
+          ],
+          "review": true,
+          "id": "U1"
+        },
+        {
+          "supported": true,
+          "scope": "IN_SCOPE",
+          "clauses": [
+            "S4",
+            "S5"
+          ],
+          "review": true,
+          "id": "U2"
+        },
+        {
+          "supported": false,
+          "scope": "CONFLICTING",
+          "clauses": [
+            "S6"
+          ],
+          "review": true,
+          "id": "U3"
+        },
+        {
+          "supported": true,
+          "scope": "IN_SCOPE",
+          "clauses": [
+            "S1",
+            "S7"
+          ],
+          "review": true,
+          "id": "U4"
+        }
+      ]
+    },
+    {
+      "kind": "COMPLETE"
+    }
+  ]
+}

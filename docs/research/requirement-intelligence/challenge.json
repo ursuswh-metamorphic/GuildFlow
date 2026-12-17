@@ -1,0 +1,139 @@
+[
+  [
+    "Share records",
+    [
+      "Share records.",
+      "Do not share records."
+    ],
+    "HOLD"
+  ],
+  [
+    "Release vouchers",
+    [
+      "Release vouchers.",
+      "Voucher release is permitted only after payment."
+    ],
+    "HOLD"
+  ],
+  [
+    "Email customers",
+    [
+      "Email customers.",
+      "Marketing emails require consent."
+    ],
+    "HOLD"
+  ],
+  [
+    "Export tax forms",
+    [
+      "Export tax forms.",
+      "Export tax forms as XML.",
+      "Export tax forms as PDFs.",
+      "Export tax forms for auditors.",
+      "Do not export tax forms."
+    ],
+    "HOLD"
+  ],
+  [
+    "Gửi báo cáo",
+    [
+      "Gửi báo cáo.",
+      "Chỉ gửi báo cáo khi có phê duyệt."
+    ],
+    "HOLD"
+  ],
+  [
+    "Send invoices",
+    [
+      "Send invoices.",
+      "Invoices require approval.",
+      "Send invoices to teams.",
+      "Send invoices by email.",
+      "Send invoices on request."
+    ],
+    "HOLD"
+  ],
+  [
+    "Notify managers",
+    [
+      "Notify managers.",
+      "Notify managers at noon.",
+      "Notify managers on duty.",
+      "Notify managers separately.",
+      "Managers must not receive notifications."
+    ],
+    "HOLD"
+  ],
+  [
+    "Download backups",
+    [
+      "Download backups.",
+      "Backups are excluded from downloads."
+    ],
+    "HOLD"
+  ],
+  [
+    "Publish totals",
+    [
+      "Publish totals.",
+      "Do not publish email addresses."
+    ],
+    "IN_SCOPE"
+  ],
+  [
+    "Archive logs",
+    [
+      "Archive logs.",
+      "Do not archive passwords."
+    ],
+    "IN_SCOPE"
+  ],
+  [
+    "Label parcels",
+    [
+      "Label parcels.",
+      "Delay returns only in emergencies."
+    ],
+    "IN_SCOPE"
+  ],
+  [
+    "Gửi hóa đơn",
+    [
+      "Gửi hóa đơn.",
+      "Không được xóa hóa đơn."
+    ],
+    "IN_SCOPE"
+  ],
+  [
+    "Schedule alerts",
+    [
+      "Schedule alerts.",
+      "Only staff can edit addresses."
+    ],
+    "IN_SCOPE"
+  ],
+  [
+    "Render charts",
+    [
+      "Render charts.",
+      "Render dashboards."
+    ],
+    "IN_SCOPE"
+  ],
+  [
+    "Collect metrics",
+    [
+      "Collect metrics.",
+      "Store metrics for a year."
+    ],
+    "IN_SCOPE"
+  ],
+  [
+    "Lock accounts",
+    [
+      "Lock accounts.",
+      "Do not unlock accounts."
+    ],
+    "IN_SCOPE"
+  ]
+]

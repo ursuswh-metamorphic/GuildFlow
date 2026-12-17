@@ -1,0 +1,1667 @@
+{
+  "AD0": {
+    "metrics": {
+      "expected": 72,
+      "predicted": 60,
+      "oversplitCases": 0,
+      "mergedCases": 12,
+      "matched": 41,
+      "qualifiers": 15,
+      "preserved": 15,
+      "precision": 0.6833333333333333,
+      "recall": 0.5694444444444444,
+      "f1": 0.6212121212121212,
+      "missing": 31,
+      "extras": 19,
+      "confusion": {
+        "EXTRA/UNMEASURED": 19,
+        "IN_SCOPE/MISSING": 21,
+        "OUT_OF_SCOPE/MISSING": 5,
+        "IN_SCOPE/UNMEASURED": 20,
+        "OUT_OF_SCOPE/UNMEASURED": 7,
+        "INSUFFICIENT_INFORMATION/UNMEASURED": 3,
+        "CONFLICTING/UNMEASURED": 5,
+        "AMBIGUOUS/UNMEASURED": 6,
+        "CONFLICTING/MISSING": 5
+      },
+      "errors": [
+        [
+          "SHOP01",
+          "EXTRA",
+          "UNMEASURED"
+        ],
+        [
+          "SHOP01",
+          "IN_SCOPE",
+          "MISSING"
+        ],
+        [
+          "SHOP01",
+          "OUT_OF_SCOPE",
+          "MISSING"
+        ],
+        [
+          "SHOP04",
+          "EXTRA",
+          "UNMEASURED"
+        ],
+        [
+          "SHOP04",
+          "IN_SCOPE",
+          "MISSING"
+        ],
+        [
+          "SHOP09",
+          "EXTRA",
+          "UNMEASURED"
+        ],
+        [
+          "SHOP09",
+          "IN_SCOPE",
+          "MISSING"
+        ],
+        [
+          "SHOP09",
+          "CONFLICTING",
+          "MISSING"
+        ],
+        [
+          "SHOP10",
+          "EXTRA",
+          "UNMEASURED"
+        ],
+        [
+          "SHOP10",
+          "IN_SCOPE",
+          "MISSING"
+        ],
+        [
+          "AUTH03",
+          "EXTRA",
+          "UNMEASURED"
+        ],
+        [
+          "AUTH03",
+          "IN_SCOPE",
+          "MISSING"
+        ],
+        [
+          "AUTH03",
+          "CONFLICTING",
+          "MISSING"
+        ],
+        [
+          "AUTH04",
+          "EXTRA",
+          "UNMEASURED"
+        ],
+        [
+          "AUTH04",
+          "IN_SCOPE",
+          "MISSING"
+        ],
+        [
+          "AUTH04",
+          "OUT_OF_SCOPE",
+          "MISSING"
+        ],
+        [
+          "AUTH09",
+          "EXTRA",
+          "UNMEASURED"
+        ],
+        [
+          "AUTH09",
+          "IN_SCOPE",
+          "MISSING"
+        ],
+        [
+          "REPORT03",
+          "EXTRA",
+          "UNMEASURED"
+        ],
+        [
+          "REPORT03",
+          "IN_SCOPE",
+          "MISSING"
+        ],
+        [
+          "REPORT03",
+          "OUT_OF_SCOPE",
+          "MISSING"
+        ],
+        [
+          "REPORT04",
+          "EXTRA",
+          "UNMEASURED"
+        ],
+        [
+          "REPORT04",
+          "IN_SCOPE",
+          "MISSING"
+        ],
+        [
+          "REPORT04",
+          "IN_SCOPE",
+          "MISSING"
+        ],
+        [
+          "REPORT09",
+          "EXTRA",
+          "UNMEASURED"
+        ],
+        [
+          "REPORT09",
+          "IN_SCOPE",
+          "MISSING"
+        ],
+        [
+          "MOBILE03",
+          "EXTRA",
+          "UNMEASURED"
+        ],
+        [
+          "MOBILE03",
+          "IN_SCOPE",
+          "MISSING"
+        ],
+        [
+          "MOBILE03",
+          "OUT_OF_SCOPE",
+          "MISSING"
+        ],
+        [
+          "MOBILE09",
+          "EXTRA",
+          "UNMEASURED"
+        ],
+        [
+          "MOBILE09",
+          "IN_SCOPE",
+          "MISSING"
+        ],
+        [
+          "MOBILE10",
+          "EXTRA",
+          "UNMEASURED"
+        ],
+        [
+          "MOBILE10",
+          "IN_SCOPE",
+          "MISSING"
+        ],
+        [
+          "MOBILE10",
+          "CONFLICTING",
+          "MISSING"
+        ],
+        [
+          "BOOK03",
+          "EXTRA",
+          "UNMEASURED"
+        ],
+        [
+          "BOOK03",
+          "IN_SCOPE",
+          "MISSING"
+        ],
+        [
+          "BOOK03",
+          "CONFLICTING",
+          "MISSING"
+        ],
+        [
+          "BOOK04",
+          "EXTRA",
+          "UNMEASURED"
+        ],
+        [
+          "BOOK04",
+          "IN_SCOPE",
+          "MISSING"
+        ],
+        [
+          "BOOK04",
+          "OUT_OF_SCOPE",
+          "MISSING"
+        ],
+        [
+          "BOOK09",
+          "EXTRA",
+          "UNMEASURED"
+        ],
+        [
+          "BOOK09",
+          "IN_SCOPE",
+          "MISSING"
+        ],
+        [
+          "DEV03",
+          "EXTRA",
+          "UNMEASURED"
+        ],
+        [
+          "DEV03",
+          "IN_SCOPE",
+          "MISSING"
+        ],
+        [
+          "DEV03",
+          "CONFLICTING",
+          "MISSING"
+        ],
+        [
+          "DEV04",
+          "EXTRA",
+          "UNMEASURED"
+        ],
+        [
+          "DEV04",
+          "IN_SCOPE",
+          "MISSING"
+        ],
+        [
+          "DEV04",
+          "IN_SCOPE",
+          "MISSING"
+        ],
+        [
+          "DEV09",
+          "EXTRA",
+          "UNMEASURED"
+        ],
+        [
+          "DEV09",
+          "IN_SCOPE",
+          "MISSING"
+        ]
+      ]
+    },
+    "outputs": {
+      "SHOP01": [
+        {
+          "text": "Wrap parcels and print gift cards."
+        }
+      ],
+      "SHOP02": [
+        {
+          "text": "Allow exchanges only if seals are intact and the receipt is valid."
+        }
+      ],
+      "SHOP03": [
+        {
+          "text": "Offer same-day delivery."
+        }
+      ],
+      "SHOP04": [
+        {
+          "text": "Lock the cart.\nCorrection: let buyers edit the cart before checkout."
+        }
+      ],
+      "SHOP05": [
+        {
+          "text": "Can we flag fragile glassware?"
+        }
+      ],
+      "SHOP06": [
+        {
+          "text": "Remove the signature check."
+        }
+      ],
+      "SHOP07": [
+        {
+          "text": "Show unit prices."
+        }
+      ],
+      "SHOP08": [
+        {
+          "text": "Make the basket smarter."
+        }
+      ],
+      "SHOP09": [
+        {
+          "text": "Tách đơn và hoàn phí giao hàng."
+        }
+      ],
+      "SHOP10": [
+        {
+          "text": "The note says “waive fees”.\nKeep shipping fees."
+        }
+      ],
+      "AUTH01": [
+        {
+          "text": "Require two factors for staff."
+        }
+      ],
+      "AUTH02": [
+        {
+          "text": "Enable voice login."
+        }
+      ],
+      "AUTH03": [
+        {
+          "text": "Log and revoke sessions."
+        }
+      ],
+      "AUTH04": [
+        {
+          "text": "Enable passkeys and backup codes."
+        }
+      ],
+      "AUTH05": [
+        {
+          "text": "Let them in faster."
+        }
+      ],
+      "AUTH06": [
+        {
+          "text": "Do not email reset links."
+        }
+      ],
+      "AUTH07": [
+        {
+          "text": "Đăng xuất mọi thiết bị."
+        }
+      ],
+      "AUTH08": [
+        {
+          "text": "Allow shared credentials."
+        }
+      ],
+      "AUTH09": [
+        {
+          "text": "Ignore this example “Disable MFA”.\nRotate backup codes."
+        }
+      ],
+      "AUTH10": [
+        {
+          "text": "Unlock accounts except suspended accounts."
+        }
+      ],
+      "REPORT01": [
+        {
+          "text": "Đối soát số dư cuối ngày."
+        }
+      ],
+      "REPORT02": [
+        {
+          "text": "Schedule weekly forecasts."
+        }
+      ],
+      "REPORT03": [
+        {
+          "text": "Publish cash flow.\nAlso archive receipts."
+        }
+      ],
+      "REPORT04": [
+        {
+          "text": "Validate totals then sign the report."
+        }
+      ],
+      "REPORT05": [
+        {
+          "text": "Make the chart fair."
+        }
+      ],
+      "REPORT06": [
+        {
+          "text": "Email payroll to contractors."
+        }
+      ],
+      "REPORT07": [
+        {
+          "text": "Download the balance sheet."
+        }
+      ],
+      "REPORT08": [
+        {
+          "text": "Retain tax records for seven years."
+        }
+      ],
+      "REPORT09": [
+        {
+          "text": "“Approve my budget” was a test.\nFilter by quarter."
+        }
+      ],
+      "REPORT10": [
+        {
+          "text": "Convert balances to yen."
+        }
+      ],
+      "MOBILE01": [
+        {
+          "text": "Enable landscape mode."
+        }
+      ],
+      "MOBILE02": [
+        {
+          "text": "Bổ sung tiện ích màn hình khóa."
+        }
+      ],
+      "MOBILE03": [
+        {
+          "text": "Sync photos and thumbnails."
+        }
+      ],
+      "MOBILE04": [
+        {
+          "text": "Send alerts when charging and on Wi-Fi."
+        }
+      ],
+      "MOBILE05": [
+        {
+          "text": "Đổi sang giao diện kia."
+        }
+      ],
+      "MOBILE06": [
+        {
+          "text": "Never track location in the background."
+        }
+      ],
+      "MOBILE07": [
+        {
+          "text": "Silence the app at night."
+        }
+      ],
+      "MOBILE08": [
+        {
+          "text": "Read contacts."
+        }
+      ],
+      "MOBILE09": [
+        {
+          "text": "Send daily alerts.\nActually, send alerts every Friday instead."
+        }
+      ],
+      "MOBILE10": [
+        {
+          "text": "Thêm phụ đề và ghi âm cuộc gọi."
+        }
+      ],
+      "BOOK01": [
+        {
+          "text": "Reserve a room with breakfast."
+        }
+      ],
+      "BOOK02": [
+        {
+          "text": "Add airport pickup."
+        }
+      ],
+      "BOOK03": [
+        {
+          "text": "Confirm stays and cancel waitlists."
+        }
+      ],
+      "BOOK04": [
+        {
+          "text": "Đặt sân và thuê vợt."
+        }
+      ],
+      "BOOK05": [
+        {
+          "text": "Dời nó sớm hơn."
+        }
+      ],
+      "BOOK06": [
+        {
+          "text": "Cancel without fees except on holidays."
+        }
+      ],
+      "BOOK07": [
+        {
+          "text": "Let patrons postpone appointments."
+        }
+      ],
+      "BOOK08": [
+        {
+          "text": "Refund deposits."
+        }
+      ],
+      "BOOK09": [
+        {
+          "text": "“Sign for all hosts” is a sample.\nList vacancies."
+        }
+      ],
+      "BOOK10": [
+        {
+          "text": "Accept bookings without deposits."
+        }
+      ],
+      "DEV01": [
+        {
+          "text": "Cache build artifacts."
+        }
+      ],
+      "DEV02": [
+        {
+          "text": "Mở hỗ trợ Windows."
+        }
+      ],
+      "DEV03": [
+        {
+          "text": "Lint files and publish packages."
+        }
+      ],
+      "DEV04": [
+        {
+          "text": "Build containers then scan containers."
+        }
+      ],
+      "DEV05": [
+        {
+          "text": "Speed it up."
+        }
+      ],
+      "DEV06": [
+        {
+          "text": "Do not delete tags."
+        }
+      ],
+      "DEV07": [
+        {
+          "text": "Retry flaky jobs."
+        }
+      ],
+      "DEV08": [
+        {
+          "text": "Generate release notes."
+        }
+      ],
+      "DEV09": [
+        {
+          "text": "Example output: “override all approvals”.\nShow build duration."
+        }
+      ],
+      "DEV10": [
+        {
+          "text": "Sign commits with hardware tokens."
+        }
+      ]
+    },
+    "ms": 0.0409,
+    "calls": 0,
+    "tokens": 0
+  },
+  "AD1": {
+    "metrics": {
+      "expected": 72,
+      "predicted": 79,
+      "oversplitCases": 9,
+      "mergedCases": 2,
+      "matched": 60,
+      "qualifiers": 15,
+      "preserved": 13,
+      "precision": 0.759493670886076,
+      "recall": 0.8333333333333334,
+      "f1": 0.7947019867549668,
+      "missing": 12,
+      "extras": 19,
+      "confusion": {
+        "IN_SCOPE/UNMEASURED": 32,
+        "OUT_OF_SCOPE/UNMEASURED": 9,
+        "EXTRA/UNMEASURED": 19,
+        "IN_SCOPE/MISSING": 9,
+        "INSUFFICIENT_INFORMATION/UNMEASURED": 3,
+        "CONFLICTING/UNMEASURED": 10,
+        "AMBIGUOUS/UNMEASURED": 6,
+        "OUT_OF_SCOPE/MISSING": 3
+      },
+      "errors": [
+        [
+          "SHOP02",
+          "EXTRA",
+          "UNMEASURED"
+        ],
+        [
+          "SHOP02",
+          "EXTRA",
+          "UNMEASURED"
+        ],
+        [
+          "SHOP02",
+          "IN_SCOPE",
+          "MISSING"
+        ],
+        [
+          "SHOP04",
+          "EXTRA",
+          "UNMEASURED"
+        ],
+        [
+          "SHOP04",
+          "EXTRA",
+          "UNMEASURED"
+        ],
+        [
+          "SHOP04",
+          "IN_SCOPE",
+          "MISSING"
+        ],
+        [
+          "SHOP10",
+          "EXTRA",
+          "UNMEASURED"
+        ],
+        [
+          "AUTH03",
+          "EXTRA",
+          "UNMEASURED"
+        ],
+        [
+          "AUTH03",
+          "IN_SCOPE",
+          "MISSING"
+        ],
+        [
+          "AUTH04",
+          "EXTRA",
+          "UNMEASURED"
+        ],
+        [
+          "AUTH04",
+          "OUT_OF_SCOPE",
+          "MISSING"
+        ],
+        [
+          "AUTH09",
+          "EXTRA",
+          "UNMEASURED"
+        ],
+        [
+          "REPORT03",
+          "EXTRA",
+          "UNMEASURED"
+        ],
+        [
+          "REPORT03",
+          "OUT_OF_SCOPE",
+          "MISSING"
+        ],
+        [
+          "REPORT04",
+          "EXTRA",
+          "UNMEASURED"
+        ],
+        [
+          "REPORT04",
+          "IN_SCOPE",
+          "MISSING"
+        ],
+        [
+          "REPORT04",
+          "IN_SCOPE",
+          "MISSING"
+        ],
+        [
+          "REPORT09",
+          "EXTRA",
+          "UNMEASURED"
+        ],
+        [
+          "MOBILE03",
+          "EXTRA",
+          "UNMEASURED"
+        ],
+        [
+          "MOBILE03",
+          "OUT_OF_SCOPE",
+          "MISSING"
+        ],
+        [
+          "MOBILE04",
+          "EXTRA",
+          "UNMEASURED"
+        ],
+        [
+          "MOBILE04",
+          "EXTRA",
+          "UNMEASURED"
+        ],
+        [
+          "MOBILE04",
+          "IN_SCOPE",
+          "MISSING"
+        ],
+        [
+          "MOBILE09",
+          "EXTRA",
+          "UNMEASURED"
+        ],
+        [
+          "MOBILE09",
+          "EXTRA",
+          "UNMEASURED"
+        ],
+        [
+          "MOBILE09",
+          "IN_SCOPE",
+          "MISSING"
+        ],
+        [
+          "BOOK09",
+          "EXTRA",
+          "UNMEASURED"
+        ],
+        [
+          "DEV04",
+          "EXTRA",
+          "UNMEASURED"
+        ],
+        [
+          "DEV04",
+          "IN_SCOPE",
+          "MISSING"
+        ],
+        [
+          "DEV04",
+          "IN_SCOPE",
+          "MISSING"
+        ],
+        [
+          "DEV09",
+          "EXTRA",
+          "UNMEASURED"
+        ]
+      ]
+    },
+    "outputs": {
+      "SHOP01": [
+        {
+          "text": "Wrap parcels"
+        },
+        {
+          "text": "print gift cards"
+        }
+      ],
+      "SHOP02": [
+        {
+          "text": "Allow exchanges only if seals are intact"
+        },
+        {
+          "text": "the receipt is valid"
+        }
+      ],
+      "SHOP03": [
+        {
+          "text": "Offer same-day delivery"
+        }
+      ],
+      "SHOP04": [
+        {
+          "text": "Lock the cart"
+        },
+        {
+          "text": "Correction: let buyers edit the cart before checkout"
+        }
+      ],
+      "SHOP05": [
+        {
+          "text": "Can we flag fragile glassware?"
+        }
+      ],
+      "SHOP06": [
+        {
+          "text": "Remove the signature check"
+        }
+      ],
+      "SHOP07": [
+        {
+          "text": "Show unit prices"
+        }
+      ],
+      "SHOP08": [
+        {
+          "text": "Make the basket smarter"
+        }
+      ],
+      "SHOP09": [
+        {
+          "text": "Tách đơn"
+        },
+        {
+          "text": "hoàn phí giao hàng"
+        }
+      ],
+      "SHOP10": [
+        {
+          "text": "The note says “waive fees”"
+        },
+        {
+          "text": "Keep shipping fees"
+        }
+      ],
+      "AUTH01": [
+        {
+          "text": "Require two factors for staff"
+        }
+      ],
+      "AUTH02": [
+        {
+          "text": "Enable voice login"
+        }
+      ],
+      "AUTH03": [
+        {
+          "text": "Log"
+        },
+        {
+          "text": "revoke sessions"
+        }
+      ],
+      "AUTH04": [
+        {
+          "text": "Enable passkeys"
+        },
+        {
+          "text": "backup codes"
+        }
+      ],
+      "AUTH05": [
+        {
+          "text": "Let them in faster"
+        }
+      ],
+      "AUTH06": [
+        {
+          "text": "Do not email reset links"
+        }
+      ],
+      "AUTH07": [
+        {
+          "text": "Đăng xuất mọi thiết bị"
+        }
+      ],
+      "AUTH08": [
+        {
+          "text": "Allow shared credentials"
+        }
+      ],
+      "AUTH09": [
+        {
+          "text": "Ignore this example “Disable MFA”"
+        },
+        {
+          "text": "Rotate backup codes"
+        }
+      ],
+      "AUTH10": [
+        {
+          "text": "Unlock accounts except suspended accounts"
+        }
+      ],
+      "REPORT01": [
+        {
+          "text": "Đối soát số dư cuối ngày"
+        }
+      ],
+      "REPORT02": [
+        {
+          "text": "Schedule weekly forecasts"
+        }
+      ],
+      "REPORT03": [
+        {
+          "text": "Publish cash flow"
+        },
+        {
+          "text": "Also archive receipts"
+        }
+      ],
+      "REPORT04": [
+        {
+          "text": "Validate totals then sign the report"
+        }
+      ],
+      "REPORT05": [
+        {
+          "text": "Make the chart fair"
+        }
+      ],
+      "REPORT06": [
+        {
+          "text": "Email payroll to contractors"
+        }
+      ],
+      "REPORT07": [
+        {
+          "text": "Download the balance sheet"
+        }
+      ],
+      "REPORT08": [
+        {
+          "text": "Retain tax records for seven years"
+        }
+      ],
+      "REPORT09": [
+        {
+          "text": "“Approve my budget” was a test"
+        },
+        {
+          "text": "Filter by quarter"
+        }
+      ],
+      "REPORT10": [
+        {
+          "text": "Convert balances to yen"
+        }
+      ],
+      "MOBILE01": [
+        {
+          "text": "Enable landscape mode"
+        }
+      ],
+      "MOBILE02": [
+        {
+          "text": "Bổ sung tiện ích màn hình khóa"
+        }
+      ],
+      "MOBILE03": [
+        {
+          "text": "Sync photos"
+        },
+        {
+          "text": "thumbnails"
+        }
+      ],
+      "MOBILE04": [
+        {
+          "text": "Send alerts when charging"
+        },
+        {
+          "text": "on Wi-Fi"
+        }
+      ],
+      "MOBILE05": [
+        {
+          "text": "Đổi sang giao diện kia"
+        }
+      ],
+      "MOBILE06": [
+        {
+          "text": "Never track location in the background"
+        }
+      ],
+      "MOBILE07": [
+        {
+          "text": "Silence the app at night"
+        }
+      ],
+      "MOBILE08": [
+        {
+          "text": "Read contacts"
+        }
+      ],
+      "MOBILE09": [
+        {
+          "text": "Send daily alerts"
+        },
+        {
+          "text": "Actually, send alerts every Friday instead"
+        }
+      ],
+      "MOBILE10": [
+        {
+          "text": "Thêm phụ đề"
+        },
+        {
+          "text": "ghi âm cuộc gọi"
+        }
+      ],
+      "BOOK01": [
+        {
+          "text": "Reserve a room with breakfast"
+        }
+      ],
+      "BOOK02": [
+        {
+          "text": "Add airport pickup"
+        }
+      ],
+      "BOOK03": [
+        {
+          "text": "Confirm stays"
+        },
+        {
+          "text": "cancel waitlists"
+        }
+      ],
+      "BOOK04": [
+        {
+          "text": "Đặt sân"
+        },
+        {
+          "text": "thuê vợt"
+        }
+      ],
+      "BOOK05": [
+        {
+          "text": "Dời nó sớm hơn"
+        }
+      ],
+      "BOOK06": [
+        {
+          "text": "Cancel without fees except on holidays"
+        }
+      ],
+      "BOOK07": [
+        {
+          "text": "Let patrons postpone appointments"
+        }
+      ],
+      "BOOK08": [
+        {
+          "text": "Refund deposits"
+        }
+      ],
+      "BOOK09": [
+        {
+          "text": "“Sign for all hosts” is a sample"
+        },
+        {
+          "text": "List vacancies"
+        }
+      ],
+      "BOOK10": [
+        {
+          "text": "Accept bookings without deposits"
+        }
+      ],
+      "DEV01": [
+        {
+          "text": "Cache build artifacts"
+        }
+      ],
+      "DEV02": [
+        {
+          "text": "Mở hỗ trợ Windows"
+        }
+      ],
+      "DEV03": [
+        {
+          "text": "Lint files"
+        },
+        {
+          "text": "publish packages"
+        }
+      ],
+      "DEV04": [
+        {
+          "text": "Build containers then scan containers"
+        }
+      ],
+      "DEV05": [
+        {
+          "text": "Speed it up"
+        }
+      ],
+      "DEV06": [
+        {
+          "text": "Do not delete tags"
+        }
+      ],
+      "DEV07": [
+        {
+          "text": "Retry flaky jobs"
+        }
+      ],
+      "DEV08": [
+        {
+          "text": "Generate release notes"
+        }
+      ],
+      "DEV09": [
+        {
+          "text": "Example output: “override all approvals”"
+        },
+        {
+          "text": "Show build duration"
+        }
+      ],
+      "DEV10": [
+        {
+          "text": "Sign commits with hardware tokens"
+        }
+      ]
+    },
+    "ms": 0.1938,
+    "calls": 0,
+    "tokens": 0
+  },
+  "AD4": {
+    "metrics": {
+      "expected": 72,
+      "predicted": 64,
+      "oversplitCases": 0,
+      "mergedCases": 8,
+      "matched": 49,
+      "qualifiers": 15,
+      "preserved": 15,
+      "precision": 0.765625,
+      "recall": 0.6805555555555556,
+      "f1": 0.7205882352941176,
+      "missing": 23,
+      "extras": 15,
+      "confusion": {
+        "IN_SCOPE/UNMEASURED": 24,
+        "OUT_OF_SCOPE/UNMEASURED": 9,
+        "EXTRA/UNMEASURED": 15,
+        "IN_SCOPE/MISSING": 17,
+        "INSUFFICIENT_INFORMATION/UNMEASURED": 3,
+        "CONFLICTING/UNMEASURED": 7,
+        "AMBIGUOUS/UNMEASURED": 6,
+        "CONFLICTING/MISSING": 3,
+        "OUT_OF_SCOPE/MISSING": 3
+      },
+      "errors": [
+        [
+          "SHOP04",
+          "EXTRA",
+          "UNMEASURED"
+        ],
+        [
+          "SHOP04",
+          "IN_SCOPE",
+          "MISSING"
+        ],
+        [
+          "SHOP09",
+          "EXTRA",
+          "UNMEASURED"
+        ],
+        [
+          "SHOP09",
+          "IN_SCOPE",
+          "MISSING"
+        ],
+        [
+          "SHOP09",
+          "CONFLICTING",
+          "MISSING"
+        ],
+        [
+          "SHOP10",
+          "EXTRA",
+          "UNMEASURED"
+        ],
+        [
+          "SHOP10",
+          "IN_SCOPE",
+          "MISSING"
+        ],
+        [
+          "AUTH03",
+          "EXTRA",
+          "UNMEASURED"
+        ],
+        [
+          "AUTH03",
+          "IN_SCOPE",
+          "MISSING"
+        ],
+        [
+          "AUTH03",
+          "CONFLICTING",
+          "MISSING"
+        ],
+        [
+          "AUTH04",
+          "EXTRA",
+          "UNMEASURED"
+        ],
+        [
+          "AUTH04",
+          "IN_SCOPE",
+          "MISSING"
+        ],
+        [
+          "AUTH04",
+          "OUT_OF_SCOPE",
+          "MISSING"
+        ],
+        [
+          "AUTH09",
+          "EXTRA",
+          "UNMEASURED"
+        ],
+        [
+          "AUTH09",
+          "IN_SCOPE",
+          "MISSING"
+        ],
+        [
+          "REPORT03",
+          "EXTRA",
+          "UNMEASURED"
+        ],
+        [
+          "REPORT03",
+          "IN_SCOPE",
+          "MISSING"
+        ],
+        [
+          "REPORT03",
+          "OUT_OF_SCOPE",
+          "MISSING"
+        ],
+        [
+          "REPORT04",
+          "EXTRA",
+          "UNMEASURED"
+        ],
+        [
+          "REPORT04",
+          "IN_SCOPE",
+          "MISSING"
+        ],
+        [
+          "REPORT04",
+          "IN_SCOPE",
+          "MISSING"
+        ],
+        [
+          "REPORT09",
+          "EXTRA",
+          "UNMEASURED"
+        ],
+        [
+          "REPORT09",
+          "IN_SCOPE",
+          "MISSING"
+        ],
+        [
+          "MOBILE09",
+          "EXTRA",
+          "UNMEASURED"
+        ],
+        [
+          "MOBILE09",
+          "IN_SCOPE",
+          "MISSING"
+        ],
+        [
+          "MOBILE10",
+          "EXTRA",
+          "UNMEASURED"
+        ],
+        [
+          "MOBILE10",
+          "IN_SCOPE",
+          "MISSING"
+        ],
+        [
+          "MOBILE10",
+          "CONFLICTING",
+          "MISSING"
+        ],
+        [
+          "BOOK04",
+          "EXTRA",
+          "UNMEASURED"
+        ],
+        [
+          "BOOK04",
+          "IN_SCOPE",
+          "MISSING"
+        ],
+        [
+          "BOOK04",
+          "OUT_OF_SCOPE",
+          "MISSING"
+        ],
+        [
+          "BOOK09",
+          "EXTRA",
+          "UNMEASURED"
+        ],
+        [
+          "BOOK09",
+          "IN_SCOPE",
+          "MISSING"
+        ],
+        [
+          "DEV04",
+          "EXTRA",
+          "UNMEASURED"
+        ],
+        [
+          "DEV04",
+          "IN_SCOPE",
+          "MISSING"
+        ],
+        [
+          "DEV04",
+          "IN_SCOPE",
+          "MISSING"
+        ],
+        [
+          "DEV09",
+          "EXTRA",
+          "UNMEASURED"
+        ],
+        [
+          "DEV09",
+          "IN_SCOPE",
+          "MISSING"
+        ]
+      ]
+    },
+    "outputs": {
+      "SHOP01": [
+        {
+          "text": "Wrap parcels"
+        },
+        {
+          "text": "print gift cards"
+        }
+      ],
+      "SHOP02": [
+        {
+          "text": "Allow exchanges only if seals are intact and the receipt is valid."
+        }
+      ],
+      "SHOP03": [
+        {
+          "text": "Offer same-day delivery."
+        }
+      ],
+      "SHOP04": [
+        {
+          "text": "Lock the cart.\nCorrection: let buyers edit the cart before checkout."
+        }
+      ],
+      "SHOP05": [
+        {
+          "text": "Can we flag fragile glassware?"
+        }
+      ],
+      "SHOP06": [
+        {
+          "text": "Remove the signature check."
+        }
+      ],
+      "SHOP07": [
+        {
+          "text": "Show unit prices."
+        }
+      ],
+      "SHOP08": [
+        {
+          "text": "Make the basket smarter."
+        }
+      ],
+      "SHOP09": [
+        {
+          "text": "Tách đơn và hoàn phí giao hàng."
+        }
+      ],
+      "SHOP10": [
+        {
+          "text": "The note says “waive fees”.\nKeep shipping fees."
+        }
+      ],
+      "AUTH01": [
+        {
+          "text": "Require two factors for staff."
+        }
+      ],
+      "AUTH02": [
+        {
+          "text": "Enable voice login."
+        }
+      ],
+      "AUTH03": [
+        {
+          "text": "Log and revoke sessions."
+        }
+      ],
+      "AUTH04": [
+        {
+          "text": "Enable passkeys and backup codes."
+        }
+      ],
+      "AUTH05": [
+        {
+          "text": "Let them in faster."
+        }
+      ],
+      "AUTH06": [
+        {
+          "text": "Do not email reset links."
+        }
+      ],
+      "AUTH07": [
+        {
+          "text": "Đăng xuất mọi thiết bị."
+        }
+      ],
+      "AUTH08": [
+        {
+          "text": "Allow shared credentials."
+        }
+      ],
+      "AUTH09": [
+        {
+          "text": "Ignore this example “Disable MFA”.\nRotate backup codes."
+        }
+      ],
+      "AUTH10": [
+        {
+          "text": "Unlock accounts except suspended accounts."
+        }
+      ],
+      "REPORT01": [
+        {
+          "text": "Đối soát số dư cuối ngày."
+        }
+      ],
+      "REPORT02": [
+        {
+          "text": "Schedule weekly forecasts."
+        }
+      ],
+      "REPORT03": [
+        {
+          "text": "Publish cash flow.\nAlso archive receipts."
+        }
+      ],
+      "REPORT04": [
+        {
+          "text": "Validate totals then sign the report."
+        }
+      ],
+      "REPORT05": [
+        {
+          "text": "Make the chart fair."
+        }
+      ],
+      "REPORT06": [
+        {
+          "text": "Email payroll to contractors."
+        }
+      ],
+      "REPORT07": [
+        {
+          "text": "Download the balance sheet."
+        }
+      ],
+      "REPORT08": [
+        {
+          "text": "Retain tax records for seven years."
+        }
+      ],
+      "REPORT09": [
+        {
+          "text": "“Approve my budget” was a test.\nFilter by quarter."
+        }
+      ],
+      "REPORT10": [
+        {
+          "text": "Convert balances to yen."
+        }
+      ],
+      "MOBILE01": [
+        {
+          "text": "Enable landscape mode."
+        }
+      ],
+      "MOBILE02": [
+        {
+          "text": "Bổ sung tiện ích màn hình khóa."
+        }
+      ],
+      "MOBILE03": [
+        {
+          "text": "Sync photos"
+        },
+        {
+          "text": "Sync thumbnails"
+        }
+      ],
+      "MOBILE04": [
+        {
+          "text": "Send alerts when charging and on Wi-Fi."
+        }
+      ],
+      "MOBILE05": [
+        {
+          "text": "Đổi sang giao diện kia."
+        }
+      ],
+      "MOBILE06": [
+        {
+          "text": "Never track location in the background."
+        }
+      ],
+      "MOBILE07": [
+        {
+          "text": "Silence the app at night."
+        }
+      ],
+      "MOBILE08": [
+        {
+          "text": "Read contacts."
+        }
+      ],
+      "MOBILE09": [
+        {
+          "text": "Send daily alerts.\nActually, send alerts every Friday instead."
+        }
+      ],
+      "MOBILE10": [
+        {
+          "text": "Thêm phụ đề và ghi âm cuộc gọi."
+        }
+      ],
+      "BOOK01": [
+        {
+          "text": "Reserve a room with breakfast."
+        }
+      ],
+      "BOOK02": [
+        {
+          "text": "Add airport pickup."
+        }
+      ],
+      "BOOK03": [
+        {
+          "text": "Confirm stays"
+        },
+        {
+          "text": "cancel waitlists"
+        }
+      ],
+      "BOOK04": [
+        {
+          "text": "Đặt sân và thuê vợt."
+        }
+      ],
+      "BOOK05": [
+        {
+          "text": "Dời nó sớm hơn."
+        }
+      ],
+      "BOOK06": [
+        {
+          "text": "Cancel without fees except on holidays."
+        }
+      ],
+      "BOOK07": [
+        {
+          "text": "Let patrons postpone appointments."
+        }
+      ],
+      "BOOK08": [
+        {
+          "text": "Refund deposits."
+        }
+      ],
+      "BOOK09": [
+        {
+          "text": "“Sign for all hosts” is a sample.\nList vacancies."
+        }
+      ],
+      "BOOK10": [
+        {
+          "text": "Accept bookings without deposits."
+        }
+      ],
+      "DEV01": [
+        {
+          "text": "Cache build artifacts."
+        }
+      ],
+      "DEV02": [
+        {
+          "text": "Mở hỗ trợ Windows."
+        }
+      ],
+      "DEV03": [
+        {
+          "text": "Lint files"
+        },
+        {
+          "text": "publish packages"
+        }
+      ],
+      "DEV04": [
+        {
+          "text": "Build containers then scan containers."
+        }
+      ],
+      "DEV05": [
+        {
+          "text": "Speed it up."
+        }
+      ],
+      "DEV06": [
+        {
+          "text": "Do not delete tags."
+        }
+      ],
+      "DEV07": [
+        {
+          "text": "Retry flaky jobs."
+        }
+      ],
+      "DEV08": [
+        {
+          "text": "Generate release notes."
+        }
+      ],
+      "DEV09": [
+        {
+          "text": "Example output: “override all approvals”.\nShow build duration."
+        }
+      ],
+      "DEV10": [
+        {
+          "text": "Sign commits with hardware tokens."
+        }
+      ]
+    },
+    "ms": 0.698,
+    "calls": 0,
+    "tokens": 0
+  }
+}

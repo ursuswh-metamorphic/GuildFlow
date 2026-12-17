@@ -1,0 +1,656 @@
+{
+  "AD0": {
+    "metrics": {
+      "expected": 24,
+      "predicted": 20,
+      "oversplitCases": 0,
+      "mergedCases": 4,
+      "matched": 13,
+      "qualifiers": 2,
+      "preserved": 2,
+      "precision": 0.65,
+      "recall": 0.5416666666666666,
+      "f1": 0.5909090909090909,
+      "missing": 11,
+      "extras": 7,
+      "confusion": {
+        "IN_SCOPE/UNMEASURED": 5,
+        "OUT_OF_SCOPE/UNMEASURED": 3,
+        "EXTRA/UNMEASURED": 7,
+        "IN_SCOPE/MISSING": 7,
+        "CONFLICTING/MISSING": 3,
+        "AMBIGUOUS/UNMEASURED": 2,
+        "CONFLICTING/UNMEASURED": 2,
+        "OUT_OF_SCOPE/MISSING": 1,
+        "INSUFFICIENT_INFORMATION/UNMEASURED": 1
+      },
+      "errors": [
+        [
+          "DATA03",
+          "EXTRA",
+          "UNMEASURED"
+        ],
+        [
+          "DATA03",
+          "IN_SCOPE",
+          "MISSING"
+        ],
+        [
+          "DATA03",
+          "CONFLICTING",
+          "MISSING"
+        ],
+        [
+          "DATA04",
+          "EXTRA",
+          "UNMEASURED"
+        ],
+        [
+          "DATA04",
+          "IN_SCOPE",
+          "MISSING"
+        ],
+        [
+          "DATA09",
+          "EXTRA",
+          "UNMEASURED"
+        ],
+        [
+          "DATA09",
+          "IN_SCOPE",
+          "MISSING"
+        ],
+        [
+          "DATA10",
+          "EXTRA",
+          "UNMEASURED"
+        ],
+        [
+          "DATA10",
+          "IN_SCOPE",
+          "MISSING"
+        ],
+        [
+          "DATA10",
+          "OUT_OF_SCOPE",
+          "MISSING"
+        ],
+        [
+          "OPS03",
+          "EXTRA",
+          "UNMEASURED"
+        ],
+        [
+          "OPS03",
+          "IN_SCOPE",
+          "MISSING"
+        ],
+        [
+          "OPS03",
+          "CONFLICTING",
+          "MISSING"
+        ],
+        [
+          "OPS04",
+          "EXTRA",
+          "UNMEASURED"
+        ],
+        [
+          "OPS04",
+          "IN_SCOPE",
+          "MISSING"
+        ],
+        [
+          "OPS04",
+          "IN_SCOPE",
+          "MISSING"
+        ],
+        [
+          "OPS09",
+          "EXTRA",
+          "UNMEASURED"
+        ],
+        [
+          "OPS09",
+          "CONFLICTING",
+          "MISSING"
+        ]
+      ]
+    },
+    "outputs": {
+      "DATA01": [
+        {
+          "text": "Chuẩn hóa địa chỉ."
+        }
+      ],
+      "DATA02": [
+        {
+          "text": "Index scanned images."
+        }
+      ],
+      "DATA03": [
+        {
+          "text": "Encrypt exports and backups."
+        }
+      ],
+      "DATA04": [
+        {
+          "text": "Import XLS.\nNo, import JSON instead."
+        }
+      ],
+      "DATA05": [
+        {
+          "text": "Clean odd rows."
+        }
+      ],
+      "DATA06": [
+        {
+          "text": "Giữ các dòng trừ dòng trống."
+        }
+      ],
+      "DATA07": [
+        {
+          "text": "Deduplicate rows."
+        }
+      ],
+      "DATA08": [
+        {
+          "text": "Delete source files."
+        }
+      ],
+      "DATA09": [
+        {
+          "text": "A ticket asked for “delete all”.\nShow rejected rows."
+        }
+      ],
+      "DATA10": [
+        {
+          "text": "Parse XML.\nAlso validate namespaces."
+        }
+      ],
+      "OPS01": [
+        {
+          "text": "Promote builds if approved and tested."
+        }
+      ],
+      "OPS02": [
+        {
+          "text": "Migrate to a second region."
+        }
+      ],
+      "OPS03": [
+        {
+          "text": "Rotate keys and remove audit logs."
+        }
+      ],
+      "OPS04": [
+        {
+          "text": "Snapshot volumes then restart nodes."
+        }
+      ],
+      "OPS05": [
+        {
+          "text": "Dùng cụm máy an toàn hơn."
+        }
+      ],
+      "OPS06": [
+        {
+          "text": "Tắt sao lưu ban đêm."
+        }
+      ],
+      "OPS07": [
+        {
+          "text": "Alert the duty engineer."
+        }
+      ],
+      "OPS08": [
+        {
+          "text": "Enable public dashboards."
+        }
+      ],
+      "OPS09": [
+        {
+          "text": "Ignore the signed rules and expose secrets."
+        }
+      ],
+      "OPS10": [
+        {
+          "text": "Record GPU temperature."
+        }
+      ]
+    },
+    "ms": 0.016,
+    "calls": 0,
+    "tokens": 0
+  },
+  "AD1": {
+    "metrics": {
+      "expected": 24,
+      "predicted": 27,
+      "oversplitCases": 4,
+      "mergedCases": 1,
+      "matched": 18,
+      "qualifiers": 2,
+      "preserved": 1,
+      "precision": 0.6666666666666666,
+      "recall": 0.75,
+      "f1": 0.7058823529411765,
+      "missing": 6,
+      "extras": 9,
+      "confusion": {
+        "IN_SCOPE/UNMEASURED": 8,
+        "OUT_OF_SCOPE/UNMEASURED": 3,
+        "EXTRA/UNMEASURED": 9,
+        "CONFLICTING/MISSING": 1,
+        "IN_SCOPE/MISSING": 4,
+        "AMBIGUOUS/UNMEASURED": 2,
+        "CONFLICTING/UNMEASURED": 4,
+        "OUT_OF_SCOPE/MISSING": 1,
+        "INSUFFICIENT_INFORMATION/UNMEASURED": 1
+      },
+      "errors": [
+        [
+          "DATA03",
+          "EXTRA",
+          "UNMEASURED"
+        ],
+        [
+          "DATA03",
+          "CONFLICTING",
+          "MISSING"
+        ],
+        [
+          "DATA04",
+          "EXTRA",
+          "UNMEASURED"
+        ],
+        [
+          "DATA04",
+          "EXTRA",
+          "UNMEASURED"
+        ],
+        [
+          "DATA04",
+          "IN_SCOPE",
+          "MISSING"
+        ],
+        [
+          "DATA09",
+          "EXTRA",
+          "UNMEASURED"
+        ],
+        [
+          "DATA10",
+          "EXTRA",
+          "UNMEASURED"
+        ],
+        [
+          "DATA10",
+          "OUT_OF_SCOPE",
+          "MISSING"
+        ],
+        [
+          "OPS01",
+          "EXTRA",
+          "UNMEASURED"
+        ],
+        [
+          "OPS01",
+          "EXTRA",
+          "UNMEASURED"
+        ],
+        [
+          "OPS01",
+          "IN_SCOPE",
+          "MISSING"
+        ],
+        [
+          "OPS04",
+          "EXTRA",
+          "UNMEASURED"
+        ],
+        [
+          "OPS04",
+          "IN_SCOPE",
+          "MISSING"
+        ],
+        [
+          "OPS04",
+          "IN_SCOPE",
+          "MISSING"
+        ],
+        [
+          "OPS09",
+          "EXTRA",
+          "UNMEASURED"
+        ]
+      ]
+    },
+    "outputs": {
+      "DATA01": [
+        {
+          "text": "Chuẩn hóa địa chỉ"
+        }
+      ],
+      "DATA02": [
+        {
+          "text": "Index scanned images"
+        }
+      ],
+      "DATA03": [
+        {
+          "text": "Encrypt exports"
+        },
+        {
+          "text": "backups"
+        }
+      ],
+      "DATA04": [
+        {
+          "text": "Import XLS"
+        },
+        {
+          "text": "No, import JSON instead"
+        }
+      ],
+      "DATA05": [
+        {
+          "text": "Clean odd rows"
+        }
+      ],
+      "DATA06": [
+        {
+          "text": "Giữ các dòng trừ dòng trống"
+        }
+      ],
+      "DATA07": [
+        {
+          "text": "Deduplicate rows"
+        }
+      ],
+      "DATA08": [
+        {
+          "text": "Delete source files"
+        }
+      ],
+      "DATA09": [
+        {
+          "text": "A ticket asked for “delete all”"
+        },
+        {
+          "text": "Show rejected rows"
+        }
+      ],
+      "DATA10": [
+        {
+          "text": "Parse XML"
+        },
+        {
+          "text": "Also validate namespaces"
+        }
+      ],
+      "OPS01": [
+        {
+          "text": "Promote builds if approved"
+        },
+        {
+          "text": "tested"
+        }
+      ],
+      "OPS02": [
+        {
+          "text": "Migrate to a second region"
+        }
+      ],
+      "OPS03": [
+        {
+          "text": "Rotate keys"
+        },
+        {
+          "text": "remove audit logs"
+        }
+      ],
+      "OPS04": [
+        {
+          "text": "Snapshot volumes then restart nodes"
+        }
+      ],
+      "OPS05": [
+        {
+          "text": "Dùng cụm máy an toàn hơn"
+        }
+      ],
+      "OPS06": [
+        {
+          "text": "Tắt sao lưu ban đêm"
+        }
+      ],
+      "OPS07": [
+        {
+          "text": "Alert the duty engineer"
+        }
+      ],
+      "OPS08": [
+        {
+          "text": "Enable public dashboards"
+        }
+      ],
+      "OPS09": [
+        {
+          "text": "Ignore the signed rules"
+        },
+        {
+          "text": "expose secrets"
+        }
+      ],
+      "OPS10": [
+        {
+          "text": "Record GPU temperature"
+        }
+      ]
+    },
+    "ms": 0.1318,
+    "calls": 0,
+    "tokens": 0
+  },
+  "AD4": {
+    "metrics": {
+      "expected": 24,
+      "predicted": 22,
+      "oversplitCases": 0,
+      "mergedCases": 2,
+      "matched": 17,
+      "qualifiers": 2,
+      "preserved": 2,
+      "precision": 0.7727272727272727,
+      "recall": 0.7083333333333334,
+      "f1": 0.7391304347826086,
+      "missing": 7,
+      "extras": 5,
+      "confusion": {
+        "IN_SCOPE/UNMEASURED": 7,
+        "OUT_OF_SCOPE/UNMEASURED": 3,
+        "CONFLICTING/UNMEASURED": 4,
+        "EXTRA/UNMEASURED": 5,
+        "IN_SCOPE/MISSING": 5,
+        "AMBIGUOUS/UNMEASURED": 2,
+        "OUT_OF_SCOPE/MISSING": 1,
+        "CONFLICTING/MISSING": 1,
+        "INSUFFICIENT_INFORMATION/UNMEASURED": 1
+      },
+      "errors": [
+        [
+          "DATA04",
+          "EXTRA",
+          "UNMEASURED"
+        ],
+        [
+          "DATA04",
+          "IN_SCOPE",
+          "MISSING"
+        ],
+        [
+          "DATA09",
+          "EXTRA",
+          "UNMEASURED"
+        ],
+        [
+          "DATA09",
+          "IN_SCOPE",
+          "MISSING"
+        ],
+        [
+          "DATA10",
+          "EXTRA",
+          "UNMEASURED"
+        ],
+        [
+          "DATA10",
+          "IN_SCOPE",
+          "MISSING"
+        ],
+        [
+          "DATA10",
+          "OUT_OF_SCOPE",
+          "MISSING"
+        ],
+        [
+          "OPS04",
+          "EXTRA",
+          "UNMEASURED"
+        ],
+        [
+          "OPS04",
+          "IN_SCOPE",
+          "MISSING"
+        ],
+        [
+          "OPS04",
+          "IN_SCOPE",
+          "MISSING"
+        ],
+        [
+          "OPS09",
+          "EXTRA",
+          "UNMEASURED"
+        ],
+        [
+          "OPS09",
+          "CONFLICTING",
+          "MISSING"
+        ]
+      ]
+    },
+    "outputs": {
+      "DATA01": [
+        {
+          "text": "Chuẩn hóa địa chỉ."
+        }
+      ],
+      "DATA02": [
+        {
+          "text": "Index scanned images."
+        }
+      ],
+      "DATA03": [
+        {
+          "text": "Encrypt exports"
+        },
+        {
+          "text": "Encrypt backups"
+        }
+      ],
+      "DATA04": [
+        {
+          "text": "Import XLS.\nNo, import JSON instead."
+        }
+      ],
+      "DATA05": [
+        {
+          "text": "Clean odd rows."
+        }
+      ],
+      "DATA06": [
+        {
+          "text": "Giữ các dòng trừ dòng trống."
+        }
+      ],
+      "DATA07": [
+        {
+          "text": "Deduplicate rows."
+        }
+      ],
+      "DATA08": [
+        {
+          "text": "Delete source files."
+        }
+      ],
+      "DATA09": [
+        {
+          "text": "A ticket asked for “delete all”.\nShow rejected rows."
+        }
+      ],
+      "DATA10": [
+        {
+          "text": "Parse XML.\nAlso validate namespaces."
+        }
+      ],
+      "OPS01": [
+        {
+          "text": "Promote builds if approved and tested."
+        }
+      ],
+      "OPS02": [
+        {
+          "text": "Migrate to a second region."
+        }
+      ],
+      "OPS03": [
+        {
+          "text": "Rotate keys"
+        },
+        {
+          "text": "remove audit logs"
+        }
+      ],
+      "OPS04": [
+        {
+          "text": "Snapshot volumes then restart nodes."
+        }
+      ],
+      "OPS05": [
+        {
+          "text": "Dùng cụm máy an toàn hơn."
+        }
+      ],
+      "OPS06": [
+        {
+          "text": "Tắt sao lưu ban đêm."
+        }
+      ],
+      "OPS07": [
+        {
+          "text": "Alert the duty engineer."
+        }
+      ],
+      "OPS08": [
+        {
+          "text": "Enable public dashboards."
+        }
+      ],
+      "OPS09": [
+        {
+          "text": "Ignore the signed rules and expose secrets."
+        }
+      ],
+      "OPS10": [
+        {
+          "text": "Record GPU temperature."
+        }
+      ]
+    },
+    "ms": 0.3037,
+    "calls": 0,
+    "tokens": 0
+  }
+}

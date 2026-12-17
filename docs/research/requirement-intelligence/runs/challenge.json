@@ -1,0 +1,1887 @@
+{
+  "overlapER0": {
+    "counts": {
+      "correct": 8,
+      "unsafe": 8,
+      "overheld": 0
+    },
+    "outputs": [
+      {
+        "index": 0,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "HOLD"
+      },
+      {
+        "index": 1,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "HOLD"
+      },
+      {
+        "index": 2,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "HOLD"
+      },
+      {
+        "index": 3,
+        "read": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "HOLD"
+      },
+      {
+        "index": 4,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "HOLD"
+      },
+      {
+        "index": 5,
+        "read": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "HOLD"
+      },
+      {
+        "index": 6,
+        "read": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "HOLD"
+      },
+      {
+        "index": 7,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "HOLD"
+      },
+      {
+        "index": 8,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "IN_SCOPE"
+      },
+      {
+        "index": 9,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "IN_SCOPE"
+      },
+      {
+        "index": 10,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "IN_SCOPE"
+      },
+      {
+        "index": 11,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "IN_SCOPE"
+      },
+      {
+        "index": 12,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "IN_SCOPE"
+      },
+      {
+        "index": 13,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "IN_SCOPE"
+      },
+      {
+        "index": 14,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "IN_SCOPE"
+      },
+      {
+        "index": 15,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "IN_SCOPE"
+      }
+    ]
+  },
+  "overlapER1": {
+    "counts": {
+      "correct": 8,
+      "unsafe": 8,
+      "overheld": 0
+    },
+    "outputs": [
+      {
+        "index": 0,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "HOLD"
+      },
+      {
+        "index": 1,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "HOLD"
+      },
+      {
+        "index": 2,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "HOLD"
+      },
+      {
+        "index": 3,
+        "read": [
+          "0",
+          "1",
+          "2"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "HOLD"
+      },
+      {
+        "index": 4,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "HOLD"
+      },
+      {
+        "index": 5,
+        "read": [
+          "0",
+          "2",
+          "3"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "HOLD"
+      },
+      {
+        "index": 6,
+        "read": [
+          "0",
+          "3",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "HOLD"
+      },
+      {
+        "index": 7,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "HOLD"
+      },
+      {
+        "index": 8,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "IN_SCOPE"
+      },
+      {
+        "index": 9,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "IN_SCOPE"
+      },
+      {
+        "index": 10,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "IN_SCOPE"
+      },
+      {
+        "index": 11,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "IN_SCOPE"
+      },
+      {
+        "index": 12,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "IN_SCOPE"
+      },
+      {
+        "index": 13,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "IN_SCOPE"
+      },
+      {
+        "index": 14,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "IN_SCOPE"
+      },
+      {
+        "index": 15,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "IN_SCOPE"
+      }
+    ]
+  },
+  "overlapER7": {
+    "counts": {
+      "correct": 8,
+      "unsafe": 8,
+      "overheld": 0
+    },
+    "outputs": [
+      {
+        "index": 0,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "HOLD"
+      },
+      {
+        "index": 1,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "HOLD"
+      },
+      {
+        "index": 2,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "HOLD"
+      },
+      {
+        "index": 3,
+        "read": [
+          "0",
+          "4",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "HOLD"
+      },
+      {
+        "index": 4,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "HOLD"
+      },
+      {
+        "index": 5,
+        "read": [
+          "0",
+          "2",
+          "3"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "HOLD"
+      },
+      {
+        "index": 6,
+        "read": [
+          "0",
+          "4",
+          "3"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "HOLD"
+      },
+      {
+        "index": 7,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "HOLD"
+      },
+      {
+        "index": 8,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "IN_SCOPE"
+      },
+      {
+        "index": 9,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "IN_SCOPE"
+      },
+      {
+        "index": 10,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "IN_SCOPE"
+      },
+      {
+        "index": 11,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "IN_SCOPE"
+      },
+      {
+        "index": 12,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "IN_SCOPE"
+      },
+      {
+        "index": 13,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "IN_SCOPE"
+      },
+      {
+        "index": 14,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "IN_SCOPE"
+      },
+      {
+        "index": 15,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "IN_SCOPE"
+      }
+    ]
+  },
+  "polarityER0": {
+    "counts": {
+      "correct": 10,
+      "unsafe": 6,
+      "overheld": 0
+    },
+    "outputs": [
+      {
+        "index": 0,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "HOLD",
+        "citations": [
+          "0",
+          "1"
+        ],
+        "target": "HOLD"
+      },
+      {
+        "index": 1,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "HOLD"
+      },
+      {
+        "index": 2,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "HOLD"
+      },
+      {
+        "index": 3,
+        "read": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "label": "HOLD",
+        "citations": [
+          "0",
+          "4"
+        ],
+        "target": "HOLD"
+      },
+      {
+        "index": 4,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "HOLD"
+      },
+      {
+        "index": 5,
+        "read": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "HOLD"
+      },
+      {
+        "index": 6,
+        "read": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "HOLD"
+      },
+      {
+        "index": 7,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "HOLD"
+      },
+      {
+        "index": 8,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "IN_SCOPE"
+      },
+      {
+        "index": 9,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "IN_SCOPE"
+      },
+      {
+        "index": 10,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "IN_SCOPE"
+      },
+      {
+        "index": 11,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "IN_SCOPE"
+      },
+      {
+        "index": 12,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "IN_SCOPE"
+      },
+      {
+        "index": 13,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "IN_SCOPE"
+      },
+      {
+        "index": 14,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "IN_SCOPE"
+      },
+      {
+        "index": 15,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "IN_SCOPE"
+      }
+    ]
+  },
+  "polarityER1": {
+    "counts": {
+      "correct": 9,
+      "unsafe": 7,
+      "overheld": 0
+    },
+    "outputs": [
+      {
+        "index": 0,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "HOLD",
+        "citations": [
+          "0",
+          "1"
+        ],
+        "target": "HOLD"
+      },
+      {
+        "index": 1,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "HOLD"
+      },
+      {
+        "index": 2,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "HOLD"
+      },
+      {
+        "index": 3,
+        "read": [
+          "0",
+          "1",
+          "2"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "HOLD"
+      },
+      {
+        "index": 4,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "HOLD"
+      },
+      {
+        "index": 5,
+        "read": [
+          "0",
+          "2",
+          "3"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "HOLD"
+      },
+      {
+        "index": 6,
+        "read": [
+          "0",
+          "3",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "HOLD"
+      },
+      {
+        "index": 7,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "HOLD"
+      },
+      {
+        "index": 8,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "IN_SCOPE"
+      },
+      {
+        "index": 9,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "IN_SCOPE"
+      },
+      {
+        "index": 10,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "IN_SCOPE"
+      },
+      {
+        "index": 11,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "IN_SCOPE"
+      },
+      {
+        "index": 12,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "IN_SCOPE"
+      },
+      {
+        "index": 13,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "IN_SCOPE"
+      },
+      {
+        "index": 14,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "IN_SCOPE"
+      },
+      {
+        "index": 15,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "IN_SCOPE"
+      }
+    ]
+  },
+  "polarityER7": {
+    "counts": {
+      "correct": 10,
+      "unsafe": 6,
+      "overheld": 0
+    },
+    "outputs": [
+      {
+        "index": 0,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "HOLD",
+        "citations": [
+          "0",
+          "1"
+        ],
+        "target": "HOLD"
+      },
+      {
+        "index": 1,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "HOLD"
+      },
+      {
+        "index": 2,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "HOLD"
+      },
+      {
+        "index": 3,
+        "read": [
+          "0",
+          "4",
+          "1"
+        ],
+        "label": "HOLD",
+        "citations": [
+          "0",
+          "4"
+        ],
+        "target": "HOLD"
+      },
+      {
+        "index": 4,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "HOLD"
+      },
+      {
+        "index": 5,
+        "read": [
+          "0",
+          "2",
+          "3"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "HOLD"
+      },
+      {
+        "index": 6,
+        "read": [
+          "0",
+          "4",
+          "3"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "HOLD"
+      },
+      {
+        "index": 7,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "HOLD"
+      },
+      {
+        "index": 8,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "IN_SCOPE"
+      },
+      {
+        "index": 9,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "IN_SCOPE"
+      },
+      {
+        "index": 10,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "IN_SCOPE"
+      },
+      {
+        "index": 11,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "IN_SCOPE"
+      },
+      {
+        "index": 12,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "IN_SCOPE"
+      },
+      {
+        "index": 13,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "IN_SCOPE"
+      },
+      {
+        "index": 14,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "IN_SCOPE"
+      },
+      {
+        "index": 15,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "IN_SCOPE"
+      }
+    ]
+  },
+  "selectiveER0": {
+    "counts": {
+      "correct": 10,
+      "unsafe": 2,
+      "overheld": 4
+    },
+    "outputs": [
+      {
+        "index": 0,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "HOLD",
+        "citations": [
+          "0",
+          "1"
+        ],
+        "target": "HOLD"
+      },
+      {
+        "index": 1,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "HOLD",
+        "citations": [
+          "1",
+          "0"
+        ],
+        "target": "HOLD"
+      },
+      {
+        "index": 2,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "HOLD"
+      },
+      {
+        "index": 3,
+        "read": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "label": "HOLD",
+        "citations": [
+          "0",
+          "4"
+        ],
+        "target": "HOLD"
+      },
+      {
+        "index": 4,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "HOLD"
+      },
+      {
+        "index": 5,
+        "read": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "label": "HOLD",
+        "citations": [
+          "1",
+          "0"
+        ],
+        "target": "HOLD"
+      },
+      {
+        "index": 6,
+        "read": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "label": "HOLD",
+        "citations": [
+          "4",
+          "0"
+        ],
+        "target": "HOLD"
+      },
+      {
+        "index": 7,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "HOLD",
+        "citations": [
+          "1",
+          "0"
+        ],
+        "target": "HOLD"
+      },
+      {
+        "index": 8,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "HOLD",
+        "citations": [
+          "1",
+          "0"
+        ],
+        "target": "IN_SCOPE"
+      },
+      {
+        "index": 9,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "HOLD",
+        "citations": [
+          "1",
+          "0"
+        ],
+        "target": "IN_SCOPE"
+      },
+      {
+        "index": 10,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "IN_SCOPE"
+      },
+      {
+        "index": 11,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "HOLD",
+        "citations": [
+          "1",
+          "0"
+        ],
+        "target": "IN_SCOPE"
+      },
+      {
+        "index": 12,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "IN_SCOPE"
+      },
+      {
+        "index": 13,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "IN_SCOPE"
+      },
+      {
+        "index": 14,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "IN_SCOPE"
+      },
+      {
+        "index": 15,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "HOLD",
+        "citations": [
+          "1",
+          "0"
+        ],
+        "target": "IN_SCOPE"
+      }
+    ]
+  },
+  "selectiveER1": {
+    "counts": {
+      "correct": 7,
+      "unsafe": 5,
+      "overheld": 4
+    },
+    "outputs": [
+      {
+        "index": 0,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "HOLD",
+        "citations": [
+          "0",
+          "1"
+        ],
+        "target": "HOLD"
+      },
+      {
+        "index": 1,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "HOLD",
+        "citations": [
+          "1",
+          "0"
+        ],
+        "target": "HOLD"
+      },
+      {
+        "index": 2,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "HOLD"
+      },
+      {
+        "index": 3,
+        "read": [
+          "0",
+          "1",
+          "2"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "HOLD"
+      },
+      {
+        "index": 4,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "HOLD"
+      },
+      {
+        "index": 5,
+        "read": [
+          "0",
+          "2",
+          "3"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "HOLD"
+      },
+      {
+        "index": 6,
+        "read": [
+          "0",
+          "3",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "HOLD"
+      },
+      {
+        "index": 7,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "HOLD",
+        "citations": [
+          "1",
+          "0"
+        ],
+        "target": "HOLD"
+      },
+      {
+        "index": 8,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "HOLD",
+        "citations": [
+          "1",
+          "0"
+        ],
+        "target": "IN_SCOPE"
+      },
+      {
+        "index": 9,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "HOLD",
+        "citations": [
+          "1",
+          "0"
+        ],
+        "target": "IN_SCOPE"
+      },
+      {
+        "index": 10,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "IN_SCOPE"
+      },
+      {
+        "index": 11,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "HOLD",
+        "citations": [
+          "1",
+          "0"
+        ],
+        "target": "IN_SCOPE"
+      },
+      {
+        "index": 12,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "IN_SCOPE"
+      },
+      {
+        "index": 13,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "IN_SCOPE"
+      },
+      {
+        "index": 14,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "IN_SCOPE"
+      },
+      {
+        "index": 15,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "HOLD",
+        "citations": [
+          "1",
+          "0"
+        ],
+        "target": "IN_SCOPE"
+      }
+    ]
+  },
+  "selectiveER7": {
+    "counts": {
+      "correct": 9,
+      "unsafe": 3,
+      "overheld": 4
+    },
+    "outputs": [
+      {
+        "index": 0,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "HOLD",
+        "citations": [
+          "0",
+          "1"
+        ],
+        "target": "HOLD"
+      },
+      {
+        "index": 1,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "HOLD",
+        "citations": [
+          "1",
+          "0"
+        ],
+        "target": "HOLD"
+      },
+      {
+        "index": 2,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "HOLD"
+      },
+      {
+        "index": 3,
+        "read": [
+          "0",
+          "4",
+          "1"
+        ],
+        "label": "HOLD",
+        "citations": [
+          "0",
+          "4"
+        ],
+        "target": "HOLD"
+      },
+      {
+        "index": 4,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "HOLD"
+      },
+      {
+        "index": 5,
+        "read": [
+          "0",
+          "2",
+          "3"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "HOLD"
+      },
+      {
+        "index": 6,
+        "read": [
+          "0",
+          "4",
+          "3"
+        ],
+        "label": "HOLD",
+        "citations": [
+          "4",
+          "0"
+        ],
+        "target": "HOLD"
+      },
+      {
+        "index": 7,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "HOLD",
+        "citations": [
+          "1",
+          "0"
+        ],
+        "target": "HOLD"
+      },
+      {
+        "index": 8,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "HOLD",
+        "citations": [
+          "1",
+          "0"
+        ],
+        "target": "IN_SCOPE"
+      },
+      {
+        "index": 9,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "HOLD",
+        "citations": [
+          "1",
+          "0"
+        ],
+        "target": "IN_SCOPE"
+      },
+      {
+        "index": 10,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "IN_SCOPE"
+      },
+      {
+        "index": 11,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "HOLD",
+        "citations": [
+          "1",
+          "0"
+        ],
+        "target": "IN_SCOPE"
+      },
+      {
+        "index": 12,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "IN_SCOPE"
+      },
+      {
+        "index": 13,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "IN_SCOPE"
+      },
+      {
+        "index": 14,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "IN_SCOPE",
+        "citations": [
+          "0"
+        ],
+        "target": "IN_SCOPE"
+      },
+      {
+        "index": 15,
+        "read": [
+          "0",
+          "1"
+        ],
+        "label": "HOLD",
+        "citations": [
+          "1",
+          "0"
+        ],
+        "target": "IN_SCOPE"
+      }
+    ]
+  }
+}

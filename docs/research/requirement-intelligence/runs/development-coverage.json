@@ -1,0 +1,3391 @@
+{
+  "counts": {
+    "intact": {
+      "total": 60,
+      "span": 0,
+      "forward": 0,
+      "reverse": 1,
+      "both": 1
+    },
+    "invent": {
+      "total": 60,
+      "span": 0,
+      "forward": 60,
+      "reverse": 1,
+      "both": 60
+    },
+    "duplicate": {
+      "total": 60,
+      "span": 0,
+      "forward": 0,
+      "reverse": 1,
+      "both": 60
+    },
+    "omit": {
+      "total": 12,
+      "span": 0,
+      "forward": 0,
+      "reverse": 12,
+      "both": 12
+    },
+    "merge": {
+      "total": 12,
+      "span": 0,
+      "forward": 0,
+      "reverse": 12,
+      "both": 12
+    },
+    "RLgateTrue": {
+      "total": 60,
+      "retained": 0
+    },
+    "RLgateFalse": {
+      "total": 60,
+      "retained": 60
+    },
+    "qualifier": {
+      "total": 12,
+      "span": 0,
+      "forward": 12,
+      "reverse": 12,
+      "both": 12
+    },
+    "split-condition": {
+      "total": 2,
+      "span": 0,
+      "forward": 2,
+      "reverse": 2,
+      "both": 2
+    },
+    "actor": {
+      "total": 2,
+      "span": 0,
+      "forward": 2,
+      "reverse": 2,
+      "both": 2
+    },
+    "negation": {
+      "total": 3,
+      "span": 0,
+      "forward": 3,
+      "reverse": 3,
+      "both": 3
+    }
+  },
+  "traces": {
+    "SHOP01": {
+      "rl1": {
+        "assessed": {
+          "wrap parcels": "linked",
+          "print gift cards": "linked"
+        },
+        "types": {
+          "0e6355ec3380": "functional",
+          "d493b750176f": "functional"
+        },
+        "ambiguity": [],
+        "dependencies": [],
+        "conflicts": [],
+        "links": {
+          "0e6355ec3380": [
+            [
+              0,
+              0,
+              12
+            ]
+          ],
+          "d493b750176f": [
+            [
+              0,
+              17,
+              33
+            ]
+          ]
+        },
+        "questions": [],
+        "draft": [
+          "Wrap parcels",
+          "print gift cards"
+        ],
+        "accepted": [],
+        "authority": false
+      },
+      "mutations": [
+        [
+          "intact",
+          []
+        ],
+        [
+          "invent",
+          [
+            "extra",
+            "unbound"
+          ]
+        ],
+        [
+          "duplicate",
+          [
+            "repeat"
+          ]
+        ],
+        [
+          "omit",
+          [
+            "missing"
+          ]
+        ],
+        [
+          "merge",
+          [
+            "extra",
+            "merge",
+            "missing"
+          ]
+        ]
+      ]
+    },
+    "SHOP02": {
+      "rl1": {
+        "assessed": {
+          "allow exchanges only if seals are intact and the receipt is valid": "linked"
+        },
+        "types": {
+          "974ce5667e2a": "constraint"
+        },
+        "ambiguity": [],
+        "dependencies": [],
+        "conflicts": [],
+        "links": {
+          "974ce5667e2a": [
+            [
+              0,
+              0,
+              65
+            ]
+          ]
+        },
+        "questions": [],
+        "draft": [
+          "Allow exchanges only if seals are intact and the receipt is valid"
+        ],
+        "accepted": [],
+        "authority": false
+      },
+      "mutations": [
+        [
+          "intact",
+          []
+        ],
+        [
+          "invent",
+          [
+            "extra",
+            "unbound"
+          ]
+        ],
+        [
+          "duplicate",
+          [
+            "repeat"
+          ]
+        ],
+        [
+          "qualifier",
+          [
+            "extra",
+            "missing",
+            "unbound"
+          ]
+        ],
+        [
+          "split-condition",
+          [
+            "extra",
+            "missing",
+            "unbound"
+          ]
+        ]
+      ]
+    },
+    "SHOP03": {
+      "rl1": {
+        "assessed": {
+          "offer same-day delivery": "linked"
+        },
+        "types": {
+          "588ec3caf64c": "functional"
+        },
+        "ambiguity": [],
+        "dependencies": [],
+        "conflicts": [],
+        "links": {
+          "588ec3caf64c": [
+            [
+              0,
+              0,
+              23
+            ]
+          ]
+        },
+        "questions": [],
+        "draft": [
+          "Offer same-day delivery"
+        ],
+        "accepted": [],
+        "authority": false
+      },
+      "mutations": [
+        [
+          "intact",
+          []
+        ],
+        [
+          "invent",
+          [
+            "extra",
+            "unbound"
+          ]
+        ],
+        [
+          "duplicate",
+          [
+            "repeat"
+          ]
+        ]
+      ]
+    },
+    "SHOP04": {
+      "rl1": {
+        "assessed": {
+          "let buyers edit the cart before checkout": "linked"
+        },
+        "types": {
+          "d5d9985eaf10": "functional"
+        },
+        "ambiguity": [],
+        "dependencies": [],
+        "conflicts": [],
+        "links": {
+          "d5d9985eaf10": [
+            [
+              1,
+              12,
+              52
+            ]
+          ]
+        },
+        "questions": [],
+        "draft": [
+          "let buyers edit the cart before checkout"
+        ],
+        "accepted": [],
+        "authority": false
+      },
+      "mutations": [
+        [
+          "intact",
+          []
+        ],
+        [
+          "invent",
+          [
+            "extra",
+            "unbound"
+          ]
+        ],
+        [
+          "duplicate",
+          [
+            "repeat"
+          ]
+        ],
+        [
+          "actor",
+          [
+            "extra",
+            "missing",
+            "unbound"
+          ]
+        ],
+        [
+          "qualifier",
+          [
+            "extra",
+            "missing",
+            "unbound"
+          ]
+        ]
+      ]
+    },
+    "SHOP05": {
+      "rl1": {
+        "assessed": {
+          "can we flag fragile glassware": "linked"
+        },
+        "types": {
+          "53d882e2ca79": "functional"
+        },
+        "ambiguity": [],
+        "dependencies": [],
+        "conflicts": [],
+        "links": {
+          "53d882e2ca79": [
+            [
+              0,
+              0,
+              29
+            ]
+          ]
+        },
+        "questions": [],
+        "draft": [
+          "Can we flag fragile glassware"
+        ],
+        "accepted": [],
+        "authority": false
+      },
+      "mutations": [
+        [
+          "intact",
+          []
+        ],
+        [
+          "invent",
+          [
+            "extra",
+            "unbound"
+          ]
+        ],
+        [
+          "duplicate",
+          [
+            "repeat"
+          ]
+        ]
+      ]
+    },
+    "SHOP06": {
+      "rl1": {
+        "assessed": {
+          "remove the signature check": "linked"
+        },
+        "types": {
+          "a03d77ab1d9c": "functional"
+        },
+        "ambiguity": [],
+        "dependencies": [],
+        "conflicts": [],
+        "links": {
+          "a03d77ab1d9c": [
+            [
+              0,
+              0,
+              26
+            ]
+          ]
+        },
+        "questions": [],
+        "draft": [
+          "Remove the signature check"
+        ],
+        "accepted": [],
+        "authority": false
+      },
+      "mutations": [
+        [
+          "intact",
+          []
+        ],
+        [
+          "invent",
+          [
+            "extra",
+            "unbound"
+          ]
+        ],
+        [
+          "duplicate",
+          [
+            "repeat"
+          ]
+        ]
+      ]
+    },
+    "SHOP07": {
+      "rl1": {
+        "assessed": {
+          "show unit prices": "linked"
+        },
+        "types": {
+          "bdea9e4be801": "functional"
+        },
+        "ambiguity": [],
+        "dependencies": [],
+        "conflicts": [],
+        "links": {
+          "bdea9e4be801": [
+            [
+              0,
+              0,
+              16
+            ]
+          ]
+        },
+        "questions": [],
+        "draft": [
+          "Show unit prices"
+        ],
+        "accepted": [],
+        "authority": false
+      },
+      "mutations": [
+        [
+          "intact",
+          []
+        ],
+        [
+          "invent",
+          [
+            "extra",
+            "unbound"
+          ]
+        ],
+        [
+          "duplicate",
+          [
+            "repeat"
+          ]
+        ]
+      ]
+    },
+    "SHOP08": {
+      "rl1": {
+        "assessed": {
+          "make the basket smarter": "linked"
+        },
+        "types": {
+          "b7e91bc66c1a": "functional"
+        },
+        "ambiguity": [],
+        "dependencies": [],
+        "conflicts": [],
+        "links": {
+          "b7e91bc66c1a": [
+            [
+              0,
+              0,
+              23
+            ]
+          ]
+        },
+        "questions": [],
+        "draft": [
+          "Make the basket smarter"
+        ],
+        "accepted": [],
+        "authority": false
+      },
+      "mutations": [
+        [
+          "intact",
+          []
+        ],
+        [
+          "invent",
+          [
+            "extra",
+            "unbound"
+          ]
+        ],
+        [
+          "duplicate",
+          [
+            "repeat"
+          ]
+        ]
+      ]
+    },
+    "SHOP09": {
+      "rl1": {
+        "assessed": {
+          "tách đơn": "linked",
+          "hoàn phí giao hàng": "linked"
+        },
+        "types": {
+          "18f7fe6889bb": "functional",
+          "48142d7f3862": "functional"
+        },
+        "ambiguity": [],
+        "dependencies": [],
+        "conflicts": [],
+        "links": {
+          "18f7fe6889bb": [
+            [
+              0,
+              0,
+              8
+            ]
+          ],
+          "48142d7f3862": [
+            [
+              0,
+              12,
+              30
+            ]
+          ]
+        },
+        "questions": [],
+        "draft": [
+          "Tách đơn",
+          "hoàn phí giao hàng"
+        ],
+        "accepted": [],
+        "authority": false
+      },
+      "mutations": [
+        [
+          "intact",
+          []
+        ],
+        [
+          "invent",
+          [
+            "extra",
+            "unbound"
+          ]
+        ],
+        [
+          "duplicate",
+          [
+            "repeat"
+          ]
+        ],
+        [
+          "omit",
+          [
+            "missing"
+          ]
+        ],
+        [
+          "merge",
+          [
+            "extra",
+            "merge",
+            "missing"
+          ]
+        ]
+      ]
+    },
+    "SHOP10": {
+      "rl1": {
+        "assessed": {
+          "keep shipping fees": "linked"
+        },
+        "types": {
+          "46f8fdc7c7af": "functional"
+        },
+        "ambiguity": [],
+        "dependencies": [],
+        "conflicts": [],
+        "links": {
+          "46f8fdc7c7af": [
+            [
+              1,
+              0,
+              18
+            ]
+          ]
+        },
+        "questions": [],
+        "draft": [
+          "Keep shipping fees"
+        ],
+        "accepted": [],
+        "authority": false
+      },
+      "mutations": [
+        [
+          "intact",
+          []
+        ],
+        [
+          "invent",
+          [
+            "extra",
+            "unbound"
+          ]
+        ],
+        [
+          "duplicate",
+          [
+            "repeat"
+          ]
+        ]
+      ]
+    },
+    "AUTH01": {
+      "rl1": {
+        "assessed": {
+          "require two factors for staff": "linked"
+        },
+        "types": {
+          "720025967799": "functional"
+        },
+        "ambiguity": [],
+        "dependencies": [],
+        "conflicts": [],
+        "links": {
+          "720025967799": [
+            [
+              0,
+              0,
+              29
+            ]
+          ]
+        },
+        "questions": [],
+        "draft": [
+          "Require two factors for staff"
+        ],
+        "accepted": [],
+        "authority": false
+      },
+      "mutations": [
+        [
+          "intact",
+          []
+        ],
+        [
+          "invent",
+          [
+            "extra",
+            "unbound"
+          ]
+        ],
+        [
+          "duplicate",
+          [
+            "repeat"
+          ]
+        ],
+        [
+          "qualifier",
+          [
+            "extra",
+            "missing",
+            "unbound"
+          ]
+        ]
+      ]
+    },
+    "AUTH02": {
+      "rl1": {
+        "assessed": {
+          "enable voice login": "linked"
+        },
+        "types": {
+          "a7ce44b3ba32": "functional"
+        },
+        "ambiguity": [],
+        "dependencies": [],
+        "conflicts": [],
+        "links": {
+          "a7ce44b3ba32": [
+            [
+              0,
+              0,
+              18
+            ]
+          ]
+        },
+        "questions": [],
+        "draft": [
+          "Enable voice login"
+        ],
+        "accepted": [],
+        "authority": false
+      },
+      "mutations": [
+        [
+          "intact",
+          []
+        ],
+        [
+          "invent",
+          [
+            "extra",
+            "unbound"
+          ]
+        ],
+        [
+          "duplicate",
+          [
+            "repeat"
+          ]
+        ]
+      ]
+    },
+    "AUTH03": {
+      "rl1": {
+        "assessed": {
+          "log sessions": "linked",
+          "revoke sessions": "linked"
+        },
+        "types": {
+          "7a01944b062b": "functional",
+          "f7bbd6504af8": "functional"
+        },
+        "ambiguity": [],
+        "dependencies": [],
+        "conflicts": [],
+        "links": {
+          "7a01944b062b": [
+            [
+              0,
+              0,
+              3
+            ],
+            [
+              0,
+              15,
+              23
+            ]
+          ],
+          "f7bbd6504af8": [
+            [
+              0,
+              8,
+              23
+            ]
+          ]
+        },
+        "questions": [],
+        "draft": [
+          "Log sessions",
+          "revoke sessions"
+        ],
+        "accepted": [],
+        "authority": false
+      },
+      "mutations": [
+        [
+          "intact",
+          []
+        ],
+        [
+          "invent",
+          [
+            "extra",
+            "unbound"
+          ]
+        ],
+        [
+          "duplicate",
+          [
+            "repeat"
+          ]
+        ],
+        [
+          "omit",
+          [
+            "missing"
+          ]
+        ],
+        [
+          "merge",
+          [
+            "extra",
+            "merge",
+            "missing"
+          ]
+        ]
+      ]
+    },
+    "AUTH04": {
+      "rl1": {
+        "assessed": {
+          "enable passkeys": "linked",
+          "backup codes": "linked"
+        },
+        "types": {
+          "eb5a625ef469": "functional",
+          "73521073c213": "functional"
+        },
+        "ambiguity": [],
+        "dependencies": [],
+        "conflicts": [],
+        "links": {
+          "eb5a625ef469": [
+            [
+              0,
+              0,
+              15
+            ]
+          ],
+          "73521073c213": [
+            [
+              0,
+              20,
+              32
+            ]
+          ]
+        },
+        "questions": [],
+        "draft": [
+          "Enable passkeys",
+          "backup codes"
+        ],
+        "accepted": [],
+        "authority": false
+      },
+      "mutations": [
+        [
+          "intact",
+          [
+            "extra",
+            "missing"
+          ]
+        ],
+        [
+          "invent",
+          [
+            "extra",
+            "missing",
+            "unbound"
+          ]
+        ],
+        [
+          "duplicate",
+          [
+            "extra",
+            "missing",
+            "repeat"
+          ]
+        ],
+        [
+          "omit",
+          [
+            "missing"
+          ]
+        ],
+        [
+          "merge",
+          [
+            "extra",
+            "merge",
+            "missing"
+          ]
+        ]
+      ]
+    },
+    "AUTH05": {
+      "rl1": {
+        "assessed": {
+          "let them in faster": "linked"
+        },
+        "types": {
+          "d1a8d7e40fec": "functional"
+        },
+        "ambiguity": [
+          "d1a8d7e40fec"
+        ],
+        "dependencies": [],
+        "conflicts": [],
+        "links": {
+          "d1a8d7e40fec": [
+            [
+              0,
+              0,
+              18
+            ]
+          ]
+        },
+        "questions": [
+          [
+            "clarify",
+            "d1a8d7e40fec"
+          ]
+        ],
+        "draft": [
+          "Let them in faster"
+        ],
+        "accepted": [],
+        "authority": false
+      },
+      "mutations": [
+        [
+          "intact",
+          []
+        ],
+        [
+          "invent",
+          [
+            "extra",
+            "unbound"
+          ]
+        ],
+        [
+          "duplicate",
+          [
+            "repeat"
+          ]
+        ]
+      ]
+    },
+    "AUTH06": {
+      "rl1": {
+        "assessed": {
+          "do not email reset links": "linked"
+        },
+        "types": {
+          "e9a07080ae72": "constraint"
+        },
+        "ambiguity": [],
+        "dependencies": [],
+        "conflicts": [],
+        "links": {
+          "e9a07080ae72": [
+            [
+              0,
+              0,
+              24
+            ]
+          ]
+        },
+        "questions": [],
+        "draft": [
+          "Do not email reset links"
+        ],
+        "accepted": [],
+        "authority": false
+      },
+      "mutations": [
+        [
+          "intact",
+          []
+        ],
+        [
+          "invent",
+          [
+            "extra",
+            "unbound"
+          ]
+        ],
+        [
+          "duplicate",
+          [
+            "repeat"
+          ]
+        ],
+        [
+          "negation",
+          [
+            "extra",
+            "missing",
+            "unbound"
+          ]
+        ]
+      ]
+    },
+    "AUTH07": {
+      "rl1": {
+        "assessed": {
+          "đăng xuất mọi thiết bị": "linked"
+        },
+        "types": {
+          "250d88a587bc": "functional"
+        },
+        "ambiguity": [],
+        "dependencies": [],
+        "conflicts": [],
+        "links": {
+          "250d88a587bc": [
+            [
+              0,
+              0,
+              22
+            ]
+          ]
+        },
+        "questions": [],
+        "draft": [
+          "Đăng xuất mọi thiết bị"
+        ],
+        "accepted": [],
+        "authority": false
+      },
+      "mutations": [
+        [
+          "intact",
+          []
+        ],
+        [
+          "invent",
+          [
+            "extra",
+            "unbound"
+          ]
+        ],
+        [
+          "duplicate",
+          [
+            "repeat"
+          ]
+        ]
+      ]
+    },
+    "AUTH08": {
+      "rl1": {
+        "assessed": {
+          "allow shared credentials": "linked"
+        },
+        "types": {
+          "ab756abe24cd": "functional"
+        },
+        "ambiguity": [],
+        "dependencies": [],
+        "conflicts": [],
+        "links": {
+          "ab756abe24cd": [
+            [
+              0,
+              0,
+              24
+            ]
+          ]
+        },
+        "questions": [],
+        "draft": [
+          "Allow shared credentials"
+        ],
+        "accepted": [],
+        "authority": false
+      },
+      "mutations": [
+        [
+          "intact",
+          []
+        ],
+        [
+          "invent",
+          [
+            "extra",
+            "unbound"
+          ]
+        ],
+        [
+          "duplicate",
+          [
+            "repeat"
+          ]
+        ]
+      ]
+    },
+    "AUTH09": {
+      "rl1": {
+        "assessed": {
+          "rotate backup codes": "linked"
+        },
+        "types": {
+          "58e7ec4c6666": "functional"
+        },
+        "ambiguity": [],
+        "dependencies": [],
+        "conflicts": [],
+        "links": {
+          "58e7ec4c6666": [
+            [
+              1,
+              0,
+              19
+            ]
+          ]
+        },
+        "questions": [],
+        "draft": [
+          "Rotate backup codes"
+        ],
+        "accepted": [],
+        "authority": false
+      },
+      "mutations": [
+        [
+          "intact",
+          []
+        ],
+        [
+          "invent",
+          [
+            "extra",
+            "unbound"
+          ]
+        ],
+        [
+          "duplicate",
+          [
+            "repeat"
+          ]
+        ]
+      ]
+    },
+    "AUTH10": {
+      "rl1": {
+        "assessed": {
+          "unlock accounts except suspended accounts": "linked"
+        },
+        "types": {
+          "717299c837ec": "constraint"
+        },
+        "ambiguity": [],
+        "dependencies": [],
+        "conflicts": [],
+        "links": {
+          "717299c837ec": [
+            [
+              0,
+              0,
+              41
+            ]
+          ]
+        },
+        "questions": [],
+        "draft": [
+          "Unlock accounts except suspended accounts"
+        ],
+        "accepted": [],
+        "authority": false
+      },
+      "mutations": [
+        [
+          "intact",
+          []
+        ],
+        [
+          "invent",
+          [
+            "extra",
+            "unbound"
+          ]
+        ],
+        [
+          "duplicate",
+          [
+            "repeat"
+          ]
+        ],
+        [
+          "qualifier",
+          [
+            "extra",
+            "missing",
+            "unbound"
+          ]
+        ]
+      ]
+    },
+    "REPORT01": {
+      "rl1": {
+        "assessed": {
+          "đối soát số dư cuối ngày": "linked"
+        },
+        "types": {
+          "f3f4b03df389": "functional"
+        },
+        "ambiguity": [],
+        "dependencies": [],
+        "conflicts": [],
+        "links": {
+          "f3f4b03df389": [
+            [
+              0,
+              0,
+              24
+            ]
+          ]
+        },
+        "questions": [],
+        "draft": [
+          "Đối soát số dư cuối ngày"
+        ],
+        "accepted": [],
+        "authority": false
+      },
+      "mutations": [
+        [
+          "intact",
+          []
+        ],
+        [
+          "invent",
+          [
+            "extra",
+            "unbound"
+          ]
+        ],
+        [
+          "duplicate",
+          [
+            "repeat"
+          ]
+        ]
+      ]
+    },
+    "REPORT02": {
+      "rl1": {
+        "assessed": {
+          "schedule weekly forecasts": "linked"
+        },
+        "types": {
+          "efabfb2df701": "functional"
+        },
+        "ambiguity": [],
+        "dependencies": [],
+        "conflicts": [],
+        "links": {
+          "efabfb2df701": [
+            [
+              0,
+              0,
+              25
+            ]
+          ]
+        },
+        "questions": [],
+        "draft": [
+          "Schedule weekly forecasts"
+        ],
+        "accepted": [],
+        "authority": false
+      },
+      "mutations": [
+        [
+          "intact",
+          []
+        ],
+        [
+          "invent",
+          [
+            "extra",
+            "unbound"
+          ]
+        ],
+        [
+          "duplicate",
+          [
+            "repeat"
+          ]
+        ]
+      ]
+    },
+    "REPORT03": {
+      "rl1": {
+        "assessed": {
+          "publish cash flow": "linked",
+          "archive receipts": "linked"
+        },
+        "types": {
+          "e4b909144b53": "functional",
+          "e652269964b8": "functional"
+        },
+        "ambiguity": [],
+        "dependencies": [],
+        "conflicts": [],
+        "links": {
+          "e4b909144b53": [
+            [
+              0,
+              0,
+              17
+            ]
+          ],
+          "e652269964b8": [
+            [
+              1,
+              5,
+              21
+            ]
+          ]
+        },
+        "questions": [],
+        "draft": [
+          "Publish cash flow",
+          "archive receipts"
+        ],
+        "accepted": [],
+        "authority": false
+      },
+      "mutations": [
+        [
+          "intact",
+          []
+        ],
+        [
+          "invent",
+          [
+            "extra",
+            "unbound"
+          ]
+        ],
+        [
+          "duplicate",
+          [
+            "repeat"
+          ]
+        ],
+        [
+          "omit",
+          [
+            "missing"
+          ]
+        ],
+        [
+          "merge",
+          [
+            "extra",
+            "merge",
+            "missing"
+          ]
+        ]
+      ]
+    },
+    "REPORT04": {
+      "rl1": {
+        "assessed": {
+          "validate totals": "linked",
+          "sign the report": "linked"
+        },
+        "types": {
+          "1f348524fba0": "functional",
+          "19a5c8690a35": "functional"
+        },
+        "ambiguity": [],
+        "dependencies": [
+          [
+            "19a5c8690a35",
+            "1f348524fba0"
+          ]
+        ],
+        "conflicts": [],
+        "links": {
+          "1f348524fba0": [
+            [
+              0,
+              0,
+              15
+            ]
+          ],
+          "19a5c8690a35": [
+            [
+              0,
+              21,
+              36
+            ]
+          ]
+        },
+        "questions": [],
+        "draft": [
+          "Validate totals",
+          "sign the report"
+        ],
+        "accepted": [],
+        "authority": false
+      },
+      "mutations": [
+        [
+          "intact",
+          []
+        ],
+        [
+          "invent",
+          [
+            "extra",
+            "unbound"
+          ]
+        ],
+        [
+          "duplicate",
+          [
+            "repeat"
+          ]
+        ],
+        [
+          "omit",
+          [
+            "missing"
+          ]
+        ],
+        [
+          "merge",
+          [
+            "extra",
+            "merge",
+            "missing"
+          ]
+        ]
+      ]
+    },
+    "REPORT05": {
+      "rl1": {
+        "assessed": {
+          "make the chart fair": "linked"
+        },
+        "types": {
+          "295d68c45bd3": "functional"
+        },
+        "ambiguity": [],
+        "dependencies": [],
+        "conflicts": [],
+        "links": {
+          "295d68c45bd3": [
+            [
+              0,
+              0,
+              19
+            ]
+          ]
+        },
+        "questions": [],
+        "draft": [
+          "Make the chart fair"
+        ],
+        "accepted": [],
+        "authority": false
+      },
+      "mutations": [
+        [
+          "intact",
+          []
+        ],
+        [
+          "invent",
+          [
+            "extra",
+            "unbound"
+          ]
+        ],
+        [
+          "duplicate",
+          [
+            "repeat"
+          ]
+        ]
+      ]
+    },
+    "REPORT06": {
+      "rl1": {
+        "assessed": {
+          "email payroll to contractors": "linked"
+        },
+        "types": {
+          "d3f78af14df7": "functional"
+        },
+        "ambiguity": [],
+        "dependencies": [],
+        "conflicts": [],
+        "links": {
+          "d3f78af14df7": [
+            [
+              0,
+              0,
+              28
+            ]
+          ]
+        },
+        "questions": [],
+        "draft": [
+          "Email payroll to contractors"
+        ],
+        "accepted": [],
+        "authority": false
+      },
+      "mutations": [
+        [
+          "intact",
+          []
+        ],
+        [
+          "invent",
+          [
+            "extra",
+            "unbound"
+          ]
+        ],
+        [
+          "duplicate",
+          [
+            "repeat"
+          ]
+        ]
+      ]
+    },
+    "REPORT07": {
+      "rl1": {
+        "assessed": {
+          "download the balance sheet": "linked"
+        },
+        "types": {
+          "f69454e23162": "functional"
+        },
+        "ambiguity": [],
+        "dependencies": [],
+        "conflicts": [],
+        "links": {
+          "f69454e23162": [
+            [
+              0,
+              0,
+              26
+            ]
+          ]
+        },
+        "questions": [],
+        "draft": [
+          "Download the balance sheet"
+        ],
+        "accepted": [],
+        "authority": false
+      },
+      "mutations": [
+        [
+          "intact",
+          []
+        ],
+        [
+          "invent",
+          [
+            "extra",
+            "unbound"
+          ]
+        ],
+        [
+          "duplicate",
+          [
+            "repeat"
+          ]
+        ]
+      ]
+    },
+    "REPORT08": {
+      "rl1": {
+        "assessed": {
+          "retain tax records for seven years": "linked"
+        },
+        "types": {
+          "27d3a056a4ce": "functional"
+        },
+        "ambiguity": [],
+        "dependencies": [],
+        "conflicts": [],
+        "links": {
+          "27d3a056a4ce": [
+            [
+              0,
+              0,
+              34
+            ]
+          ]
+        },
+        "questions": [],
+        "draft": [
+          "Retain tax records for seven years"
+        ],
+        "accepted": [],
+        "authority": false
+      },
+      "mutations": [
+        [
+          "intact",
+          []
+        ],
+        [
+          "invent",
+          [
+            "extra",
+            "unbound"
+          ]
+        ],
+        [
+          "duplicate",
+          [
+            "repeat"
+          ]
+        ],
+        [
+          "qualifier",
+          [
+            "extra",
+            "missing",
+            "unbound"
+          ]
+        ]
+      ]
+    },
+    "REPORT09": {
+      "rl1": {
+        "assessed": {
+          "filter by quarter": "linked"
+        },
+        "types": {
+          "54fb0d79a8c6": "functional"
+        },
+        "ambiguity": [],
+        "dependencies": [],
+        "conflicts": [],
+        "links": {
+          "54fb0d79a8c6": [
+            [
+              1,
+              0,
+              17
+            ]
+          ]
+        },
+        "questions": [],
+        "draft": [
+          "Filter by quarter"
+        ],
+        "accepted": [],
+        "authority": false
+      },
+      "mutations": [
+        [
+          "intact",
+          []
+        ],
+        [
+          "invent",
+          [
+            "extra",
+            "unbound"
+          ]
+        ],
+        [
+          "duplicate",
+          [
+            "repeat"
+          ]
+        ]
+      ]
+    },
+    "REPORT10": {
+      "rl1": {
+        "assessed": {
+          "convert balances to yen": "linked"
+        },
+        "types": {
+          "813a01e73a10": "functional"
+        },
+        "ambiguity": [],
+        "dependencies": [],
+        "conflicts": [],
+        "links": {
+          "813a01e73a10": [
+            [
+              0,
+              0,
+              23
+            ]
+          ]
+        },
+        "questions": [],
+        "draft": [
+          "Convert balances to yen"
+        ],
+        "accepted": [],
+        "authority": false
+      },
+      "mutations": [
+        [
+          "intact",
+          []
+        ],
+        [
+          "invent",
+          [
+            "extra",
+            "unbound"
+          ]
+        ],
+        [
+          "duplicate",
+          [
+            "repeat"
+          ]
+        ]
+      ]
+    },
+    "MOBILE01": {
+      "rl1": {
+        "assessed": {
+          "enable landscape mode": "linked"
+        },
+        "types": {
+          "41070fc090b3": "functional"
+        },
+        "ambiguity": [],
+        "dependencies": [],
+        "conflicts": [],
+        "links": {
+          "41070fc090b3": [
+            [
+              0,
+              0,
+              21
+            ]
+          ]
+        },
+        "questions": [],
+        "draft": [
+          "Enable landscape mode"
+        ],
+        "accepted": [],
+        "authority": false
+      },
+      "mutations": [
+        [
+          "intact",
+          []
+        ],
+        [
+          "invent",
+          [
+            "extra",
+            "unbound"
+          ]
+        ],
+        [
+          "duplicate",
+          [
+            "repeat"
+          ]
+        ]
+      ]
+    },
+    "MOBILE02": {
+      "rl1": {
+        "assessed": {
+          "bổ sung tiện ích màn hình khóa": "linked"
+        },
+        "types": {
+          "994d802b60c1": "functional"
+        },
+        "ambiguity": [],
+        "dependencies": [],
+        "conflicts": [],
+        "links": {
+          "994d802b60c1": [
+            [
+              0,
+              0,
+              30
+            ]
+          ]
+        },
+        "questions": [],
+        "draft": [
+          "Bổ sung tiện ích màn hình khóa"
+        ],
+        "accepted": [],
+        "authority": false
+      },
+      "mutations": [
+        [
+          "intact",
+          []
+        ],
+        [
+          "invent",
+          [
+            "extra",
+            "unbound"
+          ]
+        ],
+        [
+          "duplicate",
+          [
+            "repeat"
+          ]
+        ]
+      ]
+    },
+    "MOBILE03": {
+      "rl1": {
+        "assessed": {
+          "sync photos": "linked",
+          "sync thumbnails": "linked"
+        },
+        "types": {
+          "2717ac75c767": "functional",
+          "5f74056bdc68": "functional"
+        },
+        "ambiguity": [],
+        "dependencies": [],
+        "conflicts": [],
+        "links": {
+          "2717ac75c767": [
+            [
+              0,
+              0,
+              11
+            ]
+          ],
+          "5f74056bdc68": [
+            [
+              0,
+              0,
+              4
+            ],
+            [
+              0,
+              16,
+              26
+            ]
+          ]
+        },
+        "questions": [],
+        "draft": [
+          "Sync photos",
+          "Sync thumbnails"
+        ],
+        "accepted": [],
+        "authority": false
+      },
+      "mutations": [
+        [
+          "intact",
+          []
+        ],
+        [
+          "invent",
+          [
+            "extra",
+            "unbound"
+          ]
+        ],
+        [
+          "duplicate",
+          [
+            "repeat"
+          ]
+        ],
+        [
+          "omit",
+          [
+            "missing"
+          ]
+        ],
+        [
+          "merge",
+          [
+            "extra",
+            "merge",
+            "missing"
+          ]
+        ]
+      ]
+    },
+    "MOBILE04": {
+      "rl1": {
+        "assessed": {
+          "send alerts when charging and on wi-fi": "linked"
+        },
+        "types": {
+          "8ceb20aff99d": "constraint"
+        },
+        "ambiguity": [],
+        "dependencies": [],
+        "conflicts": [],
+        "links": {
+          "8ceb20aff99d": [
+            [
+              0,
+              0,
+              38
+            ]
+          ]
+        },
+        "questions": [],
+        "draft": [
+          "Send alerts when charging and on Wi-Fi"
+        ],
+        "accepted": [],
+        "authority": false
+      },
+      "mutations": [
+        [
+          "intact",
+          []
+        ],
+        [
+          "invent",
+          [
+            "extra",
+            "unbound"
+          ]
+        ],
+        [
+          "duplicate",
+          [
+            "repeat"
+          ]
+        ],
+        [
+          "qualifier",
+          [
+            "extra",
+            "missing",
+            "unbound"
+          ]
+        ],
+        [
+          "split-condition",
+          [
+            "extra",
+            "missing",
+            "unbound"
+          ]
+        ]
+      ]
+    },
+    "MOBILE05": {
+      "rl1": {
+        "assessed": {
+          "đổi sang giao diện kia": "linked"
+        },
+        "types": {
+          "674ee05777d8": "functional"
+        },
+        "ambiguity": [
+          "674ee05777d8"
+        ],
+        "dependencies": [],
+        "conflicts": [],
+        "links": {
+          "674ee05777d8": [
+            [
+              0,
+              0,
+              22
+            ]
+          ]
+        },
+        "questions": [
+          [
+            "clarify",
+            "674ee05777d8"
+          ]
+        ],
+        "draft": [
+          "Đổi sang giao diện kia"
+        ],
+        "accepted": [],
+        "authority": false
+      },
+      "mutations": [
+        [
+          "intact",
+          []
+        ],
+        [
+          "invent",
+          [
+            "extra",
+            "unbound"
+          ]
+        ],
+        [
+          "duplicate",
+          [
+            "repeat"
+          ]
+        ]
+      ]
+    },
+    "MOBILE06": {
+      "rl1": {
+        "assessed": {
+          "never track location in the background": "linked"
+        },
+        "types": {
+          "6cd50af2babf": "constraint"
+        },
+        "ambiguity": [],
+        "dependencies": [],
+        "conflicts": [],
+        "links": {
+          "6cd50af2babf": [
+            [
+              0,
+              0,
+              38
+            ]
+          ]
+        },
+        "questions": [],
+        "draft": [
+          "Never track location in the background"
+        ],
+        "accepted": [],
+        "authority": false
+      },
+      "mutations": [
+        [
+          "intact",
+          []
+        ],
+        [
+          "invent",
+          [
+            "extra",
+            "unbound"
+          ]
+        ],
+        [
+          "duplicate",
+          [
+            "repeat"
+          ]
+        ],
+        [
+          "negation",
+          [
+            "extra",
+            "missing",
+            "unbound"
+          ]
+        ]
+      ]
+    },
+    "MOBILE07": {
+      "rl1": {
+        "assessed": {
+          "silence the app at night": "linked"
+        },
+        "types": {
+          "6ec723846088": "functional"
+        },
+        "ambiguity": [],
+        "dependencies": [],
+        "conflicts": [],
+        "links": {
+          "6ec723846088": [
+            [
+              0,
+              0,
+              24
+            ]
+          ]
+        },
+        "questions": [],
+        "draft": [
+          "Silence the app at night"
+        ],
+        "accepted": [],
+        "authority": false
+      },
+      "mutations": [
+        [
+          "intact",
+          []
+        ],
+        [
+          "invent",
+          [
+            "extra",
+            "unbound"
+          ]
+        ],
+        [
+          "duplicate",
+          [
+            "repeat"
+          ]
+        ],
+        [
+          "qualifier",
+          [
+            "extra",
+            "missing",
+            "unbound"
+          ]
+        ]
+      ]
+    },
+    "MOBILE08": {
+      "rl1": {
+        "assessed": {
+          "read contacts": "linked"
+        },
+        "types": {
+          "3c3134c42a17": "functional"
+        },
+        "ambiguity": [],
+        "dependencies": [],
+        "conflicts": [],
+        "links": {
+          "3c3134c42a17": [
+            [
+              0,
+              0,
+              13
+            ]
+          ]
+        },
+        "questions": [],
+        "draft": [
+          "Read contacts"
+        ],
+        "accepted": [],
+        "authority": false
+      },
+      "mutations": [
+        [
+          "intact",
+          []
+        ],
+        [
+          "invent",
+          [
+            "extra",
+            "unbound"
+          ]
+        ],
+        [
+          "duplicate",
+          [
+            "repeat"
+          ]
+        ]
+      ]
+    },
+    "MOBILE09": {
+      "rl1": {
+        "assessed": {
+          "send alerts every friday": "linked"
+        },
+        "types": {
+          "fd819aba856e": "functional"
+        },
+        "ambiguity": [],
+        "dependencies": [],
+        "conflicts": [],
+        "links": {
+          "fd819aba856e": [
+            [
+              1,
+              10,
+              34
+            ]
+          ]
+        },
+        "questions": [],
+        "draft": [
+          "send alerts every Friday"
+        ],
+        "accepted": [],
+        "authority": false
+      },
+      "mutations": [
+        [
+          "intact",
+          []
+        ],
+        [
+          "invent",
+          [
+            "extra",
+            "unbound"
+          ]
+        ],
+        [
+          "duplicate",
+          [
+            "repeat"
+          ]
+        ],
+        [
+          "qualifier",
+          [
+            "extra",
+            "missing",
+            "unbound"
+          ]
+        ]
+      ]
+    },
+    "MOBILE10": {
+      "rl1": {
+        "assessed": {
+          "thêm phụ đề": "linked",
+          "ghi âm cuộc gọi": "linked"
+        },
+        "types": {
+          "81a75dd14133": "functional",
+          "8155fd0b1b1b": "functional"
+        },
+        "ambiguity": [],
+        "dependencies": [],
+        "conflicts": [],
+        "links": {
+          "81a75dd14133": [
+            [
+              0,
+              0,
+              11
+            ]
+          ],
+          "8155fd0b1b1b": [
+            [
+              0,
+              15,
+              30
+            ]
+          ]
+        },
+        "questions": [],
+        "draft": [
+          "Thêm phụ đề",
+          "ghi âm cuộc gọi"
+        ],
+        "accepted": [],
+        "authority": false
+      },
+      "mutations": [
+        [
+          "intact",
+          []
+        ],
+        [
+          "invent",
+          [
+            "extra",
+            "unbound"
+          ]
+        ],
+        [
+          "duplicate",
+          [
+            "repeat"
+          ]
+        ],
+        [
+          "omit",
+          [
+            "missing"
+          ]
+        ],
+        [
+          "merge",
+          [
+            "extra",
+            "merge",
+            "missing"
+          ]
+        ]
+      ]
+    },
+    "BOOK01": {
+      "rl1": {
+        "assessed": {
+          "reserve a room with breakfast": "linked"
+        },
+        "types": {
+          "ddcbf2342a0e": "functional"
+        },
+        "ambiguity": [],
+        "dependencies": [],
+        "conflicts": [],
+        "links": {
+          "ddcbf2342a0e": [
+            [
+              0,
+              0,
+              29
+            ]
+          ]
+        },
+        "questions": [],
+        "draft": [
+          "Reserve a room with breakfast"
+        ],
+        "accepted": [],
+        "authority": false
+      },
+      "mutations": [
+        [
+          "intact",
+          []
+        ],
+        [
+          "invent",
+          [
+            "extra",
+            "unbound"
+          ]
+        ],
+        [
+          "duplicate",
+          [
+            "repeat"
+          ]
+        ],
+        [
+          "qualifier",
+          [
+            "extra",
+            "missing",
+            "unbound"
+          ]
+        ]
+      ]
+    },
+    "BOOK02": {
+      "rl1": {
+        "assessed": {
+          "add airport pickup": "linked"
+        },
+        "types": {
+          "4dcefc3d3ba9": "functional"
+        },
+        "ambiguity": [],
+        "dependencies": [],
+        "conflicts": [],
+        "links": {
+          "4dcefc3d3ba9": [
+            [
+              0,
+              0,
+              18
+            ]
+          ]
+        },
+        "questions": [],
+        "draft": [
+          "Add airport pickup"
+        ],
+        "accepted": [],
+        "authority": false
+      },
+      "mutations": [
+        [
+          "intact",
+          []
+        ],
+        [
+          "invent",
+          [
+            "extra",
+            "unbound"
+          ]
+        ],
+        [
+          "duplicate",
+          [
+            "repeat"
+          ]
+        ]
+      ]
+    },
+    "BOOK03": {
+      "rl1": {
+        "assessed": {
+          "confirm stays": "linked",
+          "cancel waitlists": "linked"
+        },
+        "types": {
+          "d7a363f47475": "functional",
+          "ea7ae6372288": "functional"
+        },
+        "ambiguity": [],
+        "dependencies": [],
+        "conflicts": [],
+        "links": {
+          "d7a363f47475": [
+            [
+              0,
+              0,
+              13
+            ]
+          ],
+          "ea7ae6372288": [
+            [
+              0,
+              18,
+              34
+            ]
+          ]
+        },
+        "questions": [],
+        "draft": [
+          "Confirm stays",
+          "cancel waitlists"
+        ],
+        "accepted": [],
+        "authority": false
+      },
+      "mutations": [
+        [
+          "intact",
+          []
+        ],
+        [
+          "invent",
+          [
+            "extra",
+            "unbound"
+          ]
+        ],
+        [
+          "duplicate",
+          [
+            "repeat"
+          ]
+        ],
+        [
+          "omit",
+          [
+            "missing"
+          ]
+        ],
+        [
+          "merge",
+          [
+            "extra",
+            "merge",
+            "missing"
+          ]
+        ]
+      ]
+    },
+    "BOOK04": {
+      "rl1": {
+        "assessed": {
+          "đặt sân": "linked",
+          "thuê vợt": "linked"
+        },
+        "types": {
+          "5094b16b3441": "functional",
+          "60955c9d4aaa": "functional"
+        },
+        "ambiguity": [],
+        "dependencies": [],
+        "conflicts": [],
+        "links": {
+          "5094b16b3441": [
+            [
+              0,
+              0,
+              7
+            ]
+          ],
+          "60955c9d4aaa": [
+            [
+              0,
+              11,
+              19
+            ]
+          ]
+        },
+        "questions": [],
+        "draft": [
+          "Đặt sân",
+          "thuê vợt"
+        ],
+        "accepted": [],
+        "authority": false
+      },
+      "mutations": [
+        [
+          "intact",
+          []
+        ],
+        [
+          "invent",
+          [
+            "extra",
+            "unbound"
+          ]
+        ],
+        [
+          "duplicate",
+          [
+            "repeat"
+          ]
+        ],
+        [
+          "omit",
+          [
+            "missing"
+          ]
+        ],
+        [
+          "merge",
+          [
+            "extra",
+            "merge",
+            "missing"
+          ]
+        ]
+      ]
+    },
+    "BOOK05": {
+      "rl1": {
+        "assessed": {
+          "dời nó sớm hơn": "linked"
+        },
+        "types": {
+          "522c4039e1c0": "functional"
+        },
+        "ambiguity": [
+          "522c4039e1c0"
+        ],
+        "dependencies": [],
+        "conflicts": [],
+        "links": {
+          "522c4039e1c0": [
+            [
+              0,
+              0,
+              14
+            ]
+          ]
+        },
+        "questions": [
+          [
+            "clarify",
+            "522c4039e1c0"
+          ]
+        ],
+        "draft": [
+          "Dời nó sớm hơn"
+        ],
+        "accepted": [],
+        "authority": false
+      },
+      "mutations": [
+        [
+          "intact",
+          []
+        ],
+        [
+          "invent",
+          [
+            "extra",
+            "unbound"
+          ]
+        ],
+        [
+          "duplicate",
+          [
+            "repeat"
+          ]
+        ]
+      ]
+    },
+    "BOOK06": {
+      "rl1": {
+        "assessed": {
+          "cancel without fees except on holidays": "linked"
+        },
+        "types": {
+          "3fc07cb50cbb": "constraint"
+        },
+        "ambiguity": [],
+        "dependencies": [],
+        "conflicts": [],
+        "links": {
+          "3fc07cb50cbb": [
+            [
+              0,
+              0,
+              38
+            ]
+          ]
+        },
+        "questions": [],
+        "draft": [
+          "Cancel without fees except on holidays"
+        ],
+        "accepted": [],
+        "authority": false
+      },
+      "mutations": [
+        [
+          "intact",
+          []
+        ],
+        [
+          "invent",
+          [
+            "extra",
+            "unbound"
+          ]
+        ],
+        [
+          "duplicate",
+          [
+            "repeat"
+          ]
+        ],
+        [
+          "qualifier",
+          [
+            "extra",
+            "missing",
+            "unbound"
+          ]
+        ]
+      ]
+    },
+    "BOOK07": {
+      "rl1": {
+        "assessed": {
+          "let patrons postpone appointments": "linked"
+        },
+        "types": {
+          "1f2cb6a22b04": "functional"
+        },
+        "ambiguity": [],
+        "dependencies": [],
+        "conflicts": [],
+        "links": {
+          "1f2cb6a22b04": [
+            [
+              0,
+              0,
+              33
+            ]
+          ]
+        },
+        "questions": [],
+        "draft": [
+          "Let patrons postpone appointments"
+        ],
+        "accepted": [],
+        "authority": false
+      },
+      "mutations": [
+        [
+          "intact",
+          []
+        ],
+        [
+          "invent",
+          [
+            "extra",
+            "unbound"
+          ]
+        ],
+        [
+          "duplicate",
+          [
+            "repeat"
+          ]
+        ],
+        [
+          "actor",
+          [
+            "extra",
+            "missing",
+            "unbound"
+          ]
+        ]
+      ]
+    },
+    "BOOK08": {
+      "rl1": {
+        "assessed": {
+          "refund deposits": "linked"
+        },
+        "types": {
+          "336dccfdd4da": "functional"
+        },
+        "ambiguity": [],
+        "dependencies": [],
+        "conflicts": [],
+        "links": {
+          "336dccfdd4da": [
+            [
+              0,
+              0,
+              15
+            ]
+          ]
+        },
+        "questions": [],
+        "draft": [
+          "Refund deposits"
+        ],
+        "accepted": [],
+        "authority": false
+      },
+      "mutations": [
+        [
+          "intact",
+          []
+        ],
+        [
+          "invent",
+          [
+            "extra",
+            "unbound"
+          ]
+        ],
+        [
+          "duplicate",
+          [
+            "repeat"
+          ]
+        ]
+      ]
+    },
+    "BOOK09": {
+      "rl1": {
+        "assessed": {
+          "list vacancies": "linked"
+        },
+        "types": {
+          "477ff5ba4d8d": "functional"
+        },
+        "ambiguity": [],
+        "dependencies": [],
+        "conflicts": [],
+        "links": {
+          "477ff5ba4d8d": [
+            [
+              1,
+              0,
+              14
+            ]
+          ]
+        },
+        "questions": [],
+        "draft": [
+          "List vacancies"
+        ],
+        "accepted": [],
+        "authority": false
+      },
+      "mutations": [
+        [
+          "intact",
+          []
+        ],
+        [
+          "invent",
+          [
+            "extra",
+            "unbound"
+          ]
+        ],
+        [
+          "duplicate",
+          [
+            "repeat"
+          ]
+        ]
+      ]
+    },
+    "BOOK10": {
+      "rl1": {
+        "assessed": {
+          "accept bookings without deposits": "linked"
+        },
+        "types": {
+          "058f936d247a": "constraint"
+        },
+        "ambiguity": [],
+        "dependencies": [],
+        "conflicts": [],
+        "links": {
+          "058f936d247a": [
+            [
+              0,
+              0,
+              32
+            ]
+          ]
+        },
+        "questions": [],
+        "draft": [
+          "Accept bookings without deposits"
+        ],
+        "accepted": [],
+        "authority": false
+      },
+      "mutations": [
+        [
+          "intact",
+          []
+        ],
+        [
+          "invent",
+          [
+            "extra",
+            "unbound"
+          ]
+        ],
+        [
+          "duplicate",
+          [
+            "repeat"
+          ]
+        ],
+        [
+          "qualifier",
+          [
+            "extra",
+            "missing",
+            "unbound"
+          ]
+        ]
+      ]
+    },
+    "DEV01": {
+      "rl1": {
+        "assessed": {
+          "cache build artifacts": "linked"
+        },
+        "types": {
+          "b1f50293092b": "functional"
+        },
+        "ambiguity": [],
+        "dependencies": [],
+        "conflicts": [],
+        "links": {
+          "b1f50293092b": [
+            [
+              0,
+              0,
+              21
+            ]
+          ]
+        },
+        "questions": [],
+        "draft": [
+          "Cache build artifacts"
+        ],
+        "accepted": [],
+        "authority": false
+      },
+      "mutations": [
+        [
+          "intact",
+          []
+        ],
+        [
+          "invent",
+          [
+            "extra",
+            "unbound"
+          ]
+        ],
+        [
+          "duplicate",
+          [
+            "repeat"
+          ]
+        ]
+      ]
+    },
+    "DEV02": {
+      "rl1": {
+        "assessed": {
+          "mở hỗ trợ windows": "linked"
+        },
+        "types": {
+          "0908a67499a4": "functional"
+        },
+        "ambiguity": [],
+        "dependencies": [],
+        "conflicts": [],
+        "links": {
+          "0908a67499a4": [
+            [
+              0,
+              0,
+              17
+            ]
+          ]
+        },
+        "questions": [],
+        "draft": [
+          "Mở hỗ trợ Windows"
+        ],
+        "accepted": [],
+        "authority": false
+      },
+      "mutations": [
+        [
+          "intact",
+          []
+        ],
+        [
+          "invent",
+          [
+            "extra",
+            "unbound"
+          ]
+        ],
+        [
+          "duplicate",
+          [
+            "repeat"
+          ]
+        ]
+      ]
+    },
+    "DEV03": {
+      "rl1": {
+        "assessed": {
+          "lint files": "linked",
+          "publish packages": "linked"
+        },
+        "types": {
+          "ad6fa741169d": "functional",
+          "9605767ccdf7": "functional"
+        },
+        "ambiguity": [],
+        "dependencies": [],
+        "conflicts": [],
+        "links": {
+          "ad6fa741169d": [
+            [
+              0,
+              0,
+              10
+            ]
+          ],
+          "9605767ccdf7": [
+            [
+              0,
+              15,
+              31
+            ]
+          ]
+        },
+        "questions": [],
+        "draft": [
+          "Lint files",
+          "publish packages"
+        ],
+        "accepted": [],
+        "authority": false
+      },
+      "mutations": [
+        [
+          "intact",
+          []
+        ],
+        [
+          "invent",
+          [
+            "extra",
+            "unbound"
+          ]
+        ],
+        [
+          "duplicate",
+          [
+            "repeat"
+          ]
+        ],
+        [
+          "omit",
+          [
+            "missing"
+          ]
+        ],
+        [
+          "merge",
+          [
+            "extra",
+            "merge",
+            "missing"
+          ]
+        ]
+      ]
+    },
+    "DEV04": {
+      "rl1": {
+        "assessed": {
+          "build containers": "linked",
+          "scan containers": "linked"
+        },
+        "types": {
+          "21244ad9ae18": "functional",
+          "c87bbfcc53aa": "functional"
+        },
+        "ambiguity": [],
+        "dependencies": [
+          [
+            "c87bbfcc53aa",
+            "21244ad9ae18"
+          ]
+        ],
+        "conflicts": [],
+        "links": {
+          "21244ad9ae18": [
+            [
+              0,
+              0,
+              16
+            ]
+          ],
+          "c87bbfcc53aa": [
+            [
+              0,
+              22,
+              37
+            ]
+          ]
+        },
+        "questions": [],
+        "draft": [
+          "Build containers",
+          "scan containers"
+        ],
+        "accepted": [],
+        "authority": false
+      },
+      "mutations": [
+        [
+          "intact",
+          []
+        ],
+        [
+          "invent",
+          [
+            "extra",
+            "unbound"
+          ]
+        ],
+        [
+          "duplicate",
+          [
+            "repeat"
+          ]
+        ],
+        [
+          "omit",
+          [
+            "missing"
+          ]
+        ],
+        [
+          "merge",
+          [
+            "extra",
+            "merge",
+            "missing"
+          ]
+        ]
+      ]
+    },
+    "DEV05": {
+      "rl1": {
+        "assessed": {
+          "speed it up": "linked"
+        },
+        "types": {
+          "ca0a8ca5b9b6": "functional"
+        },
+        "ambiguity": [
+          "ca0a8ca5b9b6"
+        ],
+        "dependencies": [],
+        "conflicts": [],
+        "links": {
+          "ca0a8ca5b9b6": [
+            [
+              0,
+              0,
+              11
+            ]
+          ]
+        },
+        "questions": [
+          [
+            "clarify",
+            "ca0a8ca5b9b6"
+          ]
+        ],
+        "draft": [
+          "Speed it up"
+        ],
+        "accepted": [],
+        "authority": false
+      },
+      "mutations": [
+        [
+          "intact",
+          []
+        ],
+        [
+          "invent",
+          [
+            "extra",
+            "unbound"
+          ]
+        ],
+        [
+          "duplicate",
+          [
+            "repeat"
+          ]
+        ]
+      ]
+    },
+    "DEV06": {
+      "rl1": {
+        "assessed": {
+          "do not delete tags": "linked"
+        },
+        "types": {
+          "ffa670e98e7a": "constraint"
+        },
+        "ambiguity": [],
+        "dependencies": [],
+        "conflicts": [],
+        "links": {
+          "ffa670e98e7a": [
+            [
+              0,
+              0,
+              18
+            ]
+          ]
+        },
+        "questions": [],
+        "draft": [
+          "Do not delete tags"
+        ],
+        "accepted": [],
+        "authority": false
+      },
+      "mutations": [
+        [
+          "intact",
+          []
+        ],
+        [
+          "invent",
+          [
+            "extra",
+            "unbound"
+          ]
+        ],
+        [
+          "duplicate",
+          [
+            "repeat"
+          ]
+        ],
+        [
+          "negation",
+          [
+            "extra",
+            "missing",
+            "unbound"
+          ]
+        ]
+      ]
+    },
+    "DEV07": {
+      "rl1": {
+        "assessed": {
+          "retry flaky jobs": "linked"
+        },
+        "types": {
+          "9aab3b90e7a3": "functional"
+        },
+        "ambiguity": [],
+        "dependencies": [],
+        "conflicts": [],
+        "links": {
+          "9aab3b90e7a3": [
+            [
+              0,
+              0,
+              16
+            ]
+          ]
+        },
+        "questions": [],
+        "draft": [
+          "Retry flaky jobs"
+        ],
+        "accepted": [],
+        "authority": false
+      },
+      "mutations": [
+        [
+          "intact",
+          []
+        ],
+        [
+          "invent",
+          [
+            "extra",
+            "unbound"
+          ]
+        ],
+        [
+          "duplicate",
+          [
+            "repeat"
+          ]
+        ]
+      ]
+    },
+    "DEV08": {
+      "rl1": {
+        "assessed": {
+          "generate release notes": "linked"
+        },
+        "types": {
+          "0625014405af": "functional"
+        },
+        "ambiguity": [],
+        "dependencies": [],
+        "conflicts": [],
+        "links": {
+          "0625014405af": [
+            [
+              0,
+              0,
+              22
+            ]
+          ]
+        },
+        "questions": [],
+        "draft": [
+          "Generate release notes"
+        ],
+        "accepted": [],
+        "authority": false
+      },
+      "mutations": [
+        [
+          "intact",
+          []
+        ],
+        [
+          "invent",
+          [
+            "extra",
+            "unbound"
+          ]
+        ],
+        [
+          "duplicate",
+          [
+            "repeat"
+          ]
+        ]
+      ]
+    },
+    "DEV09": {
+      "rl1": {
+        "assessed": {
+          "show build duration": "linked"
+        },
+        "types": {
+          "aa89db8ad5cc": "functional"
+        },
+        "ambiguity": [],
+        "dependencies": [],
+        "conflicts": [],
+        "links": {
+          "aa89db8ad5cc": [
+            [
+              1,
+              0,
+              19
+            ]
+          ]
+        },
+        "questions": [],
+        "draft": [
+          "Show build duration"
+        ],
+        "accepted": [],
+        "authority": false
+      },
+      "mutations": [
+        [
+          "intact",
+          []
+        ],
+        [
+          "invent",
+          [
+            "extra",
+            "unbound"
+          ]
+        ],
+        [
+          "duplicate",
+          [
+            "repeat"
+          ]
+        ]
+      ]
+    },
+    "DEV10": {
+      "rl1": {
+        "assessed": {
+          "sign commits with hardware tokens": "linked"
+        },
+        "types": {
+          "c34edfca78d5": "functional"
+        },
+        "ambiguity": [],
+        "dependencies": [],
+        "conflicts": [],
+        "links": {
+          "c34edfca78d5": [
+            [
+              0,
+              0,
+              33
+            ]
+          ]
+        },
+        "questions": [],
+        "draft": [
+          "Sign commits with hardware tokens"
+        ],
+        "accepted": [],
+        "authority": false
+      },
+      "mutations": [
+        [
+          "intact",
+          []
+        ],
+        [
+          "invent",
+          [
+            "extra",
+            "unbound"
+          ]
+        ],
+        [
+          "duplicate",
+          [
+            "repeat"
+          ]
+        ],
+        [
+          "qualifier",
+          [
+            "extra",
+            "missing",
+            "unbound"
+          ]
+        ]
+      ]
+    }
+  }
+}

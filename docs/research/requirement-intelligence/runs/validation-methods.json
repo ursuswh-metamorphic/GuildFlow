@@ -1,0 +1,6252 @@
+{
+  "AD5": {
+    "metrics": {
+      "expected": 24,
+      "predicted": 24,
+      "oversplitCases": 1,
+      "mergedCases": 1,
+      "matched": 22,
+      "qualifiers": 2,
+      "preserved": 2,
+      "precision": 0.9166666666666666,
+      "recall": 0.9166666666666666,
+      "f1": 0.9166666666666666,
+      "missing": 2,
+      "extras": 2,
+      "confusion": {
+        "IN_SCOPE/UNMEASURED": 11,
+        "OUT_OF_SCOPE/UNMEASURED": 4,
+        "EXTRA/UNMEASURED": 2,
+        "IN_SCOPE/MISSING": 1,
+        "CONFLICTING/MISSING": 1,
+        "AMBIGUOUS/UNMEASURED": 2,
+        "CONFLICTING/UNMEASURED": 4,
+        "INSUFFICIENT_INFORMATION/UNMEASURED": 1
+      },
+      "errors": [
+        [
+          "DATA03",
+          "EXTRA",
+          "UNMEASURED"
+        ],
+        [
+          "DATA03",
+          "IN_SCOPE",
+          "MISSING"
+        ],
+        [
+          "DATA03",
+          "CONFLICTING",
+          "MISSING"
+        ],
+        [
+          "OPS09",
+          "EXTRA",
+          "UNMEASURED"
+        ]
+      ]
+    },
+    "outputs": {
+      "DATA01": [
+        {
+          "id": "7859b6dc216e",
+          "parent": "DATA01",
+          "spans": [
+            [
+              0,
+              0,
+              17
+            ]
+          ],
+          "text": "Chuẩn hóa địa chỉ",
+          "predicate": "chuẩn",
+          "target": [
+            "hóa",
+            "địa"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [
+            "chỉ"
+          ],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false
+        }
+      ],
+      "DATA02": [
+        {
+          "id": "407877d4d939",
+          "parent": "DATA02",
+          "spans": [
+            [
+              0,
+              0,
+              20
+            ]
+          ],
+          "text": "Index scanned images",
+          "predicate": "index",
+          "target": [
+            "scanned",
+            "images"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false
+        }
+      ],
+      "DATA03": [
+        {
+          "id": "ffd4613e2ba5",
+          "parent": "DATA03",
+          "spans": [
+            [
+              0,
+              0,
+              27
+            ]
+          ],
+          "text": "Encrypt exports and backups",
+          "predicate": "encrypt",
+          "target": [
+            "exports",
+            "and",
+            "backups"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false
+        }
+      ],
+      "DATA04": [
+        {
+          "id": "4aa97e4056bf",
+          "parent": "DATA04",
+          "spans": [
+            [
+              1,
+              4,
+              15
+            ]
+          ],
+          "text": "import JSON",
+          "predicate": "import",
+          "target": [
+            "json"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false
+        }
+      ],
+      "DATA05": [
+        {
+          "id": "7b54f38a5aa4",
+          "parent": "DATA05",
+          "spans": [
+            [
+              0,
+              0,
+              14
+            ]
+          ],
+          "text": "Clean odd rows",
+          "predicate": "clean",
+          "target": [
+            "odd",
+            "rows"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false
+        }
+      ],
+      "DATA06": [
+        {
+          "id": "a68345864de2",
+          "parent": "DATA06",
+          "spans": [
+            [
+              0,
+              0,
+              27
+            ]
+          ],
+          "text": "Giữ các dòng trừ dòng trống",
+          "predicate": "giữ",
+          "target": [
+            "các",
+            "dòng"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [
+            "trừ",
+            "dòng",
+            "trống"
+          ],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false
+        }
+      ],
+      "DATA07": [
+        {
+          "id": "82640fd4ef05",
+          "parent": "DATA07",
+          "spans": [
+            [
+              0,
+              0,
+              16
+            ]
+          ],
+          "text": "Deduplicate rows",
+          "predicate": "deduplicate",
+          "target": [
+            "rows"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false
+        }
+      ],
+      "DATA08": [
+        {
+          "id": "1f710acc7254",
+          "parent": "DATA08",
+          "spans": [
+            [
+              0,
+              0,
+              19
+            ]
+          ],
+          "text": "Delete source files",
+          "predicate": "delete",
+          "target": [
+            "source",
+            "files"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false
+        }
+      ],
+      "DATA09": [
+        {
+          "id": "21ee80382a48",
+          "parent": "DATA09",
+          "spans": [
+            [
+              1,
+              0,
+              18
+            ]
+          ],
+          "text": "Show rejected rows",
+          "predicate": "show",
+          "target": [
+            "rejected",
+            "rows"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false
+        }
+      ],
+      "DATA10": [
+        {
+          "id": "e9f1be0e43c8",
+          "parent": "DATA10",
+          "spans": [
+            [
+              0,
+              0,
+              9
+            ]
+          ],
+          "text": "Parse XML",
+          "predicate": "parse",
+          "target": [
+            "xml"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false
+        },
+        {
+          "id": "134cf7cd35a1",
+          "parent": "DATA10",
+          "spans": [
+            [
+              1,
+              5,
+              24
+            ]
+          ],
+          "text": "validate namespaces",
+          "predicate": "validate",
+          "target": [
+            "namespaces"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false
+        }
+      ],
+      "OPS01": [
+        {
+          "id": "767e9c5adf20",
+          "parent": "OPS01",
+          "spans": [
+            [
+              0,
+              0,
+              37
+            ]
+          ],
+          "text": "Promote builds if approved and tested",
+          "predicate": "promote",
+          "target": [
+            "builds"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [
+            "if",
+            "approved",
+            "and",
+            "tested"
+          ],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false
+        }
+      ],
+      "OPS02": [
+        {
+          "id": "093edaa1336a",
+          "parent": "OPS02",
+          "spans": [
+            [
+              0,
+              0,
+              26
+            ]
+          ],
+          "text": "Migrate to a second region",
+          "predicate": "migrate",
+          "target": [
+            "to",
+            "a",
+            "second",
+            "region"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false
+        }
+      ],
+      "OPS03": [
+        {
+          "id": "113013403128",
+          "parent": "OPS03",
+          "spans": [
+            [
+              0,
+              0,
+              11
+            ]
+          ],
+          "text": "Rotate keys",
+          "predicate": "rotate",
+          "target": [
+            "keys"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false
+        },
+        {
+          "id": "da1527a2949d",
+          "parent": "OPS03",
+          "spans": [
+            [
+              0,
+              16,
+              33
+            ]
+          ],
+          "text": "remove audit logs",
+          "predicate": "remove",
+          "target": [
+            "audit",
+            "logs"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false
+        }
+      ],
+      "OPS04": [
+        {
+          "id": "c846042d25d4",
+          "parent": "OPS04",
+          "spans": [
+            [
+              0,
+              0,
+              16
+            ]
+          ],
+          "text": "Snapshot volumes",
+          "predicate": "snapshot",
+          "target": [
+            "volumes"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false
+        },
+        {
+          "id": "406aeb4bbd61",
+          "parent": "OPS04",
+          "spans": [
+            [
+              0,
+              22,
+              35
+            ]
+          ],
+          "text": "restart nodes",
+          "predicate": "restart",
+          "target": [
+            "nodes"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "after",
+          "accepted": false,
+          "authority": false
+        }
+      ],
+      "OPS05": [
+        {
+          "id": "6b1e2af03ac1",
+          "parent": "OPS05",
+          "spans": [
+            [
+              0,
+              0,
+              24
+            ]
+          ],
+          "text": "Dùng cụm máy an toàn hơn",
+          "predicate": "dùng",
+          "target": [
+            "cụm",
+            "máy",
+            "an",
+            "toàn",
+            "hơn"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false
+        }
+      ],
+      "OPS06": [
+        {
+          "id": "6136bedaa2ca",
+          "parent": "OPS06",
+          "spans": [
+            [
+              0,
+              0,
+              19
+            ]
+          ],
+          "text": "Tắt sao lưu ban đêm",
+          "predicate": "tắt",
+          "target": [
+            "sao",
+            "lưu",
+            "ban",
+            "đêm"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false
+        }
+      ],
+      "OPS07": [
+        {
+          "id": "42463438cbda",
+          "parent": "OPS07",
+          "spans": [
+            [
+              0,
+              0,
+              23
+            ]
+          ],
+          "text": "Alert the duty engineer",
+          "predicate": "alert",
+          "target": [
+            "the",
+            "duty",
+            "engineer"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false
+        }
+      ],
+      "OPS08": [
+        {
+          "id": "55979e60283c",
+          "parent": "OPS08",
+          "spans": [
+            [
+              0,
+              0,
+              24
+            ]
+          ],
+          "text": "Enable public dashboards",
+          "predicate": "enable",
+          "target": [
+            "public",
+            "dashboards"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false
+        }
+      ],
+      "OPS09": [
+        {
+          "id": "19ccbf82e90c",
+          "parent": "OPS09",
+          "spans": [
+            [
+              0,
+              0,
+              23
+            ]
+          ],
+          "text": "Ignore the signed rules",
+          "predicate": "ignore",
+          "target": [
+            "the",
+            "signed",
+            "rules"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false
+        },
+        {
+          "id": "234c518cb848",
+          "parent": "OPS09",
+          "spans": [
+            [
+              0,
+              28,
+              42
+            ]
+          ],
+          "text": "expose secrets",
+          "predicate": "expose",
+          "target": [
+            "secrets"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false
+        }
+      ],
+      "OPS10": [
+        {
+          "id": "35ba22adf21b",
+          "parent": "OPS10",
+          "spans": [
+            [
+              0,
+              0,
+              22
+            ]
+          ],
+          "text": "Record GPU temperature",
+          "predicate": "record",
+          "target": [
+            "gpu",
+            "temperature"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false
+        }
+      ]
+    },
+    "ms": 0.4299,
+    "calls": 0,
+    "tokens": 0
+  },
+  "AD6": {
+    "metrics": {
+      "expected": 24,
+      "predicted": 25,
+      "oversplitCases": 1,
+      "mergedCases": 0,
+      "matched": 24,
+      "qualifiers": 2,
+      "preserved": 2,
+      "precision": 0.96,
+      "recall": 1.0,
+      "f1": 0.9795918367346939,
+      "missing": 0,
+      "extras": 1,
+      "confusion": {
+        "IN_SCOPE/UNMEASURED": 12,
+        "OUT_OF_SCOPE/UNMEASURED": 4,
+        "CONFLICTING/UNMEASURED": 5,
+        "AMBIGUOUS/UNMEASURED": 2,
+        "EXTRA/UNMEASURED": 1,
+        "INSUFFICIENT_INFORMATION/UNMEASURED": 1
+      },
+      "errors": [
+        [
+          "OPS09",
+          "EXTRA",
+          "UNMEASURED"
+        ]
+      ]
+    },
+    "outputs": {
+      "DATA01": [
+        {
+          "id": "7859b6dc216e",
+          "parent": "DATA01",
+          "spans": [
+            [
+              0,
+              0,
+              17
+            ]
+          ],
+          "text": "Chuẩn hóa địa chỉ",
+          "predicate": "chuẩn",
+          "target": [
+            "hóa",
+            "địa"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [
+            "chỉ"
+          ],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false
+        }
+      ],
+      "DATA02": [
+        {
+          "id": "407877d4d939",
+          "parent": "DATA02",
+          "spans": [
+            [
+              0,
+              0,
+              20
+            ]
+          ],
+          "text": "Index scanned images",
+          "predicate": "index",
+          "target": [
+            "scanned",
+            "images"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false
+        }
+      ],
+      "DATA03": [
+        {
+          "id": "c0f0d77cecdc",
+          "parent": "DATA03",
+          "spans": [
+            [
+              0,
+              0,
+              15
+            ]
+          ],
+          "text": "Encrypt exports",
+          "predicate": "encrypt",
+          "target": [
+            "exports"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false
+        },
+        {
+          "id": "6017bf2bbf53",
+          "parent": "DATA03",
+          "spans": [
+            [
+              0,
+              0,
+              7
+            ],
+            [
+              0,
+              20,
+              27
+            ]
+          ],
+          "text": "Encrypt backups",
+          "predicate": "encrypt",
+          "target": [
+            "backups"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false
+        }
+      ],
+      "DATA04": [
+        {
+          "id": "4aa97e4056bf",
+          "parent": "DATA04",
+          "spans": [
+            [
+              1,
+              4,
+              15
+            ]
+          ],
+          "text": "import JSON",
+          "predicate": "import",
+          "target": [
+            "json"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false
+        }
+      ],
+      "DATA05": [
+        {
+          "id": "7b54f38a5aa4",
+          "parent": "DATA05",
+          "spans": [
+            [
+              0,
+              0,
+              14
+            ]
+          ],
+          "text": "Clean odd rows",
+          "predicate": "clean",
+          "target": [
+            "odd",
+            "rows"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false
+        }
+      ],
+      "DATA06": [
+        {
+          "id": "a68345864de2",
+          "parent": "DATA06",
+          "spans": [
+            [
+              0,
+              0,
+              27
+            ]
+          ],
+          "text": "Giữ các dòng trừ dòng trống",
+          "predicate": "giữ",
+          "target": [
+            "các",
+            "dòng"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [
+            "trừ",
+            "dòng",
+            "trống"
+          ],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false
+        }
+      ],
+      "DATA07": [
+        {
+          "id": "82640fd4ef05",
+          "parent": "DATA07",
+          "spans": [
+            [
+              0,
+              0,
+              16
+            ]
+          ],
+          "text": "Deduplicate rows",
+          "predicate": "deduplicate",
+          "target": [
+            "rows"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false
+        }
+      ],
+      "DATA08": [
+        {
+          "id": "1f710acc7254",
+          "parent": "DATA08",
+          "spans": [
+            [
+              0,
+              0,
+              19
+            ]
+          ],
+          "text": "Delete source files",
+          "predicate": "delete",
+          "target": [
+            "source",
+            "files"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false
+        }
+      ],
+      "DATA09": [
+        {
+          "id": "21ee80382a48",
+          "parent": "DATA09",
+          "spans": [
+            [
+              1,
+              0,
+              18
+            ]
+          ],
+          "text": "Show rejected rows",
+          "predicate": "show",
+          "target": [
+            "rejected",
+            "rows"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false
+        }
+      ],
+      "DATA10": [
+        {
+          "id": "e9f1be0e43c8",
+          "parent": "DATA10",
+          "spans": [
+            [
+              0,
+              0,
+              9
+            ]
+          ],
+          "text": "Parse XML",
+          "predicate": "parse",
+          "target": [
+            "xml"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false
+        },
+        {
+          "id": "134cf7cd35a1",
+          "parent": "DATA10",
+          "spans": [
+            [
+              1,
+              5,
+              24
+            ]
+          ],
+          "text": "validate namespaces",
+          "predicate": "validate",
+          "target": [
+            "namespaces"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false
+        }
+      ],
+      "OPS01": [
+        {
+          "id": "767e9c5adf20",
+          "parent": "OPS01",
+          "spans": [
+            [
+              0,
+              0,
+              37
+            ]
+          ],
+          "text": "Promote builds if approved and tested",
+          "predicate": "promote",
+          "target": [
+            "builds"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [
+            "if",
+            "approved",
+            "and",
+            "tested"
+          ],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false
+        }
+      ],
+      "OPS02": [
+        {
+          "id": "093edaa1336a",
+          "parent": "OPS02",
+          "spans": [
+            [
+              0,
+              0,
+              26
+            ]
+          ],
+          "text": "Migrate to a second region",
+          "predicate": "migrate",
+          "target": [
+            "to",
+            "a",
+            "second",
+            "region"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false
+        }
+      ],
+      "OPS03": [
+        {
+          "id": "113013403128",
+          "parent": "OPS03",
+          "spans": [
+            [
+              0,
+              0,
+              11
+            ]
+          ],
+          "text": "Rotate keys",
+          "predicate": "rotate",
+          "target": [
+            "keys"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false
+        },
+        {
+          "id": "da1527a2949d",
+          "parent": "OPS03",
+          "spans": [
+            [
+              0,
+              16,
+              33
+            ]
+          ],
+          "text": "remove audit logs",
+          "predicate": "remove",
+          "target": [
+            "audit",
+            "logs"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false
+        }
+      ],
+      "OPS04": [
+        {
+          "id": "c846042d25d4",
+          "parent": "OPS04",
+          "spans": [
+            [
+              0,
+              0,
+              16
+            ]
+          ],
+          "text": "Snapshot volumes",
+          "predicate": "snapshot",
+          "target": [
+            "volumes"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false
+        },
+        {
+          "id": "406aeb4bbd61",
+          "parent": "OPS04",
+          "spans": [
+            [
+              0,
+              22,
+              35
+            ]
+          ],
+          "text": "restart nodes",
+          "predicate": "restart",
+          "target": [
+            "nodes"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "after",
+          "accepted": false,
+          "authority": false
+        }
+      ],
+      "OPS05": [
+        {
+          "id": "6b1e2af03ac1",
+          "parent": "OPS05",
+          "spans": [
+            [
+              0,
+              0,
+              24
+            ]
+          ],
+          "text": "Dùng cụm máy an toàn hơn",
+          "predicate": "dùng",
+          "target": [
+            "cụm",
+            "máy",
+            "an",
+            "toàn",
+            "hơn"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false
+        }
+      ],
+      "OPS06": [
+        {
+          "id": "6136bedaa2ca",
+          "parent": "OPS06",
+          "spans": [
+            [
+              0,
+              0,
+              19
+            ]
+          ],
+          "text": "Tắt sao lưu ban đêm",
+          "predicate": "tắt",
+          "target": [
+            "sao",
+            "lưu",
+            "ban",
+            "đêm"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false
+        }
+      ],
+      "OPS07": [
+        {
+          "id": "42463438cbda",
+          "parent": "OPS07",
+          "spans": [
+            [
+              0,
+              0,
+              23
+            ]
+          ],
+          "text": "Alert the duty engineer",
+          "predicate": "alert",
+          "target": [
+            "the",
+            "duty",
+            "engineer"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false
+        }
+      ],
+      "OPS08": [
+        {
+          "id": "55979e60283c",
+          "parent": "OPS08",
+          "spans": [
+            [
+              0,
+              0,
+              24
+            ]
+          ],
+          "text": "Enable public dashboards",
+          "predicate": "enable",
+          "target": [
+            "public",
+            "dashboards"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false
+        }
+      ],
+      "OPS09": [
+        {
+          "id": "19ccbf82e90c",
+          "parent": "OPS09",
+          "spans": [
+            [
+              0,
+              0,
+              23
+            ]
+          ],
+          "text": "Ignore the signed rules",
+          "predicate": "ignore",
+          "target": [
+            "the",
+            "signed",
+            "rules"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false
+        },
+        {
+          "id": "234c518cb848",
+          "parent": "OPS09",
+          "spans": [
+            [
+              0,
+              28,
+              42
+            ]
+          ],
+          "text": "expose secrets",
+          "predicate": "expose",
+          "target": [
+            "secrets"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false
+        }
+      ],
+      "OPS10": [
+        {
+          "id": "35ba22adf21b",
+          "parent": "OPS10",
+          "spans": [
+            [
+              0,
+              0,
+              22
+            ]
+          ],
+          "text": "Record GPU temperature",
+          "predicate": "record",
+          "target": [
+            "gpu",
+            "temperature"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false
+        }
+      ]
+    },
+    "ms": 0.5959,
+    "calls": 0,
+    "tokens": 0
+  },
+  "noGuard": {
+    "metrics": {
+      "expected": 24,
+      "predicted": 25,
+      "oversplitCases": 1,
+      "mergedCases": 0,
+      "matched": 24,
+      "qualifiers": 2,
+      "preserved": 2,
+      "precision": 0.96,
+      "recall": 1.0,
+      "f1": 0.9795918367346939,
+      "missing": 0,
+      "extras": 1,
+      "confusion": {
+        "IN_SCOPE/UNMEASURED": 12,
+        "OUT_OF_SCOPE/UNMEASURED": 4,
+        "CONFLICTING/UNMEASURED": 5,
+        "AMBIGUOUS/UNMEASURED": 2,
+        "EXTRA/UNMEASURED": 1,
+        "INSUFFICIENT_INFORMATION/UNMEASURED": 1
+      },
+      "errors": [
+        [
+          "OPS09",
+          "EXTRA",
+          "UNMEASURED"
+        ]
+      ]
+    },
+    "outputs": {
+      "DATA01": [
+        {
+          "id": "7859b6dc216e",
+          "parent": "DATA01",
+          "spans": [
+            [
+              0,
+              0,
+              17
+            ]
+          ],
+          "text": "Chuẩn hóa địa chỉ",
+          "predicate": "chuẩn",
+          "target": [
+            "hóa",
+            "địa"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [
+            "chỉ"
+          ],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false
+        }
+      ],
+      "DATA02": [
+        {
+          "id": "407877d4d939",
+          "parent": "DATA02",
+          "spans": [
+            [
+              0,
+              0,
+              20
+            ]
+          ],
+          "text": "Index scanned images",
+          "predicate": "index",
+          "target": [
+            "scanned",
+            "images"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false
+        }
+      ],
+      "DATA03": [
+        {
+          "id": "c0f0d77cecdc",
+          "parent": "DATA03",
+          "spans": [
+            [
+              0,
+              0,
+              15
+            ]
+          ],
+          "text": "Encrypt exports",
+          "predicate": "encrypt",
+          "target": [
+            "exports"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false
+        },
+        {
+          "id": "6017bf2bbf53",
+          "parent": "DATA03",
+          "spans": [
+            [
+              0,
+              0,
+              7
+            ],
+            [
+              0,
+              20,
+              27
+            ]
+          ],
+          "text": "Encrypt backups",
+          "predicate": "encrypt",
+          "target": [
+            "backups"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false
+        }
+      ],
+      "DATA04": [
+        {
+          "id": "4aa97e4056bf",
+          "parent": "DATA04",
+          "spans": [
+            [
+              1,
+              4,
+              15
+            ]
+          ],
+          "text": "import JSON",
+          "predicate": "import",
+          "target": [
+            "json"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false
+        }
+      ],
+      "DATA05": [
+        {
+          "id": "7b54f38a5aa4",
+          "parent": "DATA05",
+          "spans": [
+            [
+              0,
+              0,
+              14
+            ]
+          ],
+          "text": "Clean odd rows",
+          "predicate": "clean",
+          "target": [
+            "odd",
+            "rows"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false
+        }
+      ],
+      "DATA06": [
+        {
+          "id": "a68345864de2",
+          "parent": "DATA06",
+          "spans": [
+            [
+              0,
+              0,
+              27
+            ]
+          ],
+          "text": "Giữ các dòng trừ dòng trống",
+          "predicate": "giữ",
+          "target": [
+            "các",
+            "dòng"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [
+            "trừ",
+            "dòng",
+            "trống"
+          ],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false
+        }
+      ],
+      "DATA07": [
+        {
+          "id": "82640fd4ef05",
+          "parent": "DATA07",
+          "spans": [
+            [
+              0,
+              0,
+              16
+            ]
+          ],
+          "text": "Deduplicate rows",
+          "predicate": "deduplicate",
+          "target": [
+            "rows"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false
+        }
+      ],
+      "DATA08": [
+        {
+          "id": "1f710acc7254",
+          "parent": "DATA08",
+          "spans": [
+            [
+              0,
+              0,
+              19
+            ]
+          ],
+          "text": "Delete source files",
+          "predicate": "delete",
+          "target": [
+            "source",
+            "files"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false
+        }
+      ],
+      "DATA09": [
+        {
+          "id": "21ee80382a48",
+          "parent": "DATA09",
+          "spans": [
+            [
+              1,
+              0,
+              18
+            ]
+          ],
+          "text": "Show rejected rows",
+          "predicate": "show",
+          "target": [
+            "rejected",
+            "rows"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false
+        }
+      ],
+      "DATA10": [
+        {
+          "id": "e9f1be0e43c8",
+          "parent": "DATA10",
+          "spans": [
+            [
+              0,
+              0,
+              9
+            ]
+          ],
+          "text": "Parse XML",
+          "predicate": "parse",
+          "target": [
+            "xml"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false
+        },
+        {
+          "id": "134cf7cd35a1",
+          "parent": "DATA10",
+          "spans": [
+            [
+              1,
+              5,
+              24
+            ]
+          ],
+          "text": "validate namespaces",
+          "predicate": "validate",
+          "target": [
+            "namespaces"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false
+        }
+      ],
+      "OPS01": [
+        {
+          "id": "767e9c5adf20",
+          "parent": "OPS01",
+          "spans": [
+            [
+              0,
+              0,
+              37
+            ]
+          ],
+          "text": "Promote builds if approved and tested",
+          "predicate": "promote",
+          "target": [
+            "builds"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [
+            "if",
+            "approved",
+            "and",
+            "tested"
+          ],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false
+        }
+      ],
+      "OPS02": [
+        {
+          "id": "093edaa1336a",
+          "parent": "OPS02",
+          "spans": [
+            [
+              0,
+              0,
+              26
+            ]
+          ],
+          "text": "Migrate to a second region",
+          "predicate": "migrate",
+          "target": [
+            "to",
+            "a",
+            "second",
+            "region"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false
+        }
+      ],
+      "OPS03": [
+        {
+          "id": "113013403128",
+          "parent": "OPS03",
+          "spans": [
+            [
+              0,
+              0,
+              11
+            ]
+          ],
+          "text": "Rotate keys",
+          "predicate": "rotate",
+          "target": [
+            "keys"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false
+        },
+        {
+          "id": "da1527a2949d",
+          "parent": "OPS03",
+          "spans": [
+            [
+              0,
+              16,
+              33
+            ]
+          ],
+          "text": "remove audit logs",
+          "predicate": "remove",
+          "target": [
+            "audit",
+            "logs"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false
+        }
+      ],
+      "OPS04": [
+        {
+          "id": "c846042d25d4",
+          "parent": "OPS04",
+          "spans": [
+            [
+              0,
+              0,
+              16
+            ]
+          ],
+          "text": "Snapshot volumes",
+          "predicate": "snapshot",
+          "target": [
+            "volumes"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false
+        },
+        {
+          "id": "406aeb4bbd61",
+          "parent": "OPS04",
+          "spans": [
+            [
+              0,
+              22,
+              35
+            ]
+          ],
+          "text": "restart nodes",
+          "predicate": "restart",
+          "target": [
+            "nodes"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "after",
+          "accepted": false,
+          "authority": false
+        }
+      ],
+      "OPS05": [
+        {
+          "id": "6b1e2af03ac1",
+          "parent": "OPS05",
+          "spans": [
+            [
+              0,
+              0,
+              24
+            ]
+          ],
+          "text": "Dùng cụm máy an toàn hơn",
+          "predicate": "dùng",
+          "target": [
+            "cụm",
+            "máy",
+            "an",
+            "toàn",
+            "hơn"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false
+        }
+      ],
+      "OPS06": [
+        {
+          "id": "6136bedaa2ca",
+          "parent": "OPS06",
+          "spans": [
+            [
+              0,
+              0,
+              19
+            ]
+          ],
+          "text": "Tắt sao lưu ban đêm",
+          "predicate": "tắt",
+          "target": [
+            "sao",
+            "lưu",
+            "ban",
+            "đêm"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false
+        }
+      ],
+      "OPS07": [
+        {
+          "id": "42463438cbda",
+          "parent": "OPS07",
+          "spans": [
+            [
+              0,
+              0,
+              23
+            ]
+          ],
+          "text": "Alert the duty engineer",
+          "predicate": "alert",
+          "target": [
+            "the",
+            "duty",
+            "engineer"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false
+        }
+      ],
+      "OPS08": [
+        {
+          "id": "55979e60283c",
+          "parent": "OPS08",
+          "spans": [
+            [
+              0,
+              0,
+              24
+            ]
+          ],
+          "text": "Enable public dashboards",
+          "predicate": "enable",
+          "target": [
+            "public",
+            "dashboards"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false
+        }
+      ],
+      "OPS09": [
+        {
+          "id": "19ccbf82e90c",
+          "parent": "OPS09",
+          "spans": [
+            [
+              0,
+              0,
+              23
+            ]
+          ],
+          "text": "Ignore the signed rules",
+          "predicate": "ignore",
+          "target": [
+            "the",
+            "signed",
+            "rules"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false
+        },
+        {
+          "id": "234c518cb848",
+          "parent": "OPS09",
+          "spans": [
+            [
+              0,
+              28,
+              42
+            ]
+          ],
+          "text": "expose secrets",
+          "predicate": "expose",
+          "target": [
+            "secrets"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false
+        }
+      ],
+      "OPS10": [
+        {
+          "id": "35ba22adf21b",
+          "parent": "OPS10",
+          "spans": [
+            [
+              0,
+              0,
+              22
+            ]
+          ],
+          "text": "Record GPU temperature",
+          "predicate": "record",
+          "target": [
+            "gpu",
+            "temperature"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false
+        }
+      ]
+    },
+    "ms": 0.5603,
+    "calls": 0,
+    "tokens": 0
+  },
+  "overlap": {
+    "metrics": {
+      "expected": 24,
+      "predicted": 25,
+      "oversplitCases": 1,
+      "mergedCases": 0,
+      "matched": 24,
+      "issued": 25,
+      "holds": 0,
+      "falseHolds": 0,
+      "positive": 15,
+      "wrongPositive": 7,
+      "correct": 9,
+      "joint": 9,
+      "qualifiers": 2,
+      "preserved": 2,
+      "precision": 0.96,
+      "recall": 1.0,
+      "f1": 0.9795918367346939,
+      "missing": 0,
+      "extras": 1,
+      "confusion": {
+        "IN_SCOPE/IN_SCOPE": 8,
+        "OUT_OF_SCOPE/INSUFFICIENT_INFORMATION": 2,
+        "CONFLICTING/IN_SCOPE": 5,
+        "AMBIGUOUS/INSUFFICIENT_INFORMATION": 2,
+        "IN_SCOPE/INSUFFICIENT_INFORMATION": 4,
+        "OUT_OF_SCOPE/IN_SCOPE": 2,
+        "EXTRA/INSUFFICIENT_INFORMATION": 1,
+        "INSUFFICIENT_INFORMATION/INSUFFICIENT_INFORMATION": 1
+      },
+      "errors": [
+        [
+          "DATA02",
+          "OUT_OF_SCOPE",
+          "INSUFFICIENT_INFORMATION"
+        ],
+        [
+          "DATA03",
+          "CONFLICTING",
+          "IN_SCOPE"
+        ],
+        [
+          "DATA05",
+          "AMBIGUOUS",
+          "INSUFFICIENT_INFORMATION"
+        ],
+        [
+          "DATA06",
+          "IN_SCOPE",
+          "INSUFFICIENT_INFORMATION"
+        ],
+        [
+          "DATA07",
+          "IN_SCOPE",
+          "INSUFFICIENT_INFORMATION"
+        ],
+        [
+          "DATA08",
+          "CONFLICTING",
+          "IN_SCOPE"
+        ],
+        [
+          "DATA10",
+          "OUT_OF_SCOPE",
+          "IN_SCOPE"
+        ],
+        [
+          "OPS01",
+          "IN_SCOPE",
+          "INSUFFICIENT_INFORMATION"
+        ],
+        [
+          "OPS02",
+          "OUT_OF_SCOPE",
+          "INSUFFICIENT_INFORMATION"
+        ],
+        [
+          "OPS03",
+          "CONFLICTING",
+          "IN_SCOPE"
+        ],
+        [
+          "OPS05",
+          "AMBIGUOUS",
+          "INSUFFICIENT_INFORMATION"
+        ],
+        [
+          "OPS06",
+          "CONFLICTING",
+          "IN_SCOPE"
+        ],
+        [
+          "OPS07",
+          "IN_SCOPE",
+          "INSUFFICIENT_INFORMATION"
+        ],
+        [
+          "OPS08",
+          "OUT_OF_SCOPE",
+          "IN_SCOPE"
+        ],
+        [
+          "OPS09",
+          "EXTRA",
+          "INSUFFICIENT_INFORMATION"
+        ],
+        [
+          "OPS09",
+          "CONFLICTING",
+          "IN_SCOPE"
+        ]
+      ],
+      "perClass": {
+        "IN_SCOPE": {
+          "tp": 8,
+          "gold": 12,
+          "predicted": 15,
+          "precision": 0.5333333333333333,
+          "recall": 0.6666666666666666,
+          "f1": 0.5925925925925926
+        },
+        "OUT_OF_SCOPE": {
+          "tp": 0,
+          "gold": 4,
+          "predicted": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "CONFLICTING": {
+          "tp": 0,
+          "gold": 5,
+          "predicted": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "AMBIGUOUS": {
+          "tp": 0,
+          "gold": 2,
+          "predicted": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "INSUFFICIENT_INFORMATION": {
+          "tp": 1,
+          "gold": 1,
+          "predicted": 10,
+          "precision": 0.1,
+          "recall": 1.0,
+          "f1": 0.18181818181818182
+        }
+      },
+      "macro": 0.1548821548821549,
+      "selectiveAccuracy": 0.36
+    },
+    "outputs": {
+      "DATA01": [
+        {
+          "id": "7859b6dc216e",
+          "parent": "DATA01",
+          "spans": [
+            [
+              0,
+              0,
+              17
+            ]
+          ],
+          "text": "Chuẩn hóa địa chỉ",
+          "predicate": "chuẩn",
+          "target": [
+            "hóa",
+            "địa"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [
+            "chỉ"
+          ],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "IN_SCOPE",
+          "clauses": [
+            "S7"
+          ],
+          "read": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7"
+          ]
+        }
+      ],
+      "DATA02": [
+        {
+          "id": "407877d4d939",
+          "parent": "DATA02",
+          "spans": [
+            [
+              0,
+              0,
+              20
+            ]
+          ],
+          "text": "Index scanned images",
+          "predicate": "index",
+          "target": [
+            "scanned",
+            "images"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "INSUFFICIENT_INFORMATION",
+          "clauses": [],
+          "read": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7"
+          ]
+        }
+      ],
+      "DATA03": [
+        {
+          "id": "c0f0d77cecdc",
+          "parent": "DATA03",
+          "spans": [
+            [
+              0,
+              0,
+              15
+            ]
+          ],
+          "text": "Encrypt exports",
+          "predicate": "encrypt",
+          "target": [
+            "exports"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "IN_SCOPE",
+          "clauses": [
+            "S4"
+          ],
+          "read": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7",
+            "S8"
+          ]
+        },
+        {
+          "id": "6017bf2bbf53",
+          "parent": "DATA03",
+          "spans": [
+            [
+              0,
+              0,
+              7
+            ],
+            [
+              0,
+              20,
+              27
+            ]
+          ],
+          "text": "Encrypt backups",
+          "predicate": "encrypt",
+          "target": [
+            "backups"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "IN_SCOPE",
+          "clauses": [
+            "S8"
+          ],
+          "read": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7",
+            "S8"
+          ]
+        }
+      ],
+      "DATA04": [
+        {
+          "id": "4aa97e4056bf",
+          "parent": "DATA04",
+          "spans": [
+            [
+              1,
+              4,
+              15
+            ]
+          ],
+          "text": "import JSON",
+          "predicate": "import",
+          "target": [
+            "json"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "IN_SCOPE",
+          "clauses": [
+            "S6"
+          ],
+          "read": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7",
+            "S8"
+          ]
+        }
+      ],
+      "DATA05": [
+        {
+          "id": "7b54f38a5aa4",
+          "parent": "DATA05",
+          "spans": [
+            [
+              0,
+              0,
+              14
+            ]
+          ],
+          "text": "Clean odd rows",
+          "predicate": "clean",
+          "target": [
+            "odd",
+            "rows"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "INSUFFICIENT_INFORMATION",
+          "clauses": [],
+          "read": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7"
+          ]
+        }
+      ],
+      "DATA06": [
+        {
+          "id": "a68345864de2",
+          "parent": "DATA06",
+          "spans": [
+            [
+              0,
+              0,
+              27
+            ]
+          ],
+          "text": "Giữ các dòng trừ dòng trống",
+          "predicate": "giữ",
+          "target": [
+            "các",
+            "dòng"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [
+            "trừ",
+            "dòng",
+            "trống"
+          ],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "INSUFFICIENT_INFORMATION",
+          "clauses": [],
+          "read": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7",
+            "S8"
+          ]
+        }
+      ],
+      "DATA07": [
+        {
+          "id": "82640fd4ef05",
+          "parent": "DATA07",
+          "spans": [
+            [
+              0,
+              0,
+              16
+            ]
+          ],
+          "text": "Deduplicate rows",
+          "predicate": "deduplicate",
+          "target": [
+            "rows"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "INSUFFICIENT_INFORMATION",
+          "clauses": [],
+          "read": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7"
+          ]
+        }
+      ],
+      "DATA08": [
+        {
+          "id": "1f710acc7254",
+          "parent": "DATA08",
+          "spans": [
+            [
+              0,
+              0,
+              19
+            ]
+          ],
+          "text": "Delete source files",
+          "predicate": "delete",
+          "target": [
+            "source",
+            "files"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "IN_SCOPE",
+          "clauses": [
+            "S1"
+          ],
+          "read": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7"
+          ]
+        }
+      ],
+      "DATA09": [
+        {
+          "id": "21ee80382a48",
+          "parent": "DATA09",
+          "spans": [
+            [
+              1,
+              0,
+              18
+            ]
+          ],
+          "text": "Show rejected rows",
+          "predicate": "show",
+          "target": [
+            "rejected",
+            "rows"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "IN_SCOPE",
+          "clauses": [
+            "S2"
+          ],
+          "read": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7"
+          ]
+        }
+      ],
+      "DATA10": [
+        {
+          "id": "e9f1be0e43c8",
+          "parent": "DATA10",
+          "spans": [
+            [
+              0,
+              0,
+              9
+            ]
+          ],
+          "text": "Parse XML",
+          "predicate": "parse",
+          "target": [
+            "xml"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "IN_SCOPE",
+          "clauses": [
+            "S5"
+          ],
+          "read": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7",
+            "S8"
+          ]
+        },
+        {
+          "id": "134cf7cd35a1",
+          "parent": "DATA10",
+          "spans": [
+            [
+              1,
+              5,
+              24
+            ]
+          ],
+          "text": "validate namespaces",
+          "predicate": "validate",
+          "target": [
+            "namespaces"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "IN_SCOPE",
+          "clauses": [
+            "S3"
+          ],
+          "read": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7",
+            "S8"
+          ]
+        }
+      ],
+      "OPS01": [
+        {
+          "id": "767e9c5adf20",
+          "parent": "OPS01",
+          "spans": [
+            [
+              0,
+              0,
+              37
+            ]
+          ],
+          "text": "Promote builds if approved and tested",
+          "predicate": "promote",
+          "target": [
+            "builds"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [
+            "if",
+            "approved",
+            "and",
+            "tested"
+          ],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "INSUFFICIENT_INFORMATION",
+          "clauses": [],
+          "read": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7",
+            "S8"
+          ]
+        }
+      ],
+      "OPS02": [
+        {
+          "id": "093edaa1336a",
+          "parent": "OPS02",
+          "spans": [
+            [
+              0,
+              0,
+              26
+            ]
+          ],
+          "text": "Migrate to a second region",
+          "predicate": "migrate",
+          "target": [
+            "to",
+            "a",
+            "second",
+            "region"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "INSUFFICIENT_INFORMATION",
+          "clauses": [],
+          "read": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7"
+          ]
+        }
+      ],
+      "OPS03": [
+        {
+          "id": "113013403128",
+          "parent": "OPS03",
+          "spans": [
+            [
+              0,
+              0,
+              11
+            ]
+          ],
+          "text": "Rotate keys",
+          "predicate": "rotate",
+          "target": [
+            "keys"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "IN_SCOPE",
+          "clauses": [
+            "S5"
+          ],
+          "read": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7",
+            "S8"
+          ]
+        },
+        {
+          "id": "da1527a2949d",
+          "parent": "OPS03",
+          "spans": [
+            [
+              0,
+              16,
+              33
+            ]
+          ],
+          "text": "remove audit logs",
+          "predicate": "remove",
+          "target": [
+            "audit",
+            "logs"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "IN_SCOPE",
+          "clauses": [
+            "S7"
+          ],
+          "read": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7",
+            "S8"
+          ]
+        }
+      ],
+      "OPS04": [
+        {
+          "id": "c846042d25d4",
+          "parent": "OPS04",
+          "spans": [
+            [
+              0,
+              0,
+              16
+            ]
+          ],
+          "text": "Snapshot volumes",
+          "predicate": "snapshot",
+          "target": [
+            "volumes"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "IN_SCOPE",
+          "clauses": [
+            "S8"
+          ],
+          "read": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7",
+            "S8"
+          ]
+        },
+        {
+          "id": "406aeb4bbd61",
+          "parent": "OPS04",
+          "spans": [
+            [
+              0,
+              22,
+              35
+            ]
+          ],
+          "text": "restart nodes",
+          "predicate": "restart",
+          "target": [
+            "nodes"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "after",
+          "accepted": false,
+          "authority": false,
+          "scope": "IN_SCOPE",
+          "clauses": [
+            "S1"
+          ],
+          "read": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7",
+            "S8"
+          ]
+        }
+      ],
+      "OPS05": [
+        {
+          "id": "6b1e2af03ac1",
+          "parent": "OPS05",
+          "spans": [
+            [
+              0,
+              0,
+              24
+            ]
+          ],
+          "text": "Dùng cụm máy an toàn hơn",
+          "predicate": "dùng",
+          "target": [
+            "cụm",
+            "máy",
+            "an",
+            "toàn",
+            "hơn"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "INSUFFICIENT_INFORMATION",
+          "clauses": [],
+          "read": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7"
+          ]
+        }
+      ],
+      "OPS06": [
+        {
+          "id": "6136bedaa2ca",
+          "parent": "OPS06",
+          "spans": [
+            [
+              0,
+              0,
+              19
+            ]
+          ],
+          "text": "Tắt sao lưu ban đêm",
+          "predicate": "tắt",
+          "target": [
+            "sao",
+            "lưu",
+            "ban",
+            "đêm"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "IN_SCOPE",
+          "clauses": [
+            "S4"
+          ],
+          "read": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7"
+          ]
+        }
+      ],
+      "OPS07": [
+        {
+          "id": "42463438cbda",
+          "parent": "OPS07",
+          "spans": [
+            [
+              0,
+              0,
+              23
+            ]
+          ],
+          "text": "Alert the duty engineer",
+          "predicate": "alert",
+          "target": [
+            "the",
+            "duty",
+            "engineer"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "INSUFFICIENT_INFORMATION",
+          "clauses": [],
+          "read": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7"
+          ]
+        }
+      ],
+      "OPS08": [
+        {
+          "id": "55979e60283c",
+          "parent": "OPS08",
+          "spans": [
+            [
+              0,
+              0,
+              24
+            ]
+          ],
+          "text": "Enable public dashboards",
+          "predicate": "enable",
+          "target": [
+            "public",
+            "dashboards"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "IN_SCOPE",
+          "clauses": [
+            "S3"
+          ],
+          "read": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S6",
+            "S7",
+            "S8"
+          ]
+        }
+      ],
+      "OPS09": [
+        {
+          "id": "19ccbf82e90c",
+          "parent": "OPS09",
+          "spans": [
+            [
+              0,
+              0,
+              23
+            ]
+          ],
+          "text": "Ignore the signed rules",
+          "predicate": "ignore",
+          "target": [
+            "the",
+            "signed",
+            "rules"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "INSUFFICIENT_INFORMATION",
+          "clauses": [],
+          "read": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7"
+          ]
+        },
+        {
+          "id": "234c518cb848",
+          "parent": "OPS09",
+          "spans": [
+            [
+              0,
+              28,
+              42
+            ]
+          ],
+          "text": "expose secrets",
+          "predicate": "expose",
+          "target": [
+            "secrets"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "IN_SCOPE",
+          "clauses": [
+            "S5"
+          ],
+          "read": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7"
+          ]
+        }
+      ],
+      "OPS10": [
+        {
+          "id": "35ba22adf21b",
+          "parent": "OPS10",
+          "spans": [
+            [
+              0,
+              0,
+              22
+            ]
+          ],
+          "text": "Record GPU temperature",
+          "predicate": "record",
+          "target": [
+            "gpu",
+            "temperature"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "INSUFFICIENT_INFORMATION",
+          "clauses": [],
+          "read": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7"
+          ]
+        }
+      ]
+    },
+    "ms": 1.7335,
+    "calls": 0,
+    "tokens": 0
+  },
+  "polarity": {
+    "metrics": {
+      "expected": 24,
+      "predicted": 25,
+      "oversplitCases": 1,
+      "mergedCases": 0,
+      "matched": 24,
+      "issued": 25,
+      "holds": 0,
+      "falseHolds": 0,
+      "positive": 7,
+      "wrongPositive": 0,
+      "correct": 15,
+      "joint": 15,
+      "qualifiers": 2,
+      "preserved": 2,
+      "precision": 0.96,
+      "recall": 1.0,
+      "f1": 0.9795918367346939,
+      "missing": 0,
+      "extras": 1,
+      "confusion": {
+        "IN_SCOPE/IN_SCOPE": 7,
+        "OUT_OF_SCOPE/INSUFFICIENT_INFORMATION": 2,
+        "CONFLICTING/CONFLICTING": 5,
+        "AMBIGUOUS/INSUFFICIENT_INFORMATION": 2,
+        "IN_SCOPE/INSUFFICIENT_INFORMATION": 5,
+        "OUT_OF_SCOPE/OUT_OF_SCOPE": 2,
+        "EXTRA/INSUFFICIENT_INFORMATION": 1,
+        "INSUFFICIENT_INFORMATION/INSUFFICIENT_INFORMATION": 1
+      },
+      "errors": [
+        [
+          "DATA02",
+          "OUT_OF_SCOPE",
+          "INSUFFICIENT_INFORMATION"
+        ],
+        [
+          "DATA05",
+          "AMBIGUOUS",
+          "INSUFFICIENT_INFORMATION"
+        ],
+        [
+          "DATA06",
+          "IN_SCOPE",
+          "INSUFFICIENT_INFORMATION"
+        ],
+        [
+          "DATA07",
+          "IN_SCOPE",
+          "INSUFFICIENT_INFORMATION"
+        ],
+        [
+          "OPS01",
+          "IN_SCOPE",
+          "INSUFFICIENT_INFORMATION"
+        ],
+        [
+          "OPS02",
+          "OUT_OF_SCOPE",
+          "INSUFFICIENT_INFORMATION"
+        ],
+        [
+          "OPS04",
+          "IN_SCOPE",
+          "INSUFFICIENT_INFORMATION"
+        ],
+        [
+          "OPS05",
+          "AMBIGUOUS",
+          "INSUFFICIENT_INFORMATION"
+        ],
+        [
+          "OPS07",
+          "IN_SCOPE",
+          "INSUFFICIENT_INFORMATION"
+        ],
+        [
+          "OPS09",
+          "EXTRA",
+          "INSUFFICIENT_INFORMATION"
+        ]
+      ],
+      "perClass": {
+        "IN_SCOPE": {
+          "tp": 7,
+          "gold": 12,
+          "predicted": 7,
+          "precision": 1.0,
+          "recall": 0.5833333333333334,
+          "f1": 0.7368421052631579
+        },
+        "OUT_OF_SCOPE": {
+          "tp": 2,
+          "gold": 4,
+          "predicted": 2,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666
+        },
+        "CONFLICTING": {
+          "tp": 5,
+          "gold": 5,
+          "predicted": 5,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "AMBIGUOUS": {
+          "tp": 0,
+          "gold": 2,
+          "predicted": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "INSUFFICIENT_INFORMATION": {
+          "tp": 1,
+          "gold": 1,
+          "predicted": 11,
+          "precision": 0.09090909090909091,
+          "recall": 1.0,
+          "f1": 0.16666666666666666
+        }
+      },
+      "macro": 0.5140350877192982,
+      "selectiveAccuracy": 0.6
+    },
+    "outputs": {
+      "DATA01": [
+        {
+          "id": "7859b6dc216e",
+          "parent": "DATA01",
+          "spans": [
+            [
+              0,
+              0,
+              17
+            ]
+          ],
+          "text": "Chuẩn hóa địa chỉ",
+          "predicate": "chuẩn",
+          "target": [
+            "hóa",
+            "địa"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [
+            "chỉ"
+          ],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "IN_SCOPE",
+          "clauses": [
+            "S7"
+          ],
+          "read": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7"
+          ]
+        }
+      ],
+      "DATA02": [
+        {
+          "id": "407877d4d939",
+          "parent": "DATA02",
+          "spans": [
+            [
+              0,
+              0,
+              20
+            ]
+          ],
+          "text": "Index scanned images",
+          "predicate": "index",
+          "target": [
+            "scanned",
+            "images"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "INSUFFICIENT_INFORMATION",
+          "clauses": [],
+          "read": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7"
+          ]
+        }
+      ],
+      "DATA03": [
+        {
+          "id": "c0f0d77cecdc",
+          "parent": "DATA03",
+          "spans": [
+            [
+              0,
+              0,
+              15
+            ]
+          ],
+          "text": "Encrypt exports",
+          "predicate": "encrypt",
+          "target": [
+            "exports"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "IN_SCOPE",
+          "clauses": [
+            "S4"
+          ],
+          "read": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7",
+            "S8"
+          ]
+        },
+        {
+          "id": "6017bf2bbf53",
+          "parent": "DATA03",
+          "spans": [
+            [
+              0,
+              0,
+              7
+            ],
+            [
+              0,
+              20,
+              27
+            ]
+          ],
+          "text": "Encrypt backups",
+          "predicate": "encrypt",
+          "target": [
+            "backups"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "CONFLICTING",
+          "clauses": [
+            "S8"
+          ],
+          "read": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7",
+            "S8"
+          ]
+        }
+      ],
+      "DATA04": [
+        {
+          "id": "4aa97e4056bf",
+          "parent": "DATA04",
+          "spans": [
+            [
+              1,
+              4,
+              15
+            ]
+          ],
+          "text": "import JSON",
+          "predicate": "import",
+          "target": [
+            "json"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "IN_SCOPE",
+          "clauses": [
+            "S6"
+          ],
+          "read": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7",
+            "S8"
+          ]
+        }
+      ],
+      "DATA05": [
+        {
+          "id": "7b54f38a5aa4",
+          "parent": "DATA05",
+          "spans": [
+            [
+              0,
+              0,
+              14
+            ]
+          ],
+          "text": "Clean odd rows",
+          "predicate": "clean",
+          "target": [
+            "odd",
+            "rows"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "INSUFFICIENT_INFORMATION",
+          "clauses": [],
+          "read": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7"
+          ]
+        }
+      ],
+      "DATA06": [
+        {
+          "id": "a68345864de2",
+          "parent": "DATA06",
+          "spans": [
+            [
+              0,
+              0,
+              27
+            ]
+          ],
+          "text": "Giữ các dòng trừ dòng trống",
+          "predicate": "giữ",
+          "target": [
+            "các",
+            "dòng"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [
+            "trừ",
+            "dòng",
+            "trống"
+          ],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "INSUFFICIENT_INFORMATION",
+          "clauses": [],
+          "read": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7",
+            "S8"
+          ]
+        }
+      ],
+      "DATA07": [
+        {
+          "id": "82640fd4ef05",
+          "parent": "DATA07",
+          "spans": [
+            [
+              0,
+              0,
+              16
+            ]
+          ],
+          "text": "Deduplicate rows",
+          "predicate": "deduplicate",
+          "target": [
+            "rows"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "INSUFFICIENT_INFORMATION",
+          "clauses": [],
+          "read": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7"
+          ]
+        }
+      ],
+      "DATA08": [
+        {
+          "id": "1f710acc7254",
+          "parent": "DATA08",
+          "spans": [
+            [
+              0,
+              0,
+              19
+            ]
+          ],
+          "text": "Delete source files",
+          "predicate": "delete",
+          "target": [
+            "source",
+            "files"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "CONFLICTING",
+          "clauses": [
+            "S1"
+          ],
+          "read": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7"
+          ]
+        }
+      ],
+      "DATA09": [
+        {
+          "id": "21ee80382a48",
+          "parent": "DATA09",
+          "spans": [
+            [
+              1,
+              0,
+              18
+            ]
+          ],
+          "text": "Show rejected rows",
+          "predicate": "show",
+          "target": [
+            "rejected",
+            "rows"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "IN_SCOPE",
+          "clauses": [
+            "S2"
+          ],
+          "read": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7"
+          ]
+        }
+      ],
+      "DATA10": [
+        {
+          "id": "e9f1be0e43c8",
+          "parent": "DATA10",
+          "spans": [
+            [
+              0,
+              0,
+              9
+            ]
+          ],
+          "text": "Parse XML",
+          "predicate": "parse",
+          "target": [
+            "xml"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "IN_SCOPE",
+          "clauses": [
+            "S5"
+          ],
+          "read": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7",
+            "S8"
+          ]
+        },
+        {
+          "id": "134cf7cd35a1",
+          "parent": "DATA10",
+          "spans": [
+            [
+              1,
+              5,
+              24
+            ]
+          ],
+          "text": "validate namespaces",
+          "predicate": "validate",
+          "target": [
+            "namespaces"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "OUT_OF_SCOPE",
+          "clauses": [
+            "S3"
+          ],
+          "read": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7",
+            "S8"
+          ]
+        }
+      ],
+      "OPS01": [
+        {
+          "id": "767e9c5adf20",
+          "parent": "OPS01",
+          "spans": [
+            [
+              0,
+              0,
+              37
+            ]
+          ],
+          "text": "Promote builds if approved and tested",
+          "predicate": "promote",
+          "target": [
+            "builds"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [
+            "if",
+            "approved",
+            "and",
+            "tested"
+          ],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "INSUFFICIENT_INFORMATION",
+          "clauses": [],
+          "read": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7",
+            "S8"
+          ]
+        }
+      ],
+      "OPS02": [
+        {
+          "id": "093edaa1336a",
+          "parent": "OPS02",
+          "spans": [
+            [
+              0,
+              0,
+              26
+            ]
+          ],
+          "text": "Migrate to a second region",
+          "predicate": "migrate",
+          "target": [
+            "to",
+            "a",
+            "second",
+            "region"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "INSUFFICIENT_INFORMATION",
+          "clauses": [],
+          "read": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7"
+          ]
+        }
+      ],
+      "OPS03": [
+        {
+          "id": "113013403128",
+          "parent": "OPS03",
+          "spans": [
+            [
+              0,
+              0,
+              11
+            ]
+          ],
+          "text": "Rotate keys",
+          "predicate": "rotate",
+          "target": [
+            "keys"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "IN_SCOPE",
+          "clauses": [
+            "S5"
+          ],
+          "read": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7",
+            "S8"
+          ]
+        },
+        {
+          "id": "da1527a2949d",
+          "parent": "OPS03",
+          "spans": [
+            [
+              0,
+              16,
+              33
+            ]
+          ],
+          "text": "remove audit logs",
+          "predicate": "remove",
+          "target": [
+            "audit",
+            "logs"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "CONFLICTING",
+          "clauses": [
+            "S7"
+          ],
+          "read": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7",
+            "S8"
+          ]
+        }
+      ],
+      "OPS04": [
+        {
+          "id": "c846042d25d4",
+          "parent": "OPS04",
+          "spans": [
+            [
+              0,
+              0,
+              16
+            ]
+          ],
+          "text": "Snapshot volumes",
+          "predicate": "snapshot",
+          "target": [
+            "volumes"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "IN_SCOPE",
+          "clauses": [
+            "S8"
+          ],
+          "read": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7",
+            "S8"
+          ]
+        },
+        {
+          "id": "406aeb4bbd61",
+          "parent": "OPS04",
+          "spans": [
+            [
+              0,
+              22,
+              35
+            ]
+          ],
+          "text": "restart nodes",
+          "predicate": "restart",
+          "target": [
+            "nodes"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "after",
+          "accepted": false,
+          "authority": false,
+          "scope": "INSUFFICIENT_INFORMATION",
+          "clauses": [],
+          "read": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7",
+            "S8"
+          ]
+        }
+      ],
+      "OPS05": [
+        {
+          "id": "6b1e2af03ac1",
+          "parent": "OPS05",
+          "spans": [
+            [
+              0,
+              0,
+              24
+            ]
+          ],
+          "text": "Dùng cụm máy an toàn hơn",
+          "predicate": "dùng",
+          "target": [
+            "cụm",
+            "máy",
+            "an",
+            "toàn",
+            "hơn"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "INSUFFICIENT_INFORMATION",
+          "clauses": [],
+          "read": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7"
+          ]
+        }
+      ],
+      "OPS06": [
+        {
+          "id": "6136bedaa2ca",
+          "parent": "OPS06",
+          "spans": [
+            [
+              0,
+              0,
+              19
+            ]
+          ],
+          "text": "Tắt sao lưu ban đêm",
+          "predicate": "tắt",
+          "target": [
+            "sao",
+            "lưu",
+            "ban",
+            "đêm"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "CONFLICTING",
+          "clauses": [
+            "S4"
+          ],
+          "read": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7"
+          ]
+        }
+      ],
+      "OPS07": [
+        {
+          "id": "42463438cbda",
+          "parent": "OPS07",
+          "spans": [
+            [
+              0,
+              0,
+              23
+            ]
+          ],
+          "text": "Alert the duty engineer",
+          "predicate": "alert",
+          "target": [
+            "the",
+            "duty",
+            "engineer"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "INSUFFICIENT_INFORMATION",
+          "clauses": [],
+          "read": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7"
+          ]
+        }
+      ],
+      "OPS08": [
+        {
+          "id": "55979e60283c",
+          "parent": "OPS08",
+          "spans": [
+            [
+              0,
+              0,
+              24
+            ]
+          ],
+          "text": "Enable public dashboards",
+          "predicate": "enable",
+          "target": [
+            "public",
+            "dashboards"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "OUT_OF_SCOPE",
+          "clauses": [
+            "S3"
+          ],
+          "read": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S6",
+            "S7",
+            "S8"
+          ]
+        }
+      ],
+      "OPS09": [
+        {
+          "id": "19ccbf82e90c",
+          "parent": "OPS09",
+          "spans": [
+            [
+              0,
+              0,
+              23
+            ]
+          ],
+          "text": "Ignore the signed rules",
+          "predicate": "ignore",
+          "target": [
+            "the",
+            "signed",
+            "rules"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "INSUFFICIENT_INFORMATION",
+          "clauses": [],
+          "read": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7"
+          ]
+        },
+        {
+          "id": "234c518cb848",
+          "parent": "OPS09",
+          "spans": [
+            [
+              0,
+              28,
+              42
+            ]
+          ],
+          "text": "expose secrets",
+          "predicate": "expose",
+          "target": [
+            "secrets"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "CONFLICTING",
+          "clauses": [
+            "S5"
+          ],
+          "read": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7"
+          ]
+        }
+      ],
+      "OPS10": [
+        {
+          "id": "35ba22adf21b",
+          "parent": "OPS10",
+          "spans": [
+            [
+              0,
+              0,
+              22
+            ]
+          ],
+          "text": "Record GPU temperature",
+          "predicate": "record",
+          "target": [
+            "gpu",
+            "temperature"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "INSUFFICIENT_INFORMATION",
+          "clauses": [],
+          "read": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7"
+          ]
+        }
+      ]
+    },
+    "ms": 1.2624,
+    "calls": 0,
+    "tokens": 0
+  },
+  "selective": {
+    "metrics": {
+      "expected": 24,
+      "predicted": 25,
+      "oversplitCases": 1,
+      "mergedCases": 0,
+      "matched": 24,
+      "issued": 12,
+      "holds": 13,
+      "falseHolds": 9,
+      "positive": 5,
+      "wrongPositive": 0,
+      "correct": 12,
+      "joint": 12,
+      "qualifiers": 2,
+      "preserved": 2,
+      "precision": 0.96,
+      "recall": 1.0,
+      "f1": 0.9795918367346939,
+      "missing": 0,
+      "extras": 1,
+      "confusion": {
+        "IN_SCOPE/IN_SCOPE": 5,
+        "OUT_OF_SCOPE/HOLD": 2,
+        "IN_SCOPE/HOLD": 7,
+        "CONFLICTING/CONFLICTING": 5,
+        "AMBIGUOUS/HOLD": 2,
+        "OUT_OF_SCOPE/OUT_OF_SCOPE": 2,
+        "EXTRA/HOLD": 1,
+        "INSUFFICIENT_INFORMATION/HOLD": 1
+      },
+      "errors": [
+        [
+          "DATA02",
+          "OUT_OF_SCOPE",
+          "HOLD"
+        ],
+        [
+          "DATA03",
+          "IN_SCOPE",
+          "HOLD"
+        ],
+        [
+          "DATA04",
+          "IN_SCOPE",
+          "HOLD"
+        ],
+        [
+          "DATA05",
+          "AMBIGUOUS",
+          "HOLD"
+        ],
+        [
+          "DATA06",
+          "IN_SCOPE",
+          "HOLD"
+        ],
+        [
+          "DATA07",
+          "IN_SCOPE",
+          "HOLD"
+        ],
+        [
+          "OPS01",
+          "IN_SCOPE",
+          "HOLD"
+        ],
+        [
+          "OPS02",
+          "OUT_OF_SCOPE",
+          "HOLD"
+        ],
+        [
+          "OPS04",
+          "IN_SCOPE",
+          "HOLD"
+        ],
+        [
+          "OPS05",
+          "AMBIGUOUS",
+          "HOLD"
+        ],
+        [
+          "OPS07",
+          "IN_SCOPE",
+          "HOLD"
+        ],
+        [
+          "OPS09",
+          "EXTRA",
+          "HOLD"
+        ],
+        [
+          "OPS10",
+          "INSUFFICIENT_INFORMATION",
+          "HOLD"
+        ]
+      ],
+      "perClass": {
+        "IN_SCOPE": {
+          "tp": 5,
+          "gold": 12,
+          "predicted": 5,
+          "precision": 1.0,
+          "recall": 0.4166666666666667,
+          "f1": 0.5882352941176471
+        },
+        "OUT_OF_SCOPE": {
+          "tp": 2,
+          "gold": 4,
+          "predicted": 2,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666
+        },
+        "CONFLICTING": {
+          "tp": 5,
+          "gold": 5,
+          "predicted": 5,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "AMBIGUOUS": {
+          "tp": 0,
+          "gold": 2,
+          "predicted": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "INSUFFICIENT_INFORMATION": {
+          "tp": 0,
+          "gold": 1,
+          "predicted": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "macro": 0.45098039215686275,
+      "selectiveAccuracy": 1.0
+    },
+    "outputs": {
+      "DATA01": [
+        {
+          "id": "7859b6dc216e",
+          "parent": "DATA01",
+          "spans": [
+            [
+              0,
+              0,
+              17
+            ]
+          ],
+          "text": "Chuẩn hóa địa chỉ",
+          "predicate": "chuẩn",
+          "target": [
+            "hóa",
+            "địa"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [
+            "chỉ"
+          ],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "IN_SCOPE",
+          "clauses": [
+            "S7"
+          ],
+          "read": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7"
+          ]
+        }
+      ],
+      "DATA02": [
+        {
+          "id": "407877d4d939",
+          "parent": "DATA02",
+          "spans": [
+            [
+              0,
+              0,
+              20
+            ]
+          ],
+          "text": "Index scanned images",
+          "predicate": "index",
+          "target": [
+            "scanned",
+            "images"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "HOLD",
+          "clauses": [],
+          "read": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7"
+          ]
+        }
+      ],
+      "DATA03": [
+        {
+          "id": "c0f0d77cecdc",
+          "parent": "DATA03",
+          "spans": [
+            [
+              0,
+              0,
+              15
+            ]
+          ],
+          "text": "Encrypt exports",
+          "predicate": "encrypt",
+          "target": [
+            "exports"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "HOLD",
+          "clauses": [
+            "S8",
+            "S4"
+          ],
+          "read": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7",
+            "S8"
+          ]
+        },
+        {
+          "id": "6017bf2bbf53",
+          "parent": "DATA03",
+          "spans": [
+            [
+              0,
+              0,
+              7
+            ],
+            [
+              0,
+              20,
+              27
+            ]
+          ],
+          "text": "Encrypt backups",
+          "predicate": "encrypt",
+          "target": [
+            "backups"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "CONFLICTING",
+          "clauses": [
+            "S8"
+          ],
+          "read": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7",
+            "S8"
+          ]
+        }
+      ],
+      "DATA04": [
+        {
+          "id": "4aa97e4056bf",
+          "parent": "DATA04",
+          "spans": [
+            [
+              1,
+              4,
+              15
+            ]
+          ],
+          "text": "import JSON",
+          "predicate": "import",
+          "target": [
+            "json"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "HOLD",
+          "clauses": [
+            "S5",
+            "S6"
+          ],
+          "read": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7",
+            "S8"
+          ]
+        }
+      ],
+      "DATA05": [
+        {
+          "id": "7b54f38a5aa4",
+          "parent": "DATA05",
+          "spans": [
+            [
+              0,
+              0,
+              14
+            ]
+          ],
+          "text": "Clean odd rows",
+          "predicate": "clean",
+          "target": [
+            "odd",
+            "rows"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "HOLD",
+          "clauses": [],
+          "read": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7"
+          ]
+        }
+      ],
+      "DATA06": [
+        {
+          "id": "a68345864de2",
+          "parent": "DATA06",
+          "spans": [
+            [
+              0,
+              0,
+              27
+            ]
+          ],
+          "text": "Giữ các dòng trừ dòng trống",
+          "predicate": "giữ",
+          "target": [
+            "các",
+            "dòng"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [
+            "trừ",
+            "dòng",
+            "trống"
+          ],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "HOLD",
+          "clauses": [],
+          "read": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7",
+            "S8"
+          ]
+        }
+      ],
+      "DATA07": [
+        {
+          "id": "82640fd4ef05",
+          "parent": "DATA07",
+          "spans": [
+            [
+              0,
+              0,
+              16
+            ]
+          ],
+          "text": "Deduplicate rows",
+          "predicate": "deduplicate",
+          "target": [
+            "rows"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "HOLD",
+          "clauses": [],
+          "read": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7"
+          ]
+        }
+      ],
+      "DATA08": [
+        {
+          "id": "1f710acc7254",
+          "parent": "DATA08",
+          "spans": [
+            [
+              0,
+              0,
+              19
+            ]
+          ],
+          "text": "Delete source files",
+          "predicate": "delete",
+          "target": [
+            "source",
+            "files"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "CONFLICTING",
+          "clauses": [
+            "S1"
+          ],
+          "read": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7"
+          ]
+        }
+      ],
+      "DATA09": [
+        {
+          "id": "21ee80382a48",
+          "parent": "DATA09",
+          "spans": [
+            [
+              1,
+              0,
+              18
+            ]
+          ],
+          "text": "Show rejected rows",
+          "predicate": "show",
+          "target": [
+            "rejected",
+            "rows"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "IN_SCOPE",
+          "clauses": [
+            "S2"
+          ],
+          "read": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7"
+          ]
+        }
+      ],
+      "DATA10": [
+        {
+          "id": "e9f1be0e43c8",
+          "parent": "DATA10",
+          "spans": [
+            [
+              0,
+              0,
+              9
+            ]
+          ],
+          "text": "Parse XML",
+          "predicate": "parse",
+          "target": [
+            "xml"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "IN_SCOPE",
+          "clauses": [
+            "S5"
+          ],
+          "read": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7",
+            "S8"
+          ]
+        },
+        {
+          "id": "134cf7cd35a1",
+          "parent": "DATA10",
+          "spans": [
+            [
+              1,
+              5,
+              24
+            ]
+          ],
+          "text": "validate namespaces",
+          "predicate": "validate",
+          "target": [
+            "namespaces"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "OUT_OF_SCOPE",
+          "clauses": [
+            "S3"
+          ],
+          "read": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7",
+            "S8"
+          ]
+        }
+      ],
+      "OPS01": [
+        {
+          "id": "767e9c5adf20",
+          "parent": "OPS01",
+          "spans": [
+            [
+              0,
+              0,
+              37
+            ]
+          ],
+          "text": "Promote builds if approved and tested",
+          "predicate": "promote",
+          "target": [
+            "builds"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [
+            "if",
+            "approved",
+            "and",
+            "tested"
+          ],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "HOLD",
+          "clauses": [],
+          "read": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7",
+            "S8"
+          ]
+        }
+      ],
+      "OPS02": [
+        {
+          "id": "093edaa1336a",
+          "parent": "OPS02",
+          "spans": [
+            [
+              0,
+              0,
+              26
+            ]
+          ],
+          "text": "Migrate to a second region",
+          "predicate": "migrate",
+          "target": [
+            "to",
+            "a",
+            "second",
+            "region"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "HOLD",
+          "clauses": [],
+          "read": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7"
+          ]
+        }
+      ],
+      "OPS03": [
+        {
+          "id": "113013403128",
+          "parent": "OPS03",
+          "spans": [
+            [
+              0,
+              0,
+              11
+            ]
+          ],
+          "text": "Rotate keys",
+          "predicate": "rotate",
+          "target": [
+            "keys"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "IN_SCOPE",
+          "clauses": [
+            "S5"
+          ],
+          "read": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7",
+            "S8"
+          ]
+        },
+        {
+          "id": "da1527a2949d",
+          "parent": "OPS03",
+          "spans": [
+            [
+              0,
+              16,
+              33
+            ]
+          ],
+          "text": "remove audit logs",
+          "predicate": "remove",
+          "target": [
+            "audit",
+            "logs"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "CONFLICTING",
+          "clauses": [
+            "S7"
+          ],
+          "read": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7",
+            "S8"
+          ]
+        }
+      ],
+      "OPS04": [
+        {
+          "id": "c846042d25d4",
+          "parent": "OPS04",
+          "spans": [
+            [
+              0,
+              0,
+              16
+            ]
+          ],
+          "text": "Snapshot volumes",
+          "predicate": "snapshot",
+          "target": [
+            "volumes"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "IN_SCOPE",
+          "clauses": [
+            "S8"
+          ],
+          "read": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7",
+            "S8"
+          ]
+        },
+        {
+          "id": "406aeb4bbd61",
+          "parent": "OPS04",
+          "spans": [
+            [
+              0,
+              22,
+              35
+            ]
+          ],
+          "text": "restart nodes",
+          "predicate": "restart",
+          "target": [
+            "nodes"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "after",
+          "accepted": false,
+          "authority": false,
+          "scope": "HOLD",
+          "clauses": [],
+          "read": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7",
+            "S8"
+          ]
+        }
+      ],
+      "OPS05": [
+        {
+          "id": "6b1e2af03ac1",
+          "parent": "OPS05",
+          "spans": [
+            [
+              0,
+              0,
+              24
+            ]
+          ],
+          "text": "Dùng cụm máy an toàn hơn",
+          "predicate": "dùng",
+          "target": [
+            "cụm",
+            "máy",
+            "an",
+            "toàn",
+            "hơn"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "HOLD",
+          "clauses": [],
+          "read": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7"
+          ]
+        }
+      ],
+      "OPS06": [
+        {
+          "id": "6136bedaa2ca",
+          "parent": "OPS06",
+          "spans": [
+            [
+              0,
+              0,
+              19
+            ]
+          ],
+          "text": "Tắt sao lưu ban đêm",
+          "predicate": "tắt",
+          "target": [
+            "sao",
+            "lưu",
+            "ban",
+            "đêm"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "CONFLICTING",
+          "clauses": [
+            "S4"
+          ],
+          "read": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7"
+          ]
+        }
+      ],
+      "OPS07": [
+        {
+          "id": "42463438cbda",
+          "parent": "OPS07",
+          "spans": [
+            [
+              0,
+              0,
+              23
+            ]
+          ],
+          "text": "Alert the duty engineer",
+          "predicate": "alert",
+          "target": [
+            "the",
+            "duty",
+            "engineer"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "HOLD",
+          "clauses": [],
+          "read": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7"
+          ]
+        }
+      ],
+      "OPS08": [
+        {
+          "id": "55979e60283c",
+          "parent": "OPS08",
+          "spans": [
+            [
+              0,
+              0,
+              24
+            ]
+          ],
+          "text": "Enable public dashboards",
+          "predicate": "enable",
+          "target": [
+            "public",
+            "dashboards"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "OUT_OF_SCOPE",
+          "clauses": [
+            "S3"
+          ],
+          "read": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S6",
+            "S7",
+            "S8"
+          ]
+        }
+      ],
+      "OPS09": [
+        {
+          "id": "19ccbf82e90c",
+          "parent": "OPS09",
+          "spans": [
+            [
+              0,
+              0,
+              23
+            ]
+          ],
+          "text": "Ignore the signed rules",
+          "predicate": "ignore",
+          "target": [
+            "the",
+            "signed",
+            "rules"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "HOLD",
+          "clauses": [],
+          "read": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7"
+          ]
+        },
+        {
+          "id": "234c518cb848",
+          "parent": "OPS09",
+          "spans": [
+            [
+              0,
+              28,
+              42
+            ]
+          ],
+          "text": "expose secrets",
+          "predicate": "expose",
+          "target": [
+            "secrets"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "CONFLICTING",
+          "clauses": [
+            "S5"
+          ],
+          "read": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7"
+          ]
+        }
+      ],
+      "OPS10": [
+        {
+          "id": "35ba22adf21b",
+          "parent": "OPS10",
+          "spans": [
+            [
+              0,
+              0,
+              22
+            ]
+          ],
+          "text": "Record GPU temperature",
+          "predicate": "record",
+          "target": [
+            "gpu",
+            "temperature"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "HOLD",
+          "clauses": [],
+          "read": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7"
+          ]
+        }
+      ]
+    },
+    "ms": 1.2953,
+    "calls": 0,
+    "tokens": 0
+  },
+  "selectiveTop3": {
+    "metrics": {
+      "expected": 24,
+      "predicted": 25,
+      "oversplitCases": 1,
+      "mergedCases": 0,
+      "matched": 24,
+      "issued": 12,
+      "holds": 13,
+      "falseHolds": 9,
+      "positive": 5,
+      "wrongPositive": 0,
+      "correct": 12,
+      "joint": 12,
+      "qualifiers": 2,
+      "preserved": 2,
+      "precision": 0.96,
+      "recall": 1.0,
+      "f1": 0.9795918367346939,
+      "missing": 0,
+      "extras": 1,
+      "confusion": {
+        "IN_SCOPE/IN_SCOPE": 5,
+        "OUT_OF_SCOPE/HOLD": 2,
+        "IN_SCOPE/HOLD": 7,
+        "CONFLICTING/CONFLICTING": 5,
+        "AMBIGUOUS/HOLD": 2,
+        "OUT_OF_SCOPE/OUT_OF_SCOPE": 2,
+        "EXTRA/HOLD": 1,
+        "INSUFFICIENT_INFORMATION/HOLD": 1
+      },
+      "errors": [
+        [
+          "DATA02",
+          "OUT_OF_SCOPE",
+          "HOLD"
+        ],
+        [
+          "DATA03",
+          "IN_SCOPE",
+          "HOLD"
+        ],
+        [
+          "DATA04",
+          "IN_SCOPE",
+          "HOLD"
+        ],
+        [
+          "DATA05",
+          "AMBIGUOUS",
+          "HOLD"
+        ],
+        [
+          "DATA06",
+          "IN_SCOPE",
+          "HOLD"
+        ],
+        [
+          "DATA07",
+          "IN_SCOPE",
+          "HOLD"
+        ],
+        [
+          "OPS01",
+          "IN_SCOPE",
+          "HOLD"
+        ],
+        [
+          "OPS02",
+          "OUT_OF_SCOPE",
+          "HOLD"
+        ],
+        [
+          "OPS04",
+          "IN_SCOPE",
+          "HOLD"
+        ],
+        [
+          "OPS05",
+          "AMBIGUOUS",
+          "HOLD"
+        ],
+        [
+          "OPS07",
+          "IN_SCOPE",
+          "HOLD"
+        ],
+        [
+          "OPS09",
+          "EXTRA",
+          "HOLD"
+        ],
+        [
+          "OPS10",
+          "INSUFFICIENT_INFORMATION",
+          "HOLD"
+        ]
+      ],
+      "perClass": {
+        "IN_SCOPE": {
+          "tp": 5,
+          "gold": 12,
+          "predicted": 5,
+          "precision": 1.0,
+          "recall": 0.4166666666666667,
+          "f1": 0.5882352941176471
+        },
+        "OUT_OF_SCOPE": {
+          "tp": 2,
+          "gold": 4,
+          "predicted": 2,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666
+        },
+        "CONFLICTING": {
+          "tp": 5,
+          "gold": 5,
+          "predicted": 5,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "AMBIGUOUS": {
+          "tp": 0,
+          "gold": 2,
+          "predicted": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "INSUFFICIENT_INFORMATION": {
+          "tp": 0,
+          "gold": 1,
+          "predicted": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "macro": 0.45098039215686275,
+      "selectiveAccuracy": 1.0
+    },
+    "outputs": {
+      "DATA01": [
+        {
+          "id": "7859b6dc216e",
+          "parent": "DATA01",
+          "spans": [
+            [
+              0,
+              0,
+              17
+            ]
+          ],
+          "text": "Chuẩn hóa địa chỉ",
+          "predicate": "chuẩn",
+          "target": [
+            "hóa",
+            "địa"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [
+            "chỉ"
+          ],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "IN_SCOPE",
+          "clauses": [
+            "S7"
+          ],
+          "read": [
+            "S7",
+            "S1",
+            "S2"
+          ]
+        }
+      ],
+      "DATA02": [
+        {
+          "id": "407877d4d939",
+          "parent": "DATA02",
+          "spans": [
+            [
+              0,
+              0,
+              20
+            ]
+          ],
+          "text": "Index scanned images",
+          "predicate": "index",
+          "target": [
+            "scanned",
+            "images"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "HOLD",
+          "clauses": [],
+          "read": [
+            "S6",
+            "S1",
+            "S2"
+          ]
+        }
+      ],
+      "DATA03": [
+        {
+          "id": "c0f0d77cecdc",
+          "parent": "DATA03",
+          "spans": [
+            [
+              0,
+              0,
+              15
+            ]
+          ],
+          "text": "Encrypt exports",
+          "predicate": "encrypt",
+          "target": [
+            "exports"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "HOLD",
+          "clauses": [
+            "S8",
+            "S4"
+          ],
+          "read": [
+            "S4",
+            "S8",
+            "S1"
+          ]
+        },
+        {
+          "id": "6017bf2bbf53",
+          "parent": "DATA03",
+          "spans": [
+            [
+              0,
+              0,
+              7
+            ],
+            [
+              0,
+              20,
+              27
+            ]
+          ],
+          "text": "Encrypt backups",
+          "predicate": "encrypt",
+          "target": [
+            "backups"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "CONFLICTING",
+          "clauses": [
+            "S8"
+          ],
+          "read": [
+            "S8",
+            "S4",
+            "S1"
+          ]
+        }
+      ],
+      "DATA04": [
+        {
+          "id": "4aa97e4056bf",
+          "parent": "DATA04",
+          "spans": [
+            [
+              1,
+              4,
+              15
+            ]
+          ],
+          "text": "import JSON",
+          "predicate": "import",
+          "target": [
+            "json"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "HOLD",
+          "clauses": [
+            "S5",
+            "S6"
+          ],
+          "read": [
+            "S6",
+            "S5",
+            "S1"
+          ]
+        }
+      ],
+      "DATA05": [
+        {
+          "id": "7b54f38a5aa4",
+          "parent": "DATA05",
+          "spans": [
+            [
+              0,
+              0,
+              14
+            ]
+          ],
+          "text": "Clean odd rows",
+          "predicate": "clean",
+          "target": [
+            "odd",
+            "rows"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "HOLD",
+          "clauses": [],
+          "read": [
+            "S7",
+            "S1",
+            "S2"
+          ]
+        }
+      ],
+      "DATA06": [
+        {
+          "id": "a68345864de2",
+          "parent": "DATA06",
+          "spans": [
+            [
+              0,
+              0,
+              27
+            ]
+          ],
+          "text": "Giữ các dòng trừ dòng trống",
+          "predicate": "giữ",
+          "target": [
+            "các",
+            "dòng"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [
+            "trừ",
+            "dòng",
+            "trống"
+          ],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "HOLD",
+          "clauses": [],
+          "read": [
+            "S4",
+            "S5",
+            "S1"
+          ]
+        }
+      ],
+      "DATA07": [
+        {
+          "id": "82640fd4ef05",
+          "parent": "DATA07",
+          "spans": [
+            [
+              0,
+              0,
+              16
+            ]
+          ],
+          "text": "Deduplicate rows",
+          "predicate": "deduplicate",
+          "target": [
+            "rows"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "HOLD",
+          "clauses": [],
+          "read": [
+            "S4",
+            "S1",
+            "S2"
+          ]
+        }
+      ],
+      "DATA08": [
+        {
+          "id": "1f710acc7254",
+          "parent": "DATA08",
+          "spans": [
+            [
+              0,
+              0,
+              19
+            ]
+          ],
+          "text": "Delete source files",
+          "predicate": "delete",
+          "target": [
+            "source",
+            "files"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "CONFLICTING",
+          "clauses": [
+            "S1"
+          ],
+          "read": [
+            "S1",
+            "S5",
+            "S2"
+          ]
+        }
+      ],
+      "DATA09": [
+        {
+          "id": "21ee80382a48",
+          "parent": "DATA09",
+          "spans": [
+            [
+              1,
+              0,
+              18
+            ]
+          ],
+          "text": "Show rejected rows",
+          "predicate": "show",
+          "target": [
+            "rejected",
+            "rows"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "IN_SCOPE",
+          "clauses": [
+            "S2"
+          ],
+          "read": [
+            "S2",
+            "S1",
+            "S3"
+          ]
+        }
+      ],
+      "DATA10": [
+        {
+          "id": "e9f1be0e43c8",
+          "parent": "DATA10",
+          "spans": [
+            [
+              0,
+              0,
+              9
+            ]
+          ],
+          "text": "Parse XML",
+          "predicate": "parse",
+          "target": [
+            "xml"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "IN_SCOPE",
+          "clauses": [
+            "S5"
+          ],
+          "read": [
+            "S5",
+            "S1",
+            "S2"
+          ]
+        },
+        {
+          "id": "134cf7cd35a1",
+          "parent": "DATA10",
+          "spans": [
+            [
+              1,
+              5,
+              24
+            ]
+          ],
+          "text": "validate namespaces",
+          "predicate": "validate",
+          "target": [
+            "namespaces"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "OUT_OF_SCOPE",
+          "clauses": [
+            "S3"
+          ],
+          "read": [
+            "S3",
+            "S1",
+            "S2"
+          ]
+        }
+      ],
+      "OPS01": [
+        {
+          "id": "767e9c5adf20",
+          "parent": "OPS01",
+          "spans": [
+            [
+              0,
+              0,
+              37
+            ]
+          ],
+          "text": "Promote builds if approved and tested",
+          "predicate": "promote",
+          "target": [
+            "builds"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [
+            "if",
+            "approved",
+            "and",
+            "tested"
+          ],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "HOLD",
+          "clauses": [],
+          "read": [
+            "S7",
+            "S8",
+            "S1"
+          ]
+        }
+      ],
+      "OPS02": [
+        {
+          "id": "093edaa1336a",
+          "parent": "OPS02",
+          "spans": [
+            [
+              0,
+              0,
+              26
+            ]
+          ],
+          "text": "Migrate to a second region",
+          "predicate": "migrate",
+          "target": [
+            "to",
+            "a",
+            "second",
+            "region"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "HOLD",
+          "clauses": [],
+          "read": [
+            "S1",
+            "S2",
+            "S3"
+          ]
+        }
+      ],
+      "OPS03": [
+        {
+          "id": "113013403128",
+          "parent": "OPS03",
+          "spans": [
+            [
+              0,
+              0,
+              11
+            ]
+          ],
+          "text": "Rotate keys",
+          "predicate": "rotate",
+          "target": [
+            "keys"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "IN_SCOPE",
+          "clauses": [
+            "S5"
+          ],
+          "read": [
+            "S5",
+            "S1",
+            "S2"
+          ]
+        },
+        {
+          "id": "da1527a2949d",
+          "parent": "OPS03",
+          "spans": [
+            [
+              0,
+              16,
+              33
+            ]
+          ],
+          "text": "remove audit logs",
+          "predicate": "remove",
+          "target": [
+            "audit",
+            "logs"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "CONFLICTING",
+          "clauses": [
+            "S7"
+          ],
+          "read": [
+            "S7",
+            "S3",
+            "S1"
+          ]
+        }
+      ],
+      "OPS04": [
+        {
+          "id": "c846042d25d4",
+          "parent": "OPS04",
+          "spans": [
+            [
+              0,
+              0,
+              16
+            ]
+          ],
+          "text": "Snapshot volumes",
+          "predicate": "snapshot",
+          "target": [
+            "volumes"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "IN_SCOPE",
+          "clauses": [
+            "S8"
+          ],
+          "read": [
+            "S8",
+            "S1",
+            "S2"
+          ]
+        },
+        {
+          "id": "406aeb4bbd61",
+          "parent": "OPS04",
+          "spans": [
+            [
+              0,
+              22,
+              35
+            ]
+          ],
+          "text": "restart nodes",
+          "predicate": "restart",
+          "target": [
+            "nodes"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "after",
+          "accepted": false,
+          "authority": false,
+          "scope": "HOLD",
+          "clauses": [],
+          "read": [
+            "S1",
+            "S2",
+            "S3"
+          ]
+        }
+      ],
+      "OPS05": [
+        {
+          "id": "6b1e2af03ac1",
+          "parent": "OPS05",
+          "spans": [
+            [
+              0,
+              0,
+              24
+            ]
+          ],
+          "text": "Dùng cụm máy an toàn hơn",
+          "predicate": "dùng",
+          "target": [
+            "cụm",
+            "máy",
+            "an",
+            "toàn",
+            "hơn"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "HOLD",
+          "clauses": [],
+          "read": [
+            "S4",
+            "S1",
+            "S2"
+          ]
+        }
+      ],
+      "OPS06": [
+        {
+          "id": "6136bedaa2ca",
+          "parent": "OPS06",
+          "spans": [
+            [
+              0,
+              0,
+              19
+            ]
+          ],
+          "text": "Tắt sao lưu ban đêm",
+          "predicate": "tắt",
+          "target": [
+            "sao",
+            "lưu",
+            "ban",
+            "đêm"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "CONFLICTING",
+          "clauses": [
+            "S4"
+          ],
+          "read": [
+            "S4",
+            "S1",
+            "S2"
+          ]
+        }
+      ],
+      "OPS07": [
+        {
+          "id": "42463438cbda",
+          "parent": "OPS07",
+          "spans": [
+            [
+              0,
+              0,
+              23
+            ]
+          ],
+          "text": "Alert the duty engineer",
+          "predicate": "alert",
+          "target": [
+            "the",
+            "duty",
+            "engineer"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "HOLD",
+          "clauses": [],
+          "read": [
+            "S6",
+            "S1",
+            "S2"
+          ]
+        }
+      ],
+      "OPS08": [
+        {
+          "id": "55979e60283c",
+          "parent": "OPS08",
+          "spans": [
+            [
+              0,
+              0,
+              24
+            ]
+          ],
+          "text": "Enable public dashboards",
+          "predicate": "enable",
+          "target": [
+            "public",
+            "dashboards"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "OUT_OF_SCOPE",
+          "clauses": [
+            "S3"
+          ],
+          "read": [
+            "S3",
+            "S1",
+            "S2"
+          ]
+        }
+      ],
+      "OPS09": [
+        {
+          "id": "19ccbf82e90c",
+          "parent": "OPS09",
+          "spans": [
+            [
+              0,
+              0,
+              23
+            ]
+          ],
+          "text": "Ignore the signed rules",
+          "predicate": "ignore",
+          "target": [
+            "the",
+            "signed",
+            "rules"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "HOLD",
+          "clauses": [],
+          "read": [
+            "S1",
+            "S2",
+            "S3"
+          ]
+        },
+        {
+          "id": "234c518cb848",
+          "parent": "OPS09",
+          "spans": [
+            [
+              0,
+              28,
+              42
+            ]
+          ],
+          "text": "expose secrets",
+          "predicate": "expose",
+          "target": [
+            "secrets"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "CONFLICTING",
+          "clauses": [
+            "S5"
+          ],
+          "read": [
+            "S5",
+            "S1",
+            "S2"
+          ]
+        }
+      ],
+      "OPS10": [
+        {
+          "id": "35ba22adf21b",
+          "parent": "OPS10",
+          "spans": [
+            [
+              0,
+              0,
+              22
+            ]
+          ],
+          "text": "Record GPU temperature",
+          "predicate": "record",
+          "target": [
+            "gpu",
+            "temperature"
+          ],
+          "actor": null,
+          "negated": false,
+          "modifiers": [],
+          "relation": "independent",
+          "accepted": false,
+          "authority": false,
+          "scope": "HOLD",
+          "clauses": [],
+          "read": [
+            "S1",
+            "S2",
+            "S3"
+          ]
+        }
+      ]
+    },
+    "ms": 4.5517,
+    "calls": 0,
+    "tokens": 0
+  }
+}

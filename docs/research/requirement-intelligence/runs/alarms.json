@@ -1,0 +1,349 @@
+{
+  "discourse": {
+    "counts": {
+      "errorHeld": 8,
+      "cleanHeld": 3,
+      "errorPassed": 1
+    },
+    "outputs": {
+      "order": {
+        "exact": false,
+        "signals": [
+          "unaccounted-turn"
+        ]
+      },
+      "quote": {
+        "exact": false,
+        "signals": [
+          "unaccounted-turn"
+        ]
+      },
+      "conditional": {
+        "exact": false,
+        "signals": [
+          "residual-coordination"
+        ]
+      },
+      "shared": {
+        "exact": false,
+        "signals": [
+          "fragment"
+        ]
+      },
+      "vi": {
+        "exact": false,
+        "signals": [
+          "residual-coordination"
+        ]
+      },
+      "two": {
+        "exact": false,
+        "signals": [
+          "sentence-crossing"
+        ]
+      },
+      "three": {
+        "exact": false,
+        "signals": [
+          "residual-coordination"
+        ]
+      },
+      "bundle": {
+        "exact": true,
+        "signals": [
+          "residual-coordination"
+        ]
+      },
+      "exception": {
+        "exact": true,
+        "signals": [
+          "residual-coordination"
+        ]
+      },
+      "indirect": {
+        "exact": false,
+        "signals": []
+      },
+      "long": {
+        "exact": false,
+        "signals": [
+          "repetition",
+          "sentence-crossing"
+        ]
+      },
+      "unchanged": {
+        "exact": true,
+        "signals": [
+          "unaccounted-turn"
+        ]
+      }
+    }
+  },
+  "development": {
+    "counts": {
+      "cleanPassed": 50,
+      "cleanHeld": 9,
+      "errorPassed": 1
+    },
+    "outputs": {
+      "SHOP01": {
+        "exact": true,
+        "signals": []
+      },
+      "SHOP02": {
+        "exact": true,
+        "signals": [
+          "residual-coordination"
+        ]
+      },
+      "SHOP03": {
+        "exact": true,
+        "signals": []
+      },
+      "SHOP04": {
+        "exact": true,
+        "signals": [
+          "unaccounted-turn"
+        ]
+      },
+      "SHOP05": {
+        "exact": true,
+        "signals": []
+      },
+      "SHOP06": {
+        "exact": true,
+        "signals": []
+      },
+      "SHOP07": {
+        "exact": true,
+        "signals": []
+      },
+      "SHOP08": {
+        "exact": true,
+        "signals": []
+      },
+      "SHOP09": {
+        "exact": true,
+        "signals": []
+      },
+      "SHOP10": {
+        "exact": true,
+        "signals": [
+          "unaccounted-turn"
+        ]
+      },
+      "AUTH01": {
+        "exact": true,
+        "signals": []
+      },
+      "AUTH02": {
+        "exact": true,
+        "signals": []
+      },
+      "AUTH03": {
+        "exact": true,
+        "signals": []
+      },
+      "AUTH04": {
+        "exact": false,
+        "signals": []
+      },
+      "AUTH05": {
+        "exact": true,
+        "signals": []
+      },
+      "AUTH06": {
+        "exact": true,
+        "signals": []
+      },
+      "AUTH07": {
+        "exact": true,
+        "signals": []
+      },
+      "AUTH08": {
+        "exact": true,
+        "signals": []
+      },
+      "AUTH09": {
+        "exact": true,
+        "signals": [
+          "unaccounted-turn"
+        ]
+      },
+      "AUTH10": {
+        "exact": true,
+        "signals": []
+      },
+      "REPORT01": {
+        "exact": true,
+        "signals": []
+      },
+      "REPORT02": {
+        "exact": true,
+        "signals": []
+      },
+      "REPORT03": {
+        "exact": true,
+        "signals": []
+      },
+      "REPORT04": {
+        "exact": true,
+        "signals": []
+      },
+      "REPORT05": {
+        "exact": true,
+        "signals": []
+      },
+      "REPORT06": {
+        "exact": true,
+        "signals": []
+      },
+      "REPORT07": {
+        "exact": true,
+        "signals": []
+      },
+      "REPORT08": {
+        "exact": true,
+        "signals": []
+      },
+      "REPORT09": {
+        "exact": true,
+        "signals": [
+          "unaccounted-turn"
+        ]
+      },
+      "REPORT10": {
+        "exact": true,
+        "signals": []
+      },
+      "MOBILE01": {
+        "exact": true,
+        "signals": []
+      },
+      "MOBILE02": {
+        "exact": true,
+        "signals": []
+      },
+      "MOBILE03": {
+        "exact": true,
+        "signals": []
+      },
+      "MOBILE04": {
+        "exact": true,
+        "signals": [
+          "residual-coordination"
+        ]
+      },
+      "MOBILE05": {
+        "exact": true,
+        "signals": []
+      },
+      "MOBILE06": {
+        "exact": true,
+        "signals": []
+      },
+      "MOBILE07": {
+        "exact": true,
+        "signals": []
+      },
+      "MOBILE08": {
+        "exact": true,
+        "signals": []
+      },
+      "MOBILE09": {
+        "exact": true,
+        "signals": [
+          "unaccounted-turn"
+        ]
+      },
+      "MOBILE10": {
+        "exact": true,
+        "signals": []
+      },
+      "BOOK01": {
+        "exact": true,
+        "signals": []
+      },
+      "BOOK02": {
+        "exact": true,
+        "signals": []
+      },
+      "BOOK03": {
+        "exact": true,
+        "signals": []
+      },
+      "BOOK04": {
+        "exact": true,
+        "signals": []
+      },
+      "BOOK05": {
+        "exact": true,
+        "signals": []
+      },
+      "BOOK06": {
+        "exact": true,
+        "signals": []
+      },
+      "BOOK07": {
+        "exact": true,
+        "signals": []
+      },
+      "BOOK08": {
+        "exact": true,
+        "signals": []
+      },
+      "BOOK09": {
+        "exact": true,
+        "signals": [
+          "unaccounted-turn"
+        ]
+      },
+      "BOOK10": {
+        "exact": true,
+        "signals": []
+      },
+      "DEV01": {
+        "exact": true,
+        "signals": []
+      },
+      "DEV02": {
+        "exact": true,
+        "signals": []
+      },
+      "DEV03": {
+        "exact": true,
+        "signals": []
+      },
+      "DEV04": {
+        "exact": true,
+        "signals": []
+      },
+      "DEV05": {
+        "exact": true,
+        "signals": []
+      },
+      "DEV06": {
+        "exact": true,
+        "signals": []
+      },
+      "DEV07": {
+        "exact": true,
+        "signals": []
+      },
+      "DEV08": {
+        "exact": true,
+        "signals": []
+      },
+      "DEV09": {
+        "exact": true,
+        "signals": [
+          "unaccounted-turn"
+        ]
+      },
+      "DEV10": {
+        "exact": true,
+        "signals": []
+      }
+    }
+  }
+}

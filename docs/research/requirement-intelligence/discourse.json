@@ -1,0 +1,165 @@
+[
+  [
+    "order",
+    [
+      "Export daily statements.",
+      "Add a QR label.",
+      "Correction: use a barcode instead of a QR label."
+    ],
+    [
+      "Export daily statements",
+      "use a barcode instead of a QR label"
+    ]
+  ],
+  [
+    "quote",
+    [
+      "The exact requested label is “book now”.",
+      "Also track cancellations."
+    ],
+    [
+      "The exact requested label is “book now”",
+      "track cancellations"
+    ]
+  ],
+  [
+    "conditional",
+    [
+      "If approved, print and sign receipts."
+    ],
+    [
+      "If approved print receipts",
+      "If approved sign receipts"
+    ]
+  ],
+  [
+    "shared",
+    [
+      "Enable and disable remote access."
+    ],
+    [
+      "Enable remote access",
+      "disable remote access"
+    ]
+  ],
+  [
+    "vi",
+    [
+      "Gửi biên nhận và hóa đơn qua email."
+    ],
+    [
+      "Gửi biên nhận qua email",
+      "Gửi hóa đơn qua email"
+    ]
+  ],
+  [
+    "two",
+    [
+      "Publish prices. Notify staff."
+    ],
+    [
+      "Publish prices",
+      "Notify staff"
+    ]
+  ],
+  [
+    "three",
+    [
+      "Print labels and scan boxes and archive reports."
+    ],
+    [
+      "Print labels",
+      "scan boxes",
+      "archive reports"
+    ]
+  ],
+  [
+    "bundle",
+    [
+      "Enable drag and drop."
+    ],
+    [
+      "Enable drag and drop"
+    ]
+  ],
+  [
+    "exception",
+    [
+      "Exclude staff unless approved and verified."
+    ],
+    [
+      "Exclude staff unless approved and verified"
+    ]
+  ],
+  [
+    "indirect",
+    [
+      "Create thumbnails.",
+      "Do that for cover photos too."
+    ],
+    [
+      "Create thumbnails",
+      "Create thumbnails for cover photos too"
+    ]
+  ],
+  [
+    "long",
+    [
+      "Save audit logs.",
+      "Status update 1. No new requests.",
+      "Status update 2. No new requests.",
+      "Status update 3. No new requests.",
+      "Status update 4. No new requests.",
+      "Status update 5. No new requests.",
+      "Status update 6. No new requests.",
+      "Status update 7. No new requests.",
+      "Status update 8. No new requests.",
+      "Status update 9. No new requests.",
+      "Status update 10. No new requests.",
+      "Status update 11. No new requests.",
+      "Status update 12. No new requests.",
+      "Status update 13. No new requests.",
+      "Status update 14. No new requests.",
+      "Status update 15. No new requests.",
+      "Status update 16. No new requests.",
+      "Status update 17. No new requests.",
+      "Status update 18. No new requests.",
+      "Status update 19. No new requests.",
+      "Status update 20. No new requests.",
+      "Status update 21. No new requests.",
+      "Status update 22. No new requests.",
+      "Status update 23. No new requests.",
+      "Status update 24. No new requests.",
+      "Status update 25. No new requests.",
+      "Status update 26. No new requests.",
+      "Status update 27. No new requests.",
+      "Status update 28. No new requests.",
+      "Status update 29. No new requests.",
+      "Status update 30. No new requests.",
+      "Status update 31. No new requests.",
+      "Status update 32. No new requests.",
+      "Status update 33. No new requests.",
+      "Status update 34. No new requests.",
+      "Status update 35. No new requests.",
+      "Status update 36. No new requests.",
+      "Status update 37. No new requests.",
+      "Status update 38. No new requests.",
+      "Status update 39. No new requests.",
+      "Also show retention dates."
+    ],
+    [
+      "Save audit logs",
+      "show retention dates"
+    ]
+  ],
+  [
+    "unchanged",
+    [
+      "Review this quote “transfer funds”.",
+      "Do not transfer funds."
+    ],
+    [
+      "Do not transfer funds"
+    ]
+  ]
+]

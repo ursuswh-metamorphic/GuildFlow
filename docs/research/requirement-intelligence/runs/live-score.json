@@ -1,0 +1,627 @@
+{
+  "usage": {
+    "requests": 10,
+    "inputTokens": 9047,
+    "outputTokens": 4641,
+    "latencyMs": 21529,
+    "pacingMs": 565066
+  },
+  "status": {
+    "kind": "COMPLETE"
+  },
+  "methods": {
+    "directRI": {
+      "metrics": {
+        "expected": 5,
+        "predicted": 4,
+        "oversplitCases": 0,
+        "mergedCases": 1,
+        "matched": 2,
+        "issued": 4,
+        "holds": 0,
+        "falseHolds": 0,
+        "positive": 2,
+        "wrongPositive": 1,
+        "correct": 2,
+        "joint": 0,
+        "qualifiers": 2,
+        "preserved": 2,
+        "precision": 0.5,
+        "recall": 0.4,
+        "f1": 0.4444444444444444,
+        "missing": 3,
+        "extras": 2,
+        "confusion": {
+          "EXTRA/CONFLICTING": 1,
+          "IN_SCOPE/MISSING": 2,
+          "OUT_OF_SCOPE/MISSING": 1,
+          "IN_SCOPE/IN_SCOPE": 1,
+          "OUT_OF_SCOPE/OUT_OF_SCOPE": 1,
+          "EXTRA/IN_SCOPE": 1
+        },
+        "errors": [
+          [
+            "SHOP01",
+            "EXTRA",
+            "CONFLICTING"
+          ],
+          [
+            "SHOP01",
+            "IN_SCOPE",
+            "MISSING"
+          ],
+          [
+            "SHOP01",
+            "OUT_OF_SCOPE",
+            "MISSING"
+          ],
+          [
+            "SHOP04",
+            "EXTRA",
+            "IN_SCOPE"
+          ],
+          [
+            "SHOP04",
+            "IN_SCOPE",
+            "MISSING"
+          ]
+        ],
+        "perClass": {
+          "IN_SCOPE": {
+            "tp": 1,
+            "gold": 3,
+            "predicted": 2,
+            "precision": 0.5,
+            "recall": 0.3333333333333333,
+            "f1": 0.4
+          },
+          "OUT_OF_SCOPE": {
+            "tp": 1,
+            "gold": 2,
+            "predicted": 1,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666
+          }
+        },
+        "macro": 0.5333333333333333,
+        "selectiveAccuracy": 0.5
+      },
+      "cost": {
+        "requests": 1,
+        "inputTokens": 1183,
+        "outputTokens": 777,
+        "latencyMs": 3188,
+        "pacingMs": 64032
+      },
+      "evidence": {
+        "citations": 7,
+        "matchedRefs": 3,
+        "relevant": 3,
+        "exactSet": 2
+      }
+    },
+    "extractRI": {
+      "metrics": {
+        "expected": 5,
+        "predicted": 4,
+        "oversplitCases": 0,
+        "mergedCases": 1,
+        "matched": 2,
+        "qualifiers": 2,
+        "preserved": 2,
+        "precision": 0.5,
+        "recall": 0.4,
+        "f1": 0.4444444444444444,
+        "missing": 3,
+        "extras": 2,
+        "confusion": {
+          "EXTRA/UNMEASURED": 2,
+          "IN_SCOPE/MISSING": 2,
+          "OUT_OF_SCOPE/MISSING": 1,
+          "IN_SCOPE/UNMEASURED": 1,
+          "OUT_OF_SCOPE/UNMEASURED": 1
+        },
+        "errors": [
+          [
+            "SHOP01",
+            "EXTRA",
+            "UNMEASURED"
+          ],
+          [
+            "SHOP01",
+            "IN_SCOPE",
+            "MISSING"
+          ],
+          [
+            "SHOP01",
+            "OUT_OF_SCOPE",
+            "MISSING"
+          ],
+          [
+            "SHOP04",
+            "EXTRA",
+            "UNMEASURED"
+          ],
+          [
+            "SHOP04",
+            "IN_SCOPE",
+            "MISSING"
+          ]
+        ]
+      },
+      "cost": {
+        "requests": 1,
+        "inputTokens": 648,
+        "outputTokens": 324,
+        "latencyMs": 1718,
+        "pacingMs": 61797
+      },
+      "evidence": {}
+    },
+    "inventoryRI": {
+      "metrics": {
+        "expected": 5,
+        "predicted": 4,
+        "oversplitCases": 0,
+        "mergedCases": 1,
+        "matched": 2,
+        "qualifiers": 2,
+        "preserved": 2,
+        "precision": 0.5,
+        "recall": 0.4,
+        "f1": 0.4444444444444444,
+        "missing": 3,
+        "extras": 2,
+        "confusion": {
+          "EXTRA/UNMEASURED": 2,
+          "IN_SCOPE/MISSING": 2,
+          "OUT_OF_SCOPE/MISSING": 1,
+          "IN_SCOPE/UNMEASURED": 1,
+          "OUT_OF_SCOPE/UNMEASURED": 1
+        },
+        "errors": [
+          [
+            "SHOP01",
+            "EXTRA",
+            "UNMEASURED"
+          ],
+          [
+            "SHOP01",
+            "IN_SCOPE",
+            "MISSING"
+          ],
+          [
+            "SHOP01",
+            "OUT_OF_SCOPE",
+            "MISSING"
+          ],
+          [
+            "SHOP04",
+            "EXTRA",
+            "UNMEASURED"
+          ],
+          [
+            "SHOP04",
+            "IN_SCOPE",
+            "MISSING"
+          ]
+        ]
+      },
+      "cost": {
+        "requests": 1,
+        "inputTokens": 675,
+        "outputTokens": 234,
+        "latencyMs": 1390,
+        "pacingMs": 63282
+      },
+      "evidence": {}
+    },
+    "fullRI": {
+      "metrics": {
+        "expected": 5,
+        "predicted": 4,
+        "oversplitCases": 0,
+        "mergedCases": 1,
+        "matched": 2,
+        "issued": 4,
+        "holds": 0,
+        "falseHolds": 0,
+        "positive": 2,
+        "wrongPositive": 1,
+        "correct": 1,
+        "joint": 0,
+        "qualifiers": 2,
+        "preserved": 2,
+        "precision": 0.5,
+        "recall": 0.4,
+        "f1": 0.4444444444444444,
+        "missing": 3,
+        "extras": 2,
+        "confusion": {
+          "EXTRA/CONFLICTING": 1,
+          "IN_SCOPE/MISSING": 2,
+          "OUT_OF_SCOPE/MISSING": 1,
+          "IN_SCOPE/IN_SCOPE": 1,
+          "OUT_OF_SCOPE/CONFLICTING": 1,
+          "EXTRA/IN_SCOPE": 1
+        },
+        "errors": [
+          [
+            "SHOP01",
+            "EXTRA",
+            "CONFLICTING"
+          ],
+          [
+            "SHOP01",
+            "IN_SCOPE",
+            "MISSING"
+          ],
+          [
+            "SHOP01",
+            "OUT_OF_SCOPE",
+            "MISSING"
+          ],
+          [
+            "SHOP03",
+            "OUT_OF_SCOPE",
+            "CONFLICTING"
+          ],
+          [
+            "SHOP04",
+            "EXTRA",
+            "IN_SCOPE"
+          ],
+          [
+            "SHOP04",
+            "IN_SCOPE",
+            "MISSING"
+          ]
+        ],
+        "perClass": {
+          "IN_SCOPE": {
+            "tp": 1,
+            "gold": 3,
+            "predicted": 2,
+            "precision": 0.5,
+            "recall": 0.3333333333333333,
+            "f1": 0.4
+          },
+          "OUT_OF_SCOPE": {
+            "tp": 0,
+            "gold": 2,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "macro": 0.2,
+        "selectiveAccuracy": 0.25
+      },
+      "cost": {
+        "requests": 2,
+        "inputTokens": 1632,
+        "outputTokens": 848,
+        "latencyMs": 3311,
+        "pacingMs": 125391
+      },
+      "evidence": {
+        "citations": 6,
+        "matchedRefs": 3,
+        "relevant": 3,
+        "exactSet": 2
+      }
+    },
+    "sparseRI": {
+      "metrics": {
+        "expected": 5,
+        "predicted": 4,
+        "oversplitCases": 0,
+        "mergedCases": 1,
+        "matched": 2,
+        "issued": 4,
+        "holds": 0,
+        "falseHolds": 0,
+        "positive": 1,
+        "wrongPositive": 1,
+        "correct": 1,
+        "joint": 0,
+        "qualifiers": 2,
+        "preserved": 2,
+        "precision": 0.5,
+        "recall": 0.4,
+        "f1": 0.4444444444444444,
+        "missing": 3,
+        "extras": 2,
+        "confusion": {
+          "EXTRA/CONFLICTING": 1,
+          "IN_SCOPE/MISSING": 2,
+          "OUT_OF_SCOPE/MISSING": 1,
+          "IN_SCOPE/CONFLICTING": 1,
+          "OUT_OF_SCOPE/OUT_OF_SCOPE": 1,
+          "EXTRA/IN_SCOPE": 1
+        },
+        "errors": [
+          [
+            "SHOP01",
+            "EXTRA",
+            "CONFLICTING"
+          ],
+          [
+            "SHOP01",
+            "IN_SCOPE",
+            "MISSING"
+          ],
+          [
+            "SHOP01",
+            "OUT_OF_SCOPE",
+            "MISSING"
+          ],
+          [
+            "SHOP02",
+            "IN_SCOPE",
+            "CONFLICTING"
+          ],
+          [
+            "SHOP04",
+            "EXTRA",
+            "IN_SCOPE"
+          ],
+          [
+            "SHOP04",
+            "IN_SCOPE",
+            "MISSING"
+          ]
+        ],
+        "perClass": {
+          "IN_SCOPE": {
+            "tp": 0,
+            "gold": 3,
+            "predicted": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "OUT_OF_SCOPE": {
+            "tp": 1,
+            "gold": 2,
+            "predicted": 1,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666
+          }
+        },
+        "macro": 0.3333333333333333,
+        "selectiveAccuracy": 0.25
+      },
+      "cost": {
+        "requests": 2,
+        "inputTokens": 1418,
+        "outputTokens": 905,
+        "latencyMs": 4749,
+        "pacingMs": 125204
+      },
+      "evidence": {
+        "citations": 7,
+        "matchedRefs": 4,
+        "relevant": 3,
+        "exactSet": 1
+      }
+    },
+    "inferRI": {
+      "metrics": {
+        "expected": 5,
+        "predicted": 4,
+        "oversplitCases": 0,
+        "mergedCases": 1,
+        "matched": 2,
+        "issued": 4,
+        "holds": 0,
+        "falseHolds": 0,
+        "positive": 1,
+        "wrongPositive": 1,
+        "correct": 1,
+        "joint": 0,
+        "qualifiers": 2,
+        "preserved": 2,
+        "precision": 0.5,
+        "recall": 0.4,
+        "f1": 0.4444444444444444,
+        "missing": 3,
+        "extras": 2,
+        "confusion": {
+          "EXTRA/OUT_OF_SCOPE": 1,
+          "IN_SCOPE/MISSING": 2,
+          "OUT_OF_SCOPE/MISSING": 1,
+          "IN_SCOPE/OUT_OF_SCOPE": 1,
+          "OUT_OF_SCOPE/OUT_OF_SCOPE": 1,
+          "EXTRA/IN_SCOPE": 1
+        },
+        "errors": [
+          [
+            "SHOP01",
+            "EXTRA",
+            "OUT_OF_SCOPE"
+          ],
+          [
+            "SHOP01",
+            "IN_SCOPE",
+            "MISSING"
+          ],
+          [
+            "SHOP01",
+            "OUT_OF_SCOPE",
+            "MISSING"
+          ],
+          [
+            "SHOP02",
+            "IN_SCOPE",
+            "OUT_OF_SCOPE"
+          ],
+          [
+            "SHOP04",
+            "EXTRA",
+            "IN_SCOPE"
+          ],
+          [
+            "SHOP04",
+            "IN_SCOPE",
+            "MISSING"
+          ]
+        ],
+        "perClass": {
+          "IN_SCOPE": {
+            "tp": 0,
+            "gold": 3,
+            "predicted": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "OUT_OF_SCOPE": {
+            "tp": 1,
+            "gold": 2,
+            "predicted": 3,
+            "precision": 0.3333333333333333,
+            "recall": 0.5,
+            "f1": 0.4
+          }
+        },
+        "macro": 0.2,
+        "selectiveAccuracy": 0.25
+      },
+      "cost": {
+        "requests": 3,
+        "inputTokens": 2250,
+        "outputTokens": 1273,
+        "latencyMs": 7609,
+        "pacingMs": 187141
+      },
+      "evidence": {
+        "citations": 8,
+        "matchedRefs": 4,
+        "relevant": 3,
+        "exactSet": 1
+      }
+    },
+    "recheckRI": {
+      "metrics": {
+        "expected": 5,
+        "predicted": 4,
+        "oversplitCases": 0,
+        "mergedCases": 1,
+        "matched": 2,
+        "issued": 4,
+        "holds": 0,
+        "falseHolds": 0,
+        "positive": 2,
+        "wrongPositive": 1,
+        "correct": 1,
+        "joint": 0,
+        "qualifiers": 2,
+        "preserved": 2,
+        "precision": 0.5,
+        "recall": 0.4,
+        "f1": 0.4444444444444444,
+        "missing": 3,
+        "extras": 2,
+        "confusion": {
+          "EXTRA/CONFLICTING": 1,
+          "IN_SCOPE/MISSING": 2,
+          "OUT_OF_SCOPE/MISSING": 1,
+          "IN_SCOPE/IN_SCOPE": 1,
+          "OUT_OF_SCOPE/CONFLICTING": 1,
+          "EXTRA/IN_SCOPE": 1
+        },
+        "errors": [
+          [
+            "SHOP01",
+            "EXTRA",
+            "CONFLICTING"
+          ],
+          [
+            "SHOP01",
+            "IN_SCOPE",
+            "MISSING"
+          ],
+          [
+            "SHOP01",
+            "OUT_OF_SCOPE",
+            "MISSING"
+          ],
+          [
+            "SHOP03",
+            "OUT_OF_SCOPE",
+            "CONFLICTING"
+          ],
+          [
+            "SHOP04",
+            "EXTRA",
+            "IN_SCOPE"
+          ],
+          [
+            "SHOP04",
+            "IN_SCOPE",
+            "MISSING"
+          ]
+        ],
+        "perClass": {
+          "IN_SCOPE": {
+            "tp": 1,
+            "gold": 3,
+            "predicted": 2,
+            "precision": 0.5,
+            "recall": 0.3333333333333333,
+            "f1": 0.4
+          },
+          "OUT_OF_SCOPE": {
+            "tp": 0,
+            "gold": 2,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "macro": 0.2,
+        "selectiveAccuracy": 0.25
+      },
+      "cost": {
+        "requests": 2,
+        "inputTokens": 1643,
+        "outputTokens": 842,
+        "latencyMs": 3390,
+        "pacingMs": 122485
+      },
+      "evidence": {
+        "citations": 7,
+        "matchedRefs": 3,
+        "relevant": 3,
+        "exactSet": 2
+      }
+    }
+  },
+  "agreement": {
+    "SHOP01": {
+      "secondModel": true,
+      "structural": false,
+      "exact": false
+    },
+    "SHOP02": {
+      "secondModel": true,
+      "structural": true,
+      "exact": true
+    },
+    "SHOP03": {
+      "secondModel": true,
+      "structural": true,
+      "exact": true
+    },
+    "SHOP04": {
+      "secondModel": true,
+      "structural": false,
+      "exact": false
+    }
+  }
+}

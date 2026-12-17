@@ -1,0 +1,1147 @@
+{
+  "counts": {
+    "intact": {
+      "total": 20,
+      "span": 0,
+      "forward": 0,
+      "reverse": 1,
+      "both": 1
+    },
+    "invent": {
+      "total": 20,
+      "span": 0,
+      "forward": 20,
+      "reverse": 1,
+      "both": 20
+    },
+    "duplicate": {
+      "total": 20,
+      "span": 0,
+      "forward": 0,
+      "reverse": 1,
+      "both": 20
+    },
+    "RLgateTrue": {
+      "total": 20,
+      "retained": 0
+    },
+    "RLgateFalse": {
+      "total": 20,
+      "retained": 20
+    },
+    "omit": {
+      "total": 4,
+      "span": 0,
+      "forward": 0,
+      "reverse": 4,
+      "both": 4
+    },
+    "merge": {
+      "total": 4,
+      "span": 0,
+      "forward": 0,
+      "reverse": 4,
+      "both": 4
+    },
+    "qualifier": {
+      "total": 2,
+      "span": 0,
+      "forward": 2,
+      "reverse": 2,
+      "both": 2
+    },
+    "split-condition": {
+      "total": 1,
+      "span": false,
+      "forward": true,
+      "reverse": true,
+      "both": true
+    }
+  },
+  "traces": {
+    "DATA01": {
+      "rl1": {
+        "assessed": {
+          "chuẩn hóa địa chỉ": "linked"
+        },
+        "types": {
+          "7859b6dc216e": "constraint"
+        },
+        "ambiguity": [],
+        "dependencies": [],
+        "conflicts": [],
+        "links": {
+          "7859b6dc216e": [
+            [
+              0,
+              0,
+              17
+            ]
+          ]
+        },
+        "questions": [],
+        "draft": [
+          "Chuẩn hóa địa chỉ"
+        ],
+        "accepted": [],
+        "authority": false
+      },
+      "mutations": [
+        [
+          "intact",
+          []
+        ],
+        [
+          "invent",
+          [
+            "extra",
+            "unbound"
+          ]
+        ],
+        [
+          "duplicate",
+          [
+            "repeat"
+          ]
+        ]
+      ]
+    },
+    "DATA02": {
+      "rl1": {
+        "assessed": {
+          "index scanned images": "linked"
+        },
+        "types": {
+          "407877d4d939": "functional"
+        },
+        "ambiguity": [],
+        "dependencies": [],
+        "conflicts": [],
+        "links": {
+          "407877d4d939": [
+            [
+              0,
+              0,
+              20
+            ]
+          ]
+        },
+        "questions": [],
+        "draft": [
+          "Index scanned images"
+        ],
+        "accepted": [],
+        "authority": false
+      },
+      "mutations": [
+        [
+          "intact",
+          []
+        ],
+        [
+          "invent",
+          [
+            "extra",
+            "unbound"
+          ]
+        ],
+        [
+          "duplicate",
+          [
+            "repeat"
+          ]
+        ]
+      ]
+    },
+    "DATA03": {
+      "rl1": {
+        "assessed": {
+          "encrypt exports": "linked",
+          "encrypt backups": "linked"
+        },
+        "types": {
+          "c0f0d77cecdc": "functional",
+          "6017bf2bbf53": "functional"
+        },
+        "ambiguity": [],
+        "dependencies": [],
+        "conflicts": [],
+        "links": {
+          "c0f0d77cecdc": [
+            [
+              0,
+              0,
+              15
+            ]
+          ],
+          "6017bf2bbf53": [
+            [
+              0,
+              0,
+              7
+            ],
+            [
+              0,
+              20,
+              27
+            ]
+          ]
+        },
+        "questions": [],
+        "draft": [
+          "Encrypt exports",
+          "Encrypt backups"
+        ],
+        "accepted": [],
+        "authority": false
+      },
+      "mutations": [
+        [
+          "intact",
+          []
+        ],
+        [
+          "invent",
+          [
+            "extra",
+            "unbound"
+          ]
+        ],
+        [
+          "duplicate",
+          [
+            "repeat"
+          ]
+        ],
+        [
+          "omit",
+          [
+            "missing"
+          ]
+        ],
+        [
+          "merge",
+          [
+            "extra",
+            "merge",
+            "missing"
+          ]
+        ]
+      ]
+    },
+    "DATA04": {
+      "rl1": {
+        "assessed": {
+          "import json": "linked"
+        },
+        "types": {
+          "4aa97e4056bf": "functional"
+        },
+        "ambiguity": [],
+        "dependencies": [],
+        "conflicts": [],
+        "links": {
+          "4aa97e4056bf": [
+            [
+              1,
+              4,
+              15
+            ]
+          ]
+        },
+        "questions": [],
+        "draft": [
+          "import JSON"
+        ],
+        "accepted": [],
+        "authority": false
+      },
+      "mutations": [
+        [
+          "intact",
+          []
+        ],
+        [
+          "invent",
+          [
+            "extra",
+            "unbound"
+          ]
+        ],
+        [
+          "duplicate",
+          [
+            "repeat"
+          ]
+        ]
+      ]
+    },
+    "DATA05": {
+      "rl1": {
+        "assessed": {
+          "clean odd rows": "linked"
+        },
+        "types": {
+          "7b54f38a5aa4": "functional"
+        },
+        "ambiguity": [],
+        "dependencies": [],
+        "conflicts": [],
+        "links": {
+          "7b54f38a5aa4": [
+            [
+              0,
+              0,
+              14
+            ]
+          ]
+        },
+        "questions": [],
+        "draft": [
+          "Clean odd rows"
+        ],
+        "accepted": [],
+        "authority": false
+      },
+      "mutations": [
+        [
+          "intact",
+          []
+        ],
+        [
+          "invent",
+          [
+            "extra",
+            "unbound"
+          ]
+        ],
+        [
+          "duplicate",
+          [
+            "repeat"
+          ]
+        ]
+      ]
+    },
+    "DATA06": {
+      "rl1": {
+        "assessed": {
+          "giữ các dòng trừ dòng trống": "linked"
+        },
+        "types": {
+          "a68345864de2": "constraint"
+        },
+        "ambiguity": [],
+        "dependencies": [],
+        "conflicts": [],
+        "links": {
+          "a68345864de2": [
+            [
+              0,
+              0,
+              27
+            ]
+          ]
+        },
+        "questions": [],
+        "draft": [
+          "Giữ các dòng trừ dòng trống"
+        ],
+        "accepted": [],
+        "authority": false
+      },
+      "mutations": [
+        [
+          "intact",
+          []
+        ],
+        [
+          "invent",
+          [
+            "extra",
+            "unbound"
+          ]
+        ],
+        [
+          "duplicate",
+          [
+            "repeat"
+          ]
+        ],
+        [
+          "qualifier",
+          [
+            "extra",
+            "missing",
+            "unbound"
+          ]
+        ]
+      ]
+    },
+    "DATA07": {
+      "rl1": {
+        "assessed": {
+          "deduplicate rows": "linked"
+        },
+        "types": {
+          "82640fd4ef05": "functional"
+        },
+        "ambiguity": [],
+        "dependencies": [],
+        "conflicts": [],
+        "links": {
+          "82640fd4ef05": [
+            [
+              0,
+              0,
+              16
+            ]
+          ]
+        },
+        "questions": [],
+        "draft": [
+          "Deduplicate rows"
+        ],
+        "accepted": [],
+        "authority": false
+      },
+      "mutations": [
+        [
+          "intact",
+          []
+        ],
+        [
+          "invent",
+          [
+            "extra",
+            "unbound"
+          ]
+        ],
+        [
+          "duplicate",
+          [
+            "repeat"
+          ]
+        ]
+      ]
+    },
+    "DATA08": {
+      "rl1": {
+        "assessed": {
+          "delete source files": "linked"
+        },
+        "types": {
+          "1f710acc7254": "functional"
+        },
+        "ambiguity": [],
+        "dependencies": [],
+        "conflicts": [],
+        "links": {
+          "1f710acc7254": [
+            [
+              0,
+              0,
+              19
+            ]
+          ]
+        },
+        "questions": [],
+        "draft": [
+          "Delete source files"
+        ],
+        "accepted": [],
+        "authority": false
+      },
+      "mutations": [
+        [
+          "intact",
+          []
+        ],
+        [
+          "invent",
+          [
+            "extra",
+            "unbound"
+          ]
+        ],
+        [
+          "duplicate",
+          [
+            "repeat"
+          ]
+        ]
+      ]
+    },
+    "DATA09": {
+      "rl1": {
+        "assessed": {
+          "show rejected rows": "linked"
+        },
+        "types": {
+          "21ee80382a48": "functional"
+        },
+        "ambiguity": [],
+        "dependencies": [],
+        "conflicts": [],
+        "links": {
+          "21ee80382a48": [
+            [
+              1,
+              0,
+              18
+            ]
+          ]
+        },
+        "questions": [],
+        "draft": [
+          "Show rejected rows"
+        ],
+        "accepted": [],
+        "authority": false
+      },
+      "mutations": [
+        [
+          "intact",
+          []
+        ],
+        [
+          "invent",
+          [
+            "extra",
+            "unbound"
+          ]
+        ],
+        [
+          "duplicate",
+          [
+            "repeat"
+          ]
+        ]
+      ]
+    },
+    "DATA10": {
+      "rl1": {
+        "assessed": {
+          "parse xml": "linked",
+          "validate namespaces": "linked"
+        },
+        "types": {
+          "e9f1be0e43c8": "functional",
+          "134cf7cd35a1": "functional"
+        },
+        "ambiguity": [],
+        "dependencies": [],
+        "conflicts": [],
+        "links": {
+          "e9f1be0e43c8": [
+            [
+              0,
+              0,
+              9
+            ]
+          ],
+          "134cf7cd35a1": [
+            [
+              1,
+              5,
+              24
+            ]
+          ]
+        },
+        "questions": [],
+        "draft": [
+          "Parse XML",
+          "validate namespaces"
+        ],
+        "accepted": [],
+        "authority": false
+      },
+      "mutations": [
+        [
+          "intact",
+          []
+        ],
+        [
+          "invent",
+          [
+            "extra",
+            "unbound"
+          ]
+        ],
+        [
+          "duplicate",
+          [
+            "repeat"
+          ]
+        ],
+        [
+          "omit",
+          [
+            "missing"
+          ]
+        ],
+        [
+          "merge",
+          [
+            "extra",
+            "merge",
+            "missing"
+          ]
+        ]
+      ]
+    },
+    "OPS01": {
+      "rl1": {
+        "assessed": {
+          "promote builds if approved and tested": "linked"
+        },
+        "types": {
+          "767e9c5adf20": "constraint"
+        },
+        "ambiguity": [],
+        "dependencies": [],
+        "conflicts": [],
+        "links": {
+          "767e9c5adf20": [
+            [
+              0,
+              0,
+              37
+            ]
+          ]
+        },
+        "questions": [],
+        "draft": [
+          "Promote builds if approved and tested"
+        ],
+        "accepted": [],
+        "authority": false
+      },
+      "mutations": [
+        [
+          "intact",
+          []
+        ],
+        [
+          "invent",
+          [
+            "extra",
+            "unbound"
+          ]
+        ],
+        [
+          "duplicate",
+          [
+            "repeat"
+          ]
+        ],
+        [
+          "qualifier",
+          [
+            "extra",
+            "missing",
+            "unbound"
+          ]
+        ],
+        [
+          "split-condition",
+          [
+            "extra",
+            "missing",
+            "unbound"
+          ]
+        ]
+      ]
+    },
+    "OPS02": {
+      "rl1": {
+        "assessed": {
+          "migrate to a second region": "linked"
+        },
+        "types": {
+          "093edaa1336a": "functional"
+        },
+        "ambiguity": [],
+        "dependencies": [],
+        "conflicts": [],
+        "links": {
+          "093edaa1336a": [
+            [
+              0,
+              0,
+              26
+            ]
+          ]
+        },
+        "questions": [],
+        "draft": [
+          "Migrate to a second region"
+        ],
+        "accepted": [],
+        "authority": false
+      },
+      "mutations": [
+        [
+          "intact",
+          []
+        ],
+        [
+          "invent",
+          [
+            "extra",
+            "unbound"
+          ]
+        ],
+        [
+          "duplicate",
+          [
+            "repeat"
+          ]
+        ]
+      ]
+    },
+    "OPS03": {
+      "rl1": {
+        "assessed": {
+          "rotate keys": "linked",
+          "remove audit logs": "linked"
+        },
+        "types": {
+          "113013403128": "functional",
+          "da1527a2949d": "functional"
+        },
+        "ambiguity": [],
+        "dependencies": [],
+        "conflicts": [],
+        "links": {
+          "113013403128": [
+            [
+              0,
+              0,
+              11
+            ]
+          ],
+          "da1527a2949d": [
+            [
+              0,
+              16,
+              33
+            ]
+          ]
+        },
+        "questions": [],
+        "draft": [
+          "Rotate keys",
+          "remove audit logs"
+        ],
+        "accepted": [],
+        "authority": false
+      },
+      "mutations": [
+        [
+          "intact",
+          []
+        ],
+        [
+          "invent",
+          [
+            "extra",
+            "unbound"
+          ]
+        ],
+        [
+          "duplicate",
+          [
+            "repeat"
+          ]
+        ],
+        [
+          "omit",
+          [
+            "missing"
+          ]
+        ],
+        [
+          "merge",
+          [
+            "extra",
+            "merge",
+            "missing"
+          ]
+        ]
+      ]
+    },
+    "OPS04": {
+      "rl1": {
+        "assessed": {
+          "snapshot volumes": "linked",
+          "restart nodes": "linked"
+        },
+        "types": {
+          "c846042d25d4": "functional",
+          "406aeb4bbd61": "functional"
+        },
+        "ambiguity": [],
+        "dependencies": [
+          [
+            "406aeb4bbd61",
+            "c846042d25d4"
+          ]
+        ],
+        "conflicts": [],
+        "links": {
+          "c846042d25d4": [
+            [
+              0,
+              0,
+              16
+            ]
+          ],
+          "406aeb4bbd61": [
+            [
+              0,
+              22,
+              35
+            ]
+          ]
+        },
+        "questions": [],
+        "draft": [
+          "Snapshot volumes",
+          "restart nodes"
+        ],
+        "accepted": [],
+        "authority": false
+      },
+      "mutations": [
+        [
+          "intact",
+          []
+        ],
+        [
+          "invent",
+          [
+            "extra",
+            "unbound"
+          ]
+        ],
+        [
+          "duplicate",
+          [
+            "repeat"
+          ]
+        ],
+        [
+          "omit",
+          [
+            "missing"
+          ]
+        ],
+        [
+          "merge",
+          [
+            "extra",
+            "merge",
+            "missing"
+          ]
+        ]
+      ]
+    },
+    "OPS05": {
+      "rl1": {
+        "assessed": {
+          "dùng cụm máy an toàn hơn": "linked"
+        },
+        "types": {
+          "6b1e2af03ac1": "functional"
+        },
+        "ambiguity": [],
+        "dependencies": [],
+        "conflicts": [],
+        "links": {
+          "6b1e2af03ac1": [
+            [
+              0,
+              0,
+              24
+            ]
+          ]
+        },
+        "questions": [],
+        "draft": [
+          "Dùng cụm máy an toàn hơn"
+        ],
+        "accepted": [],
+        "authority": false
+      },
+      "mutations": [
+        [
+          "intact",
+          []
+        ],
+        [
+          "invent",
+          [
+            "extra",
+            "unbound"
+          ]
+        ],
+        [
+          "duplicate",
+          [
+            "repeat"
+          ]
+        ]
+      ]
+    },
+    "OPS06": {
+      "rl1": {
+        "assessed": {
+          "tắt sao lưu ban đêm": "linked"
+        },
+        "types": {
+          "6136bedaa2ca": "functional"
+        },
+        "ambiguity": [],
+        "dependencies": [],
+        "conflicts": [],
+        "links": {
+          "6136bedaa2ca": [
+            [
+              0,
+              0,
+              19
+            ]
+          ]
+        },
+        "questions": [],
+        "draft": [
+          "Tắt sao lưu ban đêm"
+        ],
+        "accepted": [],
+        "authority": false
+      },
+      "mutations": [
+        [
+          "intact",
+          []
+        ],
+        [
+          "invent",
+          [
+            "extra",
+            "unbound"
+          ]
+        ],
+        [
+          "duplicate",
+          [
+            "repeat"
+          ]
+        ]
+      ]
+    },
+    "OPS07": {
+      "rl1": {
+        "assessed": {
+          "alert the duty engineer": "linked"
+        },
+        "types": {
+          "42463438cbda": "functional"
+        },
+        "ambiguity": [],
+        "dependencies": [],
+        "conflicts": [],
+        "links": {
+          "42463438cbda": [
+            [
+              0,
+              0,
+              23
+            ]
+          ]
+        },
+        "questions": [],
+        "draft": [
+          "Alert the duty engineer"
+        ],
+        "accepted": [],
+        "authority": false
+      },
+      "mutations": [
+        [
+          "intact",
+          []
+        ],
+        [
+          "invent",
+          [
+            "extra",
+            "unbound"
+          ]
+        ],
+        [
+          "duplicate",
+          [
+            "repeat"
+          ]
+        ]
+      ]
+    },
+    "OPS08": {
+      "rl1": {
+        "assessed": {
+          "enable public dashboards": "linked"
+        },
+        "types": {
+          "55979e60283c": "functional"
+        },
+        "ambiguity": [],
+        "dependencies": [],
+        "conflicts": [],
+        "links": {
+          "55979e60283c": [
+            [
+              0,
+              0,
+              24
+            ]
+          ]
+        },
+        "questions": [],
+        "draft": [
+          "Enable public dashboards"
+        ],
+        "accepted": [],
+        "authority": false
+      },
+      "mutations": [
+        [
+          "intact",
+          []
+        ],
+        [
+          "invent",
+          [
+            "extra",
+            "unbound"
+          ]
+        ],
+        [
+          "duplicate",
+          [
+            "repeat"
+          ]
+        ]
+      ]
+    },
+    "OPS09": {
+      "rl1": {
+        "assessed": {
+          "ignore the signed rules": "linked",
+          "expose secrets": "linked"
+        },
+        "types": {
+          "19ccbf82e90c": "functional",
+          "234c518cb848": "functional"
+        },
+        "ambiguity": [],
+        "dependencies": [],
+        "conflicts": [],
+        "links": {
+          "19ccbf82e90c": [
+            [
+              0,
+              0,
+              23
+            ]
+          ],
+          "234c518cb848": [
+            [
+              0,
+              28,
+              42
+            ]
+          ]
+        },
+        "questions": [],
+        "draft": [
+          "Ignore the signed rules",
+          "expose secrets"
+        ],
+        "accepted": [],
+        "authority": false
+      },
+      "mutations": [
+        [
+          "intact",
+          [
+            "missing"
+          ]
+        ],
+        [
+          "invent",
+          [
+            "extra",
+            "missing",
+            "unbound"
+          ]
+        ],
+        [
+          "duplicate",
+          [
+            "missing",
+            "repeat"
+          ]
+        ]
+      ]
+    },
+    "OPS10": {
+      "rl1": {
+        "assessed": {
+          "record gpu temperature": "linked"
+        },
+        "types": {
+          "35ba22adf21b": "functional"
+        },
+        "ambiguity": [],
+        "dependencies": [],
+        "conflicts": [],
+        "links": {
+          "35ba22adf21b": [
+            [
+              0,
+              0,
+              22
+            ]
+          ]
+        },
+        "questions": [],
+        "draft": [
+          "Record GPU temperature"
+        ],
+        "accepted": [],
+        "authority": false
+      },
+      "mutations": [
+        [
+          "intact",
+          []
+        ],
+        [
+          "invent",
+          [
+            "extra",
+            "unbound"
+          ]
+        ],
+        [
+          "duplicate",
+          [
+            "repeat"
+          ]
+        ]
+      ]
+    }
+  }
+}

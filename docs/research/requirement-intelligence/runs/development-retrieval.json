@@ -1,0 +1,265 @@
+{
+  "metrics": {
+    "ER0": {
+      "queries": 72,
+      "withGold": 63,
+      "emptyGold": 9,
+      "found": 67,
+      "total": 67,
+      "read": 472,
+      "complete": 63,
+      "spanRecall": 1.0,
+      "precision": 0.1419491525423729,
+      "irrelevantRate": 0.8580508474576272,
+      "mrr": 0.3745464852607709,
+      "ndcg": 0.5227925796291422,
+      "byRole": {
+        "support": [
+          41,
+          41
+        ],
+        "exclusion": [
+          12,
+          12
+        ],
+        "restriction": [
+          2,
+          2
+        ],
+        "contradiction": [
+          10,
+          10
+        ],
+        "exception": [
+          2,
+          2
+        ]
+      },
+      "meanWords": 33.861111111111114
+    },
+    "ER1@3": {
+      "queries": 72,
+      "withGold": 63,
+      "emptyGold": 9,
+      "found": 66,
+      "total": 67,
+      "read": 189,
+      "complete": 62,
+      "spanRecall": 0.9850746268656716,
+      "precision": 0.3492063492063492,
+      "irrelevantRate": 0.6507936507936508,
+      "mrr": 0.9841269841269841,
+      "ndcg": 0.9841269841269841,
+      "byRole": {
+        "support": [
+          41,
+          41
+        ],
+        "exclusion": [
+          12,
+          12
+        ],
+        "restriction": [
+          2,
+          2
+        ],
+        "contradiction": [
+          9,
+          10
+        ],
+        "exception": [
+          2,
+          2
+        ]
+      },
+      "meanWords": 13.291666666666666
+    },
+    "ER2@3": {
+      "queries": 72,
+      "withGold": 63,
+      "emptyGold": 9,
+      "found": 66,
+      "total": 67,
+      "read": 189,
+      "complete": 62,
+      "spanRecall": 0.9850746268656716,
+      "precision": 0.3492063492063492,
+      "irrelevantRate": 0.6507936507936508,
+      "mrr": 0.9841269841269841,
+      "ndcg": 0.9841269841269841,
+      "byRole": {
+        "support": [
+          41,
+          41
+        ],
+        "exclusion": [
+          12,
+          12
+        ],
+        "restriction": [
+          2,
+          2
+        ],
+        "contradiction": [
+          9,
+          10
+        ],
+        "exception": [
+          2,
+          2
+        ]
+      },
+      "meanWords": 13.291666666666666
+    },
+    "ER3@3": {
+      "queries": 72,
+      "withGold": 63,
+      "emptyGold": 9,
+      "found": 66,
+      "total": 67,
+      "read": 189,
+      "complete": 62,
+      "spanRecall": 0.9850746268656716,
+      "precision": 0.3492063492063492,
+      "irrelevantRate": 0.6507936507936508,
+      "mrr": 0.9841269841269841,
+      "ndcg": 0.9841269841269841,
+      "byRole": {
+        "support": [
+          41,
+          41
+        ],
+        "exclusion": [
+          12,
+          12
+        ],
+        "restriction": [
+          2,
+          2
+        ],
+        "contradiction": [
+          9,
+          10
+        ],
+        "exception": [
+          2,
+          2
+        ]
+      },
+      "meanWords": 13.291666666666666
+    },
+    "ER5@3": {
+      "queries": 72,
+      "withGold": 63,
+      "emptyGold": 9,
+      "found": 66,
+      "total": 67,
+      "read": 189,
+      "complete": 62,
+      "spanRecall": 0.9850746268656716,
+      "precision": 0.3492063492063492,
+      "irrelevantRate": 0.6507936507936508,
+      "mrr": 0.9841269841269841,
+      "ndcg": 0.9841269841269841,
+      "byRole": {
+        "support": [
+          41,
+          41
+        ],
+        "exclusion": [
+          12,
+          12
+        ],
+        "restriction": [
+          2,
+          2
+        ],
+        "contradiction": [
+          9,
+          10
+        ],
+        "exception": [
+          2,
+          2
+        ]
+      },
+      "meanWords": 13.291666666666666
+    },
+    "ER6@3": {
+      "queries": 72,
+      "withGold": 63,
+      "emptyGold": 9,
+      "found": 66,
+      "total": 67,
+      "read": 189,
+      "complete": 62,
+      "spanRecall": 0.9850746268656716,
+      "precision": 0.3492063492063492,
+      "irrelevantRate": 0.6507936507936508,
+      "mrr": 0.9841269841269841,
+      "ndcg": 0.9841269841269841,
+      "byRole": {
+        "support": [
+          41,
+          41
+        ],
+        "exclusion": [
+          12,
+          12
+        ],
+        "restriction": [
+          2,
+          2
+        ],
+        "contradiction": [
+          9,
+          10
+        ],
+        "exception": [
+          2,
+          2
+        ]
+      },
+      "meanWords": 13.291666666666666
+    },
+    "ER7@3": {
+      "queries": 72,
+      "withGold": 63,
+      "emptyGold": 9,
+      "found": 66,
+      "total": 67,
+      "read": 189,
+      "complete": 62,
+      "spanRecall": 0.9850746268656716,
+      "precision": 0.3492063492063492,
+      "irrelevantRate": 0.6507936507936508,
+      "mrr": 0.9841269841269841,
+      "ndcg": 0.9841269841269841,
+      "byRole": {
+        "support": [
+          41,
+          41
+        ],
+        "exclusion": [
+          12,
+          12
+        ],
+        "restriction": [
+          2,
+          2
+        ],
+        "contradiction": [
+          9,
+          10
+        ],
+        "exception": [
+          2,
+          2
+        ]
+      },
+      "meanWords": 13.291666666666666
+    }
+  },
+  "rankAllMedianUs": 104.1,
+  "rankAllMs": 8.8032
+}
