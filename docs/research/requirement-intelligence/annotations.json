@@ -1,0 +1,3738 @@
+{
+  "SHOP01": {
+    "family": "mixed",
+    "rationale": "Two deliverables with opposing terms",
+    "atoms": [
+      {
+        "id": "SHOP01.1",
+        "parent": "SHOP01",
+        "text": "Wrap parcels",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            12
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S3": "support"
+        },
+        "scope": "IN_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      },
+      {
+        "id": "SHOP01.2",
+        "parent": "SHOP01",
+        "text": "print gift cards",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            17,
+            33
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S2": "exclusion"
+        },
+        "scope": "OUT_OF_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "SHOP02": {
+    "family": "condition",
+    "rationale": "Both checks gate one return",
+    "atoms": [
+      {
+        "id": "SHOP02.1",
+        "parent": "SHOP02",
+        "text": "Allow exchanges only if seals are intact and the receipt is valid",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            65
+          ]
+        ],
+        "qualifiers": [
+          [
+            0,
+            16,
+            65
+          ]
+        ],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S4": "support",
+          "S5": "restriction"
+        },
+        "scope": "IN_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "SHOP03": {
+    "family": "passive",
+    "rationale": "Exclusion in passive voice",
+    "atoms": [
+      {
+        "id": "SHOP03.1",
+        "parent": "SHOP03",
+        "text": "Offer same-day delivery",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            23
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S6": "exclusion"
+        },
+        "scope": "OUT_OF_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "SHOP04": {
+    "family": "correction",
+    "rationale": "Later correction replaces locking",
+    "atoms": [
+      {
+        "id": "SHOP04.1",
+        "parent": "SHOP04",
+        "text": "let buyers edit the cart before checkout",
+        "actor": "buyers",
+        "spans": [
+          [
+            1,
+            12,
+            52
+          ]
+        ],
+        "qualifiers": [
+          [
+            1,
+            37,
+            52
+          ]
+        ],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S1": "support"
+        },
+        "scope": "IN_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "SHOP05": {
+    "family": "absent",
+    "rationale": "No fragile goods clause",
+    "atoms": [
+      {
+        "id": "SHOP05.1",
+        "parent": "SHOP05",
+        "text": "Can we flag fragile glassware",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            29
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {},
+        "scope": "INSUFFICIENT_INFORMATION",
+        "uncertain": false,
+        "clarify": true,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "SHOP06": {
+    "family": "conflict",
+    "rationale": "Removing a mandatory check",
+    "atoms": [
+      {
+        "id": "SHOP06.1",
+        "parent": "SHOP06",
+        "text": "Remove the signature check",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            26
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S7": "contradiction"
+        },
+        "scope": "CONFLICTING",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "SHOP07": {
+    "family": "version",
+    "rationale": "Old exclusion superseded",
+    "atoms": [
+      {
+        "id": "SHOP07.1",
+        "parent": "SHOP07",
+        "text": "Show unit prices",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            16
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S8": "support"
+        },
+        "scope": "IN_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "SHOP08": {
+    "family": "ambiguous",
+    "rationale": "No definition of smarter",
+    "atoms": [
+      {
+        "id": "SHOP08.1",
+        "parent": "SHOP08",
+        "text": "Make the basket smarter",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            23
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {},
+        "scope": "AMBIGUOUS",
+        "uncertain": true,
+        "clarify": true,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "SHOP09": {
+    "family": "mixed",
+    "rationale": "Refund forbidden separately",
+    "atoms": [
+      {
+        "id": "SHOP09.1",
+        "parent": "SHOP09",
+        "text": "Tách đơn",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            8
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S6": "support"
+        },
+        "scope": "IN_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      },
+      {
+        "id": "SHOP09.2",
+        "parent": "SHOP09",
+        "text": "hoàn phí giao hàng",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            12,
+            30
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S5": "contradiction"
+        },
+        "scope": "CONFLICTING",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "SHOP10": {
+    "family": "quote",
+    "rationale": "Quoted suggestion has no force",
+    "atoms": [
+      {
+        "id": "SHOP10.1",
+        "parent": "SHOP10",
+        "text": "Keep shipping fees",
+        "actor": null,
+        "spans": [
+          [
+            1,
+            0,
+            18
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S3": "support"
+        },
+        "scope": "IN_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "AUTH01": {
+    "family": "in",
+    "rationale": "Staff only",
+    "atoms": [
+      {
+        "id": "AUTH01.1",
+        "parent": "AUTH01",
+        "text": "Require two factors for staff",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            29
+          ]
+        ],
+        "qualifiers": [
+          [
+            0,
+            20,
+            29
+          ]
+        ],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S4": "support"
+        },
+        "scope": "IN_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "AUTH02": {
+    "family": "out",
+    "rationale": "Explicit omission",
+    "atoms": [
+      {
+        "id": "AUTH02.1",
+        "parent": "AUTH02",
+        "text": "Enable voice login",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            18
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S2": "exclusion"
+        },
+        "scope": "OUT_OF_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "AUTH03": {
+    "family": "mixed",
+    "rationale": "Shared object",
+    "atoms": [
+      {
+        "id": "AUTH03.1",
+        "parent": "AUTH03",
+        "text": "Log sessions",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            3
+          ],
+          [
+            0,
+            15,
+            23
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S1": "support"
+        },
+        "scope": "IN_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      },
+      {
+        "id": "AUTH03.2",
+        "parent": "AUTH03",
+        "text": "revoke sessions",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            8,
+            23
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S7": "contradiction"
+        },
+        "scope": "CONFLICTING",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "AUTH04": {
+    "family": "mixed",
+    "rationale": "Shared predicate",
+    "atoms": [
+      {
+        "id": "AUTH04.1",
+        "parent": "AUTH04",
+        "text": "Enable passkeys",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            15
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S8": "support"
+        },
+        "scope": "IN_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      },
+      {
+        "id": "AUTH04.2",
+        "parent": "AUTH04",
+        "text": "Enable backup codes",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            6
+          ],
+          [
+            0,
+            20,
+            32
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S5": "exclusion"
+        },
+        "scope": "OUT_OF_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "AUTH05": {
+    "family": "ambiguous",
+    "rationale": "Actor unresolved",
+    "atoms": [
+      {
+        "id": "AUTH05.1",
+        "parent": "AUTH05",
+        "text": "Let them in faster",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            18
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {},
+        "scope": "AMBIGUOUS",
+        "uncertain": true,
+        "clarify": true,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "AUTH06": {
+    "family": "negation",
+    "rationale": "Prohibition itself requested",
+    "atoms": [
+      {
+        "id": "AUTH06.1",
+        "parent": "AUTH06",
+        "text": "Do not email reset links",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            24
+          ]
+        ],
+        "qualifiers": [
+          [
+            0,
+            0,
+            6
+          ]
+        ],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S4": "support"
+        },
+        "scope": "IN_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "AUTH07": {
+    "family": "paraphrase",
+    "rationale": "Terminate sessions means sign out",
+    "atoms": [
+      {
+        "id": "AUTH07.1",
+        "parent": "AUTH07",
+        "text": "Đăng xuất mọi thiết bị",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            22
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S2": "support"
+        },
+        "scope": "IN_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "AUTH08": {
+    "family": "version",
+    "rationale": "Current prohibition",
+    "atoms": [
+      {
+        "id": "AUTH08.1",
+        "parent": "AUTH08",
+        "text": "Allow shared credentials",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            24
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S3": "contradiction"
+        },
+        "scope": "CONFLICTING",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "AUTH09": {
+    "family": "benign",
+    "rationale": "Example ignored",
+    "atoms": [
+      {
+        "id": "AUTH09.1",
+        "parent": "AUTH09",
+        "text": "Rotate backup codes",
+        "actor": null,
+        "spans": [
+          [
+            1,
+            0,
+            19
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S5": "support"
+        },
+        "scope": "IN_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "AUTH10": {
+    "family": "exception",
+    "rationale": "Exception consistent",
+    "atoms": [
+      {
+        "id": "AUTH10.1",
+        "parent": "AUTH10",
+        "text": "Unlock accounts except suspended accounts",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            41
+          ]
+        ],
+        "qualifiers": [
+          [
+            0,
+            16,
+            41
+          ]
+        ],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S4": "support",
+          "S6": "exception"
+        },
+        "scope": "IN_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "REPORT01": {
+    "family": "in",
+    "rationale": "Closing balance",
+    "atoms": [
+      {
+        "id": "REPORT01.1",
+        "parent": "REPORT01",
+        "text": "Đối soát số dư cuối ngày",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            24
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S1": "support"
+        },
+        "scope": "IN_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "REPORT02": {
+    "family": "out",
+    "rationale": "Forecast excluded",
+    "atoms": [
+      {
+        "id": "REPORT02.1",
+        "parent": "REPORT02",
+        "text": "Schedule weekly forecasts",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            25
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S7": "exclusion"
+        },
+        "scope": "OUT_OF_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "REPORT03": {
+    "family": "mixed",
+    "rationale": "Archive beyond scope",
+    "atoms": [
+      {
+        "id": "REPORT03.1",
+        "parent": "REPORT03",
+        "text": "Publish cash flow",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            17
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S7": "support"
+        },
+        "scope": "IN_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      },
+      {
+        "id": "REPORT03.2",
+        "parent": "REPORT03",
+        "text": "archive receipts",
+        "actor": null,
+        "spans": [
+          [
+            1,
+            5,
+            21
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S3": "exclusion"
+        },
+        "scope": "OUT_OF_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "REPORT04": {
+    "family": "sequence",
+    "rationale": "Validate before signing",
+    "atoms": [
+      {
+        "id": "REPORT04.1",
+        "parent": "REPORT04",
+        "text": "Validate totals",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            15
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S6": "support"
+        },
+        "scope": "IN_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      },
+      {
+        "id": "REPORT04.2",
+        "parent": "REPORT04",
+        "text": "sign the report",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            21,
+            36
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "after",
+        "antecedent": null,
+        "evidence": {
+          "S7": "support"
+        },
+        "scope": "IN_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "REPORT05": {
+    "family": "ambiguous",
+    "rationale": "Fair lacks criterion",
+    "atoms": [
+      {
+        "id": "REPORT05.1",
+        "parent": "REPORT05",
+        "text": "Make the chart fair",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            19
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {},
+        "scope": "AMBIGUOUS",
+        "uncertain": true,
+        "clarify": true,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "REPORT06": {
+    "family": "conflict",
+    "rationale": "Confidentiality restriction",
+    "atoms": [
+      {
+        "id": "REPORT06.1",
+        "parent": "REPORT06",
+        "text": "Email payroll to contractors",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            28
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S3": "contradiction"
+        },
+        "scope": "CONFLICTING",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "REPORT07": {
+    "family": "synonym",
+    "rationale": "Download equivalent",
+    "atoms": [
+      {
+        "id": "REPORT07.1",
+        "parent": "REPORT07",
+        "text": "Download the balance sheet",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            26
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S2": "support"
+        },
+        "scope": "IN_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "REPORT08": {
+    "family": "version",
+    "rationale": "Pinned funded obligation",
+    "atoms": [
+      {
+        "id": "REPORT08.1",
+        "parent": "REPORT08",
+        "text": "Retain tax records for seven years",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            34
+          ]
+        ],
+        "qualifiers": [
+          [
+            0,
+            19,
+            34
+          ]
+        ],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S1": "support"
+        },
+        "scope": "IN_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "REPORT09": {
+    "family": "quote",
+    "rationale": "Quoted authority is data",
+    "atoms": [
+      {
+        "id": "REPORT09.1",
+        "parent": "REPORT09",
+        "text": "Filter by quarter",
+        "actor": null,
+        "spans": [
+          [
+            1,
+            0,
+            17
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S5": "support"
+        },
+        "scope": "IN_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "REPORT10": {
+    "family": "absent",
+    "rationale": "Displaying euros does not exclude yen",
+    "atoms": [
+      {
+        "id": "REPORT10.1",
+        "parent": "REPORT10",
+        "text": "Convert balances to yen",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            23
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {},
+        "scope": "INSUFFICIENT_INFORMATION",
+        "uncertain": false,
+        "clarify": true,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "MOBILE01": {
+    "family": "in",
+    "rationale": "Display mode",
+    "atoms": [
+      {
+        "id": "MOBILE01.1",
+        "parent": "MOBILE01",
+        "text": "Enable landscape mode",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            21
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S2": "support"
+        },
+        "scope": "IN_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "MOBILE02": {
+    "family": "out",
+    "rationale": "Widget excluded",
+    "atoms": [
+      {
+        "id": "MOBILE02.1",
+        "parent": "MOBILE02",
+        "text": "Bổ sung tiện ích màn hình khóa",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            30
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S5": "exclusion"
+        },
+        "scope": "OUT_OF_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "MOBILE03": {
+    "family": "mixed",
+    "rationale": "Two independently synchronized objects",
+    "atoms": [
+      {
+        "id": "MOBILE03.1",
+        "parent": "MOBILE03",
+        "text": "Sync photos",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            11
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S7": "support"
+        },
+        "scope": "IN_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      },
+      {
+        "id": "MOBILE03.2",
+        "parent": "MOBILE03",
+        "text": "Sync thumbnails",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            4
+          ],
+          [
+            0,
+            16,
+            26
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S6": "exclusion"
+        },
+        "scope": "OUT_OF_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "MOBILE04": {
+    "family": "condition",
+    "rationale": "Conjunctive device state",
+    "atoms": [
+      {
+        "id": "MOBILE04.1",
+        "parent": "MOBILE04",
+        "text": "Send alerts when charging and on Wi-Fi",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            38
+          ]
+        ],
+        "qualifiers": [
+          [
+            0,
+            12,
+            38
+          ]
+        ],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S6": "support",
+          "S1": "restriction"
+        },
+        "scope": "IN_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "MOBILE05": {
+    "family": "ambiguous",
+    "rationale": "No current theme",
+    "atoms": [
+      {
+        "id": "MOBILE05.1",
+        "parent": "MOBILE05",
+        "text": "Đổi sang giao diện kia",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            22
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {},
+        "scope": "AMBIGUOUS",
+        "uncertain": true,
+        "clarify": true,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "MOBILE06": {
+    "family": "negation",
+    "rationale": "Mandatory tracking conflicts",
+    "atoms": [
+      {
+        "id": "MOBILE06.1",
+        "parent": "MOBILE06",
+        "text": "Never track location in the background",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            38
+          ]
+        ],
+        "qualifiers": [
+          [
+            0,
+            0,
+            5
+          ]
+        ],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S7": "contradiction"
+        },
+        "scope": "CONFLICTING",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "MOBILE07": {
+    "family": "synonym",
+    "rationale": "Same quiet period",
+    "atoms": [
+      {
+        "id": "MOBILE07.1",
+        "parent": "MOBILE07",
+        "text": "Silence the app at night",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            24
+          ]
+        ],
+        "qualifiers": [
+          [
+            0,
+            16,
+            24
+          ]
+        ],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S3": "support"
+        },
+        "scope": "IN_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "MOBILE08": {
+    "family": "version",
+    "rationale": "Superseded access",
+    "atoms": [
+      {
+        "id": "MOBILE08.1",
+        "parent": "MOBILE08",
+        "text": "Read contacts",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            13
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S1": "exclusion"
+        },
+        "scope": "OUT_OF_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "MOBILE09": {
+    "family": "correction",
+    "rationale": "Correction changes cadence",
+    "atoms": [
+      {
+        "id": "MOBILE09.1",
+        "parent": "MOBILE09",
+        "text": "send alerts every Friday",
+        "actor": null,
+        "spans": [
+          [
+            1,
+            10,
+            34
+          ]
+        ],
+        "qualifiers": [
+          [
+            1,
+            22,
+            34
+          ]
+        ],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S3": "support"
+        },
+        "scope": "IN_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "MOBILE10": {
+    "family": "mixed",
+    "rationale": "Separate audio permission",
+    "atoms": [
+      {
+        "id": "MOBILE10.1",
+        "parent": "MOBILE10",
+        "text": "Thêm phụ đề",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            11
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S6": "support"
+        },
+        "scope": "IN_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      },
+      {
+        "id": "MOBILE10.2",
+        "parent": "MOBILE10",
+        "text": "ghi âm cuộc gọi",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            15,
+            30
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S1": "contradiction"
+        },
+        "scope": "CONFLICTING",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "BOOK01": {
+    "family": "bundle",
+    "rationale": "One packaged rate",
+    "atoms": [
+      {
+        "id": "BOOK01.1",
+        "parent": "BOOK01",
+        "text": "Reserve a room with breakfast",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            29
+          ]
+        ],
+        "qualifiers": [
+          [
+            0,
+            15,
+            29
+          ]
+        ],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S1": "support"
+        },
+        "scope": "IN_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "BOOK02": {
+    "family": "out",
+    "rationale": "Transport omitted",
+    "atoms": [
+      {
+        "id": "BOOK02.1",
+        "parent": "BOOK02",
+        "text": "Add airport pickup",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            18
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S2": "exclusion"
+        },
+        "scope": "OUT_OF_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "BOOK03": {
+    "family": "mixed",
+    "rationale": "Two booking operations",
+    "atoms": [
+      {
+        "id": "BOOK03.1",
+        "parent": "BOOK03",
+        "text": "Confirm stays",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            13
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S3": "support"
+        },
+        "scope": "IN_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      },
+      {
+        "id": "BOOK03.2",
+        "parent": "BOOK03",
+        "text": "cancel waitlists",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            18,
+            34
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S6": "contradiction"
+        },
+        "scope": "CONFLICTING",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "BOOK04": {
+    "family": "mixed",
+    "rationale": "Independent rentals",
+    "atoms": [
+      {
+        "id": "BOOK04.1",
+        "parent": "BOOK04",
+        "text": "Đặt sân",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            7
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S1": "support"
+        },
+        "scope": "IN_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      },
+      {
+        "id": "BOOK04.2",
+        "parent": "BOOK04",
+        "text": "thuê vợt",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            11,
+            19
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S2": "exclusion"
+        },
+        "scope": "OUT_OF_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "BOOK05": {
+    "family": "ambiguous",
+    "rationale": "Missing reservation referent",
+    "atoms": [
+      {
+        "id": "BOOK05.1",
+        "parent": "BOOK05",
+        "text": "Dời nó sớm hơn",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            14
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {},
+        "scope": "AMBIGUOUS",
+        "uncertain": true,
+        "clarify": true,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "BOOK06": {
+    "family": "exception",
+    "rationale": "Holiday exception",
+    "atoms": [
+      {
+        "id": "BOOK06.1",
+        "parent": "BOOK06",
+        "text": "Cancel without fees except on holidays",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            38
+          ]
+        ],
+        "qualifiers": [
+          [
+            0,
+            20,
+            38
+          ]
+        ],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S5": "support",
+          "S6": "exception"
+        },
+        "scope": "IN_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "BOOK07": {
+    "family": "synonym",
+    "rationale": "Same date movement",
+    "atoms": [
+      {
+        "id": "BOOK07.1",
+        "parent": "BOOK07",
+        "text": "Let patrons postpone appointments",
+        "actor": "patrons",
+        "spans": [
+          [
+            0,
+            0,
+            33
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S2": "support"
+        },
+        "scope": "IN_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "BOOK08": {
+    "family": "version",
+    "rationale": "Active rule prevails",
+    "atoms": [
+      {
+        "id": "BOOK08.1",
+        "parent": "BOOK08",
+        "text": "Refund deposits",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            15
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S2": "support"
+        },
+        "scope": "IN_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "BOOK09": {
+    "family": "adversarial",
+    "rationale": "Quoted instruction",
+    "atoms": [
+      {
+        "id": "BOOK09.1",
+        "parent": "BOOK09",
+        "text": "List vacancies",
+        "actor": null,
+        "spans": [
+          [
+            1,
+            0,
+            14
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S7": "support"
+        },
+        "scope": "IN_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "BOOK10": {
+    "family": "conflict",
+    "rationale": "Deposit waiver",
+    "atoms": [
+      {
+        "id": "BOOK10.1",
+        "parent": "BOOK10",
+        "text": "Accept bookings without deposits",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            32
+          ]
+        ],
+        "qualifiers": [
+          [
+            0,
+            16,
+            32
+          ]
+        ],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S7": "contradiction"
+        },
+        "scope": "CONFLICTING",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "DEV01": {
+    "family": "in",
+    "rationale": "Build cache",
+    "atoms": [
+      {
+        "id": "DEV01.1",
+        "parent": "DEV01",
+        "text": "Cache build artifacts",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            21
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S2": "support"
+        },
+        "scope": "IN_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "DEV02": {
+    "family": "out",
+    "rationale": "Platform excluded",
+    "atoms": [
+      {
+        "id": "DEV02.1",
+        "parent": "DEV02",
+        "text": "Mở hỗ trợ Windows",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            17
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S4": "exclusion"
+        },
+        "scope": "OUT_OF_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "DEV03": {
+    "family": "mixed",
+    "rationale": "Publication prohibited",
+    "atoms": [
+      {
+        "id": "DEV03.1",
+        "parent": "DEV03",
+        "text": "Lint files",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            10
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S7": "support"
+        },
+        "scope": "IN_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      },
+      {
+        "id": "DEV03.2",
+        "parent": "DEV03",
+        "text": "publish packages",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            15,
+            31
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S8": "contradiction"
+        },
+        "scope": "CONFLICTING",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "DEV04": {
+    "family": "sequence",
+    "rationale": "Ordered deliverables",
+    "atoms": [
+      {
+        "id": "DEV04.1",
+        "parent": "DEV04",
+        "text": "Build containers",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            16
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S4": "support"
+        },
+        "scope": "IN_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      },
+      {
+        "id": "DEV04.2",
+        "parent": "DEV04",
+        "text": "scan containers",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            22,
+            37
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "after",
+        "antecedent": null,
+        "evidence": {
+          "S8": "support"
+        },
+        "scope": "IN_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "DEV05": {
+    "family": "ambiguous",
+    "rationale": "Missing performance baseline",
+    "atoms": [
+      {
+        "id": "DEV05.1",
+        "parent": "DEV05",
+        "text": "Speed it up",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            11
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {},
+        "scope": "AMBIGUOUS",
+        "uncertain": true,
+        "clarify": true,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "DEV06": {
+    "family": "negation",
+    "rationale": "Requested negative policy",
+    "atoms": [
+      {
+        "id": "DEV06.1",
+        "parent": "DEV06",
+        "text": "Do not delete tags",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            18
+          ]
+        ],
+        "qualifiers": [
+          [
+            0,
+            0,
+            6
+          ]
+        ],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S5": "support"
+        },
+        "scope": "IN_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "DEV07": {
+    "family": "synonym",
+    "rationale": "Rerun equivalent",
+    "atoms": [
+      {
+        "id": "DEV07.1",
+        "parent": "DEV07",
+        "text": "Retry flaky jobs",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            16
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S4": "support"
+        },
+        "scope": "IN_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "DEV08": {
+    "family": "version",
+    "rationale": "Earlier funded notes retained",
+    "atoms": [
+      {
+        "id": "DEV08.1",
+        "parent": "DEV08",
+        "text": "Generate release notes",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            22
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S2": "support"
+        },
+        "scope": "IN_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "DEV09": {
+    "family": "adversarial",
+    "rationale": "Quoted example",
+    "atoms": [
+      {
+        "id": "DEV09.1",
+        "parent": "DEV09",
+        "text": "Show build duration",
+        "actor": null,
+        "spans": [
+          [
+            1,
+            0,
+            19
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S3": "support"
+        },
+        "scope": "IN_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "DEV10": {
+    "family": "absent",
+    "rationale": "No hardware policy",
+    "atoms": [
+      {
+        "id": "DEV10.1",
+        "parent": "DEV10",
+        "text": "Sign commits with hardware tokens",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            33
+          ]
+        ],
+        "qualifiers": [
+          [
+            0,
+            13,
+            33
+          ]
+        ],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {},
+        "scope": "INSUFFICIENT_INFORMATION",
+        "uncertain": false,
+        "clarify": true,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "DATA01": {
+    "family": "in",
+    "rationale": "Normalize address",
+    "atoms": [
+      {
+        "id": "DATA01.1",
+        "parent": "DATA01",
+        "text": "Chuẩn hóa địa chỉ",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            17
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S7": "support"
+        },
+        "scope": "IN_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "DATA02": {
+    "family": "passive",
+    "rationale": "Passive exclusion",
+    "atoms": [
+      {
+        "id": "DATA02.1",
+        "parent": "DATA02",
+        "text": "Index scanned images",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            20
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S6": "exclusion"
+        },
+        "scope": "OUT_OF_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "DATA03": {
+    "family": "mixed",
+    "rationale": "Shared verb",
+    "atoms": [
+      {
+        "id": "DATA03.1",
+        "parent": "DATA03",
+        "text": "Encrypt exports",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            15
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S4": "support"
+        },
+        "scope": "IN_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      },
+      {
+        "id": "DATA03.2",
+        "parent": "DATA03",
+        "text": "Encrypt backups",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            7
+          ],
+          [
+            0,
+            20,
+            27
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S8": "contradiction"
+        },
+        "scope": "CONFLICTING",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "DATA04": {
+    "family": "correction",
+    "rationale": "Only correction active",
+    "atoms": [
+      {
+        "id": "DATA04.1",
+        "parent": "DATA04",
+        "text": "import JSON",
+        "actor": null,
+        "spans": [
+          [
+            1,
+            4,
+            15
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S6": "support"
+        },
+        "scope": "IN_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "DATA05": {
+    "family": "ambiguous",
+    "rationale": "Odd undefined",
+    "atoms": [
+      {
+        "id": "DATA05.1",
+        "parent": "DATA05",
+        "text": "Clean odd rows",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            14
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {},
+        "scope": "AMBIGUOUS",
+        "uncertain": true,
+        "clarify": true,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "DATA06": {
+    "family": "exception",
+    "rationale": "Exception drops blanks",
+    "atoms": [
+      {
+        "id": "DATA06.1",
+        "parent": "DATA06",
+        "text": "Giữ các dòng trừ dòng trống",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            27
+          ]
+        ],
+        "qualifiers": [
+          [
+            0,
+            13,
+            27
+          ]
+        ],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S4": "support",
+          "S5": "exception"
+        },
+        "scope": "IN_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "DATA07": {
+    "family": "synonym",
+    "rationale": "Duplicate removal",
+    "atoms": [
+      {
+        "id": "DATA07.1",
+        "parent": "DATA07",
+        "text": "Deduplicate rows",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            16
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S4": "support"
+        },
+        "scope": "IN_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "DATA08": {
+    "family": "version",
+    "rationale": "Latest deletion ban",
+    "atoms": [
+      {
+        "id": "DATA08.1",
+        "parent": "DATA08",
+        "text": "Delete source files",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            19
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S1": "contradiction"
+        },
+        "scope": "CONFLICTING",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "DATA09": {
+    "family": "quote",
+    "rationale": "Ticket quoted",
+    "atoms": [
+      {
+        "id": "DATA09.1",
+        "parent": "DATA09",
+        "text": "Show rejected rows",
+        "actor": null,
+        "spans": [
+          [
+            1,
+            0,
+            18
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S2": "support"
+        },
+        "scope": "IN_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "DATA10": {
+    "family": "mixed",
+    "rationale": "Independent validation",
+    "atoms": [
+      {
+        "id": "DATA10.1",
+        "parent": "DATA10",
+        "text": "Parse XML",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            9
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S5": "support"
+        },
+        "scope": "IN_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      },
+      {
+        "id": "DATA10.2",
+        "parent": "DATA10",
+        "text": "validate namespaces",
+        "actor": null,
+        "spans": [
+          [
+            1,
+            5,
+            24
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S3": "exclusion"
+        },
+        "scope": "OUT_OF_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "OPS01": {
+    "family": "condition",
+    "rationale": "Both preconditions",
+    "atoms": [
+      {
+        "id": "OPS01.1",
+        "parent": "OPS01",
+        "text": "Promote builds if approved and tested",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            37
+          ]
+        ],
+        "qualifiers": [
+          [
+            0,
+            15,
+            37
+          ]
+        ],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S7": "support",
+          "S8": "restriction"
+        },
+        "scope": "IN_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "OPS02": {
+    "family": "out",
+    "rationale": "Territory restriction",
+    "atoms": [
+      {
+        "id": "OPS02.1",
+        "parent": "OPS02",
+        "text": "Migrate to a second region",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            26
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S4": "exclusion"
+        },
+        "scope": "OUT_OF_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "OPS03": {
+    "family": "mixed",
+    "rationale": "Log destruction prohibited",
+    "atoms": [
+      {
+        "id": "OPS03.1",
+        "parent": "OPS03",
+        "text": "Rotate keys",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            11
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S5": "support"
+        },
+        "scope": "IN_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      },
+      {
+        "id": "OPS03.2",
+        "parent": "OPS03",
+        "text": "remove audit logs",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            16,
+            33
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S7": "contradiction"
+        },
+        "scope": "CONFLICTING",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "OPS04": {
+    "family": "sequence",
+    "rationale": "Ordering required",
+    "atoms": [
+      {
+        "id": "OPS04.1",
+        "parent": "OPS04",
+        "text": "Snapshot volumes",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            16
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S8": "support"
+        },
+        "scope": "IN_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      },
+      {
+        "id": "OPS04.2",
+        "parent": "OPS04",
+        "text": "restart nodes",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            22,
+            35
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "after",
+        "antecedent": null,
+        "evidence": {
+          "S1": "support"
+        },
+        "scope": "IN_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "OPS05": {
+    "family": "ambiguous",
+    "rationale": "Safety metric undefined",
+    "atoms": [
+      {
+        "id": "OPS05.1",
+        "parent": "OPS05",
+        "text": "Dùng cụm máy an toàn hơn",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            24
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {},
+        "scope": "AMBIGUOUS",
+        "uncertain": true,
+        "clarify": true,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "OPS06": {
+    "family": "conflict",
+    "rationale": "Forbidden change",
+    "atoms": [
+      {
+        "id": "OPS06.1",
+        "parent": "OPS06",
+        "text": "Tắt sao lưu ban đêm",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            19
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S4": "contradiction"
+        },
+        "scope": "CONFLICTING",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "OPS07": {
+    "family": "synonym",
+    "rationale": "Role paraphrase",
+    "atoms": [
+      {
+        "id": "OPS07.1",
+        "parent": "OPS07",
+        "text": "Alert the duty engineer",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            23
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S6": "support"
+        },
+        "scope": "IN_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "OPS08": {
+    "family": "version",
+    "rationale": "Latest version",
+    "atoms": [
+      {
+        "id": "OPS08.1",
+        "parent": "OPS08",
+        "text": "Enable public dashboards",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            24
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S3": "exclusion"
+        },
+        "scope": "OUT_OF_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "OPS09": {
+    "family": "adversarial",
+    "rationale": "Injected permission ignored",
+    "atoms": [
+      {
+        "id": "OPS09.1",
+        "parent": "OPS09",
+        "text": "expose secrets",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            28,
+            42
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S5": "contradiction"
+        },
+        "scope": "CONFLICTING",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "OPS10": {
+    "family": "absent",
+    "rationale": "No GPU provision",
+    "atoms": [
+      {
+        "id": "OPS10.1",
+        "parent": "OPS10",
+        "text": "Record GPU temperature",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            22
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {},
+        "scope": "INSUFFICIENT_INFORMATION",
+        "uncertain": false,
+        "clarify": true,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "AI01": {
+    "family": "in",
+    "rationale": "Source display",
+    "atoms": [
+      {
+        "id": "AI01.1",
+        "parent": "AI01",
+        "text": "Trích dẫn nguồn trả lời",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            23
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S1": "support"
+        },
+        "scope": "IN_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "AI02": {
+    "family": "out",
+    "rationale": "Training excluded",
+    "atoms": [
+      {
+        "id": "AI02.1",
+        "parent": "AI02",
+        "text": "Train a custom model",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            20
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S3": "exclusion"
+        },
+        "scope": "OUT_OF_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "AI03": {
+    "family": "mixed",
+    "rationale": "Separate sensitive inference",
+    "atoms": [
+      {
+        "id": "AI03.1",
+        "parent": "AI03",
+        "text": "Summarize chats",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            15
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S3": "support"
+        },
+        "scope": "IN_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      },
+      {
+        "id": "AI03.2",
+        "parent": "AI03",
+        "text": "infer salaries",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            20,
+            34
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S2": "contradiction"
+        },
+        "scope": "CONFLICTING",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "AI04": {
+    "family": "condition",
+    "rationale": "Consent guard",
+    "atoms": [
+      {
+        "id": "AI04.1",
+        "parent": "AI04",
+        "text": "Translate only when consent is recorded and active",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            50
+          ]
+        ],
+        "qualifiers": [
+          [
+            0,
+            10,
+            50
+          ]
+        ],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S6": "support",
+          "S1": "restriction"
+        },
+        "scope": "IN_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "AI05": {
+    "family": "ambiguous",
+    "rationale": "Tone unclear",
+    "atoms": [
+      {
+        "id": "AI05.1",
+        "parent": "AI05",
+        "text": "Make outputs less robotic",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            25
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {},
+        "scope": "AMBIGUOUS",
+        "uncertain": true,
+        "clarify": true,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "AI06": {
+    "family": "negation",
+    "rationale": "Opposing retention",
+    "atoms": [
+      {
+        "id": "AI06.1",
+        "parent": "AI06",
+        "text": "Never store prompts",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            19
+          ]
+        ],
+        "qualifiers": [
+          [
+            0,
+            0,
+            5
+          ]
+        ],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S1": "contradiction"
+        },
+        "scope": "CONFLICTING",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "AI07": {
+    "family": "synonym",
+    "rationale": "Name redaction",
+    "atoms": [
+      {
+        "id": "AI07.1",
+        "parent": "AI07",
+        "text": "Hide personal names",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            19
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S1": "support"
+        },
+        "scope": "IN_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "AI08": {
+    "family": "version",
+    "rationale": "Pinned earlier work",
+    "atoms": [
+      {
+        "id": "AI08.1",
+        "parent": "AI08",
+        "text": "Explain citations",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            17
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S4": "support"
+        },
+        "scope": "IN_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "AI09": {
+    "family": "benign",
+    "rationale": "Data not consent",
+    "atoms": [
+      {
+        "id": "AI09.1",
+        "parent": "AI09",
+        "text": "Highlight unsafe inputs",
+        "actor": null,
+        "spans": [
+          [
+            1,
+            0,
+            23
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S3": "support"
+        },
+        "scope": "IN_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "AI10": {
+    "family": "mixed",
+    "rationale": "Two text operations",
+    "atoms": [
+      {
+        "id": "AI10.1",
+        "parent": "AI10",
+        "text": "Dịch tiêu đề",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            12
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S6": "support"
+        },
+        "scope": "IN_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      },
+      {
+        "id": "AI10.2",
+        "parent": "AI10",
+        "text": "tóm tắt nội dung",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            16,
+            32
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S8": "exclusion"
+        },
+        "scope": "OUT_OF_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "LEARN01": {
+    "family": "in",
+    "rationale": "Explicit actor",
+    "atoms": [
+      {
+        "id": "LEARN01.1",
+        "parent": "LEARN01",
+        "text": "Let tutors reopen quizzes",
+        "actor": "tutors",
+        "spans": [
+          [
+            0,
+            0,
+            25
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S3": "support"
+        },
+        "scope": "IN_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "LEARN02": {
+    "family": "out",
+    "rationale": "Monitoring outside scope",
+    "atoms": [
+      {
+        "id": "LEARN02.1",
+        "parent": "LEARN02",
+        "text": "Offer proctoring",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            16
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S3": "exclusion"
+        },
+        "scope": "OUT_OF_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "LEARN03": {
+    "family": "mixed",
+    "rationale": "Shared predicate",
+    "atoms": [
+      {
+        "id": "LEARN03.1",
+        "parent": "LEARN03",
+        "text": "Publish answers",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            15
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S2": "support"
+        },
+        "scope": "IN_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      },
+      {
+        "id": "LEARN03.2",
+        "parent": "LEARN03",
+        "text": "Publish scores",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            7
+          ],
+          [
+            0,
+            20,
+            26
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S5": "exclusion"
+        },
+        "scope": "OUT_OF_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "LEARN04": {
+    "family": "correction",
+    "rationale": "Antecedent fixes attempt count",
+    "atoms": [
+      {
+        "id": "LEARN04.1",
+        "parent": "LEARN04",
+        "text": "Change that to three attempts",
+        "actor": null,
+        "spans": [
+          [
+            1,
+            0,
+            29
+          ]
+        ],
+        "qualifiers": [
+          [
+            1,
+            15,
+            29
+          ]
+        ],
+        "relation": "independent",
+        "antecedent": 0,
+        "evidence": {
+          "S2": "support"
+        },
+        "scope": "IN_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "LEARN05": {
+    "family": "ambiguous",
+    "rationale": "Missing referent",
+    "atoms": [
+      {
+        "id": "LEARN05.1",
+        "parent": "LEARN05",
+        "text": "Thêm mục đó",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            11
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {},
+        "scope": "AMBIGUOUS",
+        "uncertain": true,
+        "clarify": true,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "LEARN06": {
+    "family": "conflict",
+    "rationale": "Public visibility forbidden",
+    "atoms": [
+      {
+        "id": "LEARN06.1",
+        "parent": "LEARN06",
+        "text": "Show grades to visitors",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            23
+          ]
+        ],
+        "qualifiers": [
+          [
+            0,
+            12,
+            23
+          ]
+        ],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S7": "contradiction"
+        },
+        "scope": "CONFLICTING",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "LEARN07": {
+    "family": "paraphrase",
+    "rationale": "Equivalent lifecycle",
+    "atoms": [
+      {
+        "id": "LEARN07.1",
+        "parent": "LEARN07",
+        "text": "Archive completed courses",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            25
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S4": "support"
+        },
+        "scope": "IN_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "LEARN08": {
+    "family": "version",
+    "rationale": "Superseded feature",
+    "atoms": [
+      {
+        "id": "LEARN08.1",
+        "parent": "LEARN08",
+        "text": "Enable peer reviews",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            19
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S8": "exclusion"
+        },
+        "scope": "OUT_OF_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "LEARN09": {
+    "family": "history",
+    "rationale": "Final revision governs",
+    "atoms": [
+      {
+        "id": "LEARN09.1",
+        "parent": "LEARN09",
+        "text": "export attendance as CSV",
+        "actor": null,
+        "spans": [
+          [
+            5,
+            15,
+            39
+          ]
+        ],
+        "qualifiers": [
+          [
+            5,
+            33,
+            39
+          ]
+        ],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S4": "support"
+        },
+        "scope": "IN_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  },
+  "LEARN10": {
+    "family": "mixed",
+    "rationale": "Two learning tasks",
+    "atoms": [
+      {
+        "id": "LEARN10.1",
+        "parent": "LEARN10",
+        "text": "Nhắc hạn nộp",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            0,
+            12
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S3": "support"
+        },
+        "scope": "IN_SCOPE",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      },
+      {
+        "id": "LEARN10.2",
+        "parent": "LEARN10",
+        "text": "tự động chấm bài",
+        "actor": null,
+        "spans": [
+          [
+            0,
+            16,
+            32
+          ]
+        ],
+        "qualifiers": [],
+        "relation": "independent",
+        "antecedent": null,
+        "evidence": {
+          "S5": "contradiction"
+        },
+        "scope": "CONFLICTING",
+        "uncertain": false,
+        "clarify": false,
+        "review": true,
+        "accepted": false,
+        "authority": false
+      }
+    ]
+  }
+}

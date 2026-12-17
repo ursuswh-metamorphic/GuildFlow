@@ -1,0 +1,134 @@
+{
+  "bodies": {
+    "_deduplicate": "66fd3ffb001042285a245a77b46ef12b3620eed52d80360bd778a97214ccbe55",
+    "_generate_candidate_pairs": "b2ef73853375aa2b34e4f8f71b937af134efffc72e58769f6f7b7e6926e60a86",
+    "_retrieve_evidence_spans": "015d08947beb4cfd473b3186cadaef68709e64f1db3b6363be77632ee57750de",
+    "compute_predictions_logits": "e0faa21bde0dad43be7a8f61470a557cdf666fbb5138259fb7bf9910938fae1e"
+  },
+  "retained": [
+    0,
+    2,
+    3
+  ],
+  "links": [
+    [
+      "linked"
+    ],
+    [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  ],
+  "pairs": {
+    "20": {
+      "total": 190,
+      "selected": 190,
+      "lastPair": true
+    },
+    "21": {
+      "total": 210,
+      "selected": 50,
+      "lastPair": false
+    }
+  },
+  "windows": {
+    "False": {
+      "span": [
+        0.9,
+        0.5,
+        0.1
+      ],
+      "relation": [
+        0.425,
+        0.075,
+        0.5
+      ]
+    },
+    "True": {
+      "span": [
+        0.9,
+        0.5,
+        0.1
+      ],
+      "relation": [
+        0.725,
+        0.095,
+        0.18
+      ]
+    }
+  },
+  "pool": {
+    "k1/0.8": {
+      "rejection": 1.0,
+      "retention": 0.1628040333591728,
+      "counts": {
+        "attempted": 650,
+        "lost": 431,
+        "rejected": 106,
+        "retained": 113
+      }
+    },
+    "k1/1.0": {
+      "rejection": 1.0,
+      "retention": 0.01875780158004853,
+      "counts": {
+        "attempted": 650,
+        "lost": 530,
+        "rejected": 106,
+        "retained": 14
+      }
+    },
+    "k3/0.8": {
+      "rejection": 1.0,
+      "retention": 0.5050008053343471,
+      "counts": {
+        "attempted": 650,
+        "lost": 240,
+        "retained": 304,
+        "rejected": 106
+      }
+    },
+    "k3/1.0": {
+      "rejection": 1.0,
+      "retention": 0.03585649956491607,
+      "counts": {
+        "attempted": 650,
+        "lost": 516,
+        "rejected": 106,
+        "retained": 28
+      }
+    },
+    "k8/0.8": {
+      "rejection": 0.9782634032634032,
+      "retention": 0.6984581116352625,
+      "counts": {
+        "attempted": 650,
+        "lost": 152,
+        "retained": 392,
+        "rejected": 103,
+        "unsupported": 3
+      }
+    },
+    "k8/1.0": {
+      "rejection": 1.0,
+      "retention": 0.06671719921342802,
+      "counts": {
+        "attempted": 650,
+        "lost": 493,
+        "rejected": 106,
+        "retained": 51
+      }
+    }
+  },
+  "matchedPreviousInventory": true
+}

@@ -1,0 +1,34 @@
+{
+  "reviewer": null,
+  "caseId": null,
+  "sourceRevision": null,
+  "action": "",
+  "target": "",
+  "actor": null,
+  "spans": [
+    [
+      0,
+      0,
+      0
+    ]
+  ],
+  "conditions": [],
+  "exceptions": [],
+  "constraints": [],
+  "negations": [],
+  "qualifiers": [],
+  "parent": null,
+  "relations": [],
+  "uncertainty": null,
+  "requested": null,
+  "grounded": null,
+  "support": [],
+  "exclusions": [],
+  "contradictions": [],
+  "limits": [],
+  "scope": null,
+  "clarify": null,
+  "rationale": null,
+  "accepted": false,
+  "authority": false
+}
