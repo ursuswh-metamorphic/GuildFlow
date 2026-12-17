@@ -34,6 +34,10 @@ python -I scripts/research_sources.py $root --memory
 ./.venv/Scripts/python.exe -m scripts.research_v4
 ./.venv/Scripts/python.exe -m scripts.research_controls
 ./.venv/Scripts/python.exe -m scripts.research_temporal
+./.venv/Scripts/python.exe -m scripts.research_diff
+./.venv/Scripts/python.exe -m scripts.research_boundary
+./.venv/Scripts/python.exe -m pytest -q tests/test_research_boundary.py
+./.venv/Scripts/python.exe -m pytest -q tests/test_research_diff.py
 ./.venv/Scripts/python.exe -m pytest -q tests/test_research_v4.py tests/test_research_free.py tests/test_research_temporal.py
 ```
 
@@ -42,7 +46,7 @@ Executed on Windows with bundled CPython 3.12.14 in isolated mode for source che
 ## Status by mechanism
 
 * ReqLens ORIGINAL_METHOD_EXECUTED for the evaluation chunker. PARTIAL_EXPERIMENT_REPRODUCED for the inventory. R5 is a new baseline.
-* ProMediate ORIGINAL_METHOD_EXECUTED for two metrics. Timing threshold and choice adapted separately. BLOCKED_WITH_EVIDENCE for live simulator and judges.
+* ProMediate ORIGINAL_METHOD_EXECUTED for two metrics and four saliency/retrieval functions with synthetic objects. Timing threshold and choice adapted separately. BLOCKED_WITH_EVIDENCE for live simulator and judges.
 * PAIChecker ORIGINAL_METHOD_EXECUTED for recovery parsing only. PARTIAL_EXPERIMENT_REPRODUCED for Verified and Multilingual label frequencies. SWE-Gym count mismatch unresolved.
 * ContractNLI REPORTED_RESULT_REPRODUCED for Table 4 oracle majority accuracy only. No transformer training or public checkpoint result.
 * CaMeL ORIGINAL_METHOD_EXECUTED for two capability helpers with synthetic objects. No interpreter or formal security result.
@@ -50,3 +54,5 @@ Executed on Windows with bundled CPython 3.12.14 in isolated mode for source che
 * TOEG OFFLINE_SMOKE_VERIFIED through the actual BFS and synthetic controls. No independent paper exists.
 
 No ORIGINAL_EXPERIMENT_REPRODUCED for a full model pipeline. Unavailable authorization for upstream API runs, nonidentical model stacks, unsafe host execution and dataset drift are separate constraints. The original-source audit consumed no model tokens. L1 is a separately authorized synthetic GuildFlow experiment. No public chain action.
+
+Repeat checks matched the six original PDF hashes, upstream-v4, pipeline-v2 (ignoring elapsedMs), pool-v1, controls-v1, temporal-v1, diff-v1 and boundary-v1. Compare decoded JSON, since Python tuple fixtures serialize as arrays. L1 was re-scored locally without another request. See the [usage and offsets audit](LIVE_MIXED_SCOPE.md).

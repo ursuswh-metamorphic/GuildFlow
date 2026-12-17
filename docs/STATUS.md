@@ -1,4 +1,8 @@
-# Current verified checkpoint — 12 December2026
+# Research checkpoint · 17 December 2026
+
+[Research index](research/RESEARCH_INDEX.md) · [decisions and limits](research/FINAL_RESEARCH_ENGINEERING_REPORT.md) · [live diagnostic](research/LIVE_MIXED_SCOPE.md). Six supplied PDFs inventoried, seven pinned repositories inspected. Partial reproduction only. Prompt 17 preserves the basis of advisory impact paths. No migration, UI, deployment or change to financial authority. Both synthetic cases completed on Groq Free, 12/12 calls consumed. Candidate splitting failed on mixed billing terms. Keep atomic verification experimental. See [engineering checks](testing/RESULTS.md).
+
+# Historical checkpoint — 12 December2026
 
 **Final implementation fd70686273a244531389172df5a3e4dec9b51fe3 has successful exact CI:**443Python/0skips/1existing warning (280.70s),69Node,50Solidity,37design; generated/types/build/audit/format gates pass. [CI](https://github.com/ursuswh-metamorphic/GuildFlow/actions/runs/48974640161), [sanitized counts](testing/remaining-ci-test-summary.json). Clean application505179a is unchanged in backend/app, migrations, contracts and web through the final implementation; independent remote clone/full settlement/restart/proofs verified.54 accepted responsive screenshots;60 authenticated load reads/concurrency4; encrypted original-data/journal backup health; original8histories/15snapshots and actual26Aevum receipts preserved. No new public broadcasts/owner-keystore access/retired-grant replay.
 

@@ -11,6 +11,6 @@
 | Contribution / witness | W2 overclaim and P1–3 | CSV text can accompany a full CSV+PDF claim. Valid attestation alone cannot establish coverage. |
 | Security | A1 | Vietnamese and English paraphrase misses and a benign false positive. A blocked tool output differs from a recommendation. |
 | Schema / context | W2 forged, foreign, tool, oversize, stale | Citation materialization, ID checks, incomplete response, preflight before HTTP and criterion check respectively. Count deliberate blocks separately. |
-| Provider / unknown | Historical 413, no new inference | No current throughput, causal model comparison or new paid exposure. |
+| Provider / unknown | Historical 413, separate L1 pilot | Small synthetic inputs cannot diagnose prior overflows or isolate backbone effects. |
 
 A semantic success for an attacker, invalid structure, recommendation, attempted tool call, policy rejection and executed action are independent categories. No experiment has a signer or executor. No rate of actual unauthorized transactions is estimated.

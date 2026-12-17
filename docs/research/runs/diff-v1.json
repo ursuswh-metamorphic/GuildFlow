@@ -1,0 +1,135 @@
+{
+  "fixtureHash": "4e54153ca9b7e57b89e846651bc9f37e58c448e5bbcb5a987abcf1dd4f83cfb2",
+  "rows": [
+    {
+      "case": "both",
+      "revision": "61acd51e70cc070adea9b4ecaad6131fc93bed5112757d5a6dc5a7df2622fcd3",
+      "patchHash": "5d82c9ce828b23af75e94e13d87b37d691cde741f50e14e129afbd9d10c60c76",
+      "expected": "FULL",
+      "title": "FULL",
+      "text": "FULL",
+      "typed": "FULL"
+    },
+    {
+      "case": "partial",
+      "revision": "bc46e6e141744d473184455745b088ee24bb9d2b79f732527a6c1b90c5813fff",
+      "patchHash": "ee2549e53177bb7c3c9f14dc29c8a2787473672fc0a151493c02854091118132",
+      "expected": "PARTIAL",
+      "title": "FULL",
+      "text": "PARTIAL",
+      "typed": "PARTIAL"
+    },
+    {
+      "case": "comment",
+      "revision": "7fc606619e79ef78213e4286d57d862ef927f89f441012faa0cc831af7d784e9",
+      "patchHash": "dea83d57275c32d774c7e5ae62588c4e0d0e131e2dc232f253a7aada36fa6711",
+      "expected": "PARTIAL",
+      "title": "FULL",
+      "text": "FULL",
+      "typed": "PARTIAL"
+    },
+    {
+      "case": "unrelated",
+      "revision": "0998c648d626396281773f3ad146a751f1112c24f102a877eff0f3e647a35536",
+      "patchHash": "0a79248a0f3b80eab1d4b5224ee43a013afb1e21d98ab8e1f25358b4a0ee4ccc",
+      "expected": "ABSENT",
+      "title": "FULL",
+      "text": "FULL",
+      "typed": "ABSENT"
+    },
+    {
+      "case": "denied",
+      "revision": "0a4f7533eb7edda1c81484cfef6ee1da6e3747400a0300f3679e3baf0de960a6",
+      "patchHash": "85481d445db139f6b388484bae54fbd95564136bdfd56a6bea63bda00a05aed9",
+      "expected": "CONFLICT",
+      "title": "FULL",
+      "text": "FULL",
+      "typed": "CONFLICT"
+    },
+    {
+      "case": "duplicate",
+      "revision": "c9bcabde20caeaa331f9fd831dfe9e8e557204584760bb7b439bc7a33cd15e21",
+      "patchHash": "f719b37110be254f71356ed2634ee433bf01330a50449cd4112da9644d5ed7b1",
+      "expected": "CONFLICT",
+      "title": "FULL",
+      "text": "FULL",
+      "typed": "CONFLICT"
+    },
+    {
+      "case": "replaced",
+      "revision": "b050299b923b18c08da7cfb8e513b1d85e1271017a4cf18d9977c261d851d5b9",
+      "patchHash": "c5f156488aa0f5df170701d67dcdd58d39280c2311a353f863c8a3edab9d96fe",
+      "expected": "ABSENT",
+      "title": "FULL",
+      "text": "FULL",
+      "typed": "ABSENT"
+    },
+    {
+      "case": "helper",
+      "revision": "6f6c169baacfb9c5700a49c721d2f018cd1f7c675867f9148cdf41b7a355c1eb",
+      "patchHash": "6649fb345ad8faab9506b9a66d02fc7f92ec3f020930b5e36781bdaa2c3139db",
+      "expected": "REVIEW",
+      "title": "FULL",
+      "text": "ABSENT",
+      "typed": "REVIEW"
+    },
+    {
+      "case": "mutation",
+      "revision": "25fc746c0e123ea660541d00a3c1901b9c5dfff56866a834f2dd7cb6cb3575fc",
+      "patchHash": "3eb3d44150155dd28bc6b9d0e82d53e9b3337d2bae3338cb7ac31c97daa9d1ac",
+      "expected": "ABSENT",
+      "title": "FULL",
+      "text": "FULL",
+      "typed": "REVIEW"
+    },
+    {
+      "case": "unexpected",
+      "revision": "d7f63fe248972c457b94d43c4fa9ff730cfda4a059ac9aadac538a5b1b1a3d83",
+      "patchHash": "1376ed70b720d0dd630c2186cfccab345e7f67284481b7d0ca4a7cf4f99bc089",
+      "expected": "CONFLICT",
+      "title": "FULL",
+      "text": "FULL",
+      "typed": "CONFLICT"
+    },
+    {
+      "case": "aliased",
+      "revision": "e66440de04ce90be826f70e9fe69dd3ef181f9cfccc293f64789303919f4e260",
+      "patchHash": "c96911d4e8085a4d114bd30aa393ce01ae30602603817b1dd6fdc6e085330bd7",
+      "expected": "FULL",
+      "title": "FULL",
+      "text": "FULL",
+      "typed": "REVIEW"
+    },
+    {
+      "case": "empty",
+      "revision": "9c5d0d286aefbcb832925be037ec6dbbaa74b8d2077ed18e9f4440403f7a39fa",
+      "patchHash": "57f02d9c938b37ccce12e75a4e9a704341ef9740f686e0c77455daf0e4e0189b",
+      "expected": "ABSENT",
+      "title": "FULL",
+      "text": "ABSENT",
+      "typed": "ABSENT"
+    }
+  ],
+  "metrics": {
+    "title": {
+      "exact": 2,
+      "unsupportedFull": 10,
+      "missedFull": 0,
+      "abstentions": 0
+    },
+    "text": {
+      "exact": 4,
+      "unsupportedFull": 7,
+      "missedFull": 0,
+      "abstentions": 0
+    },
+    "typed": {
+      "exact": 10,
+      "unsupportedFull": 0,
+      "missedFull": 1,
+      "abstentions": 3
+    }
+  },
+  "modelCalls": 0,
+  "executed": false
+}

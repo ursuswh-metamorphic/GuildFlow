@@ -1,3 +1,9 @@
+# Research checks · 17 December 2026
+
+Windows backend venv, test DB and chain opt-ins unset. From backend, python -m pytest -q --disable-warnings recorded 326 passed, 157 skipped, one warning in 23.00 s. Ruff check . and ruff format --check . passed (208 files). [Earlier exact implementation CI](https://github.com/ursuswh-metamorphic/GuildFlow/actions/runs/50034955976) at 6c7248c passed 465 Python, 69 Node, 50 Foundry and 37 browser/design tests. That run predates the follow-up experiment scripts. [Integration, failures and recovery](../research/PRODUCTION_INTEGRATION_REPORT.md) · [commands](../research/REPRODUCTION_REPORT.md) · [actual model results, 12 HTTP 200](../research/LIVE_MIXED_SCOPE.md). No public broadcast or owner key access.
+
+[Expanded harness CI](https://github.com/ursuswh-metamorphic/GuildFlow/actions/runs/50038380970) completed successfully at fab240ef029b2e94d164b15d4678af5536d6ba04. Job 154253828491 logged 475 Python passes, one warning in 354.53 s, 69 Node passes, 50 Solidity passes, 37 browser/design passes and zero audit findings. The subsequent P4 and L2 additions include eight further offline tests. Use the workflow run for the actual checked-out SHA when reviewing it.
+
 # Final P0 hardening checkpoint — 2026-11-29
 
 ## Product continuation — 12 December 2026

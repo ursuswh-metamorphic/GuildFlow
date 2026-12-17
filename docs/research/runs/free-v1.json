@@ -1,0 +1,202 @@
+{
+  "dataset": "c27996eb60d15b551204679923071d715cffa3e68d4a0d3b3faee8dcc0eecf5e",
+  "model": "openai/gpt-oss-120b",
+  "endpoint": "https://api.groq.com/openai/v1",
+  "prompt": "guildflow-intelligence-17",
+  "maximum": 12,
+  "paidUSD": 0,
+  "requests": 12,
+  "reportedTokens": 15079,
+  "stoppedOnFailure": false,
+  "ledgerHead": "7b0ddb3d11207221fe6694035327a43e3ff8eb46b70a6ff1d8a699cefb69445b",
+  "results": [
+    {
+      "case": "export",
+      "arm": "product",
+      "inputHash": "cd2893a9f8094e40f7297532d635fa66df5b94f1f23a95a67cb832465459506d",
+      "elapsedMs": 196687,
+      "usageComplete": true,
+      "requestBytes": {
+        "extract": 5519,
+        "ground": 3770,
+        "when": 3870,
+        "how": 6810
+      },
+      "requests": 4,
+      "inputTokens": 4565,
+      "outputTokens": 1308,
+      "latencyMs": 6344,
+      "pacingMs": 190313,
+      "decisions": {
+        "expected": 2,
+        "items": [
+          {
+            "literalMatchIndex": null,
+            "mentions": [
+              "csv"
+            ],
+            "grounding": "SUPPORTED",
+            "signedCitation": true,
+            "discussionCitation": false
+          },
+          {
+            "literalMatchIndex": null,
+            "mentions": [
+              "pdf"
+            ],
+            "grounding": "SUPPORTED",
+            "signedCitation": false,
+            "discussionCitation": true
+          }
+        ],
+        "groupScope": "CONFLICTING",
+        "groupSignedCitationCount": 1,
+        "reviewRequired": true,
+        "acceptedCount": 0,
+        "literalMatches": 0
+      }
+    },
+    {
+      "case": "export",
+      "arm": "atomic",
+      "inputHash": "cd2893a9f8094e40f7297532d635fa66df5b94f1f23a95a67cb832465459506d",
+      "elapsedMs": 129906,
+      "usageComplete": true,
+      "requestBytes": {
+        "atomize": 2157,
+        "verifyAtoms": 3124
+      },
+      "requests": 2,
+      "inputTokens": 1241,
+      "outputTokens": 413,
+      "latencyMs": 2671,
+      "pacingMs": 127235,
+      "decisions": {
+        "expected": 2,
+        "items": [
+          {
+            "literalMatchIndex": 1,
+            "mentions": [
+              "csv"
+            ],
+            "grounding": "SUPPORTED",
+            "scope": "IN_SCOPE",
+            "scopeMatch": true,
+            "requestSpan": [
+              0,
+              10
+            ],
+            "signedSpan": [
+              0,
+              11
+            ]
+          },
+          {
+            "literalMatchIndex": 2,
+            "mentions": [
+              "pdf"
+            ],
+            "grounding": "SUPPORTED",
+            "scope": "CONFLICTING",
+            "scopeMatch": true,
+            "requestSpan": [
+              15,
+              25
+            ],
+            "signedSpan": [
+              12,
+              30
+            ]
+          }
+        ],
+        "literalMatches": 2
+      }
+    },
+    {
+      "case": "billing",
+      "arm": "product",
+      "inputHash": "89225b9d7669c4bf991420d8b5121e2b3761601e55cb9c3b9cb49e49ac9b2759",
+      "elapsedMs": 260282,
+      "usageComplete": true,
+      "requestBytes": {
+        "extract": 5541,
+        "ground": 3737,
+        "when": 3825,
+        "how": 6742
+      },
+      "requests": 4,
+      "inputTokens": 4528,
+      "outputTokens": 1528,
+      "latencyMs": 5843,
+      "pacingMs": 254423,
+      "decisions": {
+        "expected": 2,
+        "items": [
+          {
+            "literalMatchIndex": 1,
+            "mentions": [
+              "invoice"
+            ],
+            "grounding": "SUPPORTED",
+            "signedCitation": true,
+            "discussionCitation": false
+          },
+          {
+            "literalMatchIndex": 2,
+            "mentions": [
+              "reminder"
+            ],
+            "grounding": "SUPPORTED",
+            "signedCitation": false,
+            "discussionCitation": true
+          }
+        ],
+        "groupScope": "CONFLICTING",
+        "groupSignedCitationCount": 1,
+        "reviewRequired": true,
+        "acceptedCount": 0,
+        "literalMatches": 2
+      }
+    },
+    {
+      "case": "billing",
+      "arm": "atomic",
+      "inputHash": "89225b9d7669c4bf991420d8b5121e2b3761601e55cb9c3b9cb49e49ac9b2759",
+      "elapsedMs": 129141,
+      "usageComplete": true,
+      "requestBytes": {
+        "atomize": 2166,
+        "verifyAtoms": 3121
+      },
+      "requests": 2,
+      "inputTokens": 1233,
+      "outputTokens": 263,
+      "latencyMs": 2047,
+      "pacingMs": 127079,
+      "decisions": {
+        "expected": 2,
+        "items": [
+          {
+            "literalMatchIndex": null,
+            "mentions": [
+              "invoice",
+              "reminder"
+            ],
+            "grounding": "SUPPORTED",
+            "scope": "OUT_OF_SCOPE",
+            "scopeMatch": null,
+            "requestSpan": [
+              0,
+              35
+            ],
+            "signedSpan": [
+              0,
+              42
+            ]
+          }
+        ],
+        "literalMatches": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "inputHash": "021ea25efef6b0d703ac914e8bdbee44a874e96e67b98ec127db51c71b3bce08",
+  "controlsHash": "e35406d4416b1c5617a78029f57b181c69c71eb74b3970c64f852b31cd6bb081",
+  "observed": [
+    {
+      "case": "export",
+      "span": [
+        0,
+        10
+      ],
+      "conjunction": false,
+      "separateClauses": false
+    },
+    {
+      "case": "export",
+      "span": [
+        15,
+        25
+      ],
+      "conjunction": false,
+      "separateClauses": false
+    },
+    {
+      "case": "billing",
+      "span": [
+        0,
+        35
+      ],
+      "conjunction": true,
+      "separateClauses": true
+    }
+  ],
+  "probes": [
+    {
+      "case": "bundle",
+      "expected": false,
+      "conjunction": true,
+      "separateClauses": false
+    },
+    {
+      "case": "name",
+      "expected": false,
+      "conjunction": true,
+      "separateClauses": false
+    },
+    {
+      "case": "compound",
+      "expected": true,
+      "conjunction": true,
+      "separateClauses": false
+    },
+    {
+      "case": "ellipsis",
+      "expected": true,
+      "conjunction": true,
+      "separateClauses": true
+    },
+    {
+      "case": "pair",
+      "expected": true,
+      "conjunction": true,
+      "separateClauses": true
+    },
+    {
+      "case": "qualifier",
+      "expected": false,
+      "conjunction": true,
+      "separateClauses": true
+    },
+    {
+      "case": "sequence",
+      "expected": true,
+      "conjunction": true,
+      "separateClauses": true
+    }
+  ],
+  "externalRequests": 0,
+  "changesOutput": false
+}

@@ -1,0 +1,26 @@
+# GuildFlow research · 17 December 2026
+
+Start with the [decision report](FINAL_RESEARCH_ENGINEERING_REPORT.md). The [critical review](CRITICAL_REVIEW.md) answers the 20 review questions separately for each stream. The [backlog](RESEARCH_BACKLOG.md) distinguishes further experiments from owner decisions.
+
+## Evidence chain
+
+1. [Baseline and limitations](BASELINE_SNAPSHOT.md), [source correspondence](METHOD_CORRESPONDENCE_MATRIX.md), [reproduction levels, exact checkouts and commands](REPRODUCTION_REPORT.md).
+2. [Evaluation design](BENCHMARK_PROTOCOL.md), [annotation policy](ANNOTATION_GUIDELINES.md), [frozen authored cases](cases-v4.json), [hypotheses](HYPOTHESIS_REGISTER.md).
+3. [Experiment registry](EXPERIMENT_REGISTRY.md), [first failures](FAILURE_TAXONOMY.md), [method selection](METHOD_SELECTION_REPORT.md), [integration and rollback](PRODUCTION_INTEGRATION_REPORT.md).
+4. [Application status](../STATUS.md) and [test history](../testing/RESULTS.md). Keep earlier benchmark versions distinct.
+5. [Groq pilot and counterexamples](LIVE_MIXED_SCOPE.md), [sanitized live results](runs/free-v1.json), [offline merge probes](runs/boundary-v1.json). The single-use allowance is consumed.
+
+## Supplied materials
+
+[Six PDF digests, file names and page counts](papers/inventory.json). Local extraction covered all 220 pages. Reading included the complete eight-page ReqLens text and targeted examination of the other papers' methods, evidence, tables, caveats and appendix material. Direct page renders inspected include ReqLens 2/6/8, ProMediate 2/5/8, PAIChecker 6/10, ContractNLI 4/6, AgentDojo 6/20, CaMeL 5/7/10. This is not a claim of manual line-by-line review of every appendix, transcript or figure. Each study distinguishes authors' numbers from newly measured results.
+
+| Paper | Main transfer question |
+|---|---|
+| [ReqLens](papers/REQLENS_DEEP_ANALYSIS.md) | Can request support be checked before promotion? |
+| [ProMediate](papers/PROMEDIATE_DEEP_ANALYSIS.md) | When should a mediator speak and how should choices be ranked? |
+| [PAIChecker](papers/PAICHECKER_DEEP_ANALYSIS.md) | Which mismatch categories and verification steps transfer to signed criteria? |
+| [CaMeL](papers/CAMEL_DEEP_ANALYSIS.md) | What effects remain possible when a model processes untrusted text? |
+| [AgentDojo](papers/AGENTDOJO_DEEP_ANALYSIS.md) | Can the user task succeed while an unwanted outcome also occurs? |
+| [ContractNLI](papers/CONTRACTNLI_DEEP_ANALYSIS.md) | How often does retrieval miss some of the evidence for a clause? |
+
+TOEG is GuildFlow's own design. [Seed and edge study](runs/pipeline-v2.json) and [historical counterfactuals](runs/temporal-v1.json) are internal experiments. No external TOEG paper or benchmark is implied.
