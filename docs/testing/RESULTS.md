@@ -1,5 +1,13 @@
 # Research checks · 17 December 2026
 
+## Requirement Intelligence RI-1
+
+[GitHub Actions on 9b629e8](https://github.com/ursuswh-metamorphic/GuildFlow/actions/runs/50097800667), job 154461269916, passed 530 Python with one warning in 291.40 s, 69 Node, 50 Foundry and 37 browser/design checks in 30.8 s for the browser step. Both npm audit summaries reported zero vulnerabilities. The preceding corpus-only run was cancelled and is excluded. CI includes simulated test components and local integration services. It supplied no additional Groq inference or public-chain transaction.
+
+The [new registry](../research/requirement-intelligence/EXPERIMENT_REGISTRY.md) lists the upstream execution, frozen inputs, comparison commands, failed setup attempts and live accounting. The research-only code at 9b629e8 completed 35 focused checks with one warning. From backend, `python -m pytest -q tests/test_ri_live.py tests/test_requirement_intelligence.py tests/test_scope_review.py tests/test_scope_replay.py --tb=short --disable-warnings`. Mock transports test only the budget, rejection and replay boundaries. The [live report](../research/requirement-intelligence/runs/live-score.json) verifies the separate 10-call journal.
+
+At the synchronized original checkout, `ruff check . --output-format concise` and `ruff format --check .` passed on 234 files. With the integration database, chain E2E and executor RPC test variables unset, `python -m pytest -q --disable-warnings --tb=short` returned 373 passed, 157 skipped, one warning in 15.67 s. The focused warning concerns Starlette test-client deprecation. No skipped test counts as a pass. No public transaction or product integration was initiated.
+
 ## Scope review follow-up
 
 [Baseline d201825](https://github.com/ursuswh-metamorphic/GuildFlow/actions/runs/50057177221) passed 485 Python, 69 Node, 50 Foundry and 37 browser/design checks before this change. The [new results](../research/SCOPE_REVIEW_RESULTS.md) include the failed L3 extraction. Three read-only journal exports matched the checked-in JSON exactly. Six actual Groq Free requests consumed 5,979 reported tokens. All pytest provider traffic below is simulated.
