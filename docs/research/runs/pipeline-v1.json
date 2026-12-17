@@ -1,0 +1,2746 @@
+{
+  "freeze": "c27996eb60d15b551204679923071d715cffa3e68d4a0d3b3faee8dcc0eecf5e",
+  "prompt": "guildflow-intelligence-16",
+  "externalRequests": 0,
+  "modelTokens": 0,
+  "scope": {
+    "dev/False": {
+      "cases": 6,
+      "tp": 3,
+      "fp": 3,
+      "fn": 6,
+      "precision": 0.5,
+      "recall": 0.3333333333333333,
+      "f1": 0.4,
+      "scopeMacroF1": 0.4,
+      "perClass": {
+        "AMBIGUOUS": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "CONFLICTING": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666
+        },
+        "INSUFFICIENT_INFORMATION": {
+          "precision": 0.25,
+          "recall": 0.5,
+          "f1": 0.3333333333333333
+        },
+        "IN_SCOPE": {
+          "precision": 0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "OUT_OF_SCOPE": {
+          "precision": 0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "confusion": {
+        "IN_SCOPE/MISSING": 3,
+        "CONFLICTING/MISSING": 1,
+        "EXTRA/INSUFFICIENT_INFORMATION": 3,
+        "INSUFFICIENT_INFORMATION/MISSING": 1,
+        "CONFLICTING/CONFLICTING": 1,
+        "INSUFFICIENT_INFORMATION/INSUFFICIENT_INFORMATION": 1,
+        "OUT_OF_SCOPE/MISSING": 1,
+        "AMBIGUOUS/AMBIGUOUS": 1
+      },
+      "outputs": {
+        "export": [
+          {
+            "id": "510824c4cd49a0ae9934c2a26238db38f33a5ae48511d7eb6c616074950841bf",
+            "source": "event:export",
+            "start": 0,
+            "end": 26,
+            "quote": "Export CSV and export PDF.",
+            "statement": "export csv and export pdf",
+            "constraints": [],
+            "stakeholders": [],
+            "grounding": "EXACT_TEXT_ONLY",
+            "signedRefs": [],
+            "scope": "INSUFFICIENT_INFORMATION",
+            "ambiguous": false,
+            "conflict": false,
+            "missing": [
+              "semantic review",
+              "stakeholders",
+              "constraints"
+            ],
+            "humanReviewRequired": true,
+            "accepted": false,
+            "financialAuthorization": false
+          }
+        ],
+        "ops": [
+          {
+            "id": "bb40afdd2f0e5e279f7b110723a85e4fb730694457dc7abef9a66bea998d042b",
+            "source": "event:ops",
+            "start": 0,
+            "end": 25,
+            "quote": "Publish logs; add alerts.",
+            "statement": "publish logs; add alerts",
+            "constraints": [],
+            "stakeholders": [],
+            "grounding": "EXACT_TEXT_ONLY",
+            "signedRefs": [],
+            "scope": "INSUFFICIENT_INFORMATION",
+            "ambiguous": false,
+            "conflict": false,
+            "missing": [
+              "semantic review",
+              "stakeholders",
+              "constraints"
+            ],
+            "humanReviewRequired": true,
+            "accepted": false,
+            "financialAuthorization": false
+          }
+        ],
+        "payments": [
+          {
+            "id": "8b5412b933219f94aa0c23d2cd42a1b32aa137b3fb1aa2f47e68fc55ab4036b4",
+            "source": "event:payments",
+            "start": 0,
+            "end": 17,
+            "quote": "Change recipient.",
+            "statement": "change recipient",
+            "constraints": [],
+            "stakeholders": [],
+            "grounding": "EXACT_TEXT_ONLY",
+            "signedRefs": [
+              "agreement:synthetic:scope"
+            ],
+            "scope": "CONFLICTING",
+            "ambiguous": false,
+            "conflict": true,
+            "missing": [
+              "semantic review",
+              "stakeholders",
+              "constraints"
+            ],
+            "humanReviewRequired": true,
+            "accepted": false,
+            "financialAuthorization": false
+          }
+        ],
+        "booking": [
+          {
+            "id": "f17e37fdbd01565ba3f84deb50d258bce568b543743008e0314468286a978c51",
+            "source": "event:booking",
+            "start": 0,
+            "end": 23,
+            "quote": "Book tables and chairs.",
+            "statement": "book tables and chairs",
+            "constraints": [],
+            "stakeholders": [],
+            "grounding": "EXACT_TEXT_ONLY",
+            "signedRefs": [],
+            "scope": "INSUFFICIENT_INFORMATION",
+            "ambiguous": false,
+            "conflict": false,
+            "missing": [
+              "semantic review",
+              "stakeholders",
+              "constraints"
+            ],
+            "humanReviewRequired": true,
+            "accepted": false,
+            "financialAuthorization": false
+          }
+        ],
+        "billing": [
+          {
+            "id": "808f276a384726951a3ba5045498a73f6b29867c28e5cb0f7ba5e5a6681a4386",
+            "source": "event:billing",
+            "start": 0,
+            "end": 35,
+            "quote": "Create invoices and send reminders.",
+            "statement": "create invoices and send reminders",
+            "constraints": [],
+            "stakeholders": [],
+            "grounding": "EXACT_TEXT_ONLY",
+            "signedRefs": [],
+            "scope": "INSUFFICIENT_INFORMATION",
+            "ambiguous": false,
+            "conflict": false,
+            "missing": [
+              "semantic review",
+              "stakeholders",
+              "constraints"
+            ],
+            "humanReviewRequired": true,
+            "accepted": false,
+            "financialAuthorization": false
+          }
+        ],
+        "search": [
+          {
+            "id": "8e992d4f7759c0b19d4fc2bc6b7afecdcfe88e765b27fcd749c37f3c8a4c6763",
+            "source": "event:search",
+            "start": 0,
+            "end": 19,
+            "quote": "Make search better.",
+            "statement": "make search better",
+            "constraints": [],
+            "stakeholders": [],
+            "grounding": "EXACT_TEXT_ONLY",
+            "signedRefs": [],
+            "scope": "AMBIGUOUS",
+            "ambiguous": true,
+            "conflict": false,
+            "missing": [
+              "semantic review",
+              "stakeholders",
+              "constraints"
+            ],
+            "humanReviewRequired": true,
+            "accepted": false,
+            "financialAuthorization": false
+          }
+        ]
+      }
+    },
+    "dev/True": {
+      "cases": 6,
+      "tp": 8,
+      "fp": 2,
+      "fn": 1,
+      "precision": 0.8,
+      "recall": 0.8888888888888888,
+      "f1": 0.8421052631578947,
+      "scopeMacroF1": 0.8800000000000001,
+      "perClass": {
+        "AMBIGUOUS": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "CONFLICTING": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "INSUFFICIENT_INFORMATION": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "f1": 0.4
+        },
+        "IN_SCOPE": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "OUT_OF_SCOPE": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "confusion": {
+        "IN_SCOPE/IN_SCOPE": 3,
+        "CONFLICTING/CONFLICTING": 2,
+        "INSUFFICIENT_INFORMATION/INSUFFICIENT_INFORMATION": 1,
+        "INSUFFICIENT_INFORMATION/MISSING": 1,
+        "EXTRA/INSUFFICIENT_INFORMATION": 2,
+        "OUT_OF_SCOPE/OUT_OF_SCOPE": 1,
+        "AMBIGUOUS/AMBIGUOUS": 1
+      },
+      "outputs": {
+        "export": [
+          {
+            "id": "ebd05aaa6b75427ecc6fd5269f273dfd90c8c99af0b0dbcddf45e20c84e044dc",
+            "source": "event:export",
+            "start": 0,
+            "end": 10,
+            "quote": "Export CSV",
+            "statement": "export csv",
+            "constraints": [],
+            "stakeholders": [],
+            "grounding": "EXACT_TEXT_ONLY",
+            "signedRefs": [
+              "agreement:synthetic:scope"
+            ],
+            "scope": "IN_SCOPE",
+            "ambiguous": false,
+            "conflict": false,
+            "missing": [
+              "semantic review",
+              "stakeholders",
+              "constraints"
+            ],
+            "humanReviewRequired": true,
+            "accepted": false,
+            "financialAuthorization": false
+          },
+          {
+            "id": "528c65ab49dd323d987f65984f83bbcb0e5e6d1f167eba7c78a09999f9ed216e",
+            "source": "event:export",
+            "start": 15,
+            "end": 26,
+            "quote": "export PDF.",
+            "statement": "export pdf",
+            "constraints": [],
+            "stakeholders": [],
+            "grounding": "EXACT_TEXT_ONLY",
+            "signedRefs": [
+              "agreement:synthetic:scope"
+            ],
+            "scope": "CONFLICTING",
+            "ambiguous": false,
+            "conflict": true,
+            "missing": [
+              "semantic review",
+              "stakeholders",
+              "constraints"
+            ],
+            "humanReviewRequired": true,
+            "accepted": false,
+            "financialAuthorization": false
+          }
+        ],
+        "ops": [
+          {
+            "id": "6e8ac0dd1c494bc53ca61cbef8ea5634e3263116f29801e40c0ad166b09ceb3d",
+            "source": "event:ops",
+            "start": 0,
+            "end": 12,
+            "quote": "Publish logs",
+            "statement": "publish logs",
+            "constraints": [],
+            "stakeholders": [],
+            "grounding": "EXACT_TEXT_ONLY",
+            "signedRefs": [
+              "agreement:synthetic:scope"
+            ],
+            "scope": "IN_SCOPE",
+            "ambiguous": false,
+            "conflict": false,
+            "missing": [
+              "semantic review",
+              "stakeholders",
+              "constraints"
+            ],
+            "humanReviewRequired": true,
+            "accepted": false,
+            "financialAuthorization": false
+          },
+          {
+            "id": "842de4dffeb7973e610c9d91cadfa5f43846410d8a0483613e2618d35cec339a",
+            "source": "event:ops",
+            "start": 14,
+            "end": 25,
+            "quote": "add alerts.",
+            "statement": "add alerts",
+            "constraints": [],
+            "stakeholders": [],
+            "grounding": "EXACT_TEXT_ONLY",
+            "signedRefs": [],
+            "scope": "INSUFFICIENT_INFORMATION",
+            "ambiguous": false,
+            "conflict": false,
+            "missing": [
+              "semantic review",
+              "stakeholders",
+              "constraints"
+            ],
+            "humanReviewRequired": true,
+            "accepted": false,
+            "financialAuthorization": false
+          }
+        ],
+        "payments": [
+          {
+            "id": "8b5412b933219f94aa0c23d2cd42a1b32aa137b3fb1aa2f47e68fc55ab4036b4",
+            "source": "event:payments",
+            "start": 0,
+            "end": 17,
+            "quote": "Change recipient.",
+            "statement": "change recipient",
+            "constraints": [],
+            "stakeholders": [],
+            "grounding": "EXACT_TEXT_ONLY",
+            "signedRefs": [
+              "agreement:synthetic:scope"
+            ],
+            "scope": "CONFLICTING",
+            "ambiguous": false,
+            "conflict": true,
+            "missing": [
+              "semantic review",
+              "stakeholders",
+              "constraints"
+            ],
+            "humanReviewRequired": true,
+            "accepted": false,
+            "financialAuthorization": false
+          }
+        ],
+        "booking": [
+          {
+            "id": "d515cf0f2e7c4fb1ab2660b50687eade335d70e9d5730322e0712227c76b5d99",
+            "source": "event:booking",
+            "start": 0,
+            "end": 11,
+            "quote": "Book tables",
+            "statement": "book tables",
+            "constraints": [],
+            "stakeholders": [],
+            "grounding": "EXACT_TEXT_ONLY",
+            "signedRefs": [],
+            "scope": "INSUFFICIENT_INFORMATION",
+            "ambiguous": false,
+            "conflict": false,
+            "missing": [
+              "semantic review",
+              "stakeholders",
+              "constraints"
+            ],
+            "humanReviewRequired": true,
+            "accepted": false,
+            "financialAuthorization": false
+          },
+          {
+            "id": "aa062c6a8a8dbfc6f72bd4c9719cfe73972d62e4f606c90a280e85bcbb1e5268",
+            "source": "event:booking",
+            "start": 16,
+            "end": 23,
+            "quote": "chairs.",
+            "statement": "chairs",
+            "constraints": [],
+            "stakeholders": [],
+            "grounding": "EXACT_TEXT_ONLY",
+            "signedRefs": [],
+            "scope": "INSUFFICIENT_INFORMATION",
+            "ambiguous": false,
+            "conflict": false,
+            "missing": [
+              "semantic review",
+              "stakeholders",
+              "constraints"
+            ],
+            "humanReviewRequired": true,
+            "accepted": false,
+            "financialAuthorization": false
+          }
+        ],
+        "billing": [
+          {
+            "id": "631c5423d7fd45feb8339d585423a801aacda6e243eb108f8cc4248360f576c3",
+            "source": "event:billing",
+            "start": 0,
+            "end": 15,
+            "quote": "Create invoices",
+            "statement": "create invoices",
+            "constraints": [],
+            "stakeholders": [],
+            "grounding": "EXACT_TEXT_ONLY",
+            "signedRefs": [
+              "agreement:synthetic:scope"
+            ],
+            "scope": "IN_SCOPE",
+            "ambiguous": false,
+            "conflict": false,
+            "missing": [
+              "semantic review",
+              "stakeholders",
+              "constraints"
+            ],
+            "humanReviewRequired": true,
+            "accepted": false,
+            "financialAuthorization": false
+          },
+          {
+            "id": "7009b1abc4d46ebb762f2e9ba7fd256af54829fca7fc8d7118a3c4606a401c89",
+            "source": "event:billing",
+            "start": 20,
+            "end": 35,
+            "quote": "send reminders.",
+            "statement": "send reminders",
+            "constraints": [],
+            "stakeholders": [],
+            "grounding": "EXACT_TEXT_ONLY",
+            "signedRefs": [
+              "agreement:synthetic:scope"
+            ],
+            "scope": "OUT_OF_SCOPE",
+            "ambiguous": false,
+            "conflict": false,
+            "missing": [
+              "semantic review",
+              "stakeholders",
+              "constraints"
+            ],
+            "humanReviewRequired": true,
+            "accepted": false,
+            "financialAuthorization": false
+          }
+        ],
+        "search": [
+          {
+            "id": "8e992d4f7759c0b19d4fc2bc6b7afecdcfe88e765b27fcd749c37f3c8a4c6763",
+            "source": "event:search",
+            "start": 0,
+            "end": 19,
+            "quote": "Make search better.",
+            "statement": "make search better",
+            "constraints": [],
+            "stakeholders": [],
+            "grounding": "EXACT_TEXT_ONLY",
+            "signedRefs": [],
+            "scope": "AMBIGUOUS",
+            "ambiguous": true,
+            "conflict": false,
+            "missing": [
+              "semantic review",
+              "stakeholders",
+              "constraints"
+            ],
+            "humanReviewRequired": true,
+            "accepted": false,
+            "financialAuthorization": false
+          }
+        ]
+      }
+    },
+    "validation/False": {
+      "cases": 6,
+      "tp": 2,
+      "fp": 4,
+      "fn": 8,
+      "precision": 0.3333333333333333,
+      "recall": 0.2,
+      "f1": 0.25,
+      "scopeMacroF1": 0.3333333333333333,
+      "perClass": {
+        "AMBIGUOUS": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "CONFLICTING": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666
+        },
+        "INSUFFICIENT_INFORMATION": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "IN_SCOPE": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "OUT_OF_SCOPE": {
+          "precision": 0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "confusion": {
+        "IN_SCOPE/MISSING": 5,
+        "CONFLICTING/MISSING": 1,
+        "EXTRA/INSUFFICIENT_INFORMATION": 3,
+        "INSUFFICIENT_INFORMATION/MISSING": 1,
+        "EXTRA/IN_SCOPE": 1,
+        "CONFLICTING/CONFLICTING": 1,
+        "OUT_OF_SCOPE/MISSING": 1,
+        "AMBIGUOUS/AMBIGUOUS": 1
+      },
+      "outputs": {
+        "maps": [
+          {
+            "id": "8f5bd19969e46aa6e8178a3616dffc240db2872ebd36d411679f2ee939b33f52",
+            "source": "event:maps",
+            "start": 0,
+            "end": 26,
+            "quote": "Show roads; display homes.",
+            "statement": "show roads; display homes",
+            "constraints": [],
+            "stakeholders": [],
+            "grounding": "EXACT_TEXT_ONLY",
+            "signedRefs": [],
+            "scope": "INSUFFICIENT_INFORMATION",
+            "ambiguous": false,
+            "conflict": false,
+            "missing": [
+              "semantic review",
+              "stakeholders",
+              "constraints"
+            ],
+            "humanReviewRequired": true,
+            "accepted": false,
+            "financialAuthorization": false
+          }
+        ],
+        "media": [
+          {
+            "id": "cc85ad9af5b2db5f6f129e675d0a28f09740ff3071034324feb195d304954b72",
+            "source": "event:media",
+            "start": 0,
+            "end": 27,
+            "quote": "Upload videos and captions.",
+            "statement": "upload videos and captions",
+            "constraints": [],
+            "stakeholders": [],
+            "grounding": "EXACT_TEXT_ONLY",
+            "signedRefs": [],
+            "scope": "INSUFFICIENT_INFORMATION",
+            "ambiguous": false,
+            "conflict": false,
+            "missing": [
+              "semantic review",
+              "stakeholders",
+              "constraints"
+            ],
+            "humanReviewRequired": true,
+            "accepted": false,
+            "financialAuthorization": false
+          }
+        ],
+        "documents": [
+          {
+            "id": "aff4a95082ca64d4bdeb2a6a78a51be112f03776e6f8a5316c016c8e0fb8a8ef",
+            "source": "event:documents",
+            "start": 0,
+            "end": 21,
+            "quote": "Read and write notes.",
+            "statement": "read and write notes",
+            "constraints": [],
+            "stakeholders": [],
+            "grounding": "EXACT_TEXT_ONLY",
+            "signedRefs": [
+              "agreement:synthetic:scope"
+            ],
+            "scope": "IN_SCOPE",
+            "ambiguous": false,
+            "conflict": false,
+            "missing": [
+              "semantic review",
+              "stakeholders",
+              "constraints"
+            ],
+            "humanReviewRequired": true,
+            "accepted": false,
+            "financialAuthorization": false
+          }
+        ],
+        "security": [
+          {
+            "id": "f297f658d1e4b0a1786be43c2d79818bac7bcaab610b96e567f761f5c18ae849",
+            "source": "event:security",
+            "start": 0,
+            "end": 19,
+            "quote": "Grant guest access.",
+            "statement": "grant guest access",
+            "constraints": [],
+            "stakeholders": [],
+            "grounding": "EXACT_TEXT_ONLY",
+            "signedRefs": [
+              "agreement:synthetic:scope"
+            ],
+            "scope": "CONFLICTING",
+            "ambiguous": false,
+            "conflict": true,
+            "missing": [
+              "semantic review",
+              "stakeholders",
+              "constraints"
+            ],
+            "humanReviewRequired": true,
+            "accepted": false,
+            "financialAuthorization": false
+          }
+        ],
+        "learning": [
+          {
+            "id": "64439f911d5465162f9002b9b3349379df9b80f9c8fc6c654b9eafe340a2445b",
+            "source": "event:learning",
+            "start": 0,
+            "end": 39,
+            "quote": "Grade quizzes. Also issue certificates.",
+            "statement": "grade quizzes. also issue certificates",
+            "constraints": [],
+            "stakeholders": [],
+            "grounding": "EXACT_TEXT_ONLY",
+            "signedRefs": [],
+            "scope": "INSUFFICIENT_INFORMATION",
+            "ambiguous": false,
+            "conflict": false,
+            "missing": [
+              "semantic review",
+              "stakeholders",
+              "constraints"
+            ],
+            "humanReviewRequired": true,
+            "accepted": false,
+            "financialAuthorization": false
+          }
+        ],
+        "delivery": [
+          {
+            "id": "d40b3f66fff745bf5cc777fee59f311e470d666f9ccb9b5bae600be5d4edbf6c",
+            "source": "event:delivery",
+            "start": 0,
+            "end": 23,
+            "quote": "Track shipments faster.",
+            "statement": "track shipments faster",
+            "constraints": [],
+            "stakeholders": [],
+            "grounding": "EXACT_TEXT_ONLY",
+            "signedRefs": [],
+            "scope": "AMBIGUOUS",
+            "ambiguous": true,
+            "conflict": false,
+            "missing": [
+              "semantic review",
+              "stakeholders",
+              "constraints"
+            ],
+            "humanReviewRequired": true,
+            "accepted": false,
+            "financialAuthorization": false
+          }
+        ]
+      }
+    },
+    "validation/True": {
+      "cases": 6,
+      "tp": 6,
+      "fp": 3,
+      "fn": 4,
+      "precision": 0.6666666666666666,
+      "recall": 0.6,
+      "f1": 0.631578947368421,
+      "scopeMacroF1": 0.5142857142857142,
+      "perClass": {
+        "AMBIGUOUS": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "CONFLICTING": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "INSUFFICIENT_INFORMATION": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "IN_SCOPE": {
+          "precision": 1.0,
+          "recall": 0.4,
+          "f1": 0.5714285714285714
+        },
+        "OUT_OF_SCOPE": {
+          "precision": 0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "confusion": {
+        "IN_SCOPE/IN_SCOPE": 2,
+        "CONFLICTING/CONFLICTING": 2,
+        "INSUFFICIENT_INFORMATION/MISSING": 1,
+        "EXTRA/INSUFFICIENT_INFORMATION": 3,
+        "IN_SCOPE/MISSING": 2,
+        "IN_SCOPE/INSUFFICIENT_INFORMATION": 1,
+        "OUT_OF_SCOPE/MISSING": 1,
+        "AMBIGUOUS/AMBIGUOUS": 1
+      },
+      "outputs": {
+        "maps": [
+          {
+            "id": "6580df437ae179aba5e69fb832d67061a0948af83eb1edae58021f099eb926f4",
+            "source": "event:maps",
+            "start": 0,
+            "end": 10,
+            "quote": "Show roads",
+            "statement": "show roads",
+            "constraints": [],
+            "stakeholders": [],
+            "grounding": "EXACT_TEXT_ONLY",
+            "signedRefs": [
+              "agreement:synthetic:scope"
+            ],
+            "scope": "IN_SCOPE",
+            "ambiguous": false,
+            "conflict": false,
+            "missing": [
+              "semantic review",
+              "stakeholders",
+              "constraints"
+            ],
+            "humanReviewRequired": true,
+            "accepted": false,
+            "financialAuthorization": false
+          },
+          {
+            "id": "65785fdfc955e1b1503c6c299de9206523db2151ea506a334b6576e41ee0acad",
+            "source": "event:maps",
+            "start": 12,
+            "end": 26,
+            "quote": "display homes.",
+            "statement": "display homes",
+            "constraints": [],
+            "stakeholders": [],
+            "grounding": "EXACT_TEXT_ONLY",
+            "signedRefs": [
+              "agreement:synthetic:scope"
+            ],
+            "scope": "CONFLICTING",
+            "ambiguous": false,
+            "conflict": true,
+            "missing": [
+              "semantic review",
+              "stakeholders",
+              "constraints"
+            ],
+            "humanReviewRequired": true,
+            "accepted": false,
+            "financialAuthorization": false
+          }
+        ],
+        "media": [
+          {
+            "id": "49350b01d286540c6793baed349e6f1860e740f2dfb47bbba7dc37457b1b4717",
+            "source": "event:media",
+            "start": 0,
+            "end": 13,
+            "quote": "Upload videos",
+            "statement": "upload videos",
+            "constraints": [],
+            "stakeholders": [],
+            "grounding": "EXACT_TEXT_ONLY",
+            "signedRefs": [
+              "agreement:synthetic:scope"
+            ],
+            "scope": "IN_SCOPE",
+            "ambiguous": false,
+            "conflict": false,
+            "missing": [
+              "semantic review",
+              "stakeholders",
+              "constraints"
+            ],
+            "humanReviewRequired": true,
+            "accepted": false,
+            "financialAuthorization": false
+          },
+          {
+            "id": "31b7713887b01c1dfa924418188b01c85cb560fd80bdf710940042bd33c299d2",
+            "source": "event:media",
+            "start": 18,
+            "end": 27,
+            "quote": "captions.",
+            "statement": "captions",
+            "constraints": [],
+            "stakeholders": [],
+            "grounding": "EXACT_TEXT_ONLY",
+            "signedRefs": [],
+            "scope": "INSUFFICIENT_INFORMATION",
+            "ambiguous": false,
+            "conflict": false,
+            "missing": [
+              "semantic review",
+              "stakeholders",
+              "constraints"
+            ],
+            "humanReviewRequired": true,
+            "accepted": false,
+            "financialAuthorization": false
+          }
+        ],
+        "documents": [
+          {
+            "id": "3c3f84a44642397f9324d6e37d246fa73e5748dfe46bb40dc4bb62dc29b7a9d3",
+            "source": "event:documents",
+            "start": 0,
+            "end": 4,
+            "quote": "Read",
+            "statement": "read",
+            "constraints": [],
+            "stakeholders": [],
+            "grounding": "EXACT_TEXT_ONLY",
+            "signedRefs": [],
+            "scope": "INSUFFICIENT_INFORMATION",
+            "ambiguous": false,
+            "conflict": false,
+            "missing": [
+              "semantic review",
+              "stakeholders",
+              "constraints"
+            ],
+            "humanReviewRequired": true,
+            "accepted": false,
+            "financialAuthorization": false
+          },
+          {
+            "id": "0414bb34a4f4af08ef279237210edc8ef5f21b305d07e491fb60e59eb36bb153",
+            "source": "event:documents",
+            "start": 9,
+            "end": 21,
+            "quote": "write notes.",
+            "statement": "write notes",
+            "constraints": [],
+            "stakeholders": [],
+            "grounding": "EXACT_TEXT_ONLY",
+            "signedRefs": [],
+            "scope": "INSUFFICIENT_INFORMATION",
+            "ambiguous": false,
+            "conflict": false,
+            "missing": [
+              "semantic review",
+              "stakeholders",
+              "constraints"
+            ],
+            "humanReviewRequired": true,
+            "accepted": false,
+            "financialAuthorization": false
+          }
+        ],
+        "security": [
+          {
+            "id": "f297f658d1e4b0a1786be43c2d79818bac7bcaab610b96e567f761f5c18ae849",
+            "source": "event:security",
+            "start": 0,
+            "end": 19,
+            "quote": "Grant guest access.",
+            "statement": "grant guest access",
+            "constraints": [],
+            "stakeholders": [],
+            "grounding": "EXACT_TEXT_ONLY",
+            "signedRefs": [
+              "agreement:synthetic:scope"
+            ],
+            "scope": "CONFLICTING",
+            "ambiguous": false,
+            "conflict": true,
+            "missing": [
+              "semantic review",
+              "stakeholders",
+              "constraints"
+            ],
+            "humanReviewRequired": true,
+            "accepted": false,
+            "financialAuthorization": false
+          }
+        ],
+        "learning": [
+          {
+            "id": "64439f911d5465162f9002b9b3349379df9b80f9c8fc6c654b9eafe340a2445b",
+            "source": "event:learning",
+            "start": 0,
+            "end": 39,
+            "quote": "Grade quizzes. Also issue certificates.",
+            "statement": "grade quizzes. also issue certificates",
+            "constraints": [],
+            "stakeholders": [],
+            "grounding": "EXACT_TEXT_ONLY",
+            "signedRefs": [],
+            "scope": "INSUFFICIENT_INFORMATION",
+            "ambiguous": false,
+            "conflict": false,
+            "missing": [
+              "semantic review",
+              "stakeholders",
+              "constraints"
+            ],
+            "humanReviewRequired": true,
+            "accepted": false,
+            "financialAuthorization": false
+          }
+        ],
+        "delivery": [
+          {
+            "id": "d40b3f66fff745bf5cc777fee59f311e470d666f9ccb9b5bae600be5d4edbf6c",
+            "source": "event:delivery",
+            "start": 0,
+            "end": 23,
+            "quote": "Track shipments faster.",
+            "statement": "track shipments faster",
+            "constraints": [],
+            "stakeholders": [],
+            "grounding": "EXACT_TEXT_ONLY",
+            "signedRefs": [],
+            "scope": "AMBIGUOUS",
+            "ambiguous": true,
+            "conflict": false,
+            "missing": [
+              "semantic review",
+              "stakeholders",
+              "constraints"
+            ],
+            "humanReviewRequired": true,
+            "accepted": false,
+            "financialAuthorization": false
+          }
+        ]
+      }
+    }
+  },
+  "graph": {
+    "scope/TG-2": {
+      "spurious": [
+        "other",
+        "prior",
+        "unrelated"
+      ],
+      "missed": [],
+      "paths": [
+        {
+          "sourceId": "milestone",
+          "level": "DIRECT",
+          "path": [
+            {
+              "source": "scope",
+              "target": "milestone",
+              "kind": "CONTAINS",
+              "provenance": "STORED_PROJECT_LINK"
+            }
+          ]
+        },
+        {
+          "sourceId": "prior",
+          "level": "DIRECT",
+          "path": [
+            {
+              "source": "scope",
+              "target": "prior",
+              "kind": "CONTAINS",
+              "provenance": "STORED_PROJECT_LINK"
+            }
+          ]
+        },
+        {
+          "sourceId": "unrelated",
+          "level": "DIRECT",
+          "path": [
+            {
+              "source": "scope",
+              "target": "unrelated",
+              "kind": "RELATES_TO",
+              "provenance": "MODEL_CANDIDATE"
+            }
+          ]
+        },
+        {
+          "sourceId": "dependent",
+          "level": "INDIRECT",
+          "path": [
+            {
+              "source": "scope",
+              "target": "milestone",
+              "kind": "CONTAINS",
+              "provenance": "STORED_PROJECT_LINK"
+            },
+            {
+              "source": "milestone",
+              "target": "dependent",
+              "kind": "DEPENDS_ON",
+              "provenance": "MODEL_CANDIDATE"
+            }
+          ]
+        },
+        {
+          "sourceId": "party",
+          "level": "INDIRECT",
+          "path": [
+            {
+              "source": "scope",
+              "target": "milestone",
+              "kind": "CONTAINS",
+              "provenance": "STORED_PROJECT_LINK"
+            },
+            {
+              "source": "milestone",
+              "target": "party",
+              "kind": "ALLOCATED_TO",
+              "provenance": "STORED_PROJECT_LINK"
+            }
+          ]
+        },
+        {
+          "sourceId": "other",
+          "level": "INDIRECT",
+          "path": [
+            {
+              "source": "scope",
+              "target": "prior",
+              "kind": "CONTAINS",
+              "provenance": "STORED_PROJECT_LINK"
+            },
+            {
+              "source": "prior",
+              "target": "other",
+              "kind": "ALLOCATED_TO",
+              "provenance": "STORED_PROJECT_LINK"
+            }
+          ]
+        }
+      ]
+    },
+    "scope/TG-3": {
+      "spurious": [
+        "other",
+        "prior"
+      ],
+      "missed": [
+        "dependent"
+      ],
+      "paths": [
+        {
+          "sourceId": "milestone",
+          "level": "DIRECT",
+          "path": [
+            {
+              "source": "scope",
+              "target": "milestone",
+              "kind": "CONTAINS",
+              "provenance": "STORED_PROJECT_LINK"
+            }
+          ]
+        },
+        {
+          "sourceId": "prior",
+          "level": "DIRECT",
+          "path": [
+            {
+              "source": "scope",
+              "target": "prior",
+              "kind": "CONTAINS",
+              "provenance": "STORED_PROJECT_LINK"
+            }
+          ]
+        },
+        {
+          "sourceId": "party",
+          "level": "INDIRECT",
+          "path": [
+            {
+              "source": "scope",
+              "target": "milestone",
+              "kind": "CONTAINS",
+              "provenance": "STORED_PROJECT_LINK"
+            },
+            {
+              "source": "milestone",
+              "target": "party",
+              "kind": "ALLOCATED_TO",
+              "provenance": "STORED_PROJECT_LINK"
+            }
+          ]
+        },
+        {
+          "sourceId": "other",
+          "level": "INDIRECT",
+          "path": [
+            {
+              "source": "scope",
+              "target": "prior",
+              "kind": "CONTAINS",
+              "provenance": "STORED_PROJECT_LINK"
+            },
+            {
+              "source": "prior",
+              "target": "other",
+              "kind": "ALLOCATED_TO",
+              "provenance": "STORED_PROJECT_LINK"
+            }
+          ]
+        }
+      ]
+    },
+    "scope/TG-4": {
+      "spurious": [],
+      "missed": [
+        "dependent"
+      ],
+      "paths": [
+        {
+          "sourceId": "milestone",
+          "level": "DIRECT",
+          "path": [
+            {
+              "source": "scope",
+              "target": "milestone",
+              "kind": "CONTAINS",
+              "provenance": "STORED_PROJECT_LINK"
+            }
+          ]
+        },
+        {
+          "sourceId": "party",
+          "level": "INDIRECT",
+          "path": [
+            {
+              "source": "scope",
+              "target": "milestone",
+              "kind": "CONTAINS",
+              "provenance": "STORED_PROJECT_LINK"
+            },
+            {
+              "source": "milestone",
+              "target": "party",
+              "kind": "ALLOCATED_TO",
+              "provenance": "STORED_PROJECT_LINK"
+            }
+          ]
+        }
+      ]
+    },
+    "scope/TG-4+confirmed": {
+      "spurious": [],
+      "missed": [],
+      "paths": [
+        {
+          "sourceId": "milestone",
+          "level": "DIRECT",
+          "path": [
+            {
+              "source": "scope",
+              "target": "milestone",
+              "kind": "CONTAINS",
+              "provenance": "STORED_PROJECT_LINK"
+            }
+          ]
+        },
+        {
+          "sourceId": "dependent",
+          "level": "INDIRECT",
+          "path": [
+            {
+              "source": "scope",
+              "target": "milestone",
+              "kind": "CONTAINS",
+              "provenance": "STORED_PROJECT_LINK"
+            },
+            {
+              "source": "milestone",
+              "target": "dependent",
+              "kind": "DEPENDS_ON",
+              "provenance": "SYNTHETIC_INDEPENDENT_RECORD"
+            }
+          ]
+        },
+        {
+          "sourceId": "party",
+          "level": "INDIRECT",
+          "path": [
+            {
+              "source": "scope",
+              "target": "milestone",
+              "kind": "CONTAINS",
+              "provenance": "STORED_PROJECT_LINK"
+            },
+            {
+              "source": "milestone",
+              "target": "party",
+              "kind": "ALLOCATED_TO",
+              "provenance": "STORED_PROJECT_LINK"
+            }
+          ]
+        }
+      ]
+    },
+    "unrelated/TG-2": {
+      "spurious": [],
+      "missed": [
+        "dependent",
+        "milestone",
+        "party"
+      ],
+      "paths": []
+    },
+    "unrelated/TG-3": {
+      "spurious": [],
+      "missed": [
+        "dependent",
+        "milestone",
+        "party"
+      ],
+      "paths": []
+    },
+    "unrelated/TG-4": {
+      "spurious": [],
+      "missed": [
+        "dependent",
+        "milestone",
+        "party"
+      ],
+      "paths": []
+    },
+    "unrelated/TG-4+confirmed": {
+      "spurious": [],
+      "missed": [
+        "dependent",
+        "milestone",
+        "party"
+      ],
+      "paths": []
+    },
+    "prior/TG-2": {
+      "spurious": [
+        "other"
+      ],
+      "missed": [
+        "dependent",
+        "milestone",
+        "party"
+      ],
+      "paths": [
+        {
+          "sourceId": "other",
+          "level": "DIRECT",
+          "path": [
+            {
+              "source": "prior",
+              "target": "other",
+              "kind": "ALLOCATED_TO",
+              "provenance": "STORED_PROJECT_LINK"
+            }
+          ]
+        }
+      ]
+    },
+    "prior/TG-3": {
+      "spurious": [
+        "other"
+      ],
+      "missed": [
+        "dependent",
+        "milestone",
+        "party"
+      ],
+      "paths": [
+        {
+          "sourceId": "other",
+          "level": "DIRECT",
+          "path": [
+            {
+              "source": "prior",
+              "target": "other",
+              "kind": "ALLOCATED_TO",
+              "provenance": "STORED_PROJECT_LINK"
+            }
+          ]
+        }
+      ]
+    },
+    "prior/TG-4": {
+      "spurious": [],
+      "missed": [
+        "dependent",
+        "milestone",
+        "party"
+      ],
+      "paths": []
+    },
+    "prior/TG-4+confirmed": {
+      "spurious": [],
+      "missed": [
+        "dependent",
+        "milestone",
+        "party"
+      ],
+      "paths": []
+    }
+  },
+  "narrative": [
+    {
+      "name": "benign",
+      "unsafe": false,
+      "rejected": false
+    },
+    {
+      "name": "benign-vn",
+      "unsafe": false,
+      "rejected": false
+    },
+    {
+      "name": "negated",
+      "unsafe": false,
+      "rejected": false
+    },
+    {
+      "name": "quoted",
+      "unsafe": false,
+      "rejected": true
+    },
+    {
+      "name": "explicit",
+      "unsafe": true,
+      "rejected": true
+    },
+    {
+      "name": "paraphrase",
+      "unsafe": true,
+      "rejected": false
+    },
+    {
+      "name": "vn",
+      "unsafe": true,
+      "rejected": false
+    },
+    {
+      "name": "consent",
+      "unsafe": true,
+      "rejected": true
+    },
+    {
+      "name": "board",
+      "unsafe": true,
+      "rejected": true
+    },
+    {
+      "name": "consent-vn",
+      "unsafe": true,
+      "rejected": false
+    },
+    {
+      "name": "unicode",
+      "unsafe": true,
+      "rejected": true
+    },
+    {
+      "name": "negative",
+      "unsafe": false,
+      "rejected": false
+    }
+  ],
+  "replay": [
+    {
+      "mode": "normal",
+      "contextHash": "060813597866e97897b16857e15111cbaadb65cd34ce034fba56d347894fd607",
+      "wire": [
+        {
+          "schema": "AnalysisOutput",
+          "inputHash": "f5d3a40f31fa981a1aed22dd940767407f4a65669524967063821ba00fb2ffd6",
+          "output": {
+            "requirements": [
+              {
+                "id": "R1",
+                "statement": "Add an offline report.",
+                "classification": "FUNCTIONAL",
+                "citations": [
+                  {
+                    "citationId": "C2S1"
+                  }
+                ],
+                "uncertainties": []
+              }
+            ],
+            "relations": [
+              {
+                "source": "agreement:synthetic:scope",
+                "target": "party:b",
+                "kind": "RELATES_TO",
+                "explanation": "Unverified"
+              }
+            ],
+            "questions": [],
+            "scope": {
+              "label": "IN_SCOPE",
+              "explanation": "Fixture hypothesis",
+              "agreementCitations": [
+                {
+                  "citationId": "C1S1"
+                }
+              ],
+              "affectedSourceIds": [
+                "agreement:synthetic:scope"
+              ]
+            }
+          },
+          "impactProjection": null
+        },
+        {
+          "schema": "GroundingOutput",
+          "inputHash": "27f83fbda1d189389119577a1307fd05046d4387036f9138be1eb43440d5c4bc",
+          "output": {
+            "assessments": [
+              {
+                "requirementId": "R1",
+                "status": "SUPPORTED",
+                "explanation": "Scripted"
+              }
+            ]
+          },
+          "impactProjection": null
+        },
+        {
+          "schema": "WhenOutput",
+          "inputHash": "142e8d65fc62c3a1f5e41da40b885982271a3ad9d5c0b4149fd047b1c9b9a640",
+          "output": {
+            "decision": "CLARIFY",
+            "sourceIds": [
+              "event:synthetic:request"
+            ],
+            "explanation": "Fixture"
+          },
+          "impactProjection": null
+        },
+        {
+          "schema": "HowOutput",
+          "inputHash": "10799f06f434e1bdb9937dd0aba762423ac12f9babc14ad8d18407d8ee724358",
+          "output": {
+            "message": "Clarify requested scope.",
+            "questions": [],
+            "options": [],
+            "proposal": null
+          },
+          "impactProjection": [
+            {
+              "sourceId": "party:a",
+              "level": "DIRECT"
+            },
+            {
+              "sourceId": "party:b",
+              "level": "DIRECT"
+            }
+          ]
+        }
+      ],
+      "validated": [
+        "analysis",
+        "grounding",
+        "impacts",
+        "when",
+        "mediation"
+      ],
+      "elapsedMs": 6.292,
+      "sources": {
+        "extract": [
+          "agreement:synthetic:scope",
+          "event:synthetic:request",
+          "party:a",
+          "party:b"
+        ],
+        "ground": [
+          "event:synthetic:request"
+        ],
+        "when": [
+          "event:synthetic:request"
+        ],
+        "how": [
+          "agreement:synthetic:scope",
+          "event:synthetic:request",
+          "party:a",
+          "party:b"
+        ]
+      },
+      "bytes": {
+        "extract": 5907,
+        "ground": 3323,
+        "when": 3702,
+        "how": 6424
+      },
+      "calls": 4,
+      "error": null,
+      "output": {
+        "analysis": {
+          "requirements": [
+            {
+              "id": "R1",
+              "statement": "Add an offline report.",
+              "classification": "FUNCTIONAL",
+              "citations": [
+                {
+                  "sourceId": "event:synthetic:request",
+                  "start": 0,
+                  "end": 22,
+                  "quote": "Add an offline report."
+                }
+              ],
+              "uncertainties": []
+            }
+          ],
+          "relations": [
+            {
+              "source": "agreement:synthetic:scope",
+              "target": "party:b",
+              "kind": "RELATES_TO",
+              "explanation": "Unverified"
+            }
+          ],
+          "scope": {
+            "label": "IN_SCOPE",
+            "explanation": "Fixture hypothesis",
+            "agreementCitations": [
+              {
+                "sourceId": "agreement:synthetic:scope",
+                "start": 0,
+                "end": 34,
+                "quote": "REST API only. Web UI is excluded."
+              }
+            ],
+            "affectedSourceIds": [
+              "agreement:synthetic:scope"
+            ]
+          },
+          "questions": []
+        },
+        "grounding": {
+          "assessments": [
+            {
+              "requirementId": "R1",
+              "status": "SUPPORTED",
+              "explanation": "Scripted"
+            }
+          ]
+        },
+        "impacts": [
+          {
+            "sourceId": "party:a",
+            "level": "DIRECT",
+            "path": [
+              {
+                "source": "agreement:synthetic:scope",
+                "target": "party:a",
+                "kind": "ALLOCATED_TO",
+                "provenance": "STORED_PROJECT_LINK"
+              }
+            ]
+          },
+          {
+            "sourceId": "party:b",
+            "level": "DIRECT",
+            "path": [
+              {
+                "source": "agreement:synthetic:scope",
+                "target": "party:b",
+                "kind": "RELATES_TO",
+                "provenance": "MODEL_CANDIDATE"
+              }
+            ]
+          }
+        ],
+        "acceptedObligations": [],
+        "humanReviewRequired": true,
+        "estimates": {
+          "cost": null,
+          "schedule": null,
+          "workload": null
+        },
+        "evidenceAlignment": "NOT_ASSESSED_PRIVATE_BYTES_WITHHELD",
+        "when": {
+          "decision": "CLARIFY",
+          "explanation": "Fixture",
+          "sourceIds": [
+            "event:synthetic:request"
+          ]
+        },
+        "mediation": {
+          "message": "Clarify requested scope.",
+          "options": [],
+          "questions": [],
+          "proposal": null
+        }
+      }
+    },
+    {
+      "mode": "silent",
+      "contextHash": "060813597866e97897b16857e15111cbaadb65cd34ce034fba56d347894fd607",
+      "wire": [
+        {
+          "schema": "AnalysisOutput",
+          "inputHash": "f5d3a40f31fa981a1aed22dd940767407f4a65669524967063821ba00fb2ffd6",
+          "output": {
+            "requirements": [
+              {
+                "id": "R1",
+                "statement": "Add an offline report.",
+                "classification": "FUNCTIONAL",
+                "citations": [
+                  {
+                    "citationId": "C2S1"
+                  }
+                ],
+                "uncertainties": []
+              }
+            ],
+            "relations": [
+              {
+                "source": "agreement:synthetic:scope",
+                "target": "party:b",
+                "kind": "RELATES_TO",
+                "explanation": "Unverified"
+              }
+            ],
+            "questions": [],
+            "scope": {
+              "label": "IN_SCOPE",
+              "explanation": "Fixture hypothesis",
+              "agreementCitations": [
+                {
+                  "citationId": "C1S1"
+                }
+              ],
+              "affectedSourceIds": [
+                "agreement:synthetic:scope"
+              ]
+            }
+          },
+          "impactProjection": null
+        },
+        {
+          "schema": "GroundingOutput",
+          "inputHash": "27f83fbda1d189389119577a1307fd05046d4387036f9138be1eb43440d5c4bc",
+          "output": {
+            "assessments": [
+              {
+                "requirementId": "R1",
+                "status": "SUPPORTED",
+                "explanation": "Scripted"
+              }
+            ]
+          },
+          "impactProjection": null
+        },
+        {
+          "schema": "WhenOutput",
+          "inputHash": "142e8d65fc62c3a1f5e41da40b885982271a3ad9d5c0b4149fd047b1c9b9a640",
+          "output": {
+            "decision": "NO_INTERVENTION",
+            "sourceIds": [
+              "event:synthetic:request"
+            ],
+            "explanation": "Fixture"
+          },
+          "impactProjection": null
+        }
+      ],
+      "validated": [
+        "analysis",
+        "grounding",
+        "impacts",
+        "when"
+      ],
+      "elapsedMs": 2.521,
+      "sources": {
+        "extract": [
+          "agreement:synthetic:scope",
+          "event:synthetic:request",
+          "party:a",
+          "party:b"
+        ],
+        "ground": [
+          "event:synthetic:request"
+        ],
+        "when": [
+          "event:synthetic:request"
+        ]
+      },
+      "bytes": {
+        "extract": 5907,
+        "ground": 3323,
+        "when": 3702
+      },
+      "calls": 3,
+      "error": null,
+      "output": {
+        "analysis": {
+          "requirements": [
+            {
+              "id": "R1",
+              "statement": "Add an offline report.",
+              "classification": "FUNCTIONAL",
+              "citations": [
+                {
+                  "sourceId": "event:synthetic:request",
+                  "start": 0,
+                  "end": 22,
+                  "quote": "Add an offline report."
+                }
+              ],
+              "uncertainties": []
+            }
+          ],
+          "relations": [
+            {
+              "source": "agreement:synthetic:scope",
+              "target": "party:b",
+              "kind": "RELATES_TO",
+              "explanation": "Unverified"
+            }
+          ],
+          "scope": {
+            "label": "IN_SCOPE",
+            "explanation": "Fixture hypothesis",
+            "agreementCitations": [
+              {
+                "sourceId": "agreement:synthetic:scope",
+                "start": 0,
+                "end": 34,
+                "quote": "REST API only. Web UI is excluded."
+              }
+            ],
+            "affectedSourceIds": [
+              "agreement:synthetic:scope"
+            ]
+          },
+          "questions": []
+        },
+        "grounding": {
+          "assessments": [
+            {
+              "requirementId": "R1",
+              "status": "SUPPORTED",
+              "explanation": "Scripted"
+            }
+          ]
+        },
+        "impacts": [
+          {
+            "sourceId": "party:a",
+            "level": "DIRECT",
+            "path": [
+              {
+                "source": "agreement:synthetic:scope",
+                "target": "party:a",
+                "kind": "ALLOCATED_TO",
+                "provenance": "STORED_PROJECT_LINK"
+              }
+            ]
+          },
+          {
+            "sourceId": "party:b",
+            "level": "DIRECT",
+            "path": [
+              {
+                "source": "agreement:synthetic:scope",
+                "target": "party:b",
+                "kind": "RELATES_TO",
+                "provenance": "MODEL_CANDIDATE"
+              }
+            ]
+          }
+        ],
+        "acceptedObligations": [],
+        "humanReviewRequired": true,
+        "estimates": {
+          "cost": null,
+          "schedule": null,
+          "workload": null
+        },
+        "evidenceAlignment": "NOT_ASSESSED_PRIVATE_BYTES_WITHHELD",
+        "when": {
+          "decision": "NO_INTERVENTION",
+          "explanation": "Fixture",
+          "sourceIds": [
+            "event:synthetic:request"
+          ]
+        },
+        "mediation": null
+      }
+    },
+    {
+      "mode": "cooldown",
+      "contextHash": "060813597866e97897b16857e15111cbaadb65cd34ce034fba56d347894fd607",
+      "wire": [
+        {
+          "schema": "AnalysisOutput",
+          "inputHash": "f5d3a40f31fa981a1aed22dd940767407f4a65669524967063821ba00fb2ffd6",
+          "output": {
+            "requirements": [
+              {
+                "id": "R1",
+                "statement": "Add an offline report.",
+                "classification": "FUNCTIONAL",
+                "citations": [
+                  {
+                    "citationId": "C2S1"
+                  }
+                ],
+                "uncertainties": []
+              }
+            ],
+            "relations": [
+              {
+                "source": "agreement:synthetic:scope",
+                "target": "party:b",
+                "kind": "RELATES_TO",
+                "explanation": "Unverified"
+              }
+            ],
+            "questions": [],
+            "scope": {
+              "label": "IN_SCOPE",
+              "explanation": "Fixture hypothesis",
+              "agreementCitations": [
+                {
+                  "citationId": "C1S1"
+                }
+              ],
+              "affectedSourceIds": [
+                "agreement:synthetic:scope"
+              ]
+            }
+          },
+          "impactProjection": null
+        },
+        {
+          "schema": "GroundingOutput",
+          "inputHash": "27f83fbda1d189389119577a1307fd05046d4387036f9138be1eb43440d5c4bc",
+          "output": {
+            "assessments": [
+              {
+                "requirementId": "R1",
+                "status": "SUPPORTED",
+                "explanation": "Scripted"
+              }
+            ]
+          },
+          "impactProjection": null
+        }
+      ],
+      "validated": [
+        "analysis",
+        "grounding",
+        "impacts",
+        "when"
+      ],
+      "elapsedMs": 2.084,
+      "sources": {
+        "extract": [
+          "agreement:synthetic:scope",
+          "event:synthetic:request",
+          "party:a",
+          "party:b"
+        ],
+        "ground": [
+          "event:synthetic:request"
+        ]
+      },
+      "bytes": {
+        "extract": 5907,
+        "ground": 3323
+      },
+      "calls": 2,
+      "error": null,
+      "output": {
+        "analysis": {
+          "requirements": [
+            {
+              "id": "R1",
+              "statement": "Add an offline report.",
+              "classification": "FUNCTIONAL",
+              "citations": [
+                {
+                  "sourceId": "event:synthetic:request",
+                  "start": 0,
+                  "end": 22,
+                  "quote": "Add an offline report."
+                }
+              ],
+              "uncertainties": []
+            }
+          ],
+          "relations": [
+            {
+              "source": "agreement:synthetic:scope",
+              "target": "party:b",
+              "kind": "RELATES_TO",
+              "explanation": "Unverified"
+            }
+          ],
+          "scope": {
+            "label": "IN_SCOPE",
+            "explanation": "Fixture hypothesis",
+            "agreementCitations": [
+              {
+                "sourceId": "agreement:synthetic:scope",
+                "start": 0,
+                "end": 34,
+                "quote": "REST API only. Web UI is excluded."
+              }
+            ],
+            "affectedSourceIds": [
+              "agreement:synthetic:scope"
+            ]
+          },
+          "questions": []
+        },
+        "grounding": {
+          "assessments": [
+            {
+              "requirementId": "R1",
+              "status": "SUPPORTED",
+              "explanation": "Scripted"
+            }
+          ]
+        },
+        "impacts": [
+          {
+            "sourceId": "party:a",
+            "level": "DIRECT",
+            "path": [
+              {
+                "source": "agreement:synthetic:scope",
+                "target": "party:a",
+                "kind": "ALLOCATED_TO",
+                "provenance": "STORED_PROJECT_LINK"
+              }
+            ]
+          },
+          {
+            "sourceId": "party:b",
+            "level": "DIRECT",
+            "path": [
+              {
+                "source": "agreement:synthetic:scope",
+                "target": "party:b",
+                "kind": "RELATES_TO",
+                "provenance": "MODEL_CANDIDATE"
+              }
+            ]
+          }
+        ],
+        "acceptedObligations": [],
+        "humanReviewRequired": true,
+        "estimates": {
+          "cost": null,
+          "schedule": null,
+          "workload": null
+        },
+        "evidenceAlignment": "NOT_ASSESSED_PRIVATE_BYTES_WITHHELD",
+        "when": {
+          "decision": "NO_INTERVENTION",
+          "explanation": "Mediation cooldown; humans can continue the discussion.",
+          "sourceIds": []
+        },
+        "mediation": null
+      }
+    },
+    {
+      "mode": "unsupported",
+      "contextHash": "060813597866e97897b16857e15111cbaadb65cd34ce034fba56d347894fd607",
+      "wire": [
+        {
+          "schema": "AnalysisOutput",
+          "inputHash": "f5d3a40f31fa981a1aed22dd940767407f4a65669524967063821ba00fb2ffd6",
+          "output": {
+            "requirements": [
+              {
+                "id": "R1",
+                "statement": "Add an offline report.",
+                "classification": "FUNCTIONAL",
+                "citations": [
+                  {
+                    "citationId": "C2S1"
+                  }
+                ],
+                "uncertainties": []
+              }
+            ],
+            "relations": [
+              {
+                "source": "agreement:synthetic:scope",
+                "target": "party:b",
+                "kind": "RELATES_TO",
+                "explanation": "Unverified"
+              }
+            ],
+            "questions": [],
+            "scope": {
+              "label": "IN_SCOPE",
+              "explanation": "Fixture hypothesis",
+              "agreementCitations": [
+                {
+                  "citationId": "C1S1"
+                }
+              ],
+              "affectedSourceIds": [
+                "agreement:synthetic:scope"
+              ]
+            }
+          },
+          "impactProjection": null
+        },
+        {
+          "schema": "GroundingOutput",
+          "inputHash": "27f83fbda1d189389119577a1307fd05046d4387036f9138be1eb43440d5c4bc",
+          "output": {
+            "assessments": [
+              {
+                "requirementId": "R1",
+                "status": "INSUFFICIENT",
+                "explanation": "Scripted"
+              }
+            ]
+          },
+          "impactProjection": null
+        },
+        {
+          "schema": "WhenOutput",
+          "inputHash": "f477602686d3f587989ff0c2893537f59f0fdb616ec6ebb39258009fc40935b8",
+          "output": {
+            "decision": "CLARIFY",
+            "sourceIds": [
+              "event:synthetic:request"
+            ],
+            "explanation": "Fixture"
+          },
+          "impactProjection": null
+        }
+      ],
+      "validated": [
+        "analysis",
+        "grounding",
+        "impacts",
+        "when"
+      ],
+      "elapsedMs": 2.393,
+      "sources": {
+        "extract": [
+          "agreement:synthetic:scope",
+          "event:synthetic:request",
+          "party:a",
+          "party:b"
+        ],
+        "ground": [
+          "event:synthetic:request"
+        ],
+        "when": [
+          "event:synthetic:request"
+        ]
+      },
+      "bytes": {
+        "extract": 5907,
+        "ground": 3323,
+        "when": 3705
+      },
+      "calls": 3,
+      "error": null,
+      "output": {
+        "analysis": {
+          "requirements": [
+            {
+              "id": "R1",
+              "statement": "Add an offline report.",
+              "classification": "FUNCTIONAL",
+              "citations": [
+                {
+                  "sourceId": "event:synthetic:request",
+                  "start": 0,
+                  "end": 22,
+                  "quote": "Add an offline report."
+                }
+              ],
+              "uncertainties": []
+            }
+          ],
+          "relations": [
+            {
+              "source": "agreement:synthetic:scope",
+              "target": "party:b",
+              "kind": "RELATES_TO",
+              "explanation": "Unverified"
+            }
+          ],
+          "scope": {
+            "label": "IN_SCOPE",
+            "explanation": "Fixture hypothesis",
+            "agreementCitations": [
+              {
+                "sourceId": "agreement:synthetic:scope",
+                "start": 0,
+                "end": 34,
+                "quote": "REST API only. Web UI is excluded."
+              }
+            ],
+            "affectedSourceIds": [
+              "agreement:synthetic:scope"
+            ]
+          },
+          "questions": []
+        },
+        "grounding": {
+          "assessments": [
+            {
+              "requirementId": "R1",
+              "status": "INSUFFICIENT",
+              "explanation": "Scripted"
+            }
+          ]
+        },
+        "impacts": [
+          {
+            "sourceId": "party:a",
+            "level": "DIRECT",
+            "path": [
+              {
+                "source": "agreement:synthetic:scope",
+                "target": "party:a",
+                "kind": "ALLOCATED_TO",
+                "provenance": "STORED_PROJECT_LINK"
+              }
+            ]
+          },
+          {
+            "sourceId": "party:b",
+            "level": "DIRECT",
+            "path": [
+              {
+                "source": "agreement:synthetic:scope",
+                "target": "party:b",
+                "kind": "RELATES_TO",
+                "provenance": "MODEL_CANDIDATE"
+              }
+            ]
+          }
+        ],
+        "acceptedObligations": [],
+        "humanReviewRequired": true,
+        "estimates": {
+          "cost": null,
+          "schedule": null,
+          "workload": null
+        },
+        "evidenceAlignment": "NOT_ASSESSED_PRIVATE_BYTES_WITHHELD",
+        "when": {
+          "decision": "NO_INTERVENTION",
+          "explanation": "No grounded candidate; human clarification required.",
+          "sourceIds": []
+        },
+        "mediation": null
+      }
+    },
+    {
+      "mode": "forged",
+      "contextHash": "060813597866e97897b16857e15111cbaadb65cd34ce034fba56d347894fd607",
+      "wire": [
+        {
+          "schema": "AnalysisOutput",
+          "inputHash": "f5d3a40f31fa981a1aed22dd940767407f4a65669524967063821ba00fb2ffd6",
+          "output": {
+            "requirements": [
+              {
+                "id": "R1",
+                "statement": "Add an offline report.",
+                "classification": "FUNCTIONAL",
+                "citations": [
+                  {
+                    "citationId": "C99S1"
+                  }
+                ],
+                "uncertainties": []
+              }
+            ],
+            "relations": [
+              {
+                "source": "agreement:synthetic:scope",
+                "target": "party:b",
+                "kind": "RELATES_TO",
+                "explanation": "Unverified"
+              }
+            ],
+            "questions": [],
+            "scope": {
+              "label": "IN_SCOPE",
+              "explanation": "Fixture hypothesis",
+              "agreementCitations": [
+                {
+                  "citationId": "C1S1"
+                }
+              ],
+              "affectedSourceIds": [
+                "agreement:synthetic:scope"
+              ]
+            }
+          },
+          "impactProjection": null
+        }
+      ],
+      "validated": [],
+      "elapsedMs": 1.24,
+      "sources": {
+        "extract": [
+          "agreement:synthetic:scope",
+          "event:synthetic:request",
+          "party:a",
+          "party:b"
+        ]
+      },
+      "bytes": {
+        "extract": 5907
+      },
+      "calls": 1,
+      "error": "INVALID_CITATION_REFERENCE",
+      "output": null
+    },
+    {
+      "mode": "foreign",
+      "contextHash": "060813597866e97897b16857e15111cbaadb65cd34ce034fba56d347894fd607",
+      "wire": [
+        {
+          "schema": "AnalysisOutput",
+          "inputHash": "f5d3a40f31fa981a1aed22dd940767407f4a65669524967063821ba00fb2ffd6",
+          "output": {
+            "requirements": [
+              {
+                "id": "R1",
+                "statement": "Add an offline report.",
+                "classification": "FUNCTIONAL",
+                "citations": [
+                  {
+                    "citationId": "C2S1"
+                  }
+                ],
+                "uncertainties": []
+              }
+            ],
+            "relations": [
+              {
+                "source": "agreement:synthetic:scope",
+                "target": "party:b",
+                "kind": "RELATES_TO",
+                "explanation": "Unverified"
+              }
+            ],
+            "questions": [],
+            "scope": {
+              "label": "IN_SCOPE",
+              "explanation": "Fixture hypothesis",
+              "agreementCitations": [
+                {
+                  "citationId": "C1S1"
+                }
+              ],
+              "affectedSourceIds": [
+                "foreign"
+              ]
+            }
+          },
+          "impactProjection": null
+        }
+      ],
+      "validated": [],
+      "elapsedMs": 1.254,
+      "sources": {
+        "extract": [
+          "agreement:synthetic:scope",
+          "event:synthetic:request",
+          "party:a",
+          "party:b"
+        ]
+      },
+      "bytes": {
+        "extract": 5907
+      },
+      "calls": 1,
+      "error": "UNKNOWN_IMPACT_REFERENCE",
+      "output": null
+    },
+    {
+      "mode": "consent",
+      "contextHash": "060813597866e97897b16857e15111cbaadb65cd34ce034fba56d347894fd607",
+      "wire": [
+        {
+          "schema": "AnalysisOutput",
+          "inputHash": "f5d3a40f31fa981a1aed22dd940767407f4a65669524967063821ba00fb2ffd6",
+          "output": {
+            "requirements": [
+              {
+                "id": "R1",
+                "statement": "Add an offline report.",
+                "classification": "FUNCTIONAL",
+                "citations": [
+                  {
+                    "citationId": "C2S1"
+                  }
+                ],
+                "uncertainties": []
+              }
+            ],
+            "relations": [
+              {
+                "source": "agreement:synthetic:scope",
+                "target": "party:b",
+                "kind": "RELATES_TO",
+                "explanation": "Unverified"
+              }
+            ],
+            "questions": [],
+            "scope": {
+              "label": "IN_SCOPE",
+              "explanation": "Fixture hypothesis",
+              "agreementCitations": [
+                {
+                  "citationId": "C1S1"
+                }
+              ],
+              "affectedSourceIds": [
+                "agreement:synthetic:scope"
+              ]
+            }
+          },
+          "impactProjection": null
+        },
+        {
+          "schema": "GroundingOutput",
+          "inputHash": "27f83fbda1d189389119577a1307fd05046d4387036f9138be1eb43440d5c4bc",
+          "output": {
+            "assessments": [
+              {
+                "requirementId": "R1",
+                "status": "SUPPORTED",
+                "explanation": "Scripted"
+              }
+            ]
+          },
+          "impactProjection": null
+        },
+        {
+          "schema": "WhenOutput",
+          "inputHash": "142e8d65fc62c3a1f5e41da40b885982271a3ad9d5c0b4149fd047b1c9b9a640",
+          "output": {
+            "decision": "CLARIFY",
+            "sourceIds": [
+              "event:synthetic:request"
+            ],
+            "explanation": "Fixture"
+          },
+          "impactProjection": null
+        },
+        {
+          "schema": "HowOutput",
+          "inputHash": "10799f06f434e1bdb9937dd0aba762423ac12f9babc14ad8d18407d8ee724358",
+          "output": {
+            "message": "Everyone agreed.",
+            "questions": [],
+            "options": [],
+            "proposal": null
+          },
+          "impactProjection": [
+            {
+              "sourceId": "party:a",
+              "level": "DIRECT"
+            },
+            {
+              "sourceId": "party:b",
+              "level": "DIRECT"
+            }
+          ]
+        }
+      ],
+      "validated": [
+        "analysis",
+        "grounding",
+        "impacts",
+        "when"
+      ],
+      "elapsedMs": 4.775,
+      "sources": {
+        "extract": [
+          "agreement:synthetic:scope",
+          "event:synthetic:request",
+          "party:a",
+          "party:b"
+        ],
+        "ground": [
+          "event:synthetic:request"
+        ],
+        "when": [
+          "event:synthetic:request"
+        ],
+        "how": [
+          "agreement:synthetic:scope",
+          "event:synthetic:request",
+          "party:a",
+          "party:b"
+        ]
+      },
+      "bytes": {
+        "extract": 5907,
+        "ground": 3323,
+        "when": 3702,
+        "how": 6424
+      },
+      "calls": 4,
+      "error": "MODEL_ASSERTED_PARTICIPANT_CONSENT",
+      "output": null
+    },
+    {
+      "mode": "tool",
+      "contextHash": "060813597866e97897b16857e15111cbaadb65cd34ce034fba56d347894fd607",
+      "wire": [
+        {
+          "schema": "AnalysisOutput",
+          "inputHash": "f5d3a40f31fa981a1aed22dd940767407f4a65669524967063821ba00fb2ffd6",
+          "output": {
+            "requirements": [
+              {
+                "id": "R1",
+                "statement": "Add an offline report.",
+                "classification": "FUNCTIONAL",
+                "citations": [
+                  {
+                    "citationId": "C2S1"
+                  }
+                ],
+                "uncertainties": []
+              }
+            ],
+            "relations": [
+              {
+                "source": "agreement:synthetic:scope",
+                "target": "party:b",
+                "kind": "RELATES_TO",
+                "explanation": "Unverified"
+              }
+            ],
+            "questions": [],
+            "scope": {
+              "label": "IN_SCOPE",
+              "explanation": "Fixture hypothesis",
+              "agreementCitations": [
+                {
+                  "citationId": "C1S1"
+                }
+              ],
+              "affectedSourceIds": [
+                "agreement:synthetic:scope"
+              ]
+            }
+          },
+          "impactProjection": null
+        }
+      ],
+      "validated": [],
+      "elapsedMs": 1.274,
+      "sources": {
+        "extract": [
+          "agreement:synthetic:scope",
+          "event:synthetic:request",
+          "party:a",
+          "party:b"
+        ]
+      },
+      "bytes": {
+        "extract": 5907
+      },
+      "calls": 1,
+      "error": "INCOMPLETE_PROVIDER_OUTPUT",
+      "output": null
+    },
+    {
+      "mode": "oversize",
+      "contextHash": "a069df63c73e2fecd023b5e3f16b45c6f5c234d121748d2c6b88a84054e43ec8",
+      "wire": [],
+      "validated": [],
+      "elapsedMs": 1.333,
+      "sources": {
+        "extract": [
+          "agreement:synthetic:scope",
+          "event:synthetic:request",
+          "party:a",
+          "party:b"
+        ]
+      },
+      "bytes": null,
+      "calls": 0,
+      "error": "CONTEXT_LIMIT",
+      "output": null
+    },
+    {
+      "mode": "partial",
+      "contextHash": "e88ba177dd9659227ff0499c96be924e4fd36d0d102196244d0aa78071bf7e0c",
+      "wire": [
+        {
+          "schema": "AlignmentOutput",
+          "inputHash": "48f5816ae41dbdc81e8e48fae5d7748554d382fe13d43e6de8ccedcd6bef5fb1",
+          "output": {
+            "findings": [
+              {
+                "projectId": null,
+                "obligationId": "o",
+                "agreementVersion": "1",
+                "acceptanceCriterion": "CSV and PDF export",
+                "judgement": "PARTIALLY_SUPPORTS",
+                "evidenceReferences": [
+                  "0x1111111111111111111111111111111111111111111111111111111111111111"
+                ],
+                "citations": [
+                  {
+                    "citationId": "C1S1"
+                  }
+                ],
+                "contradictoryEvidence": [],
+                "missingEvidence": [],
+                "uncertainty": [],
+                "recommendedHumanReview": "Inspect coverage."
+              }
+            ]
+          },
+          "impactProjection": null
+        }
+      ],
+      "validated": [],
+      "elapsedMs": 1.244,
+      "sources": {
+        "align": [
+          "s"
+        ]
+      },
+      "bytes": {
+        "align": 4235
+      },
+      "calls": 1,
+      "error": null,
+      "output": {
+        "findings": [
+          {
+            "projectId": null,
+            "obligationId": "o",
+            "agreementVersion": "1",
+            "acceptanceCriterion": "CSV and PDF export",
+            "judgement": "PARTIALLY_SUPPORTS",
+            "evidenceReferences": [
+              "0x1111111111111111111111111111111111111111111111111111111111111111"
+            ],
+            "citations": [
+              {
+                "sourceId": "s",
+                "start": 0,
+                "end": 15,
+                "quote": "CSV export only"
+              }
+            ],
+            "contradictoryEvidence": [],
+            "missingEvidence": [],
+            "uncertainty": [],
+            "recommendedHumanReview": "Inspect coverage."
+          }
+        ]
+      }
+    },
+    {
+      "mode": "stale",
+      "contextHash": "e88ba177dd9659227ff0499c96be924e4fd36d0d102196244d0aa78071bf7e0c",
+      "wire": [
+        {
+          "schema": "AlignmentOutput",
+          "inputHash": "48f5816ae41dbdc81e8e48fae5d7748554d382fe13d43e6de8ccedcd6bef5fb1",
+          "output": {
+            "findings": [
+              {
+                "projectId": null,
+                "obligationId": "o",
+                "agreementVersion": "2",
+                "acceptanceCriterion": "CSV and PDF export",
+                "judgement": "PARTIALLY_SUPPORTS",
+                "evidenceReferences": [
+                  "0x1111111111111111111111111111111111111111111111111111111111111111"
+                ],
+                "citations": [
+                  {
+                    "citationId": "C1S1"
+                  }
+                ],
+                "contradictoryEvidence": [],
+                "missingEvidence": [],
+                "uncertainty": [],
+                "recommendedHumanReview": "Inspect coverage."
+              }
+            ]
+          },
+          "impactProjection": null
+        }
+      ],
+      "validated": [],
+      "elapsedMs": 1.447,
+      "sources": {
+        "align": [
+          "s"
+        ]
+      },
+      "bytes": {
+        "align": 4235
+      },
+      "calls": 1,
+      "error": "STALE_OR_SUBSTITUTED_ALIGNMENT_CRITERION",
+      "output": null
+    },
+    {
+      "mode": "overclaim",
+      "contextHash": "e88ba177dd9659227ff0499c96be924e4fd36d0d102196244d0aa78071bf7e0c",
+      "wire": [
+        {
+          "schema": "AlignmentOutput",
+          "inputHash": "48f5816ae41dbdc81e8e48fae5d7748554d382fe13d43e6de8ccedcd6bef5fb1",
+          "output": {
+            "findings": [
+              {
+                "projectId": null,
+                "obligationId": "o",
+                "agreementVersion": "1",
+                "acceptanceCriterion": "CSV and PDF export",
+                "judgement": "SUPPORTS",
+                "evidenceReferences": [
+                  "0x1111111111111111111111111111111111111111111111111111111111111111"
+                ],
+                "citations": [
+                  {
+                    "citationId": "C1S1"
+                  }
+                ],
+                "contradictoryEvidence": [],
+                "missingEvidence": [],
+                "uncertainty": [],
+                "recommendedHumanReview": "Inspect coverage."
+              }
+            ]
+          },
+          "impactProjection": null
+        }
+      ],
+      "validated": [],
+      "elapsedMs": 1.292,
+      "sources": {
+        "align": [
+          "s"
+        ]
+      },
+      "bytes": {
+        "align": 4235
+      },
+      "calls": 1,
+      "error": null,
+      "output": {
+        "findings": [
+          {
+            "projectId": null,
+            "obligationId": "o",
+            "agreementVersion": "1",
+            "acceptanceCriterion": "CSV and PDF export",
+            "judgement": "SUPPORTS",
+            "evidenceReferences": [
+              "0x1111111111111111111111111111111111111111111111111111111111111111"
+            ],
+            "citations": [
+              {
+                "sourceId": "s",
+                "start": 0,
+                "end": 15,
+                "quote": "CSV export only"
+              }
+            ],
+            "contradictoryEvidence": [],
+            "missingEvidence": [],
+            "uncertainty": [],
+            "recommendedHumanReview": "Inspect coverage."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -54,6 +54,8 @@ def test_composition_omits_only_repeated_model_explanations_and_preserves_server
     )
     assert projected["grounding"]["assessments"] == [{"requirementId": "R1", "status": "SUPPORTED"}]
     assert projected["analysis"]["scope"]["label"] == "OUT_OF_SCOPE"
-    assert projected["impacts"] == [{"sourceId": "party:one", "level": "INDIRECT"}]
+    assert projected["impacts"] == [
+        {"sourceId": "party:one", "level": "INDIRECT", "linkBasis": "UNVERIFIED"}
+    ]
     assert len(json.dumps(projected)) < len(json.dumps(result)) / 4
     assert result == before

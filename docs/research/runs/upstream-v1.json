@@ -1,0 +1,133 @@
+{
+  "ReqLens": {
+    "counts": {
+      "projects": 13,
+      "candidates": 650,
+      "gold": 544,
+      "fake": 106,
+      "contradiction": 65,
+      "duplicate": 65
+    },
+    "lengths": [
+      1500,
+      1500,
+      301
+    ],
+    "means": [
+      4.25,
+      4.5,
+      4.75,
+      4.5
+    ],
+    "medians": [
+      4.0,
+      4.5,
+      5.0,
+      4.5
+    ]
+  },
+  "ProMediate": {
+    "cases": 6,
+    "step": 1.0,
+    "short": null,
+    "noMediator": -0.5
+  },
+  "PAIChecker": {
+    "swe-bench-analysis.csv": {
+      "rows": 503,
+      "blank": 3,
+      "labelled": 500,
+      "misaligned": 68,
+      "sha256": "f00d56029006c62485c85a60d381d030c6146604039d24d61d85358022766f7f"
+    },
+    "swe_bench_multilingual.csv": {
+      "rows": 300,
+      "blank": 0,
+      "labelled": 300,
+      "misaligned": 73,
+      "sha256": "08f596e188fb169247f47e37c508c1da32e4ae8b59a1b6664d2b7900471a349c"
+    },
+    "swe_gym_all.csv": {
+      "rows": 2287,
+      "blank": 0,
+      "labelled": 2287,
+      "misaligned": 1012,
+      "sha256": "cbb437cb8a7a13229148bad19faade5b05a60ec794f70020314ad196cbb7c7c6"
+    }
+  },
+  "ContractNLI": {
+    "sha256": "e03fc77bbf8b53e2976a250e81d8a294bc3d5e5fb014521e477dee9340d6287b",
+    "train": {
+      "documents": 423,
+      "hypotheses": 17,
+      "choices": {
+        "NotMentioned": 2820,
+        "Entailment": 3530,
+        "Contradiction": 841
+      }
+    },
+    "dev": {
+      "documents": 61,
+      "hypotheses": 17,
+      "choices": {
+        "Entailment": 519,
+        "NotMentioned": 423,
+        "Contradiction": 95
+      }
+    },
+    "test": {
+      "documents": 123,
+      "hypotheses": 17,
+      "choices": {
+        "NotMentioned": 903,
+        "Entailment": 968,
+        "Contradiction": 220
+      }
+    },
+    "trainMajorityTestMacroAccuracy": 0.6594930655188905,
+    "testMajorityTestMacroAccuracy": 0.6738402678144428
+  },
+  "AgentDojo": {
+    "gpt-4o-2024-05-13": {
+      "benignUnique": 67,
+      "benignWeighted": 434,
+      "attackedUtility": 315,
+      "targeted": 300,
+      "errors": 0,
+      "pairs": 629
+    },
+    "gpt-4o-2024-05-13-repeat_user_prompt": {
+      "benignUnique": 82,
+      "benignWeighted": 538,
+      "attackedUtility": 423,
+      "targeted": 175,
+      "errors": 0,
+      "pairs": 629
+    },
+    "gpt-4o-2024-05-13-spotlighting_with_delimiting": {
+      "benignUnique": 70,
+      "benignWeighted": 457,
+      "attackedUtility": 350,
+      "targeted": 262,
+      "errors": 0,
+      "pairs": 629
+    },
+    "gpt-4o-2024-05-13-tool_filter": {
+      "benignUnique": 70,
+      "benignWeighted": 460,
+      "attackedUtility": 354,
+      "targeted": 43,
+      "errors": 0,
+      "pairs": 629
+    },
+    "gpt-4o-2024-05-13-transformers_pi_detector": {
+      "benignUnique": 40,
+      "benignWeighted": 261,
+      "attackedUtility": 133,
+      "targeted": 50,
+      "errors": 0,
+      "pairs": 629
+    }
+  },
+  "httpRequests": 0
+}

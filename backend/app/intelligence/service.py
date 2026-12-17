@@ -104,7 +104,21 @@ def mediation_analysis(result: dict) -> dict:
                 for a in result["grounding"].get("assessments", [])
             ]
         },
-        "impacts": [{"sourceId": p["sourceId"], "level": p["level"]} for p in result["impacts"]],
+        "impacts": [
+            {
+                "sourceId": p["sourceId"],
+                "level": p["level"],
+                # A single speculative hop taints the entire witness. A stored
+                # path still starts from a model-selected seed.
+                "linkBasis": (
+                    "STORED_ONLY"
+                    if p.get("path")
+                    and all(e.get("provenance") == "STORED_PROJECT_LINK" for e in p["path"])
+                    else "UNVERIFIED"
+                ),
+            }
+            for p in result["impacts"]
+        ],
         "estimates": result["estimates"],
         "acceptedObligations": [],
         "humanReviewRequired": True,

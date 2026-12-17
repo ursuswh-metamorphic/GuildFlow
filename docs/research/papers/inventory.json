@@ -1,0 +1,32 @@
+{
+  "A": [
+    "(2024)_AgentDojo_Dynamic_Environment_Evaluate_Prompt_Injection_Attack_Defense_LLM_Agents.pdf",
+    26,
+    "349884fffbf43282591c5accffd57bb651632f38e412fe303114941bdd111b05"
+  ],
+  "C": [
+    "Defeating Prompt Injections by Design.pdf",
+    125,
+    "f0c8aa7efcb5b17ff915a0d11bb3ce9ff224dde8c2da79c50a5fc8117fd69410"
+  ],
+  "P": [
+    "PAIChecker Uncovering and Checking PR-Issue Misalignment in SWE-Bench-Like Benchmarks.pdf",
+    13,
+    "adb7b22c62f7e1ccac118817d805ed5c27686f1779f041fc3337acedfc8284a0"
+  ],
+  "N": [
+    "(2021)_ContractNLI_Dataset_for_Document_level_NL_Inference_Contracts.pdf",
+    13,
+    "a60bfb31fb5d9b5aa7697715380e241a47704049913f0b8dd3c48401fd2bccd3"
+  ],
+  "M": [
+    "(2026)_ProMediate A Socio-cognitive framework for evaluating proactive agents in multi-party negotiation.pdf",
+    35,
+    "bfa28b64081799f777d7b1354df3b6dd09e1e33e2d7282fb4d54c03b2fb668be"
+  ],
+  "R": [
+    "(2026)_ReqLens_Interactive_Evidence_Grounded_Multi_Agent_Doc_Requirements_Generation.pdf",
+    8,
+    "8b25a10da9b0751c8af401a88a93213a6c52b305f40bff742157ac556f273df8"
+  ]
+}

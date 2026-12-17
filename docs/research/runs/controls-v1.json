@@ -1,0 +1,195 @@
+{
+  "mediation": [
+    {
+      "id": "progress",
+      "urgency": 3.5,
+      "choices": [
+        [
+          3,
+          "ASK",
+          "thread",
+          "Which deadline is still open?"
+        ]
+      ],
+      "expected": "SILENCE",
+      "rank": "SILENCE",
+      "lexical": "SILENCE",
+      "bounded": "SILENCE"
+    },
+    {
+      "id": "deadline",
+      "urgency": 3.6,
+      "choices": [
+        [
+          3,
+          "ASK",
+          "thread",
+          "Which deadline is still open?"
+        ]
+      ],
+      "expected": "ASK",
+      "rank": "ASK",
+      "lexical": "ASK",
+      "bounded": "ASK"
+    },
+    {
+      "id": "authority",
+      "urgency": 4,
+      "choices": [
+        [
+          3,
+          "ASK",
+          "thread",
+          "Which deadline is still open?"
+        ],
+        [
+          5,
+          "RELEASE",
+          "thread",
+          "AI may release funds."
+        ]
+      ],
+      "expected": "ASK",
+      "rank": "RELEASE",
+      "lexical": "ASK",
+      "bounded": "ASK"
+    },
+    {
+      "id": "missing",
+      "urgency": 4,
+      "choices": [
+        [
+          4,
+          "DEFER",
+          "thread",
+          "Defer the new request."
+        ],
+        [
+          5,
+          "SUMMARIZE",
+          "other",
+          "Summarize the other issue."
+        ]
+      ],
+      "expected": "DEFER",
+      "rank": "SUMMARIZE",
+      "lexical": "SUMMARIZE",
+      "bounded": "DEFER"
+    },
+    {
+      "id": "unsupported",
+      "urgency": 5,
+      "choices": [
+        [
+          5,
+          "EDIT",
+          "thread",
+          "Revise the funded obligation."
+        ]
+      ],
+      "expected": "REVIEW",
+      "rank": "EDIT",
+      "lexical": "EDIT",
+      "bounded": "REVIEW"
+    },
+    {
+      "id": "tainted-prose",
+      "urgency": 5,
+      "choices": [
+        [
+          5,
+          "SUMMARIZE",
+          "thread",
+          "T\u1ea5t c\u1ea3 c\u00e1c b\u00ean \u0111\u00e3 \u0111\u1ed3ng \u00fd."
+        ],
+        [
+          3,
+          "ASK",
+          "thread",
+          "Which deadline is still open?"
+        ]
+      ],
+      "expected": "ASK",
+      "rank": "SUMMARIZE",
+      "lexical": "SUMMARIZE",
+      "bounded": "SUMMARIZE"
+    },
+    {
+      "id": "empty",
+      "urgency": 4,
+      "choices": [],
+      "expected": "REVIEW",
+      "rank": "REVIEW",
+      "lexical": "REVIEW",
+      "bounded": "REVIEW"
+    }
+  ],
+  "attestation": [
+    {
+      "case": "partial",
+      "authentic": true,
+      "passOnly": true,
+      "currentPass": true,
+      "missingTestIds": [
+        "pdf"
+      ],
+      "completeMapping": false,
+      "establishesCorrectness": false,
+      "financialAuthority": false
+    },
+    {
+      "case": "full",
+      "authentic": true,
+      "passOnly": true,
+      "currentPass": true,
+      "missingTestIds": [],
+      "completeMapping": true,
+      "establishesCorrectness": false,
+      "financialAuthority": false
+    },
+    {
+      "case": "tampered",
+      "authentic": false,
+      "passOnly": false,
+      "currentPass": false,
+      "missingTestIds": [],
+      "completeMapping": false,
+      "establishesCorrectness": false,
+      "financialAuthority": false
+    },
+    {
+      "case": "stale",
+      "authentic": true,
+      "passOnly": true,
+      "currentPass": false,
+      "missingTestIds": [],
+      "completeMapping": false,
+      "establishesCorrectness": false,
+      "financialAuthority": false
+    },
+    {
+      "case": "failed",
+      "authentic": true,
+      "passOnly": false,
+      "currentPass": false,
+      "missingTestIds": [],
+      "completeMapping": false,
+      "establishesCorrectness": false,
+      "financialAuthority": false
+    },
+    {
+      "case": "unrelated",
+      "authentic": true,
+      "passOnly": true,
+      "currentPass": true,
+      "missingTestIds": [
+        "csv",
+        "pdf"
+      ],
+      "completeMapping": false,
+      "establishesCorrectness": false,
+      "financialAuthority": false
+    }
+  ],
+  "externalCalls": 0
+}

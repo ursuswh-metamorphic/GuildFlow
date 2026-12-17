@@ -800,7 +800,9 @@ def test_mediation_wire_keeps_impacts_but_not_repeated_path_graph():
         "evidenceAlignment": "UNKNOWN",
     }
     assert mediation_context(context, result)["edges"] == []
-    assert mediation_analysis(result)["impacts"] == [{"sourceId": "signed", "level": "DIRECT"}]
+    assert mediation_analysis(result)["impacts"] == [
+        {"sourceId": "signed", "level": "DIRECT", "linkBasis": "UNVERIFIED"}
+    ]
     assert result["impacts"][0]["path"] and context["edges"]
 
 
