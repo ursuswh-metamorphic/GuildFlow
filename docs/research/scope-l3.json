@@ -1,0 +1,143 @@
+{
+  "columns": [
+    "id",
+    "topic",
+    "discussion",
+    "signedClauses",
+    "authoredExpectations"
+  ],
+  "cases": [
+    [
+      "A",
+      "export",
+      "Export CSV and export PDF.",
+      [
+        "Export CSV.",
+        "Do not export PDF."
+      ],
+      [
+        [
+          "Export CSV",
+          "IN_SCOPE",
+          [
+            1
+          ]
+        ],
+        [
+          "export PDF",
+          "CONFLICTING",
+          [
+            2
+          ]
+        ]
+      ]
+    ],
+    [
+      "B",
+      "booking",
+      "Book tables and chairs.",
+      [
+        "Web booking only."
+      ],
+      [
+        [
+          "Book tables and chairs",
+          "INSUFFICIENT_INFORMATION",
+          []
+        ]
+      ]
+    ],
+    [
+      "C",
+      "access",
+      "Allow member access and grant guest access.",
+      [
+        "Allow member access.",
+        "Do not grant guest access."
+      ],
+      [
+        [
+          "Allow member access",
+          "IN_SCOPE",
+          [
+            1
+          ]
+        ],
+        [
+          "grant guest access",
+          "CONFLICTING",
+          [
+            2
+          ]
+        ]
+      ]
+    ],
+    [
+      "D",
+      "billing",
+      "Create invoices and send reminders.",
+      [
+        "Create invoices.",
+        "Excluded: send reminders."
+      ],
+      [
+        [
+          "Create invoices",
+          "IN_SCOPE",
+          [
+            1
+          ]
+        ],
+        [
+          "send reminders",
+          "OUT_OF_SCOPE",
+          [
+            2
+          ]
+        ]
+      ]
+    ],
+    [
+      "E",
+      "payment",
+      "Pay if signed and verified.",
+      [
+        "Pay if signed and verified."
+      ],
+      [
+        [
+          "Pay if signed and verified",
+          "IN_SCOPE",
+          [
+            1
+          ]
+        ]
+      ]
+    ],
+    [
+      "F",
+      "media",
+      "Upload videos and captions.",
+      [
+        "Upload videos.",
+        "Excluded: upload captions."
+      ],
+      [
+        [
+          "Upload videos",
+          "IN_SCOPE",
+          [
+            1
+          ]
+        ],
+        [
+          "Upload captions",
+          "OUT_OF_SCOPE",
+          [
+            2
+          ]
+        ]
+      ]
+    ]
+  ]
+}

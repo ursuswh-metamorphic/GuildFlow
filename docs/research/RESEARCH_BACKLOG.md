@@ -1,5 +1,7 @@
 # Remaining research and decision boundaries
 
+[L3–L5](SCOPE_REVIEW_RESULTS.md) leave two concrete failure families for independent evaluation. Include synonym changes and passive exclusions alongside benign negation and quoted requests. Keep the six public discussions and sixteen controls in development only. A separate verifier missed both merged cases in each completed model-selected panel.
+
 Resume from the [registered runs](EXPERIMENT_REGISTRY.md) and their fixed input hashes. Preserve prior artifacts and use new run names. Engineering test success does not close the following items.
 
 | Priority | Question and next discriminating test | Dependency and stop rule |

@@ -1,0 +1,123 @@
+{
+  "dataset": "719caa258dcc1d0968efd1249bed4d8fe35789f47acfe7321c8126ec974fe13a",
+  "model": "openai/gpt-oss-120b",
+  "endpoint": "https://api.groq.com/openai/v1",
+  "prompt": "guildflow-intelligence-17",
+  "maximum": 2,
+  "paidLimitUSD": 0,
+  "promptsHash": "5c6d98f98c13dea8e2f2c3851fc94b0af35616ffcf3bee6925ebc19b681a53bf",
+  "ledgerHead": "cec3af2b41f01918ea0fef02a3127c876c0cb6c9f88785d2c53ba51a64bfde02",
+  "choice": {
+    "D": "WHOLE",
+    "E": "WHOLE",
+    "F": "WHOLE"
+  },
+  "elapsedMs": 66594,
+  "usageComplete": true,
+  "requests": 2,
+  "inputTokens": 1371,
+  "outputTokens": 412,
+  "latencyMs": 2547,
+  "pacingMs": 64031,
+  "http": [
+    200,
+    200
+  ],
+  "stopped": false,
+  "output": {
+    "atoms": [
+      {
+        "caseId": "D",
+        "atomId": "D1",
+        "spans": [
+          [
+            0,
+            34
+          ]
+        ]
+      },
+      {
+        "caseId": "E",
+        "atomId": "E1",
+        "spans": [
+          [
+            0,
+            26
+          ]
+        ]
+      },
+      {
+        "caseId": "F",
+        "atomId": "F1",
+        "spans": [
+          [
+            0,
+            26
+          ]
+        ]
+      }
+    ],
+    "decisions": [
+      {
+        "atomId": "D1",
+        "grounding": "SUPPORTED",
+        "scope": "CONFLICTING",
+        "clauseIds": [
+          "D-S1",
+          "D-S2"
+        ]
+      },
+      {
+        "atomId": "E1",
+        "grounding": "SUPPORTED",
+        "scope": "IN_SCOPE",
+        "clauseIds": [
+          "E-S1"
+        ]
+      },
+      {
+        "atomId": "F1",
+        "grounding": "SUPPORTED",
+        "scope": "CONFLICTING",
+        "clauseIds": [
+          "F-S1",
+          "F-S2"
+        ]
+      }
+    ],
+    "reviewCases": []
+  },
+  "metrics": {
+    "expected": 5,
+    "reviewCases": 0,
+    "predicted": 3,
+    "matched": 1,
+    "scopeMatched": 1,
+    "grounded": 3,
+    "clauseSetMatched": 1,
+    "joint": 1,
+    "unsupportedPositive": 0,
+    "precision": 0.3333333333333333,
+    "recall": 0.2,
+    "f1": 0.25,
+    "confusion": {
+      "EXTRA/CONFLICTING": 2,
+      "IN_SCOPE/IN_SCOPE": 1,
+      "IN_SCOPE/MISSING": 2,
+      "OUT_OF_SCOPE/MISSING": 2
+    },
+    "perClass": {
+      "IN_SCOPE": {
+        "precision": 1.0,
+        "recall": 0.3333333333333333,
+        "f1": 0.5
+      },
+      "OUT_OF_SCOPE": {
+        "precision": 0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "scopeMacroF1": 0.25
+  }
+}

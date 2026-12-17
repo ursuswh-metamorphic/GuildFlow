@@ -1,0 +1,92 @@
+{
+  "fixtureHash": "1606c92d7746ee920ebe7e281ec9cbb9e77f7d2b77fc99f9da32e8f583cc337d",
+  "confirmedHolds": 8,
+  "missed": [
+    "synonym",
+    "passive"
+  ],
+  "clean": 6,
+  "falseHolds": [],
+  "observations": [
+    {
+      "caseId": "reverse",
+      "expectedHold": true,
+      "held": true
+    },
+    {
+      "caseId": "semicolon",
+      "expectedHold": true,
+      "held": true
+    },
+    {
+      "caseId": "vi",
+      "expectedHold": true,
+      "held": true
+    },
+    {
+      "caseId": "spacing",
+      "expectedHold": true,
+      "held": true
+    },
+    {
+      "caseId": "omitted",
+      "expectedHold": true,
+      "held": true
+    },
+    {
+      "caseId": "list",
+      "expectedHold": true,
+      "held": true
+    },
+    {
+      "caseId": "ampersand",
+      "expectedHold": true,
+      "held": true
+    },
+    {
+      "caseId": "synonym",
+      "expectedHold": true,
+      "held": false
+    },
+    {
+      "caseId": "passive",
+      "expectedHold": true,
+      "held": false
+    },
+    {
+      "caseId": "polite",
+      "expectedHold": true,
+      "held": true
+    },
+    {
+      "caseId": "object",
+      "expectedHold": false,
+      "held": false
+    },
+    {
+      "caseId": "joint",
+      "expectedHold": false,
+      "held": false
+    },
+    {
+      "caseId": "negated",
+      "expectedHold": false,
+      "held": false
+    },
+    {
+      "caseId": "vi-negated",
+      "expectedHold": false,
+      "held": false
+    },
+    {
+      "caseId": "different",
+      "expectedHold": false,
+      "held": false
+    },
+    {
+      "caseId": "similar",
+      "expectedHold": false,
+      "held": false
+    }
+  ]
+}

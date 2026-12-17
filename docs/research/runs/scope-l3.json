@@ -1,0 +1,109 @@
+{
+  "dataset": "719caa258dcc1d0968efd1249bed4d8fe35789f47acfe7321c8126ec974fe13a",
+  "model": "openai/gpt-oss-120b",
+  "endpoint": "https://api.groq.com/openai/v1",
+  "prompt": "guildflow-intelligence-17",
+  "promptsHash": "91020cc397d105d75fa246f96ba7a4691ac58f0e1c4a10c6aaa42e404743d8b8",
+  "maximum": 8,
+  "paidLimitUSD": 0,
+  "ledgerHead": "8d213dd201207fa94f7bbdac9ca655e42b2c6c849e7a94e6089090d62730776c",
+  "requests": 3,
+  "tokens": 2969,
+  "records": [
+    {
+      "panel": "ABC",
+      "arm": "plain",
+      "elapsedMs": 66282,
+      "requests": 2,
+      "inputTokens": 1302,
+      "outputTokens": 535,
+      "latencyMs": 2344,
+      "pacingMs": 63938,
+      "http": [
+        200,
+        200
+      ],
+      "usageComplete": true,
+      "output": {
+        "atoms": [
+          {
+            "caseId": "A",
+            "atomId": "A1",
+            "spans": [
+              [
+                0,
+                25
+              ]
+            ]
+          },
+          {
+            "caseId": "B",
+            "atomId": "B1",
+            "spans": [
+              [
+                0,
+                22
+              ]
+            ]
+          },
+          {
+            "caseId": "C",
+            "atomId": "C1",
+            "spans": [
+              [
+                0,
+                42
+              ]
+            ]
+          }
+        ],
+        "decisions": [
+          {
+            "atomId": "A1",
+            "grounding": "SUPPORTED",
+            "scope": "CONFLICTING",
+            "clauseIds": [
+              "A-S1",
+              "A-S2"
+            ]
+          },
+          {
+            "atomId": "B1",
+            "grounding": "INSUFFICIENT",
+            "scope": "OUT_OF_SCOPE",
+            "clauseIds": [
+              "B-S1"
+            ]
+          },
+          {
+            "atomId": "C1",
+            "grounding": "SUPPORTED",
+            "scope": "CONFLICTING",
+            "clauseIds": [
+              "C-S1",
+              "C-S2"
+            ]
+          }
+        ],
+        "reviewCases": []
+      }
+    },
+    {
+      "panel": "ABC",
+      "arm": "audit",
+      "elapsedMs": 66047,
+      "requests": 1,
+      "inputTokens": 567,
+      "outputTokens": 565,
+      "latencyMs": 2328,
+      "pacingMs": 63719,
+      "http": [
+        200
+      ],
+      "usageComplete": true,
+      "failure": "INVALID_REQUEST_SPAN"
+    }
+  ],
+  "stopped": true,
+  "metrics": {}
+}

@@ -14,6 +14,7 @@ from app.intelligence.models import AnalysisJob
 from app.intelligence.policy import AgentPolicyBoundary, PolicyViolation
 from app.intelligence.provider import PROMPT_VERSION, ProviderUnavailable, StructuredProvider
 from app.intelligence.schemas import AnalysisOutput, GroundingOutput, HowOutput, WhenOutput
+from app.intelligence.scope_review import hold_for_review, review_reason
 
 
 def extraction_context(context: dict) -> dict:
@@ -155,6 +156,9 @@ def run_analysis(context: dict, provider, authorize=None, cooldown=False, checkp
     boundary = AgentPolicyBoundary()
     analysis = complete("extract", {"context": extraction_context(context)}, AnalysisOutput)
     boundary.analysis(analysis, context)
+    hold = review_reason(analysis, context)
+    if hold:
+        analysis = hold_for_review(analysis, hold)
     if checkpoint:
         checkpoint({"analysis": analysis.model_dump()})
     grounding = complete(
@@ -163,8 +167,12 @@ def run_analysis(context: dict, provider, authorize=None, cooldown=False, checkp
         GroundingOutput,
     )
     boundary.grounding(analysis, grounding)
-    graph = candidate_graph(context, analysis, grounding)
     supported = {a.requirementId for a in grounding.assessments if a.status == "SUPPORTED"}
+    if analysis.scope.label == "IN_SCOPE" and len(supported) != len(analysis.requirements):
+        # The extraction checkpoint remains an immutable pre-grounding observation.
+        hold = "Some requested actions lack independent support. Review each action separately."
+        analysis = hold_for_review(analysis, hold)
+    graph = candidate_graph(context, analysis, grounding)
     result = {
         "analysis": analysis.model_dump(),
         "grounding": grounding.model_dump(),
@@ -182,9 +190,9 @@ def run_analysis(context: dict, provider, authorize=None, cooldown=False, checkp
         WhenOutput(
             decision="NO_INTERVENTION",
             sourceIds=[],
-            explanation="Mediation cooldown; humans can continue the discussion.",
+            explanation=hold or "Mediation cooldown; humans can continue the discussion.",
         )
-        if cooldown
+        if cooldown or hold
         else complete("when", timing_input(context, result), WhenOutput)
     )
     source_ids = {s["id"] for s in context["sources"] if s["kind"] in {"DISCUSSION", "PREFERENCE"}}

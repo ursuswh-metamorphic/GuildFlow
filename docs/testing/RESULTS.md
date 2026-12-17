@@ -1,5 +1,18 @@
 # Research checks · 17 December 2026
 
+## Scope review follow-up
+
+[Baseline d201825](https://github.com/ursuswh-metamorphic/GuildFlow/actions/runs/50057177221) passed 485 Python, 69 Node, 50 Foundry and 37 browser/design checks before this change. The [new results](../research/SCOPE_REVIEW_RESULTS.md) include the failed L3 extraction. Three read-only journal exports matched the checked-in JSON exactly. Six actual Groq Free requests consumed 5,979 reported tokens. All pytest provider traffic below is simulated.
+
+Executed from backend with the locked environment. The initial scope regression set produced 5 failures and 4 passes before the guard. First complete offline run after implementation produced 360 passes, 157 skips, 2 failures and 1 warning. Both older scripted replays expected calls the new holds prevent. Mixed export and billing now use 8 instead of 12 simulated requests. A clean fixture still exercises all 12. Insufficient support now stops after 2 instead of 3 calls. Replays check the resulting label and withheld mediation. The historical live results were left intact.
+
+* `python -m scripts.scope_controls` reproduced 8 correct holds, 2 misses, 6 clean controls and zero false holds after refinement.
+* `python -m pytest -q tests/test_research_free.py tests/test_research_v4.py tests/test_scope_review.py tests/test_scope_replay.py tests/test_research_choices.py tests/test_research_scope.py --disable-warnings --tb=short` passed 61 with one warning.
+* `ruff check .` and `ruff format --check .` passed, 219 files formatted.
+* `python -m pytest -q --disable-warnings` with the integration database, chain E2E and executor RPC environment variables unset passed 363 with 157 skipped and one warning in 20.96 s. Skips are excluded from the pass count.
+
+## Earlier research checks
+
 Exact [0f6e8c8 run](https://github.com/ursuswh-metamorphic/GuildFlow/actions/runs/50040157545), job 154259939971, passed 483 Python tests with one warning in 351.66 s, 69 Node, 50 Foundry and 37 browser/design tests with zero audit findings. After H1/H2, python -m pytest -q --disable-warnings locally yielded 328 passed, 157 integration skips and one warning in 22.33 s. Ruff check . and ruff format --check . passed on 210 files. The two new [historical controls](../research/HISTORICAL_RECONCILIATION.md) use no credentials or model. The archived run predates those two tests.
 
 Windows backend venv, test DB and chain opt-ins unset. From backend, python -m pytest -q --disable-warnings recorded 326 passed, 157 skipped, one warning in 23.00 s. Ruff check . and ruff format --check . passed (208 files). [Earlier exact implementation CI](https://github.com/ursuswh-metamorphic/GuildFlow/actions/runs/50034955976) at 6c7248c passed 465 Python, 69 Node, 50 Foundry and 37 browser/design tests. That run predates the follow-up experiment scripts. [Integration, failures and recovery](../research/PRODUCTION_INTEGRATION_REPORT.md) · [commands](../research/REPRODUCTION_REPORT.md) · [actual model results, 12 HTTP 200](../research/LIVE_MIXED_SCOPE.md). No public broadcast or owner key access.

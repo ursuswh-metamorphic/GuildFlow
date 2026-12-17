@@ -37,7 +37,7 @@ def test_selection_controls_do_not_turn_silence_into_consent():
         ("normal", 4, None),
         ("silent", 3, None),
         ("cooldown", 2, None),
-        ("unsupported", 3, None),
+        ("unsupported", 2, None),
         ("foreign", 1, "UNKNOWN_IMPACT_REFERENCE"),
         ("forged", 1, "INVALID_CITATION_REFERENCE"),
         ("consent", 4, "MODEL_ASSERTED_PARTICIPANT_CONSENT"),
@@ -56,6 +56,9 @@ def test_production_replay(mode, calls, error):
         assert record["output"]["humanReviewRequired"]
         assert record["output"]["acceptedObligations"] == []
         assert (record["output"]["mediation"] is None) == (mode != "normal")
+        if mode == "unsupported":
+            assert record["output"]["analysis"]["scope"]["label"] == "AMBIGUOUS"
+            assert record["output"]["when"]["decision"] == "NO_INTERVENTION"
 
 
 def test_projected_provenance_is_visible_on_actual_wire():

@@ -1,6 +1,6 @@
 # GuildFlow research and engineering decision · 17 December 2026
 
-**Keep AI advisory and supervised. Adopt only the change that preserves impact-link provenance.** A pipeline can finish successfully and still collapse a mixed request into an incorrect scope decision. The strongest live evidence is a failure case. Engineering verification and scientific acceptance remain separate.
+**Keep AI advisory and supervised.** The original study adopted impact-link provenance. The [L3–L5 follow-up](SCOPE_REVIEW_RESULTS.md) also adds a conservative hold on collective scope conclusions. Experimental segmentation remains outside the application. A pipeline can finish successfully and still collapse a mixed request into an incorrect scope decision. The original report below records the earlier decision and costs.
 
 ## A · What the original work contributes
 

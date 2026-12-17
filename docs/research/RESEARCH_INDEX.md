@@ -1,5 +1,7 @@
 # GuildFlow research · 17 December 2026
 
+Latest [scope review results](SCOPE_REVIEW_RESULTS.md) cover the incomplete paired comparison, alternative segmentations, verification calls and the application review hold. The public replay includes failures and requires no API key.
+
 Start with the [decision report](FINAL_RESEARCH_ENGINEERING_REPORT.md). The [critical review](CRITICAL_REVIEW.md) answers the 20 review questions separately for each stream. The [backlog](RESEARCH_BACKLOG.md) distinguishes further experiments from owner decisions.
 
 ## Evidence chain

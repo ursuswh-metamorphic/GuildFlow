@@ -51,7 +51,17 @@ def test_authorization_scope_and_error_stop(tmp_path):
         summarize(ledger.path)
 
 
-def test_two_arms_use_at_most_twelve_requests(tmp_path):
+@pytest.mark.parametrize("mixed,requests,label", [(True, 8, "AMBIGUOUS"), (False, 12, "IN_SCOPE")])
+def test_two_arms_use_at_most_twelve_requests(tmp_path, monkeypatch, mixed, requests, label):
+    if not mixed:
+        # Exercise the full cap with clean mock inputs. The original export and
+        # billing discussions now stop before timing and composition.
+        fixtures = contexts()
+        for ctx in fixtures:
+            ctx["sources"][1]["text"] = "Add an offline report."
+            ctx["sources"][0]["text"] = "Add an offline report."
+        monkeypatch.setattr("scripts.research_free.contexts", lambda: fixtures)
+        monkeypatch.setattr("scripts.research_summary.contexts", lambda: fixtures)
     ledger = fixture_ledger(tmp_path)
     cfg = Settings(
         ai_enabled=True,
@@ -92,13 +102,16 @@ def test_two_arms_use_at_most_twelve_requests(tmp_path):
         )
 
     assert study(cfg, ledger, httpx.MockTransport(respond))
-    assert len([v for v in ledger.values() if v.get("kind") == "RESERVED"]) == 12
+    assert len([v for v in ledger.values() if v.get("kind") == "RESERVED"]) == requests
     assert "atomize" not in TASKS
     report = summarize(ledger.path)
-    assert report["requests"] == 12 and report["reportedTokens"] == 24
+    assert report["requests"] == requests and report["reportedTokens"] == requests * 2
     assert "offline report" not in json.dumps(report)
     assert "Export CSV" not in json.dumps(report)
-    assert report["results"][0]["decisions"]["groupScope"] == "IN_SCOPE"
+    assert [r["decisions"]["groupScope"] for r in report["results"] if r["arm"] == "product"] == [
+        label,
+        label,
+    ]
     assert "scope" not in report["results"][0]["decisions"]["items"][0]
     ledger.path.write_text(ledger.path.read_text().replace("Scripted", "Changed"))
     with pytest.raises(ValueError, match="LEDGER_HASH_CHANGED"):

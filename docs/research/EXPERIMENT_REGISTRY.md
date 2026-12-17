@@ -1,5 +1,7 @@
 # Experiment registry · 17 December 2026
 
+**Follow-up at baseline d201825.** [L3](SCOPE_L3.md) stopped on invalid extraction after three calls. [L4](SCOPE_L4.md) used two fresh calls for D–F and [L5](SCOPE_L5.md) used one with locally supplied boundaries. [Outcomes, costs and offline controls](SCOPE_REVIEW_RESULTS.md) supersede earlier totals for this extension only. The original entries below describe the earlier study.
+
 Base app 066228ff1e35064b21cf3e8e97be032f7d1d46e6, revised app and initial instruments 6c7248cb0eb20a38ea421cee0d93288d998f0673. Expanded probes and L1 harness fab240ef029b2e94d164b15d4678af5536d6ba04. Upstream commits and commands in [report](REPRODUCTION_REPORT.md). See [hypotheses](HYPOTHESIS_REGISTER.md). All controls except L1 used zero model tokens and no purchased compute. CPU time was not separately metered. Results are descriptive on finite fixtures or named upstream artifacts. No confidence intervals for dependent, authored controls. No historical pilot relabelled.
 
 | ID | Exposed inputs and actual method | Observations and first limit | Decision |

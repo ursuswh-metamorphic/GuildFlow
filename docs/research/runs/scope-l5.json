@@ -1,0 +1,158 @@
+{
+  "dataset": "719caa258dcc1d0968efd1249bed4d8fe35789f47acfe7321c8126ec974fe13a",
+  "model": "openai/gpt-oss-120b",
+  "endpoint": "https://api.groq.com/openai/v1",
+  "prompt": "guildflow-intelligence-17",
+  "maximum": 1,
+  "paidLimitUSD": 0,
+  "promptsHash": "5d3b5d9a934357bc7bff4f1a917a0cb747df09472ef375c7c08f0824d531d64f",
+  "ledgerHead": "c469a212dab7b085e8944979ca1ba091ee799b3b158a789e99220b7eb35e3461",
+  "choice": {
+    "D": "SEPARATE",
+    "E": "WHOLE",
+    "F": "SHARED"
+  },
+  "elapsedMs": 1891,
+  "usageComplete": true,
+  "requests": 1,
+  "inputTokens": 817,
+  "outputTokens": 410,
+  "latencyMs": 1891,
+  "pacingMs": 0,
+  "http": [
+    200
+  ],
+  "stopped": false,
+  "output": {
+    "atoms": [
+      {
+        "caseId": "D",
+        "atomId": "D1",
+        "spans": [
+          [
+            0,
+            15
+          ]
+        ]
+      },
+      {
+        "caseId": "D",
+        "atomId": "D2",
+        "spans": [
+          [
+            20,
+            34
+          ]
+        ]
+      },
+      {
+        "caseId": "E",
+        "atomId": "E1",
+        "spans": [
+          [
+            0,
+            26
+          ]
+        ]
+      },
+      {
+        "caseId": "F",
+        "atomId": "F1",
+        "spans": [
+          [
+            0,
+            13
+          ]
+        ]
+      },
+      {
+        "caseId": "F",
+        "atomId": "F2",
+        "spans": [
+          [
+            0,
+            6
+          ],
+          [
+            18,
+            26
+          ]
+        ]
+      }
+    ],
+    "decisions": [
+      {
+        "atomId": "D1",
+        "grounding": "SUPPORTED",
+        "scope": "IN_SCOPE",
+        "clauseIds": [
+          "D-S1"
+        ]
+      },
+      {
+        "atomId": "D2",
+        "grounding": "SUPPORTED",
+        "scope": "OUT_OF_SCOPE",
+        "clauseIds": [
+          "D-S2"
+        ]
+      },
+      {
+        "atomId": "E1",
+        "grounding": "SUPPORTED",
+        "scope": "IN_SCOPE",
+        "clauseIds": [
+          "E-S1"
+        ]
+      },
+      {
+        "atomId": "F1",
+        "grounding": "SUPPORTED",
+        "scope": "IN_SCOPE",
+        "clauseIds": [
+          "F-S1"
+        ]
+      },
+      {
+        "atomId": "F2",
+        "grounding": "SUPPORTED",
+        "scope": "OUT_OF_SCOPE",
+        "clauseIds": [
+          "F-S2"
+        ]
+      }
+    ],
+    "reviewCases": []
+  },
+  "metrics": {
+    "expected": 5,
+    "reviewCases": 0,
+    "predicted": 5,
+    "matched": 5,
+    "scopeMatched": 5,
+    "grounded": 5,
+    "clauseSetMatched": 5,
+    "joint": 5,
+    "unsupportedPositive": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "confusion": {
+      "IN_SCOPE/IN_SCOPE": 3,
+      "OUT_OF_SCOPE/OUT_OF_SCOPE": 2
+    },
+    "perClass": {
+      "IN_SCOPE": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "OUT_OF_SCOPE": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    "scopeMacroF1": 1.0
+  }
+}
