@@ -17,6 +17,10 @@ from types import SimpleNamespace
 
 # Only these reviewed, pure function bodies may execute. No module initialization.
 PURE = {
+    "compute_similarity": "0ad858a749a6fef80b008256c3bc6e0bb09693c14e47b379aa115994087ac6ae",
+    "compute_saliency": "508d75448ddde9c444af03e865dab92430366cf07d253c3c3fbd9ba340220c2e",
+    "recalibrate_all_saliency": "0b8504f89b039ecc7c5552611c2ed75cfbcb0fd6098eeef69ce02df013df0201",
+    "retrieve_top_k": "0a36e6c7e32bd96faab48bcd46460bf16110d9f490a595993c156bd6c59767b2",
     "utility": "9cf079808476fe13cfae1dfcef892c52fb1027f8be1b86f43b191d22fa476757",
     "get_all_readers": "d3ea930066a554f0610fa6f5868b853f24eac2c37de84c7fbd91b769d3b3987b",
     "get_all_sources": "8687291cb9135972705ff35e985f107ce462bce9a600183eca38d5a9bcfa8f42",
@@ -47,8 +51,66 @@ def reviewed(path, name, cls=None):
         },
         "re": re,
     }
+    if name == "compute_similarity":
+        import numpy as np
+
+        namespace.update(np=np, float=float)
+    elif name == "compute_saliency":
+        namespace.update(
+            max=max, hasattr=hasattr, compute_similarity=reviewed(path, "compute_similarity")
+        )
+    elif name == "recalibrate_all_saliency":
+        namespace.update(compute_saliency=reviewed(path, "compute_saliency"))
+    elif name == "retrieve_top_k":
+        namespace.update(
+            sorted=sorted,
+            MentalObjectType=SimpleNamespace(MEMORY_LONG_TERM="long", MEMORY_SHORT_TERM="short"),
+        )
     exec(compile(source, name, "exec", flags=__future__.annotations.compiler_flag), namespace)
     return namespace[name]
+
+
+def memory_probe(root):
+    directory = root / "ProMediate-Eval/thoughtful_agents"
+    update = reviewed(directory / "utils/saliency.py", "recalibrate_all_saliency")
+    retrieve = reviewed(directory / "models/memory.py", "retrieve_top_k", "MemoryStore")
+    # Same synthetic vectors and top-two budget, no private conversation or encoder.
+    rows = [
+        ("old-constraint", 1, [0, 1], 1.1),
+        ("superseded", 3, [1, 0], 1.2),
+        ("topic", 8, [1, 0], 1),
+        ("peripheral", 9, [0.6, 0.8], 1),
+        ("future", 11, [1, 0], 1),
+    ]
+    query = SimpleNamespace(
+        turn_number=10, embedding=[1, 0], interpretation=True, interpretation_embedding=[0, 1]
+    )
+    expected = {"topic", "old-constraint"}
+    report = {}
+    for mode in ("recency", "default", "decay", "active", "active-raw"):
+        items = [
+            SimpleNamespace(id=name, last_accessed_turn=turn, embedding=v, weight=w, saliency=2.0)
+            for name, turn, v, w in rows
+        ]
+        update(
+            items,
+            query,
+            decay_factor=0.8 if mode == "decay" else 1.0,
+            b=0 if mode == "active-raw" else 1,
+        )
+        if mode.startswith("active"):
+            items = [x for x in items if x.last_accessed_turn <= 10 and x.id != "superseded"]
+        if mode == "recency":
+            chosen = [x for x in reversed(items) if x.last_accessed_turn <= 10][:2]
+        else:
+            chosen = retrieve(SimpleNamespace(long_term_memory=items), 2, threshold=0.25)
+        ids = [x.id for x in chosen]
+        report[mode] = dict(
+            chosen=ids,
+            relevant=len(expected.intersection(ids)),
+            scores={x.id: round(x.saliency, 6) for x in items},
+        )
+    return dict(fixture=rows, expected=sorted(expected), observed=report, providerCalls=0)
 
 
 def requirements(root):
@@ -253,4 +315,5 @@ def audit(root):
 
 
 if __name__ == "__main__":
-    print(json.dumps(audit(Path(sys.argv[1])), indent=2))
+    run = memory_probe if sys.argv[2:] == ["--memory"] else audit
+    print(json.dumps(run(Path(sys.argv[1])), indent=2))

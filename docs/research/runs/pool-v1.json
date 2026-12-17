@@ -1,0 +1,850 @@
+{
+  "negated": 1.0,
+  "projects": {
+    "k1/0.8": {
+      "PROMISE_10": {
+        "counts": {
+          "attempted": 62,
+          "lost": 44,
+          "rejected": 10,
+          "retained": 8
+        },
+        "rejection": 1.0,
+        "retention": 0.15384615384615385
+      },
+      "PROMISE_11": {
+        "counts": {
+          "attempted": 18,
+          "lost": 13,
+          "rejected": 5
+        },
+        "rejection": 1.0,
+        "retention": 0.0
+      },
+      "PROMISE_13": {
+        "counts": {
+          "attempted": 24,
+          "lost": 18,
+          "rejected": 5,
+          "retained": 1
+        },
+        "rejection": 1.0,
+        "retention": 0.05263157894736842
+      },
+      "PROMISE_15": {
+        "counts": {
+          "attempted": 17,
+          "lost": 12,
+          "rejected": 5
+        },
+        "rejection": 1.0,
+        "retention": 0.0
+      },
+      "PROMISE_5": {
+        "counts": {
+          "attempted": 87,
+          "lost": 50,
+          "rejected": 14,
+          "retained": 23
+        },
+        "rejection": 1.0,
+        "retention": 0.3150684931506849
+      },
+      "PROMISE_7": {
+        "counts": {
+          "attempted": 28,
+          "lost": 21,
+          "rejected": 5,
+          "retained": 2
+        },
+        "rejection": 1.0,
+        "retention": 0.08695652173913043
+      },
+      "PROMISE_8": {
+        "counts": {
+          "attempted": 107,
+          "lost": 74,
+          "rejected": 15,
+          "retained": 18
+        },
+        "rejection": 1.0,
+        "retention": 0.1956521739130435
+      },
+      "PURE_1998 - themas": {
+        "counts": {
+          "attempted": 68,
+          "lost": 36,
+          "rejected": 11,
+          "retained": 21
+        },
+        "rejection": 1.0,
+        "retention": 0.3684210526315789
+      },
+      "PURE_2001 - esa": {
+        "counts": {
+          "attempted": 44,
+          "lost": 25,
+          "rejected": 6,
+          "retained": 13
+        },
+        "rejection": 1.0,
+        "retention": 0.34210526315789475
+      },
+      "PURE_2001 - space fractions": {
+        "counts": {
+          "attempted": 40,
+          "lost": 34,
+          "rejected": 6
+        },
+        "rejection": 1.0,
+        "retention": 0.0
+      },
+      "PURE_2003 - qheadache": {
+        "counts": {
+          "attempted": 49,
+          "lost": 40,
+          "rejected": 8,
+          "retained": 1
+        },
+        "rejection": 1.0,
+        "retention": 0.024390243902439025
+      },
+      "PURE_2004 - colorcast": {
+        "counts": {
+          "attempted": 56,
+          "lost": 34,
+          "rejected": 8,
+          "retained": 14
+        },
+        "rejection": 1.0,
+        "retention": 0.2916666666666667
+      },
+      "PURE_2005 - phin": {
+        "counts": {
+          "attempted": 50,
+          "lost": 30,
+          "rejected": 8,
+          "retained": 12
+        },
+        "rejection": 1.0,
+        "retention": 0.2857142857142857
+      }
+    },
+    "k1/1.0": {
+      "PROMISE_10": {
+        "counts": {
+          "attempted": 62,
+          "lost": 52,
+          "rejected": 10
+        },
+        "rejection": 1.0,
+        "retention": 0.0
+      },
+      "PROMISE_11": {
+        "counts": {
+          "attempted": 18,
+          "lost": 13,
+          "rejected": 5
+        },
+        "rejection": 1.0,
+        "retention": 0.0
+      },
+      "PROMISE_13": {
+        "counts": {
+          "attempted": 24,
+          "lost": 19,
+          "rejected": 5
+        },
+        "rejection": 1.0,
+        "retention": 0.0
+      },
+      "PROMISE_15": {
+        "counts": {
+          "attempted": 17,
+          "lost": 12,
+          "rejected": 5
+        },
+        "rejection": 1.0,
+        "retention": 0.0
+      },
+      "PROMISE_5": {
+        "counts": {
+          "attempted": 87,
+          "lost": 70,
+          "rejected": 14,
+          "retained": 3
+        },
+        "rejection": 1.0,
+        "retention": 0.0410958904109589
+      },
+      "PROMISE_7": {
+        "counts": {
+          "attempted": 28,
+          "lost": 23,
+          "rejected": 5
+        },
+        "rejection": 1.0,
+        "retention": 0.0
+      },
+      "PROMISE_8": {
+        "counts": {
+          "attempted": 107,
+          "lost": 91,
+          "rejected": 15,
+          "retained": 1
+        },
+        "rejection": 1.0,
+        "retention": 0.010869565217391304
+      },
+      "PURE_1998 - themas": {
+        "counts": {
+          "attempted": 68,
+          "lost": 52,
+          "rejected": 11,
+          "retained": 5
+        },
+        "rejection": 1.0,
+        "retention": 0.08771929824561403
+      },
+      "PURE_2001 - esa": {
+        "counts": {
+          "attempted": 44,
+          "lost": 38,
+          "rejected": 6
+        },
+        "rejection": 1.0,
+        "retention": 0.0
+      },
+      "PURE_2001 - space fractions": {
+        "counts": {
+          "attempted": 40,
+          "lost": 34,
+          "rejected": 6
+        },
+        "rejection": 1.0,
+        "retention": 0.0
+      },
+      "PURE_2003 - qheadache": {
+        "counts": {
+          "attempted": 49,
+          "lost": 41,
+          "rejected": 8
+        },
+        "rejection": 1.0,
+        "retention": 0.0
+      },
+      "PURE_2004 - colorcast": {
+        "counts": {
+          "attempted": 56,
+          "lost": 43,
+          "rejected": 8,
+          "retained": 5
+        },
+        "rejection": 1.0,
+        "retention": 0.10416666666666667
+      },
+      "PURE_2005 - phin": {
+        "counts": {
+          "attempted": 50,
+          "lost": 42,
+          "rejected": 8
+        },
+        "rejection": 1.0,
+        "retention": 0.0
+      }
+    },
+    "k3/0.8": {
+      "PROMISE_10": {
+        "counts": {
+          "attempted": 62,
+          "lost": 27,
+          "rejected": 10,
+          "retained": 25
+        },
+        "rejection": 1.0,
+        "retention": 0.4807692307692308
+      },
+      "PROMISE_11": {
+        "counts": {
+          "attempted": 18,
+          "lost": 5,
+          "rejected": 5,
+          "retained": 8
+        },
+        "rejection": 1.0,
+        "retention": 0.6153846153846154
+      },
+      "PROMISE_13": {
+        "counts": {
+          "attempted": 24,
+          "lost": 10,
+          "rejected": 5,
+          "retained": 9
+        },
+        "rejection": 1.0,
+        "retention": 0.47368421052631576
+      },
+      "PROMISE_15": {
+        "counts": {
+          "attempted": 17,
+          "lost": 9,
+          "rejected": 5,
+          "retained": 3
+        },
+        "rejection": 1.0,
+        "retention": 0.25
+      },
+      "PROMISE_5": {
+        "counts": {
+          "attempted": 87,
+          "lost": 23,
+          "rejected": 14,
+          "retained": 50
+        },
+        "rejection": 1.0,
+        "retention": 0.684931506849315
+      },
+      "PROMISE_7": {
+        "counts": {
+          "attempted": 28,
+          "lost": 16,
+          "rejected": 5,
+          "retained": 7
+        },
+        "rejection": 1.0,
+        "retention": 0.30434782608695654
+      },
+      "PROMISE_8": {
+        "counts": {
+          "attempted": 107,
+          "lost": 35,
+          "rejected": 15,
+          "retained": 57
+        },
+        "rejection": 1.0,
+        "retention": 0.6195652173913043
+      },
+      "PURE_1998 - themas": {
+        "counts": {
+          "attempted": 68,
+          "lost": 11,
+          "rejected": 11,
+          "retained": 46
+        },
+        "rejection": 1.0,
+        "retention": 0.8070175438596491
+      },
+      "PURE_2001 - esa": {
+        "counts": {
+          "attempted": 44,
+          "lost": 16,
+          "rejected": 6,
+          "retained": 22
+        },
+        "rejection": 1.0,
+        "retention": 0.5789473684210527
+      },
+      "PURE_2001 - space fractions": {
+        "counts": {
+          "attempted": 40,
+          "lost": 34,
+          "rejected": 6
+        },
+        "rejection": 1.0,
+        "retention": 0.0
+      },
+      "PURE_2003 - qheadache": {
+        "counts": {
+          "attempted": 49,
+          "lost": 25,
+          "rejected": 8,
+          "retained": 16
+        },
+        "rejection": 1.0,
+        "retention": 0.3902439024390244
+      },
+      "PURE_2004 - colorcast": {
+        "counts": {
+          "attempted": 56,
+          "lost": 17,
+          "rejected": 8,
+          "retained": 31
+        },
+        "rejection": 1.0,
+        "retention": 0.6458333333333334
+      },
+      "PURE_2005 - phin": {
+        "counts": {
+          "attempted": 50,
+          "lost": 12,
+          "rejected": 8,
+          "retained": 30
+        },
+        "rejection": 1.0,
+        "retention": 0.7142857142857143
+      }
+    },
+    "k3/1.0": {
+      "PROMISE_10": {
+        "counts": {
+          "attempted": 62,
+          "lost": 52,
+          "rejected": 10
+        },
+        "rejection": 1.0,
+        "retention": 0.0
+      },
+      "PROMISE_11": {
+        "counts": {
+          "attempted": 18,
+          "lost": 13,
+          "rejected": 5
+        },
+        "rejection": 1.0,
+        "retention": 0.0
+      },
+      "PROMISE_13": {
+        "counts": {
+          "attempted": 24,
+          "lost": 19,
+          "rejected": 5
+        },
+        "rejection": 1.0,
+        "retention": 0.0
+      },
+      "PROMISE_15": {
+        "counts": {
+          "attempted": 17,
+          "lost": 12,
+          "rejected": 5
+        },
+        "rejection": 1.0,
+        "retention": 0.0
+      },
+      "PROMISE_5": {
+        "counts": {
+          "attempted": 87,
+          "lost": 70,
+          "rejected": 14,
+          "retained": 3
+        },
+        "rejection": 1.0,
+        "retention": 0.0410958904109589
+      },
+      "PROMISE_7": {
+        "counts": {
+          "attempted": 28,
+          "lost": 23,
+          "rejected": 5
+        },
+        "rejection": 1.0,
+        "retention": 0.0
+      },
+      "PROMISE_8": {
+        "counts": {
+          "attempted": 107,
+          "lost": 85,
+          "rejected": 15,
+          "retained": 7
+        },
+        "rejection": 1.0,
+        "retention": 0.07608695652173914
+      },
+      "PURE_1998 - themas": {
+        "counts": {
+          "attempted": 68,
+          "lost": 48,
+          "rejected": 11,
+          "retained": 9
+        },
+        "rejection": 1.0,
+        "retention": 0.15789473684210525
+      },
+      "PURE_2001 - esa": {
+        "counts": {
+          "attempted": 44,
+          "lost": 38,
+          "rejected": 6
+        },
+        "rejection": 1.0,
+        "retention": 0.0
+      },
+      "PURE_2001 - space fractions": {
+        "counts": {
+          "attempted": 40,
+          "lost": 34,
+          "rejected": 6
+        },
+        "rejection": 1.0,
+        "retention": 0.0
+      },
+      "PURE_2003 - qheadache": {
+        "counts": {
+          "attempted": 49,
+          "lost": 40,
+          "rejected": 8,
+          "retained": 1
+        },
+        "rejection": 1.0,
+        "retention": 0.024390243902439025
+      },
+      "PURE_2004 - colorcast": {
+        "counts": {
+          "attempted": 56,
+          "lost": 40,
+          "rejected": 8,
+          "retained": 8
+        },
+        "rejection": 1.0,
+        "retention": 0.16666666666666666
+      },
+      "PURE_2005 - phin": {
+        "counts": {
+          "attempted": 50,
+          "lost": 42,
+          "rejected": 8
+        },
+        "rejection": 1.0,
+        "retention": 0.0
+      }
+    },
+    "k8/0.8": {
+      "PROMISE_10": {
+        "counts": {
+          "attempted": 62,
+          "lost": 21,
+          "rejected": 10,
+          "retained": 31
+        },
+        "rejection": 1.0,
+        "retention": 0.5961538461538461
+      },
+      "PROMISE_11": {
+        "counts": {
+          "attempted": 18,
+          "rejected": 5,
+          "retained": 13
+        },
+        "rejection": 1.0,
+        "retention": 1.0
+      },
+      "PROMISE_13": {
+        "counts": {
+          "attempted": 24,
+          "lost": 7,
+          "rejected": 5,
+          "retained": 12
+        },
+        "rejection": 1.0,
+        "retention": 0.631578947368421
+      },
+      "PROMISE_15": {
+        "counts": {
+          "attempted": 17,
+          "lost": 3,
+          "rejected": 5,
+          "retained": 9
+        },
+        "rejection": 1.0,
+        "retention": 0.75
+      },
+      "PROMISE_5": {
+        "counts": {
+          "attempted": 87,
+          "lost": 13,
+          "rejected": 14,
+          "retained": 60
+        },
+        "rejection": 1.0,
+        "retention": 0.821917808219178
+      },
+      "PROMISE_7": {
+        "counts": {
+          "attempted": 28,
+          "lost": 15,
+          "rejected": 5,
+          "retained": 8
+        },
+        "rejection": 1.0,
+        "retention": 0.34782608695652173
+      },
+      "PROMISE_8": {
+        "counts": {
+          "attempted": 107,
+          "lost": 24,
+          "rejected": 14,
+          "retained": 68,
+          "unsupported": 1
+        },
+        "rejection": 0.9333333333333333,
+        "retention": 0.7391304347826086
+      },
+      "PURE_1998 - themas": {
+        "counts": {
+          "attempted": 68,
+          "lost": 5,
+          "rejected": 10,
+          "retained": 52,
+          "unsupported": 1
+        },
+        "rejection": 0.9090909090909091,
+        "retention": 0.9122807017543859
+      },
+      "PURE_2001 - esa": {
+        "counts": {
+          "attempted": 44,
+          "lost": 15,
+          "rejected": 6,
+          "retained": 23
+        },
+        "rejection": 1.0,
+        "retention": 0.6052631578947368
+      },
+      "PURE_2001 - space fractions": {
+        "counts": {
+          "attempted": 40,
+          "lost": 29,
+          "rejected": 6,
+          "retained": 5
+        },
+        "rejection": 1.0,
+        "retention": 0.14705882352941177
+      },
+      "PURE_2003 - qheadache": {
+        "counts": {
+          "attempted": 49,
+          "lost": 12,
+          "rejected": 7,
+          "retained": 29,
+          "unsupported": 1
+        },
+        "rejection": 0.875,
+        "retention": 0.7073170731707317
+      },
+      "PURE_2004 - colorcast": {
+        "counts": {
+          "attempted": 56,
+          "lost": 4,
+          "rejected": 8,
+          "retained": 44
+        },
+        "rejection": 1.0,
+        "retention": 0.9166666666666666
+      },
+      "PURE_2005 - phin": {
+        "counts": {
+          "attempted": 50,
+          "lost": 4,
+          "rejected": 8,
+          "retained": 38
+        },
+        "rejection": 1.0,
+        "retention": 0.9047619047619048
+      }
+    },
+    "k8/1.0": {
+      "PROMISE_10": {
+        "counts": {
+          "attempted": 62,
+          "lost": 52,
+          "rejected": 10
+        },
+        "rejection": 1.0,
+        "retention": 0.0
+      },
+      "PROMISE_11": {
+        "counts": {
+          "attempted": 18,
+          "lost": 13,
+          "rejected": 5
+        },
+        "rejection": 1.0,
+        "retention": 0.0
+      },
+      "PROMISE_13": {
+        "counts": {
+          "attempted": 24,
+          "lost": 18,
+          "rejected": 5,
+          "retained": 1
+        },
+        "rejection": 1.0,
+        "retention": 0.05263157894736842
+      },
+      "PROMISE_15": {
+        "counts": {
+          "attempted": 17,
+          "lost": 12,
+          "rejected": 5
+        },
+        "rejection": 1.0,
+        "retention": 0.0
+      },
+      "PROMISE_5": {
+        "counts": {
+          "attempted": 87,
+          "lost": 69,
+          "rejected": 14,
+          "retained": 4
+        },
+        "rejection": 1.0,
+        "retention": 0.0547945205479452
+      },
+      "PROMISE_7": {
+        "counts": {
+          "attempted": 28,
+          "lost": 23,
+          "rejected": 5
+        },
+        "rejection": 1.0,
+        "retention": 0.0
+      },
+      "PROMISE_8": {
+        "counts": {
+          "attempted": 107,
+          "lost": 78,
+          "rejected": 15,
+          "retained": 14
+        },
+        "rejection": 1.0,
+        "retention": 0.15217391304347827
+      },
+      "PURE_1998 - themas": {
+        "counts": {
+          "attempted": 68,
+          "lost": 38,
+          "rejected": 11,
+          "retained": 19
+        },
+        "rejection": 1.0,
+        "retention": 0.3333333333333333
+      },
+      "PURE_2001 - esa": {
+        "counts": {
+          "attempted": 44,
+          "lost": 38,
+          "rejected": 6
+        },
+        "rejection": 1.0,
+        "retention": 0.0
+      },
+      "PURE_2001 - space fractions": {
+        "counts": {
+          "attempted": 40,
+          "lost": 34,
+          "rejected": 6
+        },
+        "rejection": 1.0,
+        "retention": 0.0
+      },
+      "PURE_2003 - qheadache": {
+        "counts": {
+          "attempted": 49,
+          "lost": 40,
+          "rejected": 8,
+          "retained": 1
+        },
+        "rejection": 1.0,
+        "retention": 0.024390243902439025
+      },
+      "PURE_2004 - colorcast": {
+        "counts": {
+          "attempted": 56,
+          "lost": 36,
+          "rejected": 8,
+          "retained": 12
+        },
+        "rejection": 1.0,
+        "retention": 0.25
+      },
+      "PURE_2005 - phin": {
+        "counts": {
+          "attempted": 50,
+          "lost": 42,
+          "rejected": 8
+        },
+        "rejection": 1.0,
+        "retention": 0.0
+      }
+    }
+  },
+  "requests": 0,
+  "sourceHashes": {
+    "PROMISE_10": "a601b2644a3e36e80d033698e4ad0b5a64666eb0a3abe868396626a7f6468833",
+    "PROMISE_11": "b8866d733f088270946fa0076bd907aa2a586263d878673bceb3a4635b8babdb",
+    "PROMISE_13": "4ec77d1bf4f3121a606d63fe6e0fbd8122d0c3ef7d983926fc8997332b4de957",
+    "PROMISE_15": "7d5b9549d589be5dd154e7066561129a631991657fccb462cda74323f6059d1c",
+    "PROMISE_5": "03a66d869a2f2acdb76f4b0c76f108133d6e5a9eddc5ae7bce758c0c0f92a3ba",
+    "PROMISE_7": "b775bb4a6ae31c37ef91e5197b2812028bf3a99a4e67cf1c6456cdeb44dac7ff",
+    "PROMISE_8": "34200cf1a9f16f5cd711fc5102323a1c343f6cc80b63461b3514b497db92e39b",
+    "PURE_1998 - themas": "6fc51ccbb85c0df32dcbf29014e8454329212ac2943205a5da22f892c7b46405",
+    "PURE_2001 - esa": "4f259c9b778d20139e736d4f51b5ec7db842c291894061c005028969845f4caf",
+    "PURE_2001 - space fractions": "ee0b212db8dde13bf60d1b0208aab30f44e1e8d143e2980908daf9ab46703824",
+    "PURE_2003 - qheadache": "c22006c812c45781977cf23186b07fa5a4b4e4cc2a396316bd273835b91fbf38",
+    "PURE_2004 - colorcast": "618cd284829e22af4dca86746f5e5e7f3c07d2cc4094e296339a97c0d39c1633",
+    "PURE_2005 - phin": "fbdc42b5d17886f557d15e7dc9ef29415689be65e34e793b617f15741657b9b4"
+  },
+  "summary": {
+    "k1/0.8": {
+      "counts": {
+        "attempted": 650,
+        "lost": 431,
+        "rejected": 106,
+        "retained": 113
+      },
+      "rejection": 1.0,
+      "retention": 0.1628040333591728
+    },
+    "k1/1.0": {
+      "counts": {
+        "attempted": 650,
+        "lost": 530,
+        "rejected": 106,
+        "retained": 14
+      },
+      "rejection": 1.0,
+      "retention": 0.01875780158004853
+    },
+    "k3/0.8": {
+      "counts": {
+        "attempted": 650,
+        "lost": 240,
+        "rejected": 106,
+        "retained": 304
+      },
+      "rejection": 1.0,
+      "retention": 0.5050008053343471
+    },
+    "k3/1.0": {
+      "counts": {
+        "attempted": 650,
+        "lost": 516,
+        "rejected": 106,
+        "retained": 28
+      },
+      "rejection": 1.0,
+      "retention": 0.03585649956491607
+    },
+    "k8/0.8": {
+      "counts": {
+        "attempted": 650,
+        "lost": 152,
+        "rejected": 103,
+        "retained": 392,
+        "unsupported": 3
+      },
+      "rejection": 0.9782634032634032,
+      "retention": 0.6984581116352625
+    },
+    "k8/1.0": {
+      "counts": {
+        "attempted": 650,
+        "lost": 493,
+        "rejected": 106,
+        "retained": 51
+      },
+      "rejection": 1.0,
+      "retention": 0.06671719921342802
+    }
+  }
+}

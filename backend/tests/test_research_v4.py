@@ -4,8 +4,16 @@ import pytest
 
 from app.intelligence.service import mediation_analysis
 from scripts.research_controls import mediation, witnesses
+from scripts.research_pool import coverage, words
 from scripts.research_sources import retrieval
 from scripts.research_v4 import fixtures, graph_trial, replay, score
+
+
+def test_lexical_evidence_can_be_complete_and_still_contradict_the_claim():
+    spans = [words("Do not share"), words("public files")]
+    assert coverage("share public files", spans, 1) == 2 / 3
+    assert coverage("share public files", spans, 2) == 1
+    assert coverage("", spans, 1) is None
 
 
 def test_research_controls_keep_identity_and_coverage_distinct():

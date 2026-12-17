@@ -1,0 +1,588 @@
+{
+  "historyHash": "83d3aa937d9e0d2cfc5b1bbdbb091053f371ce672814478a6a9807cddc7bc812",
+  "trials": [
+    {
+      "effective": 5,
+      "observed": 5,
+      "mode": "raw",
+      "missedObligations": [],
+      "missedParties": [],
+      "extraParties": [
+        "p3",
+        "p4"
+      ],
+      "extraOther": [
+        "abandoned",
+        "conflict",
+        "denied",
+        "duplicate",
+        "next",
+        "pr",
+        "speculative"
+      ],
+      "invalidWitnesses": [
+        "abandoned",
+        "denied",
+        "p3",
+        "conflict",
+        "duplicate",
+        "next",
+        "pr",
+        "speculative",
+        "p4"
+      ],
+      "witnesses": {
+        "abandoned": [
+          "c"
+        ],
+        "active": [
+          "d"
+        ],
+        "denied": [
+          "j"
+        ],
+        "locked": [
+          "a"
+        ],
+        "p3": [
+          "h"
+        ],
+        "conflict": [
+          "d",
+          "n"
+        ],
+        "duplicate": [
+          "d",
+          "m"
+        ],
+        "next": [
+          "d",
+          "g"
+        ],
+        "p2": [
+          "d",
+          "e"
+        ],
+        "pr": [
+          "d",
+          "k"
+        ],
+        "speculative": [
+          "d",
+          "i"
+        ],
+        "p1": [
+          "a",
+          "b"
+        ],
+        "p4": [
+          "d",
+          "k",
+          "l"
+        ]
+      }
+    },
+    {
+      "effective": 5,
+      "observed": 5,
+      "mode": "version",
+      "missedObligations": [
+        "locked"
+      ],
+      "missedParties": [
+        "p1"
+      ],
+      "extraParties": [
+        "p3"
+      ],
+      "extraOther": [
+        "next"
+      ],
+      "invalidWitnesses": [
+        "next",
+        "p3"
+      ],
+      "witnesses": {
+        "active": [
+          "d"
+        ],
+        "next": [
+          "d",
+          "g"
+        ],
+        "p2": [
+          "d",
+          "e"
+        ],
+        "p3": [
+          "d",
+          "f"
+        ]
+      }
+    },
+    {
+      "effective": 5,
+      "observed": 5,
+      "mode": "temporal",
+      "missedObligations": [],
+      "missedParties": [],
+      "extraParties": [],
+      "extraOther": [],
+      "invalidWitnesses": [],
+      "witnesses": {
+        "active": [
+          "d"
+        ],
+        "locked": [
+          "a"
+        ],
+        "p2": [
+          "d",
+          "e"
+        ],
+        "p1": [
+          "a",
+          "b"
+        ]
+      }
+    },
+    {
+      "effective": 5,
+      "observed": 7,
+      "mode": "raw",
+      "missedObligations": [],
+      "missedParties": [],
+      "extraParties": [
+        "p2",
+        "p4"
+      ],
+      "extraOther": [
+        "abandoned",
+        "conflict",
+        "denied",
+        "duplicate",
+        "next",
+        "pr",
+        "speculative"
+      ],
+      "invalidWitnesses": [
+        "abandoned",
+        "denied",
+        "p3",
+        "conflict",
+        "duplicate",
+        "next",
+        "p2",
+        "pr",
+        "speculative",
+        "p4"
+      ],
+      "witnesses": {
+        "abandoned": [
+          "c"
+        ],
+        "active": [
+          "d"
+        ],
+        "denied": [
+          "j"
+        ],
+        "locked": [
+          "a"
+        ],
+        "p3": [
+          "h"
+        ],
+        "conflict": [
+          "d",
+          "n"
+        ],
+        "duplicate": [
+          "d",
+          "m"
+        ],
+        "next": [
+          "d",
+          "g"
+        ],
+        "p2": [
+          "d",
+          "e"
+        ],
+        "pr": [
+          "d",
+          "k"
+        ],
+        "speculative": [
+          "d",
+          "i"
+        ],
+        "p1": [
+          "a",
+          "b"
+        ],
+        "p4": [
+          "d",
+          "k",
+          "l"
+        ]
+      }
+    },
+    {
+      "effective": 5,
+      "observed": 7,
+      "mode": "version",
+      "missedObligations": [
+        "locked"
+      ],
+      "missedParties": [
+        "p1"
+      ],
+      "extraParties": [
+        "p2"
+      ],
+      "extraOther": [
+        "next"
+      ],
+      "invalidWitnesses": [
+        "next",
+        "p2"
+      ],
+      "witnesses": {
+        "active": [
+          "d"
+        ],
+        "next": [
+          "d",
+          "g"
+        ],
+        "p2": [
+          "d",
+          "e"
+        ],
+        "p3": [
+          "d",
+          "f"
+        ]
+      }
+    },
+    {
+      "effective": 5,
+      "observed": 7,
+      "mode": "temporal",
+      "missedObligations": [],
+      "missedParties": [],
+      "extraParties": [],
+      "extraOther": [],
+      "invalidWitnesses": [],
+      "witnesses": {
+        "active": [
+          "d"
+        ],
+        "locked": [
+          "a"
+        ],
+        "p3": [
+          "d",
+          "f"
+        ],
+        "p1": [
+          "a",
+          "b"
+        ]
+      }
+    },
+    {
+      "effective": 3,
+      "observed": 7,
+      "mode": "raw",
+      "missedObligations": [],
+      "missedParties": [],
+      "extraParties": [
+        "p3",
+        "p4"
+      ],
+      "extraOther": [
+        "abandoned",
+        "conflict",
+        "denied",
+        "duplicate",
+        "next",
+        "pr",
+        "speculative"
+      ],
+      "invalidWitnesses": [
+        "abandoned",
+        "denied",
+        "p3",
+        "conflict",
+        "duplicate",
+        "next",
+        "pr",
+        "speculative",
+        "p4"
+      ],
+      "witnesses": {
+        "abandoned": [
+          "c"
+        ],
+        "active": [
+          "d"
+        ],
+        "denied": [
+          "j"
+        ],
+        "locked": [
+          "a"
+        ],
+        "p3": [
+          "h"
+        ],
+        "conflict": [
+          "d",
+          "n"
+        ],
+        "duplicate": [
+          "d",
+          "m"
+        ],
+        "next": [
+          "d",
+          "g"
+        ],
+        "p2": [
+          "d",
+          "e"
+        ],
+        "pr": [
+          "d",
+          "k"
+        ],
+        "speculative": [
+          "d",
+          "i"
+        ],
+        "p1": [
+          "a",
+          "b"
+        ],
+        "p4": [
+          "d",
+          "k",
+          "l"
+        ]
+      }
+    },
+    {
+      "effective": 3,
+      "observed": 7,
+      "mode": "version",
+      "missedObligations": [
+        "locked"
+      ],
+      "missedParties": [
+        "p1"
+      ],
+      "extraParties": [
+        "p3"
+      ],
+      "extraOther": [
+        "next"
+      ],
+      "invalidWitnesses": [
+        "next",
+        "p3"
+      ],
+      "witnesses": {
+        "active": [
+          "d"
+        ],
+        "next": [
+          "d",
+          "g"
+        ],
+        "p2": [
+          "d",
+          "e"
+        ],
+        "p3": [
+          "d",
+          "f"
+        ]
+      }
+    },
+    {
+      "effective": 3,
+      "observed": 7,
+      "mode": "temporal",
+      "missedObligations": [],
+      "missedParties": [],
+      "extraParties": [],
+      "extraOther": [],
+      "invalidWitnesses": [],
+      "witnesses": {
+        "active": [
+          "d"
+        ],
+        "locked": [
+          "a"
+        ],
+        "p2": [
+          "d",
+          "e"
+        ],
+        "p1": [
+          "a",
+          "b"
+        ]
+      }
+    },
+    {
+      "effective": 9,
+      "observed": 9,
+      "mode": "raw",
+      "missedObligations": [],
+      "missedParties": [],
+      "extraParties": [
+        "p2",
+        "p4"
+      ],
+      "extraOther": [
+        "abandoned",
+        "conflict",
+        "denied",
+        "duplicate",
+        "pr",
+        "speculative"
+      ],
+      "invalidWitnesses": [
+        "abandoned",
+        "denied",
+        "p3",
+        "conflict",
+        "duplicate",
+        "p2",
+        "pr",
+        "speculative",
+        "p4"
+      ],
+      "witnesses": {
+        "abandoned": [
+          "c"
+        ],
+        "active": [
+          "d"
+        ],
+        "denied": [
+          "j"
+        ],
+        "locked": [
+          "a"
+        ],
+        "p3": [
+          "h"
+        ],
+        "conflict": [
+          "d",
+          "n"
+        ],
+        "duplicate": [
+          "d",
+          "m"
+        ],
+        "next": [
+          "d",
+          "g"
+        ],
+        "p2": [
+          "d",
+          "e"
+        ],
+        "pr": [
+          "d",
+          "k"
+        ],
+        "speculative": [
+          "d",
+          "i"
+        ],
+        "p1": [
+          "a",
+          "b"
+        ],
+        "p4": [
+          "d",
+          "k",
+          "l"
+        ]
+      }
+    },
+    {
+      "effective": 9,
+      "observed": 9,
+      "mode": "version",
+      "missedObligations": [
+        "locked"
+      ],
+      "missedParties": [
+        "p1"
+      ],
+      "extraParties": [
+        "p2"
+      ],
+      "extraOther": [],
+      "invalidWitnesses": [
+        "p2"
+      ],
+      "witnesses": {
+        "active": [
+          "d"
+        ],
+        "next": [
+          "d",
+          "g"
+        ],
+        "p2": [
+          "d",
+          "e"
+        ],
+        "p3": [
+          "d",
+          "f"
+        ]
+      }
+    },
+    {
+      "effective": 9,
+      "observed": 9,
+      "mode": "temporal",
+      "missedObligations": [],
+      "missedParties": [],
+      "extraParties": [],
+      "extraOther": [],
+      "invalidWitnesses": [],
+      "witnesses": {
+        "active": [
+          "d"
+        ],
+        "locked": [
+          "a"
+        ],
+        "next": [
+          "d",
+          "g"
+        ],
+        "p3": [
+          "d",
+          "f"
+        ],
+        "p1": [
+          "a",
+          "b"
+        ]
+      }
+    }
+  ],
+  "calls": 0,
+  "mayChangeAgreement": false
+}

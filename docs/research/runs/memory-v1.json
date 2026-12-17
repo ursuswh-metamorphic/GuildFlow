@@ -1,0 +1,122 @@
+{
+  "fixture": [
+    [
+      "old-constraint",
+      1,
+      [
+        0,
+        1
+      ],
+      1.1
+    ],
+    [
+      "superseded",
+      3,
+      [
+        1,
+        0
+      ],
+      1.2
+    ],
+    [
+      "topic",
+      8,
+      [
+        1,
+        0
+      ],
+      1
+    ],
+    [
+      "peripheral",
+      9,
+      [
+        0.6,
+        0.8
+      ],
+      1
+    ],
+    [
+      "future",
+      11,
+      [
+        1,
+        0
+      ],
+      1
+    ]
+  ],
+  "expected": [
+    "old-constraint",
+    "topic"
+  ],
+  "observed": {
+    "recency": {
+      "chosen": [
+        "peripheral",
+        "topic"
+      ],
+      "relevant": 1,
+      "scores": {
+        "old-constraint": 1.1,
+        "superseded": 1.2,
+        "topic": 1.0,
+        "peripheral": 0.8,
+        "future": 2.0
+      }
+    },
+    "default": {
+      "chosen": [
+        "future",
+        "superseded"
+      ],
+      "relevant": 0,
+      "scores": {
+        "old-constraint": 1.1,
+        "superseded": 1.2,
+        "topic": 1.0,
+        "peripheral": 0.8,
+        "future": 2.0
+      }
+    },
+    "decay": {
+      "chosen": [
+        "future",
+        "topic"
+      ],
+      "relevant": 1,
+      "scores": {
+        "old-constraint": 0.14764,
+        "superseded": 0.251658,
+        "topic": 0.64,
+        "peripheral": 0.64,
+        "future": 2.0
+      }
+    },
+    "active": {
+      "chosen": [
+        "old-constraint",
+        "topic"
+      ],
+      "relevant": 2,
+      "scores": {
+        "old-constraint": 1.1,
+        "topic": 1.0,
+        "peripheral": 0.8
+      }
+    },
+    "active-raw": {
+      "chosen": [
+        "topic",
+        "peripheral"
+      ],
+      "relevant": 1,
+      "scores": {
+        "old-constraint": 0.0,
+        "topic": 1.0,
+        "peripheral": 0.6
+      }
+    }
+  },
+  "providerCalls": 0
+}
