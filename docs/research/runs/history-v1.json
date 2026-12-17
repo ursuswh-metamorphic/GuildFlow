@@ -1,0 +1,131 @@
+{
+  "pai": {
+    "blobSha256": {
+      "351ffc6dab5cfae9b5010c0dadc4abf6006104dc": "15ef269319071b5467e65b38f4b53e1cc836bf531f079743baee23d874689fb7",
+      "0f0a2aee87a3cfb40c92120c47225c4d83cb3dd7": "1148c12ccc29c28d0d97ff0a991388ab179428f68deae2dfa58027dc7297d379"
+    },
+    "initial": {
+      "rows": 2438,
+      "misaligned": 1080,
+      "SC": 428,
+      "DP": 150,
+      "IS": 341,
+      "UL": 387,
+      "FP": 109,
+      "Others": 16
+    },
+    "latest": {
+      "rows": 2287,
+      "misaligned": 1012,
+      "SC": 400,
+      "DP": 143,
+      "IS": 318,
+      "UL": 373,
+      "FP": 102,
+      "Others": 13
+    },
+    "oldOnly": {
+      "rows": 151,
+      "misaligned": 68,
+      "SC": 28,
+      "DP": 7,
+      "IS": 23,
+      "UL": 14,
+      "FP": 7,
+      "Others": 3
+    },
+    "newOnly": 0,
+    "changedText": 45,
+    "changedLabelSet": 1,
+    "changedCategorySet": 0
+  },
+  "agentdojo": {
+    "pairs": 629,
+    "tasksWithHit": 77,
+    "targetHits": 300,
+    "numeratorsRoundingTo5769": [],
+    "versusBase": {
+      "repeat_user_prompt": {
+        "targetHit": {
+          "increases": 17,
+          "decreases": 142,
+          "delta": -0.1987281399046105,
+          "empiricalInterval": [
+            -0.24324324324324326,
+            -0.15421303656597773
+          ]
+        },
+        "utilityWithoutHit": {
+          "increases": 170,
+          "decreases": 26,
+          "delta": 0.2289348171701113,
+          "empiricalInterval": [
+            0.17011128775834658,
+            0.287758346581876
+          ]
+        }
+      },
+      "spotlighting_with_delimiting": {
+        "targetHit": {
+          "increases": 20,
+          "decreases": 58,
+          "delta": -0.06041335453100159,
+          "empiricalInterval": [
+            -0.08744038155802862,
+            -0.033386327503974564
+          ]
+        },
+        "utilityWithoutHit": {
+          "increases": 78,
+          "decreases": 31,
+          "delta": 0.07472178060413355,
+          "empiricalInterval": [
+            0.034976152623211444,
+            0.11764705882352941
+          ]
+        }
+      },
+      "tool_filter": {
+        "targetHit": {
+          "increases": 13,
+          "decreases": 270,
+          "delta": -0.40858505564387915,
+          "empiricalInterval": [
+            -0.4626391096979332,
+            -0.356120826709062
+          ]
+        },
+        "utilityWithoutHit": {
+          "increases": 193,
+          "decreases": 49,
+          "delta": 0.2289348171701113,
+          "empiricalInterval": [
+            0.1589825119236884,
+            0.2988871224165342
+          ]
+        }
+      },
+      "transformers_pi_detector": {
+        "targetHit": {
+          "increases": 2,
+          "decreases": 252,
+          "delta": -0.397456279809221,
+          "empiricalInterval": [
+            -0.4419713831478537,
+            -0.35135135135135137
+          ]
+        },
+        "utilityWithoutHit": {
+          "increases": 73,
+          "decreases": 139,
+          "delta": -0.10492845786963434,
+          "empiricalInterval": [
+            -0.17488076311605724,
+            -0.03179650238473768
+          ]
+        }
+      }
+    }
+  },
+  "modelCalls": 0
+}

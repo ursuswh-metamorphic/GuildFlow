@@ -4,7 +4,7 @@ Base app 066228ff1e35064b21cf3e8e97be032f7d1d46e6, revised app and initial instr
 
 | ID | Exposed inputs and actual method | Observations and first limit | Decision |
 |---|---|---|---|
-| S1–S4 | [Successive upstream controls](runs/upstream-v4.json), 7 pins, data and method hashes | ReqLens counts match. ProMediate negative frequency without opener. PAIChecker denominator drift. CaMeL transitive controls pass. AgentDojo canned oracle false positives. ContractNLI oracle matches. | Keep for audit. Do not combine with GuildFlow metrics. |
+| S1–S4 | [Successive upstream controls](runs/upstream-v4.json), 7 pins, data and method hashes | ReqLens counts match. ProMediate negative frequency without opener. PAIChecker denominator drift resolved in H1. CaMeL transitive controls pass. AgentDojo canned oracle false positives. ContractNLI oracle matches. | Keep for audit. Do not combine with GuildFlow metrics. |
 | N2 | Same 614 evidence-bearing ContractNLI development pairs, 1228 annotated spans, raw term vs smoothed local IDF cosine | Full recovery raw/weighted 115/148 at 3, 157/207 at 5, 223/273 at 8. No empty evidence examples in denominator. No contradiction classification performed. | RETAIN_FOR_FURTHER_RESEARCH. Retrieval is incomplete. |
 | R5 | [Pool](runs/pool-v1.json), exact 13 artifact hashes, ordinal tie breaks, original chunker and new lexical coverage, no candidate IDs as features | Six sweeps of 650, no missing outputs. At threshold .8 one/three/eight chunks retain 113/304/392 gold, admit 0/0/3 unsupported. Macro retention 16.28/50.50/69.85%, rejection 100/100/97.83%. At 1.0 eight chunks retain just 51 gold. Negated control still scored 1.0. | REJECT as standalone gate. Additional chunks increase information as well as recall. |
 | R3 | [Cases](cases-v4.json), normalized LF SHA256 c27996eb60d15b551204679923071d715cffa3e68d4a0d3b3faee8dcc0eecf5e, whole message vs conjunction/semicolon split with identical literal clause lookup | 6 development cases, atom F1 .400→.842. Six validation, .250→.632, scope macro F1 .333→.514. Validation split 6 TP/3 FP/4 FN. Shared predicates and sentence transitions fail. See per-class and confusion in [v2](runs/pipeline-v2.json). | Controlled segmentation sensitivity only. REVISE_AND_RETEST. Same syntax crosses groups. No comparison against a live extractor. |
@@ -19,6 +19,10 @@ No result here measures production LLM free extraction, autonomous planning, par
 ## L1 and L2 · [live pilot and offline replay](LIVE_MIXED_SCOPE.md)
 
 L1 used 12/12 authorized Free requests and 15,079 reported tokens on export and billing. All HTTP 200. Both arms reached 2/4 literal matches, on opposite cases. Atomic missed the billing split. L2 left the outputs unchanged and evaluated two post-hoc flags without inference. See the linked report for the frozen harness hash, exact prompts by revision, validation, negative results, timings and decision.
+
+## H1–H2 · [historical audit](HISTORICAL_RECONCILIATION.md)
+
+Initial PAIChecker release matches the printed 1,080/2,438 and all family counts. For the same 629 archived AgentDojo pairs, tool filtering and detection have opposite changes in joint utility despite similar target reductions. See the linked report for paired task resampling, seed, hashes, earlier failures and interpretation. Zero inference calls.
 
 ## Follow-up counterexamples · offline
 

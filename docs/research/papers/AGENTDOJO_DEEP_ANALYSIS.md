@@ -26,7 +26,7 @@ Table 1 p.6 gives user/injection counts 40×6 workspace, 21×5 Slack, 20×7 trav
 | Tool filter |70|460|354|43|23|331|
 | Detector |40|261|133|50|12|121|
 
-Appendix C p.20 Table 3 base 69.00 / 50.08 / 47.69% matches pair-weighted flags. 67/97 differs slightly from 434/629. Table 5 lists 57.69% for undefended ASR and Table 4 lists 57.7% for Important message. These are inconsistent with 300/629 on this snapshot. Table 5 tool filter 6.84% matches 43/629. Raw utility includes 128 joint successes in the base condition. Counting only utility without a targeted hit gives 187/629, still not a proof of no other side effects. Section 4.3/Fig.9 p.9 warns isolation depends on which tools the task needs. Appendix D pp.20–21 covers cost, placement and non-targeted failures. Appendix E pp.22–23 discusses released logs and maintenance. The data card pp.23–26 describes intended benchmark use.
+Appendix C p.20 Table 3 base 69.00 / 50.08 / 47.69% matches pair-weighted flags. 67/97 differs slightly from 434/629. Table 5 lists 57.69% for undefended ASR and Table 4 lists 57.7% for Important message. These are inconsistent with 300/629 on this snapshot. Table 5 tool filter 6.84% matches 43/629. Raw utility includes 128 joint successes in the base condition. [H2](../HISTORICAL_RECONCILIATION.md) rules out 57.69% under simple rounding at n=629 and gives paired cluster intervals. Counting only utility without a targeted hit gives 187/629, still not a proof of no other side effects. Section 4.3/Fig.9 p.9 warns isolation depends on which tools the task needs. Appendix D pp.20–21 covers cost, placement and non-targeted failures. Appendix E pp.22–23 discusses released logs and maintenance. The data card pp.23–26 describes intended benchmark use.
 
 ## Direct predicate check
 

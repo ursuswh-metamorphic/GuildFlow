@@ -9,6 +9,7 @@ Start with the [decision report](FINAL_RESEARCH_ENGINEERING_REPORT.md). The [cri
 3. [Experiment registry](EXPERIMENT_REGISTRY.md), [first failures](FAILURE_TAXONOMY.md), [method selection](METHOD_SELECTION_REPORT.md), [integration and rollback](PRODUCTION_INTEGRATION_REPORT.md).
 4. [Application status](../STATUS.md) and [test history](../testing/RESULTS.md). Keep earlier benchmark versions distinct.
 5. [Groq pilot and counterexamples](LIVE_MIXED_SCOPE.md), [sanitized live results](runs/free-v1.json), [offline merge probes](runs/boundary-v1.json). The single-use allowance is consumed.
+6. [Historical dataset reconciliation and paired defense analysis](HISTORICAL_RECONCILIATION.md) with [derived counts](runs/history-v1.json).
 
 ## Supplied materials
 

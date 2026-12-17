@@ -8,7 +8,7 @@
 
 ## B · What was reproduced
 
-Seven fresh official checkouts, six PDF digests and partial reproductions. [Pins, commands and levels](REPRODUCTION_REPORT.md). Executed selected original functions with hash checks and restricted dependencies. Recalculated published task counts, archived outcome flags and an oracle baseline. No full author stack or equivalent model training was reproduced. PAIChecker SWE-Gym labels have a 151-record denominator difference. AgentDojo's archived base target rate matches one printed table but conflicts with another. Prompt defaults, judge availability, version drift and unsafe host execution constrain full replication. [Reading coverage](RESEARCH_INDEX.md) is explicit.
+Seven fresh official checkouts, six PDF digests and partial reproductions. [Pins, commands and levels](REPRODUCTION_REPORT.md). Executed selected original functions with hash checks and restricted dependencies. Recalculated published task counts, archived outcome flags and an oracle baseline. No full author stack or equivalent model training was reproduced. [Historical Git audit](HISTORICAL_RECONCILIATION.md) matched all six PAIChecker Table 2 family counts at 351ffc6. The 151-record difference comes from absent IDs in the later release. AgentDojo's archived base target rate matches one printed table but conflicts with another. Prompt defaults, judge availability, version drift and unsafe host execution constrain full replication. [Reading coverage](RESEARCH_INDEX.md) is explicit.
 
 ## C · Correspondence
 
@@ -44,7 +44,7 @@ Independently adjudicated mixed-scope and multi-span examples, verified impact s
 
 ## I · Integration and verification
 
-Only backend/app/intelligence/service.py and provider.py affect the application. No new UI, public API, database or ABI. No live funding, signing or execution. Existing UI already exposes individual path hops. Prompt changes require fresh previews and can invalidate pending work. [Regression history](../testing/RESULTS.md) includes genuine skips and failed initial installations. Offline 326 passed, 157 skipped, one warning. Exact-SHA Actions should be read separately for DB, browser and isolated chains.
+Only backend/app/intelligence/service.py and provider.py affect the application. No new UI, public API, database or ABI. No live funding, signing or execution. Existing UI already exposes individual path hops. Prompt changes require fresh previews and can invalidate pending work. [Regression history](../testing/RESULTS.md) includes genuine skips and failed initial installations. Offline 328 passed, 157 skipped, one warning. Exact-SHA Actions should be read separately for DB, browser and isolated chains.
 
 ## J · Reproducibility
 

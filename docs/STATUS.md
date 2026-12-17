@@ -1,5 +1,7 @@
 # Research checkpoint · 17 December 2026
 
+[CI on 0f6e8c8](https://github.com/ursuswh-metamorphic/GuildFlow/actions/runs/50040157545) passed 483 Python, 69 Node, 50 Foundry and 37 browser/design checks. The [follow-up historical audit](research/HISTORICAL_RECONCILIATION.md) reproduced all PAIChecker Table 2 SWE-Gym counts using the original Git blob and added paired, task-clustered analysis of archived AgentDojo defenses. No additional inference.
+
 [Research index](research/RESEARCH_INDEX.md) · [decisions and limits](research/FINAL_RESEARCH_ENGINEERING_REPORT.md) · [live diagnostic](research/LIVE_MIXED_SCOPE.md). Six supplied PDFs inventoried, seven pinned repositories inspected. Partial reproduction only. Prompt 17 preserves the basis of advisory impact paths. No migration, UI, deployment or change to financial authority. Both synthetic cases completed on Groq Free, 12/12 calls consumed. Candidate splitting failed on mixed billing terms. Keep atomic verification experimental. See [engineering checks](testing/RESULTS.md).
 
 # Historical checkpoint — 12 December2026

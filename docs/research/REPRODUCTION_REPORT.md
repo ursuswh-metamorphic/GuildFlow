@@ -47,7 +47,7 @@ Executed on Windows with bundled CPython 3.12.14 in isolated mode for source che
 
 * ReqLens ORIGINAL_METHOD_EXECUTED for the evaluation chunker. PARTIAL_EXPERIMENT_REPRODUCED for the inventory. R5 is a new baseline.
 * ProMediate ORIGINAL_METHOD_EXECUTED for two metrics and four saliency/retrieval functions with synthetic objects. Timing threshold and choice adapted separately. BLOCKED_WITH_EVIDENCE for live simulator and judges.
-* PAIChecker ORIGINAL_METHOD_EXECUTED for recovery parsing only. PARTIAL_EXPERIMENT_REPRODUCED for Verified and Multilingual label frequencies. SWE-Gym count mismatch unresolved.
+* PAIChecker ORIGINAL_METHOD_EXECUTED for recovery parsing only. PARTIAL_EXPERIMENT_REPRODUCED for Verified and Multilingual label frequencies. The [initial SWE-Gym release](HISTORICAL_RECONCILIATION.md) reproduces every Table 2 family count. The later data omit 151 IDs.
 * ContractNLI REPORTED_RESULT_REPRODUCED for Table 4 oracle majority accuracy only. No transformer training or public checkpoint result.
 * CaMeL ORIGINAL_METHOD_EXECUTED for two capability helpers with synthetic objects. No interpreter or formal security result.
 * AgentDojo ORIGINAL_METHOD_EXECUTED for one utility predicate. REPORTED_RESULT_REPRODUCED for Table 3 base GPT-4o by archived-flag reanalysis only. No fresh episode.
