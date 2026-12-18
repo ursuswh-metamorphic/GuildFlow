@@ -65,7 +65,12 @@ def check(run):
                 if run["mode"] == "full":
                     e = e.get("event", {})
             else:
-                e = compact.parse(raw)
+                e = compact.parse(
+                    raw + "]"
+                    if run["mode"] in ("gate", "combined") and raw in ("[0", "[1")
+                    else raw,
+                    run["mode"] in ("flat", "flatref", "flatdemo", "flatatom"),
+                )
                 if run["mode"] in ("gate", "combined"):
                     code = (
                         r["calls"][-2]["raw"]
@@ -189,11 +194,13 @@ def main(lock=False):
             },
         )
         print(winner, compare)
-    if front["test"]:
+    if len(front["test"]) >= 1 and Path("configs/lock.json").exists():
         frozen = read("configs/lock.json")
         if frozen["sources"] != sources:
             raise ValueError("changed lock")
         names = [frozen[k] for k in ["chosen", "comparison"]]
+        if not all(f"test-{name}" in index for name in names):
+            return
         x, y = [read(f"results/test-{a}.json")["selective"]["groups"] for a in names]
         loo = {}
         for key in x:

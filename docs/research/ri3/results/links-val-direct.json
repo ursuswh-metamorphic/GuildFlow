@@ -1,0 +1,107 @@
+{
+  "source": "e136b8fc938878e326e3f4e39af4a8b38756371eb1c75947f9e7fc01dd58ccf7",
+  "accepted": 2,
+  "lexical": 5,
+  "unique": 5,
+  "inherited": 0,
+  "events": [
+    {
+      "discussion": 0,
+      "index": 1,
+      "by": "Ninh",
+      "op": "ADD",
+      "target": "",
+      "links": [
+        {
+          "id": "1:0",
+          "inherited": false,
+          "turn": 1,
+          "speaker": "Ninh",
+          "sha256": "8404b9422bddb4afdde6c51112e00d449dd123983fed77f27f93e6476e1cd1a0",
+          "field": "action",
+          "value": "score",
+          "intervals": [
+            [
+              32,
+              37
+            ]
+          ],
+          "unique": true
+        },
+        {
+          "id": "1:0",
+          "inherited": false,
+          "turn": 1,
+          "speaker": "Ninh",
+          "sha256": "8404b9422bddb4afdde6c51112e00d449dd123983fed77f27f93e6476e1cd1a0",
+          "field": "object",
+          "value": "abstracts",
+          "intervals": [
+            [
+              38,
+              47
+            ]
+          ],
+          "unique": true
+        },
+        {
+          "id": "1:0",
+          "inherited": false,
+          "turn": 1,
+          "speaker": "Ninh",
+          "sha256": "8404b9422bddb4afdde6c51112e00d449dd123983fed77f27f93e6476e1cd1a0",
+          "field": "condition",
+          "value": "if anonymized",
+          "intervals": [
+            [
+              48,
+              61
+            ]
+          ],
+          "unique": true
+        }
+      ]
+    },
+    {
+      "discussion": 0,
+      "index": 2,
+      "by": "Zoe",
+      "op": "ADD",
+      "target": "",
+      "links": [
+        {
+          "id": "2:0",
+          "inherited": false,
+          "turn": 2,
+          "speaker": "Zoe",
+          "sha256": "aae65f81c1302f81ffcc42c69a299e40169787caa5e13ca8e5e34bed7061f245",
+          "field": "action",
+          "value": "share",
+          "intervals": [
+            [
+              21,
+              26
+            ]
+          ],
+          "unique": true
+        },
+        {
+          "id": "2:0",
+          "inherited": false,
+          "turn": 2,
+          "speaker": "Zoe",
+          "sha256": "aae65f81c1302f81ffcc42c69a299e40169787caa5e13ca8e5e34bed7061f245",
+          "field": "object",
+          "value": "comments",
+          "intervals": [
+            [
+              27,
+              35
+            ]
+          ],
+          "unique": true
+        }
+      ]
+    }
+  ]
+}

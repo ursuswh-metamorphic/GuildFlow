@@ -1,0 +1,57 @@
+{
+  "source": "4b6218585d8cb71425a211b6137f19a53fce2b7ef5fc83058452a0d6cf845f94",
+  "accepted": 6,
+  "lexical": 0,
+  "unique": 0,
+  "inherited": 0,
+  "events": [
+    {
+      "discussion": 1,
+      "index": 1,
+      "by": "An",
+      "op": "CLARIFY",
+      "target": "",
+      "links": []
+    },
+    {
+      "discussion": 1,
+      "index": 3,
+      "by": "An",
+      "op": "CLARIFY",
+      "target": "",
+      "links": []
+    },
+    {
+      "discussion": 3,
+      "index": 2,
+      "by": "Dot",
+      "op": "CLARIFY",
+      "target": "",
+      "links": []
+    },
+    {
+      "discussion": 3,
+      "index": 4,
+      "by": "Dot",
+      "op": "CLARIFY",
+      "target": "",
+      "links": []
+    },
+    {
+      "discussion": 4,
+      "index": 0,
+      "by": "Vy",
+      "op": "CLARIFY",
+      "target": "",
+      "links": []
+    },
+    {
+      "discussion": 5,
+      "index": 2,
+      "by": "Quy",
+      "op": "CLARIFY",
+      "target": "",
+      "links": []
+    }
+  ]
+}

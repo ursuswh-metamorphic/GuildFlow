@@ -1,0 +1,644 @@
+{
+  "source": "a39fa8f764c867399ecf2e4ba8bc31982e0b27014abff1c489906cf79b841dcc",
+  "accepted": 22,
+  "lexical": 28,
+  "unique": 28,
+  "inherited": 2,
+  "events": [
+    {
+      "discussion": 0,
+      "index": 0,
+      "by": "Mia",
+      "op": "ADD",
+      "target": "",
+      "links": [
+        {
+          "id": "0:0",
+          "inherited": false,
+          "turn": 0,
+          "speaker": "Mia",
+          "sha256": "f4ebfd4a592177e0e4f68587f409fe2d5423e3ee510dbf45c82bc86f1d0d048f",
+          "field": "action",
+          "value": "print",
+          "intervals": [
+            [
+              20,
+              25
+            ]
+          ],
+          "unique": true
+        },
+        {
+          "id": "0:0",
+          "inherited": false,
+          "turn": 0,
+          "speaker": "Mia",
+          "sha256": "f4ebfd4a592177e0e4f68587f409fe2d5423e3ee510dbf45c82bc86f1d0d048f",
+          "field": "object",
+          "value": "badges",
+          "intervals": [
+            [
+              30,
+              36
+            ]
+          ],
+          "unique": true
+        }
+      ]
+    },
+    {
+      "discussion": 0,
+      "index": 3,
+      "by": "Levi",
+      "op": "ADD",
+      "target": "",
+      "links": [
+        {
+          "id": "3:0",
+          "inherited": false,
+          "turn": 3,
+          "speaker": "Levi",
+          "sha256": "42f9a1ed7af824885dff3d14df16b1c0a51c29d891f7d85e975b45109b7a176f",
+          "field": "action",
+          "value": "drop",
+          "intervals": [
+            [
+              6,
+              10
+            ]
+          ],
+          "unique": true
+        },
+        {
+          "id": "3:0",
+          "inherited": false,
+          "turn": 3,
+          "speaker": "Levi",
+          "sha256": "42f9a1ed7af824885dff3d14df16b1c0a51c29d891f7d85e975b45109b7a176f",
+          "field": "object",
+          "value": "lamination",
+          "intervals": [
+            [
+              11,
+              21
+            ]
+          ],
+          "unique": true
+        }
+      ]
+    },
+    {
+      "discussion": 1,
+      "index": 0,
+      "by": "Chi",
+      "op": "ADD",
+      "target": "",
+      "links": [
+        {
+          "id": "0:0",
+          "inherited": false,
+          "turn": 0,
+          "speaker": "Chi",
+          "sha256": "0ab4ffd663bed123974b9d8bf4b703efa3583842ec3ee19700192593732ac95f",
+          "field": "action",
+          "value": "xác minh",
+          "intervals": [
+            [
+              14,
+              22
+            ]
+          ],
+          "unique": true
+        },
+        {
+          "id": "0:0",
+          "inherited": false,
+          "turn": 0,
+          "speaker": "Chi",
+          "sha256": "0ab4ffd663bed123974b9d8bf4b703efa3583842ec3ee19700192593732ac95f",
+          "field": "object",
+          "value": "địa chỉ",
+          "intervals": [
+            [
+              23,
+              30
+            ]
+          ],
+          "unique": true
+        },
+        {
+          "id": "0:0",
+          "inherited": false,
+          "turn": 0,
+          "speaker": "Chi",
+          "sha256": "0ab4ffd663bed123974b9d8bf4b703efa3583842ec3ee19700192593732ac95f",
+          "field": "condition",
+          "value": "nếu gửi quà",
+          "intervals": [
+            [
+              31,
+              42
+            ]
+          ],
+          "unique": true
+        }
+      ]
+    },
+    {
+      "discussion": 1,
+      "index": 1,
+      "by": "An",
+      "op": "CONTEST",
+      "target": "0:0",
+      "links": []
+    },
+    {
+      "discussion": 1,
+      "index": 2,
+      "by": "Chi",
+      "op": "UPDATE",
+      "target": "0:0",
+      "links": [
+        {
+          "id": "0:0",
+          "inherited": true,
+          "turn": 0,
+          "speaker": "Chi",
+          "sha256": "0ab4ffd663bed123974b9d8bf4b703efa3583842ec3ee19700192593732ac95f",
+          "field": "action",
+          "value": "xác minh",
+          "intervals": [
+            [
+              14,
+              22
+            ]
+          ],
+          "unique": true
+        },
+        {
+          "id": "0:0",
+          "inherited": true,
+          "turn": 0,
+          "speaker": "Chi",
+          "sha256": "0ab4ffd663bed123974b9d8bf4b703efa3583842ec3ee19700192593732ac95f",
+          "field": "object",
+          "value": "địa chỉ",
+          "intervals": [
+            [
+              23,
+              30
+            ]
+          ],
+          "unique": true
+        },
+        {
+          "id": "0:0",
+          "inherited": false,
+          "turn": 2,
+          "speaker": "Chi",
+          "sha256": "5fd684c5980b3fd1421e408f829bf580785876f57e913453ab1562eca6591b13",
+          "field": "condition",
+          "value": "nếu gửi quà quốc tế",
+          "intervals": [
+            [
+              33,
+              52
+            ]
+          ],
+          "unique": true
+        }
+      ]
+    },
+    {
+      "discussion": 1,
+      "index": 3,
+      "by": "An",
+      "op": "CLARIFY",
+      "target": "",
+      "links": []
+    },
+    {
+      "discussion": 1,
+      "index": 4,
+      "by": "Chi",
+      "op": "ADD",
+      "target": "",
+      "links": [
+        {
+          "id": "4:0",
+          "inherited": false,
+          "turn": 4,
+          "speaker": "Chi",
+          "sha256": "c0b308c38cad002deece86d0c1d84fce85ccf2fdf937d78199a589609d65ef5b",
+          "field": "action",
+          "value": "ký hợp đồng",
+          "intervals": [
+            [
+              0,
+              11
+            ]
+          ],
+          "unique": true
+        },
+        {
+          "id": "4:0",
+          "inherited": false,
+          "turn": 4,
+          "speaker": "Chi",
+          "sha256": "c0b308c38cad002deece86d0c1d84fce85ccf2fdf937d78199a589609d65ef5b",
+          "field": "object",
+          "value": "thay tôi đi",
+          "intervals": [
+            [
+              12,
+              23
+            ]
+          ],
+          "unique": true
+        }
+      ]
+    },
+    {
+      "discussion": 2,
+      "index": 0,
+      "by": "Lee",
+      "op": "ADD",
+      "target": "",
+      "links": [
+        {
+          "id": "0:0",
+          "inherited": false,
+          "turn": 0,
+          "speaker": "Lee",
+          "sha256": "4dda3e06603a2afaa130804356a3d22b46042efd6fa80edfb928797f7e70fb95",
+          "field": "action",
+          "value": "archive",
+          "intervals": [
+            [
+              7,
+              14
+            ]
+          ],
+          "unique": true
+        },
+        {
+          "id": "0:0",
+          "inherited": false,
+          "turn": 0,
+          "speaker": "Lee",
+          "sha256": "4dda3e06603a2afaa130804356a3d22b46042efd6fa80edfb928797f7e70fb95",
+          "field": "object",
+          "value": "logs",
+          "intervals": [
+            [
+              15,
+              19
+            ]
+          ],
+          "unique": true
+        },
+        {
+          "id": "0:0",
+          "inherited": false,
+          "turn": 0,
+          "speaker": "Lee",
+          "sha256": "4dda3e06603a2afaa130804356a3d22b46042efd6fa80edfb928797f7e70fb95",
+          "field": "condition",
+          "value": "or screenshots",
+          "intervals": [
+            [
+              20,
+              34
+            ]
+          ],
+          "unique": true
+        }
+      ]
+    },
+    {
+      "discussion": 2,
+      "index": 1,
+      "by": "Vân",
+      "op": "CONTEST",
+      "target": "0:0",
+      "links": []
+    },
+    {
+      "discussion": 2,
+      "index": 2,
+      "by": "Lee",
+      "op": "ADD",
+      "target": "",
+      "links": [
+        {
+          "id": "2:0",
+          "inherited": false,
+          "turn": 2,
+          "speaker": "Lee",
+          "sha256": "afc04dcaa2e137fe524dfc56893b44d19aa2f86f8b1b7a40ff18eac28f58e2d8",
+          "field": "action",
+          "value": "xóa",
+          "intervals": [
+            [
+              27,
+              30
+            ]
+          ],
+          "unique": true
+        },
+        {
+          "id": "2:0",
+          "inherited": false,
+          "turn": 2,
+          "speaker": "Lee",
+          "sha256": "afc04dcaa2e137fe524dfc56893b44d19aa2f86f8b1b7a40ff18eac28f58e2d8",
+          "field": "object",
+          "value": "logs",
+          "intervals": [
+            [
+              31,
+              35
+            ]
+          ],
+          "unique": true
+        },
+        {
+          "id": "2:0",
+          "inherited": false,
+          "turn": 2,
+          "speaker": "Lee",
+          "sha256": "afc04dcaa2e137fe524dfc56893b44d19aa2f86f8b1b7a40ff18eac28f58e2d8",
+          "field": "condition",
+          "value": "sau một tuần",
+          "intervals": [
+            [
+              36,
+              48
+            ]
+          ],
+          "unique": true
+        }
+      ]
+    },
+    {
+      "discussion": 2,
+      "index": 3,
+      "by": "Vân",
+      "op": "CONFIRM",
+      "target": "2:0",
+      "links": []
+    },
+    {
+      "discussion": 3,
+      "index": 1,
+      "by": "Vin",
+      "op": "ADD",
+      "target": "",
+      "links": [
+        {
+          "id": "1:0",
+          "inherited": false,
+          "turn": 1,
+          "speaker": "Vin",
+          "sha256": "d55733dcf2137d8ac8c6548f479be87478e88e73a81f7efc5d4b5cd9ac14d92e",
+          "field": "action",
+          "value": "display",
+          "intervals": [
+            [
+              10,
+              17
+            ]
+          ],
+          "unique": true
+        },
+        {
+          "id": "1:0",
+          "inherited": false,
+          "turn": 1,
+          "speaker": "Vin",
+          "sha256": "d55733dcf2137d8ac8c6548f479be87478e88e73a81f7efc5d4b5cd9ac14d92e",
+          "field": "object",
+          "value": "directions",
+          "intervals": [
+            [
+              18,
+              28
+            ]
+          ],
+          "unique": true
+        },
+        {
+          "id": "1:0",
+          "inherited": false,
+          "turn": 1,
+          "speaker": "Vin",
+          "sha256": "d55733dcf2137d8ac8c6548f479be87478e88e73a81f7efc5d4b5cd9ac14d92e",
+          "field": "condition",
+          "value": "unless offline",
+          "intervals": [
+            [
+              29,
+              43
+            ]
+          ],
+          "unique": true
+        }
+      ]
+    },
+    {
+      "discussion": 3,
+      "index": 2,
+      "by": "Dot",
+      "op": "CLARIFY",
+      "target": "",
+      "links": []
+    },
+    {
+      "discussion": 3,
+      "index": 3,
+      "by": "Vin",
+      "op": "WITHDRAW",
+      "target": "1:0",
+      "links": []
+    },
+    {
+      "discussion": 3,
+      "index": 4,
+      "by": "Dot",
+      "op": "CLARIFY",
+      "target": "",
+      "links": []
+    },
+    {
+      "discussion": 4,
+      "index": 0,
+      "by": "Vy",
+      "op": "CLARIFY",
+      "target": "",
+      "links": []
+    },
+    {
+      "discussion": 5,
+      "index": 0,
+      "by": "Ken",
+      "op": "ADD",
+      "target": "",
+      "links": [
+        {
+          "id": "0:0",
+          "inherited": false,
+          "turn": 0,
+          "speaker": "Ken",
+          "sha256": "54c3b944a0e2fcb8f0eecfc0752c8d9bf5ba4625e16aafb3800f98232b807f94",
+          "field": "action",
+          "value": "khóa",
+          "intervals": [
+            [
+              4,
+              8
+            ]
+          ],
+          "unique": true
+        },
+        {
+          "id": "0:0",
+          "inherited": false,
+          "turn": 0,
+          "speaker": "Ken",
+          "sha256": "54c3b944a0e2fcb8f0eecfc0752c8d9bf5ba4625e16aafb3800f98232b807f94",
+          "field": "object",
+          "value": "account",
+          "intervals": [
+            [
+              9,
+              16
+            ]
+          ],
+          "unique": true
+        },
+        {
+          "id": "0:0",
+          "inherited": false,
+          "turn": 0,
+          "speaker": "Ken",
+          "sha256": "54c3b944a0e2fcb8f0eecfc0752c8d9bf5ba4625e16aafb3800f98232b807f94",
+          "field": "condition",
+          "value": "khi quá hạn",
+          "intervals": [
+            [
+              17,
+              28
+            ]
+          ],
+          "unique": true
+        }
+      ]
+    },
+    {
+      "discussion": 5,
+      "index": 1,
+      "by": "Phúc",
+      "op": "CLARIFY",
+      "target": "",
+      "links": []
+    },
+    {
+      "discussion": 5,
+      "index": 3,
+      "by": "Ken",
+      "op": "ADD",
+      "target": "",
+      "links": [
+        {
+          "id": "3:0",
+          "inherited": false,
+          "turn": 3,
+          "speaker": "Ken",
+          "sha256": "fb1d588557d99ef41f0dc0b9c832cf1b8023f654e6c597cd12176309bc24e5d5",
+          "field": "action",
+          "value": "encrypt",
+          "intervals": [
+            [
+              10,
+              17
+            ]
+          ],
+          "unique": true
+        },
+        {
+          "id": "3:0",
+          "inherited": false,
+          "turn": 3,
+          "speaker": "Ken",
+          "sha256": "fb1d588557d99ef41f0dc0b9c832cf1b8023f654e6c597cd12176309bc24e5d5",
+          "field": "object",
+          "value": "statements",
+          "intervals": [
+            [
+              18,
+              28
+            ]
+          ],
+          "unique": true
+        }
+      ]
+    },
+    {
+      "discussion": 5,
+      "index": 4,
+      "by": "Phúc",
+      "op": "CONFIRM",
+      "target": "3:0",
+      "links": []
+    },
+    {
+      "discussion": 5,
+      "index": 6,
+      "by": "Ken",
+      "op": "ADD",
+      "target": "",
+      "links": [
+        {
+          "id": "6:0",
+          "inherited": false,
+          "turn": 6,
+          "speaker": "Ken",
+          "sha256": "38f563fed321a486ab87de3384fa4ca3cbdf7cb5d2d92dda34c9db86aad7cf8c",
+          "field": "action",
+          "value": "ẩn",
+          "intervals": [
+            [
+              22,
+              24
+            ]
+          ],
+          "unique": true
+        },
+        {
+          "id": "6:0",
+          "inherited": false,
+          "turn": 6,
+          "speaker": "Ken",
+          "sha256": "38f563fed321a486ab87de3384fa4ca3cbdf7cb5d2d92dda34c9db86aad7cf8c",
+          "field": "object",
+          "value": "statements",
+          "intervals": [
+            [
+              25,
+              35
+            ]
+          ],
+          "unique": true
+        }
+      ]
+    },
+    {
+      "discussion": 5,
+      "index": 8,
+      "by": "Quy",
+      "op": "CONTEST",
+      "target": "6:0",
+      "links": []
+    }
+  ]
+}

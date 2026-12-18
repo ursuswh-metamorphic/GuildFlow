@@ -56,6 +56,6 @@ for name in assets:
 if part == "setup":
     print("sys.path.insert(0,os.getcwd())\nimport model\nmodel.setup()")
 elif part == "compact":
-    print("import compact")
+    print("import importlib, compact; importlib.reload(compact)")
 else:
     print("print('inputs ready')")

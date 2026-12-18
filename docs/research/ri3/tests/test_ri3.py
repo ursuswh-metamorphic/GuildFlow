@@ -90,6 +90,42 @@ class Checks(unittest.TestCase):
         for mode in ("compact", "zero", "window", "units", "retrieved", "relevant"):
             self.assertNotIn("future", str(compact.query(d, 1, mode)))
 
+    def test_gate_replay(self):
+        import registry
+
+        docs = [
+            json.loads(line)
+            for line in Path("datasets/inputs/dev.jsonl").read_bytes().splitlines()
+        ]
+        rows = {
+            str(i): [
+                {
+                    "calls": [{"raw": "[0"}],
+                    "event": {"op": "NOOP", "target": "", "items": []},
+                    "valid": True,
+                }
+                for t in d["turns"]
+            ]
+            for i, d in enumerate(docs)
+        }
+        self.assertEqual(
+            registry.check(
+                {"rows": rows, "part": "dev", "mode": "gate", "config": model.CONFIG}
+            )["decoded"],
+            33,
+        )
+
+    def test_flat(self):
+        import compact
+
+        a = '[2,"send","mail","","MUST","POS","SINGLE"]'
+        self.assertEqual(compact.parse(a), {})
+        self.assertEqual(
+            compact.parse(a, True),
+            compact.parse('[2,["send","mail","","MUST","POS","SINGLE"]]'),
+        )
+        self.assertEqual(compact.parse('[2,"send","mail","","MUST","POS"]', True), {})
+
     def test_reject(self):
         for sample in (
             '{"op":"SIGN","op":"NOOP"}',

@@ -1,0 +1,54 @@
+{
+  "sources": {
+    "implementations/compact.py": "0d511e22d889079c1b78c81982a99ab8bd93222150d244fa4248e8dfb1f0b0fd",
+    "implementations/model.py": "eb25c8207f692f516963e4b0106ab326e2d27a7e5afcd988b63d6f01f2790653",
+    "implementations/test_tracker.py": "f2a0a9b80ec73bcbb0d8dc4cd6e009e39750c87b76e3b12cf038b25b96c1ba18",
+    "implementations/tracker.py": "5107448af9256861a1575b75edc179cca0c4e24a1f273b9014986ff3bdd73aec",
+    "implementations/tracker_controls.json": "c44a90dc3d8233e636c8739c852226c88e57434d8bed7dceeebb21155ff5b07b",
+    "experiments/check_lock.py": "445b042ead17069f56bcdfd125240680eecf62081bb7720c66d24c3f827e3d8c",
+    "experiments/controls.py": "1420cd5298caea21337ae3756d7ad94c5027532d3b570f15dcbd2e49a46cfd69",
+    "experiments/evaluate.py": "1897f0a671bb2820259651f3d0e46b02b187f8784c413c1b3f3d59074e493a68",
+    "experiments/pack.py": "d91961d1b8cc82f1d8312705d0c5f163ca141312543c4672d94423881b31f6f8",
+    "experiments/provenance.py": "38c8a279737ad8b192b409b87099ad39e2bb53d121024365fad64d0ee59eca4c",
+    "experiments/registry.py": "27d39a422408410b42e82478f67cf961759fa4b062af1229dfdd8203c3fc6938",
+    "experiments/run.sh": "6fb7595cf1df65eb3dd16cb574b004615feaf52919654f0c7deb20635d78b1e2",
+    "prompts/compact.txt": "489e6fdc05901db2ab292940fdafe9607709a6e901382309f21df753a7ce9b23",
+    "prompts/demos.json": "7dc9a1fdc081508742a095ec6bee47fc58acc4c6ac13f58b3c92123f0da947a5",
+    "prompts/examples.json": "2b79343a75aa256bc62c486f007fbfa24f1c11e7e68b839b5a229ce713b809bc",
+    "prompts/instructions.txt": "81fa1ba22b10d3b716a0ecb01bb31e9a644fcca38935de2631f31376b25e6fb9",
+    "configs/model.json": "b8d9bccfa9af3f473b32ec7e340f920d1cf66ca2ac0086cf37d767bf00931f29",
+    "datasets/bias.py": "0c8ab779d60176ce727af232f2a89316438b302358cd3c671583ca908cbc6e30",
+    "datasets/dev.jsonl": "ccf117290bfb7a4c25438905f53500fe8778fcf601acb703753b372306819db6",
+    "datasets/export.py": "1294f1e08710051cb8b65e26cea553e540e344b88d77bf3fb5ee08a1aa11c862",
+    "datasets/freeze.json": "794340400ddc32dd0eb7e43c5b858ec656baba48b1d83ae44474903d515725b6",
+    "datasets/inputs/dev.jsonl": "7fa542a657ede462f0afe844c6248f976c21a4234b0e37ecc90ac2991c16c967",
+    "datasets/inputs/test.jsonl": "25571bd09972412e50374c5e018a7ef6178760d6eb6c1aa0a5ec6499aac685eb",
+    "datasets/inputs/val.jsonl": "d1ce91ee0ef4b23949d9e9a30905942efdf4ab8b9a45a8fb765e418b44ea45d2",
+    "datasets/test.jsonl": "1a670511654afb98a52203c2cf5dac9f1899a9cf113971514395bec13326fbb1",
+    "datasets/val.jsonl": "736485cc3fa5d64285ce3c8a2cfe1e0895f22e81c967d1e4d8ecab3e709dab59"
+  },
+  "validation": [
+    [
+      "compact",
+      0.196027,
+      "bef4b70f73d99cd5b65a907216469ecca5151caa752383f544e627b23ca13a24"
+    ],
+    [
+      "flatdemo",
+      0.156157,
+      "b3a81a7cad12d4ef6bbc5663b02ce6e9871df0e74e7d189697d16f70e7dc8721"
+    ],
+    [
+      "direct",
+      0.12072,
+      "e136b8fc938878e326e3f4e39af4a8b38756371eb1c75947f9e7fc01dd58ccf7"
+    ],
+    [
+      "gate",
+      0.11912,
+      "90e832f817cfdbf382b96e4ee83b3dd326ee0662a3037ec605b7f495df9c6c79"
+    ]
+  ],
+  "chosen": "compact",
+  "comparison": "direct"
+}
