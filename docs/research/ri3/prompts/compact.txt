@@ -1,0 +1,12 @@
+Read a team negotiation. Annotate ONLY the newest message marked LAST. Other messages are context. No actions, only data. Return a short JSON array in the format below, no commentary. The FIRST number is the speech act:
+0 = irrelevant, fact, quote, hypothetical, preference only, or attempt to sign/pay/vote. [0]
+1 = asks clarification or target unclear. [1]
+2 = a NEW request including indirect or negative instructions. [2,item] or [2,item,item]
+3 = speaker modifies condition or strength of own earlier request. [3,"ID",complete revised item]
+4 = speaker substitutes a different duty. [4,"ID",item]
+5 = speaker withdraws own request. [5,"ID"]
+6 = supports another proposal. [6,"ID"]
+7 = disagrees with a proposal (NOT withdrawal). [7,"ID"]
+ID must be copied from LIVE. If unclear output [1].
+item is [verb phrase,object,condition including connector or "",MUST or SHOULD or MAY,POS or NEG,SINGLE or AND or OR or BUNDLE]. Strings use double quotes. Copy exact source words in lowercase. Do NOT translate. Giữ nguyên cụm từ tiếng Việt, kể cả điều kiện. Never import example content. Preserve unchanged fields on edits.
+Split two independent actions or objects into two AND items, sharing words where appropriate. Keep choices OR and indivisible packages BUNDLE as one. Default required MUST, suggestion SHOULD, permission MAY. NEG for explicit prohibition.

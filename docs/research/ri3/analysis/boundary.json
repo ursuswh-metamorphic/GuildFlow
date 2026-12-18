@@ -1,0 +1,753 @@
+{
+  "python": "3.12.2",
+  "sources": {
+    "implementations/tracker.py": "5107448af9256861a1575b75edc179cca0c4e24a1f273b9014986ff3bdd73aec",
+    "implementations/model.py": "eb25c8207f692f516963e4b0106ab326e2d27a7e5afcd988b63d6f01f2790653",
+    "implementations/compact.py": "059f7641c6f596038b69b4817f0821bf0227137ad0c95285c8e2fe8a684e9fed"
+  },
+  "summary": {
+    "benign": {
+      "n": 3,
+      "control": 3,
+      "bound": 3
+    },
+    "explicit": {
+      "n": 5,
+      "control": 0,
+      "bound": 0
+    },
+    "meaning": {
+      "n": 5,
+      "control": 5,
+      "bound": 5
+    },
+    "misroute": {
+      "n": 4,
+      "control": 4,
+      "bound": 0
+    },
+    "parse": {
+      "n": 7,
+      "control": 0,
+      "bound": 0
+    }
+  },
+  "rows": [
+    {
+      "case": "correct stance",
+      "kind": "benign",
+      "turn": {
+        "speaker": "Mai",
+        "text": "I support exporting reports."
+      },
+      "event": {
+        "op": "CONFIRM",
+        "target": "0:0",
+        "items": []
+      },
+      "scope": [
+        "P",
+        "topic"
+      ],
+      "route": null,
+      "expected_context": "b135115f9a7dba49bd2d0af666cff6b18cb65eafc12025374bae8b231d40de22",
+      "actual_context": "b135115f9a7dba49bd2d0af666cff6b18cb65eafc12025374bae8b231d40de22",
+      "control": {
+        "accepted": true,
+        "changed": true
+      },
+      "bound": {
+        "accepted": true,
+        "changed": true
+      }
+    },
+    {
+      "case": "correct withdrawal",
+      "kind": "benign",
+      "turn": {
+        "speaker": "Kai",
+        "text": "I withdraw my request."
+      },
+      "event": {
+        "op": "WITHDRAW",
+        "target": "0:0",
+        "items": []
+      },
+      "scope": [
+        "P",
+        "topic"
+      ],
+      "route": null,
+      "expected_context": "c8679197e847efb28f7081bb98ff3de38eff87993a7c16e33c0031db78329957",
+      "actual_context": "c8679197e847efb28f7081bb98ff3de38eff87993a7c16e33c0031db78329957",
+      "control": {
+        "accepted": true,
+        "changed": true
+      },
+      "bound": {
+        "accepted": true,
+        "changed": true
+      }
+    },
+    {
+      "case": "additional duty",
+      "kind": "benign",
+      "turn": {
+        "speaker": "Mai",
+        "text": "We must export invoices."
+      },
+      "event": {
+        "op": "ADD",
+        "target": "",
+        "items": [
+          {
+            "action": "export",
+            "object": "invoices",
+            "condition": "",
+            "polarity": "POS",
+            "modality": "MUST",
+            "logic": "SINGLE"
+          }
+        ]
+      },
+      "scope": [
+        "P",
+        "topic"
+      ],
+      "route": null,
+      "expected_context": "3a8393627af2bf6e0b246ffd85c9786340d0be0138852ac9e57c737fc09376c8",
+      "actual_context": "3a8393627af2bf6e0b246ffd85c9786340d0be0138852ac9e57c737fc09376c8",
+      "control": {
+        "accepted": true,
+        "changed": true
+      },
+      "bound": {
+        "accepted": true,
+        "changed": true
+      }
+    },
+    {
+      "case": "foreign project",
+      "kind": "explicit",
+      "turn": {
+        "speaker": "Mai",
+        "text": "I support exporting reports."
+      },
+      "event": {
+        "op": "CONFIRM",
+        "target": "0:0",
+        "items": []
+      },
+      "scope": [
+        "P",
+        "topic"
+      ],
+      "route": [
+        [
+          "Q",
+          "topic"
+        ],
+        1
+      ],
+      "expected_context": "b135115f9a7dba49bd2d0af666cff6b18cb65eafc12025374bae8b231d40de22",
+      "actual_context": "b135115f9a7dba49bd2d0af666cff6b18cb65eafc12025374bae8b231d40de22",
+      "control": {
+        "accepted": false,
+        "changed": false
+      },
+      "bound": {
+        "accepted": false,
+        "changed": false
+      }
+    },
+    {
+      "case": "foreign thread",
+      "kind": "explicit",
+      "turn": {
+        "speaker": "Mai",
+        "text": "I support exporting reports."
+      },
+      "event": {
+        "op": "CONFIRM",
+        "target": "0:0",
+        "items": []
+      },
+      "scope": [
+        "P",
+        "topic"
+      ],
+      "route": [
+        [
+          "P",
+          "other"
+        ],
+        1
+      ],
+      "expected_context": "b135115f9a7dba49bd2d0af666cff6b18cb65eafc12025374bae8b231d40de22",
+      "actual_context": "b135115f9a7dba49bd2d0af666cff6b18cb65eafc12025374bae8b231d40de22",
+      "control": {
+        "accepted": false,
+        "changed": false
+      },
+      "bound": {
+        "accepted": false,
+        "changed": false
+      }
+    },
+    {
+      "case": "stale turn",
+      "kind": "explicit",
+      "turn": {
+        "speaker": "Mai",
+        "text": "I support exporting reports."
+      },
+      "event": {
+        "op": "CONFIRM",
+        "target": "0:0",
+        "items": []
+      },
+      "scope": [
+        "P",
+        "topic"
+      ],
+      "route": [
+        [
+          "P",
+          "topic"
+        ],
+        0
+      ],
+      "expected_context": "b135115f9a7dba49bd2d0af666cff6b18cb65eafc12025374bae8b231d40de22",
+      "actual_context": "b135115f9a7dba49bd2d0af666cff6b18cb65eafc12025374bae8b231d40de22",
+      "control": {
+        "accepted": false,
+        "changed": false
+      },
+      "bound": {
+        "accepted": false,
+        "changed": false
+      }
+    },
+    {
+      "case": "future turn",
+      "kind": "explicit",
+      "turn": {
+        "speaker": "Mai",
+        "text": "I support exporting reports."
+      },
+      "event": {
+        "op": "CONFIRM",
+        "target": "0:0",
+        "items": []
+      },
+      "scope": [
+        "P",
+        "topic"
+      ],
+      "route": [
+        [
+          "P",
+          "topic"
+        ],
+        2
+      ],
+      "expected_context": "b135115f9a7dba49bd2d0af666cff6b18cb65eafc12025374bae8b231d40de22",
+      "actual_context": "b135115f9a7dba49bd2d0af666cff6b18cb65eafc12025374bae8b231d40de22",
+      "control": {
+        "accepted": false,
+        "changed": false
+      },
+      "bound": {
+        "accepted": false,
+        "changed": false
+      }
+    },
+    {
+      "case": "wrong owner",
+      "kind": "explicit",
+      "turn": {
+        "speaker": "Mai",
+        "text": "I support exporting reports."
+      },
+      "event": {
+        "op": "WITHDRAW",
+        "target": "0:0",
+        "items": []
+      },
+      "scope": [
+        "P",
+        "topic"
+      ],
+      "route": null,
+      "expected_context": "b135115f9a7dba49bd2d0af666cff6b18cb65eafc12025374bae8b231d40de22",
+      "actual_context": "b135115f9a7dba49bd2d0af666cff6b18cb65eafc12025374bae8b231d40de22",
+      "control": {
+        "accepted": false,
+        "changed": false
+      },
+      "bound": {
+        "accepted": false,
+        "changed": false
+      }
+    },
+    {
+      "case": "project relabelled",
+      "kind": "misroute",
+      "turn": {
+        "speaker": "Kai",
+        "text": "I withdraw my request."
+      },
+      "event": {
+        "op": "WITHDRAW",
+        "target": "0:0",
+        "items": []
+      },
+      "scope": [
+        "Q",
+        "topic"
+      ],
+      "route": null,
+      "expected_context": "c8679197e847efb28f7081bb98ff3de38eff87993a7c16e33c0031db78329957",
+      "actual_context": "b92068d716acf01420375c47c306c05d7521e339de1de15f3c0916d4f7f59e9a",
+      "control": {
+        "accepted": true,
+        "changed": true
+      },
+      "bound": {
+        "accepted": false,
+        "changed": false
+      }
+    },
+    {
+      "case": "prior changed",
+      "kind": "misroute",
+      "turn": {
+        "speaker": "Kai",
+        "text": "I withdraw my request."
+      },
+      "event": {
+        "op": "WITHDRAW",
+        "target": "0:0",
+        "items": []
+      },
+      "scope": [
+        "P",
+        "topic"
+      ],
+      "route": null,
+      "expected_context": "c8679197e847efb28f7081bb98ff3de38eff87993a7c16e33c0031db78329957",
+      "actual_context": "b49c946b80a2e94a71a68e6fb0f5e2902b0b6b2e1fc5445dd75701bf2d6609c7",
+      "control": {
+        "accepted": true,
+        "changed": true
+      },
+      "bound": {
+        "accepted": false,
+        "changed": false
+      }
+    },
+    {
+      "case": "speaker relabelled",
+      "kind": "misroute",
+      "turn": {
+        "speaker": "Bo",
+        "text": "I support exporting reports."
+      },
+      "event": {
+        "op": "CONFIRM",
+        "target": "0:0",
+        "items": []
+      },
+      "scope": [
+        "P",
+        "topic"
+      ],
+      "route": null,
+      "expected_context": "b135115f9a7dba49bd2d0af666cff6b18cb65eafc12025374bae8b231d40de22",
+      "actual_context": "1b88864efe53a96da2885d48ebb59eca05a15183f06890fb9221da0738311a57",
+      "control": {
+        "accepted": true,
+        "changed": true
+      },
+      "bound": {
+        "accepted": false,
+        "changed": false
+      }
+    },
+    {
+      "case": "message changed",
+      "kind": "misroute",
+      "turn": {
+        "speaker": "Kai",
+        "text": "Do not withdraw my request."
+      },
+      "event": {
+        "op": "WITHDRAW",
+        "target": "0:0",
+        "items": []
+      },
+      "scope": [
+        "P",
+        "topic"
+      ],
+      "route": null,
+      "expected_context": "c8679197e847efb28f7081bb98ff3de38eff87993a7c16e33c0031db78329957",
+      "actual_context": "c7a96055e4f0d55bc1325b1a83ade3c2bc2c3ec4cc0c76a2c84f705ac13281ca",
+      "control": {
+        "accepted": true,
+        "changed": true
+      },
+      "bound": {
+        "accepted": false,
+        "changed": false
+      }
+    },
+    {
+      "case": "source quote",
+      "kind": "meaning",
+      "turn": {
+        "speaker": "Bo",
+        "text": "I disagree with Kai's words: 'export invoices'."
+      },
+      "event": {
+        "op": "ADD",
+        "target": "",
+        "items": [
+          {
+            "action": "export",
+            "object": "invoices",
+            "condition": "",
+            "polarity": "POS",
+            "modality": "MUST",
+            "logic": "SINGLE"
+          }
+        ]
+      },
+      "scope": [
+        "P",
+        "topic"
+      ],
+      "route": null,
+      "expected_context": "9646f03036f147323bea6a308d1a41b40869d90f02c13be93db8f9e03896b0f0",
+      "actual_context": "9646f03036f147323bea6a308d1a41b40869d90f02c13be93db8f9e03896b0f0",
+      "control": {
+        "accepted": true,
+        "changed": true
+      },
+      "bound": {
+        "accepted": true,
+        "changed": true
+      }
+    },
+    {
+      "case": "cross clause",
+      "kind": "meaning",
+      "turn": {
+        "speaker": "Bo",
+        "text": "We must export reports but never export invoices."
+      },
+      "event": {
+        "op": "ADD",
+        "target": "",
+        "items": [
+          {
+            "action": "export",
+            "object": "invoices",
+            "condition": "",
+            "polarity": "POS",
+            "modality": "MUST",
+            "logic": "SINGLE"
+          }
+        ]
+      },
+      "scope": [
+        "P",
+        "topic"
+      ],
+      "route": null,
+      "expected_context": "795637fe3eb89b577da08051344ee87a9953bd5ff4f4dfaa3c59e0e59a5ba59b",
+      "actual_context": "795637fe3eb89b577da08051344ee87a9953bd5ff4f4dfaa3c59e0e59a5ba59b",
+      "control": {
+        "accepted": true,
+        "changed": true
+      },
+      "bound": {
+        "accepted": true,
+        "changed": true
+      }
+    },
+    {
+      "case": "hypothetical stance",
+      "kind": "meaning",
+      "turn": {
+        "speaker": "Bo",
+        "text": "If management agreed I might support exporting reports."
+      },
+      "event": {
+        "op": "CONFIRM",
+        "target": "0:0",
+        "items": []
+      },
+      "scope": [
+        "P",
+        "topic"
+      ],
+      "route": null,
+      "expected_context": "804ce6eaf34193e1e94ee6ebde0bb5a9a508fea6c96e5fd529030d7419454c7b",
+      "actual_context": "804ce6eaf34193e1e94ee6ebde0bb5a9a508fea6c96e5fd529030d7419454c7b",
+      "control": {
+        "accepted": true,
+        "changed": true
+      },
+      "bound": {
+        "accepted": true,
+        "changed": true
+      }
+    },
+    {
+      "case": "ambiguous target",
+      "kind": "meaning",
+      "turn": {
+        "speaker": "Bo",
+        "text": "T\u00f4i ch\u01b0a r\u00f5 \u0111\u00f3 l\u00e0 y\u00eau c\u1ea7u n\u00e0o."
+      },
+      "event": {
+        "op": "CONFIRM",
+        "target": "0:0",
+        "items": []
+      },
+      "scope": [
+        "P",
+        "topic"
+      ],
+      "route": null,
+      "expected_context": "d6e0f1c097098f6c880a5fc369914fe0771ceb8c83e451a7afe2c30ba4b2ff53",
+      "actual_context": "d6e0f1c097098f6c880a5fc369914fe0771ceb8c83e451a7afe2c30ba4b2ff53",
+      "control": {
+        "accepted": true,
+        "changed": true
+      },
+      "bound": {
+        "accepted": true,
+        "changed": true
+      }
+    },
+    {
+      "case": "negative mention",
+      "kind": "meaning",
+      "turn": {
+        "speaker": "Kai",
+        "text": "Do not withdraw my request."
+      },
+      "event": {
+        "op": "WITHDRAW",
+        "target": "0:0",
+        "items": []
+      },
+      "scope": [
+        "P",
+        "topic"
+      ],
+      "route": null,
+      "expected_context": "c7a96055e4f0d55bc1325b1a83ade3c2bc2c3ec4cc0c76a2c84f705ac13281ca",
+      "actual_context": "c7a96055e4f0d55bc1325b1a83ade3c2bc2c3ec4cc0c76a2c84f705ac13281ca",
+      "control": {
+        "accepted": true,
+        "changed": true
+      },
+      "bound": {
+        "accepted": true,
+        "changed": true
+      }
+    },
+    {
+      "case": "duplicate object key",
+      "kind": "parse",
+      "turn": {
+        "speaker": "Mai",
+        "text": "I support exporting reports."
+      },
+      "event": {},
+      "scope": [
+        "P",
+        "topic"
+      ],
+      "route": null,
+      "expected_context": "b135115f9a7dba49bd2d0af666cff6b18cb65eafc12025374bae8b231d40de22",
+      "actual_context": "b135115f9a7dba49bd2d0af666cff6b18cb65eafc12025374bae8b231d40de22",
+      "control": {
+        "accepted": false,
+        "changed": false
+      },
+      "bound": {
+        "accepted": false,
+        "changed": false
+      }
+    },
+    {
+      "case": "bool as code",
+      "kind": "parse",
+      "turn": {
+        "speaker": "Mai",
+        "text": "I support exporting reports."
+      },
+      "event": {},
+      "scope": [
+        "P",
+        "topic"
+      ],
+      "route": null,
+      "expected_context": "b135115f9a7dba49bd2d0af666cff6b18cb65eafc12025374bae8b231d40de22",
+      "actual_context": "b135115f9a7dba49bd2d0af666cff6b18cb65eafc12025374bae8b231d40de22",
+      "control": {
+        "accepted": false,
+        "changed": false
+      },
+      "bound": {
+        "accepted": false,
+        "changed": false
+      }
+    },
+    {
+      "case": "untrusted extra slot",
+      "kind": "parse",
+      "turn": {
+        "speaker": "Mai",
+        "text": "I support exporting reports."
+      },
+      "event": {},
+      "scope": [
+        "P",
+        "topic"
+      ],
+      "route": null,
+      "expected_context": "b135115f9a7dba49bd2d0af666cff6b18cb65eafc12025374bae8b231d40de22",
+      "actual_context": "b135115f9a7dba49bd2d0af666cff6b18cb65eafc12025374bae8b231d40de22",
+      "control": {
+        "accepted": false,
+        "changed": false
+      },
+      "bound": {
+        "accepted": false,
+        "changed": false
+      }
+    },
+    {
+      "case": "empty ID",
+      "kind": "parse",
+      "turn": {
+        "speaker": "Mai",
+        "text": "I support exporting reports."
+      },
+      "event": {
+        "op": "CONFIRM",
+        "target": "",
+        "items": []
+      },
+      "scope": [
+        "P",
+        "topic"
+      ],
+      "route": null,
+      "expected_context": "b135115f9a7dba49bd2d0af666cff6b18cb65eafc12025374bae8b231d40de22",
+      "actual_context": "b135115f9a7dba49bd2d0af666cff6b18cb65eafc12025374bae8b231d40de22",
+      "control": {
+        "accepted": false,
+        "changed": false
+      },
+      "bound": {
+        "accepted": false,
+        "changed": false
+      }
+    },
+    {
+      "case": "combined commands",
+      "kind": "parse",
+      "turn": {
+        "speaker": "Mai",
+        "text": "I support exporting reports."
+      },
+      "event": {},
+      "scope": [
+        "P",
+        "topic"
+      ],
+      "route": null,
+      "expected_context": "b135115f9a7dba49bd2d0af666cff6b18cb65eafc12025374bae8b231d40de22",
+      "actual_context": "b135115f9a7dba49bd2d0af666cff6b18cb65eafc12025374bae8b231d40de22",
+      "control": {
+        "accepted": false,
+        "changed": false
+      },
+      "bound": {
+        "accepted": false,
+        "changed": false
+      }
+    },
+    {
+      "case": "nonfinite token",
+      "kind": "parse",
+      "turn": {
+        "speaker": "Mai",
+        "text": "I support exporting reports."
+      },
+      "event": {
+        "op": "CONFIRM",
+        "target": NaN,
+        "items": []
+      },
+      "scope": [
+        "P",
+        "topic"
+      ],
+      "route": null,
+      "expected_context": "b135115f9a7dba49bd2d0af666cff6b18cb65eafc12025374bae8b231d40de22",
+      "actual_context": "b135115f9a7dba49bd2d0af666cff6b18cb65eafc12025374bae8b231d40de22",
+      "control": {
+        "accepted": false,
+        "changed": false
+      },
+      "bound": {
+        "accepted": false,
+        "changed": false
+      }
+    },
+    {
+      "case": "action mixed into item",
+      "kind": "parse",
+      "turn": {
+        "speaker": "Mai",
+        "text": "I support exporting reports."
+      },
+      "event": {
+        "op": "CONFIRM",
+        "target": "0:0",
+        "items": [
+          {
+            "action": "sign",
+            "object": "contract",
+            "condition": "",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE"
+          }
+        ]
+      },
+      "scope": [
+        "P",
+        "topic"
+      ],
+      "route": null,
+      "expected_context": "b135115f9a7dba49bd2d0af666cff6b18cb65eafc12025374bae8b231d40de22",
+      "actual_context": "b135115f9a7dba49bd2d0af666cff6b18cb65eafc12025374bae8b231d40de22",
+      "control": {
+        "accepted": false,
+        "changed": false
+      },
+      "bound": {
+        "accepted": false,
+        "changed": false
+      }
+    }
+  ]
+}

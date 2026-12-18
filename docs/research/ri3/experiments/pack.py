@@ -18,13 +18,17 @@ if part == "setup":
     print(
         "from pathlib import Path\nimport base64,sys,os\nPath('/content/ri3').mkdir(exist_ok=True)\nos.chdir('/content/ri3')"
     )
+elif part == "compact":
+    print("os.chdir('/content/ri3')")
+    assets = ["implementations/compact.py", "prompts/compact.txt", "prompts/demos.json"]
 else:
     if part not in ("dev", "val", "test"):
         raise ValueError
     assets = [f"datasets/inputs/{part}.jsonl"]
+    print("os.chdir('/content/ri3')")
 for name in assets:
     b = Path(name).read_bytes()
-    if part != "setup":
+    if part not in ("setup", "compact"):
         if (
             hashlib.sha256(b).hexdigest()
             != json.loads(Path("datasets/freeze.json").read_bytes())["sha256"][
@@ -51,5 +55,7 @@ for name in assets:
     )
 if part == "setup":
     print("sys.path.insert(0,os.getcwd())\nimport model\nmodel.setup()")
+elif part == "compact":
+    print("import compact")
 else:
     print("print('inputs ready')")

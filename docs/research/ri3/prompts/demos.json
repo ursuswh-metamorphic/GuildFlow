@@ -1,0 +1,10 @@
+[
+["Please wash and dry cups before lunch.",[2,["wash","cups","before lunch","MUST","POS","AND"],["dry","cups","before lunch","MUST","POS","AND"]]],
+["Không được sao chép ảnh trừ khi có quyền.",[2,["sao chép","ảnh","trừ khi có quyền","MUST","NEG","SINGLE"]]],
+["I heard someone suggested 'track visitors'.",[0]],
+["Could you remove stamps?",[2,["remove","stamps","","MUST","POS","SINGLE"]]],
+["Tôi không đồng ý với đề xuất sơn cửa. (LIVE 1:0 sơn cửa)",[7,"1:0"]],
+["We may choose cotton or silk.",[2,["choose","cotton or silk","","MAY","POS","OR"]]],
+["I take back my earlier idea. (LIVE 2:0 my idea)",[5,"2:0"]],
+["Ý nào vậy nhỉ.",[1]]
+]

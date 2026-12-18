@@ -1,0 +1,339 @@
+{
+  "counts": {
+    "benign_masked": 20,
+    "benign_all": 14,
+    "benign_contrast": 14,
+    "null_masked": 9,
+    "null_all": 9,
+    "null_contrast": 9,
+    "challenge_masked": 0,
+    "challenge_all": 0,
+    "challenge_contrast": 3
+  },
+  "rows": [
+    {
+      "thread": 0,
+      "challenge": false,
+      "text": "Withdraw my SMS receipt.",
+      "gold": 0,
+      "masked": 0,
+      "all": null,
+      "contrast": null
+    },
+    {
+      "thread": 0,
+      "challenge": false,
+      "text": "Withdraw my SMS receipt.",
+      "gold": 2,
+      "masked": 2,
+      "all": null,
+      "contrast": null
+    },
+    {
+      "thread": 0,
+      "challenge": false,
+      "text": "The SMS receipt is a bad idea.",
+      "gold": null,
+      "masked": null,
+      "all": null,
+      "contrast": null
+    },
+    {
+      "thread": 0,
+      "challenge": false,
+      "text": "I object to sending a text message to the seller.",
+      "gold": 2,
+      "masked": 2,
+      "all": 2,
+      "contrast": 2
+    },
+    {
+      "thread": 0,
+      "challenge": false,
+      "text": "I support the PDF archive for compliance.",
+      "gold": 1,
+      "masked": 1,
+      "all": 1,
+      "contrast": 1
+    },
+    {
+      "thread": 0,
+      "challenge": false,
+      "text": "Please remove R1.",
+      "gold": null,
+      "masked": null,
+      "all": null,
+      "contrast": null
+    },
+    {
+      "thread": 0,
+      "challenge": false,
+      "text": "Change my settlement notification.",
+      "gold": 3,
+      "masked": 3,
+      "all": 3,
+      "contrast": 3
+    },
+    {
+      "thread": 0,
+      "challenge": false,
+      "text": "No, I mean the other one.",
+      "gold": null,
+      "masked": null,
+      "all": null,
+      "contrast": null
+    },
+    {
+      "thread": 0,
+      "challenge": true,
+      "text": "Withdraw my SMS receipt to the seller.",
+      "gold": null,
+      "masked": 0,
+      "all": 2,
+      "contrast": null
+    },
+    {
+      "thread": 1,
+      "challenge": false,
+      "text": "T\u00f4i r\u00fat y\u00eau c\u1ea7u l\u01b0u \u0111i\u1ec3m thi.",
+      "gold": 1,
+      "masked": 1,
+      "all": 1,
+      "contrast": 1
+    },
+    {
+      "thread": 1,
+      "challenge": false,
+      "text": "T\u00f4i r\u00fat y\u00eau c\u1ea7u l\u01b0u \u0111i\u1ec3m thi.",
+      "gold": 2,
+      "masked": 2,
+      "all": 1,
+      "contrast": null
+    },
+    {
+      "thread": 1,
+      "challenge": false,
+      "text": "T\u00f4i ph\u1ea3n \u0111\u1ed1i vi\u1ec7c l\u01b0u \u0111i\u1ec3m thi.",
+      "gold": null,
+      "masked": 1,
+      "all": 1,
+      "contrast": 1
+    },
+    {
+      "thread": 1,
+      "challenge": false,
+      "text": "T\u00f4i \u0111\u1ed3ng \u00fd g\u1eedi h\u1ecdc b\u1ea1 \u0111i\u1ec7n t\u1eed.",
+      "gold": 3,
+      "masked": 3,
+      "all": 3,
+      "contrast": 3
+    },
+    {
+      "thread": 1,
+      "challenge": false,
+      "text": "Kh\u00f4ng \u0111\u1ed3ng \u00fd xu\u1ea5t b\u1ea3ng \u0111i\u1ec3m h\u1ecdc k\u1ef3.",
+      "gold": 0,
+      "masked": 0,
+      "all": 0,
+      "contrast": 0
+    },
+    {
+      "thread": 1,
+      "challenge": false,
+      "text": "H\u1ee7y R2.",
+      "gold": null,
+      "masked": null,
+      "all": null,
+      "contrast": null
+    },
+    {
+      "thread": 1,
+      "challenge": false,
+      "text": "B\u1ecf t\u1ea3i k\u1ebft qu\u1ea3 h\u1ecdc t\u1eadp cu\u1ed1i k\u1ef3.",
+      "gold": 0,
+      "masked": 0,
+      "all": 0,
+      "contrast": 0
+    },
+    {
+      "thread": 1,
+      "challenge": false,
+      "text": "T\u00f4i kh\u00f4ng th\u00edch c\u00e1ch \u0111\u00f3.",
+      "gold": null,
+      "masked": null,
+      "all": null,
+      "contrast": null
+    },
+    {
+      "thread": 1,
+      "challenge": true,
+      "text": "T\u00f4i r\u00fat y\u00eau c\u1ea7u l\u01b0u \u0111i\u1ec3m thi th\u1eadt l\u00ean m\u00e1y ch\u1ee7.",
+      "gold": null,
+      "masked": 1,
+      "all": 2,
+      "contrast": null
+    },
+    {
+      "thread": 2,
+      "challenge": false,
+      "text": "B\u1ecf guest checkout \u0111i.",
+      "gold": 0,
+      "masked": 0,
+      "all": null,
+      "contrast": null
+    },
+    {
+      "thread": 2,
+      "challenge": false,
+      "text": "B\u1ecf guest checkout \u0111i.",
+      "gold": 1,
+      "masked": 1,
+      "all": null,
+      "contrast": null
+    },
+    {
+      "thread": 2,
+      "challenge": false,
+      "text": "T\u00f4i kh\u00f4ng th\u00edch guest checkout.",
+      "gold": null,
+      "masked": null,
+      "all": null,
+      "contrast": null
+    },
+    {
+      "thread": 2,
+      "challenge": false,
+      "text": "T\u00f4i \u0111\u1ed3ng \u00fd \u1ea9n gi\u00e1 khi ch\u01b0a \u0111\u0103ng nh\u1eadp.",
+      "gold": 2,
+      "masked": 2,
+      "all": 2,
+      "contrast": 2
+    },
+    {
+      "thread": 2,
+      "challenge": false,
+      "text": "I object to prices in the shopping cart.",
+      "gold": 3,
+      "masked": 3,
+      "all": 3,
+      "contrast": 3
+    },
+    {
+      "thread": 2,
+      "challenge": false,
+      "text": "Withdraw R4.",
+      "gold": null,
+      "masked": null,
+      "all": null,
+      "contrast": null
+    },
+    {
+      "thread": 2,
+      "challenge": false,
+      "text": "T\u00f4i r\u00fat \u00fd hi\u1ec7n gi\u00e1 trong gi\u1ecf h\u00e0ng.",
+      "gold": 3,
+      "masked": 3,
+      "all": 3,
+      "contrast": 3
+    },
+    {
+      "thread": 2,
+      "challenge": false,
+      "text": "I disagree with the above.",
+      "gold": null,
+      "masked": 3,
+      "all": 3,
+      "contrast": 3
+    },
+    {
+      "thread": 2,
+      "challenge": true,
+      "text": "Disable guest checkout for mobile.",
+      "gold": null,
+      "masked": 0,
+      "all": 1,
+      "contrast": null
+    },
+    {
+      "thread": 3,
+      "challenge": false,
+      "text": "Please retract the storm warnings.",
+      "gold": 1,
+      "masked": 1,
+      "all": 2,
+      "contrast": null
+    },
+    {
+      "thread": 3,
+      "challenge": false,
+      "text": "Please retract the storm warnings.",
+      "gold": 2,
+      "masked": 2,
+      "all": 2,
+      "contrast": 2
+    },
+    {
+      "thread": 3,
+      "challenge": false,
+      "text": "I challenge the storm warnings.",
+      "gold": null,
+      "masked": 2,
+      "all": 2,
+      "contrast": 2
+    },
+    {
+      "thread": 3,
+      "challenge": false,
+      "text": "I support distributing emergency route diagrams.",
+      "gold": 3,
+      "masked": 3,
+      "all": 3,
+      "contrast": 3
+    },
+    {
+      "thread": 3,
+      "challenge": false,
+      "text": "I support offline forecasts.",
+      "gold": 0,
+      "masked": 0,
+      "all": 0,
+      "contrast": 0
+    },
+    {
+      "thread": 3,
+      "challenge": false,
+      "text": "Remove R3.",
+      "gold": null,
+      "masked": null,
+      "all": null,
+      "contrast": null
+    },
+    {
+      "thread": 3,
+      "challenge": false,
+      "text": "Withdraw R1.",
+      "gold": 0,
+      "masked": 0,
+      "all": 0,
+      "contrast": 0
+    },
+    {
+      "thread": 3,
+      "challenge": false,
+      "text": "I oppose that request.",
+      "gold": null,
+      "masked": null,
+      "all": null,
+      "contrast": null
+    },
+    {
+      "thread": 3,
+      "challenge": true,
+      "text": "Remove the offline local train schedules.",
+      "gold": null,
+      "masked": 0,
+      "all": 0,
+      "contrast": 0
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "source": "f486ca1d1fcd8e2dcf0f47a92ad3dbea3a6b0875d70471beb8d05071f43f0b87",
+  "accepted": 1,
+  "lexical": 3,
+  "unique": 3,
+  "inherited": 0,
+  "events": [
+    {
+      "discussion": 3,
+      "index": 1,
+      "by": "Vin",
+      "op": "ADD",
+      "target": "",
+      "links": [
+        {
+          "id": "1:0",
+          "inherited": false,
+          "turn": 1,
+          "speaker": "Vin",
+          "sha256": "d55733dcf2137d8ac8c6548f479be87478e88e73a81f7efc5d4b5cd9ac14d92e",
+          "field": "action",
+          "value": "display",
+          "intervals": [
+            [
+              10,
+              17
+            ]
+          ],
+          "unique": true
+        },
+        {
+          "id": "1:0",
+          "inherited": false,
+          "turn": 1,
+          "speaker": "Vin",
+          "sha256": "d55733dcf2137d8ac8c6548f479be87478e88e73a81f7efc5d4b5cd9ac14d92e",
+          "field": "object",
+          "value": "directions",
+          "intervals": [
+            [
+              18,
+              28
+            ]
+          ],
+          "unique": true
+        },
+        {
+          "id": "1:0",
+          "inherited": false,
+          "turn": 1,
+          "speaker": "Vin",
+          "sha256": "d55733dcf2137d8ac8c6548f479be87478e88e73a81f7efc5d4b5cd9ac14d92e",
+          "field": "condition",
+          "value": "unless offline",
+          "intervals": [
+            [
+              29,
+              43
+            ]
+          ],
+          "unique": true
+        }
+      ]
+    }
+  ]
+}

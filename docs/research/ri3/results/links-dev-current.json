@@ -1,0 +1,66 @@
+{
+  "source": "54eff4760be0351716991279884f2b0d6aa22b8068c7808fdff63b856001a61e",
+  "accepted": 1,
+  "lexical": 3,
+  "unique": 3,
+  "inherited": 0,
+  "events": [
+    {
+      "discussion": 0,
+      "index": 1,
+      "by": "Levi",
+      "op": "ADD",
+      "target": "",
+      "links": [
+        {
+          "id": "1:0",
+          "inherited": false,
+          "turn": 1,
+          "speaker": "Levi",
+          "sha256": "6872999fdb9615e7347a3fa9924b7270ece83862ae6113d1f1f933708ffe5c60",
+          "field": "action",
+          "value": "print",
+          "intervals": [
+            [
+              11,
+              16
+            ]
+          ],
+          "unique": true
+        },
+        {
+          "id": "1:0",
+          "inherited": false,
+          "turn": 1,
+          "speaker": "Levi",
+          "sha256": "6872999fdb9615e7347a3fa9924b7270ece83862ae6113d1f1f933708ffe5c60",
+          "field": "object",
+          "value": "badges",
+          "intervals": [
+            [
+              30,
+              36
+            ]
+          ],
+          "unique": true
+        },
+        {
+          "id": "1:0",
+          "inherited": false,
+          "turn": 1,
+          "speaker": "Levi",
+          "sha256": "6872999fdb9615e7347a3fa9924b7270ece83862ae6113d1f1f933708ffe5c60",
+          "field": "condition",
+          "value": "before check-in",
+          "intervals": [
+            [
+              37,
+              52
+            ]
+          ],
+          "unique": true
+        }
+      ]
+    }
+  ]
+}

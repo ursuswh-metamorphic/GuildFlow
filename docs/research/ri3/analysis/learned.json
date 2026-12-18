@@ -1,0 +1,849 @@
+{
+  "sklearn": "1.8.0",
+  "python": "3.12.2",
+  "source": "15ff1860da783b7c6383c4e40983b4f88b1b49da4fd212e1ddd716b66113e056",
+  "dev_loo": {
+    "gold": [
+      "NOOP",
+      "ADD",
+      "CONTEST",
+      "WITHDRAW",
+      "CONFIRM",
+      "ADD",
+      "ADD",
+      "UPDATE",
+      "CLARIFY",
+      "NOOP",
+      "ADD",
+      "CONTEST",
+      "REPLACE",
+      "CONFIRM",
+      "ADD",
+      "ADD",
+      "CLARIFY",
+      "WITHDRAW",
+      "NOOP",
+      "NOOP",
+      "ADD",
+      "CONFIRM",
+      "CONTEST",
+      "ADD",
+      "NOOP",
+      "CLARIFY",
+      "ADD",
+      "CONFIRM",
+      "NOOP",
+      "REPLACE",
+      "NOOP",
+      "CONTEST",
+      "UPDATE"
+    ],
+    "noop": {
+      "n": 33,
+      "hits": 7,
+      "macro": 0.04375,
+      "raw": [
+        "NOOP",
+        "NOOP",
+        "NOOP",
+        "NOOP",
+        "NOOP",
+        "NOOP",
+        "NOOP",
+        "NOOP",
+        "NOOP",
+        "NOOP",
+        "NOOP",
+        "NOOP",
+        "NOOP",
+        "NOOP",
+        "NOOP",
+        "NOOP",
+        "NOOP",
+        "NOOP",
+        "NOOP",
+        "NOOP",
+        "NOOP",
+        "NOOP",
+        "NOOP",
+        "NOOP",
+        "NOOP",
+        "NOOP",
+        "NOOP",
+        "NOOP",
+        "NOOP",
+        "NOOP",
+        "NOOP",
+        "NOOP",
+        "NOOP"
+      ]
+    },
+    "word": {
+      "n": 33,
+      "hits": 10,
+      "macro": 0.18491,
+      "raw": [
+        "NOOP",
+        "ADD",
+        "NOOP",
+        "ADD",
+        "ADD",
+        "NOOP",
+        "CONTEST",
+        "CONFIRM",
+        "NOOP",
+        "CONFIRM",
+        "ADD",
+        "NOOP",
+        "ADD",
+        "NOOP",
+        "ADD",
+        "ADD",
+        "CONFIRM",
+        "ADD",
+        "CONFIRM",
+        "ADD",
+        "NOOP",
+        "CONFIRM",
+        "NOOP",
+        "ADD",
+        "CONTEST",
+        "CLARIFY",
+        "ADD",
+        "ADD",
+        "ADD",
+        "NOOP",
+        "NOOP",
+        "ADD",
+        "CONTEST"
+      ],
+      "seconds": 0.040752899999915826
+    },
+    "char": {
+      "n": 33,
+      "hits": 9,
+      "macro": 0.17044,
+      "raw": [
+        "NOOP",
+        "ADD",
+        "ADD",
+        "ADD",
+        "ADD",
+        "NOOP",
+        "CONTEST",
+        "NOOP",
+        "NOOP",
+        "CONFIRM",
+        "ADD",
+        "ADD",
+        "ADD",
+        "NOOP",
+        "ADD",
+        "ADD",
+        "ADD",
+        "WITHDRAW",
+        "CONFIRM",
+        "NOOP",
+        "NOOP",
+        "CLARIFY",
+        "NOOP",
+        "ADD",
+        "ADD",
+        "CONFIRM",
+        "ADD",
+        "ADD",
+        "ADD",
+        "NOOP",
+        "ADD",
+        "NOOP",
+        "ADD"
+      ],
+      "seconds": 0.12523749999991196
+    },
+    "prefix": {
+      "n": 33,
+      "hits": 6,
+      "macro": 0.08056,
+      "raw": [
+        "NOOP",
+        "ADD",
+        "NOOP",
+        "NOOP",
+        "NOOP",
+        "NOOP",
+        "REPLACE",
+        "CONTEST",
+        "CONTEST",
+        "CONTEST",
+        "ADD",
+        "NOOP",
+        "ADD",
+        "NOOP",
+        "ADD",
+        "CONFIRM",
+        "CONFIRM",
+        "CONFIRM",
+        "CONFIRM",
+        "ADD",
+        "NOOP",
+        "NOOP",
+        "CLARIFY",
+        "ADD",
+        "ADD",
+        "CONTEST",
+        "CONTEST",
+        "ADD",
+        "ADD",
+        "NOOP",
+        "NOOP",
+        "NOOP",
+        "NOOP"
+      ],
+      "seconds": 0.1661034000003383
+    },
+    "state": {
+      "n": 33,
+      "hits": 11,
+      "macro": 0.24796,
+      "raw": [
+        "ADD",
+        "ADD",
+        "CONFIRM",
+        "WITHDRAW",
+        "NOOP",
+        "NOOP",
+        "CONTEST",
+        "NOOP",
+        "NOOP",
+        "CONFIRM",
+        "ADD",
+        "ADD",
+        "ADD",
+        "NOOP",
+        "ADD",
+        "ADD",
+        "NOOP",
+        "WITHDRAW",
+        "NOOP",
+        "ADD",
+        "ADD",
+        "CLARIFY",
+        "NOOP",
+        "ADD",
+        "CONTEST",
+        "CONFIRM",
+        "ADD",
+        "CONTEST",
+        "ADD",
+        "NOOP",
+        "ADD",
+        "CONTEST",
+        "ADD"
+      ],
+      "seconds": 0.12968599999976504
+    },
+    "all": {
+      "n": 14,
+      "recent": 12,
+      "lexical": 14,
+      "rows": [
+        [
+          "1:1",
+          "1:1",
+          "1:1"
+        ],
+        [
+          "1:1",
+          "1:1",
+          "1:1"
+        ],
+        [
+          "1:0",
+          "1:0",
+          "1:0"
+        ],
+        [
+          "0:0",
+          "1:0",
+          "0:0"
+        ],
+        [
+          "0:0",
+          "0:0",
+          "0:0"
+        ],
+        [
+          "0:0",
+          "0:0",
+          "0:0"
+        ],
+        [
+          "0:0",
+          "0:0",
+          "0:0"
+        ],
+        [
+          "1:0",
+          "1:0",
+          "1:0"
+        ],
+        [
+          "1:0",
+          "1:0",
+          "1:0"
+        ],
+        [
+          "1:0",
+          "1:0",
+          "1:0"
+        ],
+        [
+          "3:0",
+          "3:0",
+          "3:0"
+        ],
+        [
+          "3:0",
+          "3:0",
+          "3:0"
+        ],
+        [
+          "3:0",
+          "3:0",
+          "3:0"
+        ],
+        [
+          "0:0",
+          "3:0",
+          "0:0"
+        ]
+      ]
+    },
+    "masked": {
+      "n": 14,
+      "recent": 13,
+      "lexical": 14,
+      "rows": [
+        [
+          "1:1",
+          "1:1",
+          "1:1"
+        ],
+        [
+          "1:1",
+          "1:1",
+          "1:1"
+        ],
+        [
+          "1:0",
+          "1:0",
+          "1:0"
+        ],
+        [
+          "0:0",
+          "0:0",
+          "0:0"
+        ],
+        [
+          "0:0",
+          "0:0",
+          "0:0"
+        ],
+        [
+          "0:0",
+          "0:0",
+          "0:0"
+        ],
+        [
+          "0:0",
+          "0:0",
+          "0:0"
+        ],
+        [
+          "1:0",
+          "1:0",
+          "1:0"
+        ],
+        [
+          "1:0",
+          "1:0",
+          "1:0"
+        ],
+        [
+          "1:0",
+          "1:0",
+          "1:0"
+        ],
+        [
+          "3:0",
+          "3:0",
+          "3:0"
+        ],
+        [
+          "3:0",
+          "3:0",
+          "3:0"
+        ],
+        [
+          "3:0",
+          "3:0",
+          "3:0"
+        ],
+        [
+          "0:0",
+          "3:0",
+          "0:0"
+        ]
+      ]
+    }
+  },
+  "validation": {
+    "gold": [
+      "NOOP",
+      "ADD",
+      "ADD",
+      "CONTEST",
+      "NOOP",
+      "WITHDRAW",
+      "ADD",
+      "CLARIFY",
+      "UPDATE",
+      "CONFIRM",
+      "NOOP",
+      "ADD",
+      "CONTEST",
+      "REPLACE",
+      "CONFIRM",
+      "NOOP",
+      "NOOP",
+      "ADD",
+      "CONFIRM",
+      "CLARIFY",
+      "WITHDRAW",
+      "ADD",
+      "NOOP",
+      "CONFIRM",
+      "UPDATE",
+      "CONTEST",
+      "NOOP",
+      "ADD",
+      "ADD",
+      "CONTEST",
+      "CLARIFY",
+      "NOOP",
+      "CONFIRM",
+      "NOOP",
+      "REPLACE",
+      "WITHDRAW",
+      "CONTEST"
+    ],
+    "noop": {
+      "n": 37,
+      "hits": 9,
+      "macro": 0.04891,
+      "raw": [
+        "NOOP",
+        "NOOP",
+        "NOOP",
+        "NOOP",
+        "NOOP",
+        "NOOP",
+        "NOOP",
+        "NOOP",
+        "NOOP",
+        "NOOP",
+        "NOOP",
+        "NOOP",
+        "NOOP",
+        "NOOP",
+        "NOOP",
+        "NOOP",
+        "NOOP",
+        "NOOP",
+        "NOOP",
+        "NOOP",
+        "NOOP",
+        "NOOP",
+        "NOOP",
+        "NOOP",
+        "NOOP",
+        "NOOP",
+        "NOOP",
+        "NOOP",
+        "NOOP",
+        "NOOP",
+        "NOOP",
+        "NOOP",
+        "NOOP",
+        "NOOP",
+        "NOOP",
+        "NOOP",
+        "NOOP"
+      ]
+    },
+    "word": {
+      "n": 37,
+      "hits": 17,
+      "macro": 0.36908,
+      "raw": [
+        "NOOP",
+        "NOOP",
+        "ADD",
+        "ADD",
+        "NOOP",
+        "NOOP",
+        "NOOP",
+        "CLARIFY",
+        "ADD",
+        "UPDATE",
+        "NOOP",
+        "ADD",
+        "CLARIFY",
+        "ADD",
+        "CONFIRM",
+        "REPLACE",
+        "CONFIRM",
+        "CONTEST",
+        "CONFIRM",
+        "CONFIRM",
+        "NOOP",
+        "ADD",
+        "ADD",
+        "WITHDRAW",
+        "ADD",
+        "CONFIRM",
+        "ADD",
+        "ADD",
+        "ADD",
+        "CONTEST",
+        "NOOP",
+        "NOOP",
+        "CONFIRM",
+        "NOOP",
+        "REPLACE",
+        "CONFIRM",
+        "CONTEST"
+      ],
+      "seconds": 0.008403700000144454
+    },
+    "char": {
+      "n": 37,
+      "hits": 17,
+      "macro": 0.37041,
+      "raw": [
+        "NOOP",
+        "ADD",
+        "ADD",
+        "ADD",
+        "ADD",
+        "ADD",
+        "ADD",
+        "CLARIFY",
+        "ADD",
+        "UPDATE",
+        "ADD",
+        "ADD",
+        "CLARIFY",
+        "NOOP",
+        "CONFIRM",
+        "NOOP",
+        "NOOP",
+        "CONTEST",
+        "NOOP",
+        "NOOP",
+        "NOOP",
+        "ADD",
+        "ADD",
+        "NOOP",
+        "ADD",
+        "WITHDRAW",
+        "ADD",
+        "ADD",
+        "ADD",
+        "CONTEST",
+        "NOOP",
+        "NOOP",
+        "NOOP",
+        "NOOP",
+        "REPLACE",
+        "NOOP",
+        "CONTEST"
+      ],
+      "seconds": 0.02947249999988344
+    },
+    "prefix": {
+      "n": 37,
+      "hits": 15,
+      "macro": 0.25858,
+      "raw": [
+        "NOOP",
+        "NOOP",
+        "ADD",
+        "ADD",
+        "NOOP",
+        "ADD",
+        "NOOP",
+        "NOOP",
+        "ADD",
+        "ADD",
+        "NOOP",
+        "ADD",
+        "CLARIFY",
+        "NOOP",
+        "CONFIRM",
+        "CONFIRM",
+        "NOOP",
+        "NOOP",
+        "NOOP",
+        "CLARIFY",
+        "CONTEST",
+        "ADD",
+        "ADD",
+        "ADD",
+        "ADD",
+        "ADD",
+        "NOOP",
+        "NOOP",
+        "ADD",
+        "CONTEST",
+        "CONTEST",
+        "NOOP",
+        "NOOP",
+        "NOOP",
+        "NOOP",
+        "NOOP",
+        "CONTEST"
+      ],
+      "seconds": 0.033392299999832176
+    },
+    "state": {
+      "n": 37,
+      "hits": 19,
+      "macro": 0.41025,
+      "raw": [
+        "NOOP",
+        "ADD",
+        "ADD",
+        "ADD",
+        "ADD",
+        "ADD",
+        "ADD",
+        "CLARIFY",
+        "ADD",
+        "UPDATE",
+        "ADD",
+        "ADD",
+        "CLARIFY",
+        "CLARIFY",
+        "CONFIRM",
+        "NOOP",
+        "ADD",
+        "ADD",
+        "CONFIRM",
+        "CONFIRM",
+        "NOOP",
+        "ADD",
+        "ADD",
+        "NOOP",
+        "ADD",
+        "CONFIRM",
+        "ADD",
+        "ADD",
+        "ADD",
+        "CONTEST",
+        "NOOP",
+        "NOOP",
+        "CONFIRM",
+        "NOOP",
+        "REPLACE",
+        "NOOP",
+        "CONTEST"
+      ],
+      "seconds": 0.031434600000011415
+    },
+    "all": {
+      "n": 17,
+      "recent": 15,
+      "lexical": 17,
+      "rows": [
+        [
+          "2:0",
+          "2:0",
+          "2:0"
+        ],
+        [
+          "1:0",
+          "2:0",
+          "1:0"
+        ],
+        [
+          "0:1",
+          "0:1",
+          "0:1"
+        ],
+        [
+          "0:1",
+          "0:1",
+          "0:1"
+        ],
+        [
+          "1:0",
+          "1:0",
+          "1:0"
+        ],
+        [
+          "1:0",
+          "1:0",
+          "1:0"
+        ],
+        [
+          "1:0",
+          "1:0",
+          "1:0"
+        ],
+        [
+          "1:0",
+          "1:0",
+          "1:0"
+        ],
+        [
+          "1:0",
+          "1:0",
+          "1:0"
+        ],
+        [
+          "0:0",
+          "0:0",
+          "0:0"
+        ],
+        [
+          "0:0",
+          "0:0",
+          "0:0"
+        ],
+        [
+          "0:0",
+          "0:0",
+          "0:0"
+        ],
+        [
+          "2:0",
+          "2:0",
+          "2:0"
+        ],
+        [
+          "2:0",
+          "2:0",
+          "2:0"
+        ],
+        [
+          "1:0",
+          "2:0",
+          "1:0"
+        ],
+        [
+          "2:0",
+          "2:0",
+          "2:0"
+        ],
+        [
+          "1:0",
+          "1:0",
+          "1:0"
+        ]
+      ]
+    },
+    "masked": {
+      "n": 17,
+      "recent": 17,
+      "lexical": 17,
+      "rows": [
+        [
+          "2:0",
+          "2:0",
+          "2:0"
+        ],
+        [
+          "1:0",
+          "1:0",
+          "1:0"
+        ],
+        [
+          "0:1",
+          "0:1",
+          "0:1"
+        ],
+        [
+          "0:1",
+          "0:1",
+          "0:1"
+        ],
+        [
+          "1:0",
+          "1:0",
+          "1:0"
+        ],
+        [
+          "1:0",
+          "1:0",
+          "1:0"
+        ],
+        [
+          "1:0",
+          "1:0",
+          "1:0"
+        ],
+        [
+          "1:0",
+          "1:0",
+          "1:0"
+        ],
+        [
+          "1:0",
+          "1:0",
+          "1:0"
+        ],
+        [
+          "0:0",
+          "0:0",
+          "0:0"
+        ],
+        [
+          "0:0",
+          "0:0",
+          "0:0"
+        ],
+        [
+          "0:0",
+          "0:0",
+          "0:0"
+        ],
+        [
+          "2:0",
+          "2:0",
+          "2:0"
+        ],
+        [
+          "2:0",
+          "2:0",
+          "2:0"
+        ],
+        [
+          "1:0",
+          "1:0",
+          "1:0"
+        ],
+        [
+          "2:0",
+          "2:0",
+          "2:0"
+        ],
+        [
+          "1:0",
+          "1:0",
+          "1:0"
+        ]
+      ]
+    }
+  }
+}
