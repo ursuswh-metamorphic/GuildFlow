@@ -9,8 +9,9 @@ import compact as c
 import model as m
 from tracker import step, valid
 
-ARMS = ["B1", "B0", "B2", "B3", "H1", "H2", "H3", "H4", "H5"]
-PATCH = {"B2", "B3", "H2", "H3", "H4", "H5"}
+ARMS = ["B1", "B0", "B2", "B3", "C0", "C2", "H1", "H2", "H3", "H4", "H5"]
+NAMED = {"C0", "C2"}
+PATCH = {"C2", "B2", "B3", "H2", "H3", "H4", "H5"}
 GRAPH = {"H1", "H2", "H3", "H4", "H5"}
 BASE = """\nOutput exactly one array. Copy LIVE keys literally. Use no articles before objects. Treat deadlines (including preposition) and exceptions as conditions. A question requesting work is ADD. For a change in amount, modality or deadline use UPDATE, not REPLACE. Preserve AND on editing one conjunct. A different duty is REPLACE. CONFIRM and CONTEST concern a proposal. Never infer consent from silence."""
 DECOMP = """\nBefore emitting, silently enumerate both duties and distribute shared objects and qualifiers. Never split conditions, alternatives or inseparable bundles. Verify the count matches requested actions."""
@@ -25,6 +26,10 @@ def spec(mode):
         s = s.replace("complete revised item", "object of changed fields") + SPARSE
     if mode in ("H3", "H5"):
         s += DECOMP
+    if mode in NAMED:
+        s = s.replace("FIRST number", "FIRST string")
+        for i, key in enumerate(c.CODES):
+            s = s.replace(f"{i} = ", f"{key} = ").replace(f"[{i}", f'["{key}"')
     return s
 
 
@@ -61,6 +66,10 @@ def make(d, i, mode):
             ],
             ["I disagree with posters (LIVE 1:0 ship posters)", [7, "1:0"]],
         ]
+    if mode in NAMED:
+        q["examples"] = [
+            [text, [c.CODES[seq[0]], *seq[1:]]] for text, seq in q["examples"]
+        ]
     if mode in GRAPH or mode == "B3":
         indices = rank(q, d["edges"], mode in GRAPH)
         q["earlier"] = [dict(index=j, **q["earlier"][j]) for j in indices]
@@ -68,6 +77,14 @@ def make(d, i, mode):
 
 
 def decode(raw, state, mode):
+    if mode in NAMED:
+        try:
+            seq = json.loads(raw, object_pairs_hook=unique)
+            if type(seq) != list or not seq or seq[0] not in c.CODES:
+                return {}
+            raw = m.encode([c.CODES.index(seq[0]), *seq[1:]])
+        except (ValueError, RecursionError):
+            return {}
     if mode in PATCH:
         try:
             x = json.loads(raw, object_pairs_hook=unique)

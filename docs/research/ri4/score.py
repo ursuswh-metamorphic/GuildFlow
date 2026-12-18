@@ -191,7 +191,7 @@ def freeze(part):
         raise FileExistsError(part)
     scores = report(part)
     expected = (
-        {"B1", "B0", "B2", "B3", "H1", "H2", "H3", "H4", "H5"}
+        {"B1", "B0", "B2", "B3", "C0", "C2", "H1", "H2", "H3", "H4", "H5"}
         if part == "dev"
         else set(read(f"{part}-lock.json")["arms"])
     )

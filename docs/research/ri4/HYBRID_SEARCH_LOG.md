@@ -1,0 +1,5 @@
+# Sequential decision log
+
+1. Frozen protocol 04d6873 before inference. Screen full context versus truncated context and complete versus sparse edits. The edit grid ties guards. Graph joins equal flat, so keep both. Validation selection fixed.
+2. Development only, before validation. B0 and B2 both emitted operation 2 (ADD) on 8/8 true UPDATE turns. One B2 proposal carried a changed condition and a target but failed operation type. No evidence a correct argument can overcome a wrong op. Introduce C0 and C2 as two extra development challengers under the predeclared extension rule. Compare B0/C0 and B2/C2 with the same six example messages and payloads, replacing integer codes with exact uppercase operation strings. Same prefix, no extra calls, same budgets. B1 and B0 retain mandatory validation and test positions. Rank all challengers by original formula, take two. No changes to data or targets.
+3. Independent critiques of AND labels and graph join equivalence require a separate sensitivity table. No relabeling or test-driven tuning.
