@@ -30,7 +30,7 @@ def command(arguments, data=None):
     return result.stdout
 
 
-def pack(dump, evidence_key):
+def pack(dump, evidence_key, *, source=SOURCE):
     if len(dump) > LIMIT or len(base64.b64decode(evidence_key, validate=True)) != 32:
         raise ValueError("INVALID_BACKUP_INPUT")
     manifest = {
@@ -39,7 +39,7 @@ def pack(dump, evidence_key):
         "dumpSha256": hashlib.sha256(dump).hexdigest(),
         "dumpBytes": len(dump),
         "evidenceKeyIncluded": True,
-        "source": SOURCE,
+        "source": source,
     }
     buffer = io.BytesIO()
     with zipfile.ZipFile(buffer, "w", compression=zipfile.ZIP_STORED) as archive:

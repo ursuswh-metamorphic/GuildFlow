@@ -211,9 +211,11 @@ def test_evidence_protected_payments_amendments_partial_dispute_and_fallback(
         allocation["amount"] = amount
     manifest["milestones"].append(m2)
     tasks = {}
+    draft_ids = {}
     for m in manifest["milestones"]:
         response = lead.post(f"/projects/{project['id']}/milestones", {"milestone": m})
         assert response.status_code == 201, response.text
+        draft_ids[m["milestoneId"]] = response.json()["id"]
         for p in payees:
             response = lead.post(
                 f"/projects/{project['id']}/tasks",
@@ -255,7 +257,10 @@ def test_evidence_protected_payments_amendments_partial_dispute_and_fallback(
     bad = copy.deepcopy(manifest)
     bad["version"] = "2"
     bad["prevHash"] = one["manifestHash"]
-    bad["milestones"][0]["scope"] = "Forbidden funded rewrite"
+    if unanimous_acceptance:
+        bad["milestones"][0]["submissionDeadline"] = str(int(m1["submissionDeadline"]) + 3600)
+    else:
+        bad["milestones"][0]["scope"] = "Forbidden funded rewrite"
     assert (
         lead.post(
             f"/projects/{project['id']}/agreements/freeze", {"baseVersion": "1", "manifest": bad}
@@ -266,11 +271,14 @@ def test_evidence_protected_payments_amendments_partial_dispute_and_fallback(
     two_manifest["version"] = "2"
     two_manifest["prevHash"] = one["manifestHash"]
     next_m2 = two_manifest["milestones"][1]
-    next_m2["scope"] = "Safely revised unfunded work"
-    for allocation, amount in zip(
-        next_m2["allocations"], ["50000000", "40000000", "30000000"], strict=True
-    ):
-        allocation["amount"] = amount
+    if unanimous_acceptance:
+        next_m2["submissionDeadline"] = str(int(m2["submissionDeadline"]) + 3600)
+    else:
+        next_m2["scope"] = "Safely revised unfunded work"
+        for allocation, amount in zip(
+            next_m2["allocations"], ["50000000", "40000000", "30000000"], strict=True
+        ):
+            allocation["amount"] = amount
     discussion = f"/projects/{project['id']}/intelligence"
     issue = client.post(discussion + "/issues", {"title": "Revise the unfunded milestone"})
     assert issue.status_code == 201, issue.text
@@ -288,7 +296,14 @@ def test_evidence_protected_payments_amendments_partial_dispute_and_fallback(
         )
         assert response.status_code == 201, response.text
 
-    comment(client, 0, "Please revise the second milestone only.", None)
+    comment(
+        client,
+        0,
+        "Extend M2 by one hour only."
+        if unanimous_acceptance
+        else "Please revise the second milestone only.",
+        {"kind": "MILESTONE", "targetId": draft_ids[m2["milestoneId"]]},
+    )
     proposal = lead.post(
         f"/projects/{project['id']}/proposals",
         {
@@ -303,14 +318,42 @@ def test_evidence_protected_payments_amendments_partial_dispute_and_fallback(
     comment(
         lead,
         1,
-        "Redistribute M2 to 50, 40 and 30. M1 remains fixed.",
+        "Only the deadline changes."
+        if unanimous_acceptance
+        else "Redistribute M2 to 50, 40 and 30. M1 remains fixed.",
         {"kind": "PROPOSAL", "targetId": proposal["id"]},
     )
     assert client.get(discussion).json()["events"][1]["link"]["targetId"] == proposal["id"]
+    if unanimous_acceptance:
+        inbox = client.get("/inbox").json()["items"]
+        assert (
+            lead.post(
+                "/inbox/read",
+                {
+                    "keys": [
+                        row["event_key"]
+                        for row in lead.get("/inbox").json()["items"]
+                        if row["kind"] == "DISCUSSION"
+                    ]
+                },
+            ).status_code
+            == 200
+        )
+        assert any(row["kind"] == "DISCUSSION" for row in inbox)
     for p in payees[:2]:
         assert p.post(f"/proposals/{proposal['id']}/votes", {"vote": "YES"}).status_code == 200
     assert lead.get(f"/projects/{project['id']}").json()["activeVersion"] == "1"
     two = activate(two_manifest, 1, proposal["id"])
+    if unanimous_acceptance:
+        versions = client.get(f"/projects/{project['id']}/agreements").json()["items"]
+        assert next(a for a in versions if a["version"] == "1")["manifest"] == manifest
+        current = next(a for a in versions if a["status"] == "ACTIVE")
+        assert current["manifest"] == two_manifest
+        assert current["manifest"]["milestones"][0] == m1
+        assert next_m2 == {**m2, "submissionDeadline": str(int(m2["submissionDeadline"]) + 3600)}
+        assert (
+            payees[0].post(f"/proposals/{proposal['id']}/votes", {"vote": "NO"}).status_code == 409
+        )
     repeated_fund = client.client.post(
         f"/api/v1/projects/{project['id']}/tx-intents",
         json={"action": "FUND", "milestoneId": m1["milestoneId"]},
@@ -376,6 +419,13 @@ def test_evidence_protected_payments_amendments_partial_dispute_and_fallback(
         for m in two_manifest["milestones"]:
             mid = m["milestoneId"]
             for p in payees:
+                task = tasks[(mid, p.wallet)]
+                progress = p.client.patch(
+                    "/api/v1/tasks/" + task["id"],
+                    json={"expectedRevision": task["revision"], "status": "SUBMITTED"},
+                    headers={"Origin": ORIGIN, "X-CSRF-Token": p.csrf},
+                )
+                assert progress.status_code == 200 and not progress.json()["financialAcceptance"]
                 anchor_submit(p, mid)
                 record, batch = records[mid, p.wallet], batches[mid, p.wallet]
                 proof = client.get(f"/evidence/{record['id']}/proof?batchId={batch['id']}")
@@ -404,7 +454,7 @@ def test_evidence_protected_payments_amendments_partial_dispute_and_fallback(
             assert len(m["tranches"]) == 3
             assert all(t["state"] == "SETTLED" for t in m["tranches"])
         for person, expected in zip(
-            [*payees, client], [122000000, 103000000, 75000000, 0], strict=True
+            [*payees, client], [120000000, 105000000, 75000000, 0], strict=True
         ):
             assert (
                 api.state.registry.call(
@@ -416,6 +466,12 @@ def test_evidence_protected_payments_amendments_partial_dispute_and_fallback(
                 )[0]
                 == expected
             )
+        feed = client.get(f"/projects/{project['id']}/activity?kind=CHAIN&limit=100").json()
+        assert len([e for e in feed["items"] if e["headline"] == "TrancheSettled"]) == 6
+        if os.getenv("GF_TEST_PG_CONTAINER"):
+            from recovery_drill import verify_recovery
+
+            verify_recovery(api)
         http.close()
         return
 
