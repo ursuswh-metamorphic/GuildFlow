@@ -1,0 +1,36 @@
+{
+  "winner": "R1",
+  "arms": [
+    "B0",
+    "B1",
+    "R1",
+    "H1"
+  ],
+  "hashes": {
+    "engine.py": "09bd7dc0ccf97d86b9b3eb5b8b721763e13e1c8c05f35f321f4e852a012ffd94",
+    "score.py": "d9e2a02ca45dede779cd54570fcf8f8febb7f109fc5897139ed29aeb4369dfeb",
+    "transfer.py": "8136b90ab6a28afa2939cf159fb776465924559c566814273c40bcd3a511a867",
+    "10_EVALUATION_PROTOCOL.md": "51dc91f14c61c73a81e09c796480f18faa8406fb0c1aaba3d826a88ca41e598b",
+    "data/freeze.json": "9658bc044a5747c6af2656f97d501105cb7cdd503f052bd53db31c8d970a1d9d",
+    "../ri3/experiments/evaluate.py": "1897f0a671bb2820259651f3d0e46b02b187f8784c413c1b3f3d59074e493a68",
+    "../ri3/configs/model.json": "b8d9bccfa9af3f473b32ec7e340f920d1cf66ca2ac0086cf37d767bf00931f29",
+    "../ri3/implementations/tracker.py": "5107448af9256861a1575b75edc179cca0c4e24a1f273b9014986ff3bdd73aec",
+    "../ri3/implementations/compact.py": "0d511e22d889079c1b78c81982a99ab8bd93222150d244fa4248e8dfb1f0b0fd",
+    "../ri3/implementations/model.py": "eb25c8207f692f516963e4b0106ab326e2d27a7e5afcd988b63d6f01f2790653",
+    "../ri3/prompts/compact.txt": "489e6fdc05901db2ab292940fdafe9607709a6e901382309f21df753a7ce9b23",
+    "../ri3/prompts/demos.json": "7dc9a1fdc081508742a095ec6bee47fc58acc4c6ac13f58b3c92123f0da947a5",
+    "results/dev.json": "3a098894e2ad174acedcd6ff2fbbde3f588f9e808be43e8303fc4adff62419e1",
+    "runs\\dev-B0.json": "8de8cc988c0bb96c7c2816cd88eae5fe824a15b5f9a9aa0142f2c3574a259e84",
+    "runs\\dev-B1.json": "51d2989dd8ea6281be57da9c0de6918b975a37a507ee5c915447ab9e9a68eae7",
+    "runs\\dev-B2.json": "67af4cb836aa53c49e5ba7f9b5c461a7a6baa8967c1676f6bfdbcdc31abfdbf4",
+    "runs\\dev-B3.json": "f677c6974cbb84e65e7566baada430528fb8706557b8ddee3087262775c33ded",
+    "runs\\dev-C0.json": "4fd358860f734076c9943774fa1b0e36594ca5c0f602f18ce9615983fb7e12cc",
+    "runs\\dev-C2.json": "faa8b9a664dcee6996eeaad561ccbcbb12ca00cc0fcf7ccdab8f2e0b78de5983",
+    "runs\\dev-H1.json": "b1171523d772e088bb9ff2a3b2105c3559e5b6fcfb5a3f2ea3612e72b28d5a84",
+    "runs\\dev-H2.json": "2463361a735b769b0460bfe24b489eec8f3ba07818e705dd5b8c9b9bcb3b0f7a",
+    "runs\\dev-H3.json": "d1bc12338efc0f12381da698f9ba3a53bb4625c85f7f33e3b3ad5d18329f42e7",
+    "runs\\dev-H4.json": "8a29c8437774dcf153ae91911b2d1409473171b3aef2b2c0e170a85df7844e8f",
+    "runs\\dev-H5.json": "df0e683c4dd29e03b6417be4ad874187ba434cc4daa8006b1d21cf2fc150b29a",
+    "runs\\dev-R1.json": "56324a950e984c9dfc67f7c5c8395e35a69ef473e52b9eb3b5b28d37db5d3ee2"
+  }
+}
