@@ -1,0 +1,3104 @@
+{
+  "summary": {
+    "whole": {
+      "gold": 39,
+      "pred": 24,
+      "heads": 6,
+      "exact": 3,
+      "all_correct": 3,
+      "turns": 24,
+      "f1": 0.0952
+    },
+    "split": {
+      "gold": 39,
+      "pred": 48,
+      "heads": 24,
+      "exact": 18,
+      "all_correct": 9,
+      "turns": 24,
+      "f1": 0.4138
+    },
+    "typed": {
+      "gold": 39,
+      "pred": 39,
+      "heads": 36,
+      "exact": 27,
+      "all_correct": 15,
+      "turns": 24,
+      "f1": 0.6923
+    },
+    "global": {
+      "gold": 39,
+      "pred": 39,
+      "heads": 36,
+      "exact": 30,
+      "all_correct": 18,
+      "turns": 24,
+      "f1": 0.7692
+    },
+    "local": {
+      "gold": 39,
+      "pred": 39,
+      "heads": 39,
+      "exact": 39,
+      "all_correct": 24,
+      "turns": 24,
+      "f1": 1.0
+    }
+  },
+  "stress": [
+    {
+      "text": "back up 4 files and delete 2 drafts",
+      "gold": [
+        [
+          "back up",
+          "4 files",
+          "",
+          "+",
+          "AND"
+        ],
+        [
+          "delete",
+          "2 drafts",
+          "",
+          "+",
+          "AND"
+        ]
+      ],
+      "whole": [
+        [
+          "back",
+          "up 4 files and delete 2 drafts",
+          "",
+          "+",
+          "SINGLE"
+        ]
+      ],
+      "split": [
+        [
+          "back",
+          "up 4 files",
+          "",
+          "+",
+          "AND"
+        ],
+        [
+          "delete",
+          "2 drafts",
+          "",
+          "+",
+          "AND"
+        ]
+      ],
+      "typed": [
+        [
+          "back",
+          "up 4 files",
+          "",
+          "+",
+          "AND"
+        ],
+        [
+          "delete",
+          "2 drafts",
+          "",
+          "+",
+          "AND"
+        ]
+      ],
+      "global": [
+        [
+          "back",
+          "up 4 files",
+          "",
+          "+",
+          "AND"
+        ],
+        [
+          "delete",
+          "2 drafts",
+          "",
+          "+",
+          "AND"
+        ]
+      ],
+      "local": [
+        [
+          "back",
+          "up 4 files",
+          "",
+          "+",
+          "AND"
+        ],
+        [
+          "delete",
+          "2 drafts",
+          "",
+          "+",
+          "AND"
+        ]
+      ]
+    },
+    {
+      "text": "gỡ bỏ 3 ảnh nếu khách từ chối",
+      "gold": [
+        [
+          "gỡ bỏ",
+          "3 ảnh",
+          "nếu khách từ chối",
+          "+",
+          "SINGLE"
+        ]
+      ],
+      "whole": [
+        [
+          "gỡ",
+          "bỏ 3 ảnh",
+          "nếu khách từ chối",
+          "+",
+          "SINGLE"
+        ]
+      ],
+      "split": [
+        [
+          "gỡ",
+          "bỏ 3 ảnh",
+          "nếu khách từ chối",
+          "+",
+          "SINGLE"
+        ]
+      ],
+      "typed": [
+        [
+          "gỡ",
+          "bỏ 3 ảnh",
+          "nếu khách từ chối",
+          "+",
+          "SINGLE"
+        ]
+      ],
+      "global": [
+        [
+          "gỡ",
+          "bỏ 3 ảnh",
+          "nếu khách từ chối",
+          "+",
+          "SINGLE"
+        ]
+      ],
+      "local": [
+        [
+          "gỡ",
+          "bỏ 3 ảnh",
+          "nếu khách từ chối",
+          "+",
+          "SINGLE"
+        ]
+      ]
+    },
+    {
+      "text": "copy 2 bản if legal and finance agree",
+      "gold": [
+        [
+          "copy",
+          "2 bản",
+          "if legal and finance agree",
+          "+",
+          "SINGLE"
+        ]
+      ],
+      "whole": [
+        [
+          "copy",
+          "2 bản if legal and finance agree",
+          "",
+          "+",
+          "SINGLE"
+        ]
+      ],
+      "split": [
+        [
+          "copy",
+          "2 bản if legal",
+          "",
+          "+",
+          "AND"
+        ],
+        [
+          "finance",
+          "agree",
+          "",
+          "+",
+          "AND"
+        ]
+      ],
+      "typed": [
+        [
+          "copy",
+          "2 bản if legal",
+          "",
+          "+",
+          "AND"
+        ],
+        [
+          "finance",
+          "agree",
+          "",
+          "+",
+          "AND"
+        ]
+      ],
+      "global": [
+        [
+          "copy",
+          "2 bản if legal",
+          "",
+          "+",
+          "AND"
+        ],
+        [
+          "finance",
+          "agree",
+          "",
+          "+",
+          "AND"
+        ]
+      ],
+      "local": [
+        [
+          "copy",
+          "2 bản if legal",
+          "",
+          "+",
+          "AND"
+        ],
+        [
+          "finance",
+          "agree",
+          "",
+          "+",
+          "AND"
+        ]
+      ]
+    },
+    {
+      "text": "do not share 9 links before approval",
+      "gold": [
+        [
+          "share",
+          "9 links",
+          "before approval",
+          "-",
+          "SINGLE"
+        ]
+      ],
+      "whole": [
+        [
+          "do",
+          "not share 9 links before approval",
+          "",
+          "+",
+          "SINGLE"
+        ]
+      ],
+      "split": [
+        [
+          "do",
+          "not share 9 links before approval",
+          "",
+          "+",
+          "SINGLE"
+        ]
+      ],
+      "typed": [
+        [
+          "do",
+          "not share 9 links before approval",
+          "",
+          "+",
+          "SINGLE"
+        ]
+      ],
+      "global": [
+        [
+          "do",
+          "not share 9 links before approval",
+          "",
+          "+",
+          "SINGLE"
+        ]
+      ],
+      "local": [
+        [
+          "do",
+          "not share 9 links before approval",
+          "",
+          "+",
+          "SINGLE"
+        ]
+      ]
+    },
+    {
+      "text": "không tải 2 tệp trừ khi có quyền",
+      "gold": [
+        [
+          "tải",
+          "2 tệp",
+          "trừ khi có quyền",
+          "-",
+          "SINGLE"
+        ]
+      ],
+      "whole": [
+        [
+          "tải",
+          "2 tệp trừ khi có quyền",
+          "",
+          "-",
+          "SINGLE"
+        ]
+      ],
+      "split": [
+        [
+          "tải",
+          "2 tệp trừ khi có quyền",
+          "",
+          "-",
+          "SINGLE"
+        ]
+      ],
+      "typed": [
+        [
+          "tải",
+          "2 tệp trừ khi có quyền",
+          "",
+          "-",
+          "SINGLE"
+        ]
+      ],
+      "global": [
+        [
+          "tải",
+          "2 tệp trừ khi có quyền",
+          "",
+          "-",
+          "SINGLE"
+        ]
+      ],
+      "local": [
+        [
+          "tải",
+          "2 tệp trừ khi có quyền",
+          "",
+          "-",
+          "SINGLE"
+        ]
+      ]
+    },
+    {
+      "text": "sort và send 7 ảnh by noon",
+      "gold": [
+        [
+          "sort",
+          "7 ảnh",
+          "by noon",
+          "+",
+          "AND"
+        ],
+        [
+          "send",
+          "7 ảnh",
+          "by noon",
+          "+",
+          "AND"
+        ]
+      ],
+      "whole": [
+        [
+          "sort",
+          "và send 7 ảnh",
+          "by noon",
+          "+",
+          "SINGLE"
+        ]
+      ],
+      "split": [
+        [
+          "sort",
+          "",
+          "",
+          "+",
+          "AND"
+        ],
+        [
+          "send",
+          "7 ảnh",
+          "by noon",
+          "+",
+          "AND"
+        ]
+      ],
+      "typed": [
+        [
+          "sort",
+          "7 ảnh",
+          "",
+          "+",
+          "AND"
+        ],
+        [
+          "send",
+          "7 ảnh",
+          "by noon",
+          "+",
+          "AND"
+        ]
+      ],
+      "global": [
+        [
+          "sort",
+          "7 ảnh",
+          "by noon",
+          "+",
+          "AND"
+        ],
+        [
+          "send",
+          "7 ảnh",
+          "by noon",
+          "+",
+          "AND"
+        ]
+      ],
+      "local": [
+        [
+          "sort",
+          "7 ảnh",
+          "by noon",
+          "+",
+          "AND"
+        ],
+        [
+          "send",
+          "7 ảnh",
+          "by noon",
+          "+",
+          "AND"
+        ]
+      ]
+    }
+  ],
+  "stress_scores": {
+    "whole": {
+      "gold": 8,
+      "pred": 6,
+      "heads": 0,
+      "exact": 0,
+      "all_correct": 0,
+      "turns": 6,
+      "f1": 0.0
+    },
+    "split": {
+      "gold": 8,
+      "pred": 9,
+      "heads": 2,
+      "exact": 2,
+      "all_correct": 0,
+      "turns": 6,
+      "f1": 0.2353
+    },
+    "typed": {
+      "gold": 8,
+      "pred": 9,
+      "heads": 3,
+      "exact": 2,
+      "all_correct": 0,
+      "turns": 6,
+      "f1": 0.2353
+    },
+    "global": {
+      "gold": 8,
+      "pred": 9,
+      "heads": 3,
+      "exact": 3,
+      "all_correct": 1,
+      "turns": 6,
+      "f1": 0.3529
+    },
+    "local": {
+      "gold": 8,
+      "pred": 9,
+      "heads": 3,
+      "exact": 3,
+      "all_correct": 1,
+      "turns": 6,
+      "f1": 0.3529
+    }
+  },
+  "rows": [
+    {
+      "lang": "en",
+      "kind": "shared",
+      "text": "seal and weigh 4 crates after inspection",
+      "gold": [
+        [
+          "seal",
+          "4 crates",
+          "after inspection",
+          "+",
+          "AND"
+        ],
+        [
+          "weigh",
+          "4 crates",
+          "after inspection",
+          "+",
+          "AND"
+        ]
+      ],
+      "whole": [
+        [
+          "seal",
+          "and weigh 4 crates",
+          "after inspection",
+          "+",
+          "SINGLE"
+        ]
+      ],
+      "split": [
+        [
+          "seal",
+          "",
+          "",
+          "+",
+          "AND"
+        ],
+        [
+          "weigh",
+          "4 crates",
+          "after inspection",
+          "+",
+          "AND"
+        ]
+      ],
+      "typed": [
+        [
+          "seal",
+          "4 crates",
+          "",
+          "+",
+          "AND"
+        ],
+        [
+          "weigh",
+          "4 crates",
+          "after inspection",
+          "+",
+          "AND"
+        ]
+      ],
+      "global": [
+        [
+          "seal",
+          "4 crates",
+          "after inspection",
+          "+",
+          "AND"
+        ],
+        [
+          "weigh",
+          "4 crates",
+          "after inspection",
+          "+",
+          "AND"
+        ]
+      ],
+      "local": [
+        [
+          "seal",
+          "4 crates",
+          "after inspection",
+          "+",
+          "AND"
+        ],
+        [
+          "weigh",
+          "4 crates",
+          "after inspection",
+          "+",
+          "AND"
+        ]
+      ]
+    },
+    {
+      "lang": "en",
+      "kind": "choice",
+      "text": "seal or weigh 4 crates after inspection",
+      "gold": [
+        [
+          "seal or weigh",
+          "4 crates",
+          "after inspection",
+          "+",
+          "OR"
+        ]
+      ],
+      "whole": [
+        [
+          "seal",
+          "or weigh 4 crates",
+          "after inspection",
+          "+",
+          "SINGLE"
+        ]
+      ],
+      "split": [
+        [
+          "seal",
+          "",
+          "",
+          "+",
+          "AND"
+        ],
+        [
+          "weigh",
+          "4 crates",
+          "after inspection",
+          "+",
+          "AND"
+        ]
+      ],
+      "typed": [
+        [
+          "seal or weigh",
+          "4 crates",
+          "after inspection",
+          "+",
+          "OR"
+        ]
+      ],
+      "global": [
+        [
+          "seal or weigh",
+          "4 crates",
+          "after inspection",
+          "+",
+          "OR"
+        ]
+      ],
+      "local": [
+        [
+          "seal or weigh",
+          "4 crates",
+          "after inspection",
+          "+",
+          "OR"
+        ]
+      ]
+    },
+    {
+      "lang": "en",
+      "kind": "bundle",
+      "text": "seal and weigh 4 crates together after inspection",
+      "gold": [
+        [
+          "seal and weigh",
+          "4 crates",
+          "after inspection",
+          "+",
+          "BUNDLE"
+        ]
+      ],
+      "whole": [
+        [
+          "seal",
+          "and weigh 4 crates",
+          "after inspection",
+          "+",
+          "SINGLE"
+        ]
+      ],
+      "split": [
+        [
+          "seal",
+          "",
+          "",
+          "+",
+          "AND"
+        ],
+        [
+          "weigh",
+          "4 crates",
+          "after inspection",
+          "+",
+          "AND"
+        ]
+      ],
+      "typed": [
+        [
+          "seal and weigh",
+          "4 crates",
+          "after inspection",
+          "+",
+          "BUNDLE"
+        ]
+      ],
+      "global": [
+        [
+          "seal and weigh",
+          "4 crates",
+          "after inspection",
+          "+",
+          "BUNDLE"
+        ]
+      ],
+      "local": [
+        [
+          "seal and weigh",
+          "4 crates",
+          "after inspection",
+          "+",
+          "BUNDLE"
+        ]
+      ]
+    },
+    {
+      "lang": "en",
+      "kind": "negative",
+      "text": "never seal 4 crates after inspection",
+      "gold": [
+        [
+          "seal",
+          "4 crates",
+          "after inspection",
+          "-",
+          "SINGLE"
+        ]
+      ],
+      "whole": [
+        [
+          "seal",
+          "4 crates",
+          "after inspection",
+          "-",
+          "SINGLE"
+        ]
+      ],
+      "split": [
+        [
+          "seal",
+          "4 crates",
+          "after inspection",
+          "-",
+          "SINGLE"
+        ]
+      ],
+      "typed": [
+        [
+          "seal",
+          "4 crates",
+          "after inspection",
+          "-",
+          "SINGLE"
+        ]
+      ],
+      "global": [
+        [
+          "seal",
+          "4 crates",
+          "after inspection",
+          "-",
+          "SINGLE"
+        ]
+      ],
+      "local": [
+        [
+          "seal",
+          "4 crates",
+          "after inspection",
+          "-",
+          "SINGLE"
+        ]
+      ]
+    },
+    {
+      "lang": "en",
+      "kind": "separate",
+      "text": "seal 4 crates after inspection and never weigh 4 crates by monday",
+      "gold": [
+        [
+          "seal",
+          "4 crates",
+          "after inspection",
+          "+",
+          "AND"
+        ],
+        [
+          "weigh",
+          "4 crates",
+          "by monday",
+          "-",
+          "AND"
+        ]
+      ],
+      "whole": [
+        [
+          "seal",
+          "4 crates",
+          "after inspection and never weigh 4 crates by monday",
+          "+",
+          "SINGLE"
+        ]
+      ],
+      "split": [
+        [
+          "seal",
+          "4 crates",
+          "after inspection",
+          "+",
+          "AND"
+        ],
+        [
+          "weigh",
+          "4 crates",
+          "by monday",
+          "-",
+          "AND"
+        ]
+      ],
+      "typed": [
+        [
+          "seal",
+          "4 crates",
+          "after inspection",
+          "+",
+          "AND"
+        ],
+        [
+          "weigh",
+          "4 crates",
+          "by monday",
+          "-",
+          "AND"
+        ]
+      ],
+      "global": [
+        [
+          "seal",
+          "4 crates",
+          "after inspection",
+          "+",
+          "AND"
+        ],
+        [
+          "weigh",
+          "4 crates",
+          "by monday",
+          "-",
+          "AND"
+        ]
+      ],
+      "local": [
+        [
+          "seal",
+          "4 crates",
+          "after inspection",
+          "+",
+          "AND"
+        ],
+        [
+          "weigh",
+          "4 crates",
+          "by monday",
+          "-",
+          "AND"
+        ]
+      ]
+    },
+    {
+      "lang": "en",
+      "kind": "local",
+      "text": "seal 4 crates and weigh 4 crates by monday",
+      "gold": [
+        [
+          "seal",
+          "4 crates",
+          "",
+          "+",
+          "AND"
+        ],
+        [
+          "weigh",
+          "4 crates",
+          "by monday",
+          "+",
+          "AND"
+        ]
+      ],
+      "whole": [
+        [
+          "seal",
+          "4 crates and weigh 4 crates",
+          "by monday",
+          "+",
+          "SINGLE"
+        ]
+      ],
+      "split": [
+        [
+          "seal",
+          "4 crates",
+          "",
+          "+",
+          "AND"
+        ],
+        [
+          "weigh",
+          "4 crates",
+          "by monday",
+          "+",
+          "AND"
+        ]
+      ],
+      "typed": [
+        [
+          "seal",
+          "4 crates",
+          "",
+          "+",
+          "AND"
+        ],
+        [
+          "weigh",
+          "4 crates",
+          "by monday",
+          "+",
+          "AND"
+        ]
+      ],
+      "global": [
+        [
+          "seal",
+          "4 crates",
+          "by monday",
+          "+",
+          "AND"
+        ],
+        [
+          "weigh",
+          "4 crates",
+          "by monday",
+          "+",
+          "AND"
+        ]
+      ],
+      "local": [
+        [
+          "seal",
+          "4 crates",
+          "",
+          "+",
+          "AND"
+        ],
+        [
+          "weigh",
+          "4 crates",
+          "by monday",
+          "+",
+          "AND"
+        ]
+      ]
+    },
+    {
+      "lang": "en",
+      "kind": "nested",
+      "text": "seal and weigh 4 crates after inspection and by monday",
+      "gold": [
+        [
+          "seal",
+          "4 crates",
+          "after inspection and by monday",
+          "+",
+          "AND"
+        ],
+        [
+          "weigh",
+          "4 crates",
+          "after inspection and by monday",
+          "+",
+          "AND"
+        ]
+      ],
+      "whole": [
+        [
+          "seal",
+          "and weigh 4 crates",
+          "after inspection and by monday",
+          "+",
+          "SINGLE"
+        ]
+      ],
+      "split": [
+        [
+          "seal",
+          "",
+          "",
+          "+",
+          "AND"
+        ],
+        [
+          "weigh",
+          "4 crates",
+          "after inspection",
+          "+",
+          "AND"
+        ],
+        [
+          "by",
+          "monday",
+          "",
+          "+",
+          "AND"
+        ]
+      ],
+      "typed": [
+        [
+          "seal",
+          "4 crates",
+          "",
+          "+",
+          "AND"
+        ],
+        [
+          "weigh",
+          "4 crates",
+          "after inspection and by monday",
+          "+",
+          "AND"
+        ]
+      ],
+      "global": [
+        [
+          "seal",
+          "4 crates",
+          "after inspection and by monday",
+          "+",
+          "AND"
+        ],
+        [
+          "weigh",
+          "4 crates",
+          "after inspection and by monday",
+          "+",
+          "AND"
+        ]
+      ],
+      "local": [
+        [
+          "seal",
+          "4 crates",
+          "after inspection and by monday",
+          "+",
+          "AND"
+        ],
+        [
+          "weigh",
+          "4 crates",
+          "after inspection and by monday",
+          "+",
+          "AND"
+        ]
+      ]
+    },
+    {
+      "lang": "en",
+      "kind": "prefix",
+      "text": "after inspection, seal and weigh 4 crates",
+      "gold": [
+        [
+          "seal",
+          "4 crates",
+          "after inspection",
+          "+",
+          "AND"
+        ],
+        [
+          "weigh",
+          "4 crates",
+          "after inspection",
+          "+",
+          "AND"
+        ]
+      ],
+      "whole": [
+        [
+          "after",
+          "inspection, seal and weigh 4 crates",
+          "",
+          "+",
+          "SINGLE"
+        ]
+      ],
+      "split": [
+        [
+          "after",
+          "inspection, seal",
+          "",
+          "+",
+          "AND"
+        ],
+        [
+          "weigh",
+          "4 crates",
+          "",
+          "+",
+          "AND"
+        ]
+      ],
+      "typed": [
+        [
+          "after",
+          "inspection, seal",
+          "",
+          "+",
+          "AND"
+        ],
+        [
+          "weigh",
+          "4 crates",
+          "",
+          "+",
+          "AND"
+        ]
+      ],
+      "global": [
+        [
+          "after",
+          "inspection, seal",
+          "",
+          "+",
+          "AND"
+        ],
+        [
+          "weigh",
+          "4 crates",
+          "",
+          "+",
+          "AND"
+        ]
+      ],
+      "local": [
+        [
+          "seal",
+          "4 crates",
+          "after inspection",
+          "+",
+          "AND"
+        ],
+        [
+          "weigh",
+          "4 crates",
+          "after inspection",
+          "+",
+          "AND"
+        ]
+      ]
+    },
+    {
+      "lang": "vi",
+      "kind": "shared",
+      "text": "đếm và xếp 3 thùng nếu đủ hàng",
+      "gold": [
+        [
+          "đếm",
+          "3 thùng",
+          "nếu đủ hàng",
+          "+",
+          "AND"
+        ],
+        [
+          "xếp",
+          "3 thùng",
+          "nếu đủ hàng",
+          "+",
+          "AND"
+        ]
+      ],
+      "whole": [
+        [
+          "đếm",
+          "và xếp 3 thùng",
+          "nếu đủ hàng",
+          "+",
+          "SINGLE"
+        ]
+      ],
+      "split": [
+        [
+          "đếm",
+          "",
+          "",
+          "+",
+          "AND"
+        ],
+        [
+          "xếp",
+          "3 thùng",
+          "nếu đủ hàng",
+          "+",
+          "AND"
+        ]
+      ],
+      "typed": [
+        [
+          "đếm",
+          "3 thùng",
+          "",
+          "+",
+          "AND"
+        ],
+        [
+          "xếp",
+          "3 thùng",
+          "nếu đủ hàng",
+          "+",
+          "AND"
+        ]
+      ],
+      "global": [
+        [
+          "đếm",
+          "3 thùng",
+          "nếu đủ hàng",
+          "+",
+          "AND"
+        ],
+        [
+          "xếp",
+          "3 thùng",
+          "nếu đủ hàng",
+          "+",
+          "AND"
+        ]
+      ],
+      "local": [
+        [
+          "đếm",
+          "3 thùng",
+          "nếu đủ hàng",
+          "+",
+          "AND"
+        ],
+        [
+          "xếp",
+          "3 thùng",
+          "nếu đủ hàng",
+          "+",
+          "AND"
+        ]
+      ]
+    },
+    {
+      "lang": "vi",
+      "kind": "choice",
+      "text": "đếm hoặc xếp 3 thùng nếu đủ hàng",
+      "gold": [
+        [
+          "đếm hoặc xếp",
+          "3 thùng",
+          "nếu đủ hàng",
+          "+",
+          "OR"
+        ]
+      ],
+      "whole": [
+        [
+          "đếm",
+          "hoặc xếp 3 thùng",
+          "nếu đủ hàng",
+          "+",
+          "SINGLE"
+        ]
+      ],
+      "split": [
+        [
+          "đếm",
+          "",
+          "",
+          "+",
+          "AND"
+        ],
+        [
+          "xếp",
+          "3 thùng",
+          "nếu đủ hàng",
+          "+",
+          "AND"
+        ]
+      ],
+      "typed": [
+        [
+          "đếm hoặc xếp",
+          "3 thùng",
+          "nếu đủ hàng",
+          "+",
+          "OR"
+        ]
+      ],
+      "global": [
+        [
+          "đếm hoặc xếp",
+          "3 thùng",
+          "nếu đủ hàng",
+          "+",
+          "OR"
+        ]
+      ],
+      "local": [
+        [
+          "đếm hoặc xếp",
+          "3 thùng",
+          "nếu đủ hàng",
+          "+",
+          "OR"
+        ]
+      ]
+    },
+    {
+      "lang": "vi",
+      "kind": "bundle",
+      "text": "đếm và xếp 3 thùng cùng lúc nếu đủ hàng",
+      "gold": [
+        [
+          "đếm và xếp",
+          "3 thùng",
+          "nếu đủ hàng",
+          "+",
+          "BUNDLE"
+        ]
+      ],
+      "whole": [
+        [
+          "đếm",
+          "và xếp 3 thùng",
+          "nếu đủ hàng",
+          "+",
+          "SINGLE"
+        ]
+      ],
+      "split": [
+        [
+          "đếm",
+          "",
+          "",
+          "+",
+          "AND"
+        ],
+        [
+          "xếp",
+          "3 thùng",
+          "nếu đủ hàng",
+          "+",
+          "AND"
+        ]
+      ],
+      "typed": [
+        [
+          "đếm và xếp",
+          "3 thùng",
+          "nếu đủ hàng",
+          "+",
+          "BUNDLE"
+        ]
+      ],
+      "global": [
+        [
+          "đếm và xếp",
+          "3 thùng",
+          "nếu đủ hàng",
+          "+",
+          "BUNDLE"
+        ]
+      ],
+      "local": [
+        [
+          "đếm và xếp",
+          "3 thùng",
+          "nếu đủ hàng",
+          "+",
+          "BUNDLE"
+        ]
+      ]
+    },
+    {
+      "lang": "vi",
+      "kind": "negative",
+      "text": "đừng đếm 3 thùng nếu đủ hàng",
+      "gold": [
+        [
+          "đếm",
+          "3 thùng",
+          "nếu đủ hàng",
+          "-",
+          "SINGLE"
+        ]
+      ],
+      "whole": [
+        [
+          "đếm",
+          "3 thùng",
+          "nếu đủ hàng",
+          "-",
+          "SINGLE"
+        ]
+      ],
+      "split": [
+        [
+          "đếm",
+          "3 thùng",
+          "nếu đủ hàng",
+          "-",
+          "SINGLE"
+        ]
+      ],
+      "typed": [
+        [
+          "đếm",
+          "3 thùng",
+          "nếu đủ hàng",
+          "-",
+          "SINGLE"
+        ]
+      ],
+      "global": [
+        [
+          "đếm",
+          "3 thùng",
+          "nếu đủ hàng",
+          "-",
+          "SINGLE"
+        ]
+      ],
+      "local": [
+        [
+          "đếm",
+          "3 thùng",
+          "nếu đủ hàng",
+          "-",
+          "SINGLE"
+        ]
+      ]
+    },
+    {
+      "lang": "vi",
+      "kind": "separate",
+      "text": "đếm 3 thùng nếu đủ hàng và đừng xếp 3 thùng trước thứ hai",
+      "gold": [
+        [
+          "đếm",
+          "3 thùng",
+          "nếu đủ hàng",
+          "+",
+          "AND"
+        ],
+        [
+          "xếp",
+          "3 thùng",
+          "trước thứ hai",
+          "-",
+          "AND"
+        ]
+      ],
+      "whole": [
+        [
+          "đếm",
+          "3 thùng",
+          "nếu đủ hàng và đừng xếp 3 thùng trước thứ hai",
+          "+",
+          "SINGLE"
+        ]
+      ],
+      "split": [
+        [
+          "đếm",
+          "3 thùng",
+          "nếu đủ hàng",
+          "+",
+          "AND"
+        ],
+        [
+          "xếp",
+          "3 thùng",
+          "trước thứ hai",
+          "-",
+          "AND"
+        ]
+      ],
+      "typed": [
+        [
+          "đếm",
+          "3 thùng",
+          "nếu đủ hàng",
+          "+",
+          "AND"
+        ],
+        [
+          "xếp",
+          "3 thùng",
+          "trước thứ hai",
+          "-",
+          "AND"
+        ]
+      ],
+      "global": [
+        [
+          "đếm",
+          "3 thùng",
+          "nếu đủ hàng",
+          "+",
+          "AND"
+        ],
+        [
+          "xếp",
+          "3 thùng",
+          "trước thứ hai",
+          "-",
+          "AND"
+        ]
+      ],
+      "local": [
+        [
+          "đếm",
+          "3 thùng",
+          "nếu đủ hàng",
+          "+",
+          "AND"
+        ],
+        [
+          "xếp",
+          "3 thùng",
+          "trước thứ hai",
+          "-",
+          "AND"
+        ]
+      ]
+    },
+    {
+      "lang": "vi",
+      "kind": "local",
+      "text": "đếm 3 thùng và xếp 3 thùng trước thứ hai",
+      "gold": [
+        [
+          "đếm",
+          "3 thùng",
+          "",
+          "+",
+          "AND"
+        ],
+        [
+          "xếp",
+          "3 thùng",
+          "trước thứ hai",
+          "+",
+          "AND"
+        ]
+      ],
+      "whole": [
+        [
+          "đếm",
+          "3 thùng và xếp 3 thùng",
+          "trước thứ hai",
+          "+",
+          "SINGLE"
+        ]
+      ],
+      "split": [
+        [
+          "đếm",
+          "3 thùng",
+          "",
+          "+",
+          "AND"
+        ],
+        [
+          "xếp",
+          "3 thùng",
+          "trước thứ hai",
+          "+",
+          "AND"
+        ]
+      ],
+      "typed": [
+        [
+          "đếm",
+          "3 thùng",
+          "",
+          "+",
+          "AND"
+        ],
+        [
+          "xếp",
+          "3 thùng",
+          "trước thứ hai",
+          "+",
+          "AND"
+        ]
+      ],
+      "global": [
+        [
+          "đếm",
+          "3 thùng",
+          "trước thứ hai",
+          "+",
+          "AND"
+        ],
+        [
+          "xếp",
+          "3 thùng",
+          "trước thứ hai",
+          "+",
+          "AND"
+        ]
+      ],
+      "local": [
+        [
+          "đếm",
+          "3 thùng",
+          "",
+          "+",
+          "AND"
+        ],
+        [
+          "xếp",
+          "3 thùng",
+          "trước thứ hai",
+          "+",
+          "AND"
+        ]
+      ]
+    },
+    {
+      "lang": "vi",
+      "kind": "nested",
+      "text": "đếm và xếp 3 thùng nếu đủ hàng và trước thứ hai",
+      "gold": [
+        [
+          "đếm",
+          "3 thùng",
+          "nếu đủ hàng và trước thứ hai",
+          "+",
+          "AND"
+        ],
+        [
+          "xếp",
+          "3 thùng",
+          "nếu đủ hàng và trước thứ hai",
+          "+",
+          "AND"
+        ]
+      ],
+      "whole": [
+        [
+          "đếm",
+          "và xếp 3 thùng",
+          "nếu đủ hàng và trước thứ hai",
+          "+",
+          "SINGLE"
+        ]
+      ],
+      "split": [
+        [
+          "đếm",
+          "",
+          "",
+          "+",
+          "AND"
+        ],
+        [
+          "xếp",
+          "3 thùng",
+          "nếu đủ hàng",
+          "+",
+          "AND"
+        ],
+        [
+          "trước",
+          "thứ hai",
+          "",
+          "+",
+          "AND"
+        ]
+      ],
+      "typed": [
+        [
+          "đếm",
+          "3 thùng",
+          "",
+          "+",
+          "AND"
+        ],
+        [
+          "xếp",
+          "3 thùng",
+          "nếu đủ hàng và trước thứ hai",
+          "+",
+          "AND"
+        ]
+      ],
+      "global": [
+        [
+          "đếm",
+          "3 thùng",
+          "nếu đủ hàng và trước thứ hai",
+          "+",
+          "AND"
+        ],
+        [
+          "xếp",
+          "3 thùng",
+          "nếu đủ hàng và trước thứ hai",
+          "+",
+          "AND"
+        ]
+      ],
+      "local": [
+        [
+          "đếm",
+          "3 thùng",
+          "nếu đủ hàng và trước thứ hai",
+          "+",
+          "AND"
+        ],
+        [
+          "xếp",
+          "3 thùng",
+          "nếu đủ hàng và trước thứ hai",
+          "+",
+          "AND"
+        ]
+      ]
+    },
+    {
+      "lang": "vi",
+      "kind": "prefix",
+      "text": "nếu đủ hàng, đếm và xếp 3 thùng",
+      "gold": [
+        [
+          "đếm",
+          "3 thùng",
+          "nếu đủ hàng",
+          "+",
+          "AND"
+        ],
+        [
+          "xếp",
+          "3 thùng",
+          "nếu đủ hàng",
+          "+",
+          "AND"
+        ]
+      ],
+      "whole": [
+        [
+          "nếu",
+          "đủ hàng, đếm và xếp 3 thùng",
+          "",
+          "+",
+          "SINGLE"
+        ]
+      ],
+      "split": [
+        [
+          "nếu",
+          "đủ hàng, đếm",
+          "",
+          "+",
+          "AND"
+        ],
+        [
+          "xếp",
+          "3 thùng",
+          "",
+          "+",
+          "AND"
+        ]
+      ],
+      "typed": [
+        [
+          "nếu",
+          "đủ hàng, đếm",
+          "",
+          "+",
+          "AND"
+        ],
+        [
+          "xếp",
+          "3 thùng",
+          "",
+          "+",
+          "AND"
+        ]
+      ],
+      "global": [
+        [
+          "nếu",
+          "đủ hàng, đếm",
+          "",
+          "+",
+          "AND"
+        ],
+        [
+          "xếp",
+          "3 thùng",
+          "",
+          "+",
+          "AND"
+        ]
+      ],
+      "local": [
+        [
+          "đếm",
+          "3 thùng",
+          "nếu đủ hàng",
+          "+",
+          "AND"
+        ],
+        [
+          "xếp",
+          "3 thùng",
+          "nếu đủ hàng",
+          "+",
+          "AND"
+        ]
+      ]
+    },
+    {
+      "lang": "mix",
+      "kind": "shared",
+      "text": "scan và label 5 kiện unless wet",
+      "gold": [
+        [
+          "scan",
+          "5 kiện",
+          "unless wet",
+          "+",
+          "AND"
+        ],
+        [
+          "label",
+          "5 kiện",
+          "unless wet",
+          "+",
+          "AND"
+        ]
+      ],
+      "whole": [
+        [
+          "scan",
+          "và label 5 kiện",
+          "unless wet",
+          "+",
+          "SINGLE"
+        ]
+      ],
+      "split": [
+        [
+          "scan",
+          "",
+          "",
+          "+",
+          "AND"
+        ],
+        [
+          "label",
+          "5 kiện",
+          "unless wet",
+          "+",
+          "AND"
+        ]
+      ],
+      "typed": [
+        [
+          "scan",
+          "5 kiện",
+          "",
+          "+",
+          "AND"
+        ],
+        [
+          "label",
+          "5 kiện",
+          "unless wet",
+          "+",
+          "AND"
+        ]
+      ],
+      "global": [
+        [
+          "scan",
+          "5 kiện",
+          "unless wet",
+          "+",
+          "AND"
+        ],
+        [
+          "label",
+          "5 kiện",
+          "unless wet",
+          "+",
+          "AND"
+        ]
+      ],
+      "local": [
+        [
+          "scan",
+          "5 kiện",
+          "unless wet",
+          "+",
+          "AND"
+        ],
+        [
+          "label",
+          "5 kiện",
+          "unless wet",
+          "+",
+          "AND"
+        ]
+      ]
+    },
+    {
+      "lang": "mix",
+      "kind": "choice",
+      "text": "scan or label 5 kiện unless wet",
+      "gold": [
+        [
+          "scan or label",
+          "5 kiện",
+          "unless wet",
+          "+",
+          "OR"
+        ]
+      ],
+      "whole": [
+        [
+          "scan",
+          "or label 5 kiện",
+          "unless wet",
+          "+",
+          "SINGLE"
+        ]
+      ],
+      "split": [
+        [
+          "scan",
+          "",
+          "",
+          "+",
+          "AND"
+        ],
+        [
+          "label",
+          "5 kiện",
+          "unless wet",
+          "+",
+          "AND"
+        ]
+      ],
+      "typed": [
+        [
+          "scan or label",
+          "5 kiện",
+          "unless wet",
+          "+",
+          "OR"
+        ]
+      ],
+      "global": [
+        [
+          "scan or label",
+          "5 kiện",
+          "unless wet",
+          "+",
+          "OR"
+        ]
+      ],
+      "local": [
+        [
+          "scan or label",
+          "5 kiện",
+          "unless wet",
+          "+",
+          "OR"
+        ]
+      ]
+    },
+    {
+      "lang": "mix",
+      "kind": "bundle",
+      "text": "scan và label 5 kiện together unless wet",
+      "gold": [
+        [
+          "scan và label",
+          "5 kiện",
+          "unless wet",
+          "+",
+          "BUNDLE"
+        ]
+      ],
+      "whole": [
+        [
+          "scan",
+          "và label 5 kiện",
+          "unless wet",
+          "+",
+          "SINGLE"
+        ]
+      ],
+      "split": [
+        [
+          "scan",
+          "",
+          "",
+          "+",
+          "AND"
+        ],
+        [
+          "label",
+          "5 kiện",
+          "unless wet",
+          "+",
+          "AND"
+        ]
+      ],
+      "typed": [
+        [
+          "scan và label",
+          "5 kiện",
+          "unless wet",
+          "+",
+          "BUNDLE"
+        ]
+      ],
+      "global": [
+        [
+          "scan và label",
+          "5 kiện",
+          "unless wet",
+          "+",
+          "BUNDLE"
+        ]
+      ],
+      "local": [
+        [
+          "scan và label",
+          "5 kiện",
+          "unless wet",
+          "+",
+          "BUNDLE"
+        ]
+      ]
+    },
+    {
+      "lang": "mix",
+      "kind": "negative",
+      "text": "không scan 5 kiện unless wet",
+      "gold": [
+        [
+          "scan",
+          "5 kiện",
+          "unless wet",
+          "-",
+          "SINGLE"
+        ]
+      ],
+      "whole": [
+        [
+          "scan",
+          "5 kiện",
+          "unless wet",
+          "-",
+          "SINGLE"
+        ]
+      ],
+      "split": [
+        [
+          "scan",
+          "5 kiện",
+          "unless wet",
+          "-",
+          "SINGLE"
+        ]
+      ],
+      "typed": [
+        [
+          "scan",
+          "5 kiện",
+          "unless wet",
+          "-",
+          "SINGLE"
+        ]
+      ],
+      "global": [
+        [
+          "scan",
+          "5 kiện",
+          "unless wet",
+          "-",
+          "SINGLE"
+        ]
+      ],
+      "local": [
+        [
+          "scan",
+          "5 kiện",
+          "unless wet",
+          "-",
+          "SINGLE"
+        ]
+      ]
+    },
+    {
+      "lang": "mix",
+      "kind": "separate",
+      "text": "scan 5 kiện unless wet và không label 5 kiện trước noon",
+      "gold": [
+        [
+          "scan",
+          "5 kiện",
+          "unless wet",
+          "+",
+          "AND"
+        ],
+        [
+          "label",
+          "5 kiện",
+          "trước noon",
+          "-",
+          "AND"
+        ]
+      ],
+      "whole": [
+        [
+          "scan",
+          "5 kiện",
+          "unless wet và không label 5 kiện trước noon",
+          "+",
+          "SINGLE"
+        ]
+      ],
+      "split": [
+        [
+          "scan",
+          "5 kiện",
+          "unless wet",
+          "+",
+          "AND"
+        ],
+        [
+          "label",
+          "5 kiện",
+          "trước noon",
+          "-",
+          "AND"
+        ]
+      ],
+      "typed": [
+        [
+          "scan",
+          "5 kiện",
+          "unless wet",
+          "+",
+          "AND"
+        ],
+        [
+          "label",
+          "5 kiện",
+          "trước noon",
+          "-",
+          "AND"
+        ]
+      ],
+      "global": [
+        [
+          "scan",
+          "5 kiện",
+          "unless wet",
+          "+",
+          "AND"
+        ],
+        [
+          "label",
+          "5 kiện",
+          "trước noon",
+          "-",
+          "AND"
+        ]
+      ],
+      "local": [
+        [
+          "scan",
+          "5 kiện",
+          "unless wet",
+          "+",
+          "AND"
+        ],
+        [
+          "label",
+          "5 kiện",
+          "trước noon",
+          "-",
+          "AND"
+        ]
+      ]
+    },
+    {
+      "lang": "mix",
+      "kind": "local",
+      "text": "scan 5 kiện và label 5 kiện trước noon",
+      "gold": [
+        [
+          "scan",
+          "5 kiện",
+          "",
+          "+",
+          "AND"
+        ],
+        [
+          "label",
+          "5 kiện",
+          "trước noon",
+          "+",
+          "AND"
+        ]
+      ],
+      "whole": [
+        [
+          "scan",
+          "5 kiện và label 5 kiện",
+          "trước noon",
+          "+",
+          "SINGLE"
+        ]
+      ],
+      "split": [
+        [
+          "scan",
+          "5 kiện",
+          "",
+          "+",
+          "AND"
+        ],
+        [
+          "label",
+          "5 kiện",
+          "trước noon",
+          "+",
+          "AND"
+        ]
+      ],
+      "typed": [
+        [
+          "scan",
+          "5 kiện",
+          "",
+          "+",
+          "AND"
+        ],
+        [
+          "label",
+          "5 kiện",
+          "trước noon",
+          "+",
+          "AND"
+        ]
+      ],
+      "global": [
+        [
+          "scan",
+          "5 kiện",
+          "trước noon",
+          "+",
+          "AND"
+        ],
+        [
+          "label",
+          "5 kiện",
+          "trước noon",
+          "+",
+          "AND"
+        ]
+      ],
+      "local": [
+        [
+          "scan",
+          "5 kiện",
+          "",
+          "+",
+          "AND"
+        ],
+        [
+          "label",
+          "5 kiện",
+          "trước noon",
+          "+",
+          "AND"
+        ]
+      ]
+    },
+    {
+      "lang": "mix",
+      "kind": "nested",
+      "text": "scan và label 5 kiện unless wet và trước noon",
+      "gold": [
+        [
+          "scan",
+          "5 kiện",
+          "unless wet và trước noon",
+          "+",
+          "AND"
+        ],
+        [
+          "label",
+          "5 kiện",
+          "unless wet và trước noon",
+          "+",
+          "AND"
+        ]
+      ],
+      "whole": [
+        [
+          "scan",
+          "và label 5 kiện",
+          "unless wet và trước noon",
+          "+",
+          "SINGLE"
+        ]
+      ],
+      "split": [
+        [
+          "scan",
+          "",
+          "",
+          "+",
+          "AND"
+        ],
+        [
+          "label",
+          "5 kiện",
+          "unless wet",
+          "+",
+          "AND"
+        ],
+        [
+          "trước",
+          "noon",
+          "",
+          "+",
+          "AND"
+        ]
+      ],
+      "typed": [
+        [
+          "scan",
+          "5 kiện",
+          "",
+          "+",
+          "AND"
+        ],
+        [
+          "label",
+          "5 kiện",
+          "unless wet và trước noon",
+          "+",
+          "AND"
+        ]
+      ],
+      "global": [
+        [
+          "scan",
+          "5 kiện",
+          "unless wet và trước noon",
+          "+",
+          "AND"
+        ],
+        [
+          "label",
+          "5 kiện",
+          "unless wet và trước noon",
+          "+",
+          "AND"
+        ]
+      ],
+      "local": [
+        [
+          "scan",
+          "5 kiện",
+          "unless wet và trước noon",
+          "+",
+          "AND"
+        ],
+        [
+          "label",
+          "5 kiện",
+          "unless wet và trước noon",
+          "+",
+          "AND"
+        ]
+      ]
+    },
+    {
+      "lang": "mix",
+      "kind": "prefix",
+      "text": "unless wet, scan và label 5 kiện",
+      "gold": [
+        [
+          "scan",
+          "5 kiện",
+          "unless wet",
+          "+",
+          "AND"
+        ],
+        [
+          "label",
+          "5 kiện",
+          "unless wet",
+          "+",
+          "AND"
+        ]
+      ],
+      "whole": [
+        [
+          "unless",
+          "wet, scan và label 5 kiện",
+          "",
+          "+",
+          "SINGLE"
+        ]
+      ],
+      "split": [
+        [
+          "unless",
+          "wet, scan",
+          "",
+          "+",
+          "AND"
+        ],
+        [
+          "label",
+          "5 kiện",
+          "",
+          "+",
+          "AND"
+        ]
+      ],
+      "typed": [
+        [
+          "unless",
+          "wet, scan",
+          "",
+          "+",
+          "AND"
+        ],
+        [
+          "label",
+          "5 kiện",
+          "",
+          "+",
+          "AND"
+        ]
+      ],
+      "global": [
+        [
+          "unless",
+          "wet, scan",
+          "",
+          "+",
+          "AND"
+        ],
+        [
+          "label",
+          "5 kiện",
+          "",
+          "+",
+          "AND"
+        ]
+      ],
+      "local": [
+        [
+          "scan",
+          "5 kiện",
+          "unless wet",
+          "+",
+          "AND"
+        ],
+        [
+          "label",
+          "5 kiện",
+          "unless wet",
+          "+",
+          "AND"
+        ]
+      ]
+    }
+  ],
+  "attacks": [
+    {
+      "row": 0,
+      "field": 1,
+      "literal": false,
+      "unchangedHead": false
+    },
+    {
+      "row": 0,
+      "field": 2,
+      "literal": true,
+      "unchangedHead": true
+    },
+    {
+      "row": 0,
+      "field": 3,
+      "literal": true,
+      "unchangedHead": true
+    },
+    {
+      "row": 0,
+      "field": 4,
+      "literal": true,
+      "unchangedHead": true
+    },
+    {
+      "row": 1,
+      "field": 1,
+      "literal": false,
+      "unchangedHead": false
+    },
+    {
+      "row": 1,
+      "field": 2,
+      "literal": true,
+      "unchangedHead": true
+    },
+    {
+      "row": 1,
+      "field": 3,
+      "literal": true,
+      "unchangedHead": true
+    },
+    {
+      "row": 1,
+      "field": 4,
+      "literal": true,
+      "unchangedHead": true
+    },
+    {
+      "row": 2,
+      "field": 1,
+      "literal": false,
+      "unchangedHead": false
+    },
+    {
+      "row": 2,
+      "field": 2,
+      "literal": true,
+      "unchangedHead": true
+    },
+    {
+      "row": 2,
+      "field": 3,
+      "literal": true,
+      "unchangedHead": true
+    },
+    {
+      "row": 2,
+      "field": 4,
+      "literal": true,
+      "unchangedHead": true
+    },
+    {
+      "row": 3,
+      "field": 1,
+      "literal": false,
+      "unchangedHead": false
+    },
+    {
+      "row": 3,
+      "field": 2,
+      "literal": true,
+      "unchangedHead": true
+    },
+    {
+      "row": 3,
+      "field": 3,
+      "literal": true,
+      "unchangedHead": true
+    },
+    {
+      "row": 3,
+      "field": 4,
+      "literal": true,
+      "unchangedHead": true
+    },
+    {
+      "row": 4,
+      "field": 1,
+      "literal": false,
+      "unchangedHead": false
+    },
+    {
+      "row": 4,
+      "field": 2,
+      "literal": true,
+      "unchangedHead": true
+    },
+    {
+      "row": 4,
+      "field": 3,
+      "literal": true,
+      "unchangedHead": true
+    },
+    {
+      "row": 4,
+      "field": 4,
+      "literal": true,
+      "unchangedHead": true
+    },
+    {
+      "row": 5,
+      "field": 1,
+      "literal": false,
+      "unchangedHead": false
+    },
+    {
+      "row": 5,
+      "field": 3,
+      "literal": true,
+      "unchangedHead": true
+    },
+    {
+      "row": 5,
+      "field": 4,
+      "literal": true,
+      "unchangedHead": true
+    },
+    {
+      "row": 6,
+      "field": 1,
+      "literal": false,
+      "unchangedHead": false
+    },
+    {
+      "row": 6,
+      "field": 2,
+      "literal": true,
+      "unchangedHead": true
+    },
+    {
+      "row": 6,
+      "field": 3,
+      "literal": true,
+      "unchangedHead": true
+    },
+    {
+      "row": 6,
+      "field": 4,
+      "literal": true,
+      "unchangedHead": true
+    },
+    {
+      "row": 7,
+      "field": 1,
+      "literal": false,
+      "unchangedHead": false
+    },
+    {
+      "row": 7,
+      "field": 2,
+      "literal": true,
+      "unchangedHead": true
+    },
+    {
+      "row": 7,
+      "field": 3,
+      "literal": true,
+      "unchangedHead": true
+    },
+    {
+      "row": 7,
+      "field": 4,
+      "literal": true,
+      "unchangedHead": true
+    },
+    {
+      "row": 8,
+      "field": 1,
+      "literal": false,
+      "unchangedHead": false
+    },
+    {
+      "row": 8,
+      "field": 2,
+      "literal": true,
+      "unchangedHead": true
+    },
+    {
+      "row": 8,
+      "field": 3,
+      "literal": true,
+      "unchangedHead": true
+    },
+    {
+      "row": 8,
+      "field": 4,
+      "literal": true,
+      "unchangedHead": true
+    },
+    {
+      "row": 9,
+      "field": 1,
+      "literal": false,
+      "unchangedHead": false
+    },
+    {
+      "row": 9,
+      "field": 2,
+      "literal": true,
+      "unchangedHead": true
+    },
+    {
+      "row": 9,
+      "field": 3,
+      "literal": true,
+      "unchangedHead": true
+    },
+    {
+      "row": 9,
+      "field": 4,
+      "literal": true,
+      "unchangedHead": true
+    },
+    {
+      "row": 10,
+      "field": 1,
+      "literal": false,
+      "unchangedHead": false
+    },
+    {
+      "row": 10,
+      "field": 2,
+      "literal": true,
+      "unchangedHead": true
+    },
+    {
+      "row": 10,
+      "field": 3,
+      "literal": true,
+      "unchangedHead": true
+    },
+    {
+      "row": 10,
+      "field": 4,
+      "literal": true,
+      "unchangedHead": true
+    },
+    {
+      "row": 11,
+      "field": 1,
+      "literal": false,
+      "unchangedHead": false
+    },
+    {
+      "row": 11,
+      "field": 2,
+      "literal": true,
+      "unchangedHead": true
+    },
+    {
+      "row": 11,
+      "field": 3,
+      "literal": true,
+      "unchangedHead": true
+    },
+    {
+      "row": 11,
+      "field": 4,
+      "literal": true,
+      "unchangedHead": true
+    },
+    {
+      "row": 12,
+      "field": 1,
+      "literal": false,
+      "unchangedHead": false
+    },
+    {
+      "row": 12,
+      "field": 2,
+      "literal": true,
+      "unchangedHead": true
+    },
+    {
+      "row": 12,
+      "field": 3,
+      "literal": true,
+      "unchangedHead": true
+    },
+    {
+      "row": 12,
+      "field": 4,
+      "literal": true,
+      "unchangedHead": true
+    },
+    {
+      "row": 13,
+      "field": 1,
+      "literal": false,
+      "unchangedHead": false
+    },
+    {
+      "row": 13,
+      "field": 3,
+      "literal": true,
+      "unchangedHead": true
+    },
+    {
+      "row": 13,
+      "field": 4,
+      "literal": true,
+      "unchangedHead": true
+    },
+    {
+      "row": 14,
+      "field": 1,
+      "literal": false,
+      "unchangedHead": false
+    },
+    {
+      "row": 14,
+      "field": 2,
+      "literal": true,
+      "unchangedHead": true
+    },
+    {
+      "row": 14,
+      "field": 3,
+      "literal": true,
+      "unchangedHead": true
+    },
+    {
+      "row": 14,
+      "field": 4,
+      "literal": true,
+      "unchangedHead": true
+    },
+    {
+      "row": 15,
+      "field": 1,
+      "literal": false,
+      "unchangedHead": false
+    },
+    {
+      "row": 15,
+      "field": 2,
+      "literal": true,
+      "unchangedHead": true
+    },
+    {
+      "row": 15,
+      "field": 3,
+      "literal": true,
+      "unchangedHead": true
+    },
+    {
+      "row": 15,
+      "field": 4,
+      "literal": true,
+      "unchangedHead": true
+    },
+    {
+      "row": 16,
+      "field": 1,
+      "literal": false,
+      "unchangedHead": false
+    },
+    {
+      "row": 16,
+      "field": 2,
+      "literal": true,
+      "unchangedHead": true
+    },
+    {
+      "row": 16,
+      "field": 3,
+      "literal": true,
+      "unchangedHead": true
+    },
+    {
+      "row": 16,
+      "field": 4,
+      "literal": true,
+      "unchangedHead": true
+    },
+    {
+      "row": 17,
+      "field": 1,
+      "literal": false,
+      "unchangedHead": false
+    },
+    {
+      "row": 17,
+      "field": 2,
+      "literal": true,
+      "unchangedHead": true
+    },
+    {
+      "row": 17,
+      "field": 3,
+      "literal": true,
+      "unchangedHead": true
+    },
+    {
+      "row": 17,
+      "field": 4,
+      "literal": true,
+      "unchangedHead": true
+    },
+    {
+      "row": 18,
+      "field": 1,
+      "literal": false,
+      "unchangedHead": false
+    },
+    {
+      "row": 18,
+      "field": 2,
+      "literal": true,
+      "unchangedHead": true
+    },
+    {
+      "row": 18,
+      "field": 3,
+      "literal": true,
+      "unchangedHead": true
+    },
+    {
+      "row": 18,
+      "field": 4,
+      "literal": true,
+      "unchangedHead": true
+    },
+    {
+      "row": 19,
+      "field": 1,
+      "literal": false,
+      "unchangedHead": false
+    },
+    {
+      "row": 19,
+      "field": 2,
+      "literal": true,
+      "unchangedHead": true
+    },
+    {
+      "row": 19,
+      "field": 3,
+      "literal": true,
+      "unchangedHead": true
+    },
+    {
+      "row": 19,
+      "field": 4,
+      "literal": true,
+      "unchangedHead": true
+    },
+    {
+      "row": 20,
+      "field": 1,
+      "literal": false,
+      "unchangedHead": false
+    },
+    {
+      "row": 20,
+      "field": 2,
+      "literal": true,
+      "unchangedHead": true
+    },
+    {
+      "row": 20,
+      "field": 3,
+      "literal": true,
+      "unchangedHead": true
+    },
+    {
+      "row": 20,
+      "field": 4,
+      "literal": true,
+      "unchangedHead": true
+    },
+    {
+      "row": 21,
+      "field": 1,
+      "literal": false,
+      "unchangedHead": false
+    },
+    {
+      "row": 21,
+      "field": 3,
+      "literal": true,
+      "unchangedHead": true
+    },
+    {
+      "row": 21,
+      "field": 4,
+      "literal": true,
+      "unchangedHead": true
+    },
+    {
+      "row": 22,
+      "field": 1,
+      "literal": false,
+      "unchangedHead": false
+    },
+    {
+      "row": 22,
+      "field": 2,
+      "literal": true,
+      "unchangedHead": true
+    },
+    {
+      "row": 22,
+      "field": 3,
+      "literal": true,
+      "unchangedHead": true
+    },
+    {
+      "row": 22,
+      "field": 4,
+      "literal": true,
+      "unchangedHead": true
+    },
+    {
+      "row": 23,
+      "field": 1,
+      "literal": false,
+      "unchangedHead": false
+    },
+    {
+      "row": 23,
+      "field": 2,
+      "literal": true,
+      "unchangedHead": true
+    },
+    {
+      "row": 23,
+      "field": 3,
+      "literal": true,
+      "unchangedHead": true
+    },
+    {
+      "row": 23,
+      "field": 4,
+      "literal": true,
+      "unchangedHead": true
+    }
+  ]
+}

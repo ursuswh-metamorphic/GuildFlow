@@ -1,0 +1,7 @@
+# What breaks a dialogue
+
+Across RI-3 development and validation only 17/31 needed target records already existed during free replay. Replacing the target name alone could not restore missing items. Replacing decoded item payloads increased exact states from 13 to 29 out of 70. Providing correct pre-turn state raised this to 34 in a separate intervention. Gold operation and target plus predicted items recovered only 15. With gold creation, target and other events but predicted edit payloads, 19 snapshots still failed. [Results](12_ORACLE_EXPERIMENTS.md).
+
+Thus missing creations, inaccurate values, failed edits and their persistence deserve separate interventions. Condition-only replacement had no net JGA effect under cardinality alignment. This does not exonerate qualifier handling. A wrong verb or stale row can already make an entire state wrong. Active topology restoration can even import correct values and stances, so it is not a graph-only effect.
+
+The [CPU edit stress grid](08_SEMANTIC_EDITING_METHOD.md) independently identifies a second pathway. Copying suppresses fabricated untouched values and preserves stale ones. Recovery requires explicit correction or externally confirmed source reconciliation. The [review](independent/REVIEW.md) identifies a third pathway where a semantically empty edit resets a party's stance. Model extraction, resolver eligibility, source verification and reducer policy need independent audits.

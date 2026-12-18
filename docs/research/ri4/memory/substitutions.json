@@ -1,0 +1,58 @@
+[
+  {
+    "speaker": "A",
+    "text": "Change maps to Friday.",
+    "expected": null,
+    "flat": "1:0",
+    "owner": "0:0",
+    "agree": null
+  },
+  {
+    "speaker": "B",
+    "text": "Change forms to Friday.",
+    "expected": null,
+    "flat": "0:0",
+    "owner": "1:0",
+    "agree": null
+  },
+  {
+    "speaker": "A",
+    "text": "Change that deadline.",
+    "expected": null,
+    "flat": "1:0",
+    "owner": "0:0",
+    "agree": null
+  },
+  {
+    "speaker": "A",
+    "text": "Change forms to Friday.",
+    "expected": "0:0",
+    "flat": "0:0",
+    "owner": "0:0",
+    "agree": "0:0"
+  },
+  {
+    "speaker": "B",
+    "text": "Change maps to Friday.",
+    "expected": "1:0",
+    "flat": "1:0",
+    "owner": "1:0",
+    "agree": "1:0"
+  },
+  {
+    "speaker": "B",
+    "text": "I support the first requirement.",
+    "expected": "0:0",
+    "flat": "1:0",
+    "owner": "1:0",
+    "agree": "1:0"
+  },
+  {
+    "speaker": "A",
+    "text": "I contest the second requirement.",
+    "expected": "1:0",
+    "flat": "1:0",
+    "owner": "1:0",
+    "agree": "1:0"
+  }
+]

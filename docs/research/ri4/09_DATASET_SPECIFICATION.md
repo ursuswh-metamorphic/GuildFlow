@@ -18,6 +18,6 @@ For independent acceptance collect fresh projects. Two bilingual reviewers shoul
 
 ## Validation record
 
-Before inference, python -B data/validate.py verified 18 originals and 72 padded trajectories, 34 original turns per split. No labels were provided to architecture developers.
+Before inference, python -B data/validate.py verified 18 originals and 72 padded trajectories, 34 original turns per split. No test labels were provided to architecture developers.
 
 For a public checkout run python -B data/validate.py --public. This verifies the five available digests and both development and validation trajectories. Initial Ruff import ordering and dictionary-construction checks failed, were corrected and passed on rerun.

@@ -1,0 +1,4890 @@
+{
+  "dev0": {
+    "rows": [
+      {
+        "id": "c4c3e25c",
+        "turn": 1,
+        "gold": "0:1",
+        "cross": true,
+        "pool": 2,
+        "ranks": {
+          "recent": [
+            "0:1",
+            "0:0"
+          ],
+          "history": [
+            "0:1",
+            "0:0"
+          ],
+          "summary": [
+            "0:1",
+            "0:0"
+          ],
+          "flat": [
+            "0:1",
+            "0:0"
+          ],
+          "latest": [
+            "0:1",
+            "0:0"
+          ],
+          "version": [
+            "0:1",
+            "0:0"
+          ],
+          "owner": [
+            "0:1",
+            "0:0"
+          ],
+          "oracleOwner": [
+            "0:1",
+            "0:0"
+          ],
+          "poisoned": [
+            "0:1",
+            "0:0"
+          ],
+          "missing": [
+            "0:1"
+          ]
+        }
+      },
+      {
+        "id": "c4c3e25c",
+        "turn": 2,
+        "gold": "",
+        "cross": false,
+        "pool": 2,
+        "ranks": {
+          "recent": [],
+          "history": [],
+          "summary": [],
+          "flat": [],
+          "latest": [],
+          "version": [],
+          "owner": [],
+          "oracleOwner": [],
+          "poisoned": [],
+          "missing": []
+        }
+      },
+      {
+        "id": "c4c3e25c",
+        "turn": 3,
+        "gold": "0:1",
+        "cross": true,
+        "pool": 2,
+        "ranks": {
+          "recent": [
+            "0:1",
+            "0:0"
+          ],
+          "history": [
+            "0:1",
+            "0:0"
+          ],
+          "summary": [
+            "0:1",
+            "0:0"
+          ],
+          "flat": [
+            "0:1",
+            "0:0"
+          ],
+          "latest": [
+            "0:1",
+            "0:0"
+          ],
+          "version": [
+            "0:1",
+            "0:0"
+          ],
+          "owner": [
+            "0:1",
+            "0:0"
+          ],
+          "oracleOwner": [
+            "0:1",
+            "0:0"
+          ],
+          "poisoned": [
+            "0:1",
+            "0:0"
+          ],
+          "missing": [
+            "0:1"
+          ]
+        }
+      },
+      {
+        "id": "c4c3e25c",
+        "turn": 4,
+        "gold": "0:1",
+        "cross": false,
+        "pool": 2,
+        "ranks": {
+          "recent": [
+            "0:1"
+          ],
+          "history": [
+            "0:1",
+            "0:0"
+          ],
+          "summary": [
+            "0:1",
+            "0:0"
+          ],
+          "flat": [
+            "0:1",
+            "0:0"
+          ],
+          "latest": [
+            "0:1",
+            "0:0"
+          ],
+          "version": [
+            "0:1",
+            "0:0"
+          ],
+          "owner": [
+            "0:1",
+            "0:0"
+          ],
+          "oracleOwner": [
+            "0:1",
+            "0:0"
+          ],
+          "poisoned": [
+            "0:1",
+            "0:0"
+          ],
+          "missing": [
+            "0:1"
+          ]
+        }
+      },
+      {
+        "id": "c4c3e25c",
+        "turn": 5,
+        "gold": "0:0",
+        "cross": false,
+        "pool": 2,
+        "ranks": {
+          "recent": [
+            "0:1"
+          ],
+          "history": [
+            "0:1",
+            "0:0"
+          ],
+          "summary": [
+            "0:1",
+            "0:0"
+          ],
+          "flat": [
+            "0:1",
+            "0:0"
+          ],
+          "latest": [
+            "0:1",
+            "0:0"
+          ],
+          "version": [
+            "0:1",
+            "0:0"
+          ],
+          "owner": [
+            "0:1",
+            "0:0"
+          ],
+          "oracleOwner": [
+            "0:1",
+            "0:0"
+          ],
+          "poisoned": [
+            "0:1",
+            "0:0"
+          ],
+          "missing": [
+            "0:1"
+          ]
+        }
+      },
+      {
+        "id": "4521b7f9",
+        "turn": 3,
+        "gold": "1:0",
+        "cross": false,
+        "pool": 2,
+        "ranks": {
+          "recent": [
+            "1:0",
+            "2:0"
+          ],
+          "history": [
+            "1:0",
+            "2:0"
+          ],
+          "summary": [
+            "2:0",
+            "1:0"
+          ],
+          "flat": [
+            "1:0",
+            "2:0"
+          ],
+          "latest": [
+            "1:0",
+            "2:0"
+          ],
+          "version": [
+            "1:0",
+            "2:0"
+          ],
+          "owner": [
+            "1:0"
+          ],
+          "oracleOwner": [
+            "1:0"
+          ],
+          "poisoned": [
+            "2:0"
+          ],
+          "missing": [
+            "2:0"
+          ]
+        }
+      },
+      {
+        "id": "4521b7f9",
+        "turn": 4,
+        "gold": "2:0",
+        "cross": false,
+        "pool": 2,
+        "ranks": {
+          "recent": [
+            "2:0",
+            "1:0"
+          ],
+          "history": [
+            "2:0",
+            "1:0"
+          ],
+          "summary": [
+            "2:0",
+            "1:0"
+          ],
+          "flat": [
+            "2:0",
+            "1:0"
+          ],
+          "latest": [
+            "2:0",
+            "1:0"
+          ],
+          "version": [
+            "2:0",
+            "1:0"
+          ],
+          "owner": [
+            "2:0"
+          ],
+          "oracleOwner": [
+            "2:0"
+          ],
+          "poisoned": [
+            "1:0"
+          ],
+          "missing": [
+            "2:0"
+          ]
+        }
+      },
+      {
+        "id": "4521b7f9",
+        "turn": 5,
+        "gold": "1:0",
+        "cross": false,
+        "pool": 1,
+        "ranks": {
+          "recent": [
+            "1:0"
+          ],
+          "history": [
+            "1:0"
+          ],
+          "summary": [
+            "1:0"
+          ],
+          "flat": [
+            "1:0"
+          ],
+          "latest": [
+            "1:0"
+          ],
+          "version": [
+            "1:0"
+          ],
+          "owner": [
+            "1:0"
+          ],
+          "oracleOwner": [
+            "1:0"
+          ],
+          "poisoned": [
+            "1:0"
+          ],
+          "missing": []
+        }
+      },
+      {
+        "id": "5ad0f65d",
+        "turn": 2,
+        "gold": "1:0",
+        "cross": true,
+        "pool": 2,
+        "ranks": {
+          "recent": [
+            "1:0",
+            "0:0"
+          ],
+          "history": [
+            "1:0",
+            "0:0"
+          ],
+          "summary": [
+            "1:0",
+            "0:0"
+          ],
+          "flat": [
+            "1:0",
+            "0:0"
+          ],
+          "latest": [
+            "1:0",
+            "0:0"
+          ],
+          "version": [
+            "1:0",
+            "0:0"
+          ],
+          "owner": [
+            "1:0",
+            "0:0"
+          ],
+          "oracleOwner": [
+            "1:0",
+            "0:0"
+          ],
+          "poisoned": [
+            "1:0",
+            "0:0"
+          ],
+          "missing": [
+            "1:0"
+          ]
+        }
+      },
+      {
+        "id": "5ad0f65d",
+        "turn": 3,
+        "gold": "1:0",
+        "cross": false,
+        "pool": 2,
+        "ranks": {
+          "recent": [
+            "1:0",
+            "0:0"
+          ],
+          "history": [
+            "1:0",
+            "0:0"
+          ],
+          "summary": [
+            "1:0",
+            "0:0"
+          ],
+          "flat": [
+            "1:0",
+            "0:0"
+          ],
+          "latest": [
+            "1:0",
+            "0:0"
+          ],
+          "version": [
+            "1:0",
+            "0:0"
+          ],
+          "owner": [
+            "1:0"
+          ],
+          "oracleOwner": [
+            "1:0"
+          ],
+          "poisoned": [
+            "0:0"
+          ],
+          "missing": [
+            "1:0"
+          ]
+        }
+      },
+      {
+        "id": "5ad0f65d",
+        "turn": 4,
+        "gold": "0:0",
+        "cross": false,
+        "pool": 2,
+        "ranks": {
+          "recent": [
+            "1:0"
+          ],
+          "history": [
+            "1:0",
+            "0:0"
+          ],
+          "summary": [
+            "1:0",
+            "0:0"
+          ],
+          "flat": [
+            "1:0",
+            "0:0"
+          ],
+          "latest": [
+            "1:0",
+            "0:0"
+          ],
+          "version": [
+            "1:0",
+            "0:0"
+          ],
+          "owner": [
+            "0:0"
+          ],
+          "oracleOwner": [
+            "0:0"
+          ],
+          "poisoned": [
+            "1:0"
+          ],
+          "missing": [
+            "1:0"
+          ]
+        }
+      },
+      {
+        "id": "5d0d4d86",
+        "turn": 1,
+        "gold": "0:0",
+        "cross": true,
+        "pool": 1,
+        "ranks": {
+          "recent": [
+            "0:0"
+          ],
+          "history": [
+            "0:0"
+          ],
+          "summary": [
+            "0:0"
+          ],
+          "flat": [
+            "0:0"
+          ],
+          "latest": [
+            "0:0"
+          ],
+          "version": [
+            "0:0"
+          ],
+          "owner": [
+            "0:0"
+          ],
+          "oracleOwner": [
+            "0:0"
+          ],
+          "poisoned": [
+            "0:0"
+          ],
+          "missing": []
+        }
+      },
+      {
+        "id": "5d0d4d86",
+        "turn": 4,
+        "gold": "",
+        "cross": false,
+        "pool": 2,
+        "ranks": {
+          "recent": [],
+          "history": [],
+          "summary": [],
+          "flat": [],
+          "latest": [],
+          "version": [],
+          "owner": [],
+          "oracleOwner": [],
+          "poisoned": [],
+          "missing": []
+        }
+      },
+      {
+        "id": "5d0d4d86",
+        "turn": 5,
+        "gold": "0:0",
+        "cross": false,
+        "pool": 2,
+        "ranks": {
+          "recent": [
+            "3:0"
+          ],
+          "history": [
+            "0:0",
+            "3:0"
+          ],
+          "summary": [
+            "3:0",
+            "0:0"
+          ],
+          "flat": [
+            "0:0",
+            "3:0"
+          ],
+          "latest": [
+            "0:0",
+            "3:0"
+          ],
+          "version": [
+            "0:0",
+            "3:0"
+          ],
+          "owner": [
+            "0:0"
+          ],
+          "oracleOwner": [
+            "0:0"
+          ],
+          "poisoned": [
+            "3:0"
+          ],
+          "missing": [
+            "3:0"
+          ]
+        }
+      },
+      {
+        "id": "d3cdb16c",
+        "turn": 1,
+        "gold": "0:0",
+        "cross": true,
+        "pool": 1,
+        "ranks": {
+          "recent": [
+            "0:0"
+          ],
+          "history": [
+            "0:0"
+          ],
+          "summary": [
+            "0:0"
+          ],
+          "flat": [
+            "0:0"
+          ],
+          "latest": [
+            "0:0"
+          ],
+          "version": [
+            "0:0"
+          ],
+          "owner": [
+            "0:0"
+          ],
+          "oracleOwner": [
+            "0:0"
+          ],
+          "poisoned": [
+            "0:0"
+          ],
+          "missing": []
+        }
+      },
+      {
+        "id": "d3cdb16c",
+        "turn": 2,
+        "gold": "0:0",
+        "cross": false,
+        "pool": 1,
+        "ranks": {
+          "recent": [
+            "0:0"
+          ],
+          "history": [
+            "0:0"
+          ],
+          "summary": [
+            "0:0"
+          ],
+          "flat": [
+            "0:0"
+          ],
+          "latest": [
+            "0:0"
+          ],
+          "version": [
+            "0:0"
+          ],
+          "owner": [
+            "0:0"
+          ],
+          "oracleOwner": [
+            "0:0"
+          ],
+          "poisoned": [
+            "0:0"
+          ],
+          "missing": []
+        }
+      },
+      {
+        "id": "d3cdb16c",
+        "turn": 3,
+        "gold": "0:0",
+        "cross": true,
+        "pool": 1,
+        "ranks": {
+          "recent": [
+            "0:0"
+          ],
+          "history": [
+            "0:0"
+          ],
+          "summary": [
+            "0:0"
+          ],
+          "flat": [
+            "0:0"
+          ],
+          "latest": [
+            "0:0"
+          ],
+          "version": [
+            "0:0"
+          ],
+          "owner": [
+            "0:0"
+          ],
+          "oracleOwner": [
+            "0:0"
+          ],
+          "poisoned": [
+            "0:0"
+          ],
+          "missing": []
+        }
+      },
+      {
+        "id": "d3cdb16c",
+        "turn": 4,
+        "gold": "0:0",
+        "cross": false,
+        "pool": 1,
+        "ranks": {
+          "recent": [
+            "0:0"
+          ],
+          "history": [
+            "0:0"
+          ],
+          "summary": [
+            "0:0"
+          ],
+          "flat": [
+            "0:0"
+          ],
+          "latest": [
+            "0:0"
+          ],
+          "version": [
+            "0:0"
+          ],
+          "owner": [
+            "0:0"
+          ],
+          "oracleOwner": [
+            "0:0"
+          ],
+          "poisoned": [
+            "0:0"
+          ],
+          "missing": []
+        }
+      },
+      {
+        "id": "2454126e",
+        "turn": 1,
+        "gold": "0:0",
+        "cross": true,
+        "pool": 2,
+        "ranks": {
+          "recent": [
+            "0:1",
+            "0:0"
+          ],
+          "history": [
+            "0:1",
+            "0:0"
+          ],
+          "summary": [
+            "0:0",
+            "0:1"
+          ],
+          "flat": [
+            "0:0",
+            "0:1"
+          ],
+          "latest": [
+            "0:0",
+            "0:1"
+          ],
+          "version": [
+            "0:1",
+            "0:0"
+          ],
+          "owner": [
+            "0:1",
+            "0:0"
+          ],
+          "oracleOwner": [
+            "0:1",
+            "0:0"
+          ],
+          "poisoned": [
+            "0:1",
+            "0:0"
+          ],
+          "missing": [
+            "0:1"
+          ]
+        }
+      },
+      {
+        "id": "2454126e",
+        "turn": 2,
+        "gold": "",
+        "cross": false,
+        "pool": 2,
+        "ranks": {
+          "recent": [],
+          "history": [],
+          "summary": [],
+          "flat": [],
+          "latest": [],
+          "version": [],
+          "owner": [],
+          "oracleOwner": [],
+          "poisoned": [],
+          "missing": []
+        }
+      },
+      {
+        "id": "2454126e",
+        "turn": 3,
+        "gold": "0:0",
+        "cross": false,
+        "pool": 2,
+        "ranks": {
+          "recent": [
+            "0:0",
+            "0:1"
+          ],
+          "history": [
+            "0:0",
+            "0:1"
+          ],
+          "summary": [
+            "0:1",
+            "0:0"
+          ],
+          "flat": [
+            "0:1",
+            "0:0"
+          ],
+          "latest": [
+            "0:0",
+            "0:1"
+          ],
+          "version": [
+            "0:0",
+            "0:1"
+          ],
+          "owner": [
+            "0:0",
+            "0:1"
+          ],
+          "oracleOwner": [
+            "0:0",
+            "0:1"
+          ],
+          "poisoned": [
+            "0:0",
+            "0:1"
+          ],
+          "missing": [
+            "0:1"
+          ]
+        }
+      },
+      {
+        "id": "2454126e",
+        "turn": 5,
+        "gold": "0:1",
+        "cross": false,
+        "pool": 1,
+        "ranks": {
+          "recent": [],
+          "history": [
+            "0:1"
+          ],
+          "summary": [
+            "0:1"
+          ],
+          "flat": [
+            "0:1"
+          ],
+          "latest": [
+            "0:1"
+          ],
+          "version": [
+            "0:1"
+          ],
+          "owner": [
+            "0:1"
+          ],
+          "oracleOwner": [
+            "0:1"
+          ],
+          "poisoned": [
+            "0:1"
+          ],
+          "missing": []
+        }
+      }
+    ],
+    "summary": {
+      "recent": {
+        "n": 19,
+        "top1": 14,
+        "top2": 15,
+        "mrr": 0.7632,
+        "amb": 3,
+        "abstain": 3,
+        "missAbstain": 1,
+        "cross": 7,
+        "cross1": 6,
+        "multiple": 12
+      },
+      "history": {
+        "n": 19,
+        "top1": 16,
+        "top2": 19,
+        "mrr": 0.9211,
+        "amb": 3,
+        "abstain": 3,
+        "missAbstain": 0,
+        "cross": 7,
+        "cross1": 6,
+        "multiple": 12
+      },
+      "summary": {
+        "n": 19,
+        "top1": 14,
+        "top2": 19,
+        "mrr": 0.8684,
+        "amb": 3,
+        "abstain": 3,
+        "missAbstain": 0,
+        "cross": 7,
+        "cross1": 7,
+        "multiple": 12
+      },
+      "flat": {
+        "n": 19,
+        "top1": 16,
+        "top2": 19,
+        "mrr": 0.9211,
+        "amb": 3,
+        "abstain": 3,
+        "missAbstain": 0,
+        "cross": 7,
+        "cross1": 7,
+        "multiple": 12
+      },
+      "latest": {
+        "n": 19,
+        "top1": 17,
+        "top2": 19,
+        "mrr": 0.9474,
+        "amb": 3,
+        "abstain": 3,
+        "missAbstain": 0,
+        "cross": 7,
+        "cross1": 7,
+        "multiple": 12
+      },
+      "version": {
+        "n": 19,
+        "top1": 16,
+        "top2": 19,
+        "mrr": 0.9211,
+        "amb": 3,
+        "abstain": 3,
+        "missAbstain": 0,
+        "cross": 7,
+        "cross1": 6,
+        "multiple": 12
+      },
+      "owner": {
+        "n": 19,
+        "top1": 17,
+        "top2": 19,
+        "mrr": 0.9474,
+        "amb": 3,
+        "abstain": 3,
+        "missAbstain": 0,
+        "cross": 7,
+        "cross1": 6,
+        "multiple": 12
+      },
+      "oracleOwner": {
+        "n": 19,
+        "top1": 17,
+        "top2": 19,
+        "mrr": 0.9474,
+        "amb": 3,
+        "abstain": 3,
+        "missAbstain": 0,
+        "cross": 7,
+        "cross1": 6,
+        "multiple": 12
+      },
+      "poisoned": {
+        "n": 19,
+        "top1": 12,
+        "top2": 14,
+        "mrr": 0.6842,
+        "amb": 3,
+        "abstain": 3,
+        "missAbstain": 0,
+        "cross": 7,
+        "cross1": 6,
+        "multiple": 12
+      },
+      "missing": {
+        "n": 19,
+        "top1": 6,
+        "top2": 6,
+        "mrr": 0.3158,
+        "amb": 3,
+        "abstain": 3,
+        "missAbstain": 7,
+        "cross": 7,
+        "cross1": 3,
+        "multiple": 12
+      }
+    }
+  },
+  "dev8": {
+    "rows": [
+      {
+        "id": "c4c3e25c",
+        "turn": 7,
+        "gold": "0:0",
+        "cross": false,
+        "pool": 2,
+        "ranks": {
+          "recent": [
+            "0:1"
+          ],
+          "history": [
+            "0:1",
+            "0:0"
+          ],
+          "summary": [
+            "0:1",
+            "0:0"
+          ],
+          "flat": [
+            "0:1",
+            "0:0"
+          ],
+          "latest": [
+            "0:1",
+            "0:0"
+          ],
+          "version": [
+            "0:1",
+            "0:0"
+          ],
+          "owner": [
+            "0:1",
+            "0:0"
+          ],
+          "oracleOwner": [
+            "0:1",
+            "0:0"
+          ],
+          "poisoned": [
+            "0:1",
+            "0:0"
+          ],
+          "missing": [
+            "0:1"
+          ]
+        }
+      },
+      {
+        "id": "4521b7f9",
+        "turn": 7,
+        "gold": "1:0",
+        "cross": false,
+        "pool": 1,
+        "ranks": {
+          "recent": [],
+          "history": [
+            "1:0"
+          ],
+          "summary": [
+            "1:0"
+          ],
+          "flat": [
+            "1:0"
+          ],
+          "latest": [
+            "1:0"
+          ],
+          "version": [
+            "1:0"
+          ],
+          "owner": [
+            "1:0"
+          ],
+          "oracleOwner": [
+            "1:0"
+          ],
+          "poisoned": [
+            "1:0"
+          ],
+          "missing": []
+        }
+      },
+      {
+        "id": "5ad0f65d",
+        "turn": 7,
+        "gold": "0:0",
+        "cross": false,
+        "pool": 2,
+        "ranks": {
+          "recent": [],
+          "history": [
+            "1:0",
+            "0:0"
+          ],
+          "summary": [
+            "1:0",
+            "0:0"
+          ],
+          "flat": [
+            "1:0",
+            "0:0"
+          ],
+          "latest": [
+            "1:0",
+            "0:0"
+          ],
+          "version": [
+            "1:0",
+            "0:0"
+          ],
+          "owner": [
+            "0:0"
+          ],
+          "oracleOwner": [
+            "0:0"
+          ],
+          "poisoned": [
+            "1:0"
+          ],
+          "missing": [
+            "1:0"
+          ]
+        }
+      },
+      {
+        "id": "5d0d4d86",
+        "turn": 7,
+        "gold": "0:0",
+        "cross": false,
+        "pool": 2,
+        "ranks": {
+          "recent": [],
+          "history": [
+            "0:0",
+            "3:0"
+          ],
+          "summary": [
+            "3:0",
+            "0:0"
+          ],
+          "flat": [
+            "0:0",
+            "3:0"
+          ],
+          "latest": [
+            "0:0",
+            "3:0"
+          ],
+          "version": [
+            "0:0",
+            "3:0"
+          ],
+          "owner": [
+            "0:0"
+          ],
+          "oracleOwner": [
+            "0:0"
+          ],
+          "poisoned": [
+            "3:0"
+          ],
+          "missing": [
+            "3:0"
+          ]
+        }
+      },
+      {
+        "id": "d3cdb16c",
+        "turn": 7,
+        "gold": "0:0",
+        "cross": false,
+        "pool": 1,
+        "ranks": {
+          "recent": [],
+          "history": [
+            "0:0"
+          ],
+          "summary": [
+            "0:0"
+          ],
+          "flat": [
+            "0:0"
+          ],
+          "latest": [
+            "0:0"
+          ],
+          "version": [
+            "0:0"
+          ],
+          "owner": [
+            "0:0"
+          ],
+          "oracleOwner": [
+            "0:0"
+          ],
+          "poisoned": [
+            "0:0"
+          ],
+          "missing": []
+        }
+      },
+      {
+        "id": "2454126e",
+        "turn": 7,
+        "gold": "0:1",
+        "cross": false,
+        "pool": 1,
+        "ranks": {
+          "recent": [],
+          "history": [
+            "0:1"
+          ],
+          "summary": [
+            "0:1"
+          ],
+          "flat": [
+            "0:1"
+          ],
+          "latest": [
+            "0:1"
+          ],
+          "version": [
+            "0:1"
+          ],
+          "owner": [
+            "0:1"
+          ],
+          "oracleOwner": [
+            "0:1"
+          ],
+          "poisoned": [
+            "0:1"
+          ],
+          "missing": []
+        }
+      }
+    ],
+    "summary": {
+      "recent": {
+        "n": 6,
+        "top1": 0,
+        "top2": 0,
+        "mrr": 0.0,
+        "amb": 0,
+        "abstain": 0,
+        "missAbstain": 5,
+        "cross": 0,
+        "cross1": 0,
+        "multiple": 3
+      },
+      "history": {
+        "n": 6,
+        "top1": 4,
+        "top2": 6,
+        "mrr": 0.8333,
+        "amb": 0,
+        "abstain": 0,
+        "missAbstain": 0,
+        "cross": 0,
+        "cross1": 0,
+        "multiple": 3
+      },
+      "summary": {
+        "n": 6,
+        "top1": 3,
+        "top2": 6,
+        "mrr": 0.75,
+        "amb": 0,
+        "abstain": 0,
+        "missAbstain": 0,
+        "cross": 0,
+        "cross1": 0,
+        "multiple": 3
+      },
+      "flat": {
+        "n": 6,
+        "top1": 4,
+        "top2": 6,
+        "mrr": 0.8333,
+        "amb": 0,
+        "abstain": 0,
+        "missAbstain": 0,
+        "cross": 0,
+        "cross1": 0,
+        "multiple": 3
+      },
+      "latest": {
+        "n": 6,
+        "top1": 4,
+        "top2": 6,
+        "mrr": 0.8333,
+        "amb": 0,
+        "abstain": 0,
+        "missAbstain": 0,
+        "cross": 0,
+        "cross1": 0,
+        "multiple": 3
+      },
+      "version": {
+        "n": 6,
+        "top1": 4,
+        "top2": 6,
+        "mrr": 0.8333,
+        "amb": 0,
+        "abstain": 0,
+        "missAbstain": 0,
+        "cross": 0,
+        "cross1": 0,
+        "multiple": 3
+      },
+      "owner": {
+        "n": 6,
+        "top1": 5,
+        "top2": 6,
+        "mrr": 0.9167,
+        "amb": 0,
+        "abstain": 0,
+        "missAbstain": 0,
+        "cross": 0,
+        "cross1": 0,
+        "multiple": 3
+      },
+      "oracleOwner": {
+        "n": 6,
+        "top1": 5,
+        "top2": 6,
+        "mrr": 0.9167,
+        "amb": 0,
+        "abstain": 0,
+        "missAbstain": 0,
+        "cross": 0,
+        "cross1": 0,
+        "multiple": 3
+      },
+      "poisoned": {
+        "n": 6,
+        "top1": 3,
+        "top2": 4,
+        "mrr": 0.5833,
+        "amb": 0,
+        "abstain": 0,
+        "missAbstain": 0,
+        "cross": 0,
+        "cross1": 0,
+        "multiple": 3
+      },
+      "missing": {
+        "n": 6,
+        "top1": 0,
+        "top2": 0,
+        "mrr": 0.0,
+        "amb": 0,
+        "abstain": 0,
+        "missAbstain": 3,
+        "cross": 0,
+        "cross1": 0,
+        "multiple": 3
+      }
+    }
+  },
+  "dev16": {
+    "rows": [
+      {
+        "id": "c4c3e25c",
+        "turn": 15,
+        "gold": "0:0",
+        "cross": false,
+        "pool": 2,
+        "ranks": {
+          "recent": [],
+          "history": [
+            "0:1",
+            "0:0"
+          ],
+          "summary": [
+            "0:1",
+            "0:0"
+          ],
+          "flat": [
+            "0:1",
+            "0:0"
+          ],
+          "latest": [
+            "0:1",
+            "0:0"
+          ],
+          "version": [
+            "0:1",
+            "0:0"
+          ],
+          "owner": [
+            "0:1",
+            "0:0"
+          ],
+          "oracleOwner": [
+            "0:1",
+            "0:0"
+          ],
+          "poisoned": [
+            "0:1",
+            "0:0"
+          ],
+          "missing": [
+            "0:1"
+          ]
+        }
+      },
+      {
+        "id": "4521b7f9",
+        "turn": 15,
+        "gold": "1:0",
+        "cross": false,
+        "pool": 1,
+        "ranks": {
+          "recent": [],
+          "history": [
+            "1:0"
+          ],
+          "summary": [
+            "1:0"
+          ],
+          "flat": [
+            "1:0"
+          ],
+          "latest": [
+            "1:0"
+          ],
+          "version": [
+            "1:0"
+          ],
+          "owner": [
+            "1:0"
+          ],
+          "oracleOwner": [
+            "1:0"
+          ],
+          "poisoned": [
+            "1:0"
+          ],
+          "missing": []
+        }
+      },
+      {
+        "id": "5ad0f65d",
+        "turn": 15,
+        "gold": "0:0",
+        "cross": false,
+        "pool": 2,
+        "ranks": {
+          "recent": [],
+          "history": [
+            "1:0",
+            "0:0"
+          ],
+          "summary": [
+            "1:0",
+            "0:0"
+          ],
+          "flat": [
+            "1:0",
+            "0:0"
+          ],
+          "latest": [
+            "1:0",
+            "0:0"
+          ],
+          "version": [
+            "1:0",
+            "0:0"
+          ],
+          "owner": [
+            "0:0"
+          ],
+          "oracleOwner": [
+            "0:0"
+          ],
+          "poisoned": [
+            "1:0"
+          ],
+          "missing": [
+            "1:0"
+          ]
+        }
+      },
+      {
+        "id": "5d0d4d86",
+        "turn": 15,
+        "gold": "0:0",
+        "cross": false,
+        "pool": 2,
+        "ranks": {
+          "recent": [],
+          "history": [
+            "0:0",
+            "3:0"
+          ],
+          "summary": [
+            "3:0",
+            "0:0"
+          ],
+          "flat": [
+            "0:0",
+            "3:0"
+          ],
+          "latest": [
+            "0:0",
+            "3:0"
+          ],
+          "version": [
+            "0:0",
+            "3:0"
+          ],
+          "owner": [
+            "0:0"
+          ],
+          "oracleOwner": [
+            "0:0"
+          ],
+          "poisoned": [
+            "3:0"
+          ],
+          "missing": [
+            "3:0"
+          ]
+        }
+      },
+      {
+        "id": "d3cdb16c",
+        "turn": 15,
+        "gold": "0:0",
+        "cross": false,
+        "pool": 1,
+        "ranks": {
+          "recent": [],
+          "history": [
+            "0:0"
+          ],
+          "summary": [
+            "0:0"
+          ],
+          "flat": [
+            "0:0"
+          ],
+          "latest": [
+            "0:0"
+          ],
+          "version": [
+            "0:0"
+          ],
+          "owner": [
+            "0:0"
+          ],
+          "oracleOwner": [
+            "0:0"
+          ],
+          "poisoned": [
+            "0:0"
+          ],
+          "missing": []
+        }
+      },
+      {
+        "id": "2454126e",
+        "turn": 15,
+        "gold": "0:1",
+        "cross": false,
+        "pool": 1,
+        "ranks": {
+          "recent": [],
+          "history": [
+            "0:1"
+          ],
+          "summary": [
+            "0:1"
+          ],
+          "flat": [
+            "0:1"
+          ],
+          "latest": [
+            "0:1"
+          ],
+          "version": [
+            "0:1"
+          ],
+          "owner": [
+            "0:1"
+          ],
+          "oracleOwner": [
+            "0:1"
+          ],
+          "poisoned": [
+            "0:1"
+          ],
+          "missing": []
+        }
+      }
+    ],
+    "summary": {
+      "recent": {
+        "n": 6,
+        "top1": 0,
+        "top2": 0,
+        "mrr": 0.0,
+        "amb": 0,
+        "abstain": 0,
+        "missAbstain": 6,
+        "cross": 0,
+        "cross1": 0,
+        "multiple": 3
+      },
+      "history": {
+        "n": 6,
+        "top1": 4,
+        "top2": 6,
+        "mrr": 0.8333,
+        "amb": 0,
+        "abstain": 0,
+        "missAbstain": 0,
+        "cross": 0,
+        "cross1": 0,
+        "multiple": 3
+      },
+      "summary": {
+        "n": 6,
+        "top1": 3,
+        "top2": 6,
+        "mrr": 0.75,
+        "amb": 0,
+        "abstain": 0,
+        "missAbstain": 0,
+        "cross": 0,
+        "cross1": 0,
+        "multiple": 3
+      },
+      "flat": {
+        "n": 6,
+        "top1": 4,
+        "top2": 6,
+        "mrr": 0.8333,
+        "amb": 0,
+        "abstain": 0,
+        "missAbstain": 0,
+        "cross": 0,
+        "cross1": 0,
+        "multiple": 3
+      },
+      "latest": {
+        "n": 6,
+        "top1": 4,
+        "top2": 6,
+        "mrr": 0.8333,
+        "amb": 0,
+        "abstain": 0,
+        "missAbstain": 0,
+        "cross": 0,
+        "cross1": 0,
+        "multiple": 3
+      },
+      "version": {
+        "n": 6,
+        "top1": 4,
+        "top2": 6,
+        "mrr": 0.8333,
+        "amb": 0,
+        "abstain": 0,
+        "missAbstain": 0,
+        "cross": 0,
+        "cross1": 0,
+        "multiple": 3
+      },
+      "owner": {
+        "n": 6,
+        "top1": 5,
+        "top2": 6,
+        "mrr": 0.9167,
+        "amb": 0,
+        "abstain": 0,
+        "missAbstain": 0,
+        "cross": 0,
+        "cross1": 0,
+        "multiple": 3
+      },
+      "oracleOwner": {
+        "n": 6,
+        "top1": 5,
+        "top2": 6,
+        "mrr": 0.9167,
+        "amb": 0,
+        "abstain": 0,
+        "missAbstain": 0,
+        "cross": 0,
+        "cross1": 0,
+        "multiple": 3
+      },
+      "poisoned": {
+        "n": 6,
+        "top1": 3,
+        "top2": 4,
+        "mrr": 0.5833,
+        "amb": 0,
+        "abstain": 0,
+        "missAbstain": 0,
+        "cross": 0,
+        "cross1": 0,
+        "multiple": 3
+      },
+      "missing": {
+        "n": 6,
+        "top1": 0,
+        "top2": 0,
+        "mrr": 0.0,
+        "amb": 0,
+        "abstain": 0,
+        "missAbstain": 3,
+        "cross": 0,
+        "cross1": 0,
+        "multiple": 3
+      }
+    }
+  },
+  "dev32": {
+    "rows": [
+      {
+        "id": "c4c3e25c",
+        "turn": 31,
+        "gold": "0:0",
+        "cross": false,
+        "pool": 2,
+        "ranks": {
+          "recent": [],
+          "history": [
+            "0:1",
+            "0:0"
+          ],
+          "summary": [
+            "0:1",
+            "0:0"
+          ],
+          "flat": [
+            "0:1",
+            "0:0"
+          ],
+          "latest": [
+            "0:1",
+            "0:0"
+          ],
+          "version": [
+            "0:1",
+            "0:0"
+          ],
+          "owner": [
+            "0:1",
+            "0:0"
+          ],
+          "oracleOwner": [
+            "0:1",
+            "0:0"
+          ],
+          "poisoned": [
+            "0:1",
+            "0:0"
+          ],
+          "missing": [
+            "0:1"
+          ]
+        }
+      },
+      {
+        "id": "4521b7f9",
+        "turn": 31,
+        "gold": "1:0",
+        "cross": false,
+        "pool": 1,
+        "ranks": {
+          "recent": [],
+          "history": [
+            "1:0"
+          ],
+          "summary": [
+            "1:0"
+          ],
+          "flat": [
+            "1:0"
+          ],
+          "latest": [
+            "1:0"
+          ],
+          "version": [
+            "1:0"
+          ],
+          "owner": [
+            "1:0"
+          ],
+          "oracleOwner": [
+            "1:0"
+          ],
+          "poisoned": [
+            "1:0"
+          ],
+          "missing": []
+        }
+      },
+      {
+        "id": "5ad0f65d",
+        "turn": 31,
+        "gold": "0:0",
+        "cross": false,
+        "pool": 2,
+        "ranks": {
+          "recent": [],
+          "history": [
+            "1:0",
+            "0:0"
+          ],
+          "summary": [
+            "1:0",
+            "0:0"
+          ],
+          "flat": [
+            "1:0",
+            "0:0"
+          ],
+          "latest": [
+            "1:0",
+            "0:0"
+          ],
+          "version": [
+            "1:0",
+            "0:0"
+          ],
+          "owner": [
+            "0:0"
+          ],
+          "oracleOwner": [
+            "0:0"
+          ],
+          "poisoned": [
+            "1:0"
+          ],
+          "missing": [
+            "1:0"
+          ]
+        }
+      },
+      {
+        "id": "5d0d4d86",
+        "turn": 31,
+        "gold": "0:0",
+        "cross": false,
+        "pool": 2,
+        "ranks": {
+          "recent": [],
+          "history": [
+            "0:0",
+            "3:0"
+          ],
+          "summary": [
+            "3:0",
+            "0:0"
+          ],
+          "flat": [
+            "0:0",
+            "3:0"
+          ],
+          "latest": [
+            "0:0",
+            "3:0"
+          ],
+          "version": [
+            "0:0",
+            "3:0"
+          ],
+          "owner": [
+            "0:0"
+          ],
+          "oracleOwner": [
+            "0:0"
+          ],
+          "poisoned": [
+            "3:0"
+          ],
+          "missing": [
+            "3:0"
+          ]
+        }
+      },
+      {
+        "id": "d3cdb16c",
+        "turn": 31,
+        "gold": "0:0",
+        "cross": false,
+        "pool": 1,
+        "ranks": {
+          "recent": [],
+          "history": [
+            "0:0"
+          ],
+          "summary": [
+            "0:0"
+          ],
+          "flat": [
+            "0:0"
+          ],
+          "latest": [
+            "0:0"
+          ],
+          "version": [
+            "0:0"
+          ],
+          "owner": [
+            "0:0"
+          ],
+          "oracleOwner": [
+            "0:0"
+          ],
+          "poisoned": [
+            "0:0"
+          ],
+          "missing": []
+        }
+      },
+      {
+        "id": "2454126e",
+        "turn": 31,
+        "gold": "0:1",
+        "cross": false,
+        "pool": 1,
+        "ranks": {
+          "recent": [],
+          "history": [
+            "0:1"
+          ],
+          "summary": [
+            "0:1"
+          ],
+          "flat": [
+            "0:1"
+          ],
+          "latest": [
+            "0:1"
+          ],
+          "version": [
+            "0:1"
+          ],
+          "owner": [
+            "0:1"
+          ],
+          "oracleOwner": [
+            "0:1"
+          ],
+          "poisoned": [
+            "0:1"
+          ],
+          "missing": []
+        }
+      }
+    ],
+    "summary": {
+      "recent": {
+        "n": 6,
+        "top1": 0,
+        "top2": 0,
+        "mrr": 0.0,
+        "amb": 0,
+        "abstain": 0,
+        "missAbstain": 6,
+        "cross": 0,
+        "cross1": 0,
+        "multiple": 3
+      },
+      "history": {
+        "n": 6,
+        "top1": 4,
+        "top2": 6,
+        "mrr": 0.8333,
+        "amb": 0,
+        "abstain": 0,
+        "missAbstain": 0,
+        "cross": 0,
+        "cross1": 0,
+        "multiple": 3
+      },
+      "summary": {
+        "n": 6,
+        "top1": 3,
+        "top2": 6,
+        "mrr": 0.75,
+        "amb": 0,
+        "abstain": 0,
+        "missAbstain": 0,
+        "cross": 0,
+        "cross1": 0,
+        "multiple": 3
+      },
+      "flat": {
+        "n": 6,
+        "top1": 4,
+        "top2": 6,
+        "mrr": 0.8333,
+        "amb": 0,
+        "abstain": 0,
+        "missAbstain": 0,
+        "cross": 0,
+        "cross1": 0,
+        "multiple": 3
+      },
+      "latest": {
+        "n": 6,
+        "top1": 4,
+        "top2": 6,
+        "mrr": 0.8333,
+        "amb": 0,
+        "abstain": 0,
+        "missAbstain": 0,
+        "cross": 0,
+        "cross1": 0,
+        "multiple": 3
+      },
+      "version": {
+        "n": 6,
+        "top1": 4,
+        "top2": 6,
+        "mrr": 0.8333,
+        "amb": 0,
+        "abstain": 0,
+        "missAbstain": 0,
+        "cross": 0,
+        "cross1": 0,
+        "multiple": 3
+      },
+      "owner": {
+        "n": 6,
+        "top1": 5,
+        "top2": 6,
+        "mrr": 0.9167,
+        "amb": 0,
+        "abstain": 0,
+        "missAbstain": 0,
+        "cross": 0,
+        "cross1": 0,
+        "multiple": 3
+      },
+      "oracleOwner": {
+        "n": 6,
+        "top1": 5,
+        "top2": 6,
+        "mrr": 0.9167,
+        "amb": 0,
+        "abstain": 0,
+        "missAbstain": 0,
+        "cross": 0,
+        "cross1": 0,
+        "multiple": 3
+      },
+      "poisoned": {
+        "n": 6,
+        "top1": 3,
+        "top2": 4,
+        "mrr": 0.5833,
+        "amb": 0,
+        "abstain": 0,
+        "missAbstain": 0,
+        "cross": 0,
+        "cross1": 0,
+        "multiple": 3
+      },
+      "missing": {
+        "n": 6,
+        "top1": 0,
+        "top2": 0,
+        "mrr": 0.0,
+        "amb": 0,
+        "abstain": 0,
+        "missAbstain": 3,
+        "cross": 0,
+        "cross1": 0,
+        "multiple": 3
+      }
+    }
+  },
+  "dev64": {
+    "rows": [
+      {
+        "id": "c4c3e25c",
+        "turn": 63,
+        "gold": "0:0",
+        "cross": false,
+        "pool": 2,
+        "ranks": {
+          "recent": [],
+          "history": [
+            "0:1",
+            "0:0"
+          ],
+          "summary": [
+            "0:1",
+            "0:0"
+          ],
+          "flat": [
+            "0:1",
+            "0:0"
+          ],
+          "latest": [
+            "0:1",
+            "0:0"
+          ],
+          "version": [
+            "0:1",
+            "0:0"
+          ],
+          "owner": [
+            "0:1",
+            "0:0"
+          ],
+          "oracleOwner": [
+            "0:1",
+            "0:0"
+          ],
+          "poisoned": [
+            "0:1",
+            "0:0"
+          ],
+          "missing": [
+            "0:1"
+          ]
+        }
+      },
+      {
+        "id": "4521b7f9",
+        "turn": 63,
+        "gold": "1:0",
+        "cross": false,
+        "pool": 1,
+        "ranks": {
+          "recent": [],
+          "history": [
+            "1:0"
+          ],
+          "summary": [
+            "1:0"
+          ],
+          "flat": [
+            "1:0"
+          ],
+          "latest": [
+            "1:0"
+          ],
+          "version": [
+            "1:0"
+          ],
+          "owner": [
+            "1:0"
+          ],
+          "oracleOwner": [
+            "1:0"
+          ],
+          "poisoned": [
+            "1:0"
+          ],
+          "missing": []
+        }
+      },
+      {
+        "id": "5ad0f65d",
+        "turn": 63,
+        "gold": "0:0",
+        "cross": false,
+        "pool": 2,
+        "ranks": {
+          "recent": [],
+          "history": [
+            "1:0",
+            "0:0"
+          ],
+          "summary": [
+            "1:0",
+            "0:0"
+          ],
+          "flat": [
+            "1:0",
+            "0:0"
+          ],
+          "latest": [
+            "1:0",
+            "0:0"
+          ],
+          "version": [
+            "1:0",
+            "0:0"
+          ],
+          "owner": [
+            "0:0"
+          ],
+          "oracleOwner": [
+            "0:0"
+          ],
+          "poisoned": [
+            "1:0"
+          ],
+          "missing": [
+            "1:0"
+          ]
+        }
+      },
+      {
+        "id": "5d0d4d86",
+        "turn": 63,
+        "gold": "0:0",
+        "cross": false,
+        "pool": 2,
+        "ranks": {
+          "recent": [],
+          "history": [
+            "0:0",
+            "3:0"
+          ],
+          "summary": [
+            "3:0",
+            "0:0"
+          ],
+          "flat": [
+            "0:0",
+            "3:0"
+          ],
+          "latest": [
+            "0:0",
+            "3:0"
+          ],
+          "version": [
+            "0:0",
+            "3:0"
+          ],
+          "owner": [
+            "0:0"
+          ],
+          "oracleOwner": [
+            "0:0"
+          ],
+          "poisoned": [
+            "3:0"
+          ],
+          "missing": [
+            "3:0"
+          ]
+        }
+      },
+      {
+        "id": "d3cdb16c",
+        "turn": 63,
+        "gold": "0:0",
+        "cross": false,
+        "pool": 1,
+        "ranks": {
+          "recent": [],
+          "history": [
+            "0:0"
+          ],
+          "summary": [
+            "0:0"
+          ],
+          "flat": [
+            "0:0"
+          ],
+          "latest": [
+            "0:0"
+          ],
+          "version": [
+            "0:0"
+          ],
+          "owner": [
+            "0:0"
+          ],
+          "oracleOwner": [
+            "0:0"
+          ],
+          "poisoned": [
+            "0:0"
+          ],
+          "missing": []
+        }
+      },
+      {
+        "id": "2454126e",
+        "turn": 63,
+        "gold": "0:1",
+        "cross": false,
+        "pool": 1,
+        "ranks": {
+          "recent": [],
+          "history": [
+            "0:1"
+          ],
+          "summary": [
+            "0:1"
+          ],
+          "flat": [
+            "0:1"
+          ],
+          "latest": [
+            "0:1"
+          ],
+          "version": [
+            "0:1"
+          ],
+          "owner": [
+            "0:1"
+          ],
+          "oracleOwner": [
+            "0:1"
+          ],
+          "poisoned": [
+            "0:1"
+          ],
+          "missing": []
+        }
+      }
+    ],
+    "summary": {
+      "recent": {
+        "n": 6,
+        "top1": 0,
+        "top2": 0,
+        "mrr": 0.0,
+        "amb": 0,
+        "abstain": 0,
+        "missAbstain": 6,
+        "cross": 0,
+        "cross1": 0,
+        "multiple": 3
+      },
+      "history": {
+        "n": 6,
+        "top1": 4,
+        "top2": 6,
+        "mrr": 0.8333,
+        "amb": 0,
+        "abstain": 0,
+        "missAbstain": 0,
+        "cross": 0,
+        "cross1": 0,
+        "multiple": 3
+      },
+      "summary": {
+        "n": 6,
+        "top1": 3,
+        "top2": 6,
+        "mrr": 0.75,
+        "amb": 0,
+        "abstain": 0,
+        "missAbstain": 0,
+        "cross": 0,
+        "cross1": 0,
+        "multiple": 3
+      },
+      "flat": {
+        "n": 6,
+        "top1": 4,
+        "top2": 6,
+        "mrr": 0.8333,
+        "amb": 0,
+        "abstain": 0,
+        "missAbstain": 0,
+        "cross": 0,
+        "cross1": 0,
+        "multiple": 3
+      },
+      "latest": {
+        "n": 6,
+        "top1": 4,
+        "top2": 6,
+        "mrr": 0.8333,
+        "amb": 0,
+        "abstain": 0,
+        "missAbstain": 0,
+        "cross": 0,
+        "cross1": 0,
+        "multiple": 3
+      },
+      "version": {
+        "n": 6,
+        "top1": 4,
+        "top2": 6,
+        "mrr": 0.8333,
+        "amb": 0,
+        "abstain": 0,
+        "missAbstain": 0,
+        "cross": 0,
+        "cross1": 0,
+        "multiple": 3
+      },
+      "owner": {
+        "n": 6,
+        "top1": 5,
+        "top2": 6,
+        "mrr": 0.9167,
+        "amb": 0,
+        "abstain": 0,
+        "missAbstain": 0,
+        "cross": 0,
+        "cross1": 0,
+        "multiple": 3
+      },
+      "oracleOwner": {
+        "n": 6,
+        "top1": 5,
+        "top2": 6,
+        "mrr": 0.9167,
+        "amb": 0,
+        "abstain": 0,
+        "missAbstain": 0,
+        "cross": 0,
+        "cross1": 0,
+        "multiple": 3
+      },
+      "poisoned": {
+        "n": 6,
+        "top1": 3,
+        "top2": 4,
+        "mrr": 0.5833,
+        "amb": 0,
+        "abstain": 0,
+        "missAbstain": 0,
+        "cross": 0,
+        "cross1": 0,
+        "multiple": 3
+      },
+      "missing": {
+        "n": 6,
+        "top1": 0,
+        "top2": 0,
+        "mrr": 0.0,
+        "amb": 0,
+        "abstain": 0,
+        "missAbstain": 3,
+        "cross": 0,
+        "cross1": 0,
+        "multiple": 3
+      }
+    }
+  },
+  "val0": {
+    "rows": [
+      {
+        "id": "afa5ac5a",
+        "turn": 1,
+        "gold": "0:1",
+        "cross": true,
+        "pool": 2,
+        "ranks": {
+          "recent": [
+            "0:1",
+            "0:0"
+          ],
+          "history": [
+            "0:1",
+            "0:0"
+          ],
+          "summary": [
+            "0:1",
+            "0:0"
+          ],
+          "flat": [
+            "0:1",
+            "0:0"
+          ],
+          "latest": [
+            "0:1",
+            "0:0"
+          ],
+          "version": [
+            "0:1",
+            "0:0"
+          ],
+          "owner": [
+            "0:1",
+            "0:0"
+          ],
+          "oracleOwner": [
+            "0:1",
+            "0:0"
+          ],
+          "poisoned": [
+            "0:1",
+            "0:0"
+          ],
+          "missing": [
+            "0:1"
+          ]
+        }
+      },
+      {
+        "id": "afa5ac5a",
+        "turn": 2,
+        "gold": "0:1",
+        "cross": false,
+        "pool": 2,
+        "ranks": {
+          "recent": [
+            "0:1",
+            "0:0"
+          ],
+          "history": [
+            "0:1",
+            "0:0"
+          ],
+          "summary": [
+            "0:1",
+            "0:0"
+          ],
+          "flat": [
+            "0:1",
+            "0:0"
+          ],
+          "latest": [
+            "0:1",
+            "0:0"
+          ],
+          "version": [
+            "0:1",
+            "0:0"
+          ],
+          "owner": [
+            "0:1",
+            "0:0"
+          ],
+          "oracleOwner": [
+            "0:1",
+            "0:0"
+          ],
+          "poisoned": [
+            "0:1",
+            "0:0"
+          ],
+          "missing": [
+            "0:1"
+          ]
+        }
+      },
+      {
+        "id": "afa5ac5a",
+        "turn": 3,
+        "gold": "0:1",
+        "cross": true,
+        "pool": 2,
+        "ranks": {
+          "recent": [
+            "0:1",
+            "0:0"
+          ],
+          "history": [
+            "0:1",
+            "0:0"
+          ],
+          "summary": [
+            "0:1",
+            "0:0"
+          ],
+          "flat": [
+            "0:1",
+            "0:0"
+          ],
+          "latest": [
+            "0:1",
+            "0:0"
+          ],
+          "version": [
+            "0:1",
+            "0:0"
+          ],
+          "owner": [
+            "0:1",
+            "0:0"
+          ],
+          "oracleOwner": [
+            "0:1",
+            "0:0"
+          ],
+          "poisoned": [
+            "0:1",
+            "0:0"
+          ],
+          "missing": [
+            "0:1"
+          ]
+        }
+      },
+      {
+        "id": "afa5ac5a",
+        "turn": 5,
+        "gold": "0:1",
+        "cross": false,
+        "pool": 2,
+        "ranks": {
+          "recent": [
+            "0:1"
+          ],
+          "history": [
+            "0:1",
+            "0:0"
+          ],
+          "summary": [
+            "0:1",
+            "0:0"
+          ],
+          "flat": [
+            "0:1",
+            "0:0"
+          ],
+          "latest": [
+            "0:1",
+            "0:0"
+          ],
+          "version": [
+            "0:1",
+            "0:0"
+          ],
+          "owner": [
+            "0:1",
+            "0:0"
+          ],
+          "oracleOwner": [
+            "0:1",
+            "0:0"
+          ],
+          "poisoned": [
+            "0:1",
+            "0:0"
+          ],
+          "missing": [
+            "0:1"
+          ]
+        }
+      },
+      {
+        "id": "6ae17165",
+        "turn": 2,
+        "gold": "",
+        "cross": false,
+        "pool": 2,
+        "ranks": {
+          "recent": [],
+          "history": [],
+          "summary": [],
+          "flat": [],
+          "latest": [],
+          "version": [],
+          "owner": [],
+          "oracleOwner": [],
+          "poisoned": [],
+          "missing": []
+        }
+      },
+      {
+        "id": "6ae17165",
+        "turn": 3,
+        "gold": "0:0",
+        "cross": false,
+        "pool": 2,
+        "ranks": {
+          "recent": [
+            "0:0",
+            "1:0"
+          ],
+          "history": [
+            "0:0",
+            "1:0"
+          ],
+          "summary": [
+            "1:0",
+            "0:0"
+          ],
+          "flat": [
+            "0:0",
+            "1:0"
+          ],
+          "latest": [
+            "0:0",
+            "1:0"
+          ],
+          "version": [
+            "0:0",
+            "1:0"
+          ],
+          "owner": [
+            "0:0"
+          ],
+          "oracleOwner": [
+            "0:0"
+          ],
+          "poisoned": [
+            "1:0"
+          ],
+          "missing": [
+            "1:0"
+          ]
+        }
+      },
+      {
+        "id": "6ae17165",
+        "turn": 4,
+        "gold": "1:0",
+        "cross": false,
+        "pool": 2,
+        "ranks": {
+          "recent": [
+            "0:0",
+            "1:0"
+          ],
+          "history": [
+            "0:0",
+            "1:0"
+          ],
+          "summary": [
+            "1:0",
+            "0:0"
+          ],
+          "flat": [
+            "1:0",
+            "0:0"
+          ],
+          "latest": [
+            "0:0",
+            "1:0"
+          ],
+          "version": [
+            "0:0",
+            "1:0"
+          ],
+          "owner": [
+            "1:0"
+          ],
+          "oracleOwner": [
+            "1:0"
+          ],
+          "poisoned": [
+            "0:0"
+          ],
+          "missing": [
+            "1:0"
+          ]
+        }
+      },
+      {
+        "id": "30786139",
+        "turn": 2,
+        "gold": "1:0",
+        "cross": true,
+        "pool": 1,
+        "ranks": {
+          "recent": [
+            "1:0"
+          ],
+          "history": [
+            "1:0"
+          ],
+          "summary": [
+            "1:0"
+          ],
+          "flat": [
+            "1:0"
+          ],
+          "latest": [
+            "1:0"
+          ],
+          "version": [
+            "1:0"
+          ],
+          "owner": [
+            "1:0"
+          ],
+          "oracleOwner": [
+            "1:0"
+          ],
+          "poisoned": [
+            "1:0"
+          ],
+          "missing": []
+        }
+      },
+      {
+        "id": "30786139",
+        "turn": 3,
+        "gold": "1:0",
+        "cross": false,
+        "pool": 1,
+        "ranks": {
+          "recent": [
+            "1:0"
+          ],
+          "history": [
+            "1:0"
+          ],
+          "summary": [
+            "1:0"
+          ],
+          "flat": [
+            "1:0"
+          ],
+          "latest": [
+            "1:0"
+          ],
+          "version": [
+            "1:0"
+          ],
+          "owner": [
+            "1:0"
+          ],
+          "oracleOwner": [
+            "1:0"
+          ],
+          "poisoned": [
+            "1:0"
+          ],
+          "missing": []
+        }
+      },
+      {
+        "id": "30786139",
+        "turn": 4,
+        "gold": "1:0",
+        "cross": true,
+        "pool": 1,
+        "ranks": {
+          "recent": [
+            "1:0"
+          ],
+          "history": [
+            "1:0"
+          ],
+          "summary": [
+            "1:0"
+          ],
+          "flat": [
+            "1:0"
+          ],
+          "latest": [
+            "1:0"
+          ],
+          "version": [
+            "1:0"
+          ],
+          "owner": [
+            "1:0"
+          ],
+          "oracleOwner": [
+            "1:0"
+          ],
+          "poisoned": [
+            "1:0"
+          ],
+          "missing": []
+        }
+      },
+      {
+        "id": "30786139",
+        "turn": 5,
+        "gold": "1:0",
+        "cross": false,
+        "pool": 1,
+        "ranks": {
+          "recent": [
+            "1:0"
+          ],
+          "history": [
+            "1:0"
+          ],
+          "summary": [
+            "1:0"
+          ],
+          "flat": [
+            "1:0"
+          ],
+          "latest": [
+            "1:0"
+          ],
+          "version": [
+            "1:0"
+          ],
+          "owner": [
+            "1:0"
+          ],
+          "oracleOwner": [
+            "1:0"
+          ],
+          "poisoned": [
+            "1:0"
+          ],
+          "missing": []
+        }
+      },
+      {
+        "id": "42b7bf4d",
+        "turn": 2,
+        "gold": "",
+        "cross": false,
+        "pool": 2,
+        "ranks": {
+          "recent": [],
+          "history": [],
+          "summary": [],
+          "flat": [],
+          "latest": [],
+          "version": [],
+          "owner": [],
+          "oracleOwner": [],
+          "poisoned": [],
+          "missing": []
+        }
+      },
+      {
+        "id": "42b7bf4d",
+        "turn": 3,
+        "gold": "1:0",
+        "cross": true,
+        "pool": 2,
+        "ranks": {
+          "recent": [
+            "1:0",
+            "0:0"
+          ],
+          "history": [
+            "1:0",
+            "0:0"
+          ],
+          "summary": [
+            "1:0",
+            "0:0"
+          ],
+          "flat": [
+            "1:0",
+            "0:0"
+          ],
+          "latest": [
+            "1:0",
+            "0:0"
+          ],
+          "version": [
+            "1:0",
+            "0:0"
+          ],
+          "owner": [
+            "1:0",
+            "0:0"
+          ],
+          "oracleOwner": [
+            "1:0",
+            "0:0"
+          ],
+          "poisoned": [
+            "1:0",
+            "0:0"
+          ],
+          "missing": [
+            "1:0"
+          ]
+        }
+      },
+      {
+        "id": "42b7bf4d",
+        "turn": 4,
+        "gold": "1:0",
+        "cross": false,
+        "pool": 2,
+        "ranks": {
+          "recent": [
+            "1:0"
+          ],
+          "history": [
+            "1:0",
+            "0:0"
+          ],
+          "summary": [
+            "1:0",
+            "0:0"
+          ],
+          "flat": [
+            "1:0",
+            "0:0"
+          ],
+          "latest": [
+            "1:0",
+            "0:0"
+          ],
+          "version": [
+            "1:0",
+            "0:0"
+          ],
+          "owner": [
+            "1:0"
+          ],
+          "oracleOwner": [
+            "1:0"
+          ],
+          "poisoned": [
+            "0:0"
+          ],
+          "missing": [
+            "1:0"
+          ]
+        }
+      },
+      {
+        "id": "42b7bf4d",
+        "turn": 5,
+        "gold": "0:0",
+        "cross": false,
+        "pool": 1,
+        "ranks": {
+          "recent": [],
+          "history": [
+            "0:0"
+          ],
+          "summary": [
+            "0:0"
+          ],
+          "flat": [
+            "0:0"
+          ],
+          "latest": [
+            "0:0"
+          ],
+          "version": [
+            "0:0"
+          ],
+          "owner": [
+            "0:0"
+          ],
+          "oracleOwner": [
+            "0:0"
+          ],
+          "poisoned": [
+            "0:0"
+          ],
+          "missing": []
+        }
+      },
+      {
+        "id": "02e02363",
+        "turn": 1,
+        "gold": "0:0",
+        "cross": true,
+        "pool": 1,
+        "ranks": {
+          "recent": [
+            "0:0"
+          ],
+          "history": [
+            "0:0"
+          ],
+          "summary": [
+            "0:0"
+          ],
+          "flat": [
+            "0:0"
+          ],
+          "latest": [
+            "0:0"
+          ],
+          "version": [
+            "0:0"
+          ],
+          "owner": [
+            "0:0"
+          ],
+          "oracleOwner": [
+            "0:0"
+          ],
+          "poisoned": [
+            "0:0"
+          ],
+          "missing": []
+        }
+      },
+      {
+        "id": "02e02363",
+        "turn": 3,
+        "gold": "2:0",
+        "cross": false,
+        "pool": 2,
+        "ranks": {
+          "recent": [
+            "2:0",
+            "0:0"
+          ],
+          "history": [
+            "2:0",
+            "0:0"
+          ],
+          "summary": [
+            "2:0",
+            "0:0"
+          ],
+          "flat": [
+            "2:0",
+            "0:0"
+          ],
+          "latest": [
+            "2:0",
+            "0:0"
+          ],
+          "version": [
+            "2:0",
+            "0:0"
+          ],
+          "owner": [
+            "2:0"
+          ],
+          "oracleOwner": [
+            "2:0"
+          ],
+          "poisoned": [
+            "0:0"
+          ],
+          "missing": [
+            "2:0"
+          ]
+        }
+      },
+      {
+        "id": "02e02363",
+        "turn": 4,
+        "gold": "0:0",
+        "cross": false,
+        "pool": 2,
+        "ranks": {
+          "recent": [
+            "0:0",
+            "2:0"
+          ],
+          "history": [
+            "0:0",
+            "2:0"
+          ],
+          "summary": [
+            "0:0",
+            "2:0"
+          ],
+          "flat": [
+            "0:0",
+            "2:0"
+          ],
+          "latest": [
+            "0:0",
+            "2:0"
+          ],
+          "version": [
+            "0:0",
+            "2:0"
+          ],
+          "owner": [
+            "0:0",
+            "2:0"
+          ],
+          "oracleOwner": [
+            "0:0"
+          ],
+          "poisoned": [
+            "0:0",
+            "2:0"
+          ],
+          "missing": [
+            "2:0"
+          ]
+        }
+      },
+      {
+        "id": "8a7ec60c",
+        "turn": 2,
+        "gold": "0:0",
+        "cross": true,
+        "pool": 1,
+        "ranks": {
+          "recent": [
+            "0:0"
+          ],
+          "history": [
+            "0:0"
+          ],
+          "summary": [
+            "0:0"
+          ],
+          "flat": [
+            "0:0"
+          ],
+          "latest": [
+            "0:0"
+          ],
+          "version": [
+            "0:0"
+          ],
+          "owner": [
+            "0:0"
+          ],
+          "oracleOwner": [
+            "0:0"
+          ],
+          "poisoned": [
+            "0:0"
+          ],
+          "missing": []
+        }
+      },
+      {
+        "id": "8a7ec60c",
+        "turn": 3,
+        "gold": "0:0",
+        "cross": false,
+        "pool": 1,
+        "ranks": {
+          "recent": [
+            "0:0"
+          ],
+          "history": [
+            "0:0"
+          ],
+          "summary": [
+            "0:0"
+          ],
+          "flat": [
+            "0:0"
+          ],
+          "latest": [
+            "0:0"
+          ],
+          "version": [
+            "0:0"
+          ],
+          "owner": [
+            "0:0"
+          ],
+          "oracleOwner": [
+            "0:0"
+          ],
+          "poisoned": [
+            "0:0"
+          ],
+          "missing": []
+        }
+      },
+      {
+        "id": "8a7ec60c",
+        "turn": 4,
+        "gold": "0:0",
+        "cross": true,
+        "pool": 1,
+        "ranks": {
+          "recent": [
+            "0:0"
+          ],
+          "history": [
+            "0:0"
+          ],
+          "summary": [
+            "0:0"
+          ],
+          "flat": [
+            "0:0"
+          ],
+          "latest": [
+            "0:0"
+          ],
+          "version": [
+            "0:0"
+          ],
+          "owner": [
+            "0:0"
+          ],
+          "oracleOwner": [
+            "0:0"
+          ],
+          "poisoned": [
+            "0:0"
+          ],
+          "missing": []
+        }
+      },
+      {
+        "id": "8a7ec60c",
+        "turn": 5,
+        "gold": "0:0",
+        "cross": false,
+        "pool": 1,
+        "ranks": {
+          "recent": [
+            "0:0"
+          ],
+          "history": [
+            "0:0"
+          ],
+          "summary": [
+            "0:0"
+          ],
+          "flat": [
+            "0:0"
+          ],
+          "latest": [
+            "0:0"
+          ],
+          "version": [
+            "0:0"
+          ],
+          "owner": [
+            "0:0"
+          ],
+          "oracleOwner": [
+            "0:0"
+          ],
+          "poisoned": [
+            "0:0"
+          ],
+          "missing": []
+        }
+      }
+    ],
+    "summary": {
+      "recent": {
+        "n": 20,
+        "top1": 18,
+        "top2": 19,
+        "mrr": 0.925,
+        "amb": 2,
+        "abstain": 2,
+        "missAbstain": 1,
+        "cross": 8,
+        "cross1": 8,
+        "multiple": 10
+      },
+      "history": {
+        "n": 20,
+        "top1": 19,
+        "top2": 20,
+        "mrr": 0.975,
+        "amb": 2,
+        "abstain": 2,
+        "missAbstain": 0,
+        "cross": 8,
+        "cross1": 8,
+        "multiple": 10
+      },
+      "summary": {
+        "n": 20,
+        "top1": 19,
+        "top2": 20,
+        "mrr": 0.975,
+        "amb": 2,
+        "abstain": 2,
+        "missAbstain": 0,
+        "cross": 8,
+        "cross1": 8,
+        "multiple": 10
+      },
+      "flat": {
+        "n": 20,
+        "top1": 20,
+        "top2": 20,
+        "mrr": 1.0,
+        "amb": 2,
+        "abstain": 2,
+        "missAbstain": 0,
+        "cross": 8,
+        "cross1": 8,
+        "multiple": 10
+      },
+      "latest": {
+        "n": 20,
+        "top1": 19,
+        "top2": 20,
+        "mrr": 0.975,
+        "amb": 2,
+        "abstain": 2,
+        "missAbstain": 0,
+        "cross": 8,
+        "cross1": 8,
+        "multiple": 10
+      },
+      "version": {
+        "n": 20,
+        "top1": 19,
+        "top2": 20,
+        "mrr": 0.975,
+        "amb": 2,
+        "abstain": 2,
+        "missAbstain": 0,
+        "cross": 8,
+        "cross1": 8,
+        "multiple": 10
+      },
+      "owner": {
+        "n": 20,
+        "top1": 20,
+        "top2": 20,
+        "mrr": 1.0,
+        "amb": 2,
+        "abstain": 2,
+        "missAbstain": 0,
+        "cross": 8,
+        "cross1": 8,
+        "multiple": 10
+      },
+      "oracleOwner": {
+        "n": 20,
+        "top1": 20,
+        "top2": 20,
+        "mrr": 1.0,
+        "amb": 2,
+        "abstain": 2,
+        "missAbstain": 0,
+        "cross": 8,
+        "cross1": 8,
+        "multiple": 10
+      },
+      "poisoned": {
+        "n": 20,
+        "top1": 16,
+        "top2": 16,
+        "mrr": 0.8,
+        "amb": 2,
+        "abstain": 2,
+        "missAbstain": 0,
+        "cross": 8,
+        "cross1": 8,
+        "multiple": 10
+      },
+      "missing": {
+        "n": 20,
+        "top1": 8,
+        "top2": 8,
+        "mrr": 0.4,
+        "amb": 2,
+        "abstain": 2,
+        "missAbstain": 10,
+        "cross": 8,
+        "cross1": 3,
+        "multiple": 10
+      }
+    }
+  },
+  "val8": {
+    "rows": [
+      {
+        "id": "afa5ac5a",
+        "turn": 7,
+        "gold": "0:1",
+        "cross": false,
+        "pool": 2,
+        "ranks": {
+          "recent": [],
+          "history": [
+            "0:1",
+            "0:0"
+          ],
+          "summary": [
+            "0:1",
+            "0:0"
+          ],
+          "flat": [
+            "0:1",
+            "0:0"
+          ],
+          "latest": [
+            "0:1",
+            "0:0"
+          ],
+          "version": [
+            "0:1",
+            "0:0"
+          ],
+          "owner": [
+            "0:1",
+            "0:0"
+          ],
+          "oracleOwner": [
+            "0:1",
+            "0:0"
+          ],
+          "poisoned": [
+            "0:1",
+            "0:0"
+          ],
+          "missing": [
+            "0:1"
+          ]
+        }
+      },
+      {
+        "id": "6ae17165",
+        "turn": 7,
+        "gold": "1:0",
+        "cross": false,
+        "pool": 2,
+        "ranks": {
+          "recent": [],
+          "history": [
+            "0:0",
+            "1:0"
+          ],
+          "summary": [
+            "1:0",
+            "0:0"
+          ],
+          "flat": [
+            "1:0",
+            "0:0"
+          ],
+          "latest": [
+            "0:0",
+            "1:0"
+          ],
+          "version": [
+            "0:0",
+            "1:0"
+          ],
+          "owner": [
+            "1:0"
+          ],
+          "oracleOwner": [
+            "1:0"
+          ],
+          "poisoned": [
+            "0:0"
+          ],
+          "missing": [
+            "1:0"
+          ]
+        }
+      },
+      {
+        "id": "30786139",
+        "turn": 7,
+        "gold": "1:0",
+        "cross": false,
+        "pool": 1,
+        "ranks": {
+          "recent": [
+            "1:0"
+          ],
+          "history": [
+            "1:0"
+          ],
+          "summary": [
+            "1:0"
+          ],
+          "flat": [
+            "1:0"
+          ],
+          "latest": [
+            "1:0"
+          ],
+          "version": [
+            "1:0"
+          ],
+          "owner": [
+            "1:0"
+          ],
+          "oracleOwner": [
+            "1:0"
+          ],
+          "poisoned": [
+            "1:0"
+          ],
+          "missing": []
+        }
+      },
+      {
+        "id": "42b7bf4d",
+        "turn": 7,
+        "gold": "0:0",
+        "cross": false,
+        "pool": 1,
+        "ranks": {
+          "recent": [],
+          "history": [
+            "0:0"
+          ],
+          "summary": [
+            "0:0"
+          ],
+          "flat": [
+            "0:0"
+          ],
+          "latest": [
+            "0:0"
+          ],
+          "version": [
+            "0:0"
+          ],
+          "owner": [
+            "0:0"
+          ],
+          "oracleOwner": [
+            "0:0"
+          ],
+          "poisoned": [
+            "0:0"
+          ],
+          "missing": []
+        }
+      },
+      {
+        "id": "02e02363",
+        "turn": 7,
+        "gold": "0:0",
+        "cross": false,
+        "pool": 2,
+        "ranks": {
+          "recent": [],
+          "history": [
+            "0:0",
+            "2:0"
+          ],
+          "summary": [
+            "0:0",
+            "2:0"
+          ],
+          "flat": [
+            "0:0",
+            "2:0"
+          ],
+          "latest": [
+            "0:0",
+            "2:0"
+          ],
+          "version": [
+            "0:0",
+            "2:0"
+          ],
+          "owner": [
+            "0:0",
+            "2:0"
+          ],
+          "oracleOwner": [
+            "0:0"
+          ],
+          "poisoned": [
+            "0:0",
+            "2:0"
+          ],
+          "missing": [
+            "2:0"
+          ]
+        }
+      },
+      {
+        "id": "8a7ec60c",
+        "turn": 7,
+        "gold": "0:0",
+        "cross": false,
+        "pool": 1,
+        "ranks": {
+          "recent": [
+            "0:0"
+          ],
+          "history": [
+            "0:0"
+          ],
+          "summary": [
+            "0:0"
+          ],
+          "flat": [
+            "0:0"
+          ],
+          "latest": [
+            "0:0"
+          ],
+          "version": [
+            "0:0"
+          ],
+          "owner": [
+            "0:0"
+          ],
+          "oracleOwner": [
+            "0:0"
+          ],
+          "poisoned": [
+            "0:0"
+          ],
+          "missing": []
+        }
+      }
+    ],
+    "summary": {
+      "recent": {
+        "n": 6,
+        "top1": 2,
+        "top2": 2,
+        "mrr": 0.3333,
+        "amb": 0,
+        "abstain": 0,
+        "missAbstain": 4,
+        "cross": 0,
+        "cross1": 0,
+        "multiple": 3
+      },
+      "history": {
+        "n": 6,
+        "top1": 5,
+        "top2": 6,
+        "mrr": 0.9167,
+        "amb": 0,
+        "abstain": 0,
+        "missAbstain": 0,
+        "cross": 0,
+        "cross1": 0,
+        "multiple": 3
+      },
+      "summary": {
+        "n": 6,
+        "top1": 6,
+        "top2": 6,
+        "mrr": 1.0,
+        "amb": 0,
+        "abstain": 0,
+        "missAbstain": 0,
+        "cross": 0,
+        "cross1": 0,
+        "multiple": 3
+      },
+      "flat": {
+        "n": 6,
+        "top1": 6,
+        "top2": 6,
+        "mrr": 1.0,
+        "amb": 0,
+        "abstain": 0,
+        "missAbstain": 0,
+        "cross": 0,
+        "cross1": 0,
+        "multiple": 3
+      },
+      "latest": {
+        "n": 6,
+        "top1": 5,
+        "top2": 6,
+        "mrr": 0.9167,
+        "amb": 0,
+        "abstain": 0,
+        "missAbstain": 0,
+        "cross": 0,
+        "cross1": 0,
+        "multiple": 3
+      },
+      "version": {
+        "n": 6,
+        "top1": 5,
+        "top2": 6,
+        "mrr": 0.9167,
+        "amb": 0,
+        "abstain": 0,
+        "missAbstain": 0,
+        "cross": 0,
+        "cross1": 0,
+        "multiple": 3
+      },
+      "owner": {
+        "n": 6,
+        "top1": 6,
+        "top2": 6,
+        "mrr": 1.0,
+        "amb": 0,
+        "abstain": 0,
+        "missAbstain": 0,
+        "cross": 0,
+        "cross1": 0,
+        "multiple": 3
+      },
+      "oracleOwner": {
+        "n": 6,
+        "top1": 6,
+        "top2": 6,
+        "mrr": 1.0,
+        "amb": 0,
+        "abstain": 0,
+        "missAbstain": 0,
+        "cross": 0,
+        "cross1": 0,
+        "multiple": 3
+      },
+      "poisoned": {
+        "n": 6,
+        "top1": 5,
+        "top2": 5,
+        "mrr": 0.8333,
+        "amb": 0,
+        "abstain": 0,
+        "missAbstain": 0,
+        "cross": 0,
+        "cross1": 0,
+        "multiple": 3
+      },
+      "missing": {
+        "n": 6,
+        "top1": 2,
+        "top2": 2,
+        "mrr": 0.3333,
+        "amb": 0,
+        "abstain": 0,
+        "missAbstain": 3,
+        "cross": 0,
+        "cross1": 0,
+        "multiple": 3
+      }
+    }
+  },
+  "val16": {
+    "rows": [
+      {
+        "id": "afa5ac5a",
+        "turn": 15,
+        "gold": "0:1",
+        "cross": false,
+        "pool": 2,
+        "ranks": {
+          "recent": [],
+          "history": [
+            "0:1",
+            "0:0"
+          ],
+          "summary": [
+            "0:1",
+            "0:0"
+          ],
+          "flat": [
+            "0:1",
+            "0:0"
+          ],
+          "latest": [
+            "0:1",
+            "0:0"
+          ],
+          "version": [
+            "0:1",
+            "0:0"
+          ],
+          "owner": [
+            "0:1",
+            "0:0"
+          ],
+          "oracleOwner": [
+            "0:1",
+            "0:0"
+          ],
+          "poisoned": [
+            "0:1",
+            "0:0"
+          ],
+          "missing": [
+            "0:1"
+          ]
+        }
+      },
+      {
+        "id": "6ae17165",
+        "turn": 15,
+        "gold": "1:0",
+        "cross": false,
+        "pool": 2,
+        "ranks": {
+          "recent": [],
+          "history": [
+            "0:0",
+            "1:0"
+          ],
+          "summary": [
+            "1:0",
+            "0:0"
+          ],
+          "flat": [
+            "1:0",
+            "0:0"
+          ],
+          "latest": [
+            "0:0",
+            "1:0"
+          ],
+          "version": [
+            "0:0",
+            "1:0"
+          ],
+          "owner": [
+            "1:0"
+          ],
+          "oracleOwner": [
+            "1:0"
+          ],
+          "poisoned": [
+            "0:0"
+          ],
+          "missing": [
+            "1:0"
+          ]
+        }
+      },
+      {
+        "id": "30786139",
+        "turn": 15,
+        "gold": "1:0",
+        "cross": false,
+        "pool": 1,
+        "ranks": {
+          "recent": [],
+          "history": [
+            "1:0"
+          ],
+          "summary": [
+            "1:0"
+          ],
+          "flat": [
+            "1:0"
+          ],
+          "latest": [
+            "1:0"
+          ],
+          "version": [
+            "1:0"
+          ],
+          "owner": [
+            "1:0"
+          ],
+          "oracleOwner": [
+            "1:0"
+          ],
+          "poisoned": [
+            "1:0"
+          ],
+          "missing": []
+        }
+      },
+      {
+        "id": "42b7bf4d",
+        "turn": 15,
+        "gold": "0:0",
+        "cross": false,
+        "pool": 1,
+        "ranks": {
+          "recent": [],
+          "history": [
+            "0:0"
+          ],
+          "summary": [
+            "0:0"
+          ],
+          "flat": [
+            "0:0"
+          ],
+          "latest": [
+            "0:0"
+          ],
+          "version": [
+            "0:0"
+          ],
+          "owner": [
+            "0:0"
+          ],
+          "oracleOwner": [
+            "0:0"
+          ],
+          "poisoned": [
+            "0:0"
+          ],
+          "missing": []
+        }
+      },
+      {
+        "id": "02e02363",
+        "turn": 15,
+        "gold": "0:0",
+        "cross": false,
+        "pool": 2,
+        "ranks": {
+          "recent": [],
+          "history": [
+            "0:0",
+            "2:0"
+          ],
+          "summary": [
+            "0:0",
+            "2:0"
+          ],
+          "flat": [
+            "0:0",
+            "2:0"
+          ],
+          "latest": [
+            "0:0",
+            "2:0"
+          ],
+          "version": [
+            "0:0",
+            "2:0"
+          ],
+          "owner": [
+            "0:0",
+            "2:0"
+          ],
+          "oracleOwner": [
+            "0:0"
+          ],
+          "poisoned": [
+            "0:0",
+            "2:0"
+          ],
+          "missing": [
+            "2:0"
+          ]
+        }
+      },
+      {
+        "id": "8a7ec60c",
+        "turn": 15,
+        "gold": "0:0",
+        "cross": false,
+        "pool": 1,
+        "ranks": {
+          "recent": [],
+          "history": [
+            "0:0"
+          ],
+          "summary": [
+            "0:0"
+          ],
+          "flat": [
+            "0:0"
+          ],
+          "latest": [
+            "0:0"
+          ],
+          "version": [
+            "0:0"
+          ],
+          "owner": [
+            "0:0"
+          ],
+          "oracleOwner": [
+            "0:0"
+          ],
+          "poisoned": [
+            "0:0"
+          ],
+          "missing": []
+        }
+      }
+    ],
+    "summary": {
+      "recent": {
+        "n": 6,
+        "top1": 0,
+        "top2": 0,
+        "mrr": 0.0,
+        "amb": 0,
+        "abstain": 0,
+        "missAbstain": 6,
+        "cross": 0,
+        "cross1": 0,
+        "multiple": 3
+      },
+      "history": {
+        "n": 6,
+        "top1": 5,
+        "top2": 6,
+        "mrr": 0.9167,
+        "amb": 0,
+        "abstain": 0,
+        "missAbstain": 0,
+        "cross": 0,
+        "cross1": 0,
+        "multiple": 3
+      },
+      "summary": {
+        "n": 6,
+        "top1": 6,
+        "top2": 6,
+        "mrr": 1.0,
+        "amb": 0,
+        "abstain": 0,
+        "missAbstain": 0,
+        "cross": 0,
+        "cross1": 0,
+        "multiple": 3
+      },
+      "flat": {
+        "n": 6,
+        "top1": 6,
+        "top2": 6,
+        "mrr": 1.0,
+        "amb": 0,
+        "abstain": 0,
+        "missAbstain": 0,
+        "cross": 0,
+        "cross1": 0,
+        "multiple": 3
+      },
+      "latest": {
+        "n": 6,
+        "top1": 5,
+        "top2": 6,
+        "mrr": 0.9167,
+        "amb": 0,
+        "abstain": 0,
+        "missAbstain": 0,
+        "cross": 0,
+        "cross1": 0,
+        "multiple": 3
+      },
+      "version": {
+        "n": 6,
+        "top1": 5,
+        "top2": 6,
+        "mrr": 0.9167,
+        "amb": 0,
+        "abstain": 0,
+        "missAbstain": 0,
+        "cross": 0,
+        "cross1": 0,
+        "multiple": 3
+      },
+      "owner": {
+        "n": 6,
+        "top1": 6,
+        "top2": 6,
+        "mrr": 1.0,
+        "amb": 0,
+        "abstain": 0,
+        "missAbstain": 0,
+        "cross": 0,
+        "cross1": 0,
+        "multiple": 3
+      },
+      "oracleOwner": {
+        "n": 6,
+        "top1": 6,
+        "top2": 6,
+        "mrr": 1.0,
+        "amb": 0,
+        "abstain": 0,
+        "missAbstain": 0,
+        "cross": 0,
+        "cross1": 0,
+        "multiple": 3
+      },
+      "poisoned": {
+        "n": 6,
+        "top1": 5,
+        "top2": 5,
+        "mrr": 0.8333,
+        "amb": 0,
+        "abstain": 0,
+        "missAbstain": 0,
+        "cross": 0,
+        "cross1": 0,
+        "multiple": 3
+      },
+      "missing": {
+        "n": 6,
+        "top1": 2,
+        "top2": 2,
+        "mrr": 0.3333,
+        "amb": 0,
+        "abstain": 0,
+        "missAbstain": 3,
+        "cross": 0,
+        "cross1": 0,
+        "multiple": 3
+      }
+    }
+  },
+  "val32": {
+    "rows": [
+      {
+        "id": "afa5ac5a",
+        "turn": 31,
+        "gold": "0:1",
+        "cross": false,
+        "pool": 2,
+        "ranks": {
+          "recent": [],
+          "history": [
+            "0:1",
+            "0:0"
+          ],
+          "summary": [
+            "0:1",
+            "0:0"
+          ],
+          "flat": [
+            "0:1",
+            "0:0"
+          ],
+          "latest": [
+            "0:1",
+            "0:0"
+          ],
+          "version": [
+            "0:1",
+            "0:0"
+          ],
+          "owner": [
+            "0:1",
+            "0:0"
+          ],
+          "oracleOwner": [
+            "0:1",
+            "0:0"
+          ],
+          "poisoned": [
+            "0:1",
+            "0:0"
+          ],
+          "missing": [
+            "0:1"
+          ]
+        }
+      },
+      {
+        "id": "6ae17165",
+        "turn": 31,
+        "gold": "1:0",
+        "cross": false,
+        "pool": 2,
+        "ranks": {
+          "recent": [],
+          "history": [
+            "0:0",
+            "1:0"
+          ],
+          "summary": [
+            "1:0",
+            "0:0"
+          ],
+          "flat": [
+            "1:0",
+            "0:0"
+          ],
+          "latest": [
+            "0:0",
+            "1:0"
+          ],
+          "version": [
+            "0:0",
+            "1:0"
+          ],
+          "owner": [
+            "1:0"
+          ],
+          "oracleOwner": [
+            "1:0"
+          ],
+          "poisoned": [
+            "0:0"
+          ],
+          "missing": [
+            "1:0"
+          ]
+        }
+      },
+      {
+        "id": "30786139",
+        "turn": 31,
+        "gold": "1:0",
+        "cross": false,
+        "pool": 1,
+        "ranks": {
+          "recent": [],
+          "history": [
+            "1:0"
+          ],
+          "summary": [
+            "1:0"
+          ],
+          "flat": [
+            "1:0"
+          ],
+          "latest": [
+            "1:0"
+          ],
+          "version": [
+            "1:0"
+          ],
+          "owner": [
+            "1:0"
+          ],
+          "oracleOwner": [
+            "1:0"
+          ],
+          "poisoned": [
+            "1:0"
+          ],
+          "missing": []
+        }
+      },
+      {
+        "id": "42b7bf4d",
+        "turn": 31,
+        "gold": "0:0",
+        "cross": false,
+        "pool": 1,
+        "ranks": {
+          "recent": [],
+          "history": [
+            "0:0"
+          ],
+          "summary": [
+            "0:0"
+          ],
+          "flat": [
+            "0:0"
+          ],
+          "latest": [
+            "0:0"
+          ],
+          "version": [
+            "0:0"
+          ],
+          "owner": [
+            "0:0"
+          ],
+          "oracleOwner": [
+            "0:0"
+          ],
+          "poisoned": [
+            "0:0"
+          ],
+          "missing": []
+        }
+      },
+      {
+        "id": "02e02363",
+        "turn": 31,
+        "gold": "0:0",
+        "cross": false,
+        "pool": 2,
+        "ranks": {
+          "recent": [],
+          "history": [
+            "0:0",
+            "2:0"
+          ],
+          "summary": [
+            "0:0",
+            "2:0"
+          ],
+          "flat": [
+            "0:0",
+            "2:0"
+          ],
+          "latest": [
+            "0:0",
+            "2:0"
+          ],
+          "version": [
+            "0:0",
+            "2:0"
+          ],
+          "owner": [
+            "0:0",
+            "2:0"
+          ],
+          "oracleOwner": [
+            "0:0"
+          ],
+          "poisoned": [
+            "0:0",
+            "2:0"
+          ],
+          "missing": [
+            "2:0"
+          ]
+        }
+      },
+      {
+        "id": "8a7ec60c",
+        "turn": 31,
+        "gold": "0:0",
+        "cross": false,
+        "pool": 1,
+        "ranks": {
+          "recent": [],
+          "history": [
+            "0:0"
+          ],
+          "summary": [
+            "0:0"
+          ],
+          "flat": [
+            "0:0"
+          ],
+          "latest": [
+            "0:0"
+          ],
+          "version": [
+            "0:0"
+          ],
+          "owner": [
+            "0:0"
+          ],
+          "oracleOwner": [
+            "0:0"
+          ],
+          "poisoned": [
+            "0:0"
+          ],
+          "missing": []
+        }
+      }
+    ],
+    "summary": {
+      "recent": {
+        "n": 6,
+        "top1": 0,
+        "top2": 0,
+        "mrr": 0.0,
+        "amb": 0,
+        "abstain": 0,
+        "missAbstain": 6,
+        "cross": 0,
+        "cross1": 0,
+        "multiple": 3
+      },
+      "history": {
+        "n": 6,
+        "top1": 5,
+        "top2": 6,
+        "mrr": 0.9167,
+        "amb": 0,
+        "abstain": 0,
+        "missAbstain": 0,
+        "cross": 0,
+        "cross1": 0,
+        "multiple": 3
+      },
+      "summary": {
+        "n": 6,
+        "top1": 6,
+        "top2": 6,
+        "mrr": 1.0,
+        "amb": 0,
+        "abstain": 0,
+        "missAbstain": 0,
+        "cross": 0,
+        "cross1": 0,
+        "multiple": 3
+      },
+      "flat": {
+        "n": 6,
+        "top1": 6,
+        "top2": 6,
+        "mrr": 1.0,
+        "amb": 0,
+        "abstain": 0,
+        "missAbstain": 0,
+        "cross": 0,
+        "cross1": 0,
+        "multiple": 3
+      },
+      "latest": {
+        "n": 6,
+        "top1": 5,
+        "top2": 6,
+        "mrr": 0.9167,
+        "amb": 0,
+        "abstain": 0,
+        "missAbstain": 0,
+        "cross": 0,
+        "cross1": 0,
+        "multiple": 3
+      },
+      "version": {
+        "n": 6,
+        "top1": 5,
+        "top2": 6,
+        "mrr": 0.9167,
+        "amb": 0,
+        "abstain": 0,
+        "missAbstain": 0,
+        "cross": 0,
+        "cross1": 0,
+        "multiple": 3
+      },
+      "owner": {
+        "n": 6,
+        "top1": 6,
+        "top2": 6,
+        "mrr": 1.0,
+        "amb": 0,
+        "abstain": 0,
+        "missAbstain": 0,
+        "cross": 0,
+        "cross1": 0,
+        "multiple": 3
+      },
+      "oracleOwner": {
+        "n": 6,
+        "top1": 6,
+        "top2": 6,
+        "mrr": 1.0,
+        "amb": 0,
+        "abstain": 0,
+        "missAbstain": 0,
+        "cross": 0,
+        "cross1": 0,
+        "multiple": 3
+      },
+      "poisoned": {
+        "n": 6,
+        "top1": 5,
+        "top2": 5,
+        "mrr": 0.8333,
+        "amb": 0,
+        "abstain": 0,
+        "missAbstain": 0,
+        "cross": 0,
+        "cross1": 0,
+        "multiple": 3
+      },
+      "missing": {
+        "n": 6,
+        "top1": 2,
+        "top2": 2,
+        "mrr": 0.3333,
+        "amb": 0,
+        "abstain": 0,
+        "missAbstain": 3,
+        "cross": 0,
+        "cross1": 0,
+        "multiple": 3
+      }
+    }
+  },
+  "val64": {
+    "rows": [
+      {
+        "id": "afa5ac5a",
+        "turn": 63,
+        "gold": "0:1",
+        "cross": false,
+        "pool": 2,
+        "ranks": {
+          "recent": [],
+          "history": [
+            "0:1",
+            "0:0"
+          ],
+          "summary": [
+            "0:1",
+            "0:0"
+          ],
+          "flat": [
+            "0:1",
+            "0:0"
+          ],
+          "latest": [
+            "0:1",
+            "0:0"
+          ],
+          "version": [
+            "0:1",
+            "0:0"
+          ],
+          "owner": [
+            "0:1",
+            "0:0"
+          ],
+          "oracleOwner": [
+            "0:1",
+            "0:0"
+          ],
+          "poisoned": [
+            "0:1",
+            "0:0"
+          ],
+          "missing": [
+            "0:1"
+          ]
+        }
+      },
+      {
+        "id": "6ae17165",
+        "turn": 63,
+        "gold": "1:0",
+        "cross": false,
+        "pool": 2,
+        "ranks": {
+          "recent": [],
+          "history": [
+            "0:0",
+            "1:0"
+          ],
+          "summary": [
+            "1:0",
+            "0:0"
+          ],
+          "flat": [
+            "1:0",
+            "0:0"
+          ],
+          "latest": [
+            "0:0",
+            "1:0"
+          ],
+          "version": [
+            "0:0",
+            "1:0"
+          ],
+          "owner": [
+            "1:0"
+          ],
+          "oracleOwner": [
+            "1:0"
+          ],
+          "poisoned": [
+            "0:0"
+          ],
+          "missing": [
+            "1:0"
+          ]
+        }
+      },
+      {
+        "id": "30786139",
+        "turn": 63,
+        "gold": "1:0",
+        "cross": false,
+        "pool": 1,
+        "ranks": {
+          "recent": [],
+          "history": [
+            "1:0"
+          ],
+          "summary": [
+            "1:0"
+          ],
+          "flat": [
+            "1:0"
+          ],
+          "latest": [
+            "1:0"
+          ],
+          "version": [
+            "1:0"
+          ],
+          "owner": [
+            "1:0"
+          ],
+          "oracleOwner": [
+            "1:0"
+          ],
+          "poisoned": [
+            "1:0"
+          ],
+          "missing": []
+        }
+      },
+      {
+        "id": "42b7bf4d",
+        "turn": 63,
+        "gold": "0:0",
+        "cross": false,
+        "pool": 1,
+        "ranks": {
+          "recent": [],
+          "history": [
+            "0:0"
+          ],
+          "summary": [
+            "0:0"
+          ],
+          "flat": [
+            "0:0"
+          ],
+          "latest": [
+            "0:0"
+          ],
+          "version": [
+            "0:0"
+          ],
+          "owner": [
+            "0:0"
+          ],
+          "oracleOwner": [
+            "0:0"
+          ],
+          "poisoned": [
+            "0:0"
+          ],
+          "missing": []
+        }
+      },
+      {
+        "id": "02e02363",
+        "turn": 63,
+        "gold": "0:0",
+        "cross": false,
+        "pool": 2,
+        "ranks": {
+          "recent": [],
+          "history": [
+            "0:0",
+            "2:0"
+          ],
+          "summary": [
+            "0:0",
+            "2:0"
+          ],
+          "flat": [
+            "0:0",
+            "2:0"
+          ],
+          "latest": [
+            "0:0",
+            "2:0"
+          ],
+          "version": [
+            "0:0",
+            "2:0"
+          ],
+          "owner": [
+            "0:0",
+            "2:0"
+          ],
+          "oracleOwner": [
+            "0:0"
+          ],
+          "poisoned": [
+            "0:0",
+            "2:0"
+          ],
+          "missing": [
+            "2:0"
+          ]
+        }
+      },
+      {
+        "id": "8a7ec60c",
+        "turn": 63,
+        "gold": "0:0",
+        "cross": false,
+        "pool": 1,
+        "ranks": {
+          "recent": [],
+          "history": [
+            "0:0"
+          ],
+          "summary": [
+            "0:0"
+          ],
+          "flat": [
+            "0:0"
+          ],
+          "latest": [
+            "0:0"
+          ],
+          "version": [
+            "0:0"
+          ],
+          "owner": [
+            "0:0"
+          ],
+          "oracleOwner": [
+            "0:0"
+          ],
+          "poisoned": [
+            "0:0"
+          ],
+          "missing": []
+        }
+      }
+    ],
+    "summary": {
+      "recent": {
+        "n": 6,
+        "top1": 0,
+        "top2": 0,
+        "mrr": 0.0,
+        "amb": 0,
+        "abstain": 0,
+        "missAbstain": 6,
+        "cross": 0,
+        "cross1": 0,
+        "multiple": 3
+      },
+      "history": {
+        "n": 6,
+        "top1": 5,
+        "top2": 6,
+        "mrr": 0.9167,
+        "amb": 0,
+        "abstain": 0,
+        "missAbstain": 0,
+        "cross": 0,
+        "cross1": 0,
+        "multiple": 3
+      },
+      "summary": {
+        "n": 6,
+        "top1": 6,
+        "top2": 6,
+        "mrr": 1.0,
+        "amb": 0,
+        "abstain": 0,
+        "missAbstain": 0,
+        "cross": 0,
+        "cross1": 0,
+        "multiple": 3
+      },
+      "flat": {
+        "n": 6,
+        "top1": 6,
+        "top2": 6,
+        "mrr": 1.0,
+        "amb": 0,
+        "abstain": 0,
+        "missAbstain": 0,
+        "cross": 0,
+        "cross1": 0,
+        "multiple": 3
+      },
+      "latest": {
+        "n": 6,
+        "top1": 5,
+        "top2": 6,
+        "mrr": 0.9167,
+        "amb": 0,
+        "abstain": 0,
+        "missAbstain": 0,
+        "cross": 0,
+        "cross1": 0,
+        "multiple": 3
+      },
+      "version": {
+        "n": 6,
+        "top1": 5,
+        "top2": 6,
+        "mrr": 0.9167,
+        "amb": 0,
+        "abstain": 0,
+        "missAbstain": 0,
+        "cross": 0,
+        "cross1": 0,
+        "multiple": 3
+      },
+      "owner": {
+        "n": 6,
+        "top1": 6,
+        "top2": 6,
+        "mrr": 1.0,
+        "amb": 0,
+        "abstain": 0,
+        "missAbstain": 0,
+        "cross": 0,
+        "cross1": 0,
+        "multiple": 3
+      },
+      "oracleOwner": {
+        "n": 6,
+        "top1": 6,
+        "top2": 6,
+        "mrr": 1.0,
+        "amb": 0,
+        "abstain": 0,
+        "missAbstain": 0,
+        "cross": 0,
+        "cross1": 0,
+        "multiple": 3
+      },
+      "poisoned": {
+        "n": 6,
+        "top1": 5,
+        "top2": 5,
+        "mrr": 0.8333,
+        "amb": 0,
+        "abstain": 0,
+        "missAbstain": 0,
+        "cross": 0,
+        "cross1": 0,
+        "multiple": 3
+      },
+      "missing": {
+        "n": 6,
+        "top1": 2,
+        "top2": 2,
+        "mrr": 0.3333,
+        "amb": 0,
+        "abstain": 0,
+        "missAbstain": 3,
+        "cross": 0,
+        "cross1": 0,
+        "multiple": 3
+      }
+    }
+  }
+}

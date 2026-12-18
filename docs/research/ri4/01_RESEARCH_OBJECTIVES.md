@@ -1,0 +1,7 @@
+# RI-4 · Research charter
+
+Base [ea758e8](https://github.com/ursuswh-metamorphic/GuildFlow/commit/ea758e86daccd8cb1c165364c429ad8151a9d48c). Branch research/ri4-toeg-guided-requirement-intelligence. Work confined to docs/research/ri4. No agreement, account, wallet, payment, deployment or UI connection. All model-facing material is synthetic dialogue or synthetic examples. One additional T4 approved for ≤45 minutes and ≤1.1 existing units. No purchases or API inference.
+
+First isolate failed predictions by substituting components in frozen trajectories. Use new data for selection. RQ1 tests single versus typed compound analysis. RQ2 compares lexical, full and link-guided context. RQ3 tests value regeneration against sparse edits. RQ4 separates history from storage and measures padded retrieval. RQ5 injects well-shaped but false updates. RQ6 compares combinations for one request per turn. RQ7 penalizes unsupported complexity. RQ8 asks whether changes persist across projects, language and controlled delays. Abstain from causal claims where each contrast changes multiple variables.
+
+[Precommitted protocol](10_EVALUATION_PROTOCOL.md), [corpus policy](09_DATASET_SPECIFICATION.md) and [oracle](12_ORACLE_EXPERIMENTS.md) were checked in before development inference. Fresh labels belong to the dataset author, no human adjudication. The test key is private to local evaluation. No model can promote its own proposals.

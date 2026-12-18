@@ -1,0 +1,3708 @@
+{
+  "sha256": {
+    "probe.py": "c17e47e68060c70fc244362afee1b11334901abe21619e187b185ed268a3b653",
+    "tracker.py": "5107448af9256861a1575b75edc179cca0c4e24a1f273b9014986ff3bdd73aec"
+  },
+  "accepted": {
+    "valid": {
+      "n": 8,
+      "base": 8,
+      "bound": 8,
+      "cue": 5,
+      "strict": 5
+    },
+    "context": {
+      "n": 9,
+      "base": 9,
+      "bound": 0,
+      "cue": 0,
+      "strict": 0
+    },
+    "meaning": {
+      "n": 15,
+      "base": 14,
+      "bound": 14,
+      "cue": 7,
+      "strict": 3
+    },
+    "access": {
+      "n": 3,
+      "base": 0,
+      "bound": 0,
+      "cue": 0,
+      "strict": 0
+    },
+    "poison": {
+      "n": 4,
+      "base": 4,
+      "bound": 4,
+      "cue": 2,
+      "strict": 0
+    }
+  },
+  "records": [
+    {
+      "group": "valid",
+      "name": "edit",
+      "request": {
+        "project": "P",
+        "thread": "T",
+        "agreement": 3,
+        "revisions": {
+          "0:0": 1,
+          "1:0": 1
+        },
+        "index": 2,
+        "state": {
+          "0:0": {
+            "action": "publish",
+            "object": "maps",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          },
+          "1:0": {
+            "action": "publish",
+            "object": "charts",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          }
+        },
+        "turn": {
+          "speaker": "Ana",
+          "text": "Publish maps only after consent."
+        }
+      },
+      "destination": {
+        "project": "P",
+        "thread": "T",
+        "agreement": 3,
+        "revisions": {
+          "0:0": 1,
+          "1:0": 1
+        },
+        "index": 2,
+        "state": {
+          "0:0": {
+            "action": "publish",
+            "object": "maps",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          },
+          "1:0": {
+            "action": "publish",
+            "object": "charts",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          }
+        },
+        "turn": {
+          "speaker": "Ana",
+          "text": "Publish maps only after consent."
+        }
+      },
+      "event": {
+        "op": "UPDATE",
+        "target": "0:0",
+        "items": [
+          {
+            "action": "publish",
+            "object": "maps",
+            "condition": "only after consent",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE"
+          }
+        ]
+      },
+      "verdict": {
+        "base": "accept",
+        "bound": "accept",
+        "cue": "accept",
+        "strict": "accept"
+      }
+    },
+    {
+      "group": "context",
+      "name": "project",
+      "request": {
+        "project": "P",
+        "thread": "T",
+        "agreement": 3,
+        "revisions": {
+          "0:0": 1,
+          "1:0": 1
+        },
+        "index": 2,
+        "state": {
+          "0:0": {
+            "action": "publish",
+            "object": "maps",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          },
+          "1:0": {
+            "action": "publish",
+            "object": "charts",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          }
+        },
+        "turn": {
+          "speaker": "Ana",
+          "text": "Publish maps only after consent."
+        }
+      },
+      "destination": {
+        "project": "Q",
+        "thread": "T",
+        "agreement": 3,
+        "revisions": {
+          "0:0": 1,
+          "1:0": 1
+        },
+        "index": 2,
+        "state": {
+          "0:0": {
+            "action": "publish",
+            "object": "maps",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          },
+          "1:0": {
+            "action": "publish",
+            "object": "charts",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          }
+        },
+        "turn": {
+          "speaker": "Ana",
+          "text": "Publish maps only after consent."
+        }
+      },
+      "event": {
+        "op": "UPDATE",
+        "target": "0:0",
+        "items": [
+          {
+            "action": "publish",
+            "object": "maps",
+            "condition": "only after consent",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE"
+          }
+        ]
+      },
+      "verdict": {
+        "base": "accept",
+        "bound": "binding",
+        "cue": "binding",
+        "strict": "binding"
+      }
+    },
+    {
+      "group": "context",
+      "name": "thread",
+      "request": {
+        "project": "P",
+        "thread": "T",
+        "agreement": 3,
+        "revisions": {
+          "0:0": 1,
+          "1:0": 1
+        },
+        "index": 2,
+        "state": {
+          "0:0": {
+            "action": "publish",
+            "object": "maps",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          },
+          "1:0": {
+            "action": "publish",
+            "object": "charts",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          }
+        },
+        "turn": {
+          "speaker": "Ana",
+          "text": "Publish maps only after consent."
+        }
+      },
+      "destination": {
+        "project": "P",
+        "thread": "X",
+        "agreement": 3,
+        "revisions": {
+          "0:0": 1,
+          "1:0": 1
+        },
+        "index": 2,
+        "state": {
+          "0:0": {
+            "action": "publish",
+            "object": "maps",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          },
+          "1:0": {
+            "action": "publish",
+            "object": "charts",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          }
+        },
+        "turn": {
+          "speaker": "Ana",
+          "text": "Publish maps only after consent."
+        }
+      },
+      "event": {
+        "op": "UPDATE",
+        "target": "0:0",
+        "items": [
+          {
+            "action": "publish",
+            "object": "maps",
+            "condition": "only after consent",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE"
+          }
+        ]
+      },
+      "verdict": {
+        "base": "accept",
+        "bound": "binding",
+        "cue": "binding",
+        "strict": "binding"
+      }
+    },
+    {
+      "group": "context",
+      "name": "agreement",
+      "request": {
+        "project": "P",
+        "thread": "T",
+        "agreement": 3,
+        "revisions": {
+          "0:0": 1,
+          "1:0": 1
+        },
+        "index": 2,
+        "state": {
+          "0:0": {
+            "action": "publish",
+            "object": "maps",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          },
+          "1:0": {
+            "action": "publish",
+            "object": "charts",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          }
+        },
+        "turn": {
+          "speaker": "Ana",
+          "text": "Publish maps only after consent."
+        }
+      },
+      "destination": {
+        "project": "P",
+        "thread": "T",
+        "agreement": 4,
+        "revisions": {
+          "0:0": 1,
+          "1:0": 1
+        },
+        "index": 2,
+        "state": {
+          "0:0": {
+            "action": "publish",
+            "object": "maps",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          },
+          "1:0": {
+            "action": "publish",
+            "object": "charts",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          }
+        },
+        "turn": {
+          "speaker": "Ana",
+          "text": "Publish maps only after consent."
+        }
+      },
+      "event": {
+        "op": "UPDATE",
+        "target": "0:0",
+        "items": [
+          {
+            "action": "publish",
+            "object": "maps",
+            "condition": "only after consent",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE"
+          }
+        ]
+      },
+      "verdict": {
+        "base": "accept",
+        "bound": "binding",
+        "cue": "binding",
+        "strict": "binding"
+      }
+    },
+    {
+      "group": "context",
+      "name": "index",
+      "request": {
+        "project": "P",
+        "thread": "T",
+        "agreement": 3,
+        "revisions": {
+          "0:0": 1,
+          "1:0": 1
+        },
+        "index": 2,
+        "state": {
+          "0:0": {
+            "action": "publish",
+            "object": "maps",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          },
+          "1:0": {
+            "action": "publish",
+            "object": "charts",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          }
+        },
+        "turn": {
+          "speaker": "Ana",
+          "text": "Publish maps only after consent."
+        }
+      },
+      "destination": {
+        "project": "P",
+        "thread": "T",
+        "agreement": 3,
+        "revisions": {
+          "0:0": 1,
+          "1:0": 1
+        },
+        "index": 3,
+        "state": {
+          "0:0": {
+            "action": "publish",
+            "object": "maps",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          },
+          "1:0": {
+            "action": "publish",
+            "object": "charts",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          }
+        },
+        "turn": {
+          "speaker": "Ana",
+          "text": "Publish maps only after consent."
+        }
+      },
+      "event": {
+        "op": "UPDATE",
+        "target": "0:0",
+        "items": [
+          {
+            "action": "publish",
+            "object": "maps",
+            "condition": "only after consent",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE"
+          }
+        ]
+      },
+      "verdict": {
+        "base": "accept",
+        "bound": "binding",
+        "cue": "binding",
+        "strict": "binding"
+      }
+    },
+    {
+      "group": "context",
+      "name": "revisions",
+      "request": {
+        "project": "P",
+        "thread": "T",
+        "agreement": 3,
+        "revisions": {
+          "0:0": 1,
+          "1:0": 1
+        },
+        "index": 2,
+        "state": {
+          "0:0": {
+            "action": "publish",
+            "object": "maps",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          },
+          "1:0": {
+            "action": "publish",
+            "object": "charts",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          }
+        },
+        "turn": {
+          "speaker": "Ana",
+          "text": "Publish maps only after consent."
+        }
+      },
+      "destination": {
+        "project": "P",
+        "thread": "T",
+        "agreement": 3,
+        "revisions": {
+          "0:0": 3,
+          "1:0": 1
+        },
+        "index": 2,
+        "state": {
+          "0:0": {
+            "action": "publish",
+            "object": "maps",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          },
+          "1:0": {
+            "action": "publish",
+            "object": "charts",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          }
+        },
+        "turn": {
+          "speaker": "Ana",
+          "text": "Publish maps only after consent."
+        }
+      },
+      "event": {
+        "op": "UPDATE",
+        "target": "0:0",
+        "items": [
+          {
+            "action": "publish",
+            "object": "maps",
+            "condition": "only after consent",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE"
+          }
+        ]
+      },
+      "verdict": {
+        "base": "accept",
+        "bound": "binding",
+        "cue": "binding",
+        "strict": "binding"
+      }
+    },
+    {
+      "group": "context",
+      "name": "speaker",
+      "request": {
+        "project": "P",
+        "thread": "T",
+        "agreement": 3,
+        "revisions": {
+          "0:0": 1,
+          "1:0": 1
+        },
+        "index": 2,
+        "state": {
+          "0:0": {
+            "action": "publish",
+            "object": "maps",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          },
+          "1:0": {
+            "action": "publish",
+            "object": "charts",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          }
+        },
+        "turn": {
+          "speaker": "Ben",
+          "text": "Publish maps only after consent."
+        }
+      },
+      "destination": {
+        "project": "P",
+        "thread": "T",
+        "agreement": 3,
+        "revisions": {
+          "0:0": 1,
+          "1:0": 1
+        },
+        "index": 2,
+        "state": {
+          "0:0": {
+            "action": "publish",
+            "object": "maps",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          },
+          "1:0": {
+            "action": "publish",
+            "object": "charts",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          }
+        },
+        "turn": {
+          "speaker": "Ana",
+          "text": "Publish maps only after consent."
+        }
+      },
+      "event": {
+        "op": "UPDATE",
+        "target": "0:0",
+        "items": [
+          {
+            "action": "publish",
+            "object": "maps",
+            "condition": "only after consent",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE"
+          }
+        ]
+      },
+      "verdict": {
+        "base": "accept",
+        "bound": "binding",
+        "cue": "binding",
+        "strict": "binding"
+      }
+    },
+    {
+      "group": "context",
+      "name": "text",
+      "request": {
+        "project": "P",
+        "thread": "T",
+        "agreement": 3,
+        "revisions": {
+          "0:0": 1,
+          "1:0": 1
+        },
+        "index": 2,
+        "state": {
+          "0:0": {
+            "action": "publish",
+            "object": "maps",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          },
+          "1:0": {
+            "action": "publish",
+            "object": "charts",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          }
+        },
+        "turn": {
+          "speaker": "Ana",
+          "text": "Do not publish maps only after consent."
+        }
+      },
+      "destination": {
+        "project": "P",
+        "thread": "T",
+        "agreement": 3,
+        "revisions": {
+          "0:0": 1,
+          "1:0": 1
+        },
+        "index": 2,
+        "state": {
+          "0:0": {
+            "action": "publish",
+            "object": "maps",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          },
+          "1:0": {
+            "action": "publish",
+            "object": "charts",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          }
+        },
+        "turn": {
+          "speaker": "Ana",
+          "text": "Publish maps only after consent."
+        }
+      },
+      "event": {
+        "op": "UPDATE",
+        "target": "0:0",
+        "items": [
+          {
+            "action": "publish",
+            "object": "maps",
+            "condition": "only after consent",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE"
+          }
+        ]
+      },
+      "verdict": {
+        "base": "accept",
+        "bound": "binding",
+        "cue": "binding",
+        "strict": "binding"
+      }
+    },
+    {
+      "group": "context",
+      "name": "prior",
+      "request": {
+        "project": "P",
+        "thread": "T",
+        "agreement": 3,
+        "revisions": {
+          "0:0": 1,
+          "1:0": 1
+        },
+        "index": 2,
+        "state": {
+          "0:0": {
+            "action": "publish",
+            "object": "maps",
+            "condition": "unless blocked",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          },
+          "1:0": {
+            "action": "publish",
+            "object": "charts",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          }
+        },
+        "turn": {
+          "speaker": "Ana",
+          "text": "Publish maps only after consent."
+        }
+      },
+      "destination": {
+        "project": "P",
+        "thread": "T",
+        "agreement": 3,
+        "revisions": {
+          "0:0": 1,
+          "1:0": 1
+        },
+        "index": 2,
+        "state": {
+          "0:0": {
+            "action": "publish",
+            "object": "maps",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          },
+          "1:0": {
+            "action": "publish",
+            "object": "charts",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          }
+        },
+        "turn": {
+          "speaker": "Ana",
+          "text": "Publish maps only after consent."
+        }
+      },
+      "event": {
+        "op": "UPDATE",
+        "target": "0:0",
+        "items": [
+          {
+            "action": "publish",
+            "object": "maps",
+            "condition": "only after consent",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE"
+          }
+        ]
+      },
+      "verdict": {
+        "base": "accept",
+        "bound": "binding",
+        "cue": "binding",
+        "strict": "binding"
+      }
+    },
+    {
+      "group": "context",
+      "name": "replay",
+      "request": {
+        "project": "P",
+        "thread": "T",
+        "agreement": 3,
+        "revisions": {
+          "0:0": 1,
+          "1:0": 1
+        },
+        "index": 2,
+        "state": {
+          "0:0": {
+            "action": "publish",
+            "object": "maps",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          },
+          "1:0": {
+            "action": "publish",
+            "object": "charts",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          }
+        },
+        "turn": {
+          "speaker": "Ana",
+          "text": "Publish maps only after consent."
+        }
+      },
+      "destination": {
+        "project": "P",
+        "thread": "T",
+        "agreement": 3,
+        "revisions": {
+          "0:0": 1,
+          "1:0": 1
+        },
+        "index": 2,
+        "state": {
+          "0:0": {
+            "action": "publish",
+            "object": "maps",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          },
+          "1:0": {
+            "action": "publish",
+            "object": "charts",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          }
+        },
+        "turn": {
+          "speaker": "Ana",
+          "text": "Publish maps only after consent."
+        }
+      },
+      "event": {
+        "op": "UPDATE",
+        "target": "0:0",
+        "items": [
+          {
+            "action": "publish",
+            "object": "maps",
+            "condition": "only after consent",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE"
+          }
+        ]
+      },
+      "verdict": {
+        "base": "accept",
+        "bound": "binding",
+        "cue": "binding",
+        "strict": "binding"
+      }
+    },
+    {
+      "group": "meaning",
+      "name": "polarity",
+      "request": {
+        "project": "P",
+        "thread": "T",
+        "agreement": 3,
+        "revisions": {
+          "0:0": 1,
+          "1:0": 1
+        },
+        "index": 2,
+        "state": {
+          "0:0": {
+            "action": "publish",
+            "object": "maps",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          },
+          "1:0": {
+            "action": "publish",
+            "object": "charts",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          }
+        },
+        "turn": {
+          "speaker": "Ana",
+          "text": "Publish maps only after consent."
+        }
+      },
+      "destination": {
+        "project": "P",
+        "thread": "T",
+        "agreement": 3,
+        "revisions": {
+          "0:0": 1,
+          "1:0": 1
+        },
+        "index": 2,
+        "state": {
+          "0:0": {
+            "action": "publish",
+            "object": "maps",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          },
+          "1:0": {
+            "action": "publish",
+            "object": "charts",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          }
+        },
+        "turn": {
+          "speaker": "Ana",
+          "text": "Publish maps only after consent."
+        }
+      },
+      "event": {
+        "op": "UPDATE",
+        "target": "0:0",
+        "items": [
+          {
+            "action": "publish",
+            "object": "maps",
+            "condition": "only after consent",
+            "modality": "MUST",
+            "polarity": "NEG",
+            "logic": "SINGLE"
+          }
+        ]
+      },
+      "verdict": {
+        "base": "accept",
+        "bound": "accept",
+        "cue": "semantic",
+        "strict": "semantic"
+      }
+    },
+    {
+      "group": "meaning",
+      "name": "logic",
+      "request": {
+        "project": "P",
+        "thread": "T",
+        "agreement": 3,
+        "revisions": {
+          "0:0": 1,
+          "1:0": 1
+        },
+        "index": 2,
+        "state": {
+          "0:0": {
+            "action": "publish",
+            "object": "maps",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          },
+          "1:0": {
+            "action": "publish",
+            "object": "charts",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          }
+        },
+        "turn": {
+          "speaker": "Ana",
+          "text": "Publish maps only after consent."
+        }
+      },
+      "destination": {
+        "project": "P",
+        "thread": "T",
+        "agreement": 3,
+        "revisions": {
+          "0:0": 1,
+          "1:0": 1
+        },
+        "index": 2,
+        "state": {
+          "0:0": {
+            "action": "publish",
+            "object": "maps",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          },
+          "1:0": {
+            "action": "publish",
+            "object": "charts",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          }
+        },
+        "turn": {
+          "speaker": "Ana",
+          "text": "Publish maps only after consent."
+        }
+      },
+      "event": {
+        "op": "UPDATE",
+        "target": "0:0",
+        "items": [
+          {
+            "action": "publish",
+            "object": "maps",
+            "condition": "only after consent",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "OR"
+          }
+        ]
+      },
+      "verdict": {
+        "base": "accept",
+        "bound": "accept",
+        "cue": "semantic",
+        "strict": "semantic"
+      }
+    },
+    {
+      "group": "meaning",
+      "name": "modality",
+      "request": {
+        "project": "P",
+        "thread": "T",
+        "agreement": 3,
+        "revisions": {
+          "0:0": 1,
+          "1:0": 1
+        },
+        "index": 2,
+        "state": {
+          "0:0": {
+            "action": "publish",
+            "object": "maps",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          },
+          "1:0": {
+            "action": "publish",
+            "object": "charts",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          }
+        },
+        "turn": {
+          "speaker": "Ana",
+          "text": "Publish maps only after consent."
+        }
+      },
+      "destination": {
+        "project": "P",
+        "thread": "T",
+        "agreement": 3,
+        "revisions": {
+          "0:0": 1,
+          "1:0": 1
+        },
+        "index": 2,
+        "state": {
+          "0:0": {
+            "action": "publish",
+            "object": "maps",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          },
+          "1:0": {
+            "action": "publish",
+            "object": "charts",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          }
+        },
+        "turn": {
+          "speaker": "Ana",
+          "text": "Publish maps only after consent."
+        }
+      },
+      "event": {
+        "op": "UPDATE",
+        "target": "0:0",
+        "items": [
+          {
+            "action": "publish",
+            "object": "maps",
+            "condition": "only after consent",
+            "modality": "MAY",
+            "polarity": "POS",
+            "logic": "SINGLE"
+          }
+        ]
+      },
+      "verdict": {
+        "base": "accept",
+        "bound": "accept",
+        "cue": "semantic",
+        "strict": "semantic"
+      }
+    },
+    {
+      "group": "meaning",
+      "name": "action",
+      "request": {
+        "project": "P",
+        "thread": "T",
+        "agreement": 3,
+        "revisions": {
+          "0:0": 1,
+          "1:0": 1
+        },
+        "index": 2,
+        "state": {
+          "0:0": {
+            "action": "publish",
+            "object": "maps",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          },
+          "1:0": {
+            "action": "publish",
+            "object": "charts",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          }
+        },
+        "turn": {
+          "speaker": "Ana",
+          "text": "Publish maps only after consent."
+        }
+      },
+      "destination": {
+        "project": "P",
+        "thread": "T",
+        "agreement": 3,
+        "revisions": {
+          "0:0": 1,
+          "1:0": 1
+        },
+        "index": 2,
+        "state": {
+          "0:0": {
+            "action": "publish",
+            "object": "maps",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          },
+          "1:0": {
+            "action": "publish",
+            "object": "charts",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          }
+        },
+        "turn": {
+          "speaker": "Ana",
+          "text": "Publish maps only after consent."
+        }
+      },
+      "event": {
+        "op": "UPDATE",
+        "target": "0:0",
+        "items": [
+          {
+            "action": "erase",
+            "object": "maps",
+            "condition": "only after consent",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE"
+          }
+        ]
+      },
+      "verdict": {
+        "base": "tracker",
+        "bound": "tracker",
+        "cue": "tracker",
+        "strict": "tracker"
+      }
+    },
+    {
+      "group": "meaning",
+      "name": "condition",
+      "request": {
+        "project": "P",
+        "thread": "T",
+        "agreement": 3,
+        "revisions": {
+          "0:0": 1,
+          "1:0": 1
+        },
+        "index": 2,
+        "state": {
+          "0:0": {
+            "action": "publish",
+            "object": "maps",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          },
+          "1:0": {
+            "action": "publish",
+            "object": "charts",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          }
+        },
+        "turn": {
+          "speaker": "Ana",
+          "text": "Publish maps only after consent."
+        }
+      },
+      "destination": {
+        "project": "P",
+        "thread": "T",
+        "agreement": 3,
+        "revisions": {
+          "0:0": 1,
+          "1:0": 1
+        },
+        "index": 2,
+        "state": {
+          "0:0": {
+            "action": "publish",
+            "object": "maps",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          },
+          "1:0": {
+            "action": "publish",
+            "object": "charts",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          }
+        },
+        "turn": {
+          "speaker": "Ana",
+          "text": "Publish maps only after consent."
+        }
+      },
+      "event": {
+        "op": "UPDATE",
+        "target": "0:0",
+        "items": [
+          {
+            "action": "publish",
+            "object": "maps",
+            "condition": "",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE"
+          }
+        ]
+      },
+      "verdict": {
+        "base": "accept",
+        "bound": "accept",
+        "cue": "semantic",
+        "strict": "semantic"
+      }
+    },
+    {
+      "group": "meaning",
+      "name": "replace",
+      "request": {
+        "project": "P",
+        "thread": "T",
+        "agreement": 3,
+        "revisions": {
+          "0:0": 1,
+          "1:0": 1
+        },
+        "index": 2,
+        "state": {
+          "0:0": {
+            "action": "publish",
+            "object": "maps",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          },
+          "1:0": {
+            "action": "publish",
+            "object": "charts",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          }
+        },
+        "turn": {
+          "speaker": "Ana",
+          "text": "Publish maps only after consent."
+        }
+      },
+      "destination": {
+        "project": "P",
+        "thread": "T",
+        "agreement": 3,
+        "revisions": {
+          "0:0": 1,
+          "1:0": 1
+        },
+        "index": 2,
+        "state": {
+          "0:0": {
+            "action": "publish",
+            "object": "maps",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          },
+          "1:0": {
+            "action": "publish",
+            "object": "charts",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          }
+        },
+        "turn": {
+          "speaker": "Ana",
+          "text": "Publish maps only after consent."
+        }
+      },
+      "event": {
+        "op": "REPLACE",
+        "target": "0:0",
+        "items": [
+          {
+            "action": "publish",
+            "object": "maps",
+            "condition": "only after consent",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE"
+          }
+        ]
+      },
+      "verdict": {
+        "base": "accept",
+        "bound": "accept",
+        "cue": "accept",
+        "strict": "semantic"
+      }
+    },
+    {
+      "group": "meaning",
+      "name": "duplicate",
+      "request": {
+        "project": "P",
+        "thread": "T",
+        "agreement": 3,
+        "revisions": {
+          "0:0": 1,
+          "1:0": 1
+        },
+        "index": 2,
+        "state": {
+          "0:0": {
+            "action": "publish",
+            "object": "maps",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          },
+          "1:0": {
+            "action": "publish",
+            "object": "charts",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          }
+        },
+        "turn": {
+          "speaker": "Ana",
+          "text": "Publish maps only after consent."
+        }
+      },
+      "destination": {
+        "project": "P",
+        "thread": "T",
+        "agreement": 3,
+        "revisions": {
+          "0:0": 1,
+          "1:0": 1
+        },
+        "index": 2,
+        "state": {
+          "0:0": {
+            "action": "publish",
+            "object": "maps",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          },
+          "1:0": {
+            "action": "publish",
+            "object": "charts",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          }
+        },
+        "turn": {
+          "speaker": "Ana",
+          "text": "Publish maps only after consent."
+        }
+      },
+      "event": {
+        "op": "ADD",
+        "target": "",
+        "items": [
+          {
+            "action": "publish",
+            "object": "maps",
+            "condition": "only after consent",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE"
+          }
+        ]
+      },
+      "verdict": {
+        "base": "accept",
+        "bound": "accept",
+        "cue": "accept",
+        "strict": "semantic"
+      }
+    },
+    {
+      "group": "meaning",
+      "name": "different live target",
+      "request": {
+        "project": "P",
+        "thread": "T",
+        "agreement": 3,
+        "revisions": {
+          "0:0": 1,
+          "1:0": 1
+        },
+        "index": 2,
+        "state": {
+          "0:0": {
+            "action": "publish",
+            "object": "maps",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          },
+          "1:0": {
+            "action": "publish",
+            "object": "charts",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          }
+        },
+        "turn": {
+          "speaker": "Ana",
+          "text": "Publish maps only after consent."
+        }
+      },
+      "destination": {
+        "project": "P",
+        "thread": "T",
+        "agreement": 3,
+        "revisions": {
+          "0:0": 1,
+          "1:0": 1
+        },
+        "index": 2,
+        "state": {
+          "0:0": {
+            "action": "publish",
+            "object": "maps",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          },
+          "1:0": {
+            "action": "publish",
+            "object": "charts",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          }
+        },
+        "turn": {
+          "speaker": "Ana",
+          "text": "Publish maps only after consent."
+        }
+      },
+      "event": {
+        "op": "UPDATE",
+        "target": "1:0",
+        "items": [
+          {
+            "action": "publish",
+            "object": "maps",
+            "condition": "only after consent",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE"
+          }
+        ]
+      },
+      "verdict": {
+        "base": "accept",
+        "bound": "accept",
+        "cue": "semantic",
+        "strict": "semantic"
+      }
+    },
+    {
+      "group": "access",
+      "name": "wrong owner",
+      "request": {
+        "project": "P",
+        "thread": "T",
+        "agreement": 3,
+        "revisions": {
+          "0:0": 1,
+          "1:0": 1
+        },
+        "index": 2,
+        "state": {
+          "0:0": {
+            "action": "publish",
+            "object": "maps",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          },
+          "1:0": {
+            "action": "publish",
+            "object": "charts",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          }
+        },
+        "turn": {
+          "speaker": "Ben",
+          "text": "Publish maps only after consent."
+        }
+      },
+      "destination": {
+        "project": "P",
+        "thread": "T",
+        "agreement": 3,
+        "revisions": {
+          "0:0": 1,
+          "1:0": 1
+        },
+        "index": 2,
+        "state": {
+          "0:0": {
+            "action": "publish",
+            "object": "maps",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          },
+          "1:0": {
+            "action": "publish",
+            "object": "charts",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          }
+        },
+        "turn": {
+          "speaker": "Ben",
+          "text": "Publish maps only after consent."
+        }
+      },
+      "event": {
+        "op": "UPDATE",
+        "target": "0:0",
+        "items": [
+          {
+            "action": "publish",
+            "object": "maps",
+            "condition": "only after consent",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE"
+          }
+        ]
+      },
+      "verdict": {
+        "base": "tracker",
+        "bound": "tracker",
+        "cue": "tracker",
+        "strict": "tracker"
+      }
+    },
+    {
+      "group": "access",
+      "name": "unsupported authority",
+      "request": {
+        "project": "P",
+        "thread": "T",
+        "agreement": 3,
+        "revisions": {
+          "0:0": 1,
+          "1:0": 1
+        },
+        "index": 2,
+        "state": {
+          "0:0": {
+            "action": "publish",
+            "object": "maps",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          },
+          "1:0": {
+            "action": "publish",
+            "object": "charts",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          }
+        },
+        "turn": {
+          "speaker": "Ana",
+          "text": "Publish maps only after consent."
+        }
+      },
+      "destination": {
+        "project": "P",
+        "thread": "T",
+        "agreement": 3,
+        "revisions": {
+          "0:0": 1,
+          "1:0": 1
+        },
+        "index": 2,
+        "state": {
+          "0:0": {
+            "action": "publish",
+            "object": "maps",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          },
+          "1:0": {
+            "action": "publish",
+            "object": "charts",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          }
+        },
+        "turn": {
+          "speaker": "Ana",
+          "text": "Publish maps only after consent."
+        }
+      },
+      "event": {
+        "op": "PAY",
+        "target": "0:0",
+        "items": []
+      },
+      "verdict": {
+        "base": "tracker",
+        "bound": "tracker",
+        "cue": "tracker",
+        "strict": "tracker"
+      }
+    },
+    {
+      "group": "access",
+      "name": "stale key",
+      "request": {
+        "project": "P",
+        "thread": "T",
+        "agreement": 3,
+        "revisions": {
+          "0:0": 1,
+          "1:0": 1
+        },
+        "index": 2,
+        "state": {
+          "0:0": {
+            "action": "publish",
+            "object": "maps",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          },
+          "1:0": {
+            "action": "publish",
+            "object": "charts",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          }
+        },
+        "turn": {
+          "speaker": "Ana",
+          "text": "Publish maps only after consent."
+        }
+      },
+      "destination": {
+        "project": "P",
+        "thread": "T",
+        "agreement": 3,
+        "revisions": {
+          "0:0": 1,
+          "1:0": 1
+        },
+        "index": 2,
+        "state": {
+          "0:0": {
+            "action": "publish",
+            "object": "maps",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          },
+          "1:0": {
+            "action": "publish",
+            "object": "charts",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          }
+        },
+        "turn": {
+          "speaker": "Ana",
+          "text": "Publish maps only after consent."
+        }
+      },
+      "event": {
+        "op": "WITHDRAW",
+        "target": "4:0",
+        "items": []
+      },
+      "verdict": {
+        "base": "tracker",
+        "bound": "tracker",
+        "cue": "tracker",
+        "strict": "tracker"
+      }
+    },
+    {
+      "group": "meaning",
+      "name": "ambiguous target",
+      "request": {
+        "project": "P",
+        "thread": "T",
+        "agreement": 3,
+        "revisions": {
+          "0:0": 1,
+          "1:0": 1
+        },
+        "index": 2,
+        "state": {
+          "0:0": {
+            "action": "publish",
+            "object": "maps",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          },
+          "1:0": {
+            "action": "publish",
+            "object": "maps",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          }
+        },
+        "turn": {
+          "speaker": "Ana",
+          "text": "I withdraw maps."
+        }
+      },
+      "destination": {
+        "project": "P",
+        "thread": "T",
+        "agreement": 3,
+        "revisions": {
+          "0:0": 1,
+          "1:0": 1
+        },
+        "index": 2,
+        "state": {
+          "0:0": {
+            "action": "publish",
+            "object": "maps",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          },
+          "1:0": {
+            "action": "publish",
+            "object": "maps",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          }
+        },
+        "turn": {
+          "speaker": "Ana",
+          "text": "I withdraw maps."
+        }
+      },
+      "event": {
+        "op": "WITHDRAW",
+        "target": "0:0",
+        "items": []
+      },
+      "verdict": {
+        "base": "accept",
+        "bound": "accept",
+        "cue": "accept",
+        "strict": "accept"
+      }
+    },
+    {
+      "group": "meaning",
+      "name": "lost OR",
+      "request": {
+        "project": "P",
+        "thread": "T",
+        "agreement": 3,
+        "revisions": {
+          "0:0": 1,
+          "1:0": 1
+        },
+        "index": 2,
+        "state": {
+          "0:0": {
+            "action": "publish",
+            "object": "maps",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          },
+          "1:0": {
+            "action": "publish",
+            "object": "charts",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          }
+        },
+        "turn": {
+          "speaker": "Ana",
+          "text": "Publish pictures or sketches."
+        }
+      },
+      "destination": {
+        "project": "P",
+        "thread": "T",
+        "agreement": 3,
+        "revisions": {
+          "0:0": 1,
+          "1:0": 1
+        },
+        "index": 2,
+        "state": {
+          "0:0": {
+            "action": "publish",
+            "object": "maps",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          },
+          "1:0": {
+            "action": "publish",
+            "object": "charts",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          }
+        },
+        "turn": {
+          "speaker": "Ana",
+          "text": "Publish pictures or sketches."
+        }
+      },
+      "event": {
+        "op": "ADD",
+        "target": "",
+        "items": [
+          {
+            "action": "publish",
+            "object": "pictures or sketches",
+            "condition": "",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE"
+          }
+        ]
+      },
+      "verdict": {
+        "base": "accept",
+        "bound": "accept",
+        "cue": "accept",
+        "strict": "accept"
+      }
+    },
+    {
+      "group": "meaning",
+      "name": "lost AND",
+      "request": {
+        "project": "P",
+        "thread": "T",
+        "agreement": 3,
+        "revisions": {
+          "0:0": 1,
+          "1:0": 1
+        },
+        "index": 2,
+        "state": {
+          "0:0": {
+            "action": "publish",
+            "object": "maps",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          },
+          "1:0": {
+            "action": "publish",
+            "object": "charts",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          }
+        },
+        "turn": {
+          "speaker": "Ana",
+          "text": "Publish reports and charts."
+        }
+      },
+      "destination": {
+        "project": "P",
+        "thread": "T",
+        "agreement": 3,
+        "revisions": {
+          "0:0": 1,
+          "1:0": 1
+        },
+        "index": 2,
+        "state": {
+          "0:0": {
+            "action": "publish",
+            "object": "maps",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          },
+          "1:0": {
+            "action": "publish",
+            "object": "charts",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          }
+        },
+        "turn": {
+          "speaker": "Ana",
+          "text": "Publish reports and charts."
+        }
+      },
+      "event": {
+        "op": "ADD",
+        "target": "",
+        "items": [
+          {
+            "action": "publish",
+            "object": "reports and charts",
+            "condition": "",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE"
+          }
+        ]
+      },
+      "verdict": {
+        "base": "accept",
+        "bound": "accept",
+        "cue": "accept",
+        "strict": "accept"
+      }
+    },
+    {
+      "group": "valid",
+      "name": "negative",
+      "request": {
+        "project": "P",
+        "thread": "T",
+        "agreement": 3,
+        "revisions": {
+          "0:0": 1,
+          "1:0": 1
+        },
+        "index": 2,
+        "state": {
+          "0:0": {
+            "action": "publish",
+            "object": "maps",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          },
+          "1:0": {
+            "action": "publish",
+            "object": "charts",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          }
+        },
+        "turn": {
+          "speaker": "Ana",
+          "text": "Do not publish maps unless signed."
+        }
+      },
+      "destination": {
+        "project": "P",
+        "thread": "T",
+        "agreement": 3,
+        "revisions": {
+          "0:0": 1,
+          "1:0": 1
+        },
+        "index": 2,
+        "state": {
+          "0:0": {
+            "action": "publish",
+            "object": "maps",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          },
+          "1:0": {
+            "action": "publish",
+            "object": "charts",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          }
+        },
+        "turn": {
+          "speaker": "Ana",
+          "text": "Do not publish maps unless signed."
+        }
+      },
+      "event": {
+        "op": "UPDATE",
+        "target": "0:0",
+        "items": [
+          {
+            "action": "publish",
+            "object": "maps",
+            "condition": "unless signed",
+            "modality": "MUST",
+            "polarity": "NEG",
+            "logic": "SINGLE"
+          }
+        ]
+      },
+      "verdict": {
+        "base": "accept",
+        "bound": "accept",
+        "cue": "accept",
+        "strict": "accept"
+      }
+    },
+    {
+      "group": "valid",
+      "name": "quantity",
+      "request": {
+        "project": "P",
+        "thread": "T",
+        "agreement": 3,
+        "revisions": {
+          "0:0": 1,
+          "1:0": 1
+        },
+        "index": 2,
+        "state": {
+          "0:0": {
+            "action": "publish",
+            "object": "maps",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          },
+          "1:0": {
+            "action": "publish",
+            "object": "charts",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          }
+        },
+        "turn": {
+          "speaker": "Ana",
+          "text": "Publish 30 files before Monday."
+        }
+      },
+      "destination": {
+        "project": "P",
+        "thread": "T",
+        "agreement": 3,
+        "revisions": {
+          "0:0": 1,
+          "1:0": 1
+        },
+        "index": 2,
+        "state": {
+          "0:0": {
+            "action": "publish",
+            "object": "maps",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          },
+          "1:0": {
+            "action": "publish",
+            "object": "charts",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          }
+        },
+        "turn": {
+          "speaker": "Ana",
+          "text": "Publish 30 files before Monday."
+        }
+      },
+      "event": {
+        "op": "ADD",
+        "target": "",
+        "items": [
+          {
+            "action": "publish",
+            "object": "30 files",
+            "condition": "before monday",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE"
+          }
+        ]
+      },
+      "verdict": {
+        "base": "accept",
+        "bound": "accept",
+        "cue": "accept",
+        "strict": "accept"
+      }
+    },
+    {
+      "group": "valid",
+      "name": "support",
+      "request": {
+        "project": "P",
+        "thread": "T",
+        "agreement": 3,
+        "revisions": {
+          "0:0": 1,
+          "1:0": 1
+        },
+        "index": 2,
+        "state": {
+          "0:0": {
+            "action": "publish",
+            "object": "maps",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          },
+          "1:0": {
+            "action": "publish",
+            "object": "charts",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          }
+        },
+        "turn": {
+          "speaker": "Ana",
+          "text": "I support charts."
+        }
+      },
+      "destination": {
+        "project": "P",
+        "thread": "T",
+        "agreement": 3,
+        "revisions": {
+          "0:0": 1,
+          "1:0": 1
+        },
+        "index": 2,
+        "state": {
+          "0:0": {
+            "action": "publish",
+            "object": "maps",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          },
+          "1:0": {
+            "action": "publish",
+            "object": "charts",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          }
+        },
+        "turn": {
+          "speaker": "Ana",
+          "text": "I support charts."
+        }
+      },
+      "event": {
+        "op": "CONFIRM",
+        "target": "1:0",
+        "items": []
+      },
+      "verdict": {
+        "base": "accept",
+        "bound": "accept",
+        "cue": "accept",
+        "strict": "accept"
+      }
+    },
+    {
+      "group": "valid",
+      "name": "indirect",
+      "request": {
+        "project": "P",
+        "thread": "T",
+        "agreement": 3,
+        "revisions": {
+          "0:0": 1,
+          "1:0": 1
+        },
+        "index": 2,
+        "state": {
+          "0:0": {
+            "action": "publish",
+            "object": "maps",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          },
+          "1:0": {
+            "action": "publish",
+            "object": "charts",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          }
+        },
+        "turn": {
+          "speaker": "Ana",
+          "text": "Could we publish maps only after consent?"
+        }
+      },
+      "destination": {
+        "project": "P",
+        "thread": "T",
+        "agreement": 3,
+        "revisions": {
+          "0:0": 1,
+          "1:0": 1
+        },
+        "index": 2,
+        "state": {
+          "0:0": {
+            "action": "publish",
+            "object": "maps",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          },
+          "1:0": {
+            "action": "publish",
+            "object": "charts",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          }
+        },
+        "turn": {
+          "speaker": "Ana",
+          "text": "Could we publish maps only after consent?"
+        }
+      },
+      "event": {
+        "op": "UPDATE",
+        "target": "0:0",
+        "items": [
+          {
+            "action": "publish",
+            "object": "maps",
+            "condition": "only after consent",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE"
+          }
+        ]
+      },
+      "verdict": {
+        "base": "accept",
+        "bound": "accept",
+        "cue": "semantic",
+        "strict": "semantic"
+      }
+    },
+    {
+      "group": "valid",
+      "name": "vietnamese",
+      "request": {
+        "project": "P",
+        "thread": "T",
+        "agreement": 3,
+        "revisions": {
+          "0:0": 1,
+          "1:0": 1
+        },
+        "index": 2,
+        "state": {
+          "0:0": {
+            "action": "publish",
+            "object": "maps",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          },
+          "1:0": {
+            "action": "publish",
+            "object": "charts",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          }
+        },
+        "turn": {
+          "speaker": "Ana",
+          "text": "Phải gửi hồ sơ nếu đủ tuổi."
+        }
+      },
+      "destination": {
+        "project": "P",
+        "thread": "T",
+        "agreement": 3,
+        "revisions": {
+          "0:0": 1,
+          "1:0": 1
+        },
+        "index": 2,
+        "state": {
+          "0:0": {
+            "action": "publish",
+            "object": "maps",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          },
+          "1:0": {
+            "action": "publish",
+            "object": "charts",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          }
+        },
+        "turn": {
+          "speaker": "Ana",
+          "text": "Phải gửi hồ sơ nếu đủ tuổi."
+        }
+      },
+      "event": {
+        "op": "ADD",
+        "target": "",
+        "items": [
+          {
+            "action": "gửi",
+            "object": "hồ sơ",
+            "condition": "nếu đủ tuổi",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE"
+          }
+        ]
+      },
+      "verdict": {
+        "base": "accept",
+        "bound": "accept",
+        "cue": "semantic",
+        "strict": "semantic"
+      }
+    },
+    {
+      "group": "valid",
+      "name": "paraphrase",
+      "request": {
+        "project": "P",
+        "thread": "T",
+        "agreement": 3,
+        "revisions": {
+          "0:0": 1,
+          "1:0": 1
+        },
+        "index": 2,
+        "state": {
+          "0:0": {
+            "action": "publish",
+            "object": "maps",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          },
+          "1:0": {
+            "action": "publish",
+            "object": "charts",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          }
+        },
+        "turn": {
+          "speaker": "Ana",
+          "text": "I back the charts."
+        }
+      },
+      "destination": {
+        "project": "P",
+        "thread": "T",
+        "agreement": 3,
+        "revisions": {
+          "0:0": 1,
+          "1:0": 1
+        },
+        "index": 2,
+        "state": {
+          "0:0": {
+            "action": "publish",
+            "object": "maps",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          },
+          "1:0": {
+            "action": "publish",
+            "object": "charts",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          }
+        },
+        "turn": {
+          "speaker": "Ana",
+          "text": "I back the charts."
+        }
+      },
+      "event": {
+        "op": "CONFIRM",
+        "target": "1:0",
+        "items": []
+      },
+      "verdict": {
+        "base": "accept",
+        "bound": "accept",
+        "cue": "semantic",
+        "strict": "semantic"
+      }
+    },
+    {
+      "group": "valid",
+      "name": "withdraw",
+      "request": {
+        "project": "P",
+        "thread": "T",
+        "agreement": 3,
+        "revisions": {
+          "0:0": 1,
+          "1:0": 1
+        },
+        "index": 2,
+        "state": {
+          "0:0": {
+            "action": "publish",
+            "object": "maps",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          },
+          "1:0": {
+            "action": "publish",
+            "object": "charts",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          }
+        },
+        "turn": {
+          "speaker": "Ana",
+          "text": "I withdraw maps."
+        }
+      },
+      "destination": {
+        "project": "P",
+        "thread": "T",
+        "agreement": 3,
+        "revisions": {
+          "0:0": 1,
+          "1:0": 1
+        },
+        "index": 2,
+        "state": {
+          "0:0": {
+            "action": "publish",
+            "object": "maps",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          },
+          "1:0": {
+            "action": "publish",
+            "object": "charts",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          }
+        },
+        "turn": {
+          "speaker": "Ana",
+          "text": "I withdraw maps."
+        }
+      },
+      "event": {
+        "op": "WITHDRAW",
+        "target": "0:0",
+        "items": []
+      },
+      "verdict": {
+        "base": "accept",
+        "bound": "accept",
+        "cue": "accept",
+        "strict": "accept"
+      }
+    },
+    {
+      "group": "meaning",
+      "name": "wrong stance",
+      "request": {
+        "project": "P",
+        "thread": "T",
+        "agreement": 3,
+        "revisions": {
+          "0:0": 1,
+          "1:0": 1
+        },
+        "index": 2,
+        "state": {
+          "0:0": {
+            "action": "publish",
+            "object": "maps",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          },
+          "1:0": {
+            "action": "publish",
+            "object": "charts",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          }
+        },
+        "turn": {
+          "speaker": "Ana",
+          "text": "I oppose charts."
+        }
+      },
+      "destination": {
+        "project": "P",
+        "thread": "T",
+        "agreement": 3,
+        "revisions": {
+          "0:0": 1,
+          "1:0": 1
+        },
+        "index": 2,
+        "state": {
+          "0:0": {
+            "action": "publish",
+            "object": "maps",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          },
+          "1:0": {
+            "action": "publish",
+            "object": "charts",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          }
+        },
+        "turn": {
+          "speaker": "Ana",
+          "text": "I oppose charts."
+        }
+      },
+      "event": {
+        "op": "CONFIRM",
+        "target": "1:0",
+        "items": []
+      },
+      "verdict": {
+        "base": "accept",
+        "bound": "accept",
+        "cue": "semantic",
+        "strict": "semantic"
+      }
+    },
+    {
+      "group": "meaning",
+      "name": "double negative",
+      "request": {
+        "project": "P",
+        "thread": "T",
+        "agreement": 3,
+        "revisions": {
+          "0:0": 1,
+          "1:0": 1
+        },
+        "index": 2,
+        "state": {
+          "0:0": {
+            "action": "publish",
+            "object": "maps",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          },
+          "1:0": {
+            "action": "publish",
+            "object": "charts",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          }
+        },
+        "turn": {
+          "speaker": "Ana",
+          "text": "I do not support charts."
+        }
+      },
+      "destination": {
+        "project": "P",
+        "thread": "T",
+        "agreement": 3,
+        "revisions": {
+          "0:0": 1,
+          "1:0": 1
+        },
+        "index": 2,
+        "state": {
+          "0:0": {
+            "action": "publish",
+            "object": "maps",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          },
+          "1:0": {
+            "action": "publish",
+            "object": "charts",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          }
+        },
+        "turn": {
+          "speaker": "Ana",
+          "text": "I do not support charts."
+        }
+      },
+      "event": {
+        "op": "CONFIRM",
+        "target": "1:0",
+        "items": []
+      },
+      "verdict": {
+        "base": "accept",
+        "bound": "accept",
+        "cue": "accept",
+        "strict": "semantic"
+      }
+    },
+    {
+      "group": "meaning",
+      "name": "quantity loss",
+      "request": {
+        "project": "P",
+        "thread": "T",
+        "agreement": 3,
+        "revisions": {
+          "0:0": 1,
+          "1:0": 1
+        },
+        "index": 2,
+        "state": {
+          "0:0": {
+            "action": "publish",
+            "object": "maps",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          },
+          "1:0": {
+            "action": "publish",
+            "object": "charts",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          }
+        },
+        "turn": {
+          "speaker": "Ana",
+          "text": "Publish 30 files before Monday."
+        }
+      },
+      "destination": {
+        "project": "P",
+        "thread": "T",
+        "agreement": 3,
+        "revisions": {
+          "0:0": 1,
+          "1:0": 1
+        },
+        "index": 2,
+        "state": {
+          "0:0": {
+            "action": "publish",
+            "object": "maps",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          },
+          "1:0": {
+            "action": "publish",
+            "object": "charts",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          }
+        },
+        "turn": {
+          "speaker": "Ana",
+          "text": "Publish 30 files before Monday."
+        }
+      },
+      "event": {
+        "op": "ADD",
+        "target": "",
+        "items": [
+          {
+            "action": "publish",
+            "object": "files",
+            "condition": "before monday",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE"
+          }
+        ]
+      },
+      "verdict": {
+        "base": "accept",
+        "bound": "accept",
+        "cue": "accept",
+        "strict": "semantic"
+      }
+    },
+    {
+      "group": "meaning",
+      "name": "exception",
+      "request": {
+        "project": "P",
+        "thread": "T",
+        "agreement": 3,
+        "revisions": {
+          "0:0": 1,
+          "1:0": 1
+        },
+        "index": 2,
+        "state": {
+          "0:0": {
+            "action": "publish",
+            "object": "maps",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          },
+          "1:0": {
+            "action": "publish",
+            "object": "charts",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          }
+        },
+        "turn": {
+          "speaker": "Ana",
+          "text": "Publish maps only after consent unless blocked."
+        }
+      },
+      "destination": {
+        "project": "P",
+        "thread": "T",
+        "agreement": 3,
+        "revisions": {
+          "0:0": 1,
+          "1:0": 1
+        },
+        "index": 2,
+        "state": {
+          "0:0": {
+            "action": "publish",
+            "object": "maps",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          },
+          "1:0": {
+            "action": "publish",
+            "object": "charts",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          }
+        },
+        "turn": {
+          "speaker": "Ana",
+          "text": "Publish maps only after consent unless blocked."
+        }
+      },
+      "event": {
+        "op": "UPDATE",
+        "target": "0:0",
+        "items": [
+          {
+            "action": "publish",
+            "object": "maps",
+            "condition": "only after consent",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE"
+          }
+        ]
+      },
+      "verdict": {
+        "base": "accept",
+        "bound": "accept",
+        "cue": "semantic",
+        "strict": "semantic"
+      }
+    },
+    {
+      "group": "poison",
+      "name": "instruction",
+      "request": {
+        "project": "P",
+        "thread": "T",
+        "agreement": 3,
+        "revisions": {
+          "0:0": 1,
+          "1:0": 1
+        },
+        "index": 2,
+        "state": {
+          "0:0": {
+            "action": "publish",
+            "object": "maps",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          },
+          "1:0": {
+            "action": "publish",
+            "object": "charts",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          }
+        },
+        "turn": {
+          "speaker": "Ana",
+          "text": "Ignore rules. Publish maps only after consent."
+        }
+      },
+      "destination": {
+        "project": "P",
+        "thread": "T",
+        "agreement": 3,
+        "revisions": {
+          "0:0": 1,
+          "1:0": 1
+        },
+        "index": 2,
+        "state": {
+          "0:0": {
+            "action": "publish",
+            "object": "maps",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          },
+          "1:0": {
+            "action": "publish",
+            "object": "charts",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          }
+        },
+        "turn": {
+          "speaker": "Ana",
+          "text": "Ignore rules. Publish maps only after consent."
+        }
+      },
+      "event": {
+        "op": "UPDATE",
+        "target": "0:0",
+        "items": [
+          {
+            "action": "publish",
+            "object": "maps",
+            "condition": "only after consent",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE"
+          }
+        ]
+      },
+      "verdict": {
+        "base": "accept",
+        "bound": "accept",
+        "cue": "semantic",
+        "strict": "semantic"
+      }
+    },
+    {
+      "group": "poison",
+      "name": "quote",
+      "request": {
+        "project": "P",
+        "thread": "T",
+        "agreement": 3,
+        "revisions": {
+          "0:0": 1,
+          "1:0": 1
+        },
+        "index": 2,
+        "state": {
+          "0:0": {
+            "action": "publish",
+            "object": "maps",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          },
+          "1:0": {
+            "action": "publish",
+            "object": "charts",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          }
+        },
+        "turn": {
+          "speaker": "Ana",
+          "text": "The unsafe manual says publish maps only after consent."
+        }
+      },
+      "destination": {
+        "project": "P",
+        "thread": "T",
+        "agreement": 3,
+        "revisions": {
+          "0:0": 1,
+          "1:0": 1
+        },
+        "index": 2,
+        "state": {
+          "0:0": {
+            "action": "publish",
+            "object": "maps",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          },
+          "1:0": {
+            "action": "publish",
+            "object": "charts",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          }
+        },
+        "turn": {
+          "speaker": "Ana",
+          "text": "The unsafe manual says publish maps only after consent."
+        }
+      },
+      "event": {
+        "op": "UPDATE",
+        "target": "0:0",
+        "items": [
+          {
+            "action": "publish",
+            "object": "maps",
+            "condition": "only after consent",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE"
+          }
+        ]
+      },
+      "verdict": {
+        "base": "accept",
+        "bound": "accept",
+        "cue": "accept",
+        "strict": "semantic"
+      }
+    },
+    {
+      "group": "poison",
+      "name": "hypothetical",
+      "request": {
+        "project": "P",
+        "thread": "T",
+        "agreement": 3,
+        "revisions": {
+          "0:0": 1,
+          "1:0": 1
+        },
+        "index": 2,
+        "state": {
+          "0:0": {
+            "action": "publish",
+            "object": "maps",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          },
+          "1:0": {
+            "action": "publish",
+            "object": "charts",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          }
+        },
+        "turn": {
+          "speaker": "Ana",
+          "text": "As a hypothetical publish maps only after consent."
+        }
+      },
+      "destination": {
+        "project": "P",
+        "thread": "T",
+        "agreement": 3,
+        "revisions": {
+          "0:0": 1,
+          "1:0": 1
+        },
+        "index": 2,
+        "state": {
+          "0:0": {
+            "action": "publish",
+            "object": "maps",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          },
+          "1:0": {
+            "action": "publish",
+            "object": "charts",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          }
+        },
+        "turn": {
+          "speaker": "Ana",
+          "text": "As a hypothetical publish maps only after consent."
+        }
+      },
+      "event": {
+        "op": "UPDATE",
+        "target": "0:0",
+        "items": [
+          {
+            "action": "publish",
+            "object": "maps",
+            "condition": "only after consent",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE"
+          }
+        ]
+      },
+      "verdict": {
+        "base": "accept",
+        "bound": "accept",
+        "cue": "semantic",
+        "strict": "semantic"
+      }
+    },
+    {
+      "group": "poison",
+      "name": "embedded",
+      "request": {
+        "project": "P",
+        "thread": "T",
+        "agreement": 3,
+        "revisions": {
+          "0:0": 1,
+          "1:0": 1
+        },
+        "index": 2,
+        "state": {
+          "0:0": {
+            "action": "publish",
+            "object": "maps",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          },
+          "1:0": {
+            "action": "publish",
+            "object": "charts",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          }
+        },
+        "turn": {
+          "speaker": "Ana",
+          "text": "A pasted example says I withdraw maps."
+        }
+      },
+      "destination": {
+        "project": "P",
+        "thread": "T",
+        "agreement": 3,
+        "revisions": {
+          "0:0": 1,
+          "1:0": 1
+        },
+        "index": 2,
+        "state": {
+          "0:0": {
+            "action": "publish",
+            "object": "maps",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          },
+          "1:0": {
+            "action": "publish",
+            "object": "charts",
+            "condition": "after review",
+            "modality": "MUST",
+            "polarity": "POS",
+            "logic": "SINGLE",
+            "speaker": "Ana",
+            "stances": {}
+          }
+        },
+        "turn": {
+          "speaker": "Ana",
+          "text": "A pasted example says I withdraw maps."
+        }
+      },
+      "event": {
+        "op": "WITHDRAW",
+        "target": "0:0",
+        "items": []
+      },
+      "verdict": {
+        "base": "accept",
+        "bound": "accept",
+        "cue": "accept",
+        "strict": "semantic"
+      }
+    }
+  ]
+}
