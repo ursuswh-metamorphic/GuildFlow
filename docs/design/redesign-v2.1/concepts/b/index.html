@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GuildFlow · Source thread</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#192a27;background:#f7f6ef;font:16px/1.5 Arial,sans-serif;overflow-wrap:anywhere}header{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;background:#1b2c29;color:white;padding:18px max(5%,(100% - 1040px)/2)}header b{color:#dfff59}main{margin:36px auto;width:min(90%,1040px)}h1,h2{line-height:1.1;letter-spacing:-.035em}h1{font-size:clamp(31px,5vw,56px);margin:12px 0 28px}h2{font-size:21px;margin:10px 0}small{font:700 12px monospace;letter-spacing:.06em}article,aside{border-top:3px solid;padding:18px 0}article{border-width:1px}section{display:grid;grid-template-columns:1fr 1fr;gap:4%}button,summary,select,textarea{min-height:44px;font:inherit;cursor:pointer;color:inherit}button,select{background:transparent;border:1px solid #54675f;padding:8px 12px;font-weight:bold}button:hover,button[aria-pressed=true]{background:#dfff59}button:focus-visible,summary:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #1359b4;outline-offset:2px}.actions{display:flex;gap:8px;flex-wrap:wrap}.source{background:#edf1dc;padding:16px;border-top:3px solid}.hint{background:#ece5fa;padding:18px}blockquote{margin:12px 0;font-size:21px}summary{padding:10px 0;font-weight:bold}textarea{width:100%;resize:vertical;cursor:text;padding:10px;margin-block:8px}select{max-width:100%}.save{background:#1b2c29;color:white}.save:hover{background:#285b43}label{display:block;font-weight:bold}#status{padding:10px 14px;background:#ffedca;color:#663710}#saved{border-left:4px solid #1b2c29;padding:12px}#saved:empty{display:none}footer{margin:36px 0;border-top:1px solid;padding-top:14px}p{margin:8px 0 14px} @media(max-width:720px){section{display:block}main{margin:18px auto}aside{margin-top:20px}.hint{padding:14px}button{flex:auto}}
+</style>
+<header><b>GuildFlow / Northstar</b> Synthetic exercise · offline · no real money</header>
+<main><small>M1 DELIVERY / ACTIVE V2</small><h1>Which fields belong in the export?</h1>
+<details><summary>Signed v2 · Review the export criteria and disputed share</summary><p>Deliver the export and column dictionary. Match the agreed schema. All fixed parties must sign changes before activation. Funded terms stay attached to v2.</p><p>3.000000 tUSD8 funded · 1.200000 paid · 1.800000 outstanding, including 0.300000 disputed. PR #42 has a verified source. Acceptance must be checked separately on the funded share.</p></details>
+<section><div><article class="source" id="origin" tabindex="-1"><small>01 / LIN · CLIENT · ORIGINAL MESSAGE</small><blockquote>“Export public fields only.”</blockquote><button id="inspect">Inspect AI reading ↗</button></article>
+<article><small>02 / REN · CONTRIBUTOR</small><p>I excluded the department column after Lin’s request.</p><button id="ask">Ask about this column</button></article>
+<article><small>03 / LIN · CLIENT</small><p>I expected the department column. It’s missing from PR #42.</p><details><summary>What remains open?</summary>The signed criteria reference a schema but these messages do not establish whether the column is public. Review the source and both positions. No finding of fault.</details></article>
+<div id="saved" role="status"></div></div>
+<aside id="review"><small>LINKED TO MESSAGE 01 / SAVED ANALYSIS</small><p id="status" role="status">Current for these three messages · advisory only</p>
+<div class="source"><small>SIGNED M1 · DELIVERY · V2</small><p>Deliver the export and column dictionary. Match the agreed schema.</p><button id="return">Return to Lin’s message</button></div><div class="hint"><h2>AI suggestion · R1</h2><p>Restrict the export to fields marked public.</p><details id="why"><summary>Source and uncertainty</summary><p>Lin said “Export public fields only.” The word “only” restricts the export. No source defines which fields qualify. The department column is contested.</p></details></div>
+<form><h2>Reply in context</h2>
+<label for="mode">Your response</label><select id="mode"><option value="question">Ask a question</option><option value="edit">Suggest corrected wording</option><option value="reject">Reject the suggestion</option><option value="approve">Approve wording only</option></select>
+<label for="msg">Question, correction or reason</label><textarea id="msg" aria-describedby="problem" rows="3" required maxlength="8000"></textarea><p role="alert" id="problem"></p>
+<p>Only a local discussion note. No signature, vote, acceptance or release.</p><button class="save">Add local note</button></form></aside></section>
+<footer><div class="actions"><button id="offline" aria-pressed="false">Simulate provider offline</button><button id="reset">Reset exercise</button></div></footer></main>
+<script>
+const el=id=>document.getElementById(id);
+let stale=false, offline=false;
+function status(){el('status').textContent=(stale?'Outdated · discussion changed. Read new replies before acting.':'Current for these three messages · advisory only')+(offline?' Provider offline. Manual replies remain available.':'');}
+el('offline').onclick=()=>{offline=!offline;el('offline').setAttribute('aria-pressed',String(offline));status()};
+el('reset').onclick=()=>location.reload();
+el('inspect').onclick=()=>{el('why').open=true;el('why').querySelector('summary').focus()};
+el('return').onclick=()=>el('origin').focus();
+function clearError(){el('msg').removeAttribute('aria-invalid');el('problem').textContent=''}
+el('msg').oninput=clearError;
+el('ask').onclick=()=>{clearError();if(!el('msg').value.trim()){el('mode').value='question';el('msg').value='Which signed schema classifies the department column as public?'}el('msg').focus()};
+document.querySelector('form').onsubmit=e=>{e.preventDefault();const value=el('msg').value.trim();if(!value){el('problem').textContent='Write a question, correction or reason before adding a note.';el('msg').setAttribute('aria-invalid','true');el('msg').focus();return;}clearError();const p=document.createElement('p');p.textContent='Local · '+el('mode').selectedOptions[0].text+' — '+value;el('saved').append(p);el('msg').value='';stale=true;status();el('saved').scrollIntoView({block:'nearest'})}
+</script></html>

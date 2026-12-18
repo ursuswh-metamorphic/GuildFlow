@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Northstar · Inspect in place</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6ef;color:#1b2c29;font:16px/1.45 system-ui;overflow-wrap:anywhere}header{background:#1b2c29;color:white;padding:16px;display:flex;justify-content:space-between;align-items:center}header b{color:#dfff59}main{max-width:780px;margin:auto;padding:18px}small{font:600 12px/1.6 monospace;display:block;text-transform:uppercase;letter-spacing:.04em}h1,h2{line-height:1.1;letter-spacing:-.03em;margin:12px 0}section{padding:20px;background:#dfff59;border-top:3px solid}button,summary{font:inherit;font-weight:600;color:inherit;background:none;border:0;cursor:pointer;min-height:50px;padding:12px 6px;text-align:left}button{display:flex;align-items:center;justify-content:space-between;width:100%;border-bottom:1px solid #89938c;gap:10px}button:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid #404cb3;outline-offset:2px}button:hover{background:#e7e9dc}.open:after{content:"↗"}.primary{background:#1b2c29;color:white;padding:12px 16px}.primary:hover{background:#344841}dialog{padding:0;width:min(100%,560px);margin:auto auto 0;border:0;background:#fffef8;color:inherit;max-height:86dvh;overscroll-behavior:contain}dialog::backdrop{background:#102222ad}dialog header{padding:8px 18px}dialog button{width:auto;border:0}dialog button:hover{color:#1b2c29}article{padding:18px}blockquote{margin:14px 0;padding:14px;background:#e6e9de}textarea{font:inherit;width:100%;padding:12px;margin-top:8px}details{border-bottom:1px solid #89938c}dialog header button:focus-visible{outline-color:#dfff59}body:has(dialog[open]){overflow:hidden}
+@media(min-width:700px){dialog{margin:auto 0 auto auto;height:100dvh;max-height:100dvh}main{padding:48px}h1{font-size:44px}}
+</style>
+<header><b>GuildFlow</b><small>Synthetic · testnet</small></header>
+<main>
+<small>Northstar / M1 · Delivery</small>
+<h1>Which fields belong in the export?</h1>
+<section><small>Project v2 active · M1 funded v1</small>
+<h2>One column is disputed</h2><blockquote><small>Signed criterion · M1 v1</small>Include every public column listed in the approved dictionary.</blockquote><p>Classification of the region field is missing.</p>
+<p>0.300000 of the 1.800000 tUSD8 outstanding is in dispute.</p>
+<button class="primary open" data-ref="terms">Check signed criteria</button>
+</section>
+<p><small>Local review · no submission</small></p>
+<button class="open" data-ref="claims">Compare both accounts</button>
+<button class="open" data-ref="pr">Inspect PR #42</button>
+<button class="open" data-ref="ai">Question the AI suggestion</button>
+<details><summary>How would a split work?</summary>
+<p>The named resolver alone can choose a split within the signed resolution period. Claiming funds is separate.</p>
+<button data-award="0">Full client refund</button>
+<button data-award="150000">Equal split</button>
+<button data-award="300000">Full contributor award</button>
+<p role="status" id="preview">Choose a read-only example.</p></details>
+<p><label>Private review note<textarea rows="3" placeholder="What still needs an answer?"></textarea></label>Kept here only until you reload.</p>
+</main>
+<dialog aria-labelledby="title"><header><small>M1 funded v1 · Active v2</small><button autofocus onclick="this.closest('dialog').close()">Close ×</button></header><article><h2 id="title"></h2><div id="body"></div></article></dialog>
+<script>
+const sheets={
+ terms:["Signed obligations","<blockquote>Include every public column listed in the approved dictionary.</blockquote>Funding version v1 governs this share. The current project version v2 cannot rewrite M1. The approved dictionary is missing from this file."],
+ claims:["Two accounts","<small>Client claim</small><p>The export is missing the region column.</p><small>Contributor response</small><p>I excluded it after Lin’s request.</p>These are statements. Check PR #42 and the signed schema."],
+ pr:["GitHub PR #42","<strong>Source verified</strong><p>The source account matched. Record inclusion is unchecked. Quality and authorship are not established. Review acceptance on the funded share separately.</p>"],
+ ai:["Saved AI suggestion","<small>Conversation · Lin</small><blockquote>Export public fields only.</blockquote><small>AI · advisory · outdated</small><p>Restrict columns to public fields. Classification is unclear. No current analysis available.</p><small>Ask before changing terms</small><p>Who can confirm whether this column is public? All parties must sign any new terms.</p>"]
+};
+const dialog=document.querySelector("dialog");
+document.querySelectorAll("[data-ref]").forEach(b=>b.onclick=()=>{
+ const [heading,html]=sheets[b.dataset.ref];
+ document.querySelector("#title").textContent=heading;
+ document.querySelector("#body").innerHTML=html;
+ dialog.showModal();
+});
+function amount(n){return "0."+n.toString().padStart(6,"0")+" tUSD8"}
+document.querySelectorAll("[data-award]").forEach(b=>b.onclick=()=>{
+ const award=BigInt(b.dataset.award);
+ document.querySelector("#preview").textContent="Example only · Contributor "+amount(award)+" · Client "+amount(300000n-award);
+});
+</script>
+</html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Resolution worksheet · GuildFlow</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6ef;color:#192a27;font:16px/1.5 Arial,sans-serif;overflow-wrap:anywhere}header{padding:16px max(5%,(100% - 1060px)/2);background:#192a27;color:#dfff59;font-weight:bold}main{width:min(90%,1060px);margin:auto}h1{font-size:clamp(30px,5vw,56px);letter-spacing:-.04em;line-height:1.05;margin:24px 0 12px}h2{font-size:21px;letter-spacing:-.025em;margin:0 0 12px}h3{margin:0;font-size:16px}p{margin:8px 0 14px}small{font:700 12px monospace;letter-spacing:.03em;text-transform:uppercase}.grid{display:grid;grid-template-columns:1.45fr 1fr;gap:28px;margin:24px 0;align-items:start}section,form{border-top:2px solid;padding:16px 0}.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}label,summary,button{display:block;cursor:pointer;min-height:46px;padding:10px 0;font-weight:bold}select,textarea,input,button{font:inherit;min-height:46px;max-width:100%}textarea,input:not([type=checkbox]),select{width:100%;display:block;padding:10px;border:1px solid #52635d;background:#fffef8;color:inherit}input[type=checkbox]{width:20px;min-height:20px;vertical-align:middle}button{padding:10px 14px;background:#192a27;color:white;font-weight:bold;border:0}button:disabled{background:#d7ddd6;color:#394841;cursor:default}details{border-top:1px solid #b8c1b7}summary{display:list-item}form{background:#e6ebdf;padding:18px}output{display:block;background:#dfff59;padding:14px;margin:8px 0 14px}dialog{width:min(440px,94%);background:#fffef8;border:2px solid;color:inherit}dialog::backdrop{background:#192a2799}:focus-visible{outline:3px solid #234ac1;outline-offset:2px}#status{padding:10px;background:#ffebcf;color:#753211}code{font-size:13px;overflow-wrap:anywhere}#reset{background:transparent;color:inherit;text-decoration:underline}@media(max-width:740px){.grid,.pair{display:block}form{padding:14px}article+article{padding-top:10px}}
+</style>
+<header>GuildFlow &nbsp; / &nbsp; Resolver · Synthetic study</header>
+<main>
+<h1>Delivery · M1</h1><small>0.300000 tUSD8 disputed · No real money</small>
+<div class=grid><div>
+<section><h2>Which terms apply?</h2>
+<strong>Funded under v2 · v2 active</strong>
+<p>Signed criterion: deliver the export and column dictionary. The signed wording does not classify the missing column. Later changes cannot rewrite funded M1.</p>
+<details><summary>Compare proposed change</summary><p>Lin requested “Export public fields only.” The AI suggests attaching a classification list for future deliveries. Which list governs? Ask both parties. A proposal and advisory votes cannot activate new terms. All parties must sign, then activation must be confirmed.</p></details>
+</section>
+<section><h2>What is contested?</h2>
+<div class=pair><article><h3>Client statement</h3><p>“The export is missing the department column.”</p></article><article><h3>Contributor response</h3><p>“I excluded it following Lin’s request.”</p></article></div>
+<details><summary>Inspect PR #42 · Source verified</summary><p>The linked account matches. No inclusion proof or signed column dictionary is attached here. Source verification establishes neither authorship nor quality. Acceptance is a separate decision.</p></details>
+<label><input type=checkbox id=proof> Cite PR #42 in this draft</label>
+</section>
+<section><h2>When can this change?</h2>
+<p>14 Dec · Submitted<br>15 Dec · Challenged<br>18 Dec, 12:00 UTC · Resolver window ends</p>
+<label>Simulate chain state (clears draft)<select id=mode><option>17 Dec · Confirmed</option><option>Unavailable</option><option>Deadline reached</option></select></label>
+<p id=status role=status>Before expiry only the assigned resolver may decide this share.</p></section>
+</div>
+<form id=sheet><small>Draft · M1 · Funded v2 · 0.300000 tUSD8</small><h2>What would each party receive?</h2>
+<p>Fixed recipients</p><code>Contributor 0x4444444444444444444444444444444444444444<br>Client 0x1111111111111111111111111111111111111111</code><label>Contributor award (tUSD8)<input id=award inputmode=decimal placeholder="0 to 0.300000" autocomplete=off></label>
+<output id=split aria-live=polite>Enter an amount to preview both shares.</output>
+<label>Explain the proposed split<textarea id=reason rows=4></textarea></label>
+<button id=review disabled>Review draft →</button>
+<button type=button id=clearDraft>Clear draft and citation</button><p>No signature, transfer or other share affected.</p>
+</form></div>
+<dialog aria-labelledby=title><h2 id=title>Review only · M1 funded v2</h2><code>Contributor 0x4444444444444444444444444444444444444444<br>Client 0x1111111111111111111111111111111111111111</code><p id=receipt></p><p id=why></p><p id=refs></p><p>Only a separate authorized, confirmed transaction can bind this decision. This study cannot submit it.</p><button id=back>Return to editing</button></dialog>
+</main>
+<script>
+const el=id=>document.getElementById(id), modal=document.querySelector("dialog");
+function amount(n){return "0."+String(n).padStart(6,"0")}
+function update(){
+ const raw=el("award").value.trim(), m=/^0(?:\.(\d{1,6}))?$/.exec(raw), n=m?Number((m[1]||"").padEnd(6,"0")):null;
+ const valid=n!==null&&n<=300000, state=el("mode").selectedIndex;
+ el("status").textContent=["Before expiry only the assigned resolver may decide this share.","Chain unavailable. Refresh confirmed facts before reviewing.","Deadline reached. Signed fallback applies. The simulated 50% term allocates 0.150000 to each party. No payout confirmed."][state];
+ el("split").textContent=state?"Preview unavailable. Check the chain state.":valid?"Contributor "+amount(n)+" · Client "+amount(300000-n)+" tUSD8":raw?"Use 0 to 0.300000 with at most six decimal places.":"Enter an amount to preview both shares.";
+ el("review").disabled=!!state||!valid||!el("reason").value.trim();
+}
+function reset(){el("sheet").reset();el("proof").checked=false;update()}
+el("mode").onchange=reset;
+el("clearDraft").onclick=()=>{reset();el("award").focus()};
+document.addEventListener("input",update);
+el("sheet").onsubmit=e=>{e.preventDefault();update();if(el("review").disabled)return;
+ el("receipt").textContent=el("split").textContent;el("why").textContent=el("reason").value;el("refs").textContent=el("proof").checked?"Reference · PR #42":"No evidence cited";modal.showModal()};
+el("back").onclick=()=>modal.close()
+</script></html>

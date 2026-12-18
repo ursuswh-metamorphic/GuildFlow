@@ -21,6 +21,8 @@ import { PartyManager } from "./party-manager";
 import { CaseNarratives } from "./case-narratives";
 import { Activity, History } from "./activity";
 import { IntelligenceWorkspace } from "./intelligence-workspace";
+import { CaseFields, CaseRecord } from "./case-fields";
+import { SignatureProgress } from "./terms-impact";
 import { tokenUnits } from "../lib/authoring";
 import { tokenLabel } from "../lib/token-display";
 type S<
@@ -446,6 +448,13 @@ export default function Workspace() {
             "dispute",
             "activity","inbox","settings",
           ];
+  const journey: Section[] = resolver
+    ? ["workspace","dispute","agreement","evidence","intelligence"]
+    : ["workspace","project","intelligence","agreement","evidence",...(client?["client" as const]:[]),"escrow","dispute"];
+  const short:Partial<Record<Section,string>>={
+    workspace:"Overview",project:"Work",intelligence:"Discuss",agreement:"Terms",
+    evidence:"Evidence",client:"Review",escrow:"Funds",dispute:"Cases"
+  };
   function landing() {
     return (
       <>
@@ -462,23 +471,29 @@ export default function Workspace() {
           <section className="landing">
             <div className="kicker">Independent teams · Testnet only · No real money</div>
             <h1>From signed scope<br/>to paid work.</h1>
-            <p>Set the terms together. Match each delivery to its evidence and follow every share from escrow to settlement.</p>
+            <p>A new request arrives mid-project. Trace it to the conversation, agree on what changes and protect each contributor’s share.</p>
             <a className="primary" href="#signin">Sign in with email ↗</a>
             <Art />
           </section>
+          <details className="example-flow"><summary>Example · What if the client asks for another export?</summary>
+            <div className="steps">
+              <section><h3>Client request</h3><p>“Add a CSV export too.” The agreement covers PDF.</p></section>
+              <section><h3>Advisory question</h3><p>Which fields are public? Confirm the deadline and price before proposing new scope.</p></section>
+              <section><h3>Team decision</h3><p>Keep the funded PDF terms. Add a future CSV milestone only through a signed, activated change.</p></section>
+            </div></details>
           <div className="steps">
             {[
               [
-                "Agree on terms",
-                "Review commitments and fixed shares before funding.",
+                "Clarify the change",
+                "AI can flag unclear requests. Compare the original words with signed terms before anyone signs a revision.",
               ],
               [
                 "Show the work",
-                "Keep task evidence with its source, owner and submission.",
+                "Link a delivery to the signed criteria. Check its source and decide separately whether the work meets them.",
               ],
               [
                 "Settle each share",
-                "Review each contributor’s work and payment separately.",
+                "Escrow tracks each recipient separately. A disputed share can stay on hold while another is paid.",
               ],
             ].map(([t, p], i) => (
               <section key={t}>
@@ -561,7 +576,7 @@ export default function Workspace() {
     }
     return <>
       <Dispatch go={navigate} secondary={client && resources.evidence?.items.length ?
-        <button className="inspect-link" onClick={()=>navigate("evidence")}>Inspect delivery records ↗</button> : null} role={party?.role || "Workspace"} items={items}
+        <button className="inspect-link" onClick={()=>navigate("evidence")}>Inspect delivery records ↗</button> : null} role={party?.role || "Workspace"} items={items}
         funds={project?<Panel title="Milestone funds" className="statement">{errors.settlement ? <strong>Milestone funds unavailable</strong> : null}{settlementSummary()}
           <button className="jump" onClick={()=>navigate(resolver?"dispute":"escrow")}>{resolver?"View assigned cases":"Open escrow ledger"} →</button>
         </Panel>:null}/>
@@ -805,6 +820,7 @@ export default function Workspace() {
                       {a.signatures.length} signatures in this record. Every fixed
                       party, including client and resolver, must sign.
                     </p>
+                    <SignatureProgress agreement={a}/>
                     <Detail title="Complete manifest and signature domain">
                       <Json value={a.manifest} />
                       <Json value={a.typedData} />
@@ -900,7 +916,7 @@ export default function Workspace() {
           {records("proposals", (p) => (
             <>
               {p.items.map((v) => (
-                <Detail key={v.id} title={v.type + " · " + v.status}>
+                <Detail key={v.id} title={v.type + " · " + v.status + (p.items.length>1?" · "+v.rationale+" · "+v.id.slice(0,8):"")}>
                   <ProposalReview
                     proposal={v}
                     baseline={resources.agreements?.items.find(
@@ -1255,15 +1271,19 @@ export default function Workspace() {
           ))}
         </Field>
         <Field
-          label="Milestone ID (except anchor)"
+          list="known-milestones" label="Milestone ID (except anchor)"
           name="milestone"
           required={false}
         />
         <Field
-          label="Fixed payee (review, dispute or claim)"
+          list="known-payees" label="Fixed payee (review, dispute or claim)"
           name="payee"
           required={false}
         />
+        <datalist id="known-milestones">{resources.milestones?.items.map(({milestone:m})=>
+          <option key={m.milestoneId} value={m.milestoneId}>{m.title}</option>)}</datalist>
+        <datalist id="known-payees">{Array.from(new Set(resources.settlement?.milestones.flatMap(m=>m.tranches.map(t=>t.payee)))).map(p=>
+          <option key={p} value={p}/>)}</datalist>
         <Detail title="Submission, anchor and case fields">
           <Field label="Batch ID (anchor)" name="batch" required={false} />
           <Field label="Submitted evidence root" name="root" required={false} />
@@ -1459,11 +1479,11 @@ export default function Workspace() {
                   key={d.milestoneId + d.tranche.payee}
                   className="agreement"
                 >
-                  <h3>{d.tranche.state}</h3>
-                  <p>Milestone <code>{d.milestoneId}</code> · Funding version {resources.settlement?.milestones.find(m=>m.milestoneId===d.milestoneId)?.version || "unavailable"}</p>
+                  <h3>{d.tranche.state} · {units(d.tranche.amount)} {currency}</h3>
+                  <p>Milestone <code>{d.milestoneId}</code></p>
                   <code>{d.tranche.payee}</code>
-                  <p>{units(d.tranche.amount)} {currency}</p>
-                  <p>A reason hash identifies a record. It cannot establish which account is correct.</p>
+                  <CaseRecord snapshot={resources.settlement?.milestones.find(m=>m.milestoneId===d.milestoneId)}
+                    share={d.tranche} agreements={resources.agreements?.items || []}/>
                   <DisputeWindow ledger={resources.settlement} id={d.milestoneId} tranche={d.tranche}/>
                   <CaseNarratives
                     project={project!}
@@ -1507,20 +1527,25 @@ export default function Workspace() {
               title={
                 resolver ? "Record decision rationale" : "Record your statement"
               }
+              submit={resolver?"Save decision for review":"Save statement for review"}
               confirmation
               onSubmit={async (d) => {
-                const body: S<"DisputeDraft"> = {
+                const body: S<"DisputeDraft"> & { evidenceIds: string[] } = {
                   milestoneId: text(d, "case").split("|")[0],
                   payee: text(d, "case").split("|")[1],
                   rationale: text(d, "rationale"),
-                  evidenceIds: text(d, "evidence")
+                  evidenceIds: [...new Set([...d.getAll("citation").map(String), ...text(d, "evidence")
                     .split(",")
                     .map((x) => x.trim())
-                    .filter(Boolean),
+                    .filter(Boolean)])],
                   ...(resolver
                     ? { awardPayeeUnits: tokenUnits(text(d, "award")) }
                     : {}),
                 };
+                const selected=resources.settlement?.milestones.find(m=>m.milestoneId===body.milestoneId)
+                  ?.tranches.find(t=>t.payee===body.payee);
+                if(!selected || (body.awardPayeeUnits && BigInt(body.awardPayeeUnits)>BigInt(selected.amount)))
+                  throw Error("Check the selected share and award before recording.");
                 const doc = await mutate<S<"DocumentView">>(
                   path(resolver ? "disputes/decision-draft" : "disputes/draft"),
                   body,
@@ -1533,13 +1558,29 @@ export default function Workspace() {
                       {resolver ? "resolution" : "dispute"} transaction. No
                       financial action has executed.
                     </p>
-                    <p>Milestone {body.milestoneId} · Payee {body.payee}</p><p className="narrative-text">{body.rationale}</p>
+                    <p>Milestone {body.milestoneId} · Payee <code>{body.payee}</code></p>
+                    <p>Client <code>{resources.settlement?.milestones.find(m=>m.milestoneId===body.milestoneId)?.client || "Unavailable"}</code></p><p className="narrative-text">{body.rationale}</p>
                     {body.awardPayeeUnits && (
-                      <p>Payee award {units(body.awardPayeeUnits)} {currency}</p>
+                      <p>Payee award {units(body.awardPayeeUnits)} · Client refund {units(String(BigInt(selected.amount)-BigInt(body.awardPayeeUnits)))} {currency}</p>
                     )}
                     <p>
                       Commitment <code>{doc.hash}</code>
                     </p>
+                    <h4>Evidence cited · {body.evidenceIds.length}</h4>
+                    {body.evidenceIds.length ? <ul>{body.evidenceIds.map(id=>{
+                      const record=resources.evidence?.items.find(e=>e.id===id)?.record;
+                      return <li key={id}>{record?.summary || "Record outside the loaded list"} <code>{id}</code></li>;
+                    })}</ul> : <p>No evidence cited in this record.</p>}
+                    <Form title="Continue to wallet review" submit="Check transaction details" successMessage={false}
+                      onSubmit={async()=>{
+                        const share={milestoneId:body.milestoneId,payee:body.payee};
+                        await prepare(resolver
+                          ? {...share,action:"RESOLVE",awardPayeeUnits:body.awardPayeeUnits!,decisionHash:doc.hash}
+                          : {...share,action:"DISPUTE",reasonHash:doc.hash});
+                        setModal(null);
+                      }}>
+                      <p>Check authority and current chain state. Review all recipients and amounts before signing in your wallet.</p>
+                    </Form>
                     <Detail title="Technical document inspection">
                       <Json value={doc} />
                     </Detail>
@@ -1547,38 +1588,17 @@ export default function Workspace() {
                 );
               }}
             >
-              <Field name="case" label="Eligible share">
-                <option value="">Choose a share to review</option>
-                {resources.settlement?.milestones.flatMap((m) =>
-                  m.tranches
-                    .filter((t) =>
-                      resolver
-                        ? t.state === "DISPUTED"
-                        : (client || owns(t.payee)) &&
-                          ["SUBMITTED", "ACCEPTED"].includes(t.state),
-                    )
-                    .map((t) => (
-                      <option
-                        key={m.milestoneId + t.payee}
-                        value={m.milestoneId + "|" + t.payee}
-                      >
-                        {m.milestoneId} · v{m.version} · {t.payee} · {units(t.amount)} {currency}
-                      </option>
-                    )),
-                )}
-              </Field>
-              {resolver && <Field name="award" label={"Payee award (" + currency + ")"} />}
-              <Field name="rationale" label="Rationale" type="textarea" />
-              <Field
-                name="evidence"
-                label="Supporting evidence IDs, comma separated"
-                required={false}
-              />
+              <CaseFields key={project!.id} resolver={resolver} currency={currency}
+                evidence={resources.evidence?.items} more={!!resources.evidence?.nextCursor}
+                inspect={showEvidence}
+                choices={resources.settlement?.milestones.flatMap(m=>m.tranches
+                  .filter(t=>resolver?t.state==="DISPUTED":(client || owns(t.payee)) && ["SUBMITTED","ACCEPTED"].includes(t.state))
+                  .map(t=>({m,t}))) || []}/>
             </Form>
           </Panel>
           {resources.settlement && (
-            <Panel title="Submit the reviewed commitment">
-              {transactionForm()}
+            <Panel title="Existing case commitment">
+              <Detail title="Advanced · Enter a previously recorded commitment">{transactionForm()}</Detail>
             </Panel>
           )}
         </div>
@@ -1992,13 +2012,18 @@ export default function Workspace() {
                     : ""}
                 </div>
               )}
-              {project && ["intelligence","agreement","project","evidence"].includes(section) &&
+              {project && ["intelligence","agreement","project","evidence","dispute"].includes(section) &&
                 (["tasks","milestones","agreements","proposals","evidence"] as const).some(k=>resources[k]?.nextCursor) &&
                 <Detail title="More records for selection">
                   {(["tasks","milestones","agreements","proposals","evidence"] as const).map(k=>{
                     const page=resources[k];return page?.nextCursor?<div key={k}>{paged(k,page)}</div>:null;
                   })}
                 </Detail>}
+              {project && <div className="journey" role="group" aria-label="Project shortcuts">
+                {journey.filter(s=>nav.includes(s)).map(s=><button type="button" key={s}
+                  title={s==="workspace"?"Workspace":labels[s]}
+                  aria-current={section===s?"page":undefined} onClick={()=>navigate(s)}>{short[s]}</button>)}
+              </div>}
               <header className="page-head">
                 <h1>{section==="workspace" && project ? <span className={project.name.length>50?"long-project":undefined}>{project.name}</span> : labels[section]}</h1>
                 {guidance[section] && <p>{guidance[section]}</p>}

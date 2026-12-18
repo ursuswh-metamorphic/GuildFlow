@@ -246,6 +246,15 @@ export function IntelligenceWorkspace({
       crypto.randomUUID(),
     );
   }
+  const openQuestions = [...new Set([
+    ...(result?.analysis.questions ?? []),
+    ...(result?.analysis.requirements.flatMap(r=>r.uncertainties) ?? []),
+  ])].filter(q=>q.trim());
+  function draftQuestion(q:string) {
+    setAutoAnalyze(false);
+    setMessage(old=>[old,"Could we clarify the following? "+q].filter(Boolean).join("\n"));
+    document.querySelector<HTMLTextAreaElement>('textarea[name="message"]')?.focus();
+  }
   if (!data)
     return (
       <Panel title="Agreement intelligence">
@@ -257,13 +266,42 @@ export function IntelligenceWorkspace({
   return (
     <>
       <div className="review-path">
-        <a href="#discussion-log">01 · Conversation</a>
-        {job ? <a href="#ai-review">02 · Advisory analysis</a> : <span>02 · No analysis selected</span>}
-        <a href="#obligations">03 · Signed criteria</a>
+        <a href="#discussion-log">Discussion</a>
+        {job ? <a href="#ai-review">AI review</a> : <span>No analysis</span>}
+        <a href="#obligations">Signed criteria</a>
       </div>
+      {selected && <section className="negotiation" aria-label="Negotiation brief">
+        <div>
+          <div className="kicker">In discussion</div>
+          <h3>{selected.title}</h3>
+          <p>{!job ? "Compare the request with the current scope. Ask for any missing details." :
+            stale ? "Saved analysis needs verification. Continue manually in discussion." :
+            !result ? "Analysis has no usable result. Continue the conversation." :
+            "Review sources and correct the wording before proposing a change."}</p>
+        </div>
+        <div>
+          <div className="kicker">Active agreement · {active?"v"+active.version:"—"}</div>
+          <p className="narrative-text">{active?.manifest.scope || (project.activeVersion==="0"?"No active scope yet.":"Active terms not loaded.")}</p>
+          <a href="#obligations">Check signed criteria ↓</a>
+        </div>
+        {!!openQuestions.length && <div className="clarify">
+          <strong>Saved AI suggestions · {openQuestions.length} to clarify</strong>
+          {stale || job?.status!=="SUCCEEDED" || project.status==="ARCHIVED"
+            ? <p>Drafting is unavailable. <a href="#ai-review">Read saved questions and sources</a></p>
+            : <p><a href="#ai-review">Check the reasoning and sources</a> before posting. A question cannot amend terms.</p>}
+          {!stale && job?.status==="SUCCEEDED" && project.status!=="ARCHIVED" &&
+            openQuestions.map(q=><div className="citation-row" key={q}><span>{q}
+                {message.includes("Could we clarify the following? "+q)
+                  ? <small>Added to your draft · not posted</small>
+                  : message.length+q.length+34>8000 && <small>Shorten the draft to add this question.</small>}
+              </span>
+              <button type="button" disabled={message.length+q.length+34>8000 || message.includes("Could we clarify the following? "+q)}
+                onClick={()=>draftQuestion(q)}>Draft question</button></div>)}
+        </div>}
+      </section>}
       <div className="intelligence-workspace">
       <Panel id="discussion-log" title="Project discussion" className="intelligence-discussion">
-        <div className="notice">{data.providerConfigured?"Optional analysis · review every source":"AI unavailable · manual discussion stays open"}</div>
+        <div className="notice">{data.providerConfigured?"Optional analysis · review every source":"AI unavailable · manual discussion stays open. Saved advice may still be reviewed."}</div>
         <p>
           Requests, evidence and suggestions stay separate from signed
           commitments. Silence never counts as approval.
@@ -339,6 +377,7 @@ export function IntelligenceWorkspace({
               disabled={project.status === "ARCHIVED"}
               submit="Post to discussion"
               onSubmit={async (d) => {
+                if(!message.trim()) throw Error("Write a question or response before posting.");
                 const choice = text(d, "reference");
                 const source = sources.find(s => linkKey(s.link) === choice);
                 if (choice && !source) throw new Error("Refresh and select a current reference.");

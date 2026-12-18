@@ -1,0 +1,10 @@
+# Web implementation and boundaries
+
+The existing Next client still owns the project, permission-specific sections, request lifecycle and wallet dialogs. See [workspace](../../../apps/web/components/workspace.tsx) for shortcuts, landing example, contextual lists and the reviewed intent. The client can move from a submission to its proof and gated acceptance. The contributor can compare responsibilities, attach evidence and follow the ledger. The resolver can read both accounts, identify the funding version and rehearse a split. Existing transaction review stays explicit.
+
+- [Intelligence](../../../apps/web/components/intelligence-workspace.tsx) reads the selected issue, authorized event stream, saved extraction and freshness. It groups questions and requirement uncertainties. Captured text, relation explanations, corrections and optional proposals remain advisory. Dialogue state derives from the saved issue and sequence. No new inference, training, auto-posting or RI-2 changes.
+- [Terms](../../../apps/web/components/terms-impact.tsx) compares scope, acceptance, time windows, budget, recipients and fallback. Signed commitments and advisory proposals have distinct change semantics. A signer record is evidence of a recorded signature. Activation remains separate.
+- [Cases](../../../apps/web/components/case-fields.tsx) combines dated chain events, funded criteria, the existing statement comparison, inspection and citations. Missing evidence and unavailable terms remain visible. The UI makes no automatic finding of fault, authorship, completeness or contradiction. The backend checks the document and transaction.
+- Existing CSS tokens, native disclosure and forms provide the interaction primitives. No new runtime package, ABI, database migration or contract behavior. The small screen menu remains available for less frequent actions.
+
+The four design studies and their critiques were separate from product integration. Research duties were shared across studies and synthesis. Implementation and evaluation were independently reviewed. Multiple responsibilities were combined within agents. The critique was not double blind.

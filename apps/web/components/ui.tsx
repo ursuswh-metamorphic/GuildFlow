@@ -101,6 +101,7 @@ export function Form({
 export function Field({
   label,
   name,
+  list,
   type = "text",
   value,
   required = true,
@@ -108,6 +109,7 @@ export function Field({
 }: {
   label: string;
   name: string;
+  list?: string;
   type?: string;
   value?: string;
   required?: boolean;
@@ -125,6 +127,7 @@ export function Field({
       ) : (
         <input
           name={name}
+          list={list}
           type={type}
           defaultValue={value}
           required={required}
