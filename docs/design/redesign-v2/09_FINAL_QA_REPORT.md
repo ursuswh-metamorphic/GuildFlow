@@ -29,3 +29,9 @@ Local Windows, Node 22.14, Chrome, Next production builds, PostgreSQL 17.4 isola
 ## Boundaries
 
 Review with a real screen reader, physical phone and actual wallet remains outstanding. No real-user, live email login, external GitHub authorization, model, testnet broadcast, field performance or production reliability claim. Extreme titles wrap and may push decisions below the fold. Only loaded versions can be compared. The scripts measure selected task paths, not every error combination. Founder review required before merge or publication.
+
+## Additional onboarding regression
+
+With the built V2 server on 3197, run `node scripts/v2-onboarding.mjs`. Five widths passed pending session, sign-in form, synthetic email request, expired credential, successful retry, empty workspace and declined project access. The denied view exposed neither a balance nor an acceptance action. Its axe checks and page width passed. An initial role-only alert query also matched Next's route announcer. Scoping the locator to the application error paragraph fixed the test. All responses are intercepted, with no actual email delivery.
+
+A whole-branch git diff --check also flagged trailing blank lines in the standalone A and B HTML after the measurements. Removed only the extra newline in each. The file sizes reported in trials.json reflect the measured revisions.
