@@ -36,6 +36,7 @@ class DiscussionEvent(Base):
     issue_id: Mapped[UUID | None] = mapped_column(ForeignKey("ai_issues.id"))
     participant_id: Mapped[UUID] = mapped_column(ForeignKey("users.id"))
     base_version: Mapped[str] = mapped_column(String(78))
+    source_link: Mapped[dict | None] = mapped_column(JSONB(none_as_null=True))
     message: Mapped[str] = mapped_column(Text)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 

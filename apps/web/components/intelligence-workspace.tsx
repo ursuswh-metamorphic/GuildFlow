@@ -17,6 +17,8 @@ export function IntelligenceWorkspace({
   agreements,
   drafts,
   tasks,
+  evidence,
+  proposals,
   settlement,
   onProposalSubmitted,
   onEvidenceReview,
@@ -26,6 +28,8 @@ export function IntelligenceWorkspace({
   agreements: S<"AgreementView">[];
   drafts: S<"MilestoneView">[];
   tasks: S<"TaskView">[];
+  evidence: S<"EvidenceView">[];
+  proposals: S<"ProposalView">[];
   settlement?: S<"SettlementView">;
   onProposalSubmitted: () => void;
   onEvidenceReview: () => void;
@@ -47,6 +51,39 @@ export function IntelligenceWorkspace({
   const [freshness, setFreshness] = useState<S<"AnalysisFreshness">>();
   const base = `/projects/${project.id}/intelligence`;
   const currency = tokenLabel(project);
+  type Link = NonNullable<S<"DiscussionCreate">["link"]>;
+  const sources: { label: string; link: Link }[] = [
+    ...tasks.map(t => ({label: "Task / " + t.title, link: {kind: "TASK" as const, targetId: t.id}})),
+    ...drafts.map(m => ({label: "Milestone / " + m.milestone.title + " r" + m.revision, link: {kind: "MILESTONE" as const, targetId: m.id}})),
+    ...evidence.map(e => ({label: "Evidence / " + (e.record.summary || e.id), link: {kind: "EVIDENCE" as const, targetId: e.id}})),
+    ...proposals.map(p => ({label: "Proposal / " + p.rationale.slice(0, 80), link: {kind: "PROPOSAL" as const, targetId: p.id}})),
+    {label: "Request project completion", link: {kind: "REQUEST_COMPLETION"}},
+    {label: "Request project cancellation", link: {kind: "REQUEST_CANCELLATION"}},
+  ];
+  function linkKey(link: Link) {
+    return link.kind + ("targetId" in link ? "/" + link.targetId : "");
+  }
+  function reference(link: Link) {
+    if (link.kind === "REQUIREMENT") {
+      const analysis = data?.analyses.find(a => a.id === link.targetId);
+      const original = analysis?.result?.analysis.requirements.find(r => r.id === link.requirementId);
+      return <Detail title={link.decision + " / " + link.requirementId + " (advisory)"}>
+        <blockquote>{original?.statement || "Original outside recent analysis history."}</blockquote>
+        <code>{link.targetId}</code>
+      </Detail>;
+    }
+    const label = sources.find(s => linkKey(s.link) === linkKey(link))?.label;
+    return <p>{label || link.kind} {"targetId" in link && <code>{link.targetId}</code>}</p>;
+  }
+  function eventRow(e: S<"DiscussionView">) {
+    return <li key={e.id}>
+      <p className="kicker">Event {e.sequence} / {personLabel(e.participantId)} / version {e.baseVersion}
+        {e.baseVersion !== project.activeVersion && " (earlier agreement)"}</p>
+      {e.link && reference(e.link)}
+      <p>{e.message}</p>
+      <small>{new Date(e.observedAt).toLocaleString()}</small>
+    </li>;
+  }
   const refresh = useCallback(async () => {
     try {
       setData(await api<S<"IntelligenceView">>(base));
@@ -75,6 +112,11 @@ export function IntelligenceWorkspace({
     const timer = setInterval(() => void refresh(), 5000);
     return () => clearInterval(timer);
   }, [pending, refresh]);
+  useEffect(() => {
+    setContext(undefined);
+    setSharing(false);
+    setAutoAnalyze(false);
+  }, [issueId, project.activeVersion, data?.nextSequence]);
   const selected = data?.issues.find((i) => i.id === issueId);
   const job = data?.analyses.find((a) => a.issueId === issueId);
   const result = job?.result;
@@ -183,6 +225,10 @@ export function IntelligenceWorkspace({
           Requests, evidence and suggestions stay separate from signed
           commitments. Silence never counts as approval.
         </p>
+        <Detail title={"Project discussion history (" + data.events.length + "/100)"}>
+          <p>All issues, oldest first. Requests and reviews do not close the project, change escrow or cast votes.</p>
+          <ol className="discussion-records">{data.events.map(eventRow)}</ol>
+        </Detail>
         <Form
           title="Open a negotiation issue"
           submit="Create issue"
@@ -191,6 +237,8 @@ export function IntelligenceWorkspace({
               title: text(d, "title"),
             });
             setIssueId(issue.id);
+            setMessage('');
+            setReviewId('');
             setContext(undefined);
             setSharing(false);
             setAutoAnalyze(false);
@@ -228,23 +276,17 @@ export function IntelligenceWorkspace({
             >
               {data.events
                 .filter((e) => e.issueId === issueId)
-                .map((e) => (
-                  <li key={e.id}>
-                    <p className="kicker">
-                      Event {e.sequence} ·{" "}
-                      {project.parties.find((p) => p.userId === e.participantId)
-                        ?.role || "Project lead"}{" "}
-                      · version {e.baseVersion}
-                    </p>
-                    <p>{e.message}</p>
-                    <small>{new Date(e.observedAt).toLocaleString()}</small>
-                  </li>
-                ))}
+                .map(eventRow)}
             </ol>
             <Form
+              key={issueId}
               title="Add a request or response"
+              disabled={data.nextSequence >= 100 || project.status === "ARCHIVED"}
               submit="Post to discussion"
               onSubmit={async (d) => {
+                const choice = text(d, "reference");
+                const source = sources.find(s => linkKey(s.link) === choice);
+                if (choice && !source) throw new Error("Refresh and select a current reference.");
                 const posted = await api<S<"DiscussionView">>(
                   base + "/discussion",
                   "POST",
@@ -253,9 +295,11 @@ export function IntelligenceWorkspace({
                     baseVersion: project.activeVersion,
                     issueId,
                     message,
+                    link: source?.link,
                   },
                 );
                 setMessage("");
+                await refresh();
                 if (
                   autoAnalyze &&
                   sharing &&
@@ -266,9 +310,18 @@ export function IntelligenceWorkspace({
                     await requestAnalysis(posted.sequence);
                   });
                 }
-                await refresh();
               }}
             >
+              <label className="field">
+                Related record or request
+                <select name="reference">
+                  <option value="">General discussion</option>
+                  {sources.map(({label, link}) => <option key={linkKey(link)} value={linkKey(link)}>
+                    {label} {"targetId" in link && link.targetId.slice(0,10)}
+                  </option>)}
+                </select>
+              </label>
+              <p>Completion and cancellation requests are advisory. All signed obligations remain in force.</p>
               <label className="field">
                 Your message
                 <textarea
@@ -302,7 +355,7 @@ export function IntelligenceWorkspace({
               <input
                 type="checkbox"
                 checked={sharing}
-                onChange={(e) => setSharing(e.target.checked)}
+                onChange={(e) => {setSharing(e.target.checked); if (!e.target.checked) setAutoAnalyze(false);}}
               />
               I authorize sharing this project text with the configured model
               for advisory analysis.
@@ -423,7 +476,7 @@ export function IntelligenceWorkspace({
               ))}
               <h3>Candidate requirements</h3>
               {result.analysis.requirements.map((r) => (
-                <section className="review-term" key={r.id}>
+                <section className="review-term" key={job.id + r.id}>
                   <strong>
                     {r.id} · {r.classification.replaceAll("_", " ")}
                   </strong>
@@ -448,6 +501,34 @@ export function IntelligenceWorkspace({
                       </p>
                     </Detail>
                   ))}
+                  {job.baseVersion === project.activeVersion && (
+                    <Detail title="Record a human review">
+                      <p>Review this wording only. Your statement stays in discussion and does not authorize a vote, agreement or payment.</p>
+                      <Form title={"Review " + r.id} submit="Record review"
+                        disabled={data.nextSequence >= 100 || project.status === "ARCHIVED"}
+                        onSubmit={async d => {
+                          await api(base + "/discussion", "POST", {
+                            issueId, expectedSequence: data.nextSequence, baseVersion: project.activeVersion,
+                            message: text(d, "reason"),
+                            link: {kind: "REQUIREMENT", targetId: job.id, requirementId: r.id,
+                              decision: text(d, "decision")},
+                          });
+                          await refresh();
+                        }}>
+                        <label className="field">Decision
+                          <select required name="decision" defaultValue="">
+                            <option value="">Choose a response</option>
+                            <option value="CORRECT">Suggest corrected wording</option>
+                            <option value="REJECT">Reject suggestion</option>
+                            <option value="APPROVE">Approve wording only</option>
+                          </select>
+                        </label>
+                        <label className="field">Correction or reason
+                          <textarea required maxLength={8000} name="reason" />
+                        </label>
+                      </Form>
+                    </Detail>
+                  )}
                   {r.uncertainties.map((q) => (
                     <p key={q}>Uncertainty: {q}</p>
                   ))}

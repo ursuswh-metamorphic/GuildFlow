@@ -9,6 +9,7 @@ from app.auth.dependencies import Actor, actor, mutation
 from app.auth.models import User
 from app.core.db import database
 from app.core.errors import APIError, conflict, missing
+from app.evidence.models import Evidence
 from app.intelligence.alignment import EvidenceMatrix, evidence_matrix
 from app.intelligence.assessment import (
     AssessmentConsent,
@@ -57,11 +58,14 @@ from app.intelligence.schemas import (
     IntelligenceView,
     IssueCreate,
     IssueView,
+    LifecycleRequest,
     PreferenceCreate,
+    RequirementReview,
 )
 from app.intelligence.service import assert_current
 from app.projects.access import project_access
 from app.projects.models import ProjectParty
+from app.work_items.models import MilestoneDraft, Proposal, Task
 from app.work_items.router import create_proposal
 from app.work_items.schemas import ProposalView
 
@@ -399,6 +403,7 @@ def overview(
                 issueId=e.issue_id,
                 baseVersion=e.base_version,
                 message=e.message,
+                link=e.source_link,
                 observedAt=e.created_at.isoformat(),
             )
             for e in reversed(events)
@@ -475,6 +480,40 @@ def create_issue(
     return IssueView(id=row.id, title=row.title, preferences=[])
 
 
+def discussion_link(db: Session, project_id: UUID, payload: DiscussionCreate) -> dict | None:
+    """Resolve a pointer under the project lock. A review is only a participant statement."""
+    link = payload.link
+    if link is None:
+        return None
+    if isinstance(link, RequirementReview):
+        job = db.get(AnalysisJob, link.targetId)
+        if (
+            not job
+            or job.project_id != project_id
+            or job.issue_id != payload.issueId
+            or job.status != "SUCCEEDED"
+            or not job.result
+            or not any(
+                r["id"] == link.requirementId for r in job.result["analysis"]["requirements"]
+            )
+        ):
+            raise missing()
+        if job.base_version != payload.baseVersion:
+            raise conflict("This requirement belongs to an earlier agreement.")
+    elif not isinstance(link, LifecycleRequest):
+        entity = {
+            "TASK": Task,
+            "MILESTONE": MilestoneDraft,
+            "EVIDENCE": Evidence,
+            "PROPOSAL": Proposal,
+        }[link.kind]
+        if not db.scalar(
+            select(entity.id).where(entity.id == link.targetId, entity.project_id == project_id)
+        ):
+            raise missing()
+    return link.model_dump(mode="json")
+
+
 @router.post(
     "/projects/{project_id}/intelligence/discussion", response_model=DiscussionView, status_code=201
 )
@@ -501,6 +540,7 @@ def discuss(
         participant_id=identity.user.id,
         base_version=payload.baseVersion,
         message=payload.message,
+        source_link=discussion_link(db, project_id, payload),
     )
     db.add(row)
     db.flush()
@@ -511,6 +551,7 @@ def discuss(
         issueId=row.issue_id,
         baseVersion=row.base_version,
         message=row.message,
+        link=row.source_link,
         observedAt=row.created_at.isoformat(),
     )
 

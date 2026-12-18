@@ -1,0 +1,56 @@
+"""Optional real Next UI to FastAPI TestClient bridge. No public API or owner session."""
+
+import json
+import os
+import subprocess
+from pathlib import Path
+
+import pytest
+from conftest import ORIGIN
+from test_intelligence import successful
+
+
+@pytest.mark.skipif(os.getenv("GF_BROWSER_MEMORY") != "1", reason="Needs built Next on 3197")
+def test_human_review_in_browser(api):
+    people, _, _, _, base, _, _, job = successful(api)
+    api.state.settings.ai_enabled = False
+    lead = people[0]
+    root = Path(__file__).resolve().parents[2]
+    with subprocess.Popen(
+        ["node", "scripts/browser-memory.mjs"],
+        cwd=os.getenv("GF_TEST_NODE_ROOT", root),
+        stdin=subprocess.PIPE,
+        stdout=subprocess.PIPE,
+        text=True,
+        encoding="utf8",
+    ) as browser:
+        try:
+            for line in browser.stdout:
+                req = json.loads(line)
+                assert req["path"].startswith("/api/v1/")
+                assert req["method"] == "GET" or (
+                    req["method"] == "POST" and req["path"] == "/api/v1" + base + "/discussion"
+                )
+                response = lead.client.request(
+                    req["method"],
+                    req["path"],
+                    content=req["body"],
+                    headers={
+                        "Origin": ORIGIN,
+                        "X-CSRF-Token": req["csrf"],
+                        "Content-Type": "application/json",
+                    },
+                )
+                browser.stdin.write(
+                    json.dumps({"status": response.status_code, "body": response.text}) + "\n"
+                )
+                browser.stdin.flush()
+            assert browser.wait(timeout=15) == 0
+        finally:
+            if browser.poll() is None:
+                browser.kill()
+    history = lead.get(base).json()
+    assert len(history["analyses"]) == 1
+    assert history["analyses"][0]["result"] == job["result"]
+    assert history["events"][-2]["link"]["decision"] == "CORRECT"
+    assert history["events"][-1]["link"]["kind"] == "REQUEST_COMPLETION"

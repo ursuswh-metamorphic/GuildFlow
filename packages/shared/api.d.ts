@@ -1962,6 +1962,8 @@ export interface components {
             expectedSequence: number;
             /** Issueid */
             issueId?: string | null;
+            /** Link */
+            link?: components["schemas"]["WorkLink"] | components["schemas"]["EvidenceLink"] | components["schemas"]["RequirementReview"] | components["schemas"]["LifecycleRequest"] | null;
             /** Message */
             message: string;
         };
@@ -1976,6 +1978,8 @@ export interface components {
             id: string;
             /** Issueid */
             issueId: string | null;
+            /** Link */
+            link?: components["schemas"]["WorkLink"] | components["schemas"]["EvidenceLink"] | components["schemas"]["RequirementReview"] | components["schemas"]["LifecycleRequest"] | null;
             /** Message */
             message: string;
             /** Observedat */
@@ -2142,6 +2146,16 @@ export interface components {
             source: {
                 [key: string]: unknown;
             };
+        };
+        /** EvidenceLink */
+        EvidenceLink: {
+            /**
+             * Kind
+             * @constant
+             */
+            kind: "EVIDENCE";
+            /** Targetid */
+            targetId: string;
         };
         /** EvidenceMatrix */
         EvidenceMatrix: {
@@ -2564,6 +2578,14 @@ export interface components {
             preferences: components["schemas"]["PreferenceView"][];
             /** Title */
             title: string;
+        };
+        /** LifecycleRequest */
+        LifecycleRequest: {
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "REQUEST_COMPLETION" | "REQUEST_CANCELLATION";
         };
         /** Liveness */
         Liveness: {
@@ -3130,6 +3152,26 @@ export interface components {
             /** Uncertainties */
             uncertainties: string[];
         };
+        /** RequirementReview */
+        RequirementReview: {
+            /**
+             * Decision
+             * @enum {string}
+             */
+            decision: "CORRECT" | "REJECT" | "APPROVE";
+            /**
+             * Kind
+             * @constant
+             */
+            kind: "REQUIREMENT";
+            /** Requirementid */
+            requirementId: string;
+            /**
+             * Targetid
+             * Format: uuid
+             */
+            targetId: string;
+        };
         /** ScopeFinding */
         ScopeFinding: {
             /** Affectedsourceids */
@@ -3622,6 +3664,19 @@ export interface components {
              * @enum {string}
              */
             trust: "USER_REPORTED_NOT_ATTESTED" | "AUTHENTICATED_EXECUTION_RECORD";
+        };
+        /** WorkLink */
+        WorkLink: {
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "TASK" | "MILESTONE" | "PROPOSAL";
+            /**
+             * Targetid
+             * Format: uuid
+             */
+            targetId: string;
         };
     };
     responses: never;

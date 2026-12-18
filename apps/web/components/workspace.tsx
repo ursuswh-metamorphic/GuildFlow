@@ -1945,6 +1945,8 @@ export default function Workspace() {
                   agreements={resources.agreements?.items || []}
                   drafts={resources.milestones?.items || []}
                   tasks={resources.tasks?.items || []}
+                  evidence={resources.evidence?.items || []}
+                  proposals={resources.proposals?.items || []}
                   settlement={resources.settlement}
                   onProposalSubmitted={refresh}
                   onEvidenceReview={() => navigate("evidence")}

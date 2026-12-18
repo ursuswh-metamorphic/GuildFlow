@@ -88,7 +88,41 @@ class HowOutput(Input):
         return self
 
 
+class WorkLink(Input):
+    kind: Literal["TASK", "MILESTONE", "PROPOSAL"]
+    targetId: ApiUUID
+
+
+class EvidenceLink(Input):
+    kind: Literal["EVIDENCE"]
+    targetId: Bytes32
+
+
+class RequirementReview(Input):
+    kind: Literal["REQUIREMENT"]
+    targetId: ApiUUID
+    requirementId: str = Field(pattern=r"^R[1-9][0-9]{0,2}$")
+    decision: Literal["CORRECT", "REJECT", "APPROVE"]
+
+
+class LifecycleRequest(Input):
+    kind: Literal["REQUEST_COMPLETION", "REQUEST_CANCELLATION"]
+
+
+DiscussionLink = WorkLink | EvidenceLink | RequirementReview | LifecycleRequest
+
+
 class DiscussionCreate(Input):
+    link: DiscussionLink | None = None
+
+    @model_validator(mode="after")
+    def validate_comment(self):
+        if not self.message.strip() or "\x00" in self.message:
+            raise ValueError("Provide a discussion message")
+        if self.link and not self.issueId:
+            raise ValueError("Choose an issue for linked discussion")
+        return self
+
     expectedSequence: int = Field(ge=0)
     baseVersion: str = Field(pattern=r"^(0|[1-9][0-9]{0,77})$")
     issueId: ApiUUID | None = None
@@ -122,6 +156,7 @@ class DraftReview(Input):
 
 
 class DiscussionView(Input):
+    link: DiscussionLink | None = None
     id: ApiUUID
     sequence: int
     participantId: ApiUUID

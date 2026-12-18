@@ -65,3 +65,12 @@ jobs:
       - run: npm audit --audit-level=moderate
       - run: npx playwright install --with-deps chromium
       - run: npm run test:design
+      - name: Verify human review with AI disabled in the built workspace
+        timeout-minutes: 3
+        run: |
+          npm exec -w @guildflow/web -- next start -H 127.0.0.1 -p 3197 > /tmp/guildflow-browser.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          curl --retry 12 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:3197/ > /dev/null
+          cd backend
+          GF_BROWSER_MEMORY=1 uv run --frozen pytest -q tests/test_browser_memory.py

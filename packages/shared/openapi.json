@@ -1621,6 +1621,26 @@
             ],
             "title": "Issueid"
           },
+          "link": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/WorkLink"
+              },
+              {
+                "$ref": "#/components/schemas/EvidenceLink"
+              },
+              {
+                "$ref": "#/components/schemas/RequirementReview"
+              },
+              {
+                "$ref": "#/components/schemas/LifecycleRequest"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Link"
+          },
           "message": {
             "maxLength": 8000,
             "minLength": 1,
@@ -1659,6 +1679,26 @@
               }
             ],
             "title": "Issueid"
+          },
+          "link": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/WorkLink"
+              },
+              {
+                "$ref": "#/components/schemas/EvidenceLink"
+              },
+              {
+                "$ref": "#/components/schemas/RequirementReview"
+              },
+              {
+                "$ref": "#/components/schemas/LifecycleRequest"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Link"
           },
           "message": {
             "title": "Message",
@@ -2081,6 +2121,27 @@
           "proof"
         ],
         "title": "EvidenceInclusion",
+        "type": "object"
+      },
+      "EvidenceLink": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "const": "EVIDENCE",
+            "title": "Kind",
+            "type": "string"
+          },
+          "targetId": {
+            "pattern": "^0x[0-9a-f]{64}$",
+            "title": "Targetid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "targetId"
+        ],
+        "title": "EvidenceLink",
         "type": "object"
       },
       "EvidenceMatrix": {
@@ -3233,6 +3294,24 @@
           "preferences"
         ],
         "title": "IssueView",
+        "type": "object"
+      },
+      "LifecycleRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "enum": [
+              "REQUEST_COMPLETION",
+              "REQUEST_CANCELLATION"
+            ],
+            "title": "Kind",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind"
+        ],
+        "title": "LifecycleRequest",
         "type": "object"
       },
       "Liveness": {
@@ -4774,6 +4853,43 @@
         "title": "Requirement",
         "type": "object"
       },
+      "RequirementReview": {
+        "additionalProperties": false,
+        "properties": {
+          "decision": {
+            "enum": [
+              "CORRECT",
+              "REJECT",
+              "APPROVE"
+            ],
+            "title": "Decision",
+            "type": "string"
+          },
+          "kind": {
+            "const": "REQUIREMENT",
+            "title": "Kind",
+            "type": "string"
+          },
+          "requirementId": {
+            "pattern": "^R[1-9][0-9]{0,2}$",
+            "title": "Requirementid",
+            "type": "string"
+          },
+          "targetId": {
+            "format": "uuid",
+            "title": "Targetid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "targetId",
+          "requirementId",
+          "decision"
+        ],
+        "title": "RequirementReview",
+        "type": "object"
+      },
       "ScopeFinding": {
         "additionalProperties": false,
         "properties": {
@@ -6088,6 +6204,31 @@
           "report"
         ],
         "title": "WitnessView",
+        "type": "object"
+      },
+      "WorkLink": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "enum": [
+              "TASK",
+              "MILESTONE",
+              "PROPOSAL"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "targetId": {
+            "format": "uuid",
+            "title": "Targetid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "targetId"
+        ],
+        "title": "WorkLink",
         "type": "object"
       }
     }
