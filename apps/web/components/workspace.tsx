@@ -576,7 +576,7 @@ export default function Workspace() {
     }
     return <>
       <Dispatch go={navigate} secondary={client && resources.evidence?.items.length ?
-        <button className="inspect-link" onClick={()=>navigate("evidence")}>Inspect delivery records ↗</button> : null} role={party?.role || "Workspace"} items={items}
+        <button className="inspect-link" onClick={()=>navigate("evidence")}>Inspect delivery records ↗</button> : null} role={party?.role || "Workspace"} items={items}
         funds={project?<Panel title="Milestone funds" className="statement">{errors.settlement ? <strong>Milestone funds unavailable</strong> : null}{settlementSummary()}
           <button className="jump" onClick={()=>navigate(resolver?"dispute":"escrow")}>{resolver?"View assigned cases":"Open escrow ledger"} →</button>
         </Panel>:null}/>
@@ -1530,7 +1530,7 @@ export default function Workspace() {
               submit={resolver?"Save decision for review":"Save statement for review"}
               confirmation
               onSubmit={async (d) => {
-                const body: S<"DisputeDraft"> = {
+                const body: S<"DisputeDraft"> & { evidenceIds: string[] } = {
                   milestoneId: text(d, "case").split("|")[0],
                   payee: text(d, "case").split("|")[1],
                   rationale: text(d, "rationale"),
@@ -1566,6 +1566,11 @@ export default function Workspace() {
                     <p>
                       Commitment <code>{doc.hash}</code>
                     </p>
+                    <h4>Evidence cited · {body.evidenceIds.length}</h4>
+                    {body.evidenceIds.length ? <ul>{body.evidenceIds.map(id=>{
+                      const record=resources.evidence?.items.find(e=>e.id===id)?.record;
+                      return <li key={id}>{record?.summary || "Record outside the loaded list"} <code>{id}</code></li>;
+                    })}</ul> : <p>No evidence cited in this record.</p>}
                     <Form title="Continue to wallet review" submit="Check transaction details" successMessage={false}
                       onSubmit={async()=>{
                         const share={milestoneId:body.milestoneId,payee:body.payee};

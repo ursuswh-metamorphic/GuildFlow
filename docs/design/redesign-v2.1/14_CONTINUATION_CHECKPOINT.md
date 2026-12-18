@@ -1,0 +1,7 @@
+# Continue from draft PR #2
+
+Use feature/ui-ux-redesign-v2.1, based on 7133082. Protocol 402cc5b, integrated revision f4ca989 and follow-up at the [review head](https://github.com/ursuswh-metamorphic/GuildFlow/pull/2). Keep the V2 and RI research branches separate.
+
+1. Confirm push and PR workflows at the current SHA. For local reproduction use Node 22.14.0, npm ci, npm run build and next start -H 127.0.0.1 -p 3197 in apps/web. Run the commands in 13 from the root in a disposable checkout. Preserve the original captures and comparison files. Run the PostgreSQL browser test only against an isolated test database with GF_BROWSER_MEMORY=1. Do not attach a funded wallet.
+2. Run counterbalanced sessions on actual phones with consented clients, contributors and resolvers. Ask for the next action before prompting. Record wrong turns, unprompted distinction of a suggestion from a signed term, applicable funding version, missing signers and both recipient amounts. Include a change contradicting the active criteria, a stale analysis and an unrelated share. Verify switch control, keyboard occlusion, screen reader announcements and speech activation.
+3. Recheck proposal review and wallet cancellation using authorized isolated fixtures. Test whether linking to individual citations outperforms the analysis-level jump on long threads. Keep the frozen rubric and an independent reviewer. Measure repeated cold and warm runs with stable machine load. Do not claim production readiness or 9/10 from synthetic tests.

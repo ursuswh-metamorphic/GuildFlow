@@ -92,7 +92,7 @@ form h3 {font-size:19px}
 .shell .discussion-records li {padding:16px;background:var(--surface);border-top:1px solid var(--border);margin-bottom:12px}
 .review-path {display:flex;gap:8px 24px;flex-wrap:wrap;margin:12px 0 24px;border-block:1px solid var(--border)}
 .review-path>* {padding-block:13px;font-weight:600;font-size:14px}
-.review-path a {text-decoration:underline;text-underline-offset:4px;color:var(--accent)}
+.review-path a,.negotiation a {text-decoration:underline;text-underline-offset:4px;color:var(--accent)}
 .review-path span {color:var(--muted)}
 .intelligence-workspace>.paper {scroll-margin-top:16px}
 .intelligence-workspace .intelligence-analysis .review-term {background:#f2ecfa;border-left-color:#735789}
@@ -166,7 +166,10 @@ body .shell .dispatch-desk .statement.paper {padding:18px 0}
  .shell .paper form,.shell .tranche {padding:12px}
  .shell .paper form input,.shell .paper form select {max-width:100%}
  .navbody.open .section-icon {display:none}
- .review-path {display:grid;gap:0}
+ .shell .mast>span:first-child{display:none}
+ .review-path {display:flex;gap:4px 10px;margin:8px 0 12px;justify-content:space-between}
+ .review-path>*{font-size:13px;min-height:44px}
+ .shell main[data-section=intelligence] .page-head p{display:none}
 }
 .term-share{padding-block:10px;border-top:1px solid var(--border);overflow-wrap:anywhere}
 .term-value{display:block;line-height:1.55;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}

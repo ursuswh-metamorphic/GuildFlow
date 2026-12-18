@@ -15,3 +15,15 @@ The first round exposed the following risks. The second changed the studies and 
 | D · client alternates between two statements | Medium. Repeated modal transitions tax recall. | Keep short context inline and reserve sheets for details. Retain the extra line of context. Side-by-side reading of lengthy records remains limited on mobile. |
 
 These are simulated role critiques and browser observations. App-level regressions and acceptance require separate checks.
+
+## Integrated iterations
+
+| Round, severity and reproduction | User impact and response | Trade-off and verification |
+|---|---|---|
+| 3 · High. At 320 a client could see Overview while assistive technology received Workspace. axe flagged label-content-name-mismatch on all three small widths. | Voice navigation could fail. Removed competing aria labels, kept titles for long descriptions and changed harness destination matching. | Shorter names lose context. Replayed visible buttons and reviewed the accessibility tree through axe. |
+| 3 · High. A resolver had to copy the draft hash, convert a fractional amount and re-enter the recipient. | Transcription mistakes could produce an incorrect request. Carry the reviewed document into preparation on explicit request. | One extra review step. The fixture asserts the complete RESOLVE payload including exact integer units then refuses the RPC. |
+| 3 · Medium. The contributor saw draft instructions while the analysis was stale. | An unavailable action looked actionable. Historical content now links to the saved record with drafting unavailable. | Additional text. Rerun the bridge after a discussion event with provider disabled. |
+| 4 · Medium. Manual fields competed with the prepared request. Large numbers broke across digits beside wallets. | Resolver could choose the wrong path or misread an amount. Collapse manual entry, give shares their own line and use break opportunities at thousands separators. | More vertical space and one expansion for manual entry. Check stress/terms-390 and after/preview-320. |
+| 5 · Medium. At 390 a contributor had to scroll for the reasoning and a resolver had to open technical JSON to see citations before preparation. | Harder to question an inference or catch missing citations. Added a direct reasoning link and human-readable cited records. | Extra review text. Assert citation count and summary in the dialog. Shorten the mobile review path and remove repeated header text while preserving the testnet warning. |
+
+Harness failures also matter. An unscoped award selector matched the advanced form. A label selector timed out on the issue list. The mock milestone was missing its draft ID and failed when composing a link. Scoping the selectors and adding the missing fixture fields allowed real actions to run. The first bridge run failed during the label regression. A later typecheck caught optional IDs when listing citations. Require the locally constructed list while retaining the generated contract. No production endpoint was loosened.

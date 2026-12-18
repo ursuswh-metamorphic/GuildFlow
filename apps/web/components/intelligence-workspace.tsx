@@ -266,9 +266,9 @@ export function IntelligenceWorkspace({
   return (
     <>
       <div className="review-path">
-        <a href="#discussion-log">01 · Conversation</a>
-        {job ? <a href="#ai-review">02 · Advisory analysis</a> : <span>02 · No analysis selected</span>}
-        <a href="#obligations">03 · Signed criteria</a>
+        <a href="#discussion-log">Discussion</a>
+        {job ? <a href="#ai-review">AI review</a> : <span>No analysis</span>}
+        <a href="#obligations">Signed criteria</a>
       </div>
       {selected && <section className="negotiation" aria-label="Negotiation brief">
         <div>
@@ -288,7 +288,7 @@ export function IntelligenceWorkspace({
           <strong>Saved AI suggestions · {openQuestions.length} to clarify</strong>
           {stale || job?.status!=="SUCCEEDED" || project.status==="ARCHIVED"
             ? <p>Drafting is unavailable. <a href="#ai-review">Read saved questions and sources</a></p>
-            : <p>Drafts are editable. Posting a question does not amend terms.</p>}
+            : <p><a href="#ai-review">Check the reasoning and sources</a> before posting. A question cannot amend terms.</p>}
           {!stale && job?.status==="SUCCEEDED" && project.status!=="ARCHIVED" &&
             openQuestions.map(q=><div className="citation-row" key={q}><span>{q}
                 {message.includes("Could we clarify the following? "+q)

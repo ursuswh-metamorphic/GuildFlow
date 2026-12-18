@@ -177,7 +177,7 @@ if(stress){
  await expect(draft).toBeDisabled();await take("questions");
 }
 stale=true;await page.getByRole("button",{name:"Refresh",exact:true}).click();await expect(page.locator(".sync-state")).toContainText("UNINDEXED");
-}else{await expect(page.getByRole("button",{name:"Client acceptance",exact:true})).toHaveCount(0);await nav("Resolution file");await page.getByText(/^DISPUTED ·/).first().waitFor();await take("resolver");
+}else{await expect(page.getByRole("button",{name:"Client acceptance",exact:true})).toHaveCount(0);await nav("Resolution file");await page.getByText(/^DISPUTED(?: ·|$)/).first().waitFor();await take("resolver");
 const share=page.locator("select[name=case]");
 await expect(share).toContainText(milestoneId+" · v2");
 if(phase!=="base"){
@@ -201,6 +201,8 @@ const form=page.locator("form:has(select[name=case])");
 await form.locator("textarea[name=rationale]").fill("Signed criteria compared with the submitted export.");
 page.once("dialog",dialog=>dialog.accept());
 await form.locator("button[type=submit]").click();
+await expect(page.getByRole("dialog")).toContainText("Evidence cited · 1");
+await expect(page.getByRole("dialog")).toContainText(record.summary);
 await page.getByRole("button",{name:"Check transaction details"}).click();
 await expect(page.getByRole("dialog")).toContainText("Synthetic RPC unavailable");
 expect(attempted).toBe(true);
