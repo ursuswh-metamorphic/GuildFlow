@@ -1,0 +1,1023 @@
+{
+  "dev": {
+    "R1": {
+      "path": "runs/dev-R1.json",
+      "sha": "56324a950e984c9dfc67f7c5c8395e35a69ef473e52b9eb3b5b28d37db5d3ee2",
+      "score": "3a098894e2ad174acedcd6ff2fbbde3f588f9e808be43e8303fc4adff62419e1",
+      "env": {
+        "python": "3.13.18",
+        "gpu": "Tesla T4",
+        "torch": "2.14.1+cu130",
+        "transformers": "4.57.3",
+        "accelerate": "1.12.0",
+        "bitsandbytes": "0.48.2"
+      },
+      "cfg": {
+        "model": "Qwen/Qwen3-8B",
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "precision": "NF4",
+        "context": 3072,
+        "max_output": 240,
+        "batch": 7,
+        "temperature": 0,
+        "thinking": false,
+        "seed": 314159,
+        "shots": 2
+      },
+      "retrieval": {
+        "turns": 34,
+        "changed_vs_flat": 5,
+        "changed_vs_origin": 0,
+        "refs": 19,
+        "present": 12,
+        "graph_origin": 16,
+        "flat_origin": 11
+      },
+      "policy": {
+        "audit": {
+          "turns": 34,
+          "different_snapshots": 3,
+          "updates": 8,
+          "immediate_and_loss": 3,
+          "affected_updates": 3,
+          "affected_projects": 2
+        },
+        "frozen": {
+          "f1": 0.33333,
+          "delta": 0.46429,
+          "jga": 0.29412,
+          "correction": 0.2
+        },
+        "carry_and": {
+          "f1": 0.38889,
+          "delta": 0.5,
+          "jga": 0.32353,
+          "correction": 0.3
+        }
+      }
+    },
+    "B1": {
+      "path": "runs/dev-B1.json",
+      "sha": "51d2989dd8ea6281be57da9c0de6918b975a37a507ee5c915447ab9e9a68eae7",
+      "score": "3a098894e2ad174acedcd6ff2fbbde3f588f9e808be43e8303fc4adff62419e1",
+      "env": {
+        "python": "3.13.18",
+        "gpu": "Tesla T4",
+        "torch": "2.14.1+cu130",
+        "transformers": "4.57.3",
+        "accelerate": "1.12.0",
+        "bitsandbytes": "0.48.2"
+      },
+      "cfg": {
+        "model": "Qwen/Qwen3-8B",
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "precision": "NF4",
+        "context": 3072,
+        "max_output": 240,
+        "batch": 7,
+        "temperature": 0,
+        "thinking": false,
+        "seed": 314159,
+        "shots": 2
+      },
+      "retrieval": {
+        "turns": 34,
+        "changed_vs_flat": 5,
+        "changed_vs_origin": 0,
+        "refs": 19,
+        "present": 12,
+        "graph_origin": 16,
+        "flat_origin": 11
+      },
+      "policy": {
+        "audit": {
+          "turns": 34,
+          "different_snapshots": 3,
+          "updates": 8,
+          "immediate_and_loss": 3,
+          "affected_updates": 3,
+          "affected_projects": 2
+        },
+        "frozen": {
+          "f1": 0.27586,
+          "delta": 0.44,
+          "jga": 0.23529,
+          "correction": 0.0
+        },
+        "carry_and": {
+          "f1": 0.27586,
+          "delta": 0.44,
+          "jga": 0.23529,
+          "correction": 0.0
+        }
+      }
+    },
+    "H1": {
+      "path": "runs/dev-H1.json",
+      "sha": "b1171523d772e088bb9ff2a3b2105c3559e5b6fcfb5a3f2ea3612e72b28d5a84",
+      "score": "3a098894e2ad174acedcd6ff2fbbde3f588f9e808be43e8303fc4adff62419e1",
+      "env": {
+        "python": "3.13.18",
+        "gpu": "Tesla T4",
+        "torch": "2.14.1+cu130",
+        "transformers": "4.57.3",
+        "accelerate": "1.12.0",
+        "bitsandbytes": "0.48.2"
+      },
+      "cfg": {
+        "model": "Qwen/Qwen3-8B",
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "precision": "NF4",
+        "context": 3072,
+        "max_output": 240,
+        "batch": 7,
+        "temperature": 0,
+        "thinking": false,
+        "seed": 314159,
+        "shots": 2
+      },
+      "retrieval": {
+        "turns": 34,
+        "changed_vs_flat": 6,
+        "changed_vs_origin": 0,
+        "refs": 19,
+        "present": 15,
+        "graph_origin": 16,
+        "flat_origin": 11
+      },
+      "policy": {
+        "audit": {
+          "turns": 34,
+          "different_snapshots": 3,
+          "updates": 8,
+          "immediate_and_loss": 3,
+          "affected_updates": 3,
+          "affected_projects": 2
+        },
+        "frozen": {
+          "f1": 0.25806,
+          "delta": 0.43137,
+          "jga": 0.17647,
+          "correction": 0.0
+        },
+        "carry_and": {
+          "f1": 0.25806,
+          "delta": 0.43137,
+          "jga": 0.17647,
+          "correction": 0.0
+        }
+      }
+    },
+    "H3": {
+      "path": "runs/dev-H3.json",
+      "sha": "d1bc12338efc0f12381da698f9ba3a53bb4625c85f7f33e3b3ad5d18329f42e7",
+      "score": "3a098894e2ad174acedcd6ff2fbbde3f588f9e808be43e8303fc4adff62419e1",
+      "env": {
+        "python": "3.13.18",
+        "gpu": "Tesla T4",
+        "torch": "2.14.1+cu130",
+        "transformers": "4.57.3",
+        "accelerate": "1.12.0",
+        "bitsandbytes": "0.48.2"
+      },
+      "cfg": {
+        "model": "Qwen/Qwen3-8B",
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "precision": "NF4",
+        "context": 3072,
+        "max_output": 240,
+        "batch": 7,
+        "temperature": 0,
+        "thinking": false,
+        "seed": 314159,
+        "shots": 2
+      },
+      "retrieval": {
+        "turns": 34,
+        "changed_vs_flat": 6,
+        "changed_vs_origin": 0,
+        "refs": 19,
+        "present": 14,
+        "graph_origin": 16,
+        "flat_origin": 11
+      },
+      "policy": {
+        "audit": {
+          "turns": 34,
+          "different_snapshots": 3,
+          "updates": 8,
+          "immediate_and_loss": 3,
+          "affected_updates": 3,
+          "affected_projects": 2
+        },
+        "frozen": {
+          "f1": 0.25,
+          "delta": 0.4,
+          "jga": 0.17647,
+          "correction": 0.0
+        },
+        "carry_and": {
+          "f1": 0.25,
+          "delta": 0.4,
+          "jga": 0.17647,
+          "correction": 0.0
+        }
+      }
+    },
+    "H5": {
+      "path": "runs/dev-H5.json",
+      "sha": "df0e683c4dd29e03b6417be4ad874187ba434cc4daa8006b1d21cf2fc150b29a",
+      "score": "3a098894e2ad174acedcd6ff2fbbde3f588f9e808be43e8303fc4adff62419e1",
+      "env": {
+        "python": "3.13.18",
+        "gpu": "Tesla T4",
+        "torch": "2.14.1+cu130",
+        "transformers": "4.57.3",
+        "accelerate": "1.12.0",
+        "bitsandbytes": "0.48.2"
+      },
+      "cfg": {
+        "model": "Qwen/Qwen3-8B",
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "precision": "NF4",
+        "context": 3072,
+        "max_output": 240,
+        "batch": 7,
+        "temperature": 0,
+        "thinking": false,
+        "seed": 314159,
+        "shots": 2
+      },
+      "retrieval": {
+        "turns": 34,
+        "changed_vs_flat": 6,
+        "changed_vs_origin": 0,
+        "refs": 19,
+        "present": 14,
+        "graph_origin": 16,
+        "flat_origin": 11
+      },
+      "policy": {
+        "audit": {
+          "turns": 34,
+          "different_snapshots": 3,
+          "updates": 8,
+          "immediate_and_loss": 3,
+          "affected_updates": 3,
+          "affected_projects": 2
+        },
+        "frozen": {
+          "f1": 0.25,
+          "delta": 0.4,
+          "jga": 0.17647,
+          "correction": 0.0
+        },
+        "carry_and": {
+          "f1": 0.25,
+          "delta": 0.4,
+          "jga": 0.17647,
+          "correction": 0.0
+        }
+      }
+    },
+    "B0": {
+      "path": "runs/dev-B0.json",
+      "sha": "8de8cc988c0bb96c7c2816cd88eae5fe824a15b5f9a9aa0142f2c3574a259e84",
+      "score": "3a098894e2ad174acedcd6ff2fbbde3f588f9e808be43e8303fc4adff62419e1",
+      "env": {
+        "python": "3.13.18",
+        "gpu": "Tesla T4",
+        "torch": "2.14.1+cu130",
+        "transformers": "4.57.3",
+        "accelerate": "1.12.0",
+        "bitsandbytes": "0.48.2"
+      },
+      "cfg": {
+        "model": "Qwen/Qwen3-8B",
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "precision": "NF4",
+        "context": 3072,
+        "max_output": 240,
+        "batch": 7,
+        "temperature": 0,
+        "thinking": false,
+        "seed": 314159,
+        "shots": 2
+      },
+      "retrieval": {
+        "turns": 34,
+        "changed_vs_flat": 6,
+        "changed_vs_origin": 0,
+        "refs": 19,
+        "present": 15,
+        "graph_origin": 16,
+        "flat_origin": 11
+      },
+      "policy": {
+        "audit": {
+          "turns": 34,
+          "different_snapshots": 3,
+          "updates": 8,
+          "immediate_and_loss": 3,
+          "affected_updates": 3,
+          "affected_projects": 2
+        },
+        "frozen": {
+          "f1": 0.25,
+          "delta": 0.4,
+          "jga": 0.17647,
+          "correction": 0.0
+        },
+        "carry_and": {
+          "f1": 0.25,
+          "delta": 0.4,
+          "jga": 0.17647,
+          "correction": 0.0
+        }
+      }
+    },
+    "B2": {
+      "path": "runs/dev-B2.json",
+      "sha": "67af4cb836aa53c49e5ba7f9b5c461a7a6baa8967c1676f6bfdbcdc31abfdbf4",
+      "score": "3a098894e2ad174acedcd6ff2fbbde3f588f9e808be43e8303fc4adff62419e1",
+      "env": {
+        "python": "3.13.18",
+        "gpu": "Tesla T4",
+        "torch": "2.14.1+cu130",
+        "transformers": "4.57.3",
+        "accelerate": "1.12.0",
+        "bitsandbytes": "0.48.2"
+      },
+      "cfg": {
+        "model": "Qwen/Qwen3-8B",
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "precision": "NF4",
+        "context": 3072,
+        "max_output": 240,
+        "batch": 7,
+        "temperature": 0,
+        "thinking": false,
+        "seed": 314159,
+        "shots": 2
+      },
+      "retrieval": {
+        "turns": 34,
+        "changed_vs_flat": 3,
+        "changed_vs_origin": 0,
+        "refs": 19,
+        "present": 10,
+        "graph_origin": 14,
+        "flat_origin": 11
+      },
+      "policy": {
+        "audit": {
+          "turns": 34,
+          "different_snapshots": 3,
+          "updates": 8,
+          "immediate_and_loss": 3,
+          "affected_updates": 3,
+          "affected_projects": 2
+        },
+        "frozen": {
+          "f1": 0.13333,
+          "delta": 0.33333,
+          "jga": 0.08824,
+          "correction": 0.0
+        },
+        "carry_and": {
+          "f1": 0.13333,
+          "delta": 0.33333,
+          "jga": 0.08824,
+          "correction": 0.0
+        }
+      }
+    },
+    "B3": {
+      "path": "runs/dev-B3.json",
+      "sha": "f677c6974cbb84e65e7566baada430528fb8706557b8ddee3087262775c33ded",
+      "score": "3a098894e2ad174acedcd6ff2fbbde3f588f9e808be43e8303fc4adff62419e1",
+      "env": {
+        "python": "3.13.18",
+        "gpu": "Tesla T4",
+        "torch": "2.14.1+cu130",
+        "transformers": "4.57.3",
+        "accelerate": "1.12.0",
+        "bitsandbytes": "0.48.2"
+      },
+      "cfg": {
+        "model": "Qwen/Qwen3-8B",
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "precision": "NF4",
+        "context": 3072,
+        "max_output": 240,
+        "batch": 7,
+        "temperature": 0,
+        "thinking": false,
+        "seed": 314159,
+        "shots": 2
+      },
+      "retrieval": {
+        "turns": 34,
+        "changed_vs_flat": 3,
+        "changed_vs_origin": 0,
+        "refs": 19,
+        "present": 8,
+        "graph_origin": 14,
+        "flat_origin": 11
+      },
+      "policy": {
+        "audit": {
+          "turns": 34,
+          "different_snapshots": 3,
+          "updates": 8,
+          "immediate_and_loss": 3,
+          "affected_updates": 3,
+          "affected_projects": 2
+        },
+        "frozen": {
+          "f1": 0.13793,
+          "delta": 0.29167,
+          "jga": 0.08824,
+          "correction": 0.0
+        },
+        "carry_and": {
+          "f1": 0.13793,
+          "delta": 0.29167,
+          "jga": 0.08824,
+          "correction": 0.0
+        }
+      }
+    },
+    "H2": {
+      "path": "runs/dev-H2.json",
+      "sha": "2463361a735b769b0460bfe24b489eec8f3ba07818e705dd5b8c9b9bcb3b0f7a",
+      "score": "3a098894e2ad174acedcd6ff2fbbde3f588f9e808be43e8303fc4adff62419e1",
+      "env": {
+        "python": "3.13.18",
+        "gpu": "Tesla T4",
+        "torch": "2.14.1+cu130",
+        "transformers": "4.57.3",
+        "accelerate": "1.12.0",
+        "bitsandbytes": "0.48.2"
+      },
+      "cfg": {
+        "model": "Qwen/Qwen3-8B",
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "precision": "NF4",
+        "context": 3072,
+        "max_output": 240,
+        "batch": 7,
+        "temperature": 0,
+        "thinking": false,
+        "seed": 314159,
+        "shots": 2
+      },
+      "retrieval": {
+        "turns": 34,
+        "changed_vs_flat": 3,
+        "changed_vs_origin": 0,
+        "refs": 19,
+        "present": 8,
+        "graph_origin": 14,
+        "flat_origin": 11
+      },
+      "policy": {
+        "audit": {
+          "turns": 34,
+          "different_snapshots": 3,
+          "updates": 8,
+          "immediate_and_loss": 3,
+          "affected_updates": 3,
+          "affected_projects": 2
+        },
+        "frozen": {
+          "f1": 0.13333,
+          "delta": 0.28571,
+          "jga": 0.08824,
+          "correction": 0.0
+        },
+        "carry_and": {
+          "f1": 0.13333,
+          "delta": 0.28571,
+          "jga": 0.08824,
+          "correction": 0.0
+        }
+      }
+    },
+    "H4": {
+      "path": "runs/dev-H4.json",
+      "sha": "8a29c8437774dcf153ae91911b2d1409473171b3aef2b2c0e170a85df7844e8f",
+      "score": "3a098894e2ad174acedcd6ff2fbbde3f588f9e808be43e8303fc4adff62419e1",
+      "env": {
+        "python": "3.13.18",
+        "gpu": "Tesla T4",
+        "torch": "2.14.1+cu130",
+        "transformers": "4.57.3",
+        "accelerate": "1.12.0",
+        "bitsandbytes": "0.48.2"
+      },
+      "cfg": {
+        "model": "Qwen/Qwen3-8B",
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "precision": "NF4",
+        "context": 3072,
+        "max_output": 240,
+        "batch": 7,
+        "temperature": 0,
+        "thinking": false,
+        "seed": 314159,
+        "shots": 2
+      },
+      "retrieval": {
+        "turns": 34,
+        "changed_vs_flat": 3,
+        "changed_vs_origin": 0,
+        "refs": 19,
+        "present": 8,
+        "graph_origin": 14,
+        "flat_origin": 11
+      },
+      "policy": {
+        "audit": {
+          "turns": 34,
+          "different_snapshots": 3,
+          "updates": 8,
+          "immediate_and_loss": 3,
+          "affected_updates": 3,
+          "affected_projects": 2
+        },
+        "frozen": {
+          "f1": 0.13333,
+          "delta": 0.28571,
+          "jga": 0.08824,
+          "correction": 0.0
+        },
+        "carry_and": {
+          "f1": 0.13333,
+          "delta": 0.28571,
+          "jga": 0.08824,
+          "correction": 0.0
+        }
+      }
+    },
+    "C2": {
+      "path": "runs/dev-C2.json",
+      "sha": "faa8b9a664dcee6996eeaad561ccbcbb12ca00cc0fcf7ccdab8f2e0b78de5983",
+      "score": "3a098894e2ad174acedcd6ff2fbbde3f588f9e808be43e8303fc4adff62419e1",
+      "env": {
+        "python": "3.13.18",
+        "gpu": "Tesla T4",
+        "torch": "2.14.1+cu130",
+        "transformers": "4.57.3",
+        "accelerate": "1.12.0",
+        "bitsandbytes": "0.48.2"
+      },
+      "cfg": {
+        "model": "Qwen/Qwen3-8B",
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "precision": "NF4",
+        "context": 3072,
+        "max_output": 240,
+        "batch": 7,
+        "temperature": 0,
+        "thinking": false,
+        "seed": 314159,
+        "shots": 2
+      },
+      "retrieval": {
+        "turns": 34,
+        "changed_vs_flat": 0,
+        "changed_vs_origin": 0,
+        "refs": 19,
+        "present": 0,
+        "graph_origin": 11,
+        "flat_origin": 11
+      },
+      "policy": {
+        "audit": {
+          "turns": 34,
+          "different_snapshots": 3,
+          "updates": 8,
+          "immediate_and_loss": 3,
+          "affected_updates": 3,
+          "affected_projects": 2
+        },
+        "frozen": {
+          "f1": 0.0,
+          "delta": 0.0,
+          "jga": 0.02941,
+          "correction": 0.0
+        },
+        "carry_and": {
+          "f1": 0.0,
+          "delta": 0.0,
+          "jga": 0.02941,
+          "correction": 0.0
+        }
+      }
+    },
+    "C0": {
+      "path": "runs/dev-C0.json",
+      "sha": "4fd358860f734076c9943774fa1b0e36594ca5c0f602f18ce9615983fb7e12cc",
+      "score": "3a098894e2ad174acedcd6ff2fbbde3f588f9e808be43e8303fc4adff62419e1",
+      "env": {
+        "python": "3.13.18",
+        "gpu": "Tesla T4",
+        "torch": "2.14.1+cu130",
+        "transformers": "4.57.3",
+        "accelerate": "1.12.0",
+        "bitsandbytes": "0.48.2"
+      },
+      "cfg": {
+        "model": "Qwen/Qwen3-8B",
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "precision": "NF4",
+        "context": 3072,
+        "max_output": 240,
+        "batch": 7,
+        "temperature": 0,
+        "thinking": false,
+        "seed": 314159,
+        "shots": 2
+      },
+      "retrieval": {
+        "turns": 34,
+        "changed_vs_flat": 0,
+        "changed_vs_origin": 0,
+        "refs": 19,
+        "present": 0,
+        "graph_origin": 11,
+        "flat_origin": 11
+      },
+      "policy": {
+        "audit": {
+          "turns": 34,
+          "different_snapshots": 3,
+          "updates": 8,
+          "immediate_and_loss": 3,
+          "affected_updates": 3,
+          "affected_projects": 2
+        },
+        "frozen": {
+          "f1": 0.0,
+          "delta": 0.0,
+          "jga": 0.02941,
+          "correction": 0.0
+        },
+        "carry_and": {
+          "f1": 0.0,
+          "delta": 0.0,
+          "jga": 0.02941,
+          "correction": 0.0
+        }
+      }
+    }
+  },
+  "val": {
+    "B1": {
+      "path": "runs/val-B1.json",
+      "sha": "06132df964802a16fb3126a01f3c360890d0830694b3239a3ba4c4c9a4be8b82",
+      "score": "ba5cc94da0ccf380d8e163b3787ece9b53b0649b5cfa92b5615669e26d2c40cd",
+      "env": {
+        "python": "3.13.18",
+        "gpu": "Tesla T4",
+        "torch": "2.14.1+cu130",
+        "transformers": "4.57.3",
+        "accelerate": "1.12.0",
+        "bitsandbytes": "0.48.2"
+      },
+      "cfg": {
+        "model": "Qwen/Qwen3-8B",
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "precision": "NF4",
+        "context": 3072,
+        "max_output": 240,
+        "batch": 7,
+        "temperature": 0,
+        "thinking": false,
+        "seed": 314159,
+        "shots": 2
+      },
+      "retrieval": {
+        "turns": 34,
+        "changed_vs_flat": 1,
+        "changed_vs_origin": 0,
+        "refs": 20,
+        "present": 8,
+        "graph_origin": 12,
+        "flat_origin": 11
+      },
+      "policy": {
+        "audit": {
+          "turns": 34,
+          "different_snapshots": 4,
+          "updates": 8,
+          "immediate_and_loss": 1,
+          "affected_updates": 2,
+          "affected_projects": 1
+        },
+        "frozen": {
+          "f1": 0.30769,
+          "delta": 0.40909,
+          "jga": 0.14706,
+          "correction": 0.09091
+        },
+        "carry_and": {
+          "f1": 0.30769,
+          "delta": 0.40909,
+          "jga": 0.14706,
+          "correction": 0.09091
+        }
+      }
+    },
+    "R1": {
+      "path": "runs/val-R1.json",
+      "sha": "eefc93e345969283800aeaac4cc4a8c7a3202b15eb499fd61fe852f8ef34d674",
+      "score": "ba5cc94da0ccf380d8e163b3787ece9b53b0649b5cfa92b5615669e26d2c40cd",
+      "env": {
+        "python": "3.13.18",
+        "gpu": "Tesla T4",
+        "torch": "2.14.1+cu130",
+        "transformers": "4.57.3",
+        "accelerate": "1.12.0",
+        "bitsandbytes": "0.48.2"
+      },
+      "cfg": {
+        "model": "Qwen/Qwen3-8B",
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "precision": "NF4",
+        "context": 3072,
+        "max_output": 240,
+        "batch": 7,
+        "temperature": 0,
+        "thinking": false,
+        "seed": 314159,
+        "shots": 2
+      },
+      "retrieval": {
+        "turns": 34,
+        "changed_vs_flat": 1,
+        "changed_vs_origin": 0,
+        "refs": 20,
+        "present": 8,
+        "graph_origin": 12,
+        "flat_origin": 11
+      },
+      "policy": {
+        "audit": {
+          "turns": 34,
+          "different_snapshots": 4,
+          "updates": 8,
+          "immediate_and_loss": 1,
+          "affected_updates": 2,
+          "affected_projects": 1
+        },
+        "frozen": {
+          "f1": 0.2963,
+          "delta": 0.4,
+          "jga": 0.14706,
+          "correction": 0.09091
+        },
+        "carry_and": {
+          "f1": 0.2963,
+          "delta": 0.4,
+          "jga": 0.14706,
+          "correction": 0.09091
+        }
+      }
+    },
+    "H1": {
+      "path": "runs/val-H1.json",
+      "sha": "d2df0db9c2aaec317f0e98c8225c167016cf787d67643e6c86c3c1b6c7369970",
+      "score": "ba5cc94da0ccf380d8e163b3787ece9b53b0649b5cfa92b5615669e26d2c40cd",
+      "env": {
+        "python": "3.13.18",
+        "gpu": "Tesla T4",
+        "torch": "2.14.1+cu130",
+        "transformers": "4.57.3",
+        "accelerate": "1.12.0",
+        "bitsandbytes": "0.48.2"
+      },
+      "cfg": {
+        "model": "Qwen/Qwen3-8B",
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "precision": "NF4",
+        "context": 3072,
+        "max_output": 240,
+        "batch": 7,
+        "temperature": 0,
+        "thinking": false,
+        "seed": 314159,
+        "shots": 2
+      },
+      "retrieval": {
+        "turns": 34,
+        "changed_vs_flat": 6,
+        "changed_vs_origin": 0,
+        "refs": 20,
+        "present": 13,
+        "graph_origin": 16,
+        "flat_origin": 11
+      },
+      "policy": {
+        "audit": {
+          "turns": 34,
+          "different_snapshots": 4,
+          "updates": 8,
+          "immediate_and_loss": 1,
+          "affected_updates": 2,
+          "affected_projects": 1
+        },
+        "frozen": {
+          "f1": 0.2069,
+          "delta": 0.40816,
+          "jga": 0.14706,
+          "correction": 0.0
+        },
+        "carry_and": {
+          "f1": 0.2069,
+          "delta": 0.40816,
+          "jga": 0.14706,
+          "correction": 0.0
+        }
+      }
+    },
+    "B0": {
+      "path": "runs/val-B0.json",
+      "sha": "5639f2b57aae73d77a02f0bd03cd56d629fea8357e5a2564a63f51620c405019",
+      "score": "ba5cc94da0ccf380d8e163b3787ece9b53b0649b5cfa92b5615669e26d2c40cd",
+      "env": {
+        "python": "3.13.18",
+        "gpu": "Tesla T4",
+        "torch": "2.14.1+cu130",
+        "transformers": "4.57.3",
+        "accelerate": "1.12.0",
+        "bitsandbytes": "0.48.2"
+      },
+      "cfg": {
+        "model": "Qwen/Qwen3-8B",
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "precision": "NF4",
+        "context": 3072,
+        "max_output": 240,
+        "batch": 7,
+        "temperature": 0,
+        "thinking": false,
+        "seed": 314159,
+        "shots": 2
+      },
+      "retrieval": {
+        "turns": 34,
+        "changed_vs_flat": 6,
+        "changed_vs_origin": 0,
+        "refs": 20,
+        "present": 13,
+        "graph_origin": 16,
+        "flat_origin": 11
+      },
+      "policy": {
+        "audit": {
+          "turns": 34,
+          "different_snapshots": 4,
+          "updates": 8,
+          "immediate_and_loss": 1,
+          "affected_updates": 2,
+          "affected_projects": 1
+        },
+        "frozen": {
+          "f1": 0.2069,
+          "delta": 0.4,
+          "jga": 0.14706,
+          "correction": 0.0
+        },
+        "carry_and": {
+          "f1": 0.2069,
+          "delta": 0.4,
+          "jga": 0.14706,
+          "correction": 0.0
+        }
+      }
+    }
+  },
+  "test": {
+    "B0": {
+      "path": "runs/test-B0.json",
+      "sha": "f49d9c97677d7af1613e162b80709058303ad43da765ead2d952d5e3c008b142",
+      "score": "39d4f337b53c8f8cdecb0c6d661a01fcd652fc635c03b8381e75b7beaca94420",
+      "env": {
+        "python": "3.13.18",
+        "gpu": "Tesla T4",
+        "torch": "2.14.1+cu130",
+        "transformers": "4.57.3",
+        "accelerate": "1.12.0",
+        "bitsandbytes": "0.48.2"
+      },
+      "cfg": {
+        "model": "Qwen/Qwen3-8B",
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "precision": "NF4",
+        "context": 3072,
+        "max_output": 240,
+        "batch": 7,
+        "temperature": 0,
+        "thinking": false,
+        "seed": 314159,
+        "shots": 2
+      },
+      "retrieval": {
+        "turns": 34,
+        "changed_vs_flat": 3,
+        "changed_vs_origin": 0,
+        "refs": 20,
+        "present": 6,
+        "graph_origin": 16,
+        "flat_origin": 13
+      },
+      "policy": {
+        "audit": {
+          "turns": 34,
+          "different_snapshots": 4,
+          "updates": 7,
+          "immediate_and_loss": 2,
+          "affected_updates": 3,
+          "affected_projects": 2
+        },
+        "frozen": {
+          "f1": 0.22222,
+          "delta": 0.30435,
+          "jga": 0.11765,
+          "correction": 0.0
+        },
+        "carry_and": {
+          "f1": 0.22222,
+          "delta": 0.30435,
+          "jga": 0.11765,
+          "correction": 0.0
+        }
+      }
+    },
+    "B1": {
+      "path": "runs/test-B1.json",
+      "sha": "a8c5916b2cc9473ec55d6ce5ea9ee6f282d4cd6a8dc81288216af1eb26864494",
+      "score": "39d4f337b53c8f8cdecb0c6d661a01fcd652fc635c03b8381e75b7beaca94420",
+      "env": {
+        "python": "3.13.18",
+        "gpu": "Tesla T4",
+        "torch": "2.14.1+cu130",
+        "transformers": "4.57.3",
+        "accelerate": "1.12.0",
+        "bitsandbytes": "0.48.2"
+      },
+      "cfg": {
+        "model": "Qwen/Qwen3-8B",
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "precision": "NF4",
+        "context": 3072,
+        "max_output": 240,
+        "batch": 7,
+        "temperature": 0,
+        "thinking": false,
+        "seed": 314159,
+        "shots": 2
+      },
+      "retrieval": {
+        "turns": 34,
+        "changed_vs_flat": 2,
+        "changed_vs_origin": 0,
+        "refs": 20,
+        "present": 3,
+        "graph_origin": 15,
+        "flat_origin": 13
+      },
+      "policy": {
+        "audit": {
+          "turns": 34,
+          "different_snapshots": 4,
+          "updates": 7,
+          "immediate_and_loss": 2,
+          "affected_updates": 3,
+          "affected_projects": 2
+        },
+        "frozen": {
+          "f1": 0.16667,
+          "delta": 0.17778,
+          "jga": 0.02941,
+          "correction": 0.0
+        },
+        "carry_and": {
+          "f1": 0.16667,
+          "delta": 0.17778,
+          "jga": 0.02941,
+          "correction": 0.0
+        }
+      }
+    }
+  },
+  "totals": {
+    "seconds": 1261.182689138,
+    "calls": 612,
+    "inputs": 410070,
+    "outputs": 10227,
+    "runs": 18
+  }
+}
