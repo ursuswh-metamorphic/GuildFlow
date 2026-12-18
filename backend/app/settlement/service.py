@@ -22,7 +22,7 @@ def intent_view(db, row):
         "action": row.action,
         "status": row.status,
         "txHash": row.tx_hash,
-        "expiresAt": row.expires_at.isoformat(),
+        "expiresAt": row.expires_at.astimezone(UTC).isoformat(),
         "transaction": row.transaction,
         "broadcasts": [
             {"txHash": item.tx_hash, "nonce": item.nonce, "replacesHash": item.replaces_hash}

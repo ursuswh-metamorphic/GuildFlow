@@ -10,7 +10,7 @@ from sqlalchemy import select, text
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from app.settlement import chain
+from app.settlement import chain, service
 from app.settlement.models import ChainEvent, TransactionIntent
 
 HASH = "0x" + "ab" * 32
@@ -122,6 +122,11 @@ def test_intent_exact_idempotency_acl_and_immutable_payload(api, local_case):
     assert first.status_code == 201, first.text
     second = prepare(lead, project, body, key)
     assert second.json() == first.json()
+    with Session(api.state.engine) as db:
+        db.execute(text("SET LOCAL TIME ZONE 'Asia/Ho_Chi_Minh'"))
+        stored = db.get(TransactionIntent, UUID(first.json()["id"]))
+        assert service.intent_view(db, stored)["expiresAt"] == first.json()["expiresAt"]
+        assert first.json()["expiresAt"].endswith("+00:00")
     assert prepare(lead, project, dict(body, root="0x" + "22" * 32), key).status_code == 409
     assert prepare(lead, project, body, "short").status_code == 422
     assert prepare(lead, project, dict(body, awardPayeeUnits="1")).status_code == 422
