@@ -257,7 +257,7 @@ export function IntelligenceWorkspace({
   return (
     <div className="intelligence-workspace">
       <Panel title="Project discussion" className="intelligence-discussion">
-        <p className="kicker">Human decisions / AI assistance</p>
+        <div className="notice">{data.providerConfigured?"Optional analysis · review every source":"AI unavailable · manual discussion stays open"}</div>
         <p>
           Requests, evidence and suggestions stay separate from signed
           commitments. Silence never counts as approval.

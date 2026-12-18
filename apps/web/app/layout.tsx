@@ -1,6 +1,10 @@
 import type { ReactNode } from "react";
+import "@astryxdesign/core/reset.css";
+import "@astryxdesign/core/astryx.css";
+import "@astryxdesign/theme-neutral/theme.css";
 import "./design-base.css";
 import "./production.css";
+import "./dispatch.css";
 export const metadata = {
   title: "GuildFlow — independent teams",
   description:

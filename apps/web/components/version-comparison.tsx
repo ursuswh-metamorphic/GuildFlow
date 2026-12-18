@@ -1,4 +1,4 @@
-import type { Schema } from "../lib/api";
+import { units, type Schema } from "../lib/api";
 import { Detail } from "./ui";
 export function VersionComparison({
   versions,
@@ -25,6 +25,9 @@ export function VersionComparison({
             {a.manifest.milestones.map((m) => (
               <div key={m.milestoneId}>
                 <strong>{m.title}</strong>
+                <p>Due {new Date(Number(m.submissionDeadline)*1000).toISOString()}</p>
+                <p>Budget {units(m.budget)} · Token {m.token}</p>
+                {m.allocations.map(row=><div className="line" key={row.payee}><code>{row.payee}</code><strong>{units(row.amount)}</strong></div>)}
                 <p>{m.scope}</p>
                 <p>{m.acceptanceCriteria}</p>
               </div>

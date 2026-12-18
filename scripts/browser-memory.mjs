@@ -17,7 +17,7 @@ try {
     const url = new URL(request.url());
     const reply = replies.next();
     console.log(JSON.stringify({path: url.pathname + url.search, method: request.method(),
-      csrf: request.headers()["x-csrf-token"] || "", body: request.postData()}));
+      csrf: request.headers()["x-csrf-token"] || "", key:request.headers()["idempotency-key"],contentType:request.headers()["content-type"],body: request.postData()}));
     const response = JSON.parse((await reply).value);
     await route.fulfill({...response, contentType: "application/json"});
   });
@@ -48,10 +48,10 @@ try {
   await expect(history).toContainText("Please check outstanding obligations.");
   async function inspect(screen) {
     for(const width of [1440,768,390]){
-      await page.setViewportSize({width,height:960});
+      await page.setViewportSize({width,height:width===390?844:900});
       await page.evaluate(()=>window.scrollTo(0,0));
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),screen+" overflow "+width);
-      await page.screenshot({path:"test-results/"+screen+"-"+width+".png",fullPage:true});
+      await page.screenshot({path:(process.env.GF_PHASE?"docs/design/astryx/"+process.env.GF_PHASE+"/":"test-results/")+screen+"-"+width+".png",fullPage:false});
       const audit=await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();
       for (const violation of audit.violations)
         failures.push([screen,width,violation.id,violation.nodes[0].target]);
@@ -79,7 +79,7 @@ try {
   await page.getByRole("button",{name:/Mark this page read/}).click();
   await expect(page.getByRole("button",{name:"Mark read",exact:true})).toHaveCount(0);
   for(const [screen,label] of [
-    ["work","Project & milestones"], ["agreement","Agreement center"],
+    ["settings","Settings & integrations"],["work","Project & milestones"], ["agreement","Agreement center"],
     ["evidence","Evidence center"], ["dispute","Resolution file"],
     ["escrow","Escrow ledger"], ["dashboard","Workspace"],
   ]) {
@@ -92,6 +92,11 @@ try {
     }
     await inspect(screen);
   }
+  await page.getByRole("navigation",{name:"Workspace"}).getByRole("button",{name:"Evidence center"}).click();
+  await page.locator('input[name="summary"]').first().fill("Synthetic browser delivery");
+  await page.locator('input[type="file"]').first().setInputFiles({name:"review.txt",mimeType:"text/plain",buffer:Buffer.from("Synthetic delivery for browser QA")});
+  await page.getByRole("button",{name:"Record evidence",exact:true}).click();
+  await expect(page.getByText("Synthetic browser delivery",{exact:true}).first()).toBeVisible();
   assert.deepEqual(failures, []);
 } finally {
   await browser.close();

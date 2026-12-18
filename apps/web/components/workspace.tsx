@@ -10,6 +10,7 @@ import {
   verifyEvidenceIntegrity,
 } from "../lib/wallet";
 import { Detail, Dialog, Feedback, Field, Form, Json, Panel, text } from "./ui";
+import { Dispatch, Allocation, DisputeWindow, Recent, Status, type Destination } from "./dispatch";
 import Art from "./art";
 import { VersionComparison } from "./version-comparison";
 import { MilestoneManager } from "./milestone-manager";
@@ -82,7 +83,8 @@ export default function Workspace() {
       if(!match)return;
       setTransaction(null);setModal(null);setReviewed({});setMenu(false);
       setProjectId(match[1]);setRecordKey(match[2]);setSection("activity");
-      document.getElementById("main")?.focus();
+      document.getElementById("main")?.focus({preventScroll:true});
+    window.scrollTo(0,0);
     }
     route();
     window.addEventListener("hashchange",route);
@@ -233,7 +235,8 @@ export default function Workspace() {
     setSection(s);
     setMenu(false);
     setError(undefined);
-    document.getElementById("main")?.focus();
+    document.getElementById("main")?.focus({preventScroll:true});
+    window.scrollTo(0,0);
   }
   function records<K extends keyof Resources>(
     key: K,
@@ -281,7 +284,18 @@ export default function Workspace() {
       </button>
     ) : null;
   }
+  function reviewDeadline(m:S<"MilestoneSnapshot">,t:S<"TrancheView">){
+    if(t.state!=="SUBMITTED" || !/^0x[0-9a-f]{64}$/i.test(t.submissionRoot) ||
+      BigInt(t.submissionRoot)===0n || !(Number(t.submittedAt)>0 && Number(m.reviewSeconds)>0)) return null;
+    const end=new Date((Number(t.submittedAt)+Number(m.reviewSeconds))*1000);
+    return Number.isFinite(end.valueOf())?end.toISOString():null;
+  }
   async function prepare(input: S<"IntentCreate">) {
+    if(input.action==="ACCEPT"){
+      const m=resources.settlement?.milestones.find(row=>row.milestoneId===input.milestoneId);
+      const t=m?.tranches.find(row=>row.payee.toLowerCase()===input.payee?.toLowerCase());
+      if(!m || !t || !reviewDeadline(m,t)) throw Error("Refresh the submission root and deadline before acceptance.");
+    }
     const intent = await api<S<"IntentView">>(
       path("tx-intents"),
       "POST",
@@ -376,7 +390,7 @@ export default function Workspace() {
   function roles() {
     return project ? (
       <div className="role-line">
-        <span>{project.name}</span>
+        <span>Active version · {project.activeVersion==="0"?"None":"v"+project.activeVersion}</span>
         <span>
           {lead ? "Lead · " : ""}
           {party?.role || "Project participant"} · Chain {project.chainId}
@@ -422,7 +436,7 @@ export default function Workspace() {
         <main id="main" tabIndex={-1}>
           <section className="landing">
             <div className="kicker">GuildFlow / Independent teams</div>
-            <h1>An assembly for independent work.</h1>
+            <h1>Agree, deliver and settle together.</h1>
             <p>
               Agree on the work, collect the evidence and see exactly who gets
               paid.
@@ -494,84 +508,58 @@ export default function Workspace() {
     );
   }
   function workspace() {
-    return (
-      <>
-        <div className="dispatch">
-          <section className="cover">
-            <div className="cover-copy">
-              <div className="kicker">Active commission</div>
-              <h2>{project?.name || "Your next commission"}.</h2>
-              <p>
-                {project
-                  ? "Signed commitments and delivery in one place."
-                  : "Create a guild, bind your wallet and start a private project."}
-              </p>
-              <button
-                className="cover-link"
-                onClick={() => navigate(project ? "project" : "settings")}
-              >
-                {project ? "Open project ↗" : "Set up your workspace →"}
-              </button>
-            </div>
-            <Art />
-          </section>
-          <Panel title="Needs attention">
-            <nav className="queue">
-              {(client
-                ? ["client", "agreement", "escrow"]
-                : resolver
-                  ? ["dispute", "evidence", "agreement"]
-                  : ["project", "evidence", "agreement"]
-              ).map((s) => (
-                <button
-                  className="queue-row"
-                  key={s}
-                  onClick={() => navigate(s as Section)}
-                >
-                  <span>{labels[s as Section]}</span>
-                  <b>→</b>
-                </button>
-              ))}
-            </nav>
+    const items: [Destination,string,string][]=[];
+    if (!project) {
+      if(projectId)return <p role="status">Reading project…</p>;
+      items.push(["settings","Set up your workspace","Choose a project above, or bind a wallet and join a guild."]);
+    } else {
+      const ledger = resources.settlement;
+      const shares = ledger?.milestones.flatMap(m=>m.tranches) || [];
+      const open = shares.filter(t=>t.state==="DISPUTED");
+      if(open.length)items.push(["dispute",resolver?"Review assigned disputes":"Inspect disputed shares",open.length+" disputed · deadlines and statements"]);
+      if(client && shares.some(t=>t.state==="SUBMITTED"))
+        items.unshift(["client","Review submitted work",shares.filter(t=>t.state==="SUBMITTED").length+" submitted · inspect the evidence before accepting each share"]);
+      const signing=resources.agreements?.items.find(a=>a.status==="SIGNING");
+      if(signing)items.push(["agreement","Review candidate v"+signing.version,signing.signatures.length+" signatures recorded · check the complete terms"]);
+      if(resources.proposals?.items.some(p=>p.status==="OPEN"))
+        items.push(["agreement","Review proposed changes","Open proposal · votes are advisory"]);
+      if(resolver && !open.length)items.push(["dispute","Inspect resolution file","Check assigned cases and signed time limits."]);
+      if(contributor){
+        const task=resources.tasks?.items.filter(t=>t.assigneeId===identity?.user.id && ["TODO","IN_PROGRESS"].includes(t.status))
+          .sort((a,b)=>(a.dueDate||"9999").localeCompare(b.dueDate||"9999"))[0];
+        if(task)items.push(["project",task.title,task.status.replaceAll("_"," ")+(task.dueDate?" · Task due "+task.dueDate:" · No task date")]);
+        items.push(["evidence","Prepare delivery","Record work against your assigned task"]);
+      }
+      if(client)items.push(["evidence","Inspect delivery records","Verify provenance and compare against the signed criteria"]);
+      items.push(["agreement","Check commitments","Compare versions, dates and allocations"]);
+      if(!resolver)items.push(["project","Project obligations","Tasks and milestones"]);
+    }
+    return <>
+      <Dispatch go={navigate} role={party?.role || "Workspace"} items={items}
+        funds={project?<Panel title="Milestone funds">{settlementSummary()}</Panel>:null}/>
+      {project && <>
+        <p className="legend">Review index uses loaded records. Open each section for full history.</p>
+        <div className="lower">
+          <Recent key={project.id} id={project.id} revision={version}/>
+          <Panel title="Latest evidence">
+            {records("evidence",data=>data.items.length?data.items.slice(0,3).map(e=>
+              <button key={e.id} className="index-row" onClick={()=>showEvidence(e)}>
+                <span>{e.record.summary || "Evidence record"}<small>{e.record.verificationLevel}</small></span>↗
+              </button>):<p>No evidence has been recorded for this project.</p>)}
           </Panel>
-        </div>
-        {project && (
-          <div className="lower">
-            <Panel title="Latest evidence">
-              {records("evidence", (data) =>
-                data.items.length ? (
-                  data.items.slice(0, 3).map((e) => (
-                    <button
-                      key={e.id}
-                      className="record"
-                      onClick={() => showEvidence(e)}
-                    >
-                      <span>
-                        <strong>{e.record.summary || "Evidence record"}</strong>
-                        <small>{e.record.verificationLevel}</small>
-                      </span>
-                    </button>
-                  ))
-                ) : (
-                  <p>No evidence has been recorded for this project.</p>
-                ),
-              )}
-            </Panel>
-            <Panel title="Milestone funds">{settlementSummary()}</Panel>
-          </div>
-        )}
-      </>
-    );
+        </div></>}
+    </>;
   }
   function settlementSummary() {
     return records("settlement", (s) => (
       <>
+        <Allocation ledger={s} currency={currency}/>
         <p>
           Confirmed block {s.confirmedBlock} · Chain {s.chainId}
         </p>
         {Object.entries(s.summary).map(([k, v]) => (
           <div className="line" key={k}>
-            <span>{k}</span>
+            <span>{k==="budget"?"Funded":k.charAt(0).toUpperCase()+k.slice(1)}</span>
             <strong>
               {units(v)} <small>{currency}</small>
             </strong>
@@ -743,7 +731,7 @@ export default function Workspace() {
     return (
       <div className="read-grid">
         <div>
-          <Panel title="Signed commitments">
+          <Panel title="Agreements by version">
             <VersionComparison versions={resources.agreements?.items || []} />
             {records("agreements", (p) => (
               <>
@@ -753,7 +741,7 @@ export default function Workspace() {
                       <h3>
                         {a.manifest.title} · v{a.version}
                       </h3>
-                      <span>{a.status}</span>
+                      <Status text={a.status}/>
                     </div>
                     <p>{a.manifest.scope}</p>
                     <p>{a.manifest.acceptanceCriteria}</p>
@@ -879,6 +867,7 @@ export default function Workspace() {
           )}
         </div>
         <Panel title="Scope-change governance">
+          <p>Votes guide a proposal. Only a fully signed, activated agreement changes obligations.</p>
           {records("proposals", (p) => (
             <>
               {p.items.map((v) => (
@@ -941,7 +930,16 @@ export default function Workspace() {
     inspect(
       e.record.summary || "Evidence detail",
       <>
-        <p>Provenance {e.record.verificationLevel}</p>
+        <dl className="facts">
+        <dt>Source</dt><dd>{e.record.sourceType} · {e.record.sourceId}</dd>
+        <dt>Provenance</dt><dd>{e.record.verificationLevel.replaceAll("_"," ")}</dd>
+        <dt>Contributor</dt><dd>{e.record.contributor}</dd>
+        <dt>Task</dt><dd>{resources.tasks?.items.find(t=>t.id===e.record.taskId)?.title || e.record.taskId}</dd>
+        <dt>Milestone</dt><dd>{e.record.milestoneId}</dd>
+        <dt>Funding version</dt><dd>{resources.settlement?.milestones.find(m=>m.milestoneId===e.record.milestoneId)?.version || "Not verified"}</dd>
+        <dt>Integrity</dt><dd>Verify record and batch below</dd>
+        <dt>Quality</dt><dd>Requires human review</dd>
+        </dl>
         <p>Acceptance {e.acceptance}</p>
         <p>
           Source mapping and inclusion do not establish quality or authorship.
@@ -1058,7 +1056,7 @@ export default function Workspace() {
                     <b>↗</b>
                   </button>
                 ))}
-              {!p.items.length && <p>No evidence collected yet.</p>}
+              {!p.items.length ? <p>No evidence collected yet.</p> : filter!=="ALL" && !p.items.some(e=>e.record.verificationLevel===filter) && <p>No matches on loaded pages. Change the filter or load more records.</p>}
               {paged("evidence", p)}
             </>
           ))}
@@ -1264,7 +1262,7 @@ export default function Workspace() {
         <Panel
           title={
             section === "client"
-              ? "Submissions awaiting your review"
+              ? "Review by recipient"
               : "Fixed allocations"
           }
         >
@@ -1289,12 +1287,21 @@ export default function Workspace() {
                       <code>{t.payee}</code>
                       <div className="line">
                         <strong>{units(t.amount)} {currency}</strong>
-                        <span>{t.state}</span>
+                        <Status text={t.state}/>
                       </div>
                       <p>
                         Paid {units(t.paid)} · refunded {units(t.refunded)}{" "}
                         {currency}
                       </p>
+                      {client && t.state==="SUBMITTED" && <section className="notice">
+                        <strong>{reviewDeadline(m,t) ? "Review before "+reviewDeadline(m,t) : "Submission root or review time unavailable. Refresh before acceptance."}</strong>
+                        <p>Compare the submission root against the evidence proof and v{m.version} criteria.</p>
+                        <code>{t.submissionRoot}</code>
+                        <div className="actions">
+                          <button onClick={()=>navigate("evidence")}>Inspect evidence</button>
+                          <button onClick={()=>navigate("agreement")}>Read agreement</button>
+                        </div>
+                      </section>}
                       <Detail title="Submission and signed timeout policy">
                         <p>Root {t.submissionRoot}</p>
                         <p>
@@ -1309,7 +1316,7 @@ export default function Workspace() {
                         {client && t.state === "SUBMITTED" && (
                           <button
                             className="primary"
-                            disabled={busy}
+                            disabled={busy || !reviewDeadline(m,t)}
                             onClick={() =>
                               void run(() =>
                                 prepare({
@@ -1423,8 +1430,10 @@ export default function Workspace() {
                   className="agreement"
                 >
                   <h3>{d.tranche.state}</h3>
+                  <p>Milestone <code>{d.milestoneId}</code> · Funding version {resources.settlement?.milestones.find(m=>m.milestoneId===d.milestoneId)?.version || "unavailable"}</p>
                   <code>{d.tranche.payee}</code>
                   <p>{units(d.tranche.amount)} {currency}</p>
+                  <DisputeWindow ledger={resources.settlement} id={d.milestoneId} tranche={d.tranche}/>
                   <CaseNarratives
                     project={project!}
                     milestoneId={d.milestoneId}
@@ -1493,7 +1502,7 @@ export default function Workspace() {
                       {resolver ? "resolution" : "dispute"} transaction. No
                       financial action has executed.
                     </p>
-                    <p className="narrative-text">{body.rationale}</p>
+                    <p>Milestone {body.milestoneId} · Payee {body.payee}</p><p className="narrative-text">{body.rationale}</p>
                     {body.awardPayeeUnits && (
                       <p>Payee award {units(body.awardPayeeUnits)} {currency}</p>
                     )}
@@ -1522,7 +1531,7 @@ export default function Workspace() {
                         key={m.milestoneId + t.payee}
                         value={m.milestoneId + "|" + t.payee}
                       >
-                        {t.payee} · {units(t.amount)} {currency}
+                        {m.milestoneId} · v{m.version} · {t.payee} · {units(t.amount)} {currency}
                       </option>
                     )),
                 )}
@@ -1851,7 +1860,9 @@ export default function Workspace() {
         <div className="public-page">{landing()}</div>
       ) : (
         <div className="shell">
-          <aside className="navside">
+          <aside className="navside" onKeyDown={e=>{
+            if(menu && e.key==="Escape"){setMenu(false);e.currentTarget.querySelector<HTMLButtonElement>(".menutoggle")?.focus();}
+          }}>
             <a href="/" className="brand">
               <span className="logomark">▧</span>GuildFlow
             </a>
@@ -1877,7 +1888,7 @@ export default function Workspace() {
                     aria-current={section === s ? "page" : undefined}
                     onClick={() => navigate(s)}
                   >
-                    {s === "workspace" ? "Workspace" : labels[s]}
+                    <span className="rail-index" aria-hidden="true">{String(nav.indexOf(s)+1).padStart(2,"0")}</span>{s === "workspace" ? "Workspace" : labels[s]}
                   </button>
                 ))}
               </nav>
@@ -1902,7 +1913,7 @@ export default function Workspace() {
               <span>GuildFlow / {labels[section]}</span>
               <span className="sim">Test assets · no real value</span>
             </div>
-            <main id="main" tabIndex={-1}>
+            <main id="main" tabIndex={-1} data-section={section}>
               <div className="project-picker">
                 <label className="field">
                   Project
@@ -1943,7 +1954,7 @@ export default function Workspace() {
                   {errors.sync
                     ? "Chain index unavailable. Financial reads still require independent canonical verification."
                     : resources.sync
-                      ? `Chain index: ${resources.sync.status} · confirmed through ${resources.sync.confirmedThrough ?? "not indexed"} · reorgs ${resources.sync.reorgCount}`
+                      ? `Index · ${resources.sync.status}${resources.sync.confirmedThrough ? " · block "+resources.sync.confirmedThrough : ""}${resources.sync.reorgCount ? " · reorgs "+resources.sync.reorgCount : ""}`
                       : "Reading chain synchronization…"}
                   {resources.sync?.missingManifestVersions.length
                     ? ` · import missing immutable versions ${resources.sync.missingManifestVersions.join(", ")}`
@@ -1958,7 +1969,7 @@ export default function Workspace() {
                   })}
                 </Detail>}
               <header className="page-head">
-                <h1>{labels[section]}</h1>
+                <h1>{section==="workspace" && project ? project.name : labels[section]}</h1>
               </header>
               {section==="inbox" ? <Activity key={identity.user.id} openIssue={()=>{}}/> : errors.project ? (
                 <Feedback error={errors.project} />

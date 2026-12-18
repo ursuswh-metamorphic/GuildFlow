@@ -1,0 +1,66 @@
+import { chromium, expect } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+import {mkdirSync} from 'node:fs';
+const phase=process.argv[2],out="docs/design/astryx/"+phase;
+mkdirSync(out,{recursive:true});
+const b=await chromium.launch({channel:process.env.CI?undefined:"chrome"});
+try{
+const id="11111111-1111-4111-8111-111111111111";
+const addr=n=>"0x"+String(n).repeat(40);
+const parties=["CLIENT","CONTRIBUTOR","RESOLVER"].map((role,i)=>({role,userId:"u"+i,walletAddress:addr(i+1)}));
+const project={id,name:"Northstar launch · Synthetic",status:"ACTIVE",chainId:31337,leadUserId:"u1",activeVersion:"2",parties};
+const milestoneId="M1",tranches=["SUBMITTED","DISPUTED","SETTLED"].map((state,i)=>({state,payee:addr(i+4),amount:["150000000","30000000","120000000"][i],paid:i===2?"120000000":"0",refunded:"0",disputedAt:i===1?"1800000000":"0",reasonHash:"0x01",fallbackPayeeBps:5000}));
+const summary={budget:"300000000",paid:"120000000",refunded:"0",outstanding:"180000000"};
+const milestone={milestoneId,title:"Delivery",version:"2",...summary,tranches,reviewSeconds:"3600",resolutionSeconds:"3600",challengeSeconds:"60"};
+const settlement={chainId:31337,confirmedBlock:"81",summary,milestones:[milestone]};
+const record={summary:"Delivery · PR #42",verificationLevel:"SOURCE_VERIFIED",taskId:"t1",milestoneId,contributor:addr(4),sourceType:"GITHUB",sourceId:"42"};
+for(const role of ["landing","CLIENT","RESOLVER"]){
+const ctx=await b.newContext({viewport:{width:1440,height:900},reducedMotion:"reduce"});
+
+const page=await ctx.newPage();page.setDefaultTimeout(5000);const errors=[];page.on("pageerror",e=>errors.push(e.message));
+let attempted=false,complete=false;
+await page.route("**/api/v1/**",route=>{
+ const req=route.request(),name=new URL(req.url()).pathname.split("/").pop();
+ if(role==="landing")return route.fulfill({status:401,json:{}});
+ if(req.method()!=="GET"){
+ if(name!=="tx-intents"||req.postDataJSON().action!=="ACCEPT")errors.push("unexpected mutation");
+ attempted=true;return route.fulfill({status:503,json:{message:"Synthetic RPC unavailable"}});
+ }
+ const json={me:{user:{id:parties.find(p=>p.role===role).userId,email:"synthetic@example.com",displayName:role==="CLIENT"?"Lin":"Ren"},wallets:[],csrfToken:"synthetic"},projects:{items:[project]},[id]:project,settlement:complete?{...settlement,milestones:[{...milestone,tranches:tranches.map(t=>({...t,submittedAt:"1800000000",submissionRoot:"0x"+"b".repeat(64)}))}]}:settlement,proposals:{items:[{id:"change",rationale:"Review export criteria",status:"OPEN",type:"AMENDMENT",baseVersion:"2",votes:[],electorate:["u1"],changes:{scope:"Export public fields only",milestones:[]}}]},milestones:{items:[{milestone}]},sync:{status:"CURRENT",confirmedThrough:"81",missingManifestVersions:[],reorgCount:0},disputes:{items:[{milestoneId,tranche:tranches[1]}]},evidence:{items:[{id:"42",record,acceptance:"PENDING"}]}}[name]||{items:[]};
+ return route.fulfill({json});
+});
+await page.goto("http://127.0.0.1:3197");
+async function take(name){
+ for(const width of [1440,768,390]){
+ await page.setViewportSize({width,height:width===390?844:900});
+ await page.evaluate(async()=>{await document.fonts.ready;scrollTo(0,0)});
+ await page.screenshot({path:out+"/"+name+"-"+width+".png"});
+ if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth))errors.push(name+" overflow "+width);
+ let audit=await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();
+ for(const v of audit.violations)errors.push([name,width,v.id,v.nodes[0].target]);
+ }
+ await page.setViewportSize({width:1440,height:900});
+}
+if(role==="landing"){await page.locator("h1").first().waitFor();await take("landing")}
+else{
+await page.locator(".project-picker select").selectOption(id);await page.locator(".sync-state").waitFor();
+const nav=name=>page.getByRole("navigation",{name:"Workspace"}).getByRole("button",{name,exact:true}).click();
+if(role==="CLIENT"){
+await take("client-home");await nav("Evidence center");await page.getByText(record.summary,{exact:true}).first().click();
+await page.getByText(/Download authorized snapshot/).waitFor();await take("proof");
+await page.keyboard.press("Escape");await expect(page.getByText(record.summary,{exact:true}).first().locator("..").locator("..")).toBeFocused();await nav("Client acceptance");await take("client");await expect(page.getByRole("button",{name:"Inspect evidence",exact:true})).toBeVisible();
+const review=page.getByText("Review acceptance",{exact:true});
+await expect(review).toBeDisabled();
+complete=true;
+await page.getByRole("button",{name:"Refresh",exact:true}).click();
+await expect(review).toBeEnabled();
+await take("client-ready");
+await review.click();await expect(page.getByText("Synthetic RPC unavailable").first()).toBeVisible();expect(attempted).toBe(true);
+await nav("Agreement center");await page.getByText("AMENDMENT · OPEN",{exact:true}).click();
+await expect(page.getByText("Export public fields only",{exact:true})).toBeVisible();
+await take("proposal");
+}else{await nav("Resolution file");await page.getByText("DISPUTED",{exact:true}).first().waitFor();await take("resolver");await expect(page.locator("select[name=case]")).toContainText("M1 · v2")}
+}
+console.log(role,errors);if(errors.length)process.exitCode=1;await page.close();
+}
+}finally{await b.close()}

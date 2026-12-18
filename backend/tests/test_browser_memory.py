@@ -39,6 +39,7 @@ def test_human_review_in_browser(api):
         .status_code
         == 201
     )
+    upload = f"/api/v1/projects/{project['id']}/evidence/upload"
     lead = people[0]
     root = Path(__file__).resolve().parents[2]
     with subprocess.Popen(
@@ -55,7 +56,8 @@ def test_human_review_in_browser(api):
                 assert req["path"].startswith("/api/v1/")
                 assert req["method"] == "GET" or (
                     req["method"] == "POST"
-                    and req["path"] in ("/api/v1" + base + "/discussion", "/api/v1/inbox/read")
+                    and req["path"]
+                    in ("/api/v1" + base + "/discussion", "/api/v1/inbox/read", upload)
                 )
                 response = lead.client.request(
                     req["method"],
@@ -64,7 +66,8 @@ def test_human_review_in_browser(api):
                     headers={
                         "Origin": ORIGIN,
                         "X-CSRF-Token": req["csrf"],
-                        "Content-Type": "application/json",
+                        "Content-Type": req.get("contentType", "application/json"),
+                        **({"Idempotency-Key": req["key"]} if req.get("key") else {}),
                     },
                 )
                 browser.stdin.write(
