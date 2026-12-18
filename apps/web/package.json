@@ -6,15 +6,10 @@
     "dev": "next dev --hostname 127.0.0.1",
     "build": "next build",
     "start": "next start --hostname 0.0.0.0",
-    "typecheck": "next typegen && tsc --noEmit",
-    "astryx": "astryx",
-    "astryx:doctor": "astryx doctor --built ."
+    "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {
-    "@astryxdesign/core": "0.7.28",
-    "@astryxdesign/theme-neutral": "0.7.28",
     "@openzeppelin/merkle-tree": "1.0.8",
-    "@stylexjs/stylex": "0.19.2",
     "canonicalize": "5.1.0",
     "next": "16.4.6",
     "react": "19.3.1",
@@ -22,7 +17,6 @@
     "viem": "2.58.8"
   },
   "devDependencies": {
-    "@astryxdesign/cli": "0.7.28",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0"
   }

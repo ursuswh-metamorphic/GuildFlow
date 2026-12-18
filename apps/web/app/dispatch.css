@@ -1,5 +1,5 @@
 /* Modern Guild: actions first, confirmed records in a separate column. */
-body[data-edition="assembly"] {--notice:#ffe0aa;--rhythm:clamp(16px,2vw,28px);font-variant-numeric:tabular-nums}
+body[data-edition="shift"] {--notice:#ffe0aa;--rhythm:clamp(16px,2vw,28px);font-variant-numeric:tabular-nums}
 body .shell * {min-width:0;overflow-wrap:anywhere}
 body .shell main {padding-top:12px}
 body[data-edition] .shell h1 {font-size:clamp(35px,4vw,56px);line-height:1.04}
@@ -51,7 +51,7 @@ body[data-edition] .navside nav button {display:flex;gap:10px;align-items:baseli
 .shell .paper a {text-decoration:underline;text-underline-offset:4px}
 .shell .paper button,.shell .menutoggle,.sheet-top button,.project-picker button {min-height:44px}
 @media(min-width:1001px){
- body[data-edition="assembly"] .shell {grid-template-columns:211px minmax(0,1fr)}
+ body[data-edition="shift"] .shell {grid-template-columns:211px minmax(0,1fr)}
  .shell .navside {position:sticky;top:0;height:100vh;overflow-y:auto}
  .shell .navbody {flex:1}
  .shell .navbody .guild {margin:22px 8px}

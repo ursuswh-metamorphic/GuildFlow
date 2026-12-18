@@ -1,8 +1,6 @@
 "use client";
 import { useState, useEffect, type ReactNode } from "react";
-import { Theme } from "@astryxdesign/core/theme";
-import { Badge } from "@astryxdesign/core/Badge";
-import { neutralTheme } from "@astryxdesign/theme-neutral/built";
+
 import { api, units, type Schema } from "../lib/api";
 import Art from "./art";
 import { Panel } from "./ui";
@@ -10,7 +8,7 @@ import { eventLink } from "./activity";
 
 type Ledger = Schema<"SettlementView">;
 export function Status({text}:{text:string}) {
-  return <div className="record-state"><Theme theme={neutralTheme} mode="dark"><Badge label={text.replaceAll("_"," ")} /></Theme></div>;
+  return <div className="record-state" data-state={text}><span>{text.replaceAll("_"," ")}</span></div>;
 }
 export function DisputeWindow({ledger,id,tranche}:{ledger?:Ledger;id:string;tranche:Schema<"TrancheView">}) {
   if(tranche.state!=="DISPUTED")return null;
@@ -56,17 +54,18 @@ export function Recent({id,revision}:{id:string;revision:number}){
 }
 export type Destination="dispute"|"agreement"|"client"|"evidence"|"project"|"settings"|"activity";
 type Entry=[Destination,string,string];
-export function Dispatch({items,funds,role,go}:{items:Entry[];funds:ReactNode;role:string;go:(to:Destination)=>void}) {
+export function Dispatch({items,funds,role,go,secondary}:{secondary?:ReactNode;items:Entry[];funds:ReactNode;role:string;go:(to:Destination)=>void}) {
   const [first,...rest]=items;
   return <div className="dispatch-desk">
     <section className="priority">
       <div><div className="kicker">{role} / Next step</div>
         <h2>{first[1]}</h2><p>{first[2]}</p>
         <button className="primary" onClick={()=>go(first[0])}>{first[0]==="dispute"?"Review disputes":first[0]==="client"?"Review submissions":"Open "+first[0]} →</button>
+        {secondary}
       </div><Art/>
     </section>
     {funds}
-    {rest.length>0 && <Panel title="Review index" className="review-index">
+    {rest.length>0 && <Panel title="Related work" className="review-index">
       {rest.map(([to,title,hint],i)=><button className="index-row" key={i} onClick={()=>go(to)}>
         <span className="kicker">{String(i+1).padStart(2,"0")}</span><strong>{title}</strong><span>{hint}</span><b>↗</b>
       </button>)}

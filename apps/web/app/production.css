@@ -13,7 +13,7 @@
 body {
   color-scheme: dark;
 }
-body[data-edition="assembly"] .shell {
+body[data-edition="shift"] .shell {
   min-height: 100vh;
 }
 .navside nav button {
@@ -183,12 +183,12 @@ dialog .error {
     min-height: 44px;
   }
 }
-body[data-edition="assembly"] .paper .read-grid > form {
+body[data-edition="shift"] .paper .read-grid > form {
   grid-column: auto;
   grid-row: auto;
   border-top: 0;
 }
-body[data-edition="assembly"] .dispatch > .paper {
+body[data-edition="shift"] .dispatch > .paper {
   margin: 0;
 }
 .form-grid {
@@ -209,10 +209,10 @@ body[data-edition="assembly"] .dispatch > .paper {
   margin-bottom: 18px;
 }
 @media (max-width: 620px) {
-  body[data-edition="assembly"] .cover h2 {
+  body[data-edition="shift"] .cover h2 {
     font-size: 32px;
   }
-  body[data-edition="assembly"] .cover-copy p {
+  body[data-edition="shift"] .cover-copy p {
     font-size: 13px;
   }
   .role-line {
@@ -404,10 +404,10 @@ body[data-edition="assembly"] .dispatch > .paper {
   text-underline-offset: 4px;
 }
 @media (min-width: 621px) {
-  body[data-edition="assembly"] .activity-grid.read-grid > :first-child {
+  body[data-edition="shift"] .activity-grid.read-grid > :first-child {
     grid-column: 1;
   }
-  body[data-edition="assembly"] .activity-grid.read-grid > :nth-child(2) {
+  body[data-edition="shift"] .activity-grid.read-grid > :nth-child(2) {
     grid-column: 2;
   }
 }
