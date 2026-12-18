@@ -1,3 +1,7 @@
+# Product polish · 18 December 2026
+
+[Commands, counts, skips, failures and CI](../FINAL_PRODUCT_ACCEPTANCE.md) include the two settlement branches, restoration of encrypted evidence, native restart and [27 browser captures](../PRODUCT_POLISH_REPORT.md). Read each suite separately. [Remaining gates](../RELEASE_BLOCKERS.md).
+
 # Integration checks · 18 December 2026
 
 See the [execution ledger](../E2E_VERIFICATION_REPORT.md) for commands, failures, repeats, browser evidence and CI. The PostgreSQL time-zone regression and the human review flow have dedicated tests. Prior public-chain results below retain their original dates.

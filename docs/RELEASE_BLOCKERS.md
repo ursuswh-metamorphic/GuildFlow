@@ -1,0 +1,18 @@
+# Release boundaries · 18 December 2026
+
+Use this register for the polish sprint. The previous G1–G8 entries are historical checkpoints. "Blocks" applies to the original testnet MVP. The release target remains a controlled human-led demo.
+
+| Ref / status | Evidence, cause and impact | Next action and owner | Blocks |
+|---|---|---|---|
+| G1 · OUT_OF_SCOPE | Spec 02 requires a contributor lead and a separate client. Client creation would change enrollment and wallet roles. | Keep the current flow. Owner decision only for an extension. | No |
+| G2 · OWNER_DECISION_REQUIRED | 04 lists an archived state, 05 prohibits funded cancellation. No authorized terminal transition or retention policy. A request cannot close a project. | [Choose a policy](OWNER_DECISIONS_REQUIRED.md) before engineering it. | No |
+| G3 · LEGACY_LIMITATION | Migration 0017 stores one undated baseline for old tasks. Overwritten edits and votes have no earlier source. Imported chain events may lack observation dates. Old evidence cannot always identify a task revision. | Engineering must preserve these unknowns. Import primary evidence only if it exists. | No |
+| G3 · PARTIAL_SCALE_ACCEPTANCE | The activity SQL view filters authorized fields and paginates by time and key. There is no independent load qualification for large tenants. The inbox is a live view, so a resolved action can disappear between pages. Bounded advisory context can still refuse oversized projects. | Refresh the first page after state changes. Measure large-tenant query plans before hosting. Use manual workflow at context limits. Engineering. | No |
+| G4 · EXTERNAL_ACCEPTANCE | Test participants exercise prospective terms. Physical extension signing of a revised deadline has separate authorization requirements. | Owner and QA may schedule a controlled wallet session. No recurring revenue mechanism is in scope. | No for API and contract acceptance |
+| G5 · PARTIALLY_VERIFIED | Playwright checks synthetic screens through a TestClient bridge, including unavailable chain projections. It does not test real cookies through TLS, every role, or assistive technology. | Owner and QA should run remaining role, wallet replacement, zoom, keyboard and screen reader checks. | Blocks unrestricted UI sign-off |
+| G6 · EXTERNAL_DEPENDENCY_BLOCKED | Previous GitHub and testnet reports are dated. The sprint excludes live reauthorization and public transactions. | Verify callback reachability, installation and live wallet behavior separately before a new public demo. | No for local demo |
+| G7 · RESEARCH_BLOCKED | [RI-1 limitations](REMAINING_RESEARCH_GAPS.md) include missed actions and counterevidence. | Keep human review, no research promotion. Independent labels and unseen data are future research work. | No |
+| G8 · LOCAL_ENVIRONMENT_BLOCKED | G: reports Full Repair Needed. The Docker Desktop Linux engine pipe is unavailable and Windows blocked the temporary Anvil executable. Local Compose service restart was not run. | Use healthy storage and an authorized Docker host. Validate the full container topology there. No disk repair or policy change by this sprint. | No for native or CI testing |
+| G8 · EXTERNAL_DEPENDENCY_BLOCKED | No hosted ingress, managed secrets, external alerting or off-host restore authority. A synthetic database restore cannot certify operational recovery of an owner installation. | Operator must follow [release readiness](RELEASE_READINESS.md) before hosting. | Blocks hosted release |
+
+There is no external notification delivery and no external preference store. In-app notifications are informational, role-scoped and available without subscription. Signatures, transfers, disputes and approvals always use their existing authorization paths.

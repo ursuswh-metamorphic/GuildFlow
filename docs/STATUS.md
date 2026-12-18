@@ -1,3 +1,7 @@
+# Product polish · 18 December 2026
+
+Migration 0017 adds task history, project activity and personal read receipts. Linked discussion, scoped citations and notifications work without a provider. The deadline-only amendment and encrypted CI restore passed on isolated fixtures. [Acceptance](FINAL_PRODUCT_ACCEPTANCE.md) · [Screens](PRODUCT_POLISH_REPORT.md) · [Release gates](RELEASE_BLOCKERS.md) · [Policy decisions](OWNER_DECISIONS_REQUIRED.md). No hosted rollout, owner migration, public transaction or research change.
+
 # Product integration · 18 December 2026
 
 [Product review](PRODUCT_COMPLETION_REPORT.md) · [matrix](PRODUCT_COMPLETION_MATRIX.md) · [verification](E2E_VERIFICATION_REPORT.md) · [release gates](RELEASE_READINESS.md) · [research limits](REMAINING_RESEARCH_GAPS.md)

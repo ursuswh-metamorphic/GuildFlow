@@ -1,5 +1,11 @@
 # Local encrypted backup and isolated restore
 
+## CI-only synthetic drill · 18 December 2026
+
+[Current acceptance evidence](../FINAL_PRODUCT_ACCEPTANCE.md) covers migration 0017. The test runner obtains its own PostgreSQL service ID from GitHub Actions. It restores a disposable test schema into a fresh database inside that service. Do not point this helper at a retained container. The operator procedure below is independent.
+
+## Retained installation drill
+
 12 December2026: actual retained PostgreSQL backup is encrypted under a new32-byte data-protection key in a private NTFS directory outside Git/TEMP. This is not a wallet key. The authenticated AES-GCM archive includes a custom-format `pg_dump` and the matching existing evidence decryption key. The database dump/key never pass through plaintext temporary files or shell arguments. Archive publication is exclusive and atomic; existing archives/keys are not overwritten. Local sizes are bounded64MiB. No off-host transfer occurred.
 
 Use the locked Python environment from `backend`: `python -m scripts.private_backup create --private-directory <new-private-directory> --evidence-config <existing-local-evidence-config>`, then `verify --private-directory <same-directory>`. Create requires a new empty private directory and reads only the retained `guildflow-foundation-db-1`. An interrupted directory is not silently recreated or assigned replacement keys.

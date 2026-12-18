@@ -4,7 +4,11 @@
 
 [CI on d4045ac](https://github.com/ursuswh-metamorphic/GuildFlow/actions/runs/50222737307) passed 540 Python tests with one opt-in skip, then passed that browser test separately. Also passed 50 Foundry, 69 Node and 37 design tests. On isolated Anvil the clean run paid all 300 MOCK across six tranches. The dispute run paid 257 and refunded 43. Each run closed with zero outstanding and zero escrow token balance.
 
-## What changed
+## Product polish
+
+[Activity, history and inbox](PRODUCT_POLISH_REPORT.md) now cover earlier pages, pinned task revisions and captured sources. [Acceptance evidence](FINAL_PRODUCT_ACCEPTANCE.md) covers the deadline-only amendment and encrypted restore through 0017. See [release blockers](RELEASE_BLOCKERS.md) for current scope.
+
+## Earlier integration changes
 
 - 2b5f5ee normalizes transaction intent expiry to UTC. Repeating the same request now preserves the serialized expiry even when PostgreSQL reads it in a different time zone. No additional nonce or transaction is created.
 - 95ab765 adds migration 0016, typed links to tasks, milestone draft revisions, evidence and proposals, version-aware activity and separate correction, rejection and wording approval events. Actor identity comes from the session. A project lock, issue ownership, target lookup, base version and sequence guard writes. Model calls remain optional.
@@ -19,8 +23,8 @@ Use Agreement center for a prospective proposal. Record contributor votes separa
 ## Outstanding gates
 
 1. **Verified use** includes login and project isolation, manual review without a provider, immutable source pointers, version checks, and financial replay protection under the environments listed in the ledger.
-2. **Partial verification** includes screen-by-screen keyboard and physical extension behavior and a standalone deadline-only revision. Prior live results have dates and limited scope.
-3. **Engineering and policy** include the capped discussion and loaded record selectors, general notifications, terminal project status and literal client creation. See G1–G5. The current creator is a contributor lead. Funded cancellation is prohibited. No new power was assigned to any role.
+2. **Partial verification** includes physical extension behavior and manual accessibility. The API and Anvil deadline-only path passed.
+3. **Policy** preserves lead creation. Terminal project authority remains undecided. See [owner decisions](OWNER_DECISIONS_REQUIRED.md).
 4. **Research** remains isolated. [Open issues](REMAINING_RESEARCH_GAPS.md) include decomposition, retrieval, scope and negotiation quality. No promotion or extra model request occurred.
 5. **External operations** require [release checks](RELEASE_READINESS.md) before hosting. No new public transaction, deployment, participant decision or owner database update occurred.
 

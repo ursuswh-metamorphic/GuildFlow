@@ -2,7 +2,11 @@
 
 The [matrix](PRODUCT_COMPLETION_MATRIX.md) separates the original lead-created project model from the requested client-created variant. No owner identities, public broadcasts, external inference, hosted resources or live OAuth callbacks were needed. Observations on browser screenshots use synthetic records.
 
-## Verified Linux CI
+## Current verification
+
+[Eight scenarios, CI, restart and encrypted restore](FINAL_PRODUCT_ACCEPTANCE.md) supersede earlier limits on discussion length, history, inbox and deadline testing. See [browser captures](PRODUCT_POLISH_REPORT.md) and [remaining gates](RELEASE_BLOCKERS.md).
+
+## Earlier Linux CI
 
 [Run 50222737307](https://github.com/ursuswh-metamorphic/GuildFlow/actions/runs/50222737307) on d4045ac1d5d50ef97e91164741c4251908620da9 completed successfully. The preceding 95ab765 run was superseded. No public-chain receipt was produced or required for these isolated tests.
 
