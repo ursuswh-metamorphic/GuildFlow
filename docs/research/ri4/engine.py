@@ -9,7 +9,7 @@ import compact as c
 import model as m
 from tracker import step, valid
 
-ARMS = ["B1", "B0", "B2", "B3", "C0", "C2", "H1", "H2", "H3", "H4", "H5"]
+ARMS = ["B1", "B0", "B2", "B3", "C0", "C2", "R1", "H1", "H2", "H3", "H4", "H5"]
 NAMED = {"C0", "C2"}
 PATCH = {"C2", "B2", "B3", "H2", "H3", "H4", "H5"}
 GRAPH = {"H1", "H2", "H3", "H4", "H5"}
@@ -19,7 +19,7 @@ SPARSE = """\nUPDATE exception: ONLY emit [3,"ID",{"condition":"by noon"}] or an
 
 
 def spec(mode):
-    if mode == "B1":
+    if mode in ("B1", "R1"):
         return c.SPEC
     s = c.SPEC + BASE
     if mode in PATCH:
@@ -53,7 +53,7 @@ def rank(q, edges, graph):
 
 def make(d, i, mode):
     q = c.query(d, i, "compact")
-    if mode != "B1":
+    if mode not in ("B1", "R1"):
         ex = (
             {"condition": "by monday"}
             if mode in PATCH
@@ -132,6 +132,65 @@ def review(e, t, live):
     )
 
 
+def locate(live, turn, mode):
+    """Only target an item if the score has a unique winner."""
+    if not live:
+        return None
+    if mode == "recent":
+        return next(reversed(live))
+    pool = {k: v for k, v in live.items() if v["speaker"] == turn["speaker"]}
+    if len(pool) == 1:
+        return next(iter(pool))
+    if mode == "owner" or not pool:
+        return None
+    words = set(re.findall(r"\w+", turn["text"].lower()))
+
+    # Inflection heuristic. An exact match and a stem hit receive the same weight.
+    def rank(v):
+        return sum(
+            any(w == a or (len(a) >= 4 and w.startswith(a)) for w in words)
+            for a in re.findall(r"\w+", v["action"] + " " + v["object"])
+        )
+
+    scores = {k: rank(v) for k, v in pool.items()}
+    best = max(scores.values())
+    winners = [k for k, n in scores.items() if n == best]
+    return winners[0] if len(winners) == 1 else None
+
+
+def propose(live, t, mode):
+    key = locate(live, t, mode)
+    if key is None:
+        return {}
+    row = {k: live[key][k] for k in sorted(c.KEYS)}
+    text = t["text"].lower().rstrip(".!?")
+    qualifier = re.search(
+        r"\b(?:after|before|by|unless|if|trước|sau khi|nếu|trừ khi) .+$", text
+    )
+    if qualifier:
+        row["condition"] = qualifier[0]
+    elif re.search("remove exception|drop exception|bỏ .*ngoại lệ", text):
+        row["condition"] = ""
+    if re.search(r"\b(should|advisory|nên)\b", text):
+        row["modality"] = "SHOULD"
+    elif re.search(r"\b(may|optional|tùy chọn)\b", text):
+        row["modality"] = "MAY"
+    number = re.search(r"\b\d+\b", text)
+    if number and not qualifier:
+        row["object"] = re.sub(r"\b\d+\b", number[0], row["object"], count=1)
+    if all(v == live[key][k] for k, v in row.items()):
+        return {}
+    return {"target": key, "op": "UPDATE", "items": [row]}
+
+
+def route(event, state, turn, index, mode):
+    if mode == "R1":
+        patch = propose(state, turn, "owner_action")
+        if valid(state, turn, index, patch):
+            return patch
+    return event
+
+
 def run(part, mode):
     import torch
 
@@ -150,7 +209,7 @@ def run(part, mode):
         logs = m.generate([(spec(mode), q) for q in queries], 240, "[")
         for d, r, q in zip(batch, logs, queries, strict=True):
             t = d["turns"][i]
-            e = decode(r["raw"], d["state"], mode)
+            e = route(decode(r["raw"], d["state"], mode), d["state"], t, i, mode)
             rejected = mode in ("H4", "H5") and not review(e, t, d["state"])
             if rejected:
                 e = {}

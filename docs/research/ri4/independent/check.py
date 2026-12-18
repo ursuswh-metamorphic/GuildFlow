@@ -90,7 +90,9 @@ def check():
                     zip(doc["turns"], run["rows"][str(i)], strict=True)
                 ):
                     (call,) = row["calls"]
-                    e = engine.decode(call["raw"], live, mode)
+                    e = engine.route(
+                        engine.decode(call["raw"], live, mode), live, t, j, mode
+                    )
                     rejected = mode in ("H4", "H5") and not engine.review(e, t, live)
                     if rejected:
                         e = {}
