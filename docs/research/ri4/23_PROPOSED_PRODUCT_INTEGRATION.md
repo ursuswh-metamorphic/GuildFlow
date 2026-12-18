@@ -1,0 +1,11 @@
+# Proposed integration after review only
+
+No shadow adapter was connected. [Actual architecture](../../ai/ARCHITECTURE.md) already has a version-checked context builder, reviewable analysis, grounding and deterministic impact traversal. Preserve those services.
+
+1. A future read-only projection accepts trusted project, thread, chain, agreement version, manifest digest, source IDs/digests, authenticated speaker, event index and prior snapshot digest. Resolve raw content through existing access control. Quarantine external instructions. Keep signed obligations immutable and out of the tentative write set.
+2. Emit a proposal with request ID, actor, source turn, literal intervals, optional unresolved terms, operation, stable requirement ID, predecessor revision, old and proposed values and typed relation candidates. Mint identity outside the model. Revision identity binds the scope, predecessor and canonical event. Use observed order. Effective dates require an authoritative record. Retain original text and links for corrections.
+3. Validate schema, authority, context integrity, replay status and cited bytes. Compare prior revision and old fields atomically. A stale response requires new review. Preserve unrelated fields and references. A duplicate edit changes nothing. Keep dissent bound to its original revision even on supersession. Do not infer support for the new version.
+4. Check missing and contradictory evidence independently. Surface alternatives and unsupported assumptions. Unknown confidence is null. Disagreement, vague scope, polarity changes and missing targets trigger clarification. Never silently redirect a request to an eligible target. A model failure keeps the previous state and a separate audit reason.
+5. Persist only reviewed, isolated advisory history with append-only events, project-scoped idempotency, checkpoint and reproducible snapshots. A projection can map verified candidate links to existing impact paths. Present them to human reviewers before any negotiation timing or options. The existing ProMediate-inspired stages remain advisory. No generated record can approve a proposal, sign, delegate funds or mutate entitlements.
+
+Deployment requires a new decision after independent human labels, access review, concurrent-update tests and all gates. Do not feed real project history to this research runner.

@@ -1,0 +1,82 @@
+{
+  "C0": {
+    "counts": {
+      "single_wrapper": 33,
+      "decoded": 26,
+      "valid": 13,
+      "update_recognized": 4,
+      "not_json": 1
+    },
+    "metrics": {
+      "jga": 0.11765,
+      "changed": 0.10714,
+      "valid": 0.38235,
+      "op": 0.35294,
+      "event": 0.23529,
+      "accepted": 0.23529,
+      "persist": 0.3913,
+      "target": 0.10526,
+      "wrong_target": 0.0,
+      "stance": 0.14286,
+      "abstain": 0.0,
+      "condition": 0.4375,
+      "negative": 0.66667,
+      "modality": 0.33333,
+      "atomicity": 0.77778,
+      "speaker": 0.64706,
+      "correction": 0.1,
+      "withdraw": 0.0,
+      "late": 0.0,
+      "first": 0.22222,
+      "reference_cross": 0.14286,
+      "unsupported": 0.5,
+      "precision": 0.5,
+      "recall": 0.2381,
+      "false_change": 0.0,
+      "f1": 0.32258,
+      "delta": 0.2439,
+      "raw_delta": 0.16129,
+      "state_f1": 0.31111
+    }
+  },
+  "C2": {
+    "counts": {
+      "single_wrapper": 32,
+      "decoded": 24,
+      "valid": 14,
+      "update_recognized": 0,
+      "not_json": 2
+    },
+    "metrics": {
+      "jga": 0.14706,
+      "changed": 0.14286,
+      "valid": 0.41176,
+      "op": 0.35294,
+      "event": 0.23529,
+      "accepted": 0.23529,
+      "persist": 0.52174,
+      "target": 0.05263,
+      "wrong_target": 0.0,
+      "stance": 0.14286,
+      "abstain": 0.0,
+      "condition": 0.5,
+      "negative": 0.33333,
+      "modality": 0.38095,
+      "atomicity": 0.88889,
+      "speaker": 0.88235,
+      "correction": 0.0,
+      "withdraw": 0.0,
+      "late": 0.0,
+      "first": 0.27778,
+      "reference_cross": 0.14286,
+      "unsupported": 0.5,
+      "precision": 0.5,
+      "recall": 0.28571,
+      "false_change": 0.0,
+      "f1": 0.36364,
+      "delta": 0.2381,
+      "raw_delta": 0.16129,
+      "state_f1": 0.34951
+    }
+  }
+}
