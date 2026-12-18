@@ -5,6 +5,7 @@ from fastapi import FastAPI, Response
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
+from app.activity import router as activity_router
 from app.agreements.chain import RegistryRPC
 from app.agreements.router import router as agreements_router
 from app.auth.mail import SMTPMailer
@@ -86,6 +87,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(reconciliation_router)
     app.include_router(agreements_router)
     app.include_router(work_items_router)
+    app.include_router(activity_router)
     app.include_router(integrations_router)
     app.include_router(evidence_router)
     app.include_router(settlement_router)

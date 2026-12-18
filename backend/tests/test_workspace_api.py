@@ -43,6 +43,10 @@ def test_invitation_email_expiry_replay_and_scope(api):
     invite = lead.post(
         f"/guilds/{guild['id']}/invites", {"email": receiver.user["email"], "role": "member"}
     )
+    key = "invite/" + invite.json()["id"]
+    assert receiver.get("/inbox").json()["items"][0]["event_key"] == key
+    assert attacker.get("/inbox").json()["items"] == []
+    assert attacker.post("/inbox/read", {"keys": [key]}).status_code == 404
     token = api.state.mailer.token(receiver.user["email"])
     assert attacker.post("/invites/accept", {"token": token}).status_code == 401
     with Session(api.state.engine) as db, db.begin():

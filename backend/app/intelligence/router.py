@@ -373,25 +373,36 @@ def analysis_view(row):
 def overview(
     project_id: UUID,
     request: Request,
+    issueId: UUID | None = None,
+    before: int | None = Query(default=None, ge=1, le=2147483647),
     identity: Actor = Depends(actor),
     db: Session = Depends(database),
 ):
     project_access(db, project_id, identity)
+    watermark = sequence(db, project_id)
     events = db.scalars(
         select(DiscussionEvent)
         .where(DiscussionEvent.project_id == project_id)
+        .where(DiscussionEvent.sequence <= watermark)
+        .where(DiscussionEvent.sequence < before if before else True)
+        .where(DiscussionEvent.issue_id == issueId if issueId else True)
         .order_by(DiscussionEvent.sequence.desc())
         .limit(100)
     ).all()
     issues = db.scalars(
         select(NegotiationIssue)
         .where(NegotiationIssue.project_id == project_id)
-        .order_by(NegotiationIssue.created_at.desc())
+        .order_by(
+            (NegotiationIssue.id == issueId).desc(),
+            NegotiationIssue.created_at.desc(),
+            NegotiationIssue.id,
+        )
         .limit(30)
     ).all()
     jobs = db.scalars(
         select(AnalysisJob)
         .where(AnalysisJob.project_id == project_id)
+        .where(AnalysisJob.issue_id == issueId if issueId else True)
         .order_by(AnalysisJob.created_at.desc())
         .limit(20)
     ).all()
@@ -433,7 +444,7 @@ def overview(
         ],
         analyses=[analysis_view(j) for j in jobs],
         providerConfigured=request.app.state.settings.ai_enabled,
-        nextSequence=sequence(db, project_id),
+        nextSequence=watermark,
     )
 
 
@@ -466,15 +477,6 @@ def create_issue(
     project = project_access(db, project_id, identity, lock=True)
     if project.status == "ARCHIVED":
         raise conflict("Archived projects cannot open negotiation issues.")
-    if (
-        db.scalar(
-            select(func.count())
-            .select_from(NegotiationIssue)
-            .where(NegotiationIssue.project_id == project_id)
-        )
-        >= 30
-    ):
-        raise APIError(422, "AI_ISSUE_LIMIT", "This MVP supports 30 issues per project.")
     row = NegotiationIssue(project_id=project_id, title=payload.title, created_by=identity.user.id)
     db.add(row)
     db.flush()
@@ -565,8 +567,6 @@ def discuss(
         raise conflict("Discussion changed; refresh before posting.")
     if payload.issueId:
         issue_for(db, payload.issueId, project_id)
-    if current_sequence >= 100:
-        raise APIError(422, "AI_DISCUSSION_LIMIT", "This MVP supports 100 project events.")
     row = DiscussionEvent(
         project_id=project_id,
         sequence=current_sequence + 1,

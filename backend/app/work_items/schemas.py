@@ -1,3 +1,4 @@
+from datetime import date
 from typing import Literal
 from uuid import UUID
 
@@ -21,6 +22,8 @@ class MilestoneView(Input):
 
 
 class TaskCreate(Input):
+    description: str = Field(default="", max_length=8000)
+    dueDate: date | None = Field(default=None, strict=False)
     milestoneId: Bytes32
     assigneeId: ApiUUID
     title: str = Field(min_length=1, max_length=160)
@@ -28,6 +31,8 @@ class TaskCreate(Input):
 
 
 class TaskUpdate(Input):
+    description: str | None = Field(default=None, max_length=8000)
+    dueDate: date | None = Field(default=None, strict=False)
     expectedRevision: int = Field(ge=1)
     assigneeId: ApiUUID | None = None
     title: str | None = Field(default=None, min_length=1, max_length=160)

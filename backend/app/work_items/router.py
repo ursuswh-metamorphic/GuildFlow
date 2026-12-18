@@ -84,6 +84,8 @@ def task_view(task):
         milestoneId=task.milestone_id,
         assigneeId=task.assignee_id,
         title=task.title,
+        description=task.description,
+        dueDate=task.due_date,
         acceptanceCriteria=task.acceptance_criteria,
         status=task.status,
         revision=task.revision,
@@ -208,8 +210,11 @@ def create_task(
         milestone_id=payload.milestoneId,
         assignee_id=payload.assigneeId,
         title=payload.title,
+        description=payload.description,
+        due_date=payload.dueDate,
         acceptance_criteria=payload.acceptanceCriteria,
     )
+    db.scalar(select(func.set_config("guildflow.actor", str(identity.user.id), True)))
     db.add(task)
     db.flush()
     return task_view(task)
@@ -248,6 +253,7 @@ def update_task(
     db.refresh(task, with_for_update=True)
     if project.status == "ARCHIVED" or task.revision != payload.expectedRevision:
         raise conflict("The task revision is stale or project is archived.")
+    db.scalar(select(func.set_config("guildflow.actor", str(identity.user.id), True)))
     if payload.status is not None:
         if task.assignee_id != identity.user.id:
             raise APIError(403, "FORBIDDEN", "Only the assignee updates task coordination status.")
@@ -255,8 +261,10 @@ def update_task(
     edits = {
         k: v
         for k, v in payload.model_dump(exclude={"status", "expectedRevision"}).items()
-        if v is not None
+        if v is not None or (k == "dueDate" and k in payload.model_fields_set)
     }
+    if not edits and payload.status is None:
+        raise conflict("No changes requested.")
     if edits:
         if identity.user.id != project.lead_user_id:
             raise APIError(403, "FORBIDDEN", "Only the lead edits unsigned task metadata.")
@@ -265,6 +273,10 @@ def update_task(
         if "assigneeId" in edits:
             contributor(db, project, edits["assigneeId"])
             task.assignee_id = edits["assigneeId"]
+        if "description" in edits:
+            task.description = edits["description"]
+        if "dueDate" in edits:
+            task.due_date = edits["dueDate"]
         if "title" in edits:
             task.title = edits["title"]
         if "acceptanceCriteria" in edits:

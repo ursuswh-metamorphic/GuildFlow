@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import date, datetime
 from uuid import UUID, uuid4
 
 from sqlalchemy import (
@@ -44,6 +44,8 @@ class Task(Base):
     project_id: Mapped[UUID] = mapped_column(ForeignKey("projects.id"), index=True)
     milestone_id: Mapped[str] = mapped_column(String(66))
     assignee_id: Mapped[UUID] = mapped_column(ForeignKey("users.id"))
+    description: Mapped[str] = mapped_column(Text, default="")
+    due_date: Mapped[date | None]
     title: Mapped[str] = mapped_column(String(160))
     acceptance_criteria: Mapped[str] = mapped_column(Text)
     status: Mapped[str] = mapped_column(String(16), default="TODO")
