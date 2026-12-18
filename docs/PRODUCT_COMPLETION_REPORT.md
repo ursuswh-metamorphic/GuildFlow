@@ -1,3 +1,31 @@
+# Product integration review · 18 December 2026
+
+**Decision: retain the testnet review gate.** Core collaboration and payments can be exercised without configuring a model. The sprint has open acceptance items. The [matrix](PRODUCT_COMPLETION_MATRIX.md) maps each baseline requirement and gap to code, impact, required action and MVP consequence. The [run ledger](E2E_VERIFICATION_REPORT.md) includes failed attempts, fixtures and skipped suites.
+
+[CI on d4045ac](https://github.com/ursuswh-metamorphic/GuildFlow/actions/runs/50222737307) passed 540 Python tests with one opt-in skip, then passed that browser test separately. Also passed 50 Foundry, 69 Node and 37 design tests. On isolated Anvil the clean run paid all 300 MOCK across six tranches. The dispute run paid 257 and refunded 43. Each run closed with zero outstanding and zero escrow token balance.
+
+## What changed
+
+- 2b5f5ee normalizes transaction intent expiry to UTC. Repeating the same request now preserves the serialized expiry even when PostgreSQL reads it in a different time zone. No additional nonce or transaction is created.
+- 95ab765 adds migration 0016, typed links to tasks, milestone draft revisions, evidence and proposals, version-aware activity and separate correction, rejection and wording approval events. Actor identity comes from the session. A project lock, issue ownership, target lookup, base version and sequence guard writes. Model calls remain optional.
+- d4045ac restores access to the cited requirement beyond the latest 20 jobs, scopes preview display to the selected issue, agreement and sequence, and adds scenario coverage for contradictory dialogue, client requests and the all-accepted path.
+
+## How to use the manual path
+
+Open Agreement intelligence in the project. Create an issue, choose the relevant record and post the request. Anyone with project access can read the issue and distinguish prior agreement versions. For a saved suggestion, inspect citations and unresolved questions, then record a correction, rejection or approval of wording with an explanation. Expand the event to compare the original. A new message invalidates the previous analysis snapshot. If the provider is unavailable, continue with ordinary messages and the manual proposal wizard.
+
+Use Agreement center for a prospective proposal. Record contributor votes separately and review all required signatures. A comment or request to finish never replaces an on-chain action. Use Evidence center for a manual task upload, then verify the batch independently. Escrow ledger and the dispute process remain the authoritative financial paths.
+
+## Outstanding gates
+
+1. **Verified use** includes login and project isolation, manual review without a provider, immutable source pointers, version checks, and financial replay protection under the environments listed in the ledger.
+2. **Partial verification** includes screen-by-screen keyboard and physical extension behavior and a standalone deadline-only revision. Prior live results have dates and limited scope.
+3. **Engineering and policy** include the capped discussion and loaded record selectors, general notifications, terminal project status and literal client creation. See G1–G5. The current creator is a contributor lead. Funded cancellation is prohibited. No new power was assigned to any role.
+4. **Research** remains isolated. [Open issues](REMAINING_RESEARCH_GAPS.md) include decomposition, retrieval, scope and negotiation quality. No promotion or extra model request occurred.
+5. **External operations** require [release checks](RELEASE_READINESS.md) before hosting. No new public transaction, deployment, participant decision or owner database update occurred.
+
+---
+
 # GuildFlow product completion checkpoint — 12 December 2026
 
 ## 1. Executive summary

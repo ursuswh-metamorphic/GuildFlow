@@ -1,3 +1,9 @@
+# Product integration · 18 December 2026
+
+[Product review](PRODUCT_COMPLETION_REPORT.md) · [matrix](PRODUCT_COMPLETION_MATRIX.md) · [verification](E2E_VERIFICATION_REPORT.md) · [release gates](RELEASE_READINESS.md) · [research limits](REMAINING_RESEARCH_GAPS.md)
+
+Migration 0016 is required for scoped discussion links and append-only human reviews. Payment intent expiry now uses UTC consistently. No owner database migration, new inference or public execution. Client initiation and project closure policy remain open. The historical sections below describe earlier checkpoints.
+
 # Research checkpoint · 17 December 2026
 
 [Requirement Intelligence RI-1](research/requirement-intelligence/SPRINT_STATUS.md) completed the bounded pilot and offline comparisons. [Findings](research/requirement-intelligence/FINAL_REPORT.md) include 100 engineering-authored discussions and 10 new Groq Free requests. Strong literal recovery on short validation cases did not transfer to discourse stress tests. Keep existing safeguards and defer promotion pending independent labels. No product, deployment or financial changes.

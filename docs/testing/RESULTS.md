@@ -1,3 +1,7 @@
+# Integration checks · 18 December 2026
+
+See the [execution ledger](../E2E_VERIFICATION_REPORT.md) for commands, failures, repeats, browser evidence and CI. The PostgreSQL time-zone regression and the human review flow have dedicated tests. Prior public-chain results below retain their original dates.
+
 # Research checks · 17 December 2026
 
 ## Requirement Intelligence RI-1
