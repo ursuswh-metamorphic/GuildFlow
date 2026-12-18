@@ -1,0 +1,143 @@
+{
+  "generator": "8ca816a07c115a17e69580e8a1399681f2abe7718638fc978fb964d939d2e750",
+  "runs": "ef27f5bc8a24102530761c1880d248a5a7301acb8b5050fb3022fbfaaeaebf75",
+  "prefix": "67af4cb836aa53c49e5ba7f9b5c461a7a6baa8967c1676f6bfdbcdc31abfdbf4",
+  "model": {
+    "model": "Qwen/Qwen3-8B",
+    "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "precision": "NF4",
+    "context": 3072,
+    "max_output": 240,
+    "batch": 7,
+    "temperature": 0,
+    "thinking": false,
+    "seed": 314159,
+    "shots": 2
+  },
+  "env": {
+    "python": "3.13.18",
+    "gpu": "Tesla T4",
+    "torch": "2.14.1+cu130",
+    "transformers": "4.57.3",
+    "accelerate": "1.12.0",
+    "bitsandbytes": "0.48.2"
+  },
+  "totals": {
+    "calls": 96,
+    "tokensIn": 84378,
+    "tokensOut": 2149,
+    "seconds": 232.43099318199802
+  },
+  "leading": {
+    "[2": 94,
+    "[{": 2
+  },
+  "liveTargets": 3,
+  "order": [
+    "event",
+    "state",
+    "target"
+  ],
+  "scores": {
+    "8-full": [
+      0,
+      0,
+      0
+    ],
+    "8-flat": [
+      0,
+      0,
+      0
+    ],
+    "8-graph": [
+      0,
+      0,
+      0
+    ],
+    "8-origin": [
+      0,
+      0,
+      0
+    ],
+    "8-none": [
+      0,
+      0,
+      0
+    ],
+    "16-full": [
+      0,
+      0,
+      0
+    ],
+    "16-flat": [
+      0,
+      0,
+      0
+    ],
+    "16-graph": [
+      0,
+      0,
+      0
+    ],
+    "16-origin": [
+      0,
+      0,
+      0
+    ],
+    "16-none": [
+      0,
+      0,
+      0
+    ],
+    "32-full": [
+      0,
+      0,
+      0
+    ],
+    "32-flat": [
+      0,
+      0,
+      0
+    ],
+    "32-graph": [
+      0,
+      0,
+      0
+    ],
+    "32-origin": [
+      0,
+      0,
+      0
+    ],
+    "32-none": [
+      0,
+      0,
+      0
+    ],
+    "64-full": [
+      0,
+      0,
+      0
+    ],
+    "64-flat": [
+      0,
+      0,
+      0
+    ],
+    "64-graph": [
+      0,
+      0,
+      0
+    ],
+    "64-origin": [
+      0,
+      0,
+      0
+    ],
+    "64-none": [
+      0,
+      0,
+      0
+    ]
+  }
+}

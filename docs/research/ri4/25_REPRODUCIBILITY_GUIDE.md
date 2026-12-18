@@ -31,3 +31,21 @@ The actual recorded sequence used bash launch.sh dev B1 B0 B2 B3 H1 H2 H3 H4 H5,
 ## Operational record
 
 Initial Python inspection with the legacy Windows encoding failed. UTF-8 source reading corrected it. A whitespace check flagged trailing empty lines and Ruff flagged import, dictionary and context-manager style. Corrected before release. The WSL mount warning did not prevent access to this checkout. T4 model loading dominated startup. Greedy generation ignored sampling flags. CLI progress messages and temporary connection checks are not counted as model calls. An early scheduler was configured for nine arms and then eleven. After registering additional development variants the complete-cohort assertion stopped early locks. Partial cohorts must never seal or initiate evaluation.
+
+## Completed verification
+
+The final release used Python with -B from this directory. The public replay commands above and full local data/validate.py passed. All 18 full runs passed row-level replay. Twelve development and four validation runs also passed independent/check.py. The 26 prior oracle rows matched. Six release tests, one targeted guard test and four patch tests passed. Ruff lint and format checks passed. The public annotation key is withheld by design. No full product suite was run for this isolated slice.
+
+Additional commands for recreating the post-lock tables in a scratch copy:
+
+~~~sh
+python -B unwrap.py
+python -B invariants.py dev
+python -B invariants.py val
+python -B summaries.py
+python -B audit_delay.py
+~~~
+
+Only the local evaluator can also run invariants.py test. The first delay audit imported the Colab-only module before the local model-path bootstrap. Moving that import after the offline loader fixed it. For future replications use POSIX-relative paths in all digests. If sealing on Windows normalize separators in serialized file names before transfer. The validation transfer initially stopped on backslashes, before any validation inference. Its path-only correction kept every hash. The Ubuntu test lock used forward slashes. Test results were computed once under that lock.
+
+No production keys or deployment resources were required. The saved model artifacts include generated strings. Never execute them as code. The GPU and CPU controls intentionally have different clocks, field targets and input privileges.

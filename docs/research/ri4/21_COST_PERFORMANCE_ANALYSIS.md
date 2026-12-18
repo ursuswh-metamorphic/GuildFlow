@@ -1,0 +1,12 @@
+# Quality and cost
+
+Qwen/Qwen3-8B b968826d9c46dd6066d109eabc6255188de91218. Colab Tesla T4, NF4 double quantization and FP16 computation, no thinking, no sampling, seed 314159. Same cap of 3,072 tokens including at most 240 generated per message. No paid inference service. One logical message per stage. Six discussions batched, shrinking at the end. Times are throughput measurements on one session without randomized order or replications.
+
+- [Main registry](results/registry.json) covers 18 complete trajectories over repeated splits, 612 logical calls, 410,070 input and 10,227 generated tokens, 1,261.18 s in timed runs. Twelve dev arms, four validation and two test. [Delay](results/delay.json) adds 96 actual logical calls, 84,378 input and 2,149 generated tokens and 232.43 s summed generation time. Four identical origin batches reused. Total 708 actual generations, 494,448 input and 12,376 output tokens. Startup and transfers are separate.
+- [Pareto comparisons](results/comparison.md) use mean of item F1, delta F1, JGA and exact correction against wall seconds. Dev B1 and R1 nondominated. Validation B1 alone. Test B1 faster, B0 higher mean. No token-price conversion. B1 uses 6.524 GiB peak Torch allocation on test vs B0 6.779 GiB. CPU component overhead and serial interactive latency are separate.
+- Test B1 took 60.60 s total, 10.10 s/discussion, about .00370 CU each using the observed rate. B0 took 79.14 s, 13.19 s/discussion, about .00484 CU. A cheap failed extraction is still a failure. More output or more memory cannot be justified from these results.
+- The full prefix repeats history and active rows, potentially quadratic total input tokens in equal-sized utterances. The retrieval heuristic still scans all history and all live items on each turn. It only reduces selected context. Two-turn projection did not dominate the compact baseline. Versioned join and event graph are compared separately in [06](06_TOEG_ARCHITECTURE.md). No performance claim for large graphs.
+
+## Allocation record
+
+A single gf-ri4 T4 assignment was requested at 13:59:57 UTC on 18 December 2026. Following verified downloads the stop sequence ran at 14:39:02 UTC. The CLI confirmed termination, 0 active assignments and 0.00 CU/h. At 1.32 CU/h, approximately 39 minutes implies about .86 CU. Opening balance 116.73, immediate post-stop balance 115.96. Account readings can lag. No purchases or additional GPU assignments. No Drive mounted and no production data transferred. The 45-minute and 1.1 CU limits were respected.
