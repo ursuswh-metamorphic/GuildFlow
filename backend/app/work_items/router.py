@@ -417,6 +417,9 @@ def vote(
     ):
         raise conflict("The proposal is no longer open for advisory votes.")
     row = db.get(Vote, (proposal.id, identity.user.id))
+    # The locked project and refreshed proposal still have to pass the stale checks above.
+    if row is not None and row.vote == payload.vote and row.note == payload.note:
+        return proposal_view(db, proposal)
     if row is None:
         row = Vote(proposal_id=proposal.id, voter_id=identity.user.id)
         db.add(row)

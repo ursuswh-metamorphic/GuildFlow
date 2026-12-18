@@ -172,11 +172,18 @@ def test_advisory_notifications_follow_authorized_actions(api):
         return {r["event_key"] for r in person.get("/inbox").json()["items"]}
 
     assert key in keys(lead) and key not in keys(resolver)
-    for vote in ["YES", "NO"]:
+    for vote in ["YES", "YES", "NO", "NO"]:
         assert (
             lead.post("/proposals/" + proposal["id"] + "/votes", {"vote": vote}).status_code == 200
         )
     assert key not in keys(lead) and key in keys(second)
     votes = lead.get(base + "/activity?kind=VOTE").json()["items"]
     assert [v["headline"] for v in votes] == ["Advisory vote · NO", "Advisory vote · YES"]
+    first = second.get("/inbox?limit=1").json()
+    assert first["items"][0]["event_key"] == votes[0]["event_key"]
+    older = second.get("/inbox?limit=1&cursor=" + first["nextCursor"]).json()
+    assert older["items"][0]["event_key"] == votes[1]["event_key"]
+    assert lead.get("/inbox?cursor=" + first["nextCursor"]).json()["items"] == []
+    assert second.post("/inbox/read", {"keys": [key, "issue/" + str(uuid4())]}).status_code == 404
+    assert all(not item["seen"] for item in second.get("/inbox").json()["items"])
     assert lead.get(base).json()["activeVersion"] == "0"
