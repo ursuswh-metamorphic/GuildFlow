@@ -51,3 +51,9 @@ Add `login_tokens` (email, token_hash, expiry, used_at), `rate_limits` (hashed b
 ## Remaining-engineering implementation addendum — 12 December2026
 
 Additive migrations0012–0015: immutable functional_witnesses and witness reviews; immutable execution_reviews with actor/request idempotency; append-only observed preference history; global partial unique authenticated issuer/run identity. No original financial/evidence history is rewritten or reconstructed. Synthetic0015 and original0011 retained backup/history digests verified; generated OpenAPI/types describe exact fields.
+
+## 0017 · Authoritative history
+
+project_activity is a SQL view, never a financial ledger. It excludes orphaned chain events. New logs have observed_at, and old logs remain undated. Agreements and proposals show their current status alongside their creation record. task_revisions and vote_observations use append-only guards. Existing tasks have a single baseline with unknown actor and timestamp. Existing votes provide only their last stored choice. New task edits record the authenticated actor through transaction-local state. The trigger enforces monotonically increasing revisions and fixed task, project and milestone identity. New evidence and linked task discussion store the revision outside signed or hashed payloads. inbox_reads uses (recipient,event_key) as its idempotency key. Invitation tokens and encrypted bytes are excluded from projections.
+
+Upgrade with Alembic before application rollout. Downgrade refuses to discard populated history. A code rollback should retain the schema and suspend old task writers until actor attribution is available. Test restoration separately.

@@ -257,6 +257,12 @@ def test_unmatched_claim_is_recorded_then_new_verified_record_supersedes(api, gh
     transport.actor = 200
     recorded = import_pr(second, project, task2, connection).json()
     assert recorded["record"]["verificationLevel"] == "RECORDED"
+    progress = second.client.patch(
+        "/api/v1/tasks/" + task2["id"],
+        json={"expectedRevision": 1, "status": "IN_PROGRESS"},
+        headers={"Origin": ORIGIN, "X-CSRF-Token": second.csrf},
+    )
+    assert progress.status_code == 200
     oauth(second, 200)
     verified = import_pr(second, project, task2, connection).json()
     assert (
@@ -264,6 +270,12 @@ def test_unmatched_claim_is_recorded_then_new_verified_record_supersedes(api, gh
         and verified["id"] != recorded["id"]
     )
     assert verified["record"]["supersedes"] == recorded["id"]
+    path = f"/projects/{project['id']}/source?event="
+    old = second.get(path + "evidence/" + recorded["id"]).json()
+    current = second.get(path + "evidence/" + verified["id"]).json()
+    assert old["supersededBy"] == verified["id"] and not current["supersededBy"]
+    assert "TODO" in second.get(path + old["taskKey"]).json()["body"]
+    assert "IN_PROGRESS" in second.get(path + current["taskKey"]).json()["body"]
     with Session(api.state.engine) as db:
         assert db.get(Evidence, recorded["id"]).verification_level == "RECORDED"
 

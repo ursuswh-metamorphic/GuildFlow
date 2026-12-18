@@ -116,6 +116,10 @@ def test_review_tracks_exact_requirement_without_mutating_source_or_voting(api):
     assert lead.get(base + "/discussion/" + event["id"] + "/original").status_code == 404
     outsider = sign_in(api, "discussion-outsider@example.com")
     assert outsider.get(original).status_code == 404
+    snapshot = f"/projects/{project['id']}/citation?analysis={job['id']}&sourceId="
+    assert lead.get(snapshot + "event:" + event["id"]).json()["body"] == event["message"]
+    assert outsider.get(snapshot + "event:" + event["id"]).status_code == 404
+    assert lead.get(snapshot + "party:" + lead.user["id"]).status_code == 404
     assert [row["link"]["decision"] for row in history["events"][1:]] == [
         "CORRECT",
         "REJECT",

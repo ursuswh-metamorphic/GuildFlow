@@ -12,6 +12,20 @@ type S<
   K extends keyof import("../../../packages/shared/api").components["schemas"],
 > = Schema<K>;
 
+function CapturedSource({project,analysis,id}:{project:string;analysis:string;id:string}) {
+  const [source,setSource]=useState<S<"Source">>();
+  const [error,setError]=useState<unknown>();
+  return <>
+    <button type="button" onClick={async()=>{
+      setError(undefined);
+      try { setSource(await api<S<"Source">>("/projects/"+project+"/citation?"+
+        new URLSearchParams({analysis,sourceId:id}))); } catch(e) { setError(e); }
+    }}>Read captured source</button>
+    <Feedback error={error}/>
+    {source && <blockquote style={{whiteSpace:"pre-wrap"}}>{source.body}</blockquote>}
+  </>;
+}
+
 export function IntelligenceWorkspace({
   project,
   initialIssue="",
@@ -504,6 +518,7 @@ export function IntelligenceWorkspace({
               {result.analysis.scope.agreementCitations.map((c, i) => (
                 <blockquote key={i}>
                   <p>{c.quote}</p>
+                  <CapturedSource key={job.id+c.sourceId} project={project.id} analysis={job.id} id={c.sourceId}/>
                   <cite>
                     {sourceLabel(c.sourceId)} · characters {c.start}–{c.end}
                   </cite>
@@ -530,6 +545,7 @@ export function IntelligenceWorkspace({
                     >
                       <blockquote>{c.quote}</blockquote>
                       <code>{c.sourceId}</code>
+                      <CapturedSource key={job.id+c.sourceId} project={project.id} analysis={job.id} id={c.sourceId}/>
                       {(() => {
                         const [type,id]=c.sourceId.split(":");
                         if(!id)return null;

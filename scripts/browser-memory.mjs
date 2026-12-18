@@ -26,6 +26,10 @@ try {
   await page.getByRole("button", {name: "Agreement intelligence"}).click();
   await page.locator(".intelligence-discussion select").first().selectOption({index: 1});
   await expect(page.getByRole("button", {name: "Analyze scope and impacts"})).toBeDisabled();
+  await page.getByText("Source 1: Discussion event 1",{exact:true}).click();
+  const citation=page.locator("details").filter({hasText:"Source 1: Discussion event 1"}).last();
+  await citation.getByRole("button",{name:"Read captured source"}).click();
+  await expect(citation.locator("blockquote")).toHaveCount(2);
   await page.getByText("Record a human review", {exact: true}).click();
   await page.locator("form:has(option[value=CORRECT]) select[name=decision]").selectOption("CORRECT");
   await page.locator("form:has(option[value=CORRECT]) textarea[name=reason]").fill("Limit the export to public fields.");
@@ -55,19 +59,39 @@ try {
     await page.setViewportSize({width:1440,height:960});
   }
   await page.setViewportSize({width:1440,height:960});
+  await inspect("memory");
   await page.getByRole("button",{name:"Activity",exact:true}).click();
   await expect(page.getByText("Please check the access rules.",{exact:true})).toBeVisible();
   await inspect("activity");
   await page.getByLabel("Search activity and records").fill("access rules");
   await page.getByRole("button",{name:"Apply filters"}).press("Enter");
+  await expect(page.getByText("Open record")).toHaveCount(2);
+  await page.getByLabel("Activity type").selectOption("DISCUSSION");
+  await page.getByRole("button",{name:"Apply filters"}).press("Enter");
   await expect(page.getByText("Open record")).toHaveCount(1);
   await page.getByText("Open record").press("Enter");
   await expect(page.getByText("Original record",{exact:true})).toBeVisible();
   await page.getByRole("button",{name:"Notifications",exact:true}).click();
-  await expect(page.getByRole("button",{name:"Mark read",exact:true})).toBeVisible();
+  await expect(page.getByRole("button",{name:"Mark read",exact:true})).toHaveCount(2);
   await inspect("inbox");
-  await page.getByRole("button",{name:"Mark read",exact:true}).click();
+  await page.getByRole("button",{name:"Mark read",exact:true}).first().click();
+  await expect(page.getByRole("button",{name:"Mark read",exact:true})).toHaveCount(1);
+  await page.getByRole("button",{name:/Mark this page read/}).click();
   await expect(page.getByRole("button",{name:"Mark read",exact:true})).toHaveCount(0);
+  for(const [screen,label] of [
+    ["work","Project & milestones"], ["agreement","Agreement center"],
+    ["evidence","Evidence center"], ["dispute","Resolution file"],
+    ["escrow","Escrow ledger"], ["dashboard","Workspace"],
+  ]) {
+    await page.getByRole("navigation").getByRole("button",{name:label,exact:true}).click();
+    await expect(page.locator("#main h1").first()).toBeVisible();
+    if (screen==="work") {
+      await page.getByText("Review access rules · TODO",{exact:true}).click();
+      await page.getByRole("button",{name:"Task history"}).click();
+      await expect(page.getByRole("link",{name:"Revision 1",exact:true})).toBeVisible();
+    }
+    await inspect(screen);
+  }
   assert.deepEqual(failures, []);
 } finally {
   await browser.close();

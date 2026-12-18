@@ -13,6 +13,7 @@ from app.api.schemas import Input
 from app.auth.dependencies import Actor, actor, mutation
 from app.core.db import database
 from app.core.errors import missing
+from app.intelligence.models import AnalysisJob
 from app.projects.access import project_access
 
 router = APIRouter(prefix="/api/v1", tags=["activity"])
@@ -243,7 +244,7 @@ def source_record(
             "snapshot"
         ]
         body = "\n".join(
-            str(item.get(x) or "—")
+            x.replace("_", " ").capitalize() + " - " + str(item.get(x) or "—")
             for x in (
                 "title",
                 "description",
@@ -280,3 +281,28 @@ def source_record(
         elif kind == "EVIDENCE":
             body += "\nTask revision unavailable for legacy evidence."
     return Source(title=title, body=body, taskKey=task_key, supersededBy=successor)
+
+
+@router.get("/projects/{project_id}/citation", response_model=Source)
+def citation(
+    project_id: UUID,
+    analysis: UUID,
+    sourceId: Search,
+    identity: Actor = Depends(actor),
+    db: Session = Depends(database),
+):
+    """Expose only a cited, originally authorized text from a completed job."""
+    project_access(db, project_id, identity)
+    job = db.get(AnalysisJob, analysis)
+    if not job or job.project_id != project_id or job.status != "SUCCEEDED" or not job.result:
+        raise missing()
+    result = job.result["analysis"]
+    references = [*result["scope"]["agreementCitations"]]
+    for requirement in result["requirements"]:
+        references.extend(requirement["citations"])
+    if not any(c["sourceId"] == sourceId for c in references):
+        raise missing()
+    for source in job.context["sources"]:
+        if source["id"] == sourceId:
+            return Source(title="Captured source · v" + job.base_version, body=source["text"])
+    raise missing()

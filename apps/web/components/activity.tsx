@@ -89,7 +89,7 @@ export function Activity({project,event="",openIssue}:{
     } catch(e) {setError(e);} finally {setBusy(false);}
   }
   const unread=data?.items.filter(r=>!r.seen) || [];
-  return <div className="read-grid" style={{overflowWrap:"anywhere"}}>
+  return <div className="read-grid activity-grid" style={{overflowWrap:"anywhere"}}>
     <div>
       <Panel title={inbox?"Your notifications":"Project activity"}>
         <p>{inbox?"Only your invitations and updates for your project roles appear here. Read status is personal.":"Newest first. Chain dates show when confirmed logs were observed. Unknown historical dates appear last."}</p>
@@ -131,12 +131,15 @@ export function Activity({project,event="",openIssue}:{
         return <article className="review-term" key={r.event_key}>
           <p className="kicker">{r.kind} · {inbox && (r.seen?"Read · ":"Unread · ")}
             {r.at_time?new Date(r.at_time).toLocaleString():"Date unavailable"}</p>
-          <h3>{r.headline}</h3>
+          <h3>{r.headline.replaceAll("_"," ")}</h3>
+          {inbox && r.kind==="AGREEMENT" && <p>Review the agreement before signing in Agreement center.</p>}
+          {inbox && r.kind==="PROPOSAL" && <p>Review the proposal before an advisory vote.</p>}
+          {inbox && r.kind==="TASK" && <p>Assigned to you at this revision.</p>}
           {r.actor_id && <p>{party?.role || "Participant"} · {r.actor_id.slice(0,8)}</p>}
           {r.detail && <p>{r.detail.length>240?r.detail.slice(0,240)+"…":r.detail}</p>}
-          {r.project_id && !event && <a href={eventLink(r.project_id,r.event_key)}>Open record</a>}
+          <div className="activity-actions">{r.project_id && !event && <a href={eventLink(r.project_id,r.event_key)}>Open record</a>}
           {project && issue && <button onClick={()=>openIssue(issue)}>Open discussion</button>}
-          {inbox && !r.seen && <button disabled={busy} onClick={()=>void mark([r])}>Mark read</button>}
+          {inbox && !r.seen && <button disabled={busy} onClick={()=>void mark([r])}>Mark read</button>}</div>
           <Detail title="Record identifiers"><code>{r.entity}</code><p>{r.related}</p><p>{r.project_id}</p></Detail>
         </article>;
       })}

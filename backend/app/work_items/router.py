@@ -257,7 +257,6 @@ def update_task(
     if payload.status is not None:
         if task.assignee_id != identity.user.id:
             raise APIError(403, "FORBIDDEN", "Only the assignee updates task coordination status.")
-        task.status = payload.status
     edits = {
         k: v
         for k, v in payload.model_dump(exclude={"status", "expectedRevision"}).items()
@@ -281,6 +280,8 @@ def update_task(
             task.title = edits["title"]
         if "acceptanceCriteria" in edits:
             task.acceptance_criteria = edits["acceptanceCriteria"]
+    if payload.status is not None:
+        task.status = payload.status
     task.revision += 1
     return task_view(task)
 

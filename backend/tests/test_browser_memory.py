@@ -12,7 +12,17 @@ from test_intelligence import successful
 
 @pytest.mark.skipif(os.getenv("GF_BROWSER_MEMORY") != "1", reason="Needs built Next on 3197")
 def test_human_review_in_browser(api):
-    people, _, _, _, base, _, _, job = successful(api)
+    people, project, manifest, _, base, _, _, job = successful(api)
+    task = people[0].post(
+        f"/projects/{project['id']}/tasks",
+        {
+            "title": "Review access rules",
+            "milestoneId": manifest["milestones"][0]["milestoneId"],
+            "assigneeId": people[0].user["id"],
+            "acceptanceCriteria": "Check export permissions",
+        },
+    )
+    assert task.status_code == 201
     api.state.settings.ai_enabled = False
     issue = job["issueId"]
     assert (

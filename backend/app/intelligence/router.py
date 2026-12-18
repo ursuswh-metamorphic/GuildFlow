@@ -379,6 +379,8 @@ def overview(
     db: Session = Depends(database),
 ):
     project_access(db, project_id, identity)
+    if issueId:
+        issue_for(db, issueId, project_id)
     watermark = sequence(db, project_id)
     events = db.scalars(
         select(DiscussionEvent)

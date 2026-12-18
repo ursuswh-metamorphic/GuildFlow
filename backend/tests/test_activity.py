@@ -55,6 +55,15 @@ def test_revisions_inbox_and_acl(api):
     for _ in range(2):
         assert second.post("/inbox/read", read).json() == [key]
     assert second.get("/inbox").json()["items"][0]["seen"]
+    assert (
+        second.client.patch(
+            "/api/v1/tasks/" + task,
+            json={"expectedRevision": 2, "description": "unauthorized", "status": "SUBMITTED"},
+            headers={"Origin": ORIGIN, "X-CSRF-Token": second.csrf},
+        ).status_code
+        == 403
+    )
+    assert lead.get(path).json() == rows
     outsider = sign_in(api, "private-outsider@example.com")
     for url in (path, base + "/activity?q=first", base + "/activity?event=" + key):
         assert outsider.get(url).status_code == 404
