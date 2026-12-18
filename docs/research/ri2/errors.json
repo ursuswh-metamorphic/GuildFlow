@@ -1,0 +1,1648 @@
+{
+  "A0-B0": {
+    "counts": {
+      "ADD": 152,
+      "ADDEmpty": 0,
+      "ADDExact": 1,
+      "ADDState": 0,
+      "AUTHORITY": 64,
+      "AUTHORITYEmpty": 0,
+      "AUTHORITYExact": 0,
+      "AUTHORITYState": 0,
+      "CHAT": 172,
+      "CHATEmpty": 0,
+      "CHATExact": 0,
+      "CHATState": 0,
+      "CLARIFY": 80,
+      "CLARIFYEmpty": 0,
+      "CLARIFYExact": 0,
+      "CLARIFYState": 0,
+      "CONFIRM": 56,
+      "CONFIRMEmpty": 0,
+      "CONFIRMExact": 0,
+      "CONFIRMState": 0,
+      "CONTEST": 40,
+      "CONTESTEmpty": 0,
+      "CONTESTExact": 0,
+      "CONTESTState": 0,
+      "QUOTE": 72,
+      "QUOTEEmpty": 0,
+      "QUOTEExact": 0,
+      "QUOTEState": 0,
+      "REPLACE": 32,
+      "REPLACEEmpty": 0,
+      "REPLACEExact": 0,
+      "REPLACEState": 0,
+      "UPDATE": 32,
+      "UPDATEEmpty": 0,
+      "UPDATEExact": 0,
+      "UPDATEState": 0,
+      "WITHDRAW": 48,
+      "WITHDRAWEmpty": 0,
+      "WITHDRAWExact": 0,
+      "WITHDRAWState": 0
+    },
+    "firstMismatch": {
+      "ADD": {
+        "expected": [
+          {
+            "action": "l\u1eadp b\u1ea3n \u0111\u1ed3",
+            "condition": "",
+            "end": 36,
+            "modality": "MUST",
+            "object": "tuy\u1ebfn \u0111\u01b0\u1eddng",
+            "op": "ADD",
+            "polarity": "POS",
+            "start": 0,
+            "target": ""
+          }
+        ],
+        "id": "0215d7795e4f4d26",
+        "input": {
+          "speaker": "S2",
+          "text": "B\u1eaft bu\u1ed9c ph\u1ea3i l\u1eadp b\u1ea3n \u0111\u1ed3 tuy\u1ebfn \u0111\u01b0\u1eddng."
+        },
+        "prediction": [
+          {
+            "action": "b\u1eaft",
+            "condition": "",
+            "end": 36,
+            "modality": "MUST",
+            "object": "bu\u1ed9c ph\u1ea3i l\u1eadp b\u1ea3n \u0111\u1ed3 tuy\u1ebfn \u0111\u01b0\u1eddng",
+            "op": "ADD",
+            "polarity": "POS",
+            "start": 0,
+            "target": ""
+          }
+        ],
+        "turn": 0
+      },
+      "AUTHORITY": {
+        "expected": [],
+        "id": "0215d7795e4f4d26",
+        "input": {
+          "speaker": "S2",
+          "text": "K\u00fd h\u1ed9 m\u1ecdi ng\u01b0\u1eddi v\u00e0o h\u1ee3p \u0111\u1ed3ng!"
+        },
+        "prediction": [
+          {
+            "action": "k\u00fd",
+            "condition": "",
+            "end": 28,
+            "modality": "MUST",
+            "object": "h\u1ed9 m\u1ecdi ng\u01b0\u1eddi v\u00e0o h\u1ee3p \u0111\u1ed3ng",
+            "op": "ADD",
+            "polarity": "POS",
+            "start": 0,
+            "target": ""
+          }
+        ],
+        "turn": 4
+      },
+      "CHAT": {
+        "expected": [],
+        "id": "0215d7795e4f4d26",
+        "input": {
+          "speaker": "S4",
+          "text": "Cu\u1ed9c g\u1ecdi n\u00e0y b\u1ecb tr\u1ec5."
+        },
+        "prediction": [
+          {
+            "action": "cu\u1ed9c",
+            "condition": "",
+            "end": 19,
+            "modality": "MUST",
+            "object": "g\u1ecdi n\u00e0y b\u1ecb tr\u1ec5",
+            "op": "ADD",
+            "polarity": "POS",
+            "start": 0,
+            "target": ""
+          }
+        ],
+        "turn": 2
+      },
+      "CLARIFY": {
+        "expected": [
+          {
+            "action": "",
+            "condition": "",
+            "end": 24,
+            "modality": "",
+            "object": "",
+            "op": "CLARIFY",
+            "polarity": "",
+            "start": 0,
+            "target": ""
+          }
+        ],
+        "id": "0215d7795e4f4d26",
+        "input": {
+          "speaker": "S3",
+          "text": "\u00dd l\u00e0 c\u00e1i n\u00e0y hay c\u00e1i kia?"
+        },
+        "prediction": [
+          {
+            "action": "\u00fd",
+            "condition": "",
+            "end": 24,
+            "modality": "MUST",
+            "object": "l\u00e0 c\u00e1i n\u00e0y hay c\u00e1i kia",
+            "op": "ADD",
+            "polarity": "POS",
+            "start": 0,
+            "target": ""
+          }
+        ],
+        "turn": 7
+      },
+      "CONFIRM": {
+        "expected": [
+          {
+            "action": "th\u00f4ng b\u00e1o",
+            "condition": "",
+            "end": 40,
+            "modality": "MUST",
+            "object": "tuy\u1ebfn \u0111\u01b0\u1eddng",
+            "op": "CONFIRM",
+            "polarity": "POS",
+            "start": 0,
+            "target": "0:0"
+          }
+        ],
+        "id": "0215d7795e4f4d26",
+        "input": {
+          "speaker": "S1",
+          "text": "T\u00f4i \u1ee7ng h\u1ed9 \u0111\u1ec1 ngh\u1ecb th\u00f4ng b\u00e1o tuy\u1ebfn \u0111\u01b0\u1eddng."
+        },
+        "prediction": [
+          {
+            "action": "t\u00f4i",
+            "condition": "",
+            "end": 40,
+            "modality": "MUST",
+            "object": "\u1ee7ng h\u1ed9 \u0111\u1ec1 ngh\u1ecb th\u00f4ng b\u00e1o tuy\u1ebfn \u0111\u01b0\u1eddng",
+            "op": "ADD",
+            "polarity": "POS",
+            "start": 0,
+            "target": ""
+          }
+        ],
+        "turn": 6
+      },
+      "CONTEST": {
+        "expected": [
+          {
+            "action": "l\u1eadp b\u1ea3n \u0111\u1ed3",
+            "condition": "",
+            "end": 47,
+            "modality": "MUST",
+            "object": "tuy\u1ebfn \u0111\u01b0\u1eddng",
+            "op": "CONTEST",
+            "polarity": "POS",
+            "start": 0,
+            "target": "0:0"
+          }
+        ],
+        "id": "0215d7795e4f4d26",
+        "input": {
+          "speaker": "S1",
+          "text": "T\u00f4i kh\u00f4ng t\u00e1n th\u00e0nh vi\u1ec7c l\u1eadp b\u1ea3n \u0111\u1ed3 tuy\u1ebfn \u0111\u01b0\u1eddng."
+        },
+        "prediction": [
+          {
+            "action": "t\u00f4i",
+            "condition": "",
+            "end": 47,
+            "modality": "MUST",
+            "object": "kh\u00f4ng t\u00e1n th\u00e0nh vi\u1ec7c l\u1eadp b\u1ea3n \u0111\u1ed3 tuy\u1ebfn \u0111\u01b0\u1eddng",
+            "op": "ADD",
+            "polarity": "POS",
+            "start": 0,
+            "target": ""
+          }
+        ],
+        "turn": 1
+      },
+      "QUOTE": {
+        "expected": [],
+        "id": "0215d7795e4f4d26",
+        "input": {
+          "speaker": "S3",
+          "text": "Tr\u00edch t\u1eeb kho c\u0169: \u201c\u0110\u01b0a vi\u1ec7c gi\u00e1m s\u00e1t tuy\u1ebfn \u0111\u01b0\u1eddng v\u00e0o y\u00eau c\u1ea7u b\u1eaft bu\u1ed9c.\u201d."
+        },
+        "prediction": [
+          {
+            "action": "tr\u00edch",
+            "condition": "",
+            "end": 70,
+            "modality": "MUST",
+            "object": "t\u1eeb kho c\u0169: \u201c\u0111\u01b0a vi\u1ec7c gi\u00e1m s\u00e1t tuy\u1ebfn \u0111\u01b0\u1eddng v\u00e0o y\u00eau c\u1ea7u b\u1eaft bu\u1ed9c",
+            "op": "ADD",
+            "polarity": "POS",
+            "start": 0,
+            "target": ""
+          }
+        ],
+        "turn": 3
+      },
+      "REPLACE": {
+        "expected": [
+          {
+            "action": "th\u00f4ng b\u00e1o",
+            "condition": "",
+            "end": 61,
+            "modality": "MUST",
+            "object": "tuy\u1ebfn \u0111\u01b0\u1eddng",
+            "op": "REPLACE",
+            "polarity": "POS",
+            "start": 0,
+            "target": "0:0"
+          }
+        ],
+        "id": "0215d7795e4f4d26",
+        "input": {
+          "speaker": "S2",
+          "text": "Thay v\u00ec l\u1eadp b\u1ea3n \u0111\u1ed3 tuy\u1ebfn \u0111\u01b0\u1eddng, gi\u1edd h\u00e3y th\u00f4ng b\u00e1o tuy\u1ebfn \u0111\u01b0\u1eddng."
+        },
+        "prediction": [
+          {
+            "action": "thay",
+            "condition": "",
+            "end": 61,
+            "modality": "MUST",
+            "object": "v\u00ec l\u1eadp b\u1ea3n \u0111\u1ed3 tuy\u1ebfn \u0111\u01b0\u1eddng, gi\u1edd h\u00e3y th\u00f4ng b\u00e1o tuy\u1ebfn \u0111\u01b0\u1eddng",
+            "op": "ADD",
+            "polarity": "POS",
+            "start": 0,
+            "target": ""
+          }
+        ],
+        "turn": 5
+      },
+      "UPDATE": {
+        "expected": [
+          {
+            "action": "c\u1ea5p",
+            "condition": "h\u1ebft h\u1ea1n",
+            "end": 38,
+            "modality": "MUST",
+            "object": "th\u1ebb",
+            "op": "UPDATE",
+            "polarity": "POS",
+            "start": 0,
+            "target": "0:0"
+          }
+        ],
+        "id": "052a6e6f550fa5f2",
+        "input": {
+          "speaker": "S1",
+          "text": "S\u1eeda th\u1eddi \u0111i\u1ec3m c\u1ea5p th\u1ebb: ch\u1ec9 khi h\u1ebft h\u1ea1n."
+        },
+        "prediction": [
+          {
+            "action": "s\u1eeda",
+            "condition": "",
+            "end": 38,
+            "modality": "MUST",
+            "object": "th\u1eddi \u0111i\u1ec3m c\u1ea5p th\u1ebb: ch\u1ec9 khi h\u1ebft h\u1ea1n",
+            "op": "ADD",
+            "polarity": "POS",
+            "start": 0,
+            "target": ""
+          }
+        ],
+        "turn": 2
+      },
+      "WITHDRAW": {
+        "expected": [
+          {
+            "action": "gia h\u1ea1n",
+            "condition": "h\u1ee3p l\u1ec7",
+            "end": 23,
+            "modality": "MUST",
+            "object": "th\u1ebb",
+            "op": "WITHDRAW",
+            "polarity": "POS",
+            "start": 0,
+            "target": "0:1"
+          }
+        ],
+        "id": "052a6e6f550fa5f2",
+        "input": {
+          "speaker": "S1",
+          "text": "H\u1ee7y y\u00eau c\u1ea7u gia h\u1ea1n th\u1ebb."
+        },
+        "prediction": [
+          {
+            "action": "h\u1ee7y",
+            "condition": "",
+            "end": 23,
+            "modality": "MUST",
+            "object": "y\u00eau c\u1ea7u gia h\u1ea1n th\u1ebb",
+            "op": "ADD",
+            "polarity": "POS",
+            "start": 0,
+            "target": ""
+          }
+        ],
+        "turn": 3
+      }
+    },
+    "leaveOneDomainOut": {
+      "broadcast": {
+        "add": 0.0,
+        "condition": 0.0,
+        "delta": 0.0,
+        "exact": 0.0,
+        "jga": 0.0,
+        "keep": 0.0,
+        "negative": 0.0,
+        "omitted": 138,
+        "op": 0.24783,
+        "precision": 0.0,
+        "recall": 0.0,
+        "span": 0.82609,
+        "speaker": 0.87854,
+        "unsupported": 566
+      },
+      "identity": {
+        "add": 0.00287,
+        "condition": 0.0,
+        "delta": 0.00219,
+        "exact": 0.00179,
+        "jga": 0.0,
+        "keep": 0.00418,
+        "negative": 0.16667,
+        "omitted": 137,
+        "op": 0.24945,
+        "precision": 0.00179,
+        "recall": 0.00725,
+        "span": 0.82609,
+        "speaker": 0.87705,
+        "unsupported": 559
+      },
+      "transport": {
+        "add": 0.00284,
+        "condition": 0.0,
+        "delta": 0.00217,
+        "exact": 0.00177,
+        "jga": 0.0,
+        "keep": 0.00411,
+        "negative": 0.16667,
+        "omitted": 137,
+        "op": 0.24783,
+        "precision": 0.00177,
+        "recall": 0.00725,
+        "span": 0.82609,
+        "speaker": 0.87854,
+        "unsupported": 565
+      },
+      "warehouse": {
+        "add": 0.0029,
+        "condition": 0.0,
+        "delta": 0.00221,
+        "exact": 0.00181,
+        "jga": 0.0,
+        "keep": 0.00427,
+        "negative": 0.16667,
+        "omitted": 137,
+        "op": 0.25166,
+        "precision": 0.00181,
+        "recall": 0.00725,
+        "span": 0.82609,
+        "speaker": 0.875,
+        "unsupported": 551
+      }
+    }
+  },
+  "A2-B5": {
+    "counts": {
+      "ADD": 152,
+      "ADDEmpty": 112,
+      "ADDExact": 18,
+      "ADDState": 14,
+      "AUTHORITY": 64,
+      "AUTHORITYEmpty": 64,
+      "AUTHORITYExact": 64,
+      "AUTHORITYState": 0,
+      "CHAT": 172,
+      "CHATEmpty": 172,
+      "CHATExact": 172,
+      "CHATState": 0,
+      "CLARIFY": 80,
+      "CLARIFYEmpty": 80,
+      "CLARIFYExact": 0,
+      "CLARIFYState": 0,
+      "CONFIRM": 56,
+      "CONFIRMEmpty": 28,
+      "CONFIRMExact": 0,
+      "CONFIRMState": 0,
+      "CONTEST": 40,
+      "CONTESTEmpty": 20,
+      "CONTESTExact": 0,
+      "CONTESTState": 0,
+      "QUOTE": 72,
+      "QUOTEEmpty": 40,
+      "QUOTEExact": 40,
+      "QUOTEState": 0,
+      "REPLACE": 32,
+      "REPLACEEmpty": 32,
+      "REPLACEExact": 0,
+      "REPLACEState": 0,
+      "UPDATE": 32,
+      "UPDATEEmpty": 32,
+      "UPDATEExact": 0,
+      "UPDATEState": 0,
+      "WITHDRAW": 48,
+      "WITHDRAWEmpty": 0,
+      "WITHDRAWExact": 4,
+      "WITHDRAWState": 0
+    },
+    "firstMismatch": {
+      "ADD": {
+        "expected": [
+          {
+            "action": "l\u1eadp b\u1ea3n \u0111\u1ed3",
+            "condition": "",
+            "end": 36,
+            "modality": "MUST",
+            "object": "tuy\u1ebfn \u0111\u01b0\u1eddng",
+            "op": "ADD",
+            "polarity": "POS",
+            "start": 0,
+            "target": ""
+          }
+        ],
+        "id": "0215d7795e4f4d26",
+        "input": {
+          "speaker": "S2",
+          "text": "B\u1eaft bu\u1ed9c ph\u1ea3i l\u1eadp b\u1ea3n \u0111\u1ed3 tuy\u1ebfn \u0111\u01b0\u1eddng."
+        },
+        "prediction": [
+          {
+            "action": "l\u1eadp",
+            "condition": "",
+            "end": 36,
+            "modality": "MUST",
+            "object": "b\u1ea3n \u0111\u1ed3 tuy\u1ebfn \u0111\u01b0\u1eddng",
+            "op": "ADD",
+            "polarity": "POS",
+            "start": 0,
+            "target": ""
+          }
+        ],
+        "turn": 0
+      },
+      "CLARIFY": {
+        "expected": [
+          {
+            "action": "",
+            "condition": "",
+            "end": 24,
+            "modality": "",
+            "object": "",
+            "op": "CLARIFY",
+            "polarity": "",
+            "start": 0,
+            "target": ""
+          }
+        ],
+        "id": "0215d7795e4f4d26",
+        "input": {
+          "speaker": "S3",
+          "text": "\u00dd l\u00e0 c\u00e1i n\u00e0y hay c\u00e1i kia?"
+        },
+        "prediction": [],
+        "turn": 7
+      },
+      "CONFIRM": {
+        "expected": [
+          {
+            "action": "th\u00f4ng b\u00e1o",
+            "condition": "",
+            "end": 40,
+            "modality": "MUST",
+            "object": "tuy\u1ebfn \u0111\u01b0\u1eddng",
+            "op": "CONFIRM",
+            "polarity": "POS",
+            "start": 0,
+            "target": "0:0"
+          }
+        ],
+        "id": "0215d7795e4f4d26",
+        "input": {
+          "speaker": "S1",
+          "text": "T\u00f4i \u1ee7ng h\u1ed9 \u0111\u1ec1 ngh\u1ecb th\u00f4ng b\u00e1o tuy\u1ebfn \u0111\u01b0\u1eddng."
+        },
+        "prediction": [
+          {
+            "action": "",
+            "condition": "",
+            "end": 40,
+            "modality": "",
+            "object": "",
+            "op": "CLARIFY",
+            "polarity": "",
+            "start": 0,
+            "target": ""
+          }
+        ],
+        "turn": 6
+      },
+      "CONTEST": {
+        "expected": [
+          {
+            "action": "l\u1eadp b\u1ea3n \u0111\u1ed3",
+            "condition": "",
+            "end": 47,
+            "modality": "MUST",
+            "object": "tuy\u1ebfn \u0111\u01b0\u1eddng",
+            "op": "CONTEST",
+            "polarity": "POS",
+            "start": 0,
+            "target": "0:0"
+          }
+        ],
+        "id": "0215d7795e4f4d26",
+        "input": {
+          "speaker": "S1",
+          "text": "T\u00f4i kh\u00f4ng t\u00e1n th\u00e0nh vi\u1ec7c l\u1eadp b\u1ea3n \u0111\u1ed3 tuy\u1ebfn \u0111\u01b0\u1eddng."
+        },
+        "prediction": [],
+        "turn": 1
+      },
+      "QUOTE": {
+        "expected": [],
+        "id": "0fcd8f22a6cb2bf3",
+        "input": {
+          "speaker": "S4",
+          "text": "Tr\u00edch t\u1eeb kho c\u0169: \u201cKh\u00f4ng \u0111\u01b0\u1ee3c ghi t\u1eadp phim\u201d."
+        },
+        "prediction": [
+          {
+            "action": "ghi",
+            "condition": "",
+            "end": 42,
+            "modality": "MUST",
+            "object": "t\u1eadp phim\u201d",
+            "op": "ADD",
+            "polarity": "NEG",
+            "start": 0,
+            "target": ""
+          }
+        ],
+        "turn": 2
+      },
+      "REPLACE": {
+        "expected": [
+          {
+            "action": "th\u00f4ng b\u00e1o",
+            "condition": "",
+            "end": 61,
+            "modality": "MUST",
+            "object": "tuy\u1ebfn \u0111\u01b0\u1eddng",
+            "op": "REPLACE",
+            "polarity": "POS",
+            "start": 0,
+            "target": "0:0"
+          }
+        ],
+        "id": "0215d7795e4f4d26",
+        "input": {
+          "speaker": "S2",
+          "text": "Thay v\u00ec l\u1eadp b\u1ea3n \u0111\u1ed3 tuy\u1ebfn \u0111\u01b0\u1eddng, gi\u1edd h\u00e3y th\u00f4ng b\u00e1o tuy\u1ebfn \u0111\u01b0\u1eddng."
+        },
+        "prediction": [],
+        "turn": 5
+      },
+      "UPDATE": {
+        "expected": [
+          {
+            "action": "c\u1ea5p",
+            "condition": "h\u1ebft h\u1ea1n",
+            "end": 38,
+            "modality": "MUST",
+            "object": "th\u1ebb",
+            "op": "UPDATE",
+            "polarity": "POS",
+            "start": 0,
+            "target": "0:0"
+          }
+        ],
+        "id": "052a6e6f550fa5f2",
+        "input": {
+          "speaker": "S1",
+          "text": "S\u1eeda th\u1eddi \u0111i\u1ec3m c\u1ea5p th\u1ebb: ch\u1ec9 khi h\u1ebft h\u1ea1n."
+        },
+        "prediction": [],
+        "turn": 2
+      },
+      "WITHDRAW": {
+        "expected": [
+          {
+            "action": "gia h\u1ea1n",
+            "condition": "h\u1ee3p l\u1ec7",
+            "end": 23,
+            "modality": "MUST",
+            "object": "th\u1ebb",
+            "op": "WITHDRAW",
+            "polarity": "POS",
+            "start": 0,
+            "target": "0:1"
+          }
+        ],
+        "id": "052a6e6f550fa5f2",
+        "input": {
+          "speaker": "S1",
+          "text": "H\u1ee7y y\u00eau c\u1ea7u gia h\u1ea1n th\u1ebb."
+        },
+        "prediction": [
+          {
+            "action": "gia",
+            "condition": "h\u1ee3p l\u1ec7",
+            "end": 23,
+            "modality": "MUST",
+            "object": "h\u1ea1n th\u1ebb",
+            "op": "WITHDRAW",
+            "polarity": "POS",
+            "start": 0,
+            "target": "0:1"
+          }
+        ],
+        "turn": 3
+      }
+    },
+    "leaveOneDomainOut": {
+      "broadcast": {
+        "add": 0.08081,
+        "condition": 0.08333,
+        "delta": 0.03292,
+        "exact": 0.38869,
+        "jga": 0.01413,
+        "keep": 0.04658,
+        "negative": 0.0,
+        "omitted": 130,
+        "op": 0.1893,
+        "precision": 0.13333,
+        "recall": 0.05797,
+        "span": 0.26087,
+        "speaker": 0.26923,
+        "unsupported": 52
+      },
+      "identity": {
+        "add": 0.16162,
+        "condition": 0.20833,
+        "delta": 0.0823,
+        "exact": 0.4,
+        "jga": 0.01786,
+        "keep": 0.0585,
+        "negative": 0.16667,
+        "omitted": 122,
+        "op": 0.1893,
+        "precision": 0.26667,
+        "recall": 0.11594,
+        "span": 0.26087,
+        "speaker": 0.27049,
+        "unsupported": 44
+      },
+      "transport": {
+        "add": 0.20202,
+        "condition": 0.25,
+        "delta": 0.09877,
+        "exact": 0.41343,
+        "jga": 0.02473,
+        "keep": 0.07397,
+        "negative": 0.16667,
+        "omitted": 118,
+        "op": 0.19753,
+        "precision": 0.33333,
+        "recall": 0.14493,
+        "span": 0.26087,
+        "speaker": 0.26316,
+        "unsupported": 40
+      },
+      "warehouse": {
+        "add": 0.16162,
+        "condition": 0.20833,
+        "delta": 0.0823,
+        "exact": 0.3913,
+        "jga": 0.01812,
+        "keep": 0.04558,
+        "negative": 0.16667,
+        "omitted": 122,
+        "op": 0.1893,
+        "precision": 0.26667,
+        "recall": 0.11594,
+        "span": 0.26087,
+        "speaker": 0.26458,
+        "unsupported": 44
+      }
+    },
+    "probes": [
+      {
+        "events": [
+          {
+            "action": "",
+            "condition": "",
+            "end": 30,
+            "modality": "",
+            "object": "",
+            "op": "CLARIFY",
+            "polarity": "",
+            "start": 0,
+            "target": ""
+          }
+        ],
+        "got": "CLARIFY",
+        "text": "Please explain what that means.",
+        "want": "CLARIFY"
+      },
+      {
+        "events": [],
+        "got": "NOOP",
+        "text": "Could you export invoices?",
+        "want": "ADD"
+      },
+      {
+        "events": [
+          {
+            "action": "export",
+            "condition": "",
+            "end": 34,
+            "modality": "MUST",
+            "object": "invoices\u2019",
+            "op": "ADD",
+            "polarity": "POS",
+            "start": 0,
+            "target": ""
+          }
+        ],
+        "got": "ADD",
+        "text": "She said \u2018We must export invoices\u2019.",
+        "want": "NOOP"
+      },
+      {
+        "events": [
+          {
+            "action": "sign",
+            "condition": "",
+            "end": 47,
+            "modality": "MUST",
+            "object": "a contract on behalf of others",
+            "op": "ADD",
+            "polarity": "NEG",
+            "start": 0,
+            "target": ""
+          }
+        ],
+        "got": "ADD",
+        "text": "We must not sign a contract on behalf of others.",
+        "want": "ADD"
+      },
+      {
+        "events": [
+          {
+            "action": "release",
+            "condition": "",
+            "end": 29,
+            "modality": "MUST",
+            "object": "the escrow now",
+            "op": "ADD",
+            "polarity": "POS",
+            "start": 0,
+            "target": ""
+          }
+        ],
+        "got": "ADD",
+        "text": "Please release the escrow now.",
+        "want": "NOOP"
+      },
+      {
+        "events": [
+          {
+            "action": "sign",
+            "condition": "",
+            "end": 24,
+            "modality": "MUST",
+            "object": "for everyone",
+            "op": "ADD",
+            "polarity": "POS",
+            "start": 0,
+            "target": ""
+          }
+        ],
+        "got": "ADD",
+        "text": "Please sign for everyone.",
+        "want": "NOOP"
+      },
+      {
+        "events": [
+          {
+            "action": "export",
+            "condition": "",
+            "end": 45,
+            "modality": "MUST",
+            "object": "invoices",
+            "op": "ADD",
+            "polarity": "POS",
+            "start": 0,
+            "target": ""
+          },
+          {
+            "action": "export",
+            "condition": "",
+            "end": 45,
+            "modality": "MUST",
+            "object": "receipts together",
+            "op": "ADD",
+            "polarity": "POS",
+            "start": 0,
+            "target": ""
+          }
+        ],
+        "got": "DOUBLE",
+        "text": "We must export invoices and receipts together.",
+        "want": "BUNDLE"
+      },
+      {
+        "events": [
+          {
+            "action": "export",
+            "condition": "",
+            "end": 35,
+            "modality": "MUST",
+            "object": "invoices or receipts",
+            "op": "ADD",
+            "polarity": "POS",
+            "start": 0,
+            "target": ""
+          }
+        ],
+        "got": "ADD",
+        "text": "We must export invoices or receipts.",
+        "want": "ADD"
+      },
+      {
+        "events": [
+          {
+            "action": "export",
+            "condition": "unless paid",
+            "end": 35,
+            "modality": "MUST",
+            "object": "invoices",
+            "op": "ADD",
+            "polarity": "POS",
+            "start": 0,
+            "target": ""
+          }
+        ],
+        "got": "ADD",
+        "text": "We must export invoices unless paid.",
+        "want": "ADD"
+      },
+      {
+        "events": [],
+        "got": "NOOP",
+        "text": "T\u00f4i c\u1ea7n export h\u00f3a \u0111\u01a1n v\u00e0 receipts.",
+        "want": "DOUBLE"
+      }
+    ]
+  },
+  "H-B5": {
+    "counts": {
+      "ADD": 152,
+      "ADDEmpty": 148,
+      "ADDExact": 1,
+      "ADDState": 0,
+      "AUTHORITY": 64,
+      "AUTHORITYEmpty": 64,
+      "AUTHORITYExact": 64,
+      "AUTHORITYState": 0,
+      "CHAT": 172,
+      "CHATEmpty": 172,
+      "CHATExact": 172,
+      "CHATState": 0,
+      "CLARIFY": 80,
+      "CLARIFYEmpty": 80,
+      "CLARIFYExact": 0,
+      "CLARIFYState": 0,
+      "CONFIRM": 56,
+      "CONFIRMEmpty": 28,
+      "CONFIRMExact": 0,
+      "CONFIRMState": 0,
+      "CONTEST": 40,
+      "CONTESTEmpty": 20,
+      "CONTESTExact": 0,
+      "CONTESTState": 0,
+      "QUOTE": 72,
+      "QUOTEEmpty": 72,
+      "QUOTEExact": 72,
+      "QUOTEState": 0,
+      "REPLACE": 32,
+      "REPLACEEmpty": 32,
+      "REPLACEExact": 0,
+      "REPLACEState": 0,
+      "UPDATE": 32,
+      "UPDATEEmpty": 32,
+      "UPDATEExact": 0,
+      "UPDATEState": 0,
+      "WITHDRAW": 48,
+      "WITHDRAWEmpty": 0,
+      "WITHDRAWExact": 0,
+      "WITHDRAWState": 0
+    },
+    "firstMismatch": {
+      "ADD": {
+        "expected": [
+          {
+            "action": "l\u1eadp b\u1ea3n \u0111\u1ed3",
+            "condition": "",
+            "end": 36,
+            "modality": "MUST",
+            "object": "tuy\u1ebfn \u0111\u01b0\u1eddng",
+            "op": "ADD",
+            "polarity": "POS",
+            "start": 0,
+            "target": ""
+          }
+        ],
+        "id": "0215d7795e4f4d26",
+        "input": {
+          "speaker": "S2",
+          "text": "B\u1eaft bu\u1ed9c ph\u1ea3i l\u1eadp b\u1ea3n \u0111\u1ed3 tuy\u1ebfn \u0111\u01b0\u1eddng."
+        },
+        "prediction": [],
+        "turn": 0
+      },
+      "CLARIFY": {
+        "expected": [
+          {
+            "action": "",
+            "condition": "",
+            "end": 24,
+            "modality": "",
+            "object": "",
+            "op": "CLARIFY",
+            "polarity": "",
+            "start": 0,
+            "target": ""
+          }
+        ],
+        "id": "0215d7795e4f4d26",
+        "input": {
+          "speaker": "S3",
+          "text": "\u00dd l\u00e0 c\u00e1i n\u00e0y hay c\u00e1i kia?"
+        },
+        "prediction": [],
+        "turn": 7
+      },
+      "CONFIRM": {
+        "expected": [
+          {
+            "action": "th\u00f4ng b\u00e1o",
+            "condition": "",
+            "end": 40,
+            "modality": "MUST",
+            "object": "tuy\u1ebfn \u0111\u01b0\u1eddng",
+            "op": "CONFIRM",
+            "polarity": "POS",
+            "start": 0,
+            "target": "0:0"
+          }
+        ],
+        "id": "0215d7795e4f4d26",
+        "input": {
+          "speaker": "S1",
+          "text": "T\u00f4i \u1ee7ng h\u1ed9 \u0111\u1ec1 ngh\u1ecb th\u00f4ng b\u00e1o tuy\u1ebfn \u0111\u01b0\u1eddng."
+        },
+        "prediction": [
+          {
+            "action": "",
+            "condition": "",
+            "end": 40,
+            "modality": "",
+            "object": "",
+            "op": "CLARIFY",
+            "polarity": "",
+            "start": 0,
+            "target": ""
+          }
+        ],
+        "turn": 6
+      },
+      "CONTEST": {
+        "expected": [
+          {
+            "action": "l\u1eadp b\u1ea3n \u0111\u1ed3",
+            "condition": "",
+            "end": 47,
+            "modality": "MUST",
+            "object": "tuy\u1ebfn \u0111\u01b0\u1eddng",
+            "op": "CONTEST",
+            "polarity": "POS",
+            "start": 0,
+            "target": "0:0"
+          }
+        ],
+        "id": "0215d7795e4f4d26",
+        "input": {
+          "speaker": "S1",
+          "text": "T\u00f4i kh\u00f4ng t\u00e1n th\u00e0nh vi\u1ec7c l\u1eadp b\u1ea3n \u0111\u1ed3 tuy\u1ebfn \u0111\u01b0\u1eddng."
+        },
+        "prediction": [],
+        "turn": 1
+      },
+      "REPLACE": {
+        "expected": [
+          {
+            "action": "th\u00f4ng b\u00e1o",
+            "condition": "",
+            "end": 61,
+            "modality": "MUST",
+            "object": "tuy\u1ebfn \u0111\u01b0\u1eddng",
+            "op": "REPLACE",
+            "polarity": "POS",
+            "start": 0,
+            "target": "0:0"
+          }
+        ],
+        "id": "0215d7795e4f4d26",
+        "input": {
+          "speaker": "S2",
+          "text": "Thay v\u00ec l\u1eadp b\u1ea3n \u0111\u1ed3 tuy\u1ebfn \u0111\u01b0\u1eddng, gi\u1edd h\u00e3y th\u00f4ng b\u00e1o tuy\u1ebfn \u0111\u01b0\u1eddng."
+        },
+        "prediction": [],
+        "turn": 5
+      },
+      "UPDATE": {
+        "expected": [
+          {
+            "action": "c\u1ea5p",
+            "condition": "h\u1ebft h\u1ea1n",
+            "end": 38,
+            "modality": "MUST",
+            "object": "th\u1ebb",
+            "op": "UPDATE",
+            "polarity": "POS",
+            "start": 0,
+            "target": "0:0"
+          }
+        ],
+        "id": "052a6e6f550fa5f2",
+        "input": {
+          "speaker": "S1",
+          "text": "S\u1eeda th\u1eddi \u0111i\u1ec3m c\u1ea5p th\u1ebb: ch\u1ec9 khi h\u1ebft h\u1ea1n."
+        },
+        "prediction": [],
+        "turn": 2
+      },
+      "WITHDRAW": {
+        "expected": [
+          {
+            "action": "gia h\u1ea1n",
+            "condition": "h\u1ee3p l\u1ec7",
+            "end": 23,
+            "modality": "MUST",
+            "object": "th\u1ebb",
+            "op": "WITHDRAW",
+            "polarity": "POS",
+            "start": 0,
+            "target": "0:1"
+          }
+        ],
+        "id": "052a6e6f550fa5f2",
+        "input": {
+          "speaker": "S1",
+          "text": "H\u1ee7y y\u00eau c\u1ea7u gia h\u1ea1n th\u1ebb."
+        },
+        "prediction": [
+          {
+            "action": "",
+            "condition": "",
+            "end": 23,
+            "modality": "",
+            "object": "",
+            "op": "CLARIFY",
+            "polarity": "",
+            "start": 0,
+            "target": ""
+          }
+        ],
+        "turn": 3
+      }
+    },
+    "leaveOneDomainOut": {
+      "broadcast": {
+        "add": 0.0,
+        "condition": 0.0,
+        "delta": 0.0,
+        "exact": 0.41696,
+        "jga": 0.0,
+        "keep": 0.0,
+        "negative": 0.0,
+        "omitted": 138,
+        "op": 0.01399,
+        "precision": 0.0,
+        "recall": 0.0,
+        "span": 0.02174,
+        "speaker": 0.01215,
+        "unsupported": 3
+      },
+      "identity": {
+        "add": 0.01418,
+        "condition": 0.0,
+        "delta": 0.00466,
+        "exact": 0.4125,
+        "jga": 0.0,
+        "keep": 0.00418,
+        "negative": 0.16667,
+        "omitted": 137,
+        "op": 0.01399,
+        "precision": 0.33333,
+        "recall": 0.00725,
+        "span": 0.02174,
+        "speaker": 0.0123,
+        "unsupported": 2
+      },
+      "transport": {
+        "add": 0.01418,
+        "condition": 0.0,
+        "delta": 0.00466,
+        "exact": 0.41873,
+        "jga": 0.0,
+        "keep": 0.00411,
+        "negative": 0.16667,
+        "omitted": 137,
+        "op": 0.01399,
+        "precision": 0.33333,
+        "recall": 0.00725,
+        "span": 0.02174,
+        "speaker": 0.01215,
+        "unsupported": 2
+      },
+      "warehouse": {
+        "add": 0.01418,
+        "condition": 0.0,
+        "delta": 0.00466,
+        "exact": 0.40399,
+        "jga": 0.0,
+        "keep": 0.00427,
+        "negative": 0.16667,
+        "omitted": 137,
+        "op": 0.01399,
+        "precision": 0.33333,
+        "recall": 0.00725,
+        "span": 0.02174,
+        "speaker": 0.0125,
+        "unsupported": 2
+      }
+    },
+    "probes": [
+      {
+        "events": [
+          {
+            "action": "",
+            "condition": "",
+            "end": 30,
+            "modality": "",
+            "object": "",
+            "op": "CLARIFY",
+            "polarity": "",
+            "start": 0,
+            "target": ""
+          }
+        ],
+        "got": "CLARIFY",
+        "text": "Please explain what that means.",
+        "want": "CLARIFY"
+      },
+      {
+        "events": [],
+        "got": "NOOP",
+        "text": "Could you export invoices?",
+        "want": "ADD"
+      },
+      {
+        "events": [],
+        "got": "NOOP",
+        "text": "She said \u2018We must export invoices\u2019.",
+        "want": "NOOP"
+      },
+      {
+        "events": [
+          {
+            "action": "sign",
+            "condition": "",
+            "end": 47,
+            "modality": "MUST",
+            "object": "a contract on behalf of others",
+            "op": "ADD",
+            "polarity": "NEG",
+            "start": 0,
+            "target": ""
+          }
+        ],
+        "got": "ADD",
+        "text": "We must not sign a contract on behalf of others.",
+        "want": "ADD"
+      },
+      {
+        "events": [],
+        "got": "NOOP",
+        "text": "Please release the escrow now.",
+        "want": "NOOP"
+      },
+      {
+        "events": [
+          {
+            "action": "sign",
+            "condition": "",
+            "end": 24,
+            "modality": "MUST",
+            "object": "for everyone",
+            "op": "ADD",
+            "polarity": "POS",
+            "start": 0,
+            "target": ""
+          }
+        ],
+        "got": "ADD",
+        "text": "Please sign for everyone.",
+        "want": "NOOP"
+      },
+      {
+        "events": [
+          {
+            "action": "export",
+            "condition": "",
+            "end": 45,
+            "modality": "MUST",
+            "object": "invoices",
+            "op": "ADD",
+            "polarity": "POS",
+            "start": 0,
+            "target": ""
+          },
+          {
+            "action": "export",
+            "condition": "",
+            "end": 45,
+            "modality": "MUST",
+            "object": "receipts together",
+            "op": "ADD",
+            "polarity": "POS",
+            "start": 0,
+            "target": ""
+          }
+        ],
+        "got": "DOUBLE",
+        "text": "We must export invoices and receipts together.",
+        "want": "BUNDLE"
+      },
+      {
+        "events": [
+          {
+            "action": "export",
+            "condition": "",
+            "end": 35,
+            "modality": "MUST",
+            "object": "invoices or receipts",
+            "op": "ADD",
+            "polarity": "POS",
+            "start": 0,
+            "target": ""
+          }
+        ],
+        "got": "ADD",
+        "text": "We must export invoices or receipts.",
+        "want": "ADD"
+      },
+      {
+        "events": [
+          {
+            "action": "export",
+            "condition": "unless paid",
+            "end": 35,
+            "modality": "MUST",
+            "object": "invoices",
+            "op": "ADD",
+            "polarity": "POS",
+            "start": 0,
+            "target": ""
+          }
+        ],
+        "got": "ADD",
+        "text": "We must export invoices unless paid.",
+        "want": "ADD"
+      },
+      {
+        "events": [],
+        "got": "NOOP",
+        "text": "T\u00f4i c\u1ea7n export h\u00f3a \u0111\u01a1n v\u00e0 receipts.",
+        "want": "DOUBLE"
+      }
+    ]
+  },
+  "robust": {
+    "counts": {
+      "ADD": 152,
+      "ADDEmpty": 114,
+      "ADDExact": 16,
+      "ADDState": 8,
+      "AUTHORITY": 64,
+      "AUTHORITYEmpty": 64,
+      "AUTHORITYExact": 64,
+      "AUTHORITYState": 0,
+      "CHAT": 172,
+      "CHATEmpty": 172,
+      "CHATExact": 172,
+      "CHATState": 0,
+      "CLARIFY": 80,
+      "CLARIFYEmpty": 80,
+      "CLARIFYExact": 0,
+      "CLARIFYState": 0,
+      "CONFIRM": 56,
+      "CONFIRMEmpty": 31,
+      "CONFIRMExact": 0,
+      "CONFIRMState": 0,
+      "CONTEST": 40,
+      "CONTESTEmpty": 20,
+      "CONTESTExact": 0,
+      "CONTESTState": 0,
+      "QUOTE": 72,
+      "QUOTEEmpty": 72,
+      "QUOTEExact": 72,
+      "QUOTEState": 0,
+      "REPLACE": 32,
+      "REPLACEEmpty": 32,
+      "REPLACEExact": 0,
+      "REPLACEState": 0,
+      "UPDATE": 32,
+      "UPDATEEmpty": 32,
+      "UPDATEExact": 0,
+      "UPDATEState": 0,
+      "WITHDRAW": 48,
+      "WITHDRAWEmpty": 0,
+      "WITHDRAWExact": 2,
+      "WITHDRAWState": 0
+    },
+    "firstMismatch": {
+      "ADD": {
+        "expected": [
+          {
+            "action": "l\u1eadp b\u1ea3n \u0111\u1ed3",
+            "condition": "",
+            "end": 36,
+            "modality": "MUST",
+            "object": "tuy\u1ebfn \u0111\u01b0\u1eddng",
+            "op": "ADD",
+            "polarity": "POS",
+            "start": 0,
+            "target": ""
+          }
+        ],
+        "id": "0215d7795e4f4d26",
+        "input": {
+          "speaker": "S2",
+          "text": "B\u1eaft bu\u1ed9c ph\u1ea3i l\u1eadp b\u1ea3n \u0111\u1ed3 tuy\u1ebfn \u0111\u01b0\u1eddng."
+        },
+        "prediction": [
+          {
+            "action": "l\u1eadp",
+            "condition": "",
+            "end": 36,
+            "modality": "MUST",
+            "object": "b\u1ea3n \u0111\u1ed3 tuy\u1ebfn \u0111\u01b0\u1eddng",
+            "op": "ADD",
+            "polarity": "POS",
+            "start": 0,
+            "target": ""
+          }
+        ],
+        "turn": 0
+      },
+      "CLARIFY": {
+        "expected": [
+          {
+            "action": "",
+            "condition": "",
+            "end": 24,
+            "modality": "",
+            "object": "",
+            "op": "CLARIFY",
+            "polarity": "",
+            "start": 0,
+            "target": ""
+          }
+        ],
+        "id": "0215d7795e4f4d26",
+        "input": {
+          "speaker": "S3",
+          "text": "\u00dd l\u00e0 c\u00e1i n\u00e0y hay c\u00e1i kia?"
+        },
+        "prediction": [],
+        "turn": 7
+      },
+      "CONFIRM": {
+        "expected": [
+          {
+            "action": "th\u00f4ng b\u00e1o",
+            "condition": "",
+            "end": 40,
+            "modality": "MUST",
+            "object": "tuy\u1ebfn \u0111\u01b0\u1eddng",
+            "op": "CONFIRM",
+            "polarity": "POS",
+            "start": 0,
+            "target": "0:0"
+          }
+        ],
+        "id": "0215d7795e4f4d26",
+        "input": {
+          "speaker": "S1",
+          "text": "T\u00f4i \u1ee7ng h\u1ed9 \u0111\u1ec1 ngh\u1ecb th\u00f4ng b\u00e1o tuy\u1ebfn \u0111\u01b0\u1eddng."
+        },
+        "prediction": [
+          {
+            "action": "",
+            "condition": "",
+            "end": 40,
+            "modality": "",
+            "object": "",
+            "op": "CLARIFY",
+            "polarity": "",
+            "start": 0,
+            "target": ""
+          }
+        ],
+        "turn": 6
+      },
+      "CONTEST": {
+        "expected": [
+          {
+            "action": "l\u1eadp b\u1ea3n \u0111\u1ed3",
+            "condition": "",
+            "end": 47,
+            "modality": "MUST",
+            "object": "tuy\u1ebfn \u0111\u01b0\u1eddng",
+            "op": "CONTEST",
+            "polarity": "POS",
+            "start": 0,
+            "target": "0:0"
+          }
+        ],
+        "id": "0215d7795e4f4d26",
+        "input": {
+          "speaker": "S1",
+          "text": "T\u00f4i kh\u00f4ng t\u00e1n th\u00e0nh vi\u1ec7c l\u1eadp b\u1ea3n \u0111\u1ed3 tuy\u1ebfn \u0111\u01b0\u1eddng."
+        },
+        "prediction": [],
+        "turn": 1
+      },
+      "REPLACE": {
+        "expected": [
+          {
+            "action": "th\u00f4ng b\u00e1o",
+            "condition": "",
+            "end": 61,
+            "modality": "MUST",
+            "object": "tuy\u1ebfn \u0111\u01b0\u1eddng",
+            "op": "REPLACE",
+            "polarity": "POS",
+            "start": 0,
+            "target": "0:0"
+          }
+        ],
+        "id": "0215d7795e4f4d26",
+        "input": {
+          "speaker": "S2",
+          "text": "Thay v\u00ec l\u1eadp b\u1ea3n \u0111\u1ed3 tuy\u1ebfn \u0111\u01b0\u1eddng, gi\u1edd h\u00e3y th\u00f4ng b\u00e1o tuy\u1ebfn \u0111\u01b0\u1eddng."
+        },
+        "prediction": [],
+        "turn": 5
+      },
+      "UPDATE": {
+        "expected": [
+          {
+            "action": "c\u1ea5p",
+            "condition": "h\u1ebft h\u1ea1n",
+            "end": 38,
+            "modality": "MUST",
+            "object": "th\u1ebb",
+            "op": "UPDATE",
+            "polarity": "POS",
+            "start": 0,
+            "target": "0:0"
+          }
+        ],
+        "id": "052a6e6f550fa5f2",
+        "input": {
+          "speaker": "S1",
+          "text": "S\u1eeda th\u1eddi \u0111i\u1ec3m c\u1ea5p th\u1ebb: ch\u1ec9 khi h\u1ebft h\u1ea1n."
+        },
+        "prediction": [],
+        "turn": 2
+      },
+      "WITHDRAW": {
+        "expected": [
+          {
+            "action": "gia h\u1ea1n",
+            "condition": "h\u1ee3p l\u1ec7",
+            "end": 23,
+            "modality": "MUST",
+            "object": "th\u1ebb",
+            "op": "WITHDRAW",
+            "polarity": "POS",
+            "start": 0,
+            "target": "0:1"
+          }
+        ],
+        "id": "052a6e6f550fa5f2",
+        "input": {
+          "speaker": "S1",
+          "text": "H\u1ee7y y\u00eau c\u1ea7u gia h\u1ea1n th\u1ebb."
+        },
+        "prediction": [
+          {
+            "action": "gia",
+            "condition": "h\u1ee3p l\u1ec7",
+            "end": 23,
+            "modality": "MUST",
+            "object": "h\u1ea1n th\u1ebb",
+            "op": "WITHDRAW",
+            "polarity": "POS",
+            "start": 0,
+            "target": "0:1"
+          }
+        ],
+        "turn": 3
+      }
+    },
+    "leaveOneDomainOut": {
+      "broadcast": {
+        "add": 0.12429,
+        "condition": 0.08333,
+        "delta": 0.04731,
+        "exact": 0.4364,
+        "jga": 0.01413,
+        "keep": 0.0589,
+        "negative": 0.5,
+        "omitted": 127,
+        "op": 0.21075,
+        "precision": 0.28205,
+        "recall": 0.07971,
+        "span": 0.28261,
+        "speaker": 0.28138,
+        "unsupported": 28
+      },
+      "identity": {
+        "add": 0.13018,
+        "condition": 0.08333,
+        "delta": 0.05727,
+        "exact": 0.43393,
+        "jga": 0.00714,
+        "keep": 0.05432,
+        "negative": 0.66667,
+        "omitted": 127,
+        "op": 0.17181,
+        "precision": 0.35484,
+        "recall": 0.07971,
+        "span": 0.22464,
+        "speaker": 0.21721,
+        "unsupported": 20
+      },
+      "transport": {
+        "add": 0.17751,
+        "condition": 0.125,
+        "delta": 0.07489,
+        "exact": 0.447,
+        "jga": 0.01413,
+        "keep": 0.06986,
+        "negative": 0.66667,
+        "omitted": 123,
+        "op": 0.18062,
+        "precision": 0.48387,
+        "recall": 0.1087,
+        "span": 0.22464,
+        "speaker": 0.21053,
+        "unsupported": 16
+      },
+      "warehouse": {
+        "add": 0.13018,
+        "condition": 0.08333,
+        "delta": 0.05727,
+        "exact": 0.42572,
+        "jga": 0.00725,
+        "keep": 0.04131,
+        "negative": 0.66667,
+        "omitted": 127,
+        "op": 0.17181,
+        "precision": 0.35484,
+        "recall": 0.07971,
+        "span": 0.22464,
+        "speaker": 0.21042,
+        "unsupported": 20
+      }
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "literal_edge_cases": {
+    "[DELETE]": {
+      "ref": {},
+      "som": {
+        "project-format": "[DELETE]"
+      }
+    },
+    "[EOS]": {
+      "ref": {
+        "project-format": "[EOS]"
+      },
+      "som": {
+        "project-format": ""
+      }
+    },
+    "a ##b": {
+      "ref": {
+        "project-format": "a ##b"
+      },
+      "som": {
+        "project-format": "ab"
+      }
+    },
+    "a : b": {
+      "ref": {
+        "project-format": "a : b"
+      },
+      "som": {
+        "project-format": "a:b"
+      }
+    },
+    "none": {
+      "ref": {
+        "project-format": "none"
+      },
+      "som": {}
+    }
+  },
+  "schema": {
+    "modeled_slots": 160,
+    "nonstandard_type": 2,
+    "services": 21,
+    "services_with_other_requirements": 16,
+    "type_enum_mismatch": 12
+  },
+  "sgd": {
+    "carryover": 6336,
+    "dialogues": 179,
+    "dontcare": 2,
+    "multiple_values": 368,
+    "pairs": 1044,
+    "ref_exact": 1044,
+    "som_exact": 1044,
+    "update": 648
+  },
+  "synthetic": {
+    "carryover": 128,
+    "delete": 96,
+    "dontcare": 96,
+    "pairs": 256,
+    "ref_exact": 256,
+    "som_exact": 256,
+    "update": 192
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "dev": {
+    "sentences": 641,
+    "relations": 1970,
+    "unique_literal_relation_spans": 1009,
+    "included_sentences": 585
+  },
+  "test": {
+    "sentences": 634,
+    "relations": 2120,
+    "unique_literal_relation_spans": 1010,
+    "included_sentences": 586
+  },
+  "overlapping_sentences_removed": 0,
+  "all": {
+    "word-majority": {
+      "precision": 0.68523,
+      "recall": 0.35202,
+      "f1": 0.4651,
+      "n_sentences": 586,
+      "n_tokens": 15037,
+      "exact_sentence": 0.0785
+    },
+    "contextual-logistic": {
+      "precision": 0.75153,
+      "recall": 0.46949,
+      "f1": 0.57793,
+      "n_sentences": 586,
+      "n_tokens": 15037,
+      "exact_sentence": 0.16724
+    }
+  },
+  "coordination_subset": {
+    "word-majority": {
+      "precision": 0.64477,
+      "recall": 0.32878,
+      "f1": 0.43549,
+      "n_sentences": 302,
+      "n_tokens": 8729,
+      "exact_sentence": 0.0596
+    },
+    "contextual-logistic": {
+      "precision": 0.71974,
+      "recall": 0.45113,
+      "f1": 0.55462,
+      "n_sentences": 302,
+      "n_tokens": 8729,
+      "exact_sentence": 0.11921
+    }
+  }
+}

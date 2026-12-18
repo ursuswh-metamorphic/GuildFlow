@@ -1,0 +1,9 @@
+{
+  "README.md": "7e306d03da20b3c5c2b7ee0962686eb013e5cacc5b806ab164f7f541015ce38f",
+  "RI2_PROTOCOL.md": "ae5d4678987633212d4a05f87e6466fb34f28ced3c67b9ed5a5aa5f6e549570c",
+  "fetch_inputs.py": "23dbd46735e8f0c739a33907f2f6c5c3334b910ff2203f3d53433fc5ee6600a6",
+  "run_pilot.py": "1d65619f4d430c15f17d465745288386afb9e545c47811aa39bb5254d9c6aa2a",
+  "run_predicates.py": "5584e129c61a7378aca3c8fe8b696fd55446a989305c0a1d1567a5568a80b48e",
+  "results.json": "73b4af6b0d0bbfd2533104e0f8235732be40d1ed1abe2ab59d5a1da8c86753f0",
+  "predicate_results.json": "0ffcef691fce4b48bdf5a82c644d4f93aa334a0b724cf201361ff2c82be3ceac"
+}

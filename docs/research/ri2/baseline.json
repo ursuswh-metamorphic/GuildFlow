@@ -1,0 +1,39 @@
+{
+  "validation": {
+    "expected": 24,
+    "predicted": 25,
+    "oversplitCases": 1,
+    "mergedCases": 0,
+    "matched": 24,
+    "qualifiers": 2,
+    "preserved": 2,
+    "precision": 0.96,
+    "recall": 1.0,
+    "f1": 0.9795918367346939,
+    "missing": 0,
+    "extras": 1,
+    "confusion": {
+      "IN_SCOPE/UNMEASURED": 12,
+      "OUT_OF_SCOPE/UNMEASURED": 4,
+      "CONFLICTING/UNMEASURED": 5,
+      "AMBIGUOUS/UNMEASURED": 2,
+      "EXTRA/UNMEASURED": 1,
+      "INSUFFICIENT_INFORMATION/UNMEASURED": 1
+    },
+    "errors": [
+      [
+        "OPS09",
+        "EXTRA",
+        "UNMEASURED"
+      ]
+    ]
+  },
+  "discourse": {
+    "expected": 22,
+    "predicted": 54,
+    "matches": 9,
+    "correct": 3,
+    "missedByChecker": 9
+  },
+  "discourseF1": 0.23684210526315788
+}
