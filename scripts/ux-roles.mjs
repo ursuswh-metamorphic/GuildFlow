@@ -1,32 +1,37 @@
 import { chromium, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import {mkdirSync} from 'node:fs';
+import {mkdirSync,writeFileSync} from 'node:fs';
 const phase=process.argv[2] || "ci";
 if(!/^[a-z0-9-]+$/.test(phase)) throw Error("Invalid capture folder");
 const stress=phase==="stress";
-const out=phase==="ci"?"test-results/roles":"docs/design/astryx/"+phase;
+const out=phase==="ci"?"test-results/roles":"docs/design/redesign-v2/screenshots/"+phase;
 mkdirSync(out,{recursive:true});
 const b=await chromium.launch({channel:process.env.CI?undefined:"chrome"});
 try{
 const id="11111111-1111-4111-8111-111111111111";
 const addr=n=>"0x"+String(n).repeat(40);
 const parties=["CLIENT","CONTRIBUTOR","RESOLVER"].map((role,i)=>({role,userId:"u"+i,walletAddress:addr(i+1)}));
-const project={id,name:"Northstar launch · Synthetic",status:"ACTIVE",chainId:31337,leadUserId:"u1",activeVersion:"2",parties};
-const milestoneId=stress?"0x"+"a".repeat(64):"M1",tranches=["SUBMITTED","DISPUTED","SETTLED"].map((state,i)=>({state,payee:addr(i+4),amount:["150000000","30000000","120000000"][i],paid:i===2?"120000000":"0",refunded:"0",disputedAt:i===1?"1800000000":"0",reasonHash:"0x01",fallbackPayeeBps:5000}));
-const summary={budget:"300000000",paid:"120000000",refunded:"0",outstanding:"180000000"};
+const project={id,name:"Northstar launch · Synthetic",status:"ACTIVE",chainId:44005,token:"0x456569838f1d43009a91eba4263147afd7233483",leadUserId:"u1",activeVersion:"2",parties};
+const milestoneId=stress?"0x"+"a".repeat(64):"M1",tranches=["SUBMITTED","DISPUTED","SETTLED"].map((state,i)=>({state,payee:addr(i+4),amount:["1500000","300000","1200000"][i],paid:i===2?"1200000":"0",refunded:"0",disputedAt:i===1?"1800000000":"0",reasonHash:"0x01",fallbackPayeeBps:5000}));
+const summary={budget:"3000000",paid:"1200000",refunded:"0",outstanding:"1800000"};
 const milestone={milestoneId,title:"Delivery",version:"2",...summary,tranches,reviewSeconds:"3600",resolutionSeconds:"3600",challengeSeconds:"60"};
 if(stress){
   project.name="Synthetic "+"Northstar".repeat(30);
   for(const t of tranches){t.amount+="0".repeat(30);if(t.paid!=="0")t.paid+="0".repeat(30);}
   for(const k of ["budget","paid","outstanding"])milestone[k]=summary[k]+="0".repeat(30);
 }
-const settlement={chainId:31337,confirmedBlock:"81",summary,milestones:[milestone]};
-const record={summary:"Delivery · PR #42"+(stress?"e".repeat(156):""),verificationLevel:"SOURCE_VERIFIED",taskId:"t1",milestoneId,contributor:addr(4),sourceType:"GITHUB",sourceId:"42"};
+const settlement={chainId:44005,token:project.token,escrow:addr(7),blockHash:"0x"+"8".repeat(64),confirmedBlock:"81",summary,milestones:[milestone]};
+const record={summary:"Delivery · PR #42"+(stress?"e".repeat(156):""),verificationLevel:"SOURCE_VERIFIED",taskId:"t1",milestoneId,contributor:addr(4),sourceType:"GITHUB_PR",sourceId:"42"};
+const versions=["2","1"].map(version=>({
+ id:"a"+version,version,status:version==="2"?"ACTIVE":"SUPERSEDED", signatures:parties,
+ manifest:{title:"Northstar delivery",scope:version==="2"?"Deliver the export and column dictionary.":"Deliver the export.",acceptanceCriteria:"Match the agreed schema.",milestones:[]}
+}));
+const results=[];
 for(const role of ["landing","CLIENT","RESOLVER"]){
 const ctx=await b.newContext({viewport:{width:1440,height:900},reducedMotion:"reduce"});
 
-const page=await ctx.newPage();page.setDefaultTimeout(5000);const errors=[];page.on("pageerror",e=>errors.push(e.message));
-let attempted=false,complete=false;
+const page=await ctx.newPage();page.setDefaultTimeout(5000);const errors=[];page.on("pageerror",e=>{errors.push(e.message);console.error(e.message)});
+let attempted=false,complete=false,stale=false;
 await page.route("**/api/v1/**",route=>{
  const req=route.request(),name=new URL(req.url()).pathname.split("/").pop();
  if(role==="landing")return route.fulfill({status:401,json:{}});
@@ -34,12 +39,12 @@ await page.route("**/api/v1/**",route=>{
  if(name!=="tx-intents"||req.postDataJSON().action!=="ACCEPT")errors.push("unexpected mutation");
  attempted=true;return route.fulfill({status:503,json:{message:"Synthetic RPC unavailable"}});
  }
- const json={me:{user:{id:parties.find(p=>p.role===role).userId,email:"synthetic@example.com",displayName:role==="CLIENT"?"Lin":"Ren"},wallets:[],csrfToken:"synthetic"},projects:{items:[project]},[id]:project,settlement:complete?{...settlement,milestones:[{...milestone,tranches:tranches.map(t=>({...t,submittedAt:"1800000000",submissionRoot:"0x"+"b".repeat(64)}))}]}:settlement,proposals:{items:[{id:"change",rationale:"Review export criteria",status:"OPEN",type:"AMENDMENT",baseVersion:"2",votes:[],electorate:["u1"],changes:{scope:"Export public fields only",milestones:[]}}]},milestones:{items:[{milestone}]},sync:{status:"CURRENT",confirmedThrough:"81",missingManifestVersions:[],reorgCount:0},disputes:{items:[{milestoneId,tranche:tranches[1]}]},evidence:{items:[{id:"42",record,acceptance:"PENDING"}]}}[name]||{items:[]};
+ const json={"execution-reviews":[],assessments:[],witnesses:[],agreements:{items:versions},intelligence:{events:[{id:"e",participantId:"u0",sequence:1,baseVersion:"2",observedAt:"2026-12-18T00:00:00Z",message:"Export public fields only"}],issues:[],analyses:[],providerConfigured:false,nextSequence:2},"evidence-matrix":{rows:[]},me:{user:{id:parties.find(p=>p.role===role).userId,email:"synthetic@example.com",displayName:role==="CLIENT"?"Lin":"Ren"},wallets:[],csrfToken:"synthetic"},projects:{items:[project]},[id]:project,settlement:complete?{...settlement,milestones:[{...milestone,tranches:tranches.map(t=>({...t,submittedAt:"1800000000",submissionRoot:"0x"+"b".repeat(64)}))}]}:settlement,proposals:{items:[{id:"change",rationale:"Review export criteria",status:"OPEN",type:"AMENDMENT",baseVersion:"2",votes:[],electorate:["u1"],changes:{scope:"Export public fields only",milestones:[]}}]},milestones:{items:[{milestone}]},sync:{status:stale?"UNINDEXED":"CURRENT",confirmedThrough:"81",missingManifestVersions:[],reorgCount:0},disputes:{items:[{milestoneId,tranche:tranches[1]}]},evidence:{items:[{id:"42",record,acceptance:"ON_CHAIN_SUBMISSION_FACT_SEPARATE"}]}}[name]||{items:[]};
  return route.fulfill({json});
 });
-await page.goto("http://127.0.0.1:3197");
+await page.goto(phase==="before"?"http://127.0.0.1:3198":"http://127.0.0.1:3197");
 async function take(name){
- for(const width of [1440,768,390]){
+ for(const width of [1440,1024,768,390,320]){
  await page.setViewportSize({width,height:width===390?844:900});
  await page.evaluate(async()=>{await document.fonts.ready;scrollTo(0,0)});
  await page.screenshot({path:out+"/"+name+"-"+width+".png"});
@@ -57,6 +62,44 @@ await page.locator(".project-picker select").selectOption(id);await page.locator
 const nav=name=>page.getByRole("navigation",{name:"Workspace"}).getByRole("button",{name,exact:true}).click();
 if(role==="CLIENT"){
 await take("client-home");
+if(["before","after"].includes(phase)){
+  for(const width of [1440,1024,768,390,320]){
+    await page.setViewportSize({width,height:900});
+    for(const [label,detail] of [
+      ["Project & milestones",/Delivery · revision/],
+      ["Agreement intelligence",/Discussion history/],
+      ["Agreement center",/Compare v1 and v2/],
+      ["Evidence center",/Delivery · PR #42/],
+      ["Escrow ledger",/Token and escrow/],
+      ["Workspace",/Token and escrow/],
+    ]){
+      const start=performance.now();
+      const menuButton=page.getByRole("button",{name:/Menu/});
+      const mobile=await menuButton.isVisible();
+      if(mobile)await menuButton.click();
+      await nav(label);
+      const target=page.locator("summary,button.record").filter({hasText:detail}).first();
+      await target.click();
+      if(label==="Evidence center"){
+        await expect(page.getByRole("dialog")).toBeVisible();
+        await page.keyboard.press("Escape");
+      }else await expect(target.locator("..")).toHaveAttribute("open","");
+      results.push({width,label,clicks:mobile?3:2,ms:Math.round(performance.now()-start)});
+      if(label==="Agreement center"){
+        await expect(page.locator(".diff").first()).toBeVisible();
+        if(phase==="after"){
+          await page.getByLabel("Compare with").selectOption("a1");
+          await expect(page.getByText("Compare v2 and v1",{exact:true})).toBeVisible();
+          await expect(page.locator(".role-line")).toContainText("Active version · v2");
+        }
+        if(width===1440)await take("comparison");
+      }
+    }
+  }
+  writeFileSync("docs/design/redesign-v2/benchmarks/"+phase+"-workflow.json",JSON.stringify(results,null,2));
+  await page.setViewportSize({width:1440,height:900});
+}
+
 await page.setViewportSize({width:390,height:844});
 const menu=page.getByRole("button",{name:/Menu/});
 await menu.press("Enter");
@@ -78,7 +121,8 @@ await review.click();await expect(page.getByText("Synthetic RPC unavailable").fi
 await nav("Agreement center");await page.getByText("AMENDMENT · OPEN",{exact:true}).click();
 await expect(page.getByText("Export public fields only",{exact:true})).toBeVisible();
 await take("proposal");
-}else{await nav("Resolution file");await page.getByText("DISPUTED",{exact:true}).first().waitFor();await take("resolver");await expect(page.locator("select[name=case]")).toContainText(milestoneId+" · v2")}
+stale=true;await page.getByRole("button",{name:"Refresh",exact:true}).click();await expect(page.locator(".sync-state")).toContainText("UNINDEXED");
+}else{await expect(page.getByRole("button",{name:"Client acceptance",exact:true})).toHaveCount(0);await nav("Resolution file");await page.getByText("DISPUTED",{exact:true}).first().waitFor();await take("resolver");await expect(page.locator("select[name=case]")).toContainText(milestoneId+" · v2")}
 }
 console.log(role,errors);if(errors.length)process.exitCode=1;await page.close();
 }

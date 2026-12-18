@@ -1,4 +1,24 @@
-# Modern Guild · approved design system
+# GuildFlow · Shift book
+
+**Provisional review branch, 18 December 2026.** Founder approval is pending for merge or deployment. The current branch uses [Shift book](docs/design/redesign-v2/07_WINNING_DESIGN.md). The earlier approval below records the baseline only.
+
+![Client brief](docs/design/redesign-v2/screenshots/after/client-home-1440.png)
+
+## Product rules
+
+Lead with the next authorized human decision. A contributor sees assigned work, the client reviews submitted shares and the resolver sees the case record. One dark rail carries role-filtered controls. Project, version and chain availability remain visible. Preserve the native menu, Escape, skip link, focus return and the private inbox. Never turn a missing read into a zero. Keep exact recipients, six decimal token values, deadline rules, canonical checks and wallet confirmations. A dispute is part of outstanding funds. Source mapping, inclusion, quality and acceptance are separate questions.
+
+The conversation is the original record. Present saved AI output with version, source and uncertainty. A correction or vote never substitutes for signatures. Keep technical records accessible through native disclosures and forms operable without a model.
+
+## Visual language
+
+Use DM Sans, tabular amounts, 15px body and 11px monospace annotations. Night #1B2C29 frames paper #F7F6EF. Ink #192A27 carries the reading surface. Lime #DFFF59 marks the next brief. Green #145944 identifies interactive text. Amber hatching calls out contested amounts alongside explicit words. Reserve red for errors. Draw the three plates as a decorative construction diagram. Use the solid cube for the wordmark and line icons beside labels.
+
+Use a 4px base, 16–32px gutters and strong top rules. Keep statements adjacent above 1000px, then stack. Collapse the rail at 850px. Narrow layouts preserve full text and allow vertical growth. Use 44px targets on touch, native controls and dialogs, short color transitions and no required animation. [Component inventory](docs/design/redesign-v2/design-system/README.md) · [Checks](docs/design/redesign-v2/09_FINAL_QA_REPORT.md)
+
+---
+
+# Historical baseline · Modern Guild
 
 ![Assembly moodboard](docs/design/v2/qa/screens/assembly-mood-1440.jpg)
 

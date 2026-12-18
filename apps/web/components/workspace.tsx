@@ -11,7 +11,7 @@ import {
 } from "../lib/wallet";
 import { Detail, Dialog, Feedback, Field, Form, Json, Panel, text } from "./ui";
 import { Dispatch, Allocation, DisputeWindow, Recent, Status, type Destination } from "./dispatch";
-import Art from "./art";
+import Art, { Mark } from "./art";
 import { VersionComparison } from "./version-comparison";
 import { MilestoneManager } from "./milestone-manager";
 import { AgreementBuilder } from "./agreement-builder";
@@ -38,9 +38,34 @@ type Section =
   | "dispute"
   | "intelligence"
   | "settings";
+const sectionPaths: Record<Section,string> = {
+  workspace:"M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z",
+  project:"M2 6h8l2 3h10v11H2z M3 6V4h7l2 2h8v3",
+  agreement:"M5 2h10l4 4v16H5z M14 2v5h5 M8 11h8 M8 15h5",
+  intelligence:"M3 4h18v13H9l-6 4z M7 9h10 M7 13h6",
+  evidence:"M10 5h10v16H4V5h4 M8 3h8v5H8z M8 14l3 3 5-6",
+  escrow:"M3 6l14-4v4 M3 6h18v14H3z M21 11h-6v4h6",
+  dispute:"M12 3v17 M6 21h12 M2 6h20 M6 6l-4 9h8z M18 6l-4 9h8z",
+  client:"M21 11v9H3V3h12 M8 11l4 4L22 4",
+  activity:"M1 12h6l3-8 4 16 3-8h6",
+  inbox:"M3 13l3-9h12l3 9v7H3z M3 13h5l2 3h4l2-3h5",
+  settings:"M2 7h5m4 0h11 M2 17h11m4 0h5 M7 4h4v6H7z M13 14h4v6h-4z"
+};
+const guidance: Partial<Record<Section,string>> = {
+  agreement:"Compare the active version with proposed changes. Votes are advisory. Each party signs the exact terms.",
+  project:"Assign the work and track delivery. Completing a task does not release funds.",
+  evidence:"Source verification checks provenance. Inspect inclusion and acceptance separately.",
+  escrow:"Follow each share under its funding version. A wallet request is not a confirmed settlement.",
+  client:"Match the submission to its funded criteria before reviewing acceptance.",
+  dispute:"Compare each party’s statement with the submitted records. Only the disputed share is at issue.",
+  intelligence:"Trace suggestions back to the conversation. A human review records feedback without amending signed terms.",
+  settings:"Bind a wallet, join or create a guild, then open the guild to start a project.",
+  activity:"Follow an update back to its original record.",
+  inbox:"Your private updates across projects. Marking a message read does not approve it."
+};
 const labels: Record<Section, string> = {
   activity: "Activity", inbox: "Notifications",
-  workspace: "Dispatch board",
+  workspace: "Overview",
   project: "Project & milestones",
   agreement: "Agreement center",
   evidence: "Evidence center",
@@ -230,7 +255,7 @@ export default function Workspace() {
       (w) => w.address === address && w.chainId === project?.chainId,
     );
   function navigate(s: Section) {
-    if(location.hash.startsWith("#activity/"))history.replaceState(null,"",location.pathname+location.search);
+    if(location.hash.startsWith("#activity/") || ["#discussion-log","#ai-review","#obligations","#signin"].includes(location.hash))history.replaceState(null,"",location.pathname+location.search);
     setRecordKey("");setThread("");
     setSection(s);
     setMenu(false);
@@ -414,36 +439,31 @@ export default function Workspace() {
             "workspace",
             "project",
             "agreement",
-            "intelligence","activity","inbox",
+            "intelligence",
             "evidence",
             "escrow",
             ...(client ? ["client" as const] : []),
             "dispute",
-            "settings",
+            "activity","inbox","settings",
           ];
   function landing() {
     return (
       <>
         <div className="public-mast">
           <a className="brand" href="/">
-            <span className="logomark">▧</span>GuildFlow
+            <Mark/>GuildFlow
           </a>
-          <span>Independent team workspace</span>
+          <span>Testnet · No real money</span>
           <a className="jump" href="#signin">
             Enter workspace →
           </a>
         </div>
         <main id="main" tabIndex={-1}>
           <section className="landing">
-            <div className="kicker">GuildFlow / Independent teams</div>
-            <h1>Agree, deliver and settle together.</h1>
-            <p>
-              Agree on the work, collect the evidence and see exactly who gets
-              paid.
-            </p>
-            <a className="primary" href="#signin">
-              Start your workspace →
-            </a>
+            <div className="kicker">Independent teams · Testnet only · No real money</div>
+            <h1>From signed scope<br/>to paid work.</h1>
+            <p>Set the terms together. Match each delivery to its evidence and follow every share from escrow to settlement.</p>
+            <a className="primary" href="#signin">Sign in with email ↗</a>
             <Art />
           </section>
           <div className="steps">
@@ -460,17 +480,17 @@ export default function Workspace() {
                 "Settle each share",
                 "Review each contributor’s work and payment separately.",
               ],
-            ].map(([t, p]) => (
+            ].map(([t, p], i) => (
               <section key={t}>
-                <h2>{t}</h2>
+                <div className="kicker">0{i+1}</div><h2>{t}</h2>
                 <p>{p}</p>
               </section>
             ))}
           </div>
-          <Panel title="Enter your workspace">
-            <div id="signin" className="read-grid">
+          <Panel title="Enter your workspace" className="sign-in">
+            <div id="signin" tabIndex={-1} className="read-grid">
               <Form
-                title="Send a sign-in email"
+                title="1. Request a sign-in email"
                 submit="Send link"
                 onSubmit={(d) =>
                   api("/auth/login-request", "POST", {
@@ -483,7 +503,7 @@ export default function Workspace() {
                 <Field name="email" label="Email address" type="email" />
               </Form>
               <Form
-                title="Complete sign-in"
+                title="2. Use your one-time token"
                 submit="Sign in"
                 onSubmit={async (d) => {
                   const v = await api<S<"IdentityView">>(
@@ -517,8 +537,13 @@ export default function Workspace() {
       const shares = ledger?.milestones.flatMap(m=>m.tranches) || [];
       const open = shares.filter(t=>t.state==="DISPUTED");
       if(open.length)items.push(["dispute",resolver?"Review assigned disputes":"Inspect disputed shares",open.length+" disputed · deadlines and statements"]);
-      if(client && shares.some(t=>t.state==="SUBMITTED"))
-        items.unshift(["client","Review submitted work",shares.filter(t=>t.state==="SUBMITTED").length+" submitted · inspect the evidence before accepting each share"]);
+      const submitted=shares.filter(t=>t.state==="SUBMITTED");
+      if(client && submitted.length){
+        const detail = submitted.length===1
+          ? units(submitted[0].amount)+" "+currency+" submitted"
+          : submitted.length+" submitted shares";
+        items.unshift(["client","Review submitted work",detail+" · Check the evidence before accepting each share."]);
+      }
       const signing=resources.agreements?.items.find(a=>a.status==="SIGNING");
       if(signing)items.push(["agreement","Review candidate v"+signing.version,signing.signatures.length+" signatures recorded · check the complete terms"]);
       if(resources.proposals?.items.some(p=>p.status==="OPEN"))
@@ -527,24 +552,27 @@ export default function Workspace() {
       if(contributor){
         const task=resources.tasks?.items.filter(t=>t.assigneeId===identity?.user.id && ["TODO","IN_PROGRESS"].includes(t.status))
           .sort((a,b)=>(a.dueDate||"9999").localeCompare(b.dueDate||"9999"))[0];
-        if(task)items.push(["project",task.title,task.status.replaceAll("_"," ")+(task.dueDate?" · Task due "+task.dueDate:" · No task date")]);
+        if(task)items.unshift(["project",task.title,task.status.replaceAll("_"," ")+(task.dueDate?" · Task due "+task.dueDate:" · No task date")]);
         items.push(["evidence","Prepare delivery","Record work against your assigned task"]);
       }
-      if(client)items.push(["evidence","Inspect delivery records","Verify provenance and compare against the signed criteria"]);
+      if(client && !resources.evidence?.items.length)items.push(["evidence","Inspect delivery records","Check provenance and acceptance"]);
       items.push(["agreement","Check commitments","Compare versions, dates and allocations"]);
       if(!resolver)items.push(["project","Project obligations","Tasks and milestones"]);
     }
     return <>
-      <Dispatch go={navigate} role={party?.role || "Workspace"} items={items}
-        funds={project?<Panel title="Milestone funds">{settlementSummary()}</Panel>:null}/>
+      <Dispatch go={navigate} secondary={client && resources.evidence?.items.length ?
+        <button className="inspect-link" onClick={()=>navigate("evidence")}>Inspect delivery records ↗</button> : null} role={party?.role || "Workspace"} items={items}
+        funds={project?<Panel title="Milestone funds" className="statement">{errors.settlement ? <strong>Milestone funds unavailable</strong> : null}{settlementSummary()}
+          <button className="jump" onClick={()=>navigate(resolver?"dispute":"escrow")}>{resolver?"View assigned cases":"Open escrow ledger"} →</button>
+        </Panel>:null}/>
       {project && <>
-        <p className="legend">Review index uses loaded records. Open each section for full history.</p>
+        <p className="legend">Related work uses loaded records. Open each section for full history.</p>
         <div className="lower">
           <Recent key={project.id} id={project.id} revision={version}/>
           <Panel title="Latest evidence">
             {records("evidence",data=>data.items.length?data.items.slice(0,3).map(e=>
               <button key={e.id} className="index-row" onClick={()=>showEvidence(e)}>
-                <span>{e.record.summary || "Evidence record"}<small>{e.record.verificationLevel}</small></span>↗
+                <span>{e.record.summary || "Evidence record"}<small>{e.record.verificationLevel.replaceAll("_"," ")} · Check acceptance on the funded share.</small></span>↗
               </button>):<p>No evidence has been recorded for this project.</p>)}
           </Panel>
         </div></>}
@@ -553,11 +581,12 @@ export default function Workspace() {
   function settlementSummary() {
     return records("settlement", (s) => (
       <>
+        <div className="balance"><span>Outstanding</span><strong>{units(s.summary.outstanding)} <small>{currency}</small></strong></div>
         <Allocation ledger={s} currency={currency}/>
         <p>
           Confirmed block {s.confirmedBlock} · Chain {s.chainId}
         </p>
-        {Object.entries(s.summary).map(([k, v]) => (
+        {Object.entries(s.summary).filter(([k])=>k!=="outstanding").map(([k, v]) => (
           <div className="line" key={k}>
             <span>{k==="budget"?"Funded":k.charAt(0).toUpperCase()+k.slice(1)}</span>
             <strong>
@@ -590,7 +619,7 @@ export default function Workspace() {
                       <p>{m.milestone.scope}</p>
                       <p>{m.milestone.acceptanceCriteria}</p>
                       <strong>{units(m.milestone.budget)} {currency}</strong>
-                      <Json value={m.milestone} />
+                      <Detail title="Technical milestone record"><Json value={m.milestone} /></Detail>
                     </Detail>
                   ))
                 ) : (
@@ -732,7 +761,7 @@ export default function Workspace() {
       <div className="read-grid">
         <div>
           <Panel title="Agreements by version">
-            <VersionComparison versions={resources.agreements?.items || []} />
+            <VersionComparison active={project?.activeVersion} versions={resources.agreements?.items || []} />
             {records("agreements", (p) => (
               <>
                 {p.items.map((a) => (
@@ -773,7 +802,7 @@ export default function Workspace() {
                       </Detail>
                     ))}
                     <p>
-                      {a.signatures.length} signatures collected. Every fixed
+                      {a.signatures.length} signatures in this record. Every fixed
                       party, including client and resolver, must sign.
                     </p>
                     <Detail title="Complete manifest and signature domain">
@@ -845,7 +874,7 @@ export default function Workspace() {
                     )}
                   </article>
                 ))}
-                {!p.items.length && <p>No agreement versions yet.</p>}
+                {!p.items.length && <p>No agreement versions returned.</p>}
                 {paged("agreements", p)}
               </>
             ))}
@@ -940,12 +969,13 @@ export default function Workspace() {
         <dt>Integrity</dt><dd>Verify record and batch below</dd>
         <dt>Quality</dt><dd>Requires human review</dd>
         </dl>
-        <p>Acceptance {e.acceptance}</p>
+        <p>Check acceptance on the funded share.</p>
         <p>
           Source mapping and inclusion do not establish quality or authorship.
         </p>
         <Detail title="Canonical record">
           <pre>{e.canonicalRecord}</pre>
+          <p>Acceptance field · {e.acceptance}</p>
           <p>Record hash {e.recordHash}</p>
         </Detail>
         <a
@@ -1050,7 +1080,7 @@ export default function Workspace() {
                     <span>
                       <strong>{e.record.summary || e.record.sourceId}</strong>
                       <small>
-                        {e.record.verificationLevel} · acceptance {e.acceptance}
+                        Source · {e.record.verificationLevel.replaceAll("_"," ")}<br/>Acceptance · Check the funded share
                       </small>
                     </span>
                     <b>↗</b>
@@ -1433,6 +1463,7 @@ export default function Workspace() {
                   <p>Milestone <code>{d.milestoneId}</code> · Funding version {resources.settlement?.milestones.find(m=>m.milestoneId===d.milestoneId)?.version || "unavailable"}</p>
                   <code>{d.tranche.payee}</code>
                   <p>{units(d.tranche.amount)} {currency}</p>
+                  <p>A reason hash identifies a record. It cannot establish which account is correct.</p>
                   <DisputeWindow ledger={resources.settlement} id={d.milestoneId} tranche={d.tranche}/>
                   <CaseNarratives
                     project={project!}
@@ -1864,7 +1895,7 @@ export default function Workspace() {
             if(menu && e.key==="Escape"){setMenu(false);e.currentTarget.querySelector<HTMLButtonElement>(".menutoggle")?.focus();}
           }}>
             <a href="/" className="brand">
-              <span className="logomark">▧</span>GuildFlow
+              <Mark/>GuildFlow
             </a>
             <button
               className="menutoggle"
@@ -1885,10 +1916,10 @@ export default function Workspace() {
                 {nav.map((s) => (
                   <button
                     key={s}
-                    aria-current={section === s ? "page" : undefined}
+                    data-section={s} aria-current={section === s ? "page" : undefined}
                     onClick={() => navigate(s)}
                   >
-                    <span className="rail-index" aria-hidden="true">{String(nav.indexOf(s)+1).padStart(2,"0")}</span>{s === "workspace" ? "Workspace" : labels[s]}
+                    <svg className="section-icon" aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round"><path d={sectionPaths[s]}/></svg>{s === "workspace" ? "Workspace" : labels[s]}
                   </button>
                 ))}
               </nav>
@@ -1950,7 +1981,7 @@ export default function Workspace() {
               </div>
               {roles()}
               {project && (
-                <div className="sync-state" role="status">
+                <div className="sync-state" data-attention={!!errors.sync || resources.sync?.status !== "CURRENT"} role="status">
                   {errors.sync
                     ? "Chain index unavailable. Financial reads still require independent canonical verification."
                     : resources.sync
@@ -1970,6 +2001,7 @@ export default function Workspace() {
                 </Detail>}
               <header className="page-head">
                 <h1>{section==="workspace" && project ? <span className={project.name.length>50?"long-project":undefined}>{project.name}</span> : labels[section]}</h1>
+                {guidance[section] && <p>{guidance[section]}</p>}
               </header>
               {section==="inbox" ? <Activity key={identity.user.id} openIssue={()=>{}}/> : errors.project ? (
                 <Feedback error={errors.project} />
@@ -2021,7 +2053,7 @@ export default function Workspace() {
               )}
             </main>
             <footer>
-              <span>GuildFlow / Modern Guild</span>
+              <span>GuildFlow / Shift book</span>
               <span>
                 {project ? "Chain " + project.chainId : "Private workspace"}
               </span>

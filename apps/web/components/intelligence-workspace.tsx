@@ -255,8 +255,14 @@ export function IntelligenceWorkspace({
       </Panel>
     );
   return (
-    <div className="intelligence-workspace">
-      <Panel title="Project discussion" className="intelligence-discussion">
+    <>
+      <div className="review-path">
+        <a href="#discussion-log">01 · Conversation</a>
+        {job ? <a href="#ai-review">02 · Advisory analysis</a> : <span>02 · No analysis selected</span>}
+        <a href="#obligations">03 · Signed criteria</a>
+      </div>
+      <div className="intelligence-workspace">
+      <Panel id="discussion-log" title="Project discussion" className="intelligence-discussion">
         <div className="notice">{data.providerConfigured?"Optional analysis · review every source":"AI unavailable · manual discussion stays open"}</div>
         <p>
           Requests, evidence and suggestions stay separate from signed
@@ -451,21 +457,20 @@ export function IntelligenceWorkspace({
       {job && (
         <Panel
           title="AI agreement intelligence"
-          className="intelligence-analysis"
+          id="ai-review" className="intelligence-analysis"
         >
           <p className="kicker">
-            AI-generated advisory · {job.status} · base version{" "}
+            Saved AI advisory · {job.status} · base version{" "}
             {job.baseVersion}
           </p>
-          <p>
-            Model {job.model || "unconfigured"} · prompt {job.promptVersion}
-          </p>
+          <Detail title="Analysis provenance"><p>Model {job.model || "unconfigured"} · prompt {job.promptVersion}</p></Detail>
           {stale && (
             <p role="alert" className="error">
               {freshness?.state === "UNAVAILABLE"
                 ? "Current project and chain state cannot be verified. Actions remain disabled."
                 : !freshness ? "Checking current project and chain state before enabling actions."
-                : "Project context changed. Refresh and request a new analysis before acting."}
+                : data.providerConfigured ? "Project context changed. Refresh and request a new analysis before acting."
+                : "Project context changed. This saved analysis is out of date. Continue in discussion while the provider is offline."}
             </p>
           )}
           {job.errorCode && (
@@ -524,7 +529,7 @@ export function IntelligenceWorkspace({
                   </cite>
                 </blockquote>
               ))}
-              <h3>Candidate requirements</h3>
+              <h3>Candidate requirements</h3><p>Compare each suggestion with the quoted source before recording your review.</p>
               {result.analysis.requirements.map((r) => (
                 <section className="review-term" key={job.id + r.id}>
                   <strong>
@@ -641,7 +646,7 @@ export function IntelligenceWorkspace({
           </Detail>
         </Panel>
       )}
-      <Panel title="Requirement & evidence matrix">
+      <Panel id="obligations" title="Requirement & evidence matrix">
         <button type="button" onClick={() => setMatrixRevision(value => value+1)}>Refresh criteria and evidence</button>
         <p>
           Source, integrity, semantic relevance, functional verification and human
@@ -897,5 +902,6 @@ export function IntelligenceWorkspace({
         <ExecutionReview projectId={project.id} claims={claims} currency={currency} />
       </Panel>
     </div>
+    </>
   );
 }

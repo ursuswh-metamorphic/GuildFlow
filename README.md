@@ -1,5 +1,9 @@
 # GuildFlow
 
+> **V2 review branch · Shift book** · [Decision](docs/design/redesign-v2/07_WINNING_DESIGN.md) · [Before and after](docs/design/redesign-v2/screenshots/README.md) · [Verification](docs/design/redesign-v2/09_FINAL_QA_REPORT.md)
+>
+> The current frontend is under founder review. The Modern Guild screenshot and milestones below document the earlier implementation.
+
 **Agree on changing work, verify contributions, and protect each contributor's payment.**
 
 GuildFlow is an Aevum testnet collaboration MVP for independent software teams and their clients. It brings requirements, responsibilities, evidence and payment decisions into one reviewed workflow. It is not a production financial service; all demonstrated assets are test assets.

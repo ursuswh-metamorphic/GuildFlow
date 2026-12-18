@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GuildFlow · Margin</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#332339;--violet:#673b85;--paper:#fffaf1;--faint:#716372;--rule:#dbd0c9;--rose:#a43633}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 Arial,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+header,header strong,nav,.row,.title,footer{display:flex;align-items:center}
+header{background:var(--ink);color:white;gap:24px;padding:18px 5%;font-size:14px;justify-content:space-between}
+header strong{font-size:21px;letter-spacing:-1px;gap:10px}
+select{background:var(--paper);color:var(--ink);border:0;border-radius:5px;font:inherit;padding:9px;min-height:44px}
+label{margin-left:auto}
+nav{gap:24px;padding:0 5%;border-bottom:1px solid var(--rule)}
+button,summary{cursor:pointer;font:600 15px Arial,sans-serif;min-height:46px;color:var(--violet)}
+button{border:none;background:none;padding:0 8px}
+nav button{color:var(--faint);border-bottom:3px solid transparent;min-height:58px}
+nav button:hover,button[aria-current]{color:var(--ink);border-color:var(--rose)}
+:focus-visible{outline:3px solid #a23b15;outline-offset:3px}
+select:focus-visible{outline-color:#ffbfae}
+main{width:min(1100px,90%);margin:clamp(30px,4vw,62px) auto}
+.title,footer,.row{justify-content:space-between;gap:12px}
+.title{padding-bottom:20px;border-bottom:2px solid;margin-bottom:32px}
+small{font:700 12px/1.5 "Courier New",monospace;text-transform:uppercase;letter-spacing:.09em;color:var(--faint)}
+h1,h2,blockquote{font:normal clamp(40px,5vw,72px)/1.05 Georgia,serif;letter-spacing:-.045em;margin:8px 0}
+h2{font-size:clamp(29px,3vw,42px);line-height:1.14;margin-bottom:14px}
+section{display:grid;grid-template-columns:1.6fr 1fr;gap:6%}
+article,aside{min-width:0}
+aside{background:#ede4f3;padding:clamp(18px,3vw,32px);align-self:start;border-radius:2px 30px 2px 2px}
+aside small{color:var(--violet)}
+blockquote{font-size:29px;letter-spacing:-.02em;line-height:1.2}
+p{margin:10px 0 20px}
+aside p{font-size:15px}
+aside hr{border:0;border-top:1px solid #cab6d0;margin:22px 0}
+aside button{padding:0;text-decoration:underline;text-underline-offset:4px}
+.row{flex-wrap:wrap;padding:14px 0;border-top:1px solid var(--rule)}
+.row b{font-size:15px}
+em{color:var(--rose);font-style:normal}
+details{margin:10px 0 0}
+summary{display:flex;align-items:center;justify-content:space-between;background:var(--ink);color:white;width:fit-content;border-radius:6px;padding:14px 20px;gap:20px}
+summary::after{content:'+';font-size:20px}
+details[open] summary::after{content:'−'}
+details p{background:white;border-left:4px solid var(--violet);padding:16px}
+footer{border-top:1px solid var(--rule);color:var(--faint);font-size:14px;padding:16px 0;margin-top:32px;flex-wrap:wrap}
+footer strong{color:var(--ink)}
+textarea{display:block;width:100%;padding:12px;font:inherit;margin-top:10px}
+@media(max-width:800px){
+header{flex-wrap:wrap;gap:8px;padding:10px 5%}
+header span{order:3;flex-basis:100%}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:0;padding:0 3%}
+nav button{font-size:14px;padding:0;min-height:46px}
+section{display:block}
+.title svg{display:none}
+.title{margin-bottom:20px;padding-bottom:12px}
+aside{margin-top:24px}
+main{margin:24px auto}
+.row{gap:4px 12px;padding:10px 0}
+}
+@media(max-width:365px){header strong{font-size:18px}header label{font-size:13px}header select{padding:3px}}
+.next{background:var(--violet);color:white;padding:12px 20px;margin:0 0 16px;border-radius:6px}
+summary{color:var(--violet);background:transparent;padding-left:0}
+.reader{margin:auto;max-width:1500px;display:grid;grid-template-columns:216px minmax(0,1fr)}
+nav{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:50px 20px;border:0}
+nav>small{margin-bottom:18px}
+nav button{padding:12px 14px;border-bottom:none;border-left:2px solid var(--rule);text-align:left;color:var(--ink)}
+nav button small{display:block;font-size:11px}
+nav button[aria-current]{background:#ede4f3;border-color:var(--violet)}
+@media(max-width:1060px){
+.reader{display:block}
+nav{display:grid;grid-template-columns:repeat(3,1fr);padding:10px 4% 0}
+nav>small{display:none}
+nav button{font-size:14px;padding:6px}
+}
+@media(max-width:530px){nav{grid-template-columns:repeat(2,1fr)}nav button{min-height:46px}}
+</style>
+<header>
+<strong><svg width="28" height="32" viewBox="0 0 28 32" aria-hidden="true"><path d="M2 29V10Q2 3 9 3H26M10 29V16Q10 11 15 11H26M18 29V22Q18 19 22 19H26" stroke="#fc9478" stroke-width="4" fill="none"/></svg>GuildFlow</strong>
+<span>Synthetic · Aevum testnet · No real value</span>
+<label>View as <select><option>Client</option><option>Contributor</option><option>Resolver</option></select></label>
+</header>
+<div class="reader"><nav aria-label="Discussion threads"></nav>
+<main></main></div>
+<script>
+const nav=document.querySelector('nav'),main=document.querySelector('main'),role=document.querySelector('select');
+const labels={home:'Brief',work:'Milestone',ai:'AI review',terms:'Agreement',proof:'Evidence',funds:'Escrow'};
+let tab='home',note='';
+const roles=[
+['Check delivery against v2','Inspect PR #42 before deciding whether to accept the submitted work.','proof','Inspect PR #42'],
+['Clarify the export fields','Check the missing column against v2 before providing more evidence.','ai','Review the thread'],
+['Examine the missing column','Only 0.3 tUSD8 is disputed. Compare the competing claims against v2.','funds','Review the case']
+];
+const topics={home:'What’s next?',work:'What’s due?',ai:'Public fields?',terms:'Which version?',proof:'What’s verified?',funds:'What’s unpaid?'};
+nav.innerHTML='<small>Discussion index</small>'+Object.entries(topics).map(([id,label])=>'<button data-go="'+id+'"><small>'+labels[id]+'</small>'+label+'</button>').join('');
+function render(){
+const [action,next,to,cta]=roles[role.selectedIndex];
+const views={
+home:['Northstar launch',action,next,[['M1 · Delivery','Pending acceptance'],['PR #42','Source verified'],['Escrow · 3 tUSD8','1.8 tUSD8 outstanding, of which 0.3 tUSD8 is disputed']],'Read the handoff','1.2 tUSD8 was paid. Of the 1.8 tUSD8 outstanding, 1.5 tUSD8 is submitted and 0.3 tUSD8 is disputed over a reported missing export column.'],
+work:['M1 · Delivery','Review the export','The contributor submitted PR #42. The client still needs to review the delivery against active v2.',[['Prepare export','Submitted'],['Check missing column','Disputed'],['Client acceptance','Pending']],'Open task checklist','<label><input type="checkbox"> I compared the export with v2</label><br>Local checklist only. This does not accept delivery.'],
+ai:['Scope review','Which fields are public?','AI suggestion · Include only public fields in the export. Lin’s message supports the restriction but leaves the column list open.',[['Source','Lin · message 01'],['Reported discrepancy','Client reports a missing column'],['Human confirmation','Pending']],'Draft clarification','<label>Private draft · not sent<textarea rows="3">Which fields should the export include? Please list them by name.</textarea></label>'],
+terms:['Agreement','Delivery scope','Active v2 governs this delivery. Proposed v3 needs human review and all required signatures. Funded terms stay locked.',[['v2 · Active','Provide an export'],['v3 · Proposed','Export public fields only']],'Compare v2 and v3','<b>Added in v3</b> · Restrict the export to public fields. No column list was supplied. A vote alone cannot activate this proposal.'],
+proof:['Evidence','PR #42','The GitHub source was verified. Authorship and quality still require human review.',[['Source','GitHub · PR #42'],['Verification','Source verified'],['Delivery acceptance','Pending']],'Inspect provenance','M1 · Delivery links this record to the export. No proof of inclusion is supplied here. Read the change against active v2 before acceptance.'],
+funds:['Escrow','1.8 tUSD8 outstanding','The reported missing export column affects only 0.3 tUSD8. The remaining 1.5 tUSD8 awaits client review.',[['Budget','3 tUSD8'],['Paid','1.2 tUSD8'],['Submitted','1.5 tUSD8'],['Disputed','0.3 tUSD8']],'Review dispute','Client · The export lacks a column.<br>Contributor · The field may be private.<br>Resolver · Check evidence under v2. Only the disputed tranche is in scope.']
+};
+const [title,heading,description,rows,button,more]=views[tab];
+nav.querySelectorAll('button').forEach(b=>b.dataset.go===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+main.innerHTML=`<div data-view="${tab}">
+<div class="title"><div><small>${tab==='home'?'Project brief':'Northstar launch'} &nbsp; / &nbsp; v2 active</small><h1 tabindex="-1">${title}</h1></div>
+<svg aria-hidden="true" width="200" height="96" viewBox="0 0 200 96">
+<path fill="#edd9ee" d="M0 90L85 2L170 90Z"/><circle cx="142" cy="47" r="43" fill="#fe9b79"/>
+${Array.from({length:10},(_,i)=>`<path d="M${i*5} 90 Q${60+i*5} -8 ${112+i*5} 53 T${180+i*2} 60" stroke="#42284b" fill="none" stroke-width="1.7"/>`).join('')}</svg></div>
+<section><article><small>${role.value} · ${labels[tab]}</small>
+<h2>${heading}</h2><p>${description}</p>
+${tab==='home'?'<button class="next" data-link="'+to+'">'+cta+' →</button>':''}
+${rows.map(([k,v])=>`<div class="row"><span>${k}</span><b>${v}</b></div>`).join('')}
+<details><summary data-action>${button}</summary><p>${more}</p></details></article>
+<aside><small>01 &nbsp; Original message · Lin</small>
+<blockquote>“Export public fields only”</blockquote>
+<hr><small>AI note · advisory</small><p>Proposed v3 echoes Lin’s request. <b>Unclear</b> · Does the disputed column contain private data?</p>
+<em>v2 remains binding.</em><br>
+<button data-link="${tab==='ai'?'terms':'ai'}">${tab==='ai'?'Compare versions':'Review scope'} →</button></aside></section>
+<footer><strong>${role.value} · Next</strong><span>${next}</span></footer></div>`;
+const draft=main.querySelector('textarea');if(draft){if(note)draft.value=note;draft.oninput=()=>note=draft.value}
+}
+document.addEventListener('click',e=>{const trigger=e.target.closest('[data-go],[data-link]');if(!trigger)return;const id=trigger.dataset.go||trigger.dataset.link;if(id){tab=id;render();main.querySelector('h1').focus();scrollTo(0,0)}});
+role.onchange=()=>{note='';render()};render();
+</script></html>
