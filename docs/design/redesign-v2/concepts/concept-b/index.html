@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GuildFlow • Shift book</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#1c2928;--paper:#f7f5ec;--signal:#dcff58;--muted:#53645f;--rust:#95411f}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 Arial,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+header{background:var(--ink);color:white}
+.wrap{width:min(1180px,92%);margin:auto}
+.bar,nav,button,.line,.strip,.brand{display:flex;align-items:center;gap:12px}
+.bar,.line,.strip{justify-content:space-between}
+.bar{padding:14px 0}
+.brand{font-size:24px;letter-spacing:-1px}
+.bar label{font-size:14px}
+select,button{font:inherit;color:inherit;border:none;background:none;min-height:44px;padding:0 12px;cursor:pointer}
+select{background:#354541;border:1px solid #697b73;margin-left:6px}
+button{font-weight:bold;justify-content:center}
+button:hover{background:#e3e9d7}
+:focus-visible{outline:3px solid #ae4717;outline-offset:3px}
+header :focus-visible{outline-color:var(--signal)}
+nav{border-top:1px solid #485c56;gap:4px}
+nav button{padding:0 18px;min-height:50px;color:#dfebe2;font-size:15px;border-bottom:4px solid transparent}
+nav button:hover{background:#324841}
+nav button[aria-current]{border-color:var(--signal);color:var(--signal)}
+.strip,small,summary{font:bold 13px/1.4 Consolas,monospace;text-transform:uppercase;letter-spacing:.07em}
+.strip{color:var(--muted);padding:25px 0 14px}
+h1,h2,h3,p{margin:0}
+h1{font:bold clamp(34px,5vw,70px)/1.03 Arial;letter-spacing:-.064em}
+h1:focus{outline:none}
+h2{font-size:clamp(25px,3vw,40px);letter-spacing:-.04em;line-height:1.07}
+h3{font-size:22px;letter-spacing:-.03em;margin:24px 0 8px}
+.layout{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(305px,1fr);gap:34px;margin:26px 0}
+.hero{position:relative;isolation:isolate;padding:32px;background:var(--signal);border-top:3px solid var(--ink)}
+.hero>div{max-width:64%}
+.hero>svg{position:absolute;right:0;top:0;width:35%;height:100%;z-index:-1}
+.hero small{display:block;margin-bottom:14px}
+p{margin:12px 0}
+.cta{background:var(--ink);color:white;margin-top:18px;padding:0 18px;min-height:48px}
+.cta:hover{background:#3e5148}
+.note{border-left:4px solid var(--ink);padding:4px 15px;margin:14px 0 4px;background:#eeffb1}
+.line{width:100%;padding:14px 0;border-top:1px solid #b6bbae;text-align:left;line-height:1.35}
+.line small{display:block;color:var(--muted);margin-top:4px}
+.line span:last-child{text-align:right}
+.line b{font-size:18px}
+.line i{font-style:normal;color:var(--muted);font-weight:400}
+.line i:after{content:" ↗";color:var(--ink)}
+aside{border-top:3px solid;padding-top:14px}
+aside h3{margin:0}
+.amount{font:bold 48px/1 Arial;letter-spacing:-.06em;margin:24px 0 4px}
+.amount span{font-size:20px;letter-spacing:-.03em}
+.warn{color:var(--rust)}
+.barcode{height:14px;display:flex;margin:22px 0 12px;background:#9daea4}
+.barcode:before,.barcode:after{content:"";display:block}
+.barcode:before{width:40%;background:var(--ink)}
+.barcode:after{width:10%;margin-left:auto;background:repeating-linear-gradient(110deg,var(--rust) 0 4px,#ffce99 4px 7px)}
+aside p,footer{color:var(--muted);font-size:14px}
+footer{border-top:1px solid;padding:16px 0 30px;margin-top:40px}
+@media(max-width:850px){.layout{grid-template-columns:1fr;gap:22px}nav{display:grid;grid-template-columns:repeat(3,1fr)}nav button{padding:0 3px;min-height:44px;font-size:14px}.strip{font-size:11px;letter-spacing:0;padding-top:14px}.hero{padding:18px}.hero>div{max-width:100%}.hero>svg{height:66px;top:4px;right:2px}.hero small{max-width:70%;min-height:40px;display:flex;align-items:center}.brand{font-size:19px;gap:6px}.bar label{font-size:0}.bar select{font-size:14px;padding:0 4px}.bar{padding:8px 0}.layout{margin-top:16px}.line{font-size:15px}.line b{font-size:16px}.line i{max-width:42%;text-align:right}.line i:after{content:none}}
+</style>
+<header>
+<div class="wrap">
+<div class="bar"><strong class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="#dcff58" d="M0 8 16 0l16 8-16 8zM0 12l16 8v12L0 24zm20 6 12-6v12l-12 6z"/></svg>GuildFlow</strong>
+<label>Preview role<select id="role" aria-label="Preview role"><option>Client</option><option>Contributor</option><option>Resolver</option></select></label></div>
+<nav aria-label="Project"></nav></div></header>
+<main class="wrap"></main>
+<footer class="wrap">Synthetic role preview · Aevum testnet · No real value · No signatures or transfers</footer>
+<script>
+const views={home:"Overview",work:"Milestone",ai:"AI review",terms:"Agreement",proof:"Evidence",funds:"Escrow"};
+const nav=document.querySelector('nav'),main=document.querySelector('main'),role=document.querySelector('#role');
+const art='<svg viewBox="0 -15 240 240" aria-hidden="true" fill="none" stroke="#1c2928" stroke-width="1.5">'+
+ [64,32,0].map((y,i)=>'<g transform="translate(0 '+y+')"><path d="M20 64v12l100 50 100-50V64" fill="#1c2928"/><path d="M20 64 120 14 220 64 120 114Z" fill="'+['#f7f5ec','#9aaa92','#f7f5ec'][i]+'"/>'+Array.from({length:9},(_,j)=>'<path d="M'+(30+10*j)+' '+(59-5*j)+'l100 50M'+(110-10*j)+' '+(19+5*j)+'l100 50"/>').join('')+'</g>').join('')+
+ '<path d="m80 64 40-20 40 20-40 20z" fill="#dcff58"/><path d="M120 14v182M20 64v95M220 64v95" stroke-dasharray="3 5"/></svg>';
+const next={
+ Client:["Check the delivery","Review PR #42 against v2 before accepting the 1.5 tUSD8 submission.","Read the review brief","The source was verified. Client acceptance is pending. A separate 0.3 tUSD8 share is disputed.","proof"],
+ Contributor:["Clarify the export","Compare Lin’s request with the submitted export before changing your work.","Read the request","Lin wrote “Export public fields only”. Verify which fields belong in v3 before editing.","ai"],
+ Resolver:["Inspect the dispute","A missing export column affects 0.3 tUSD8. Check the active scope and evidence.","Read case limits","Only the disputed share is in scope. Timing and signed fallback need verification before any ruling.","funds"]
+};
+let screen='home';
+nav.innerHTML=Object.entries(views).map(([key,name])=>'<button data-go="'+key+'">'+name+'</button>').join('');
+function render(){
+ const pages={
+ home:next[role.value],
+ work:["M1 · Delivery","Export handoff submitted. The client still needs to review 1.5 tUSD8 of work.","Inspect milestone tasks","Build export · PR #42 submitted. Confirm required columns · open clarification. Attach any correction as new evidence.","proof"],
+ ai:["What counts as public?","AI suggestion · Ask Lin to name the included fields. The missing column may be intentional.","Show conversation source","Lin · “Export public fields only”. This suggestion needs human review. No decision recorded. The active terms remain v2.","terms"],
+ terms:["v2 governs delivery","The proposed v3 narrows export scope. All parties must sign before activation. Funded terms stay locked.","Compare v2 and v3","Active v2 · Deliver a CSV export. Proposed v3 · Export public fields only. Field list unresolved. Votes are advisory.","ai"],
+ proof:["PR #42 · CSV export","GitHub source verified. Client acceptance pending. Verification alone cannot establish quality or authorship.","Inspect evidence record","Recorded for M1 · Delivery. Source verified against GitHub. Inclusion proof unchecked. Review the missing column against active v2.","work"],
+ funds:["0.3 tUSD8 in dispute","Missing export column · This share is included in 1.8 tUSD8 outstanding. The other shares are independent.","Inspect resolution limits","Only the assigned resolver may split this share before the deadline. Deadline and signed fallback unavailable. Refresh required before action.","terms"]
+ };
+ const [title,text,action,detail,to]=pages[screen];
+ for(const b of nav.children){if(b.dataset.go===screen)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}
+ const routes=[
+ ["work","M1 · Delivery","1.5 tUSD8 submitted","Review pending"],
+ ["proof","PR #42","Source verified","Acceptance pending"],
+ ["terms","Agreement v2","Active · funded terms locked","v3 proposed"],
+ ["ai","Public fields","Lin’s request · AI advisory","Clarify scope"],
+ ["funds","Missing export column","0.3 tUSD8 disputed","Resolver review"]
+ ];
+ main.innerHTML='<section data-view="'+screen+'"><div class="strip"><span>Northstar launch / '+views[screen]+'</span><span>Testnet · Synthetic</span></div>'+
+ '<h1 tabindex="-1">'+(screen==='home'?'Northstar launch':views[screen])+'</h1><div class="layout"><div><div class="hero">'+art+'<div><small>'+role.value+' / M1 · Delivery</small><h2>'+title+'</h2><p>'+text+'</p><button class="cta" data-action="inspect" aria-expanded="false" aria-controls="brief">'+action+' +</button></div><section id="brief" class="note" hidden><p>'+detail+'</p><button data-link="'+to+'">Open '+views[to]+' →</button></section></div>'+
+ '<h3>Related work</h3>'+routes.filter(([key])=>key!==screen).map(([key,name,status,state])=>'<button class="line" data-link="'+key+'"><span><b>'+name+'</b><small>'+status+'</small></span><i>'+state+'</i></button>').join('')+'</div>'+
+ '<aside><h3>Escrow · v2 active</h3><div class="amount">1.8 <span>tUSD8</span></div><small>Outstanding / 3 funded</small><div class="barcode" aria-hidden="true"></div>'+
+ [['Paid','1.2'],['Submitted','1.5'],['Disputed','0.3'],['Refunded','0']].map(([label,value])=>'<div class="line"><span>'+label+'</span><b>'+value+' tUSD8</b></div>').join('')+
+ '<p class="warn">The 0.3 tUSD8 dispute is part of the outstanding balance.</p><p>Aevum testnet · No real value</p></aside></div></section>';
+ const inspect=main.querySelector('[data-action]'),brief=main.querySelector('#brief');
+ inspect.onclick=()=>{brief.hidden=!brief.hidden;inspect.setAttribute('aria-expanded',String(!brief.hidden));inspect.textContent=brief.hidden?action+' +':'Hide details −';if(!brief.hidden)brief.scrollIntoView({block:"nearest"})};
+}
+document.addEventListener('click',event=>{const el=event.target.closest('[data-go],[data-link]');if(el){screen=el.dataset.go||el.dataset.link;render();main.querySelector('h1').focus({preventScroll:true});scrollTo(0,0)}});
+role.onchange=()=>{screen='home';render()};
+render();
+</script></html>
