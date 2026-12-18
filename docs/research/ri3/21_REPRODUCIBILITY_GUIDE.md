@@ -17,6 +17,8 @@ python -B experiments/evaluate.py predictions/*.json
 python -B experiments/provenance.py
 python -B analysis/diagnose.py
 python -B experiments/registry.py
+python -B analysis/tables.py
+python -B analysis/pair_audit.py
 ruff check .
 ruff format --check .
 ~~~
@@ -43,3 +45,23 @@ For other completed runs use only the split and mode names recorded in registry.
 ## Operational incidents
 
 An initial GPU command could not find prompts/examples.json because each CLI execution resets its current directory. The launcher now explicitly sets the directory each time. The Windows process restart interrupted the first working session after three complete downloaded runs. Only recovered artifacts count. A fresh login was needed because the temporary in-memory keyring was lost. The previous session was verified inactive before resuming. The WSL fstab diagnostic did not block the project mount. Environment restart, model download, incomplete runs and session idle time are not included in generation latency. A detached worktree ownership check prevented desktop linking. No Git trust policy was changed.
+
+## Final offline verification · 18 December 2026
+
+From this directory with the completed archive, the following PowerShell replay passed. All 27 prediction artifacts were rescored under three state policies, including the 15 GPU runs. The archive tests recheck digests, selection, one-use protection, replays and paired bootstrap. Twelve research tests and five tracker tests passed. Ruff lint and format verification passed. The bias probe counted 33/37/94 turns and the offline link check found no missing local Markdown targets. No product suite or new chain/network test is implied.
+
+~~~powershell
+python -B experiments/evaluate.py (Get-ChildItem predictions/*.json).FullName
+python -B experiments/provenance.py
+python -B analysis/diagnose.py
+python -B experiments/registry.py
+python -B analysis/tables.py
+python -B analysis/pair_audit.py
+../../../backend/.venv/Scripts/ruff.exe check .
+../../../backend/.venv/Scripts/ruff.exe format --check .
+python -B -m unittest discover -s tests
+python -B -m unittest discover -s implementations
+python -B datasets/bias.py
+~~~
+
+The pair audit is exploratory and separate from the frozen scoring protocol. To verify the lock without replaying the model use the archive tests. The pre-transfer check intentionally refuses another run when predictions exist.

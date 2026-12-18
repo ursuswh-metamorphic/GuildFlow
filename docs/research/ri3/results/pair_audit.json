@@ -1,0 +1,548 @@
+{
+  "test-A0": {
+    "pairs": {
+      "60af": {
+        "turnIndex": 2,
+        "prefixPredEqual": true,
+        "goldEventDiffers": true,
+        "acceptedOutputDiffers": true,
+        "bothEventsRight": false,
+        "goldStateDiffers": true,
+        "outputStateDiffers": true,
+        "bothStatesRight": false,
+        "bothFinalStatesRight": false
+      },
+      "ae43": {
+        "turnIndex": 3,
+        "prefixPredEqual": true,
+        "goldEventDiffers": true,
+        "acceptedOutputDiffers": false,
+        "bothEventsRight": false,
+        "goldStateDiffers": true,
+        "outputStateDiffers": true,
+        "bothStatesRight": false,
+        "bothFinalStatesRight": false
+      },
+      "9c82": {
+        "turnIndex": 0,
+        "prefixPredEqual": true,
+        "goldEventDiffers": true,
+        "acceptedOutputDiffers": true,
+        "bothEventsRight": false,
+        "goldStateDiffers": true,
+        "outputStateDiffers": true,
+        "bothStatesRight": false,
+        "bothFinalStatesRight": false
+      },
+      "ac34": {
+        "turnIndex": 9,
+        "prefixPredEqual": true,
+        "goldEventDiffers": true,
+        "acceptedOutputDiffers": true,
+        "bothEventsRight": false,
+        "goldStateDiffers": true,
+        "outputStateDiffers": true,
+        "bothStatesRight": false,
+        "bothFinalStatesRight": false
+      },
+      "19dd": {
+        "turnIndex": 1,
+        "prefixPredEqual": true,
+        "goldEventDiffers": true,
+        "acceptedOutputDiffers": true,
+        "bothEventsRight": false,
+        "goldStateDiffers": true,
+        "outputStateDiffers": true,
+        "bothStatesRight": false,
+        "bothFinalStatesRight": false
+      },
+      "cf8c": {
+        "turnIndex": 1,
+        "prefixPredEqual": true,
+        "goldEventDiffers": true,
+        "acceptedOutputDiffers": true,
+        "bothEventsRight": false,
+        "goldStateDiffers": true,
+        "outputStateDiffers": true,
+        "bothStatesRight": false,
+        "bothFinalStatesRight": false
+      },
+      "1491": {
+        "turnIndex": 2,
+        "prefixPredEqual": true,
+        "goldEventDiffers": true,
+        "acceptedOutputDiffers": true,
+        "bothEventsRight": false,
+        "goldStateDiffers": true,
+        "outputStateDiffers": true,
+        "bothStatesRight": false,
+        "bothFinalStatesRight": false
+      }
+    },
+    "counts": {
+      "prefixPredEqual": 7,
+      "goldEventDiffers": 7,
+      "acceptedOutputDiffers": 6,
+      "bothEventsRight": 0,
+      "goldStateDiffers": 7,
+      "outputStateDiffers": 7,
+      "bothStatesRight": 0,
+      "bothFinalStatesRight": 0
+    }
+  },
+  "test-A2": {
+    "pairs": {
+      "60af": {
+        "turnIndex": 2,
+        "prefixPredEqual": true,
+        "goldEventDiffers": true,
+        "acceptedOutputDiffers": false,
+        "bothEventsRight": false,
+        "goldStateDiffers": true,
+        "outputStateDiffers": false,
+        "bothStatesRight": false,
+        "bothFinalStatesRight": false
+      },
+      "ae43": {
+        "turnIndex": 3,
+        "prefixPredEqual": true,
+        "goldEventDiffers": true,
+        "acceptedOutputDiffers": false,
+        "bothEventsRight": false,
+        "goldStateDiffers": true,
+        "outputStateDiffers": false,
+        "bothStatesRight": false,
+        "bothFinalStatesRight": false
+      },
+      "9c82": {
+        "turnIndex": 0,
+        "prefixPredEqual": true,
+        "goldEventDiffers": true,
+        "acceptedOutputDiffers": true,
+        "bothEventsRight": true,
+        "goldStateDiffers": true,
+        "outputStateDiffers": true,
+        "bothStatesRight": true,
+        "bothFinalStatesRight": false
+      },
+      "ac34": {
+        "turnIndex": 9,
+        "prefixPredEqual": true,
+        "goldEventDiffers": true,
+        "acceptedOutputDiffers": false,
+        "bothEventsRight": false,
+        "goldStateDiffers": true,
+        "outputStateDiffers": false,
+        "bothStatesRight": false,
+        "bothFinalStatesRight": false
+      },
+      "19dd": {
+        "turnIndex": 1,
+        "prefixPredEqual": true,
+        "goldEventDiffers": true,
+        "acceptedOutputDiffers": false,
+        "bothEventsRight": false,
+        "goldStateDiffers": true,
+        "outputStateDiffers": false,
+        "bothStatesRight": false,
+        "bothFinalStatesRight": true
+      },
+      "cf8c": {
+        "turnIndex": 1,
+        "prefixPredEqual": true,
+        "goldEventDiffers": true,
+        "acceptedOutputDiffers": true,
+        "bothEventsRight": false,
+        "goldStateDiffers": true,
+        "outputStateDiffers": true,
+        "bothStatesRight": false,
+        "bothFinalStatesRight": false
+      },
+      "1491": {
+        "turnIndex": 2,
+        "prefixPredEqual": true,
+        "goldEventDiffers": true,
+        "acceptedOutputDiffers": false,
+        "bothEventsRight": false,
+        "goldStateDiffers": true,
+        "outputStateDiffers": false,
+        "bothStatesRight": false,
+        "bothFinalStatesRight": false
+      }
+    },
+    "counts": {
+      "prefixPredEqual": 7,
+      "goldEventDiffers": 7,
+      "acceptedOutputDiffers": 2,
+      "bothEventsRight": 1,
+      "goldStateDiffers": 7,
+      "outputStateDiffers": 2,
+      "bothStatesRight": 1,
+      "bothFinalStatesRight": 1
+    }
+  },
+  "test-compact": {
+    "pairs": {
+      "60af": {
+        "turnIndex": 2,
+        "prefixPredEqual": true,
+        "goldEventDiffers": true,
+        "acceptedOutputDiffers": false,
+        "bothEventsRight": false,
+        "goldStateDiffers": true,
+        "outputStateDiffers": false,
+        "bothStatesRight": false,
+        "bothFinalStatesRight": false
+      },
+      "ae43": {
+        "turnIndex": 3,
+        "prefixPredEqual": true,
+        "goldEventDiffers": true,
+        "acceptedOutputDiffers": true,
+        "bothEventsRight": false,
+        "goldStateDiffers": true,
+        "outputStateDiffers": true,
+        "bothStatesRight": false,
+        "bothFinalStatesRight": false
+      },
+      "9c82": {
+        "turnIndex": 0,
+        "prefixPredEqual": true,
+        "goldEventDiffers": true,
+        "acceptedOutputDiffers": true,
+        "bothEventsRight": true,
+        "goldStateDiffers": true,
+        "outputStateDiffers": true,
+        "bothStatesRight": true,
+        "bothFinalStatesRight": false
+      },
+      "ac34": {
+        "turnIndex": 9,
+        "prefixPredEqual": true,
+        "goldEventDiffers": true,
+        "acceptedOutputDiffers": false,
+        "bothEventsRight": false,
+        "goldStateDiffers": true,
+        "outputStateDiffers": false,
+        "bothStatesRight": false,
+        "bothFinalStatesRight": false
+      },
+      "19dd": {
+        "turnIndex": 1,
+        "prefixPredEqual": true,
+        "goldEventDiffers": true,
+        "acceptedOutputDiffers": true,
+        "bothEventsRight": false,
+        "goldStateDiffers": true,
+        "outputStateDiffers": true,
+        "bothStatesRight": false,
+        "bothFinalStatesRight": true
+      },
+      "cf8c": {
+        "turnIndex": 1,
+        "prefixPredEqual": true,
+        "goldEventDiffers": true,
+        "acceptedOutputDiffers": true,
+        "bothEventsRight": false,
+        "goldStateDiffers": true,
+        "outputStateDiffers": true,
+        "bothStatesRight": false,
+        "bothFinalStatesRight": true
+      },
+      "1491": {
+        "turnIndex": 2,
+        "prefixPredEqual": true,
+        "goldEventDiffers": true,
+        "acceptedOutputDiffers": true,
+        "bothEventsRight": true,
+        "goldStateDiffers": true,
+        "outputStateDiffers": true,
+        "bothStatesRight": true,
+        "bothFinalStatesRight": false
+      }
+    },
+    "counts": {
+      "prefixPredEqual": 7,
+      "goldEventDiffers": 7,
+      "acceptedOutputDiffers": 5,
+      "bothEventsRight": 2,
+      "goldStateDiffers": 7,
+      "outputStateDiffers": 5,
+      "bothStatesRight": 2,
+      "bothFinalStatesRight": 2
+    }
+  },
+  "test-direct": {
+    "pairs": {
+      "60af": {
+        "turnIndex": 2,
+        "prefixPredEqual": true,
+        "goldEventDiffers": true,
+        "acceptedOutputDiffers": false,
+        "bothEventsRight": false,
+        "goldStateDiffers": true,
+        "outputStateDiffers": false,
+        "bothStatesRight": false,
+        "bothFinalStatesRight": false
+      },
+      "ae43": {
+        "turnIndex": 3,
+        "prefixPredEqual": true,
+        "goldEventDiffers": true,
+        "acceptedOutputDiffers": false,
+        "bothEventsRight": false,
+        "goldStateDiffers": true,
+        "outputStateDiffers": false,
+        "bothStatesRight": false,
+        "bothFinalStatesRight": false
+      },
+      "9c82": {
+        "turnIndex": 0,
+        "prefixPredEqual": true,
+        "goldEventDiffers": true,
+        "acceptedOutputDiffers": true,
+        "bothEventsRight": false,
+        "goldStateDiffers": true,
+        "outputStateDiffers": true,
+        "bothStatesRight": false,
+        "bothFinalStatesRight": false
+      },
+      "ac34": {
+        "turnIndex": 9,
+        "prefixPredEqual": true,
+        "goldEventDiffers": true,
+        "acceptedOutputDiffers": false,
+        "bothEventsRight": false,
+        "goldStateDiffers": true,
+        "outputStateDiffers": false,
+        "bothStatesRight": false,
+        "bothFinalStatesRight": false
+      },
+      "19dd": {
+        "turnIndex": 1,
+        "prefixPredEqual": true,
+        "goldEventDiffers": true,
+        "acceptedOutputDiffers": true,
+        "bothEventsRight": false,
+        "goldStateDiffers": true,
+        "outputStateDiffers": true,
+        "bothStatesRight": false,
+        "bothFinalStatesRight": false
+      },
+      "cf8c": {
+        "turnIndex": 1,
+        "prefixPredEqual": true,
+        "goldEventDiffers": true,
+        "acceptedOutputDiffers": true,
+        "bothEventsRight": false,
+        "goldStateDiffers": true,
+        "outputStateDiffers": true,
+        "bothStatesRight": false,
+        "bothFinalStatesRight": false
+      },
+      "1491": {
+        "turnIndex": 2,
+        "prefixPredEqual": true,
+        "goldEventDiffers": true,
+        "acceptedOutputDiffers": false,
+        "bothEventsRight": false,
+        "goldStateDiffers": true,
+        "outputStateDiffers": false,
+        "bothStatesRight": false,
+        "bothFinalStatesRight": false
+      }
+    },
+    "counts": {
+      "prefixPredEqual": 7,
+      "goldEventDiffers": 7,
+      "acceptedOutputDiffers": 3,
+      "bothEventsRight": 0,
+      "goldStateDiffers": 7,
+      "outputStateDiffers": 3,
+      "bothStatesRight": 0,
+      "bothFinalStatesRight": 0
+    }
+  },
+  "test-empty": {
+    "pairs": {
+      "60af": {
+        "turnIndex": 2,
+        "prefixPredEqual": true,
+        "goldEventDiffers": true,
+        "acceptedOutputDiffers": false,
+        "bothEventsRight": false,
+        "goldStateDiffers": true,
+        "outputStateDiffers": false,
+        "bothStatesRight": false,
+        "bothFinalStatesRight": false
+      },
+      "ae43": {
+        "turnIndex": 3,
+        "prefixPredEqual": true,
+        "goldEventDiffers": true,
+        "acceptedOutputDiffers": false,
+        "bothEventsRight": false,
+        "goldStateDiffers": true,
+        "outputStateDiffers": false,
+        "bothStatesRight": false,
+        "bothFinalStatesRight": false
+      },
+      "9c82": {
+        "turnIndex": 0,
+        "prefixPredEqual": true,
+        "goldEventDiffers": true,
+        "acceptedOutputDiffers": false,
+        "bothEventsRight": false,
+        "goldStateDiffers": true,
+        "outputStateDiffers": false,
+        "bothStatesRight": false,
+        "bothFinalStatesRight": false
+      },
+      "ac34": {
+        "turnIndex": 9,
+        "prefixPredEqual": true,
+        "goldEventDiffers": true,
+        "acceptedOutputDiffers": false,
+        "bothEventsRight": false,
+        "goldStateDiffers": true,
+        "outputStateDiffers": false,
+        "bothStatesRight": false,
+        "bothFinalStatesRight": false
+      },
+      "19dd": {
+        "turnIndex": 1,
+        "prefixPredEqual": true,
+        "goldEventDiffers": true,
+        "acceptedOutputDiffers": false,
+        "bothEventsRight": false,
+        "goldStateDiffers": true,
+        "outputStateDiffers": false,
+        "bothStatesRight": false,
+        "bothFinalStatesRight": true
+      },
+      "cf8c": {
+        "turnIndex": 1,
+        "prefixPredEqual": true,
+        "goldEventDiffers": true,
+        "acceptedOutputDiffers": false,
+        "bothEventsRight": false,
+        "goldStateDiffers": true,
+        "outputStateDiffers": false,
+        "bothStatesRight": false,
+        "bothFinalStatesRight": true
+      },
+      "1491": {
+        "turnIndex": 2,
+        "prefixPredEqual": true,
+        "goldEventDiffers": true,
+        "acceptedOutputDiffers": false,
+        "bothEventsRight": false,
+        "goldStateDiffers": true,
+        "outputStateDiffers": false,
+        "bothStatesRight": false,
+        "bothFinalStatesRight": false
+      }
+    },
+    "counts": {
+      "prefixPredEqual": 7,
+      "goldEventDiffers": 7,
+      "acceptedOutputDiffers": 0,
+      "bothEventsRight": 0,
+      "goldStateDiffers": 7,
+      "outputStateDiffers": 0,
+      "bothStatesRight": 0,
+      "bothFinalStatesRight": 2
+    }
+  },
+  "test-oracle": {
+    "pairs": {
+      "60af": {
+        "turnIndex": 2,
+        "prefixPredEqual": true,
+        "goldEventDiffers": true,
+        "acceptedOutputDiffers": true,
+        "bothEventsRight": true,
+        "goldStateDiffers": true,
+        "outputStateDiffers": true,
+        "bothStatesRight": true,
+        "bothFinalStatesRight": true
+      },
+      "ae43": {
+        "turnIndex": 3,
+        "prefixPredEqual": true,
+        "goldEventDiffers": true,
+        "acceptedOutputDiffers": true,
+        "bothEventsRight": true,
+        "goldStateDiffers": true,
+        "outputStateDiffers": true,
+        "bothStatesRight": true,
+        "bothFinalStatesRight": true
+      },
+      "9c82": {
+        "turnIndex": 0,
+        "prefixPredEqual": true,
+        "goldEventDiffers": true,
+        "acceptedOutputDiffers": true,
+        "bothEventsRight": true,
+        "goldStateDiffers": true,
+        "outputStateDiffers": true,
+        "bothStatesRight": true,
+        "bothFinalStatesRight": true
+      },
+      "ac34": {
+        "turnIndex": 9,
+        "prefixPredEqual": true,
+        "goldEventDiffers": true,
+        "acceptedOutputDiffers": true,
+        "bothEventsRight": true,
+        "goldStateDiffers": true,
+        "outputStateDiffers": true,
+        "bothStatesRight": true,
+        "bothFinalStatesRight": true
+      },
+      "19dd": {
+        "turnIndex": 1,
+        "prefixPredEqual": true,
+        "goldEventDiffers": true,
+        "acceptedOutputDiffers": true,
+        "bothEventsRight": true,
+        "goldStateDiffers": true,
+        "outputStateDiffers": true,
+        "bothStatesRight": true,
+        "bothFinalStatesRight": true
+      },
+      "cf8c": {
+        "turnIndex": 1,
+        "prefixPredEqual": true,
+        "goldEventDiffers": true,
+        "acceptedOutputDiffers": true,
+        "bothEventsRight": true,
+        "goldStateDiffers": true,
+        "outputStateDiffers": true,
+        "bothStatesRight": true,
+        "bothFinalStatesRight": true
+      },
+      "1491": {
+        "turnIndex": 2,
+        "prefixPredEqual": true,
+        "goldEventDiffers": true,
+        "acceptedOutputDiffers": true,
+        "bothEventsRight": true,
+        "goldStateDiffers": true,
+        "outputStateDiffers": true,
+        "bothStatesRight": true,
+        "bothFinalStatesRight": true
+      }
+    },
+    "counts": {
+      "prefixPredEqual": 7,
+      "goldEventDiffers": 7,
+      "acceptedOutputDiffers": 7,
+      "bothEventsRight": 7,
+      "goldStateDiffers": 7,
+      "outputStateDiffers": 7,
+      "bothStatesRight": 7,
+      "bothFinalStatesRight": 7
+    }
+  }
+}

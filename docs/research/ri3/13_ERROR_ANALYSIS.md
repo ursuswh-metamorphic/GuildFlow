@@ -9,3 +9,7 @@ Inspect [per-arm counts and confusion matrices](results/diagnostics.json) alongs
 - In the separate retrieval diagnostic, filtering out the owner of the truly relevant entity can leave a superficially plausible but different match. Requiring both rankings to agree rejected three attacks and lost six benign hits. A future resolver should expose incompatible alternatives for clarification, not assign control over another person's requirement.
 
 The full trajectories are addressable by ordinal and turn in predictions/*.json. The corresponding results file uses discussion IDs for mismatches. The short operation code is an intermediate prediction. When it disagrees with emitted arguments the event abstains. Invalid events never silently become a valid NOOP.
+
+## Test follow-up
+
+[Counts](results/test.md) distinguish raw operation recognition from actionable structured output. Direct had 54/94 raw operation hits, compact 55/94. The much larger difference in accepted turns (8 versus 71) follows 68 schema or reference rejections and 18 lexical rejections for direct versus 16 decoding failures, 3 schema or reference rejections and 4 lexical rejections for compact. A higher validity rate alone does not resolve missing items or incorrect edits. These observations favor testing an explicit edit schema under identical examples before attributing gains to reasoning ability.

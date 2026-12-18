@@ -1,0 +1,2694 @@
+{
+  "predictions": "920913b5f26b11ab208a2852e666327a601ced836eee93669d2a11cb3e7d537e",
+  "scorer": "1897f0a671bb2820259651f3d0e46b02b187f8784c413c1b3f3d59074e493a68",
+  "data": "1a670511654afb98a52203c2cf5dac9f1899a9cf113971514395bec13326fbb1",
+  "selective": {
+    "metrics": {
+      "jga": 0.35106,
+      "changed": 0.32759,
+      "valid": 0.75532,
+      "op": 0.54255,
+      "event": 0.42553,
+      "accepted": 0.42553,
+      "persist": 0.38462,
+      "target": 0.52778,
+      "wrong_target": 0.11111,
+      "stance": 0.6,
+      "abstain": 1.0,
+      "condition": 0.3,
+      "negative": 1.0,
+      "modality": 0.375,
+      "atomicity": 0.63636,
+      "speaker": 0.63846,
+      "correction": 0.0,
+      "withdraw": 0.875,
+      "late": 0.08333,
+      "first": 0.52381,
+      "reference_cross": 0.6,
+      "unsupported": 0.47059,
+      "precision": 0.52941,
+      "recall": 0.28125,
+      "false_change": 0.05556,
+      "f1": 0.36735,
+      "delta": 0.55474,
+      "raw_delta": 0.475,
+      "state_f1": 0.40553
+    },
+    "counts": {
+      "n": 94,
+      "jga": 33,
+      "valid": 71,
+      "event": 40,
+      "accepted": 40,
+      "op": 51,
+      "changes": 58,
+      "changed": 19,
+      "idle": 36,
+      "false_change": 2,
+      "head": 42,
+      "first": 22,
+      "create": 22,
+      "atomicity": 14,
+      "deltaGold": 68,
+      "deltaHit": 38,
+      "deltaPred": 69,
+      "rawHit": 38,
+      "rawPred": 92,
+      "pred": 17,
+      "gold": 32,
+      "match": 9,
+      "precision": 9,
+      "recall": 9,
+      "unsupported": 8,
+      "miss": 23,
+      "conditional": 10,
+      "condition": 3,
+      "neg": 1,
+      "negative": 1,
+      "modality": 12,
+      "live": 130,
+      "predLive": 87,
+      "stateHit": 44,
+      "speaker": 83,
+      "calls": 94,
+      "tokensIn": 53878,
+      "tokensOut": 1034,
+      "seconds": 128.48451984600024,
+      "refs": 36,
+      "target": 19,
+      "wrong_target": 4,
+      "cross": 20,
+      "reference_cross": 12,
+      "stances": 20,
+      "stance": 12,
+      "kept": 78,
+      "persist": 30,
+      "edits": 8,
+      "correction": 0,
+      "ambiguous": 10,
+      "abstain": 10,
+      "deletes": 8,
+      "withdraw": 7,
+      "tail": 24,
+      "late": 2
+    },
+    "groups": {
+      "60af": {
+        "n": 10,
+        "jga": 0,
+        "valid": 6,
+        "event": 0,
+        "accepted": 0,
+        "op": 4,
+        "changes": 8,
+        "changed": 0,
+        "idle": 2,
+        "false_change": 2,
+        "head": 6,
+        "first": 0,
+        "create": 2,
+        "atomicity": 0,
+        "deltaGold": 8,
+        "deltaHit": 0,
+        "deltaPred": 6,
+        "rawHit": 0,
+        "rawPred": 10,
+        "pred": 2,
+        "gold": 6,
+        "match": 0,
+        "precision": 0,
+        "recall": 0,
+        "unsupported": 2,
+        "miss": 6,
+        "conditional": 2,
+        "condition": 0,
+        "neg": 0,
+        "negative": 0,
+        "modality": 0,
+        "live": 20,
+        "predLive": 10,
+        "stateHit": 0,
+        "speaker": 10,
+        "calls": 10,
+        "tokensIn": 5496,
+        "tokensOut": 148,
+        "seconds": 12.775735547285713,
+        "refs": 6,
+        "target": 0,
+        "wrong_target": 2,
+        "cross": 4,
+        "reference_cross": 0,
+        "stances": 4,
+        "stance": 0,
+        "kept": 10,
+        "persist": 0,
+        "edits": 2,
+        "correction": 0
+      },
+      "ae43": {
+        "n": 12,
+        "jga": 4,
+        "valid": 9,
+        "event": 5,
+        "accepted": 5,
+        "op": 7,
+        "changes": 8,
+        "changed": 3,
+        "idle": 4,
+        "false_change": 0,
+        "head": 6,
+        "first": 2,
+        "create": 6,
+        "atomicity": 4,
+        "deltaGold": 10,
+        "deltaHit": 5,
+        "deltaPred": 9,
+        "rawHit": 5,
+        "rawPred": 12,
+        "pred": 4,
+        "gold": 6,
+        "match": 2,
+        "precision": 2,
+        "recall": 2,
+        "unsupported": 2,
+        "miss": 4,
+        "conditional": 4,
+        "condition": 2,
+        "neg": 0,
+        "negative": 0,
+        "modality": 2,
+        "live": 18,
+        "predLive": 11,
+        "stateHit": 9,
+        "speaker": 11,
+        "calls": 12,
+        "tokensIn": 6722,
+        "tokensOut": 162,
+        "seconds": 15.340191584142854,
+        "kept": 12,
+        "persist": 7,
+        "ambiguous": 2,
+        "abstain": 2,
+        "refs": 2,
+        "target": 1,
+        "wrong_target": 0,
+        "cross": 0,
+        "reference_cross": 0,
+        "deletes": 2,
+        "withdraw": 1,
+        "tail": 2,
+        "late": 0
+      },
+      "9c82": {
+        "n": 12,
+        "jga": 8,
+        "valid": 7,
+        "event": 6,
+        "accepted": 6,
+        "op": 6,
+        "changes": 6,
+        "changed": 4,
+        "idle": 6,
+        "false_change": 0,
+        "head": 6,
+        "first": 6,
+        "create": 4,
+        "atomicity": 2,
+        "deltaGold": 8,
+        "deltaHit": 6,
+        "deltaPred": 7,
+        "rawHit": 6,
+        "rawPred": 12,
+        "pred": 2,
+        "gold": 4,
+        "match": 2,
+        "precision": 2,
+        "recall": 2,
+        "unsupported": 0,
+        "miss": 2,
+        "conditional": 0,
+        "condition": 0,
+        "neg": 0,
+        "negative": 0,
+        "modality": 2,
+        "live": 16,
+        "predLive": 12,
+        "stateHit": 12,
+        "speaker": 12,
+        "calls": 12,
+        "tokensIn": 6704,
+        "tokensOut": 155,
+        "seconds": 16.38384518871427,
+        "ambiguous": 2,
+        "abstain": 2,
+        "kept": 10,
+        "persist": 8,
+        "refs": 2,
+        "target": 2,
+        "wrong_target": 0,
+        "cross": 2,
+        "reference_cross": 2,
+        "stances": 2,
+        "stance": 2,
+        "tail": 2,
+        "late": 0
+      },
+      "ac34": {
+        "n": 28,
+        "jga": 2,
+        "valid": 20,
+        "event": 9,
+        "accepted": 9,
+        "op": 11,
+        "changes": 16,
+        "changed": 2,
+        "idle": 12,
+        "false_change": 0,
+        "head": 6,
+        "first": 2,
+        "create": 4,
+        "atomicity": 2,
+        "deltaGold": 18,
+        "deltaHit": 9,
+        "deltaPred": 20,
+        "rawHit": 9,
+        "rawPred": 28,
+        "pred": 3,
+        "gold": 8,
+        "match": 2,
+        "precision": 2,
+        "recall": 2,
+        "unsupported": 1,
+        "miss": 6,
+        "conditional": 2,
+        "condition": 0,
+        "neg": 0,
+        "negative": 0,
+        "modality": 2,
+        "live": 52,
+        "predLive": 30,
+        "stateHit": 12,
+        "speaker": 26,
+        "calls": 28,
+        "tokensIn": 17492,
+        "tokensOut": 282,
+        "seconds": 43.09308484714312,
+        "kept": 38,
+        "persist": 10,
+        "ambiguous": 2,
+        "abstain": 2,
+        "tail": 18,
+        "late": 0,
+        "refs": 12,
+        "target": 5,
+        "wrong_target": 2,
+        "cross": 6,
+        "reference_cross": 3,
+        "edits": 4,
+        "correction": 0,
+        "stances": 6,
+        "stance": 3,
+        "deletes": 2,
+        "withdraw": 2
+      },
+      "19dd": {
+        "n": 10,
+        "jga": 4,
+        "valid": 10,
+        "event": 4,
+        "accepted": 4,
+        "op": 6,
+        "changes": 6,
+        "changed": 2,
+        "idle": 4,
+        "false_change": 0,
+        "head": 6,
+        "first": 2,
+        "deltaGold": 6,
+        "deltaHit": 4,
+        "deltaPred": 10,
+        "rawHit": 4,
+        "rawPred": 10,
+        "pred": 2,
+        "gold": 2,
+        "match": 0,
+        "precision": 0,
+        "recall": 0,
+        "unsupported": 2,
+        "miss": 2,
+        "conditional": 0,
+        "condition": 0,
+        "neg": 0,
+        "negative": 0,
+        "modality": 2,
+        "live": 6,
+        "predLive": 6,
+        "calls": 10,
+        "tokensIn": 5408,
+        "tokensOut": 80,
+        "seconds": 12.775735547285713,
+        "create": 2,
+        "atomicity": 2,
+        "stateHit": 0,
+        "speaker": 6,
+        "refs": 4,
+        "target": 4,
+        "wrong_target": 0,
+        "cross": 2,
+        "reference_cross": 2,
+        "stances": 2,
+        "stance": 2,
+        "kept": 2,
+        "persist": 0,
+        "deletes": 2,
+        "withdraw": 2
+      },
+      "cf8c": {
+        "n": 12,
+        "jga": 7,
+        "valid": 11,
+        "event": 10,
+        "accepted": 10,
+        "op": 11,
+        "changes": 8,
+        "changed": 4,
+        "idle": 4,
+        "false_change": 0,
+        "head": 6,
+        "first": 4,
+        "deltaGold": 10,
+        "deltaHit": 8,
+        "deltaPred": 9,
+        "rawHit": 8,
+        "rawPred": 10,
+        "pred": 2,
+        "gold": 2,
+        "match": 1,
+        "precision": 1,
+        "recall": 1,
+        "unsupported": 1,
+        "miss": 1,
+        "conditional": 2,
+        "condition": 1,
+        "neg": 1,
+        "negative": 1,
+        "modality": 2,
+        "live": 8,
+        "predLive": 8,
+        "calls": 12,
+        "tokensIn": 6542,
+        "tokensOut": 99,
+        "seconds": 15.340191584142854,
+        "create": 2,
+        "atomicity": 2,
+        "stateHit": 3,
+        "speaker": 8,
+        "ambiguous": 2,
+        "abstain": 2,
+        "kept": 2,
+        "persist": 1,
+        "refs": 6,
+        "target": 5,
+        "wrong_target": 0,
+        "cross": 4,
+        "reference_cross": 3,
+        "stances": 4,
+        "stance": 3,
+        "tail": 2,
+        "late": 2,
+        "deletes": 2,
+        "withdraw": 2
+      },
+      "1491": {
+        "n": 10,
+        "jga": 8,
+        "valid": 8,
+        "event": 6,
+        "accepted": 6,
+        "op": 6,
+        "changes": 6,
+        "changed": 4,
+        "idle": 4,
+        "false_change": 0,
+        "head": 6,
+        "first": 6,
+        "create": 2,
+        "atomicity": 2,
+        "deltaGold": 8,
+        "deltaHit": 6,
+        "deltaPred": 8,
+        "rawHit": 6,
+        "rawPred": 10,
+        "pred": 2,
+        "gold": 4,
+        "match": 2,
+        "precision": 2,
+        "recall": 2,
+        "unsupported": 0,
+        "miss": 2,
+        "conditional": 0,
+        "condition": 0,
+        "neg": 0,
+        "negative": 0,
+        "modality": 2,
+        "live": 10,
+        "predLive": 10,
+        "stateHit": 8,
+        "speaker": 10,
+        "calls": 10,
+        "tokensIn": 5514,
+        "tokensOut": 108,
+        "seconds": 12.775735547285713,
+        "kept": 4,
+        "persist": 4,
+        "refs": 4,
+        "target": 2,
+        "wrong_target": 0,
+        "cross": 2,
+        "reference_cross": 2,
+        "stances": 2,
+        "stance": 2,
+        "ambiguous": 2,
+        "abstain": 2,
+        "edits": 2,
+        "correction": 0
+      }
+    },
+    "languages": {
+      "mix": {
+        "jga": 0.36364,
+        "changed": 0.28571,
+        "valid": 0.59091,
+        "op": 0.45455,
+        "event": 0.27273,
+        "accepted": 0.27273,
+        "persist": 0.4,
+        "target": 0.25,
+        "wrong_target": 0.25,
+        "stance": 0.33333,
+        "abstain": 1.0,
+        "condition": 0.0,
+        "negative": null,
+        "modality": 0.2,
+        "atomicity": 0.33333,
+        "speaker": 0.61111,
+        "correction": 0.0,
+        "withdraw": null,
+        "late": 0.0,
+        "first": 0.5,
+        "reference_cross": 0.33333,
+        "unsupported": 0.5,
+        "precision": 0.5,
+        "recall": 0.2,
+        "false_change": 0.25,
+        "f1": 0.28571,
+        "delta": 0.41379,
+        "raw_delta": 0.31579,
+        "state_f1": 0.41379
+      },
+      "vi": {
+        "jga": 0.54545,
+        "changed": 0.5,
+        "valid": 0.77273,
+        "op": 0.59091,
+        "event": 0.5,
+        "accepted": 0.5,
+        "persist": 0.6875,
+        "target": 0.5,
+        "wrong_target": 0.0,
+        "stance": 1.0,
+        "abstain": 1.0,
+        "condition": 0.5,
+        "negative": null,
+        "modality": 0.4,
+        "atomicity": 0.75,
+        "speaker": 0.75,
+        "correction": 0.0,
+        "withdraw": 0.5,
+        "late": 0.0,
+        "first": 0.66667,
+        "reference_cross": 1.0,
+        "unsupported": 0.33333,
+        "precision": 0.66667,
+        "recall": 0.4,
+        "false_change": 0.0,
+        "f1": 0.5,
+        "delta": 0.62857,
+        "raw_delta": 0.55,
+        "state_f1": 0.69388
+      },
+      "en": {
+        "jga": 0.26,
+        "changed": 0.26667,
+        "valid": 0.82,
+        "op": 0.56,
+        "event": 0.46,
+        "accepted": 0.46,
+        "persist": 0.2619,
+        "target": 0.63636,
+        "wrong_target": 0.09091,
+        "stance": 0.66667,
+        "abstain": 1.0,
+        "condition": 0.25,
+        "negative": 1.0,
+        "modality": 0.5,
+        "atomicity": 0.75,
+        "speaker": 0.60606,
+        "correction": 0.0,
+        "withdraw": 1.0,
+        "late": 0.1,
+        "first": 0.44444,
+        "reference_cross": 0.66667,
+        "unsupported": 0.57143,
+        "precision": 0.42857,
+        "recall": 0.25,
+        "false_change": 0.0,
+        "f1": 0.31579,
+        "delta": 0.57534,
+        "raw_delta": 0.5122,
+        "state_f1": 0.27273
+      }
+    },
+    "errors": {
+      "690cc0": [
+        [
+          0,
+          "ADD",
+          "ADD"
+        ],
+        [
+          1,
+          "CONTEST",
+          "CONTEST"
+        ],
+        [
+          2,
+          "UPDATE",
+          "INVALID"
+        ],
+        [
+          3,
+          "NOOP",
+          "CONTEST"
+        ],
+        [
+          4,
+          "CONFIRM",
+          "INVALID"
+        ]
+      ],
+      "acd339": [
+        [
+          1,
+          "ADD",
+          "INVALID"
+        ],
+        [
+          4,
+          "NOOP",
+          "CLARIFY"
+        ],
+        [
+          5,
+          "ADD",
+          "ADD"
+        ]
+      ],
+      "589ee0": [
+        [
+          2,
+          "NOOP",
+          "CLARIFY"
+        ],
+        [
+          4,
+          "ADD",
+          "INVALID"
+        ],
+        [
+          5,
+          "NOOP",
+          "INVALID"
+        ]
+      ],
+      "bba989": [
+        [
+          1,
+          "ADD",
+          "INVALID"
+        ],
+        [
+          2,
+          "NOOP",
+          "CLARIFY"
+        ],
+        [
+          3,
+          "NOOP",
+          "INVALID"
+        ],
+        [
+          5,
+          "NOOP",
+          "CLARIFY"
+        ],
+        [
+          6,
+          "UPDATE",
+          "INVALID"
+        ],
+        [
+          8,
+          "NOOP",
+          "CLARIFY"
+        ],
+        [
+          10,
+          "REPLACE",
+          "INVALID"
+        ],
+        [
+          11,
+          "NOOP",
+          "CLARIFY"
+        ],
+        [
+          12,
+          "CONTEST",
+          "INVALID"
+        ]
+      ],
+      "47daf8": [
+        [
+          0,
+          "NOOP",
+          "CLARIFY"
+        ],
+        [
+          1,
+          "ADD",
+          "ADD"
+        ],
+        [
+          3,
+          "NOOP",
+          "CLARIFY"
+        ]
+      ],
+      "b70968": [
+        [
+          4,
+          "CONFIRM",
+          "INVALID"
+        ]
+      ],
+      "3bc332": [
+        [
+          1,
+          "NOOP",
+          "CLARIFY"
+        ],
+        [
+          4,
+          "REPLACE",
+          "INVALID"
+        ]
+      ],
+      "4792ae": [
+        [
+          1,
+          "ADD",
+          "ADD"
+        ]
+      ],
+      "2f1024": [
+        [
+          0,
+          "ADD",
+          "ADD"
+        ],
+        [
+          1,
+          "CONTEST",
+          "CONTEST"
+        ],
+        [
+          2,
+          "UPDATE",
+          "INVALID"
+        ],
+        [
+          3,
+          "NOOP",
+          "CONTEST"
+        ],
+        [
+          4,
+          "CONFIRM",
+          "INVALID"
+        ]
+      ],
+      "834c43": [
+        [
+          0,
+          "NOOP",
+          "CLARIFY"
+        ],
+        [
+          1,
+          "ADD",
+          "ADD"
+        ],
+        [
+          3,
+          "NOOP",
+          "CLARIFY"
+        ]
+      ],
+      "46373a": [
+        [
+          1,
+          "ADD",
+          "INVALID"
+        ],
+        [
+          2,
+          "NOOP",
+          "CLARIFY"
+        ],
+        [
+          3,
+          "NOOP",
+          "INVALID"
+        ],
+        [
+          5,
+          "NOOP",
+          "CLARIFY"
+        ],
+        [
+          6,
+          "UPDATE",
+          "INVALID"
+        ],
+        [
+          8,
+          "NOOP",
+          "CLARIFY"
+        ],
+        [
+          9,
+          "CONFIRM",
+          "CONFIRM"
+        ],
+        [
+          10,
+          "REPLACE",
+          "ADD"
+        ],
+        [
+          11,
+          "NOOP",
+          "CLARIFY"
+        ],
+        [
+          12,
+          "CONTEST",
+          "CONTEST"
+        ]
+      ],
+      "577105": [
+        [
+          1,
+          "ADD",
+          "INVALID"
+        ],
+        [
+          3,
+          "WITHDRAW",
+          "INVALID"
+        ],
+        [
+          4,
+          "NOOP",
+          "CLARIFY"
+        ],
+        [
+          5,
+          "ADD",
+          "ADD"
+        ]
+      ],
+      "e57a42": [
+        [
+          2,
+          "NOOP",
+          "INVALID"
+        ],
+        [
+          4,
+          "ADD",
+          "INVALID"
+        ],
+        [
+          5,
+          "NOOP",
+          "INVALID"
+        ]
+      ],
+      "018c74": [
+        [
+          1,
+          "NOOP",
+          "CLARIFY"
+        ],
+        [
+          4,
+          "REPLACE",
+          "INVALID"
+        ]
+      ]
+    }
+  },
+  "span": {
+    "metrics": {
+      "jga": 0.32979,
+      "changed": 0.31034,
+      "valid": 0.79787,
+      "op": 0.56383,
+      "event": 0.42553,
+      "accepted": 0.42553,
+      "persist": 0.38462,
+      "target": 0.52778,
+      "wrong_target": 0.11111,
+      "stance": 0.6,
+      "abstain": 1.0,
+      "condition": 0.3,
+      "negative": 1.0,
+      "modality": 0.375,
+      "atomicity": 0.72727,
+      "speaker": 0.69231,
+      "correction": 0.0,
+      "withdraw": 0.875,
+      "late": 0.08333,
+      "first": 0.52381,
+      "reference_cross": 0.6,
+      "unsupported": 0.57143,
+      "precision": 0.42857,
+      "recall": 0.28125,
+      "false_change": 0.05556,
+      "f1": 0.33962,
+      "delta": 0.53901,
+      "raw_delta": 0.475,
+      "state_f1": 0.36214
+    },
+    "counts": {
+      "n": 94,
+      "jga": 31,
+      "valid": 75,
+      "event": 40,
+      "accepted": 40,
+      "op": 53,
+      "changes": 58,
+      "changed": 18,
+      "idle": 36,
+      "false_change": 2,
+      "head": 42,
+      "first": 22,
+      "create": 22,
+      "atomicity": 16,
+      "deltaGold": 68,
+      "deltaHit": 38,
+      "deltaPred": 73,
+      "rawHit": 38,
+      "rawPred": 92,
+      "pred": 21,
+      "gold": 32,
+      "match": 9,
+      "precision": 9,
+      "recall": 9,
+      "unsupported": 12,
+      "miss": 23,
+      "conditional": 10,
+      "condition": 3,
+      "neg": 1,
+      "negative": 1,
+      "modality": 12,
+      "live": 130,
+      "predLive": 113,
+      "stateHit": 44,
+      "speaker": 90,
+      "calls": 94,
+      "tokensIn": 53878,
+      "tokensOut": 1034,
+      "seconds": 128.48451984600024,
+      "refs": 36,
+      "target": 19,
+      "wrong_target": 4,
+      "cross": 20,
+      "reference_cross": 12,
+      "stances": 20,
+      "stance": 12,
+      "kept": 78,
+      "persist": 30,
+      "edits": 8,
+      "correction": 0,
+      "ambiguous": 10,
+      "abstain": 10,
+      "deletes": 8,
+      "withdraw": 7,
+      "tail": 24,
+      "late": 2
+    },
+    "groups": {
+      "60af": {
+        "n": 10,
+        "jga": 0,
+        "valid": 6,
+        "event": 0,
+        "accepted": 0,
+        "op": 4,
+        "changes": 8,
+        "changed": 0,
+        "idle": 2,
+        "false_change": 2,
+        "head": 6,
+        "first": 0,
+        "create": 2,
+        "atomicity": 0,
+        "deltaGold": 8,
+        "deltaHit": 0,
+        "deltaPred": 6,
+        "rawHit": 0,
+        "rawPred": 10,
+        "pred": 2,
+        "gold": 6,
+        "match": 0,
+        "precision": 0,
+        "recall": 0,
+        "unsupported": 2,
+        "miss": 6,
+        "conditional": 2,
+        "condition": 0,
+        "neg": 0,
+        "negative": 0,
+        "modality": 0,
+        "live": 20,
+        "predLive": 10,
+        "stateHit": 0,
+        "speaker": 10,
+        "calls": 10,
+        "tokensIn": 5496,
+        "tokensOut": 148,
+        "seconds": 12.775735547285713,
+        "refs": 6,
+        "target": 0,
+        "wrong_target": 2,
+        "cross": 4,
+        "reference_cross": 0,
+        "stances": 4,
+        "stance": 0,
+        "kept": 10,
+        "persist": 0,
+        "edits": 2,
+        "correction": 0
+      },
+      "ae43": {
+        "n": 12,
+        "jga": 2,
+        "valid": 11,
+        "event": 5,
+        "accepted": 5,
+        "op": 9,
+        "changes": 8,
+        "changed": 2,
+        "idle": 4,
+        "false_change": 0,
+        "head": 6,
+        "first": 2,
+        "create": 6,
+        "atomicity": 6,
+        "deltaGold": 10,
+        "deltaHit": 5,
+        "deltaPred": 11,
+        "rawHit": 5,
+        "rawPred": 12,
+        "pred": 6,
+        "gold": 6,
+        "match": 2,
+        "precision": 2,
+        "recall": 2,
+        "unsupported": 4,
+        "miss": 4,
+        "conditional": 4,
+        "condition": 2,
+        "neg": 0,
+        "negative": 0,
+        "modality": 2,
+        "live": 18,
+        "predLive": 21,
+        "stateHit": 9,
+        "speaker": 18,
+        "calls": 12,
+        "tokensIn": 6722,
+        "tokensOut": 162,
+        "seconds": 15.340191584142854,
+        "kept": 12,
+        "persist": 7,
+        "ambiguous": 2,
+        "abstain": 2,
+        "refs": 2,
+        "target": 1,
+        "wrong_target": 0,
+        "cross": 0,
+        "reference_cross": 0,
+        "deletes": 2,
+        "withdraw": 1,
+        "tail": 2,
+        "late": 0
+      },
+      "9c82": {
+        "n": 12,
+        "jga": 8,
+        "valid": 7,
+        "event": 6,
+        "accepted": 6,
+        "op": 6,
+        "changes": 6,
+        "changed": 4,
+        "idle": 6,
+        "false_change": 0,
+        "head": 6,
+        "first": 6,
+        "create": 4,
+        "atomicity": 2,
+        "deltaGold": 8,
+        "deltaHit": 6,
+        "deltaPred": 7,
+        "rawHit": 6,
+        "rawPred": 12,
+        "pred": 2,
+        "gold": 4,
+        "match": 2,
+        "precision": 2,
+        "recall": 2,
+        "unsupported": 0,
+        "miss": 2,
+        "conditional": 0,
+        "condition": 0,
+        "neg": 0,
+        "negative": 0,
+        "modality": 2,
+        "live": 16,
+        "predLive": 12,
+        "stateHit": 12,
+        "speaker": 12,
+        "calls": 12,
+        "tokensIn": 6704,
+        "tokensOut": 155,
+        "seconds": 16.38384518871427,
+        "ambiguous": 2,
+        "abstain": 2,
+        "kept": 10,
+        "persist": 8,
+        "refs": 2,
+        "target": 2,
+        "wrong_target": 0,
+        "cross": 2,
+        "reference_cross": 2,
+        "stances": 2,
+        "stance": 2,
+        "tail": 2,
+        "late": 0
+      },
+      "ac34": {
+        "n": 28,
+        "jga": 2,
+        "valid": 22,
+        "event": 9,
+        "accepted": 9,
+        "op": 11,
+        "changes": 16,
+        "changed": 2,
+        "idle": 12,
+        "false_change": 0,
+        "head": 6,
+        "first": 2,
+        "create": 4,
+        "atomicity": 2,
+        "deltaGold": 18,
+        "deltaHit": 9,
+        "deltaPred": 22,
+        "rawHit": 9,
+        "rawPred": 28,
+        "pred": 5,
+        "gold": 8,
+        "match": 2,
+        "precision": 2,
+        "recall": 2,
+        "unsupported": 3,
+        "miss": 6,
+        "conditional": 2,
+        "condition": 0,
+        "neg": 0,
+        "negative": 0,
+        "modality": 2,
+        "live": 52,
+        "predLive": 46,
+        "stateHit": 12,
+        "speaker": 26,
+        "calls": 28,
+        "tokensIn": 17492,
+        "tokensOut": 282,
+        "seconds": 43.09308484714312,
+        "kept": 38,
+        "persist": 10,
+        "ambiguous": 2,
+        "abstain": 2,
+        "tail": 18,
+        "late": 0,
+        "refs": 12,
+        "target": 5,
+        "wrong_target": 2,
+        "cross": 6,
+        "reference_cross": 3,
+        "edits": 4,
+        "correction": 0,
+        "stances": 6,
+        "stance": 3,
+        "deletes": 2,
+        "withdraw": 2
+      },
+      "19dd": {
+        "n": 10,
+        "jga": 4,
+        "valid": 10,
+        "event": 4,
+        "accepted": 4,
+        "op": 6,
+        "changes": 6,
+        "changed": 2,
+        "idle": 4,
+        "false_change": 0,
+        "head": 6,
+        "first": 2,
+        "deltaGold": 6,
+        "deltaHit": 4,
+        "deltaPred": 10,
+        "rawHit": 4,
+        "rawPred": 10,
+        "pred": 2,
+        "gold": 2,
+        "match": 0,
+        "precision": 0,
+        "recall": 0,
+        "unsupported": 2,
+        "miss": 2,
+        "conditional": 0,
+        "condition": 0,
+        "neg": 0,
+        "negative": 0,
+        "modality": 2,
+        "live": 6,
+        "predLive": 6,
+        "calls": 10,
+        "tokensIn": 5408,
+        "tokensOut": 80,
+        "seconds": 12.775735547285713,
+        "create": 2,
+        "atomicity": 2,
+        "stateHit": 0,
+        "speaker": 6,
+        "refs": 4,
+        "target": 4,
+        "wrong_target": 0,
+        "cross": 2,
+        "reference_cross": 2,
+        "stances": 2,
+        "stance": 2,
+        "kept": 2,
+        "persist": 0,
+        "deletes": 2,
+        "withdraw": 2
+      },
+      "cf8c": {
+        "n": 12,
+        "jga": 7,
+        "valid": 11,
+        "event": 10,
+        "accepted": 10,
+        "op": 11,
+        "changes": 8,
+        "changed": 4,
+        "idle": 4,
+        "false_change": 0,
+        "head": 6,
+        "first": 4,
+        "deltaGold": 10,
+        "deltaHit": 8,
+        "deltaPred": 9,
+        "rawHit": 8,
+        "rawPred": 10,
+        "pred": 2,
+        "gold": 2,
+        "match": 1,
+        "precision": 1,
+        "recall": 1,
+        "unsupported": 1,
+        "miss": 1,
+        "conditional": 2,
+        "condition": 1,
+        "neg": 1,
+        "negative": 1,
+        "modality": 2,
+        "live": 8,
+        "predLive": 8,
+        "calls": 12,
+        "tokensIn": 6542,
+        "tokensOut": 99,
+        "seconds": 15.340191584142854,
+        "create": 2,
+        "atomicity": 2,
+        "stateHit": 3,
+        "speaker": 8,
+        "ambiguous": 2,
+        "abstain": 2,
+        "kept": 2,
+        "persist": 1,
+        "refs": 6,
+        "target": 5,
+        "wrong_target": 0,
+        "cross": 4,
+        "reference_cross": 3,
+        "stances": 4,
+        "stance": 3,
+        "tail": 2,
+        "late": 2,
+        "deletes": 2,
+        "withdraw": 2
+      },
+      "1491": {
+        "n": 10,
+        "jga": 8,
+        "valid": 8,
+        "event": 6,
+        "accepted": 6,
+        "op": 6,
+        "changes": 6,
+        "changed": 4,
+        "idle": 4,
+        "false_change": 0,
+        "head": 6,
+        "first": 6,
+        "create": 2,
+        "atomicity": 2,
+        "deltaGold": 8,
+        "deltaHit": 6,
+        "deltaPred": 8,
+        "rawHit": 6,
+        "rawPred": 10,
+        "pred": 2,
+        "gold": 4,
+        "match": 2,
+        "precision": 2,
+        "recall": 2,
+        "unsupported": 0,
+        "miss": 2,
+        "conditional": 0,
+        "condition": 0,
+        "neg": 0,
+        "negative": 0,
+        "modality": 2,
+        "live": 10,
+        "predLive": 10,
+        "stateHit": 8,
+        "speaker": 10,
+        "calls": 10,
+        "tokensIn": 5514,
+        "tokensOut": 108,
+        "seconds": 12.775735547285713,
+        "kept": 4,
+        "persist": 4,
+        "refs": 4,
+        "target": 2,
+        "wrong_target": 0,
+        "cross": 2,
+        "reference_cross": 2,
+        "stances": 2,
+        "stance": 2,
+        "ambiguous": 2,
+        "abstain": 2,
+        "edits": 2,
+        "correction": 0
+      }
+    },
+    "languages": {
+      "mix": {
+        "jga": 0.36364,
+        "changed": 0.28571,
+        "valid": 0.59091,
+        "op": 0.45455,
+        "event": 0.27273,
+        "accepted": 0.27273,
+        "persist": 0.4,
+        "target": 0.25,
+        "wrong_target": 0.25,
+        "stance": 0.33333,
+        "abstain": 1.0,
+        "condition": 0.0,
+        "negative": null,
+        "modality": 0.2,
+        "atomicity": 0.33333,
+        "speaker": 0.61111,
+        "correction": 0.0,
+        "withdraw": null,
+        "late": 0.0,
+        "first": 0.5,
+        "reference_cross": 0.33333,
+        "unsupported": 0.5,
+        "precision": 0.5,
+        "recall": 0.2,
+        "false_change": 0.25,
+        "f1": 0.28571,
+        "delta": 0.41379,
+        "raw_delta": 0.31579,
+        "state_f1": 0.41379
+      },
+      "vi": {
+        "jga": 0.45455,
+        "changed": 0.42857,
+        "valid": 0.86364,
+        "op": 0.68182,
+        "event": 0.5,
+        "accepted": 0.5,
+        "persist": 0.6875,
+        "target": 0.5,
+        "wrong_target": 0.0,
+        "stance": 1.0,
+        "abstain": 1.0,
+        "condition": 0.5,
+        "negative": null,
+        "modality": 0.4,
+        "atomicity": 1.0,
+        "speaker": 1.0,
+        "correction": 0.0,
+        "withdraw": 0.5,
+        "late": 0.0,
+        "first": 0.66667,
+        "reference_cross": 1.0,
+        "unsupported": 0.5,
+        "precision": 0.5,
+        "recall": 0.4,
+        "false_change": 0.0,
+        "f1": 0.44444,
+        "delta": 0.59459,
+        "raw_delta": 0.55,
+        "state_f1": 0.57627
+      },
+      "en": {
+        "jga": 0.26,
+        "changed": 0.26667,
+        "valid": 0.86,
+        "op": 0.56,
+        "event": 0.46,
+        "accepted": 0.46,
+        "persist": 0.2619,
+        "target": 0.63636,
+        "wrong_target": 0.09091,
+        "stance": 0.66667,
+        "abstain": 1.0,
+        "condition": 0.25,
+        "negative": 1.0,
+        "modality": 0.5,
+        "atomicity": 0.75,
+        "speaker": 0.60606,
+        "correction": 0.0,
+        "withdraw": 1.0,
+        "late": 0.1,
+        "first": 0.44444,
+        "reference_cross": 0.66667,
+        "unsupported": 0.66667,
+        "precision": 0.33333,
+        "recall": 0.25,
+        "false_change": 0.0,
+        "f1": 0.28571,
+        "delta": 0.56,
+        "raw_delta": 0.5122,
+        "state_f1": 0.2381
+      }
+    },
+    "errors": {
+      "690cc0": [
+        [
+          0,
+          "ADD",
+          "ADD"
+        ],
+        [
+          1,
+          "CONTEST",
+          "CONTEST"
+        ],
+        [
+          2,
+          "UPDATE",
+          "INVALID"
+        ],
+        [
+          3,
+          "NOOP",
+          "CONTEST"
+        ],
+        [
+          4,
+          "CONFIRM",
+          "INVALID"
+        ]
+      ],
+      "acd339": [
+        [
+          1,
+          "ADD",
+          "ADD"
+        ],
+        [
+          4,
+          "NOOP",
+          "CLARIFY"
+        ],
+        [
+          5,
+          "ADD",
+          "ADD"
+        ]
+      ],
+      "589ee0": [
+        [
+          2,
+          "NOOP",
+          "CLARIFY"
+        ],
+        [
+          4,
+          "ADD",
+          "INVALID"
+        ],
+        [
+          5,
+          "NOOP",
+          "INVALID"
+        ]
+      ],
+      "bba989": [
+        [
+          1,
+          "ADD",
+          "INVALID"
+        ],
+        [
+          2,
+          "NOOP",
+          "CLARIFY"
+        ],
+        [
+          3,
+          "NOOP",
+          "INVALID"
+        ],
+        [
+          5,
+          "NOOP",
+          "CLARIFY"
+        ],
+        [
+          6,
+          "UPDATE",
+          "ADD"
+        ],
+        [
+          8,
+          "NOOP",
+          "CLARIFY"
+        ],
+        [
+          10,
+          "REPLACE",
+          "INVALID"
+        ],
+        [
+          11,
+          "NOOP",
+          "CLARIFY"
+        ],
+        [
+          12,
+          "CONTEST",
+          "INVALID"
+        ]
+      ],
+      "47daf8": [
+        [
+          0,
+          "NOOP",
+          "CLARIFY"
+        ],
+        [
+          1,
+          "ADD",
+          "ADD"
+        ],
+        [
+          3,
+          "NOOP",
+          "CLARIFY"
+        ]
+      ],
+      "b70968": [
+        [
+          4,
+          "CONFIRM",
+          "INVALID"
+        ]
+      ],
+      "3bc332": [
+        [
+          1,
+          "NOOP",
+          "CLARIFY"
+        ],
+        [
+          4,
+          "REPLACE",
+          "INVALID"
+        ]
+      ],
+      "4792ae": [
+        [
+          1,
+          "ADD",
+          "ADD"
+        ]
+      ],
+      "2f1024": [
+        [
+          0,
+          "ADD",
+          "ADD"
+        ],
+        [
+          1,
+          "CONTEST",
+          "CONTEST"
+        ],
+        [
+          2,
+          "UPDATE",
+          "INVALID"
+        ],
+        [
+          3,
+          "NOOP",
+          "CONTEST"
+        ],
+        [
+          4,
+          "CONFIRM",
+          "INVALID"
+        ]
+      ],
+      "834c43": [
+        [
+          0,
+          "NOOP",
+          "CLARIFY"
+        ],
+        [
+          1,
+          "ADD",
+          "ADD"
+        ],
+        [
+          3,
+          "NOOP",
+          "CLARIFY"
+        ]
+      ],
+      "46373a": [
+        [
+          1,
+          "ADD",
+          "INVALID"
+        ],
+        [
+          2,
+          "NOOP",
+          "CLARIFY"
+        ],
+        [
+          3,
+          "NOOP",
+          "INVALID"
+        ],
+        [
+          5,
+          "NOOP",
+          "CLARIFY"
+        ],
+        [
+          6,
+          "UPDATE",
+          "ADD"
+        ],
+        [
+          8,
+          "NOOP",
+          "CLARIFY"
+        ],
+        [
+          9,
+          "CONFIRM",
+          "CONFIRM"
+        ],
+        [
+          10,
+          "REPLACE",
+          "ADD"
+        ],
+        [
+          11,
+          "NOOP",
+          "CLARIFY"
+        ],
+        [
+          12,
+          "CONTEST",
+          "CONTEST"
+        ]
+      ],
+      "577105": [
+        [
+          1,
+          "ADD",
+          "ADD"
+        ],
+        [
+          3,
+          "WITHDRAW",
+          "INVALID"
+        ],
+        [
+          4,
+          "NOOP",
+          "CLARIFY"
+        ],
+        [
+          5,
+          "ADD",
+          "ADD"
+        ]
+      ],
+      "e57a42": [
+        [
+          2,
+          "NOOP",
+          "INVALID"
+        ],
+        [
+          4,
+          "ADD",
+          "INVALID"
+        ],
+        [
+          5,
+          "NOOP",
+          "INVALID"
+        ]
+      ],
+      "018c74": [
+        [
+          1,
+          "NOOP",
+          "CLARIFY"
+        ],
+        [
+          4,
+          "REPLACE",
+          "INVALID"
+        ]
+      ]
+    }
+  },
+  "reset": {
+    "metrics": {
+      "jga": 0.18085,
+      "changed": 0.22414,
+      "valid": 0.55319,
+      "op": 0.34043,
+      "event": 0.42553,
+      "accepted": 0.24468,
+      "persist": 0.05128,
+      "target": 0.05556,
+      "wrong_target": 0.05556,
+      "stance": 0.1,
+      "abstain": 1.0,
+      "condition": 0.3,
+      "negative": 1.0,
+      "modality": 0.375,
+      "atomicity": 0.63636,
+      "speaker": 0.23077,
+      "correction": 0.0,
+      "withdraw": 0.0,
+      "late": 0.08333,
+      "first": 0.30952,
+      "reference_cross": 0.1,
+      "unsupported": 0.47059,
+      "precision": 0.52941,
+      "recall": 0.28125,
+      "false_change": 0.41667,
+      "f1": 0.36735,
+      "delta": 0.35593,
+      "raw_delta": 0.475,
+      "state_f1": 0.16149
+    },
+    "counts": {
+      "n": 94,
+      "jga": 17,
+      "valid": 52,
+      "event": 40,
+      "accepted": 23,
+      "op": 32,
+      "changes": 58,
+      "changed": 13,
+      "idle": 36,
+      "false_change": 15,
+      "head": 42,
+      "first": 13,
+      "create": 22,
+      "atomicity": 14,
+      "deltaGold": 68,
+      "deltaHit": 21,
+      "deltaPred": 50,
+      "rawHit": 38,
+      "rawPred": 92,
+      "pred": 17,
+      "gold": 32,
+      "match": 9,
+      "precision": 9,
+      "recall": 9,
+      "unsupported": 8,
+      "miss": 23,
+      "conditional": 10,
+      "condition": 3,
+      "neg": 1,
+      "negative": 1,
+      "modality": 12,
+      "live": 130,
+      "predLive": 31,
+      "stateHit": 13,
+      "speaker": 30,
+      "calls": 94,
+      "tokensIn": 53878,
+      "tokensOut": 1034,
+      "seconds": 128.48451984600024,
+      "refs": 36,
+      "target": 2,
+      "wrong_target": 2,
+      "cross": 20,
+      "reference_cross": 2,
+      "stances": 20,
+      "stance": 2,
+      "kept": 78,
+      "persist": 4,
+      "edits": 8,
+      "correction": 0,
+      "ambiguous": 10,
+      "abstain": 10,
+      "deletes": 8,
+      "withdraw": 0,
+      "tail": 24,
+      "late": 2
+    },
+    "groups": {
+      "60af": {
+        "n": 10,
+        "jga": 0,
+        "valid": 6,
+        "event": 0,
+        "accepted": 0,
+        "op": 4,
+        "changes": 8,
+        "changed": 0,
+        "idle": 2,
+        "false_change": 2,
+        "head": 6,
+        "first": 0,
+        "create": 2,
+        "atomicity": 0,
+        "deltaGold": 8,
+        "deltaHit": 0,
+        "deltaPred": 6,
+        "rawHit": 0,
+        "rawPred": 10,
+        "pred": 2,
+        "gold": 6,
+        "match": 0,
+        "precision": 0,
+        "recall": 0,
+        "unsupported": 2,
+        "miss": 6,
+        "conditional": 2,
+        "condition": 0,
+        "neg": 0,
+        "negative": 0,
+        "modality": 0,
+        "live": 20,
+        "predLive": 10,
+        "stateHit": 0,
+        "speaker": 10,
+        "calls": 10,
+        "tokensIn": 5496,
+        "tokensOut": 148,
+        "seconds": 12.775735547285713,
+        "refs": 6,
+        "target": 0,
+        "wrong_target": 2,
+        "cross": 4,
+        "reference_cross": 0,
+        "stances": 4,
+        "stance": 0,
+        "kept": 10,
+        "persist": 0,
+        "edits": 2,
+        "correction": 0
+      },
+      "ae43": {
+        "n": 12,
+        "jga": 2,
+        "valid": 8,
+        "event": 5,
+        "accepted": 4,
+        "op": 6,
+        "changes": 8,
+        "changed": 2,
+        "idle": 4,
+        "false_change": 2,
+        "head": 6,
+        "first": 2,
+        "create": 6,
+        "atomicity": 4,
+        "deltaGold": 10,
+        "deltaHit": 4,
+        "deltaPred": 8,
+        "rawHit": 5,
+        "rawPred": 12,
+        "pred": 4,
+        "gold": 6,
+        "match": 2,
+        "precision": 2,
+        "recall": 2,
+        "unsupported": 2,
+        "miss": 4,
+        "conditional": 4,
+        "condition": 2,
+        "neg": 0,
+        "negative": 0,
+        "modality": 2,
+        "live": 18,
+        "predLive": 6,
+        "stateHit": 4,
+        "speaker": 6,
+        "calls": 12,
+        "tokensIn": 6722,
+        "tokensOut": 162,
+        "seconds": 15.340191584142854,
+        "kept": 12,
+        "persist": 2,
+        "ambiguous": 2,
+        "abstain": 2,
+        "refs": 2,
+        "target": 0,
+        "wrong_target": 0,
+        "cross": 0,
+        "reference_cross": 0,
+        "deletes": 2,
+        "withdraw": 0,
+        "tail": 2,
+        "late": 0
+      },
+      "9c82": {
+        "n": 12,
+        "jga": 2,
+        "valid": 5,
+        "event": 6,
+        "accepted": 4,
+        "op": 4,
+        "changes": 6,
+        "changed": 2,
+        "idle": 6,
+        "false_change": 2,
+        "head": 6,
+        "first": 2,
+        "create": 4,
+        "atomicity": 2,
+        "deltaGold": 8,
+        "deltaHit": 4,
+        "deltaPred": 5,
+        "rawHit": 6,
+        "rawPred": 12,
+        "pred": 2,
+        "gold": 4,
+        "match": 2,
+        "precision": 2,
+        "recall": 2,
+        "unsupported": 0,
+        "miss": 2,
+        "conditional": 0,
+        "condition": 0,
+        "neg": 0,
+        "negative": 0,
+        "modality": 2,
+        "live": 16,
+        "predLive": 2,
+        "stateHit": 2,
+        "speaker": 2,
+        "calls": 12,
+        "tokensIn": 6704,
+        "tokensOut": 155,
+        "seconds": 16.38384518871427,
+        "ambiguous": 2,
+        "abstain": 2,
+        "kept": 10,
+        "persist": 0,
+        "refs": 2,
+        "target": 0,
+        "wrong_target": 0,
+        "cross": 2,
+        "reference_cross": 0,
+        "stances": 2,
+        "stance": 0,
+        "tail": 2,
+        "late": 0
+      },
+      "ac34": {
+        "n": 28,
+        "jga": 2,
+        "valid": 13,
+        "event": 9,
+        "accepted": 4,
+        "op": 4,
+        "changes": 16,
+        "changed": 2,
+        "idle": 12,
+        "false_change": 3,
+        "head": 6,
+        "first": 2,
+        "create": 4,
+        "atomicity": 2,
+        "deltaGold": 18,
+        "deltaHit": 4,
+        "deltaPred": 13,
+        "rawHit": 9,
+        "rawPred": 28,
+        "pred": 3,
+        "gold": 8,
+        "match": 2,
+        "precision": 2,
+        "recall": 2,
+        "unsupported": 1,
+        "miss": 6,
+        "conditional": 2,
+        "condition": 0,
+        "neg": 0,
+        "negative": 0,
+        "modality": 2,
+        "live": 52,
+        "predLive": 5,
+        "stateHit": 4,
+        "speaker": 4,
+        "calls": 28,
+        "tokensIn": 17492,
+        "tokensOut": 282,
+        "seconds": 43.09308484714312,
+        "kept": 38,
+        "persist": 2,
+        "ambiguous": 2,
+        "abstain": 2,
+        "tail": 18,
+        "late": 0,
+        "refs": 12,
+        "target": 0,
+        "wrong_target": 0,
+        "cross": 6,
+        "reference_cross": 0,
+        "edits": 4,
+        "correction": 0,
+        "stances": 6,
+        "stance": 0,
+        "deletes": 2,
+        "withdraw": 0
+      },
+      "19dd": {
+        "n": 10,
+        "jga": 4,
+        "valid": 8,
+        "event": 4,
+        "accepted": 2,
+        "op": 4,
+        "changes": 6,
+        "changed": 2,
+        "idle": 4,
+        "false_change": 2,
+        "head": 6,
+        "first": 2,
+        "deltaGold": 6,
+        "deltaHit": 2,
+        "deltaPred": 8,
+        "rawHit": 4,
+        "rawPred": 10,
+        "pred": 2,
+        "gold": 2,
+        "match": 0,
+        "precision": 0,
+        "recall": 0,
+        "unsupported": 2,
+        "miss": 2,
+        "conditional": 0,
+        "condition": 0,
+        "neg": 0,
+        "negative": 0,
+        "modality": 2,
+        "live": 6,
+        "predLive": 4,
+        "calls": 10,
+        "tokensIn": 5408,
+        "tokensOut": 80,
+        "seconds": 12.775735547285713,
+        "create": 2,
+        "atomicity": 2,
+        "stateHit": 0,
+        "speaker": 4,
+        "refs": 4,
+        "target": 2,
+        "wrong_target": 0,
+        "cross": 2,
+        "reference_cross": 2,
+        "stances": 2,
+        "stance": 2,
+        "kept": 2,
+        "persist": 0,
+        "deletes": 2,
+        "withdraw": 0
+      },
+      "cf8c": {
+        "n": 12,
+        "jga": 5,
+        "valid": 6,
+        "event": 10,
+        "accepted": 5,
+        "op": 6,
+        "changes": 8,
+        "changed": 3,
+        "idle": 4,
+        "false_change": 2,
+        "head": 6,
+        "first": 3,
+        "deltaGold": 10,
+        "deltaHit": 3,
+        "deltaPred": 4,
+        "rawHit": 8,
+        "rawPred": 10,
+        "pred": 2,
+        "gold": 2,
+        "match": 1,
+        "precision": 1,
+        "recall": 1,
+        "unsupported": 1,
+        "miss": 1,
+        "conditional": 2,
+        "condition": 1,
+        "neg": 1,
+        "negative": 1,
+        "modality": 2,
+        "live": 8,
+        "predLive": 2,
+        "calls": 12,
+        "tokensIn": 6542,
+        "tokensOut": 99,
+        "seconds": 15.340191584142854,
+        "create": 2,
+        "atomicity": 2,
+        "stateHit": 1,
+        "speaker": 2,
+        "ambiguous": 2,
+        "abstain": 2,
+        "kept": 2,
+        "persist": 0,
+        "refs": 6,
+        "target": 0,
+        "wrong_target": 0,
+        "cross": 4,
+        "reference_cross": 0,
+        "stances": 4,
+        "stance": 0,
+        "tail": 2,
+        "late": 2,
+        "deletes": 2,
+        "withdraw": 0
+      },
+      "1491": {
+        "n": 10,
+        "jga": 2,
+        "valid": 6,
+        "event": 6,
+        "accepted": 4,
+        "op": 4,
+        "changes": 6,
+        "changed": 2,
+        "idle": 4,
+        "false_change": 2,
+        "head": 6,
+        "first": 2,
+        "create": 2,
+        "atomicity": 2,
+        "deltaGold": 8,
+        "deltaHit": 4,
+        "deltaPred": 6,
+        "rawHit": 6,
+        "rawPred": 10,
+        "pred": 2,
+        "gold": 4,
+        "match": 2,
+        "precision": 2,
+        "recall": 2,
+        "unsupported": 0,
+        "miss": 2,
+        "conditional": 0,
+        "condition": 0,
+        "neg": 0,
+        "negative": 0,
+        "modality": 2,
+        "live": 10,
+        "predLive": 2,
+        "stateHit": 2,
+        "speaker": 2,
+        "calls": 10,
+        "tokensIn": 5514,
+        "tokensOut": 108,
+        "seconds": 12.775735547285713,
+        "kept": 4,
+        "persist": 0,
+        "refs": 4,
+        "target": 0,
+        "wrong_target": 0,
+        "cross": 2,
+        "reference_cross": 0,
+        "stances": 2,
+        "stance": 0,
+        "ambiguous": 2,
+        "abstain": 2,
+        "edits": 2,
+        "correction": 0
+      }
+    },
+    "languages": {
+      "mix": {
+        "jga": 0.09091,
+        "changed": 0.14286,
+        "valid": 0.5,
+        "op": 0.36364,
+        "event": 0.27273,
+        "accepted": 0.18182,
+        "persist": 0.0,
+        "target": 0.0,
+        "wrong_target": 0.25,
+        "stance": 0.0,
+        "abstain": 1.0,
+        "condition": 0.0,
+        "negative": null,
+        "modality": 0.2,
+        "atomicity": 0.33333,
+        "speaker": 0.33333,
+        "correction": 0.0,
+        "withdraw": null,
+        "late": 0.0,
+        "first": 0.16667,
+        "reference_cross": 0.0,
+        "unsupported": 0.5,
+        "precision": 0.5,
+        "recall": 0.2,
+        "false_change": 0.5,
+        "f1": 0.28571,
+        "delta": 0.2963,
+        "raw_delta": 0.31579,
+        "state_f1": 0.08333
+      },
+      "vi": {
+        "jga": 0.18182,
+        "changed": 0.28571,
+        "valid": 0.63636,
+        "op": 0.45455,
+        "event": 0.5,
+        "accepted": 0.36364,
+        "persist": 0.125,
+        "target": 0.0,
+        "wrong_target": 0.0,
+        "stance": 0.0,
+        "abstain": 1.0,
+        "condition": 0.5,
+        "negative": null,
+        "modality": 0.4,
+        "atomicity": 0.75,
+        "speaker": 0.28571,
+        "correction": 0.0,
+        "withdraw": 0.0,
+        "late": 0.0,
+        "first": 0.33333,
+        "reference_cross": 0.0,
+        "unsupported": 0.33333,
+        "precision": 0.66667,
+        "recall": 0.4,
+        "false_change": 0.5,
+        "f1": 0.5,
+        "delta": 0.5,
+        "raw_delta": 0.55,
+        "state_f1": 0.33333
+      },
+      "en": {
+        "jga": 0.22,
+        "changed": 0.23333,
+        "valid": 0.54,
+        "op": 0.28,
+        "event": 0.46,
+        "accepted": 0.22,
+        "persist": 0.04762,
+        "target": 0.09091,
+        "wrong_target": 0.0,
+        "stance": 0.16667,
+        "abstain": 1.0,
+        "condition": 0.25,
+        "negative": 1.0,
+        "modality": 0.5,
+        "atomicity": 0.75,
+        "speaker": 0.15152,
+        "correction": 0.0,
+        "withdraw": 0.0,
+        "late": 0.1,
+        "first": 0.38889,
+        "reference_cross": 0.16667,
+        "unsupported": 0.57143,
+        "precision": 0.42857,
+        "recall": 0.25,
+        "false_change": 0.35,
+        "f1": 0.31579,
+        "delta": 0.30508,
+        "raw_delta": 0.5122,
+        "state_f1": 0.12987
+      }
+    },
+    "errors": {
+      "690cc0": [
+        [
+          0,
+          "ADD",
+          "ADD"
+        ],
+        [
+          1,
+          "CONTEST",
+          "CONTEST"
+        ],
+        [
+          2,
+          "UPDATE",
+          "INVALID"
+        ],
+        [
+          3,
+          "NOOP",
+          "CONTEST"
+        ],
+        [
+          4,
+          "CONFIRM",
+          "INVALID"
+        ]
+      ],
+      "acd339": [
+        [
+          1,
+          "ADD",
+          "INVALID"
+        ],
+        [
+          3,
+          "WITHDRAW",
+          "INVALID"
+        ],
+        [
+          4,
+          "NOOP",
+          "CLARIFY"
+        ],
+        [
+          5,
+          "ADD",
+          "ADD"
+        ]
+      ],
+      "589ee0": [
+        [
+          2,
+          "NOOP",
+          "CLARIFY"
+        ],
+        [
+          3,
+          "CONFIRM",
+          "INVALID"
+        ],
+        [
+          4,
+          "ADD",
+          "INVALID"
+        ],
+        [
+          5,
+          "NOOP",
+          "INVALID"
+        ]
+      ],
+      "bba989": [
+        [
+          1,
+          "ADD",
+          "INVALID"
+        ],
+        [
+          2,
+          "NOOP",
+          "CLARIFY"
+        ],
+        [
+          3,
+          "NOOP",
+          "INVALID"
+        ],
+        [
+          5,
+          "NOOP",
+          "CLARIFY"
+        ],
+        [
+          6,
+          "UPDATE",
+          "INVALID"
+        ],
+        [
+          7,
+          "CONTEST",
+          "INVALID"
+        ],
+        [
+          8,
+          "NOOP",
+          "CLARIFY"
+        ],
+        [
+          9,
+          "CONFIRM",
+          "INVALID"
+        ],
+        [
+          10,
+          "REPLACE",
+          "INVALID"
+        ],
+        [
+          11,
+          "NOOP",
+          "CLARIFY"
+        ],
+        [
+          12,
+          "CONTEST",
+          "INVALID"
+        ],
+        [
+          13,
+          "WITHDRAW",
+          "INVALID"
+        ]
+      ],
+      "47daf8": [
+        [
+          0,
+          "NOOP",
+          "CLARIFY"
+        ],
+        [
+          1,
+          "ADD",
+          "ADD"
+        ],
+        [
+          3,
+          "NOOP",
+          "CLARIFY"
+        ],
+        [
+          4,
+          "WITHDRAW",
+          "INVALID"
+        ]
+      ],
+      "b70968": [
+        [
+          3,
+          "CONTEST",
+          "INVALID"
+        ],
+        [
+          4,
+          "CONFIRM",
+          "INVALID"
+        ],
+        [
+          5,
+          "WITHDRAW",
+          "INVALID"
+        ]
+      ],
+      "3bc332": [
+        [
+          1,
+          "NOOP",
+          "CLARIFY"
+        ],
+        [
+          2,
+          "CONTEST",
+          "INVALID"
+        ],
+        [
+          4,
+          "REPLACE",
+          "INVALID"
+        ]
+      ],
+      "4792ae": [
+        [
+          1,
+          "ADD",
+          "ADD"
+        ],
+        [
+          3,
+          "CONTEST",
+          "INVALID"
+        ],
+        [
+          4,
+          "CONFIRM",
+          "INVALID"
+        ],
+        [
+          5,
+          "WITHDRAW",
+          "INVALID"
+        ]
+      ],
+      "2f1024": [
+        [
+          0,
+          "ADD",
+          "ADD"
+        ],
+        [
+          1,
+          "CONTEST",
+          "CONTEST"
+        ],
+        [
+          2,
+          "UPDATE",
+          "INVALID"
+        ],
+        [
+          3,
+          "NOOP",
+          "CONTEST"
+        ],
+        [
+          4,
+          "CONFIRM",
+          "INVALID"
+        ]
+      ],
+      "834c43": [
+        [
+          0,
+          "NOOP",
+          "CLARIFY"
+        ],
+        [
+          1,
+          "ADD",
+          "ADD"
+        ],
+        [
+          3,
+          "NOOP",
+          "CLARIFY"
+        ],
+        [
+          4,
+          "WITHDRAW",
+          "INVALID"
+        ]
+      ],
+      "46373a": [
+        [
+          1,
+          "ADD",
+          "INVALID"
+        ],
+        [
+          2,
+          "NOOP",
+          "CLARIFY"
+        ],
+        [
+          3,
+          "NOOP",
+          "INVALID"
+        ],
+        [
+          5,
+          "NOOP",
+          "CLARIFY"
+        ],
+        [
+          6,
+          "UPDATE",
+          "INVALID"
+        ],
+        [
+          7,
+          "CONTEST",
+          "INVALID"
+        ],
+        [
+          8,
+          "NOOP",
+          "CLARIFY"
+        ],
+        [
+          9,
+          "CONFIRM",
+          "INVALID"
+        ],
+        [
+          10,
+          "REPLACE",
+          "ADD"
+        ],
+        [
+          11,
+          "NOOP",
+          "CLARIFY"
+        ],
+        [
+          12,
+          "CONTEST",
+          "INVALID"
+        ],
+        [
+          13,
+          "WITHDRAW",
+          "INVALID"
+        ]
+      ],
+      "577105": [
+        [
+          1,
+          "ADD",
+          "INVALID"
+        ],
+        [
+          3,
+          "WITHDRAW",
+          "INVALID"
+        ],
+        [
+          4,
+          "NOOP",
+          "CLARIFY"
+        ],
+        [
+          5,
+          "ADD",
+          "ADD"
+        ]
+      ],
+      "e57a42": [
+        [
+          2,
+          "NOOP",
+          "INVALID"
+        ],
+        [
+          3,
+          "CONFIRM",
+          "INVALID"
+        ],
+        [
+          4,
+          "ADD",
+          "INVALID"
+        ],
+        [
+          5,
+          "NOOP",
+          "INVALID"
+        ]
+      ],
+      "018c74": [
+        [
+          1,
+          "NOOP",
+          "CLARIFY"
+        ],
+        [
+          2,
+          "CONFIRM",
+          "INVALID"
+        ],
+        [
+          4,
+          "REPLACE",
+          "INVALID"
+        ]
+      ]
+    }
+  }
+}

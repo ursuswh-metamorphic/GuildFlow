@@ -294,6 +294,74 @@
       "CONTEST -> CONTEST": 2
     }
   },
+  "test-compact": {
+    "prediction": "920913b5f26b11ab208a2852e666327a601ced836eee93669d2a11cb3e7d537e",
+    "utterances": 94,
+    "counts": {
+      "accepted": 71,
+      "raw_op_hits": 55,
+      "idle_to_nonidle": 2,
+      "add_turns": 22,
+      "add_detected": 18,
+      "add_accepted": 16,
+      "emitted_terms": 56,
+      "unseen_terms": 6,
+      "decode": 16,
+      "lexical": 4,
+      "schema_or_reference": 3
+    },
+    "confusion": {
+      "ADD -> ADD": 18,
+      "CONTEST -> CONTEST": 11,
+      "UPDATE -> UNPARSED": 2,
+      "NOOP -> CONTEST": 2,
+      "CONFIRM -> UNPARSED": 3,
+      "CLARIFY -> CLARIFY": 10,
+      "WITHDRAW -> WITHDRAW": 8,
+      "NOOP -> CLARIFY": 17,
+      "CONFIRM -> CONFIRM": 6,
+      "ADD -> UNPARSED": 4,
+      "NOOP -> UNPARSED": 5,
+      "UPDATE -> ADD": 2,
+      "REPLACE -> ADD": 2,
+      "NOOP -> NOOP": 2,
+      "REPLACE -> UNPARSED": 2
+    }
+  },
+  "test-direct": {
+    "prediction": "6ae56b5657617ab580d4cd9bd2732ce4adca5dbb8f17c1977fc3e5b2b5f36afa",
+    "utterances": 94,
+    "counts": {
+      "lexical": 18,
+      "raw_op_hits": 54,
+      "idle_to_nonidle": 11,
+      "add_turns": 22,
+      "add_detected": 18,
+      "add_accepted": 6,
+      "emitted_terms": 93,
+      "unseen_terms": 46,
+      "schema_or_reference": 68,
+      "accepted": 8
+    },
+    "confusion": {
+      "ADD -> ADD": 18,
+      "CONTEST -> CONTEST": 11,
+      "UPDATE -> ADD": 2,
+      "NOOP -> CLARIFY": 15,
+      "CONFIRM -> CLARIFY": 5,
+      "ADD -> UPDATE": 2,
+      "CLARIFY -> CLARIFY": 10,
+      "WITHDRAW -> WITHDRAW": 8,
+      "ADD -> CLARIFY": 2,
+      "CONFIRM -> CONFIRM": 3,
+      "NOOP -> ADD": 10,
+      "UPDATE -> UPDATE": 2,
+      "REPLACE -> REPLACE": 2,
+      "REPLACE -> UPDATE": 2,
+      "NOOP -> WITHDRAW": 1,
+      "CONFIRM -> ADD": 1
+    }
+  },
   "val-compact": {
     "prediction": "bef4b70f73d99cd5b65a907216469ecca5151caa752383f544e627b23ca13a24",
     "utterances": 37,
