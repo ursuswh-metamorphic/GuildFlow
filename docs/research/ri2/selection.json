@@ -1,0 +1,14 @@
+{
+  "cross": [
+    "A2-B5",
+    "A2-B0",
+    "A1-B5",
+    "A1-B0"
+  ],
+  "lock": {
+    "bench.py": "dde2fbd1e8fdd40b99cb335dd9262685f420fd7ec39e39f6e364c4b5ecfc2e75",
+    "dataset/freeze.json": "55f843df86917620df4317df7f89f1dfe7b321fb0216509fdd055365cd207062",
+    "extract.py": "17885672ba61580d2d52075f1eae8eff00218df369e820b5db8f522ea314992f"
+  },
+  "winner": "A2-B5"
+}

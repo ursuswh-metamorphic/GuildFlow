@@ -1,0 +1,4 @@
+pilot/** -text
+dataset/*.jsonl -text
+*.py text eol=lf
+dataset/freeze.json -text
