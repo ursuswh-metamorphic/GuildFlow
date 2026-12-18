@@ -1,0 +1,162 @@
+{
+  "dev": {
+    "free": {
+      "exact": 8,
+      "liveTargets": 8,
+      "refs": 14,
+      "turns": 33
+    },
+    "target": {
+      "exact": 8,
+      "liveTargets": 8,
+      "refs": 14,
+      "turns": 33
+    },
+    "extract": {
+      "exact": 19,
+      "liveTargets": 14,
+      "refs": 14,
+      "turns": 33
+    },
+    "edit": {
+      "exact": 24,
+      "liveTargets": 14,
+      "refs": 14,
+      "turns": 33
+    },
+    "op_target": {
+      "exact": 9,
+      "liveTargets": 8,
+      "refs": 14,
+      "turns": 33
+    },
+    "op": {
+      "exact": 9,
+      "liveTargets": 8,
+      "refs": 14,
+      "turns": 33
+    },
+    "items": {
+      "exact": 14,
+      "liveTargets": 14,
+      "refs": 14,
+      "turns": 33
+    },
+    "condition": {
+      "exact": 8,
+      "liveTargets": 8,
+      "refs": 14,
+      "turns": 33
+    },
+    "retrieve": {
+      "exact": 8,
+      "liveTargets": 11,
+      "refs": 14,
+      "turns": 33
+    },
+    "graph": {
+      "exact": 12,
+      "liveTargets": 12,
+      "refs": 14,
+      "turns": 33
+    },
+    "seed": {
+      "exact": 12,
+      "liveTargets": 11,
+      "refs": 14,
+      "turns": 33
+    },
+    "teacher": {
+      "exact": 17,
+      "liveTargets": 14,
+      "refs": 14,
+      "turns": 33
+    },
+    "all": {
+      "exact": 33,
+      "liveTargets": 14,
+      "refs": 14,
+      "turns": 33
+    }
+  },
+  "val": {
+    "free": {
+      "exact": 5,
+      "liveTargets": 9,
+      "refs": 17,
+      "turns": 37
+    },
+    "target": {
+      "exact": 5,
+      "liveTargets": 9,
+      "refs": 17,
+      "turns": 37
+    },
+    "extract": {
+      "exact": 19,
+      "liveTargets": 17,
+      "refs": 17,
+      "turns": 37
+    },
+    "edit": {
+      "exact": 27,
+      "liveTargets": 17,
+      "refs": 17,
+      "turns": 37
+    },
+    "op_target": {
+      "exact": 6,
+      "liveTargets": 9,
+      "refs": 17,
+      "turns": 37
+    },
+    "op": {
+      "exact": 6,
+      "liveTargets": 9,
+      "refs": 17,
+      "turns": 37
+    },
+    "items": {
+      "exact": 15,
+      "liveTargets": 11,
+      "refs": 17,
+      "turns": 37
+    },
+    "condition": {
+      "exact": 5,
+      "liveTargets": 9,
+      "refs": 17,
+      "turns": 37
+    },
+    "retrieve": {
+      "exact": 5,
+      "liveTargets": 14,
+      "refs": 17,
+      "turns": 37
+    },
+    "graph": {
+      "exact": 6,
+      "liveTargets": 16,
+      "refs": 17,
+      "turns": 37
+    },
+    "seed": {
+      "exact": 7,
+      "liveTargets": 14,
+      "refs": 17,
+      "turns": 37
+    },
+    "teacher": {
+      "exact": 17,
+      "liveTargets": 17,
+      "refs": 17,
+      "turns": 37
+    },
+    "all": {
+      "exact": 37,
+      "liveTargets": 17,
+      "refs": 17,
+      "turns": 37
+    }
+  }
+}

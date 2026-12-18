@@ -1,0 +1,158 @@
+"""One advisory request per message. Run from Colab after the pinned RI3 setup."""
+
+import json
+import re
+import time
+from pathlib import Path
+
+import compact as c
+import model as m
+from tracker import step, valid
+
+ARMS = ["B1", "B0", "B2", "B3", "H1", "H2", "H3", "H4", "H5"]
+PATCH = {"B2", "B3", "H2", "H3", "H4", "H5"}
+GRAPH = {"H1", "H2", "H3", "H4", "H5"}
+BASE = """\nOutput exactly one array. Copy LIVE keys literally. Use no articles before objects. Treat deadlines (including preposition) and exceptions as conditions. A question requesting work is ADD. For a change in amount, modality or deadline use UPDATE, not REPLACE. Preserve AND on editing one conjunct. A different duty is REPLACE. CONFIRM and CONTEST concern a proposal. Never infer consent from silence."""
+DECOMP = """\nBefore emitting, silently enumerate both duties and distribute shared objects and qualifiers. Never split conditions, alternatives or inseparable bundles. Verify the count matches requested actions."""
+SPARSE = """\nUPDATE exception: ONLY emit [3,"ID",{"condition":"by noon"}] or another nonempty object containing changed fields only. Keys action, object, condition, modality, polarity, logic. Never regenerate untouched fields. Clear condition with an empty string."""
+
+
+def spec(mode):
+    if mode == "B1":
+        return c.SPEC
+    s = c.SPEC + BASE
+    if mode in PATCH:
+        s = s.replace("complete revised item", "object of changed fields") + SPARSE
+    if mode in ("H3", "H5"):
+        s += DECOMP
+    return s
+
+
+def rank(q, edges, graph):
+    words = m.lexical(q["LAST"]["text"])
+    prev = q["earlier"]
+    scores = [len(words & m.lexical(t["text"])) for t in prev]
+    if graph:
+        # Live item -> originating turn and latest accepted revision, never future relations.
+        for key, value in q["LIVE"].items():
+            anchor = int(key.split(":")[0])
+            similarity = len(words & m.lexical(value["object"] + " " + value["action"]))
+            weight = similarity + int(value["speaker"] == q["LAST"]["speaker"])
+            scores[anchor] += weight
+            if key in edges:
+                scores[edges[key]] += weight
+    return sorted(
+        sorted(range(len(prev)), key=lambda i: (scores[i], i), reverse=True)[:2]
+    )
+
+
+def make(d, i, mode):
+    q = c.query(d, i, "compact")
+    if mode != "B1":
+        ex = (
+            {"condition": "by monday"}
+            if mode in PATCH
+            else ["ship", "posters", "by monday", "MUST", "POS", "SINGLE"]
+        )
+        q["examples"] += [
+            [
+                "Move it to by Monday. (own LIVE 1:0 ship posters by Sunday)",
+                [3, "1:0", ex],
+            ],
+            ["I disagree with posters (LIVE 1:0 ship posters)", [7, "1:0"]],
+        ]
+    if mode in GRAPH or mode == "B3":
+        indices = rank(q, d["edges"], mode in GRAPH)
+        q["earlier"] = [dict(index=j, **q["earlier"][j]) for j in indices]
+    return q
+
+
+def decode(raw, state, mode):
+    if mode in PATCH:
+        try:
+            x = json.loads(raw, object_pairs_hook=unique)
+        except (ValueError, RecursionError):
+            return {}
+        if isinstance(x, list) and x and x[0] == 3:
+            if (
+                len(x) != 3
+                or type(x[0]) != int
+                or type(x[1]) != str
+                or x[1] not in state
+                or not isinstance(x[2], dict)
+                or not x[2]
+                or set(x[2]) - set(c.KEYS)
+            ):
+                return {}
+            prior = state[x[1]]
+            if not all(type(v) == str for v in x[2].values()):
+                return {}
+            raw = m.encode([3, x[1], [x[2].get(k, prior[k]) for k in c.KEYS]])
+    return c.parse(raw)
+
+
+def unique(seq):
+    if len(seq) != len(dict(seq)):
+        raise ValueError
+    return dict(seq)
+
+
+def review(e, t, live):
+    text = t["text"].lower()
+    if not e or not e["items"]:
+        return True
+    prior = live.get(e["target"], {})
+    if (
+        e["op"] == "UPDATE"
+        and prior.get("condition")
+        and not e["items"][0]["condition"]
+        and not re.search(r"remove|drop|unconditional|bỏ|không cần", text)
+    ):
+        return False
+    return not (
+        re.search(r"\b(must not|do not|never|không được|cấm)\b", text)
+        and any(x["polarity"] != "NEG" for x in e["items"])
+    )
+
+
+def run(part, mode):
+    import torch
+
+    assert mode in ARMS
+    dest = Path(f"{part}-{mode}.json")
+    if dest.exists():
+        raise FileExistsError
+    docs = json.loads(Path(f"{part}.json").read_bytes())
+    for d in docs:
+        d.update(state={}, edges={}, trace=[])
+    torch.cuda.reset_peak_memory_stats()
+    start = time.perf_counter()
+    for i in range(max(len(d["turns"]) for d in docs)):
+        batch = [d for d in docs if i < len(d["turns"])]
+        queries = [make(d, i, mode) for d in batch]
+        logs = m.generate([(spec(mode), q) for q in queries], 240, "[")
+        for d, r, q in zip(batch, logs, queries, strict=True):
+            t = d["turns"][i]
+            e = decode(r["raw"], d["state"], mode)
+            rejected = mode in ("H4", "H5") and not review(e, t, d["state"])
+            if rejected:
+                e = {}
+            ok = valid(d["state"], t, i, e)
+            if ok and e["op"] in ("UPDATE", "REPLACE"):
+                d["edges"][e["target"]] = i
+            d["state"] = step(d["state"], t, i, e)
+            d["trace"].append(
+                {"event": e, "calls": [r], "valid": ok, "rejected": rejected}
+            )
+        print(part, mode, i, round(time.perf_counter() - start, 1), flush=True)
+    result = {
+        "part": part,
+        "mode": mode,
+        "config": m.CONFIG,
+        "env": m.env,
+        "seconds": time.perf_counter() - start,
+        "peak": torch.cuda.max_memory_allocated(),
+        "rows": {str(i): d["trace"] for i, d in enumerate(docs)},
+    }
+    with dest.open("x") as out:
+        json.dump(result, out, ensure_ascii=False)

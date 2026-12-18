@@ -1,0 +1,11 @@
+{
+  "version": "RI4-v1",
+  "sha256": {
+    "dev.jsonl": "21366364df3ded781a488ea8622736eec1dd9cf05f317bb8f32df0e51a886ab0",
+    "inputs/dev.jsonl": "153074431f6da1a6a821b6d35f44995b6a5a1bb501d4d771da5f4561f3a212e2",
+    "inputs/test.jsonl": "6e876edd1acf5f7da5c8ccd8134f85b2f22d1fceb8b9a4fe6f13fbdbd0da45ef",
+    "inputs/val.jsonl": "0506b7d322dbdb8d89fd4972a36f38878bc1cfaf4aec2db1bf311710cb1f6a29",
+    "test.jsonl": "167b5e34027c9aa14ea6fdade2afc11e95cb4793a24e6190b53801aaf7442ce0",
+    "val.jsonl": "2bad9e9184b535d179c99efed1d4b91f7c9988195be2115ad86b6fe90f27aede"
+  }
+}
