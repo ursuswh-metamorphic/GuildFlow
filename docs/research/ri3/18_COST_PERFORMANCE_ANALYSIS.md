@@ -13,3 +13,5 @@ Mean is the selection score. A different frontier results if optimizing input le
 ## Colab operational observations
 
 One Tesla T4 at a time. Balance observations 117.99 CU before the first session, 117.25 before the resumed session and 116.84 immediately after stopping gf-ri3b. Observed drop 1.15 CU. The second session started about 12:57:13 UTC on 18 December 2026 and the stop request followed successful downloads at 13:20:07 UTC. CLI reported termination, 0 active assignments and 0.00 CU/h twice. Account debits can lag and include idle time. At the observed 1.32 CU/h, compact test generation alone corresponds to approximately .00337 CU per discussion versus .00665 for direct. These are computed estimates, not invoices. No units purchased. No conversion to currency assumed.
+
+A later CLI reading around 13:22 UTC showed **116.73 CU**, a cumulative observed decrease of **1.26 CU** from opening. This supersedes the immediate balance for accounting. The rate remained zero with zero assignments. The fallback timer found the session already gone. No additional GPU was requested.
