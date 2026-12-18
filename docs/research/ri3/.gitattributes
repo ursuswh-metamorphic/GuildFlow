@@ -1,0 +1,5 @@
+*.jsonl -text
+*.py text eol=lf
+*.json text eol=lf
+*.txt text eol=lf
+datasets/*.jsonl whitespace=cr-at-eol

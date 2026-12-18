@@ -1,0 +1,1100 @@
+{
+  "dev": {
+    "drop_first": {
+      "cases": [
+        {
+          "counts": {
+            "changed": 4,
+            "changed_exact": 0,
+            "idle_exact": 1,
+            "n": 5,
+            "ordered_correct": 4,
+            "rejected": 3,
+            "state_exact": 1,
+            "unordered_correct": 4
+          },
+          "dialogue": "1943e2",
+          "mismatch_indices": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "counts": {
+            "changed": 3,
+            "changed_exact": 0,
+            "idle_exact": 0,
+            "n": 5,
+            "ordered_correct": 4,
+            "rejected": 1,
+            "state_exact": 0,
+            "unordered_correct": 4
+          },
+          "dialogue": "fea843",
+          "mismatch_indices": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "counts": {
+            "changed": 4,
+            "changed_exact": 0,
+            "idle_exact": 0,
+            "n": 4,
+            "ordered_correct": 3,
+            "rejected": 3,
+            "state_exact": 0,
+            "unordered_correct": 3
+          },
+          "dialogue": "a5b690",
+          "mismatch_indices": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "counts": {
+            "changed": 3,
+            "changed_exact": 0,
+            "idle_exact": 0,
+            "n": 5,
+            "ordered_correct": 4,
+            "rejected": 0,
+            "state_exact": 0,
+            "unordered_correct": 4
+          },
+          "dialogue": "92b093",
+          "mismatch_indices": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "counts": {
+            "changed": 3,
+            "changed_exact": 0,
+            "idle_exact": 1,
+            "n": 4,
+            "ordered_correct": 3,
+            "rejected": 2,
+            "state_exact": 1,
+            "unordered_correct": 3
+          },
+          "dialogue": "cd680a",
+          "mismatch_indices": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "counts": {
+            "changed": 6,
+            "changed_exact": 0,
+            "idle_exact": 0,
+            "n": 10,
+            "ordered_correct": 9,
+            "rejected": 1,
+            "state_exact": 0,
+            "unordered_correct": 9
+          },
+          "dialogue": "86bc75",
+          "mismatch_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        }
+      ],
+      "totals": {
+        "changed": 23,
+        "changed_exact": 0,
+        "idle_exact": 2,
+        "n": 33,
+        "ordered_correct": 27,
+        "rejected": 10,
+        "state_exact": 2,
+        "unordered_correct": 27
+      }
+    },
+    "drop_last": {
+      "cases": [
+        {
+          "counts": {
+            "changed": 4,
+            "changed_exact": 3,
+            "idle_exact": 1,
+            "n": 5,
+            "ordered_correct": 4,
+            "rejected": 0,
+            "state_exact": 4,
+            "unordered_correct": 4
+          },
+          "dialogue": "1943e2",
+          "mismatch_indices": [
+            4
+          ]
+        },
+        {
+          "counts": {
+            "changed": 3,
+            "changed_exact": 2,
+            "idle_exact": 0,
+            "n": 5,
+            "ordered_correct": 4,
+            "rejected": 0,
+            "state_exact": 2,
+            "unordered_correct": 4
+          },
+          "dialogue": "fea843",
+          "mismatch_indices": [
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "counts": {
+            "changed": 4,
+            "changed_exact": 3,
+            "idle_exact": 0,
+            "n": 4,
+            "ordered_correct": 3,
+            "rejected": 0,
+            "state_exact": 3,
+            "unordered_correct": 3
+          },
+          "dialogue": "a5b690",
+          "mismatch_indices": [
+            3
+          ]
+        },
+        {
+          "counts": {
+            "changed": 3,
+            "changed_exact": 2,
+            "idle_exact": 1,
+            "n": 5,
+            "ordered_correct": 4,
+            "rejected": 0,
+            "state_exact": 3,
+            "unordered_correct": 4
+          },
+          "dialogue": "92b093",
+          "mismatch_indices": [
+            3,
+            4
+          ]
+        },
+        {
+          "counts": {
+            "changed": 3,
+            "changed_exact": 2,
+            "idle_exact": 1,
+            "n": 4,
+            "ordered_correct": 3,
+            "rejected": 0,
+            "state_exact": 3,
+            "unordered_correct": 3
+          },
+          "dialogue": "cd680a",
+          "mismatch_indices": [
+            3
+          ]
+        },
+        {
+          "counts": {
+            "changed": 6,
+            "changed_exact": 5,
+            "idle_exact": 4,
+            "n": 10,
+            "ordered_correct": 9,
+            "rejected": 0,
+            "state_exact": 9,
+            "unordered_correct": 9
+          },
+          "dialogue": "86bc75",
+          "mismatch_indices": [
+            9
+          ]
+        }
+      ],
+      "totals": {
+        "changed": 23,
+        "changed_exact": 17,
+        "idle_exact": 7,
+        "n": 33,
+        "ordered_correct": 27,
+        "rejected": 0,
+        "state_exact": 24,
+        "unordered_correct": 27
+      }
+    },
+    "omit_clarify": {
+      "cases": [
+        {
+          "counts": {
+            "changed": 4,
+            "changed_exact": 4,
+            "idle_exact": 1,
+            "n": 5,
+            "ordered_correct": 5,
+            "rejected": 0,
+            "state_exact": 5,
+            "unordered_correct": 5
+          },
+          "dialogue": "1943e2",
+          "mismatch_indices": []
+        },
+        {
+          "counts": {
+            "changed": 3,
+            "changed_exact": 3,
+            "idle_exact": 2,
+            "n": 5,
+            "ordered_correct": 4,
+            "rejected": 0,
+            "state_exact": 5,
+            "unordered_correct": 4
+          },
+          "dialogue": "fea843",
+          "mismatch_indices": []
+        },
+        {
+          "counts": {
+            "changed": 4,
+            "changed_exact": 4,
+            "idle_exact": 0,
+            "n": 4,
+            "ordered_correct": 4,
+            "rejected": 0,
+            "state_exact": 4,
+            "unordered_correct": 4
+          },
+          "dialogue": "a5b690",
+          "mismatch_indices": []
+        },
+        {
+          "counts": {
+            "changed": 3,
+            "changed_exact": 3,
+            "idle_exact": 2,
+            "n": 5,
+            "ordered_correct": 4,
+            "rejected": 0,
+            "state_exact": 5,
+            "unordered_correct": 4
+          },
+          "dialogue": "92b093",
+          "mismatch_indices": []
+        },
+        {
+          "counts": {
+            "changed": 3,
+            "changed_exact": 3,
+            "idle_exact": 1,
+            "n": 4,
+            "ordered_correct": 4,
+            "rejected": 0,
+            "state_exact": 4,
+            "unordered_correct": 4
+          },
+          "dialogue": "cd680a",
+          "mismatch_indices": []
+        },
+        {
+          "counts": {
+            "changed": 6,
+            "changed_exact": 6,
+            "idle_exact": 4,
+            "n": 10,
+            "ordered_correct": 9,
+            "rejected": 0,
+            "state_exact": 10,
+            "unordered_correct": 9
+          },
+          "dialogue": "86bc75",
+          "mismatch_indices": []
+        }
+      ],
+      "totals": {
+        "changed": 23,
+        "changed_exact": 23,
+        "idle_exact": 10,
+        "n": 33,
+        "ordered_correct": 30,
+        "rejected": 0,
+        "state_exact": 33,
+        "unordered_correct": 30
+      }
+    },
+    "oracle": {
+      "cases": [
+        {
+          "counts": {
+            "changed": 4,
+            "changed_exact": 4,
+            "idle_exact": 1,
+            "n": 5,
+            "ordered_correct": 5,
+            "rejected": 0,
+            "state_exact": 5,
+            "unordered_correct": 5
+          },
+          "dialogue": "1943e2",
+          "mismatch_indices": []
+        },
+        {
+          "counts": {
+            "changed": 3,
+            "changed_exact": 3,
+            "idle_exact": 2,
+            "n": 5,
+            "ordered_correct": 5,
+            "rejected": 0,
+            "state_exact": 5,
+            "unordered_correct": 5
+          },
+          "dialogue": "fea843",
+          "mismatch_indices": []
+        },
+        {
+          "counts": {
+            "changed": 4,
+            "changed_exact": 4,
+            "idle_exact": 0,
+            "n": 4,
+            "ordered_correct": 4,
+            "rejected": 0,
+            "state_exact": 4,
+            "unordered_correct": 4
+          },
+          "dialogue": "a5b690",
+          "mismatch_indices": []
+        },
+        {
+          "counts": {
+            "changed": 3,
+            "changed_exact": 3,
+            "idle_exact": 2,
+            "n": 5,
+            "ordered_correct": 5,
+            "rejected": 0,
+            "state_exact": 5,
+            "unordered_correct": 5
+          },
+          "dialogue": "92b093",
+          "mismatch_indices": []
+        },
+        {
+          "counts": {
+            "changed": 3,
+            "changed_exact": 3,
+            "idle_exact": 1,
+            "n": 4,
+            "ordered_correct": 4,
+            "rejected": 0,
+            "state_exact": 4,
+            "unordered_correct": 4
+          },
+          "dialogue": "cd680a",
+          "mismatch_indices": []
+        },
+        {
+          "counts": {
+            "changed": 6,
+            "changed_exact": 6,
+            "idle_exact": 4,
+            "n": 10,
+            "ordered_correct": 10,
+            "rejected": 0,
+            "state_exact": 10,
+            "unordered_correct": 10
+          },
+          "dialogue": "86bc75",
+          "mismatch_indices": []
+        }
+      ],
+      "totals": {
+        "changed": 23,
+        "changed_exact": 23,
+        "idle_exact": 10,
+        "n": 33,
+        "ordered_correct": 33,
+        "rejected": 0,
+        "state_exact": 33,
+        "unordered_correct": 33
+      }
+    },
+    "reverse_and": {
+      "cases": [
+        {
+          "counts": {
+            "changed": 4,
+            "changed_exact": 0,
+            "idle_exact": 1,
+            "n": 5,
+            "ordered_correct": 4,
+            "rejected": 0,
+            "state_exact": 1,
+            "unordered_correct": 5
+          },
+          "dialogue": "1943e2",
+          "mismatch_indices": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "counts": {
+            "changed": 3,
+            "changed_exact": 3,
+            "idle_exact": 2,
+            "n": 5,
+            "ordered_correct": 5,
+            "rejected": 0,
+            "state_exact": 5,
+            "unordered_correct": 5
+          },
+          "dialogue": "fea843",
+          "mismatch_indices": []
+        },
+        {
+          "counts": {
+            "changed": 4,
+            "changed_exact": 4,
+            "idle_exact": 0,
+            "n": 4,
+            "ordered_correct": 4,
+            "rejected": 0,
+            "state_exact": 4,
+            "unordered_correct": 4
+          },
+          "dialogue": "a5b690",
+          "mismatch_indices": []
+        },
+        {
+          "counts": {
+            "changed": 3,
+            "changed_exact": 3,
+            "idle_exact": 2,
+            "n": 5,
+            "ordered_correct": 5,
+            "rejected": 0,
+            "state_exact": 5,
+            "unordered_correct": 5
+          },
+          "dialogue": "92b093",
+          "mismatch_indices": []
+        },
+        {
+          "counts": {
+            "changed": 3,
+            "changed_exact": 3,
+            "idle_exact": 1,
+            "n": 4,
+            "ordered_correct": 4,
+            "rejected": 0,
+            "state_exact": 4,
+            "unordered_correct": 4
+          },
+          "dialogue": "cd680a",
+          "mismatch_indices": []
+        },
+        {
+          "counts": {
+            "changed": 6,
+            "changed_exact": 6,
+            "idle_exact": 4,
+            "n": 10,
+            "ordered_correct": 10,
+            "rejected": 0,
+            "state_exact": 10,
+            "unordered_correct": 10
+          },
+          "dialogue": "86bc75",
+          "mismatch_indices": []
+        }
+      ],
+      "totals": {
+        "changed": 23,
+        "changed_exact": 19,
+        "idle_exact": 10,
+        "n": 33,
+        "ordered_correct": 32,
+        "rejected": 0,
+        "state_exact": 29,
+        "unordered_correct": 33
+      }
+    },
+    "sha256": "ccf117290bfb7a4c25438905f53500fe8778fcf601acb703753b372306819db6"
+  },
+  "val": {
+    "drop_first": {
+      "cases": [
+        {
+          "counts": {
+            "changed": 4,
+            "changed_exact": 1,
+            "idle_exact": 1,
+            "n": 6,
+            "ordered_correct": 5,
+            "rejected": 1,
+            "state_exact": 2,
+            "unordered_correct": 5
+          },
+          "dialogue": "3413bd",
+          "mismatch_indices": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "counts": {
+            "changed": 3,
+            "changed_exact": 0,
+            "idle_exact": 0,
+            "n": 4,
+            "ordered_correct": 3,
+            "rejected": 2,
+            "state_exact": 0,
+            "unordered_correct": 3
+          },
+          "dialogue": "afaa11",
+          "mismatch_indices": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "counts": {
+            "changed": 4,
+            "changed_exact": 0,
+            "idle_exact": 1,
+            "n": 6,
+            "ordered_correct": 5,
+            "rejected": 3,
+            "state_exact": 1,
+            "unordered_correct": 5
+          },
+          "dialogue": "987345",
+          "mismatch_indices": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "counts": {
+            "changed": 3,
+            "changed_exact": 1,
+            "idle_exact": 1,
+            "n": 5,
+            "ordered_correct": 4,
+            "rejected": 2,
+            "state_exact": 2,
+            "unordered_correct": 4
+          },
+          "dialogue": "a9e133",
+          "mismatch_indices": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "counts": {
+            "changed": 4,
+            "changed_exact": 0,
+            "idle_exact": 0,
+            "n": 5,
+            "ordered_correct": 4,
+            "rejected": 3,
+            "state_exact": 0,
+            "unordered_correct": 4
+          },
+          "dialogue": "77da02",
+          "mismatch_indices": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "counts": {
+            "changed": 7,
+            "changed_exact": 0,
+            "idle_exact": 1,
+            "n": 11,
+            "ordered_correct": 10,
+            "rejected": 2,
+            "state_exact": 1,
+            "unordered_correct": 10
+          },
+          "dialogue": "ad6998",
+          "mismatch_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        }
+      ],
+      "totals": {
+        "changed": 25,
+        "changed_exact": 2,
+        "idle_exact": 4,
+        "n": 37,
+        "ordered_correct": 31,
+        "rejected": 13,
+        "state_exact": 6,
+        "unordered_correct": 31
+      }
+    },
+    "drop_last": {
+      "cases": [
+        {
+          "counts": {
+            "changed": 4,
+            "changed_exact": 3,
+            "idle_exact": 2,
+            "n": 6,
+            "ordered_correct": 5,
+            "rejected": 0,
+            "state_exact": 5,
+            "unordered_correct": 5
+          },
+          "dialogue": "3413bd",
+          "mismatch_indices": [
+            5
+          ]
+        },
+        {
+          "counts": {
+            "changed": 3,
+            "changed_exact": 2,
+            "idle_exact": 1,
+            "n": 4,
+            "ordered_correct": 3,
+            "rejected": 0,
+            "state_exact": 3,
+            "unordered_correct": 3
+          },
+          "dialogue": "afaa11",
+          "mismatch_indices": [
+            3
+          ]
+        },
+        {
+          "counts": {
+            "changed": 4,
+            "changed_exact": 3,
+            "idle_exact": 1,
+            "n": 6,
+            "ordered_correct": 5,
+            "rejected": 0,
+            "state_exact": 4,
+            "unordered_correct": 5
+          },
+          "dialogue": "987345",
+          "mismatch_indices": [
+            4,
+            5
+          ]
+        },
+        {
+          "counts": {
+            "changed": 3,
+            "changed_exact": 2,
+            "idle_exact": 2,
+            "n": 5,
+            "ordered_correct": 4,
+            "rejected": 0,
+            "state_exact": 4,
+            "unordered_correct": 4
+          },
+          "dialogue": "a9e133",
+          "mismatch_indices": [
+            4
+          ]
+        },
+        {
+          "counts": {
+            "changed": 4,
+            "changed_exact": 3,
+            "idle_exact": 1,
+            "n": 5,
+            "ordered_correct": 4,
+            "rejected": 0,
+            "state_exact": 4,
+            "unordered_correct": 4
+          },
+          "dialogue": "77da02",
+          "mismatch_indices": [
+            4
+          ]
+        },
+        {
+          "counts": {
+            "changed": 7,
+            "changed_exact": 6,
+            "idle_exact": 4,
+            "n": 11,
+            "ordered_correct": 10,
+            "rejected": 0,
+            "state_exact": 10,
+            "unordered_correct": 10
+          },
+          "dialogue": "ad6998",
+          "mismatch_indices": [
+            10
+          ]
+        }
+      ],
+      "totals": {
+        "changed": 25,
+        "changed_exact": 19,
+        "idle_exact": 11,
+        "n": 37,
+        "ordered_correct": 31,
+        "rejected": 0,
+        "state_exact": 30,
+        "unordered_correct": 31
+      }
+    },
+    "omit_clarify": {
+      "cases": [
+        {
+          "counts": {
+            "changed": 4,
+            "changed_exact": 4,
+            "idle_exact": 2,
+            "n": 6,
+            "ordered_correct": 6,
+            "rejected": 0,
+            "state_exact": 6,
+            "unordered_correct": 6
+          },
+          "dialogue": "3413bd",
+          "mismatch_indices": []
+        },
+        {
+          "counts": {
+            "changed": 3,
+            "changed_exact": 3,
+            "idle_exact": 1,
+            "n": 4,
+            "ordered_correct": 3,
+            "rejected": 0,
+            "state_exact": 4,
+            "unordered_correct": 3
+          },
+          "dialogue": "afaa11",
+          "mismatch_indices": []
+        },
+        {
+          "counts": {
+            "changed": 4,
+            "changed_exact": 4,
+            "idle_exact": 2,
+            "n": 6,
+            "ordered_correct": 6,
+            "rejected": 0,
+            "state_exact": 6,
+            "unordered_correct": 6
+          },
+          "dialogue": "987345",
+          "mismatch_indices": []
+        },
+        {
+          "counts": {
+            "changed": 3,
+            "changed_exact": 3,
+            "idle_exact": 2,
+            "n": 5,
+            "ordered_correct": 4,
+            "rejected": 0,
+            "state_exact": 5,
+            "unordered_correct": 4
+          },
+          "dialogue": "a9e133",
+          "mismatch_indices": []
+        },
+        {
+          "counts": {
+            "changed": 4,
+            "changed_exact": 4,
+            "idle_exact": 1,
+            "n": 5,
+            "ordered_correct": 5,
+            "rejected": 0,
+            "state_exact": 5,
+            "unordered_correct": 5
+          },
+          "dialogue": "77da02",
+          "mismatch_indices": []
+        },
+        {
+          "counts": {
+            "changed": 7,
+            "changed_exact": 7,
+            "idle_exact": 4,
+            "n": 11,
+            "ordered_correct": 10,
+            "rejected": 0,
+            "state_exact": 11,
+            "unordered_correct": 10
+          },
+          "dialogue": "ad6998",
+          "mismatch_indices": []
+        }
+      ],
+      "totals": {
+        "changed": 25,
+        "changed_exact": 25,
+        "idle_exact": 12,
+        "n": 37,
+        "ordered_correct": 34,
+        "rejected": 0,
+        "state_exact": 37,
+        "unordered_correct": 34
+      }
+    },
+    "oracle": {
+      "cases": [
+        {
+          "counts": {
+            "changed": 4,
+            "changed_exact": 4,
+            "idle_exact": 2,
+            "n": 6,
+            "ordered_correct": 6,
+            "rejected": 0,
+            "state_exact": 6,
+            "unordered_correct": 6
+          },
+          "dialogue": "3413bd",
+          "mismatch_indices": []
+        },
+        {
+          "counts": {
+            "changed": 3,
+            "changed_exact": 3,
+            "idle_exact": 1,
+            "n": 4,
+            "ordered_correct": 4,
+            "rejected": 0,
+            "state_exact": 4,
+            "unordered_correct": 4
+          },
+          "dialogue": "afaa11",
+          "mismatch_indices": []
+        },
+        {
+          "counts": {
+            "changed": 4,
+            "changed_exact": 4,
+            "idle_exact": 2,
+            "n": 6,
+            "ordered_correct": 6,
+            "rejected": 0,
+            "state_exact": 6,
+            "unordered_correct": 6
+          },
+          "dialogue": "987345",
+          "mismatch_indices": []
+        },
+        {
+          "counts": {
+            "changed": 3,
+            "changed_exact": 3,
+            "idle_exact": 2,
+            "n": 5,
+            "ordered_correct": 5,
+            "rejected": 0,
+            "state_exact": 5,
+            "unordered_correct": 5
+          },
+          "dialogue": "a9e133",
+          "mismatch_indices": []
+        },
+        {
+          "counts": {
+            "changed": 4,
+            "changed_exact": 4,
+            "idle_exact": 1,
+            "n": 5,
+            "ordered_correct": 5,
+            "rejected": 0,
+            "state_exact": 5,
+            "unordered_correct": 5
+          },
+          "dialogue": "77da02",
+          "mismatch_indices": []
+        },
+        {
+          "counts": {
+            "changed": 7,
+            "changed_exact": 7,
+            "idle_exact": 4,
+            "n": 11,
+            "ordered_correct": 11,
+            "rejected": 0,
+            "state_exact": 11,
+            "unordered_correct": 11
+          },
+          "dialogue": "ad6998",
+          "mismatch_indices": []
+        }
+      ],
+      "totals": {
+        "changed": 25,
+        "changed_exact": 25,
+        "idle_exact": 12,
+        "n": 37,
+        "ordered_correct": 37,
+        "rejected": 0,
+        "state_exact": 37,
+        "unordered_correct": 37
+      }
+    },
+    "reverse_and": {
+      "cases": [
+        {
+          "counts": {
+            "changed": 4,
+            "changed_exact": 4,
+            "idle_exact": 2,
+            "n": 6,
+            "ordered_correct": 6,
+            "rejected": 0,
+            "state_exact": 6,
+            "unordered_correct": 6
+          },
+          "dialogue": "3413bd",
+          "mismatch_indices": []
+        },
+        {
+          "counts": {
+            "changed": 3,
+            "changed_exact": 0,
+            "idle_exact": 0,
+            "n": 4,
+            "ordered_correct": 3,
+            "rejected": 0,
+            "state_exact": 0,
+            "unordered_correct": 4
+          },
+          "dialogue": "afaa11",
+          "mismatch_indices": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "counts": {
+            "changed": 4,
+            "changed_exact": 4,
+            "idle_exact": 2,
+            "n": 6,
+            "ordered_correct": 6,
+            "rejected": 0,
+            "state_exact": 6,
+            "unordered_correct": 6
+          },
+          "dialogue": "987345",
+          "mismatch_indices": []
+        },
+        {
+          "counts": {
+            "changed": 3,
+            "changed_exact": 3,
+            "idle_exact": 2,
+            "n": 5,
+            "ordered_correct": 5,
+            "rejected": 0,
+            "state_exact": 5,
+            "unordered_correct": 5
+          },
+          "dialogue": "a9e133",
+          "mismatch_indices": []
+        },
+        {
+          "counts": {
+            "changed": 4,
+            "changed_exact": 4,
+            "idle_exact": 1,
+            "n": 5,
+            "ordered_correct": 5,
+            "rejected": 0,
+            "state_exact": 5,
+            "unordered_correct": 5
+          },
+          "dialogue": "77da02",
+          "mismatch_indices": []
+        },
+        {
+          "counts": {
+            "changed": 7,
+            "changed_exact": 7,
+            "idle_exact": 4,
+            "n": 11,
+            "ordered_correct": 11,
+            "rejected": 0,
+            "state_exact": 11,
+            "unordered_correct": 11
+          },
+          "dialogue": "ad6998",
+          "mismatch_indices": []
+        }
+      ],
+      "totals": {
+        "changed": 25,
+        "changed_exact": 22,
+        "idle_exact": 11,
+        "n": 37,
+        "ordered_correct": 36,
+        "rejected": 0,
+        "state_exact": 33,
+        "unordered_correct": 37
+      }
+    },
+    "sha256": "736485cc3fa5d64285ce3c8a2cfe1e0895f22e81c967d1e4d8ecab3e709dab59"
+  }
+}

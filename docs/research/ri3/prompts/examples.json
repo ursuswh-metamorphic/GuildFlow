@@ -1,0 +1,8 @@
+[
+{"turn":{"speaker":"Sam","text":"The app must show and sort orders if online."},"event":{"op":"ADD","target":"","items":[{"action":"show","object":"orders","condition":"if online","modality":"MUST","polarity":"POS","logic":"AND"},{"action":"sort","object":"orders","condition":"if online","modality":"MUST","polarity":"POS","logic":"AND"}]}},
+{"turn":{"speaker":"An","text":"Tin cũ nói rằng nên dùng mã PIN."},"event":{"op":"NOOP","target":"","items":[]}},
+{"turn":{"speaker":"Hà","text":"Không được sửa file trừ khi có quyền."},"event":{"op":"ADD","target":"","items":[{"action":"sửa","object":"file","condition":"trừ khi có quyền","modality":"MUST","polarity":"NEG","logic":"SINGLE"}]}},
+{"turn":{"speaker":"Mo","text":"Please allow cats or dogs."},"event":{"op":"ADD","target":"","items":[{"action":"allow","object":"cats or dogs","condition":"","modality":"MUST","polarity":"POS","logic":"OR"}]}},
+{"turn":{"speaker":"Dao","text":"I object to the proposal at 0:0."},"event":{"op":"CONTEST","target":"0:0","items":[]}},
+{"turn":{"speaker":"Ali","text":"Which of those do you mean"},"event":{"op":"CLARIFY","target":"","items":[]}}
+]

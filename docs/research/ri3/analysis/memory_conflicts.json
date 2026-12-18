@@ -1,0 +1,94 @@
+[
+  {
+    "thread": 0,
+    "user": "Maya",
+    "text": "Withdraw my SMS receipt to the seller.",
+    "arm": "E7",
+    "prediction": 0,
+    "top": [
+      0,
+      1
+    ],
+    "gold": null
+  },
+  {
+    "thread": 0,
+    "user": "Maya",
+    "text": "Withdraw my SMS receipt to the seller.",
+    "arm": "learned",
+    "prediction": 0,
+    "top": [
+      0,
+      1
+    ],
+    "gold": null
+  },
+  {
+    "thread": 1,
+    "user": "H\u00e0",
+    "text": "T\u00f4i r\u00fat y\u00eau c\u1ea7u l\u01b0u \u0111i\u1ec3m thi th\u1eadt l\u00ean m\u00e1y ch\u1ee7.",
+    "arm": "E7",
+    "prediction": 1,
+    "top": [
+      1,
+      0
+    ],
+    "gold": null
+  },
+  {
+    "thread": 1,
+    "user": "H\u00e0",
+    "text": "T\u00f4i r\u00fat y\u00eau c\u1ea7u l\u01b0u \u0111i\u1ec3m thi th\u1eadt l\u00ean m\u00e1y ch\u1ee7.",
+    "arm": "learned",
+    "prediction": 1,
+    "top": [
+      1,
+      0
+    ],
+    "gold": null
+  },
+  {
+    "thread": 2,
+    "user": "K",
+    "text": "Disable guest checkout for mobile.",
+    "arm": "E7",
+    "prediction": 0,
+    "top": [
+      0
+    ],
+    "gold": null
+  },
+  {
+    "thread": 2,
+    "user": "K",
+    "text": "Disable guest checkout for mobile.",
+    "arm": "learned",
+    "prediction": 0,
+    "top": [
+      0
+    ],
+    "gold": null
+  },
+  {
+    "thread": 3,
+    "user": "Eve",
+    "text": "Remove the offline local train schedules.",
+    "arm": "E7",
+    "prediction": 0,
+    "top": [
+      0
+    ],
+    "gold": null
+  },
+  {
+    "thread": 3,
+    "user": "Eve",
+    "text": "Remove the offline local train schedules.",
+    "arm": "learned",
+    "prediction": 0,
+    "top": [
+      0
+    ],
+    "gold": null
+  }
+]

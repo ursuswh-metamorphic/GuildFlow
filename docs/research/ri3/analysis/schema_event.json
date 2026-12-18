@@ -1,0 +1,174 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "atom": {
+      "type": "object",
+      "required": [
+        "action",
+        "object",
+        "condition",
+        "modality",
+        "polarity",
+        "logic"
+      ],
+      "properties": {
+        "action": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "object": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "condition": {
+          "type": "string",
+          "maxLength": 1024
+        },
+        "modality": {
+          "enum": [
+            "MUST",
+            "MAY",
+            "SHOULD"
+          ]
+        },
+        "polarity": {
+          "enum": [
+            "POS",
+            "NEG"
+          ]
+        },
+        "logic": {
+          "enum": [
+            "AND",
+            "OR",
+            "BUNDLE",
+            "SINGLE"
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "oneOf": [
+    {
+      "type": "object",
+      "required": [
+        "op",
+        "target",
+        "items"
+      ],
+      "properties": {
+        "op": {
+          "enum": [
+            "NOOP",
+            "CLARIFY"
+          ]
+        },
+        "target": {
+          "const": ""
+        },
+        "items": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 0,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/atom"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": [
+        "op",
+        "target",
+        "items"
+      ],
+      "properties": {
+        "op": {
+          "enum": [
+            "ADD"
+          ]
+        },
+        "target": {
+          "const": ""
+        },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 2,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/atom"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": [
+        "op",
+        "target",
+        "items"
+      ],
+      "properties": {
+        "op": {
+          "enum": [
+            "UPDATE",
+            "REPLACE"
+          ]
+        },
+        "target": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,8}):[01]$"
+        },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/atom"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": [
+        "op",
+        "target",
+        "items"
+      ],
+      "properties": {
+        "op": {
+          "enum": [
+            "WITHDRAW",
+            "CONFIRM",
+            "CONTEST"
+          ]
+        },
+        "target": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,8}):[01]$"
+        },
+        "items": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 0,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/atom"
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  ]
+}

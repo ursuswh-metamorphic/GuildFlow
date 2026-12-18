@@ -1,0 +1,50 @@
+{
+  "sha256": {
+    "dev.jsonl": "ccf117290bfb7a4c25438905f53500fe8778fcf601acb703753b372306819db6",
+    "inputs/dev.jsonl": "7fa542a657ede462f0afe844c6248f976c21a4234b0e37ecc90ac2991c16c967",
+    "val.jsonl": "736485cc3fa5d64285ce3c8a2cfe1e0895f22e81c967d1e4d8ecab3e709dab59",
+    "inputs/val.jsonl": "d1ce91ee0ef4b23949d9e9a30905942efdf4ab8b9a45a8fb765e418b44ea45d2",
+    "test.jsonl": "1a670511654afb98a52203c2cf5dac9f1899a9cf113971514395bec13326fbb1",
+    "inputs/test.jsonl": "25571bd09972412e50374c5e018a7ef6178760d6eb6c1aa0a5ec6499aac685eb"
+  },
+  "counts": {
+    "dev": {
+      "n": 33,
+      "NOOP": 7,
+      "question_as_clarify": 28,
+      "ADD": 9,
+      "CONTEST": 4,
+      "WITHDRAW": 2,
+      "CONFIRM": 4,
+      "UPDATE": 2,
+      "CLARIFY": 3,
+      "REPLACE": 2
+    },
+    "val": {
+      "n": 37,
+      "NOOP": 9,
+      "question_as_clarify": 33,
+      "index_correct": 10,
+      "ADD": 8,
+      "CONTEST": 5,
+      "WITHDRAW": 3,
+      "CLARIFY": 3,
+      "UPDATE": 2,
+      "CONFIRM": 5,
+      "REPLACE": 2
+    },
+    "test": {
+      "n": 94,
+      "ADD": 22,
+      "question_as_clarify": 82,
+      "index_correct": 32,
+      "CONTEST": 11,
+      "UPDATE": 4,
+      "NOOP": 26,
+      "CONFIRM": 9,
+      "CLARIFY": 10,
+      "WITHDRAW": 8,
+      "REPLACE": 4
+    }
+  }
+}

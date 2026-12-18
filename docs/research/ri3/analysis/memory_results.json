@@ -1,0 +1,4755 @@
+{
+  "python": "3.12.2",
+  "numpy": "2.3.5",
+  "sklearn": "1.8.0",
+  "data": "ed38a5a7e8a797644c816fd1fb8e2f708ca5bd78bd1e50650589a5e79ede334b",
+  "arms": {
+    "E1": {
+      "records": [
+        {
+          "thread": 0,
+          "index": 0,
+          "top": [],
+          "prediction": null,
+          "gold": 0,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.0985
+        },
+        {
+          "thread": 0,
+          "index": 1,
+          "top": [],
+          "prediction": null,
+          "gold": 2,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.0073
+        },
+        {
+          "thread": 0,
+          "index": 2,
+          "top": [],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.0045
+        },
+        {
+          "thread": 0,
+          "index": 3,
+          "top": [],
+          "prediction": null,
+          "gold": 2,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.0036
+        },
+        {
+          "thread": 0,
+          "index": 4,
+          "top": [],
+          "prediction": null,
+          "gold": 1,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.0029
+        },
+        {
+          "thread": 0,
+          "index": 5,
+          "top": [],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.0052
+        },
+        {
+          "thread": 0,
+          "index": 6,
+          "top": [],
+          "prediction": null,
+          "gold": 3,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.0032
+        },
+        {
+          "thread": 0,
+          "index": 7,
+          "top": [],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.0027
+        },
+        {
+          "thread": 1,
+          "index": 0,
+          "top": [],
+          "prediction": null,
+          "gold": 1,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.0087
+        },
+        {
+          "thread": 1,
+          "index": 1,
+          "top": [],
+          "prediction": null,
+          "gold": 2,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.0033
+        },
+        {
+          "thread": 1,
+          "index": 2,
+          "top": [],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.0028
+        },
+        {
+          "thread": 1,
+          "index": 3,
+          "top": [],
+          "prediction": null,
+          "gold": 3,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.0028
+        },
+        {
+          "thread": 1,
+          "index": 4,
+          "top": [],
+          "prediction": null,
+          "gold": 0,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.0032
+        },
+        {
+          "thread": 1,
+          "index": 5,
+          "top": [],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.0037
+        },
+        {
+          "thread": 1,
+          "index": 6,
+          "top": [],
+          "prediction": null,
+          "gold": 0,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.0029
+        },
+        {
+          "thread": 1,
+          "index": 7,
+          "top": [],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.0024
+        },
+        {
+          "thread": 2,
+          "index": 0,
+          "top": [],
+          "prediction": null,
+          "gold": 0,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.0037
+        },
+        {
+          "thread": 2,
+          "index": 1,
+          "top": [],
+          "prediction": null,
+          "gold": 1,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.003
+        },
+        {
+          "thread": 2,
+          "index": 2,
+          "top": [],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.0027
+        },
+        {
+          "thread": 2,
+          "index": 3,
+          "top": [],
+          "prediction": null,
+          "gold": 2,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.0028
+        },
+        {
+          "thread": 2,
+          "index": 4,
+          "top": [],
+          "prediction": null,
+          "gold": 3,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.0029
+        },
+        {
+          "thread": 2,
+          "index": 5,
+          "top": [],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.0026
+        },
+        {
+          "thread": 2,
+          "index": 6,
+          "top": [],
+          "prediction": null,
+          "gold": 3,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.003
+        },
+        {
+          "thread": 2,
+          "index": 7,
+          "top": [],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.0024
+        },
+        {
+          "thread": 3,
+          "index": 0,
+          "top": [],
+          "prediction": null,
+          "gold": 1,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.0033
+        },
+        {
+          "thread": 3,
+          "index": 1,
+          "top": [],
+          "prediction": null,
+          "gold": 2,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.0029
+        },
+        {
+          "thread": 3,
+          "index": 2,
+          "top": [],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.0026
+        },
+        {
+          "thread": 3,
+          "index": 3,
+          "top": [],
+          "prediction": null,
+          "gold": 3,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.0029
+        },
+        {
+          "thread": 3,
+          "index": 4,
+          "top": [],
+          "prediction": null,
+          "gold": 0,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.0027
+        },
+        {
+          "thread": 3,
+          "index": 5,
+          "top": [],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.0023
+        },
+        {
+          "thread": 3,
+          "index": 6,
+          "top": [
+            0
+          ],
+          "prediction": 0,
+          "gold": 0,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 1,
+          "ms": 0.003
+        },
+        {
+          "thread": 3,
+          "index": 7,
+          "top": [],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.0026
+        }
+      ],
+      "summary": {
+        "target": 1,
+        "recall2": 1,
+        "cross": 0,
+        "reject": 12,
+        "wrong": 0,
+        "wrongOwner": 0,
+        "ms": 0.203,
+        "chars": 1
+      }
+    },
+    "E2": {
+      "records": [
+        {
+          "thread": 0,
+          "index": 0,
+          "top": [
+            0,
+            1
+          ],
+          "prediction": null,
+          "gold": 0,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 672,
+          "ms": 2.1525
+        },
+        {
+          "thread": 0,
+          "index": 1,
+          "top": [
+            2
+          ],
+          "prediction": 2,
+          "gold": 2,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 296,
+          "ms": 1.2563
+        },
+        {
+          "thread": 0,
+          "index": 2,
+          "top": [
+            2,
+            0
+          ],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 1253,
+          "ms": 2.1893
+        },
+        {
+          "thread": 0,
+          "index": 3,
+          "top": [
+            2,
+            3
+          ],
+          "prediction": 2,
+          "gold": 2,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 1253,
+          "ms": 1.9106
+        },
+        {
+          "thread": 0,
+          "index": 4,
+          "top": [
+            0,
+            1
+          ],
+          "prediction": null,
+          "gold": 1,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 1253,
+          "ms": 1.7086
+        },
+        {
+          "thread": 0,
+          "index": 5,
+          "top": [],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.0093
+        },
+        {
+          "thread": 0,
+          "index": 6,
+          "top": [
+            3
+          ],
+          "prediction": 3,
+          "gold": 3,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 285,
+          "ms": 1.5186
+        },
+        {
+          "thread": 0,
+          "index": 7,
+          "top": [
+            3,
+            2
+          ],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 1253,
+          "ms": 1.9596
+        },
+        {
+          "thread": 1,
+          "index": 0,
+          "top": [
+            0,
+            1
+          ],
+          "prediction": null,
+          "gold": 1,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 506,
+          "ms": 1.5495
+        },
+        {
+          "thread": 1,
+          "index": 1,
+          "top": [
+            2
+          ],
+          "prediction": 2,
+          "gold": 2,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 233,
+          "ms": 1.1302
+        },
+        {
+          "thread": 1,
+          "index": 2,
+          "top": [
+            2,
+            3
+          ],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 985,
+          "ms": 2.3056
+        },
+        {
+          "thread": 1,
+          "index": 3,
+          "top": [
+            3,
+            0
+          ],
+          "prediction": null,
+          "gold": 3,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 985,
+          "ms": 1.7383
+        },
+        {
+          "thread": 1,
+          "index": 4,
+          "top": [
+            0,
+            1
+          ],
+          "prediction": null,
+          "gold": 0,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 985,
+          "ms": 1.6312
+        },
+        {
+          "thread": 1,
+          "index": 5,
+          "top": [],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.01
+        },
+        {
+          "thread": 1,
+          "index": 6,
+          "top": [
+            0,
+            1
+          ],
+          "prediction": null,
+          "gold": 0,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 506,
+          "ms": 1.7817
+        },
+        {
+          "thread": 1,
+          "index": 7,
+          "top": [
+            3,
+            2
+          ],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 985,
+          "ms": 1.781
+        },
+        {
+          "thread": 2,
+          "index": 0,
+          "top": [
+            0
+          ],
+          "prediction": 0,
+          "gold": 0,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 241,
+          "ms": 1.1789
+        },
+        {
+          "thread": 2,
+          "index": 1,
+          "top": [
+            1,
+            2
+          ],
+          "prediction": null,
+          "gold": 1,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 542,
+          "ms": 1.3441
+        },
+        {
+          "thread": 2,
+          "index": 2,
+          "top": [
+            0,
+            1
+          ],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 1023,
+          "ms": 2.3537
+        },
+        {
+          "thread": 2,
+          "index": 3,
+          "top": [
+            3,
+            0
+          ],
+          "prediction": null,
+          "gold": 2,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 1023,
+          "ms": 1.8317
+        },
+        {
+          "thread": 2,
+          "index": 4,
+          "top": [
+            3,
+            0
+          ],
+          "prediction": 3,
+          "gold": 3,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 1023,
+          "ms": 1.6832
+        },
+        {
+          "thread": 2,
+          "index": 5,
+          "top": [],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.0097
+        },
+        {
+          "thread": 2,
+          "index": 6,
+          "top": [
+            3
+          ],
+          "prediction": null,
+          "gold": 3,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 240,
+          "ms": 1.1434
+        },
+        {
+          "thread": 2,
+          "index": 7,
+          "top": [
+            3,
+            0
+          ],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 1023,
+          "ms": 1.6916
+        },
+        {
+          "thread": 3,
+          "index": 0,
+          "top": [
+            1
+          ],
+          "prediction": 1,
+          "gold": 1,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 317,
+          "ms": 1.3356
+        },
+        {
+          "thread": 3,
+          "index": 1,
+          "top": [
+            2,
+            3
+          ],
+          "prediction": null,
+          "gold": 2,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 682,
+          "ms": 1.6057
+        },
+        {
+          "thread": 3,
+          "index": 2,
+          "top": [
+            1,
+            2
+          ],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 1331,
+          "ms": 1.9164
+        },
+        {
+          "thread": 3,
+          "index": 3,
+          "top": [
+            1,
+            0
+          ],
+          "prediction": null,
+          "gold": 3,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 1331,
+          "ms": 1.9955
+        },
+        {
+          "thread": 3,
+          "index": 4,
+          "top": [
+            0,
+            1
+          ],
+          "prediction": 0,
+          "gold": 0,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 1331,
+          "ms": 2.0121
+        },
+        {
+          "thread": 3,
+          "index": 5,
+          "top": [],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.011
+        },
+        {
+          "thread": 3,
+          "index": 6,
+          "top": [
+            0
+          ],
+          "prediction": 0,
+          "gold": 0,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 1,
+          "ms": 0.0068
+        },
+        {
+          "thread": 3,
+          "index": 7,
+          "top": [
+            0,
+            1
+          ],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 1331,
+          "ms": 2.0231
+        }
+      ],
+      "summary": {
+        "target": 9,
+        "recall2": 18,
+        "cross": 3,
+        "reject": 12,
+        "wrong": 0,
+        "wrongOwner": 0,
+        "ms": 46.775,
+        "chars": 22889
+      }
+    },
+    "E3": {
+      "records": [
+        {
+          "thread": 0,
+          "index": 0,
+          "top": [],
+          "prediction": null,
+          "gold": 0,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.0098
+        },
+        {
+          "thread": 0,
+          "index": 1,
+          "top": [],
+          "prediction": null,
+          "gold": 2,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.0038
+        },
+        {
+          "thread": 0,
+          "index": 2,
+          "top": [
+            3
+          ],
+          "prediction": 3,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 30,
+          "ms": 0.8712
+        },
+        {
+          "thread": 0,
+          "index": 3,
+          "top": [
+            3
+          ],
+          "prediction": 3,
+          "gold": 2,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 30,
+          "ms": 0.8293
+        },
+        {
+          "thread": 0,
+          "index": 4,
+          "top": [
+            3
+          ],
+          "prediction": 3,
+          "gold": 1,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 30,
+          "ms": 0.8798
+        },
+        {
+          "thread": 0,
+          "index": 5,
+          "top": [],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.0102
+        },
+        {
+          "thread": 0,
+          "index": 6,
+          "top": [
+            3
+          ],
+          "prediction": 3,
+          "gold": 3,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 30,
+          "ms": 0.834
+        },
+        {
+          "thread": 0,
+          "index": 7,
+          "top": [
+            3
+          ],
+          "prediction": 3,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 30,
+          "ms": 0.8265
+        },
+        {
+          "thread": 1,
+          "index": 0,
+          "top": [],
+          "prediction": null,
+          "gold": 1,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.0087
+        },
+        {
+          "thread": 1,
+          "index": 1,
+          "top": [],
+          "prediction": null,
+          "gold": 2,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.0037
+        },
+        {
+          "thread": 1,
+          "index": 2,
+          "top": [
+            3
+          ],
+          "prediction": 3,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 43,
+          "ms": 0.8797
+        },
+        {
+          "thread": 1,
+          "index": 3,
+          "top": [
+            3
+          ],
+          "prediction": 3,
+          "gold": 3,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 43,
+          "ms": 0.9103
+        },
+        {
+          "thread": 1,
+          "index": 4,
+          "top": [
+            3
+          ],
+          "prediction": 3,
+          "gold": 0,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 43,
+          "ms": 0.825
+        },
+        {
+          "thread": 1,
+          "index": 5,
+          "top": [],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.0101
+        },
+        {
+          "thread": 1,
+          "index": 6,
+          "top": [],
+          "prediction": null,
+          "gold": 0,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.0046
+        },
+        {
+          "thread": 1,
+          "index": 7,
+          "top": [
+            3
+          ],
+          "prediction": 3,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 43,
+          "ms": 0.7966
+        },
+        {
+          "thread": 2,
+          "index": 0,
+          "top": [],
+          "prediction": null,
+          "gold": 0,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.007
+        },
+        {
+          "thread": 2,
+          "index": 1,
+          "top": [],
+          "prediction": null,
+          "gold": 1,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.0032
+        },
+        {
+          "thread": 2,
+          "index": 2,
+          "top": [],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.0039
+        },
+        {
+          "thread": 2,
+          "index": 3,
+          "top": [],
+          "prediction": null,
+          "gold": 2,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.0031
+        },
+        {
+          "thread": 2,
+          "index": 4,
+          "top": [],
+          "prediction": null,
+          "gold": 3,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.0031
+        },
+        {
+          "thread": 2,
+          "index": 5,
+          "top": [],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.0044
+        },
+        {
+          "thread": 2,
+          "index": 6,
+          "top": [],
+          "prediction": null,
+          "gold": 3,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.0031
+        },
+        {
+          "thread": 2,
+          "index": 7,
+          "top": [],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.0026
+        },
+        {
+          "thread": 3,
+          "index": 0,
+          "top": [],
+          "prediction": null,
+          "gold": 1,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.0038
+        },
+        {
+          "thread": 3,
+          "index": 1,
+          "top": [],
+          "prediction": null,
+          "gold": 2,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.0031
+        },
+        {
+          "thread": 3,
+          "index": 2,
+          "top": [],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.0033
+        },
+        {
+          "thread": 3,
+          "index": 3,
+          "top": [],
+          "prediction": null,
+          "gold": 3,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.0043
+        },
+        {
+          "thread": 3,
+          "index": 4,
+          "top": [],
+          "prediction": null,
+          "gold": 0,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.0028
+        },
+        {
+          "thread": 3,
+          "index": 5,
+          "top": [],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.0034
+        },
+        {
+          "thread": 3,
+          "index": 6,
+          "top": [
+            0
+          ],
+          "prediction": 0,
+          "gold": 0,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 1,
+          "ms": 0.0028
+        },
+        {
+          "thread": 3,
+          "index": 7,
+          "top": [],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.0027
+        }
+      ],
+      "summary": {
+        "target": 3,
+        "recall2": 3,
+        "cross": 1,
+        "reject": 8,
+        "wrong": 7,
+        "wrongOwner": 0,
+        "ms": 7.76,
+        "chars": 323
+      }
+    },
+    "E4": {
+      "records": [
+        {
+          "thread": 0,
+          "index": 0,
+          "top": [
+            0,
+            1
+          ],
+          "prediction": null,
+          "gold": 0,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 162,
+          "ms": 1.0575
+        },
+        {
+          "thread": 0,
+          "index": 1,
+          "top": [
+            2
+          ],
+          "prediction": 2,
+          "gold": 2,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 41,
+          "ms": 0.9452
+        },
+        {
+          "thread": 0,
+          "index": 2,
+          "top": [
+            2,
+            0
+          ],
+          "prediction": 2,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 233,
+          "ms": 1.1639
+        },
+        {
+          "thread": 0,
+          "index": 3,
+          "top": [
+            2,
+            0
+          ],
+          "prediction": 2,
+          "gold": 2,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 233,
+          "ms": 1.1636
+        },
+        {
+          "thread": 0,
+          "index": 4,
+          "top": [
+            0,
+            1
+          ],
+          "prediction": null,
+          "gold": 1,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 233,
+          "ms": 1.1294
+        },
+        {
+          "thread": 0,
+          "index": 5,
+          "top": [],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.0093
+        },
+        {
+          "thread": 0,
+          "index": 6,
+          "top": [
+            3
+          ],
+          "prediction": 3,
+          "gold": 3,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 30,
+          "ms": 1.0505
+        },
+        {
+          "thread": 0,
+          "index": 7,
+          "top": [
+            3,
+            0
+          ],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 233,
+          "ms": 1.2552
+        },
+        {
+          "thread": 1,
+          "index": 0,
+          "top": [
+            0,
+            1
+          ],
+          "prediction": null,
+          "gold": 1,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 100,
+          "ms": 0.908
+        },
+        {
+          "thread": 1,
+          "index": 1,
+          "top": [
+            2
+          ],
+          "prediction": 2,
+          "gold": 2,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 30,
+          "ms": 0.844
+        },
+        {
+          "thread": 1,
+          "index": 2,
+          "top": [
+            3,
+            0
+          ],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 173,
+          "ms": 1.4
+        },
+        {
+          "thread": 1,
+          "index": 3,
+          "top": [
+            3,
+            0
+          ],
+          "prediction": 3,
+          "gold": 3,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 173,
+          "ms": 1.103
+        },
+        {
+          "thread": 1,
+          "index": 4,
+          "top": [
+            0,
+            1
+          ],
+          "prediction": null,
+          "gold": 0,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 173,
+          "ms": 1.1021
+        },
+        {
+          "thread": 1,
+          "index": 5,
+          "top": [],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.0093
+        },
+        {
+          "thread": 1,
+          "index": 6,
+          "top": [
+            0,
+            1
+          ],
+          "prediction": null,
+          "gold": 0,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 100,
+          "ms": 0.8825
+        },
+        {
+          "thread": 1,
+          "index": 7,
+          "top": [
+            3,
+            0
+          ],
+          "prediction": 3,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 173,
+          "ms": 1.0063
+        },
+        {
+          "thread": 2,
+          "index": 0,
+          "top": [
+            0
+          ],
+          "prediction": 0,
+          "gold": 0,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 34,
+          "ms": 0.8897
+        },
+        {
+          "thread": 2,
+          "index": 1,
+          "top": [
+            1,
+            2
+          ],
+          "prediction": null,
+          "gold": 1,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 128,
+          "ms": 0.9924
+        },
+        {
+          "thread": 2,
+          "index": 2,
+          "top": [
+            0,
+            1
+          ],
+          "prediction": 0,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 195,
+          "ms": 1.3681
+        },
+        {
+          "thread": 2,
+          "index": 3,
+          "top": [
+            3,
+            0
+          ],
+          "prediction": null,
+          "gold": 2,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 195,
+          "ms": 2.0461
+        },
+        {
+          "thread": 2,
+          "index": 4,
+          "top": [
+            3,
+            1
+          ],
+          "prediction": 3,
+          "gold": 3,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 195,
+          "ms": 1.1824
+        },
+        {
+          "thread": 2,
+          "index": 5,
+          "top": [],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.0097
+        },
+        {
+          "thread": 2,
+          "index": 6,
+          "top": [
+            3
+          ],
+          "prediction": null,
+          "gold": 3,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 33,
+          "ms": 1.8733
+        },
+        {
+          "thread": 2,
+          "index": 7,
+          "top": [
+            3,
+            0
+          ],
+          "prediction": 3,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 195,
+          "ms": 2.5979
+        },
+        {
+          "thread": 3,
+          "index": 0,
+          "top": [
+            1
+          ],
+          "prediction": 1,
+          "gold": 1,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 35,
+          "ms": 1.868
+        },
+        {
+          "thread": 3,
+          "index": 1,
+          "top": [
+            2,
+            3
+          ],
+          "prediction": null,
+          "gold": 2,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 118,
+          "ms": 2.1647
+        },
+        {
+          "thread": 3,
+          "index": 2,
+          "top": [
+            1,
+            2
+          ],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 203,
+          "ms": 1.5489
+        },
+        {
+          "thread": 3,
+          "index": 3,
+          "top": [
+            1,
+            0
+          ],
+          "prediction": null,
+          "gold": 3,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 203,
+          "ms": 1.1875
+        },
+        {
+          "thread": 3,
+          "index": 4,
+          "top": [
+            0,
+            1
+          ],
+          "prediction": 0,
+          "gold": 0,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 203,
+          "ms": 1.1201
+        },
+        {
+          "thread": 3,
+          "index": 5,
+          "top": [],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.0099
+        },
+        {
+          "thread": 3,
+          "index": 6,
+          "top": [
+            0
+          ],
+          "prediction": 0,
+          "gold": 0,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 1,
+          "ms": 0.0035
+        },
+        {
+          "thread": 3,
+          "index": 7,
+          "top": [
+            0,
+            1
+          ],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 203,
+          "ms": 1.1189
+        }
+      ],
+      "summary": {
+        "target": 10,
+        "recall2": 18,
+        "cross": 4,
+        "reject": 8,
+        "wrong": 4,
+        "wrongOwner": 0,
+        "ms": 35.011,
+        "chars": 4028
+      }
+    },
+    "E5": {
+      "records": [
+        {
+          "thread": 0,
+          "index": 0,
+          "top": [
+            0,
+            1
+          ],
+          "prediction": 0,
+          "gold": 0,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 60,
+          "ms": 0.8348
+        },
+        {
+          "thread": 0,
+          "index": 1,
+          "top": [
+            2
+          ],
+          "prediction": 2,
+          "gold": 2,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 33,
+          "ms": 0.7471
+        },
+        {
+          "thread": 0,
+          "index": 2,
+          "top": [
+            0,
+            2
+          ],
+          "prediction": 0,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 122,
+          "ms": 0.9386
+        },
+        {
+          "thread": 0,
+          "index": 3,
+          "top": [
+            2,
+            0
+          ],
+          "prediction": 2,
+          "gold": 2,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 122,
+          "ms": 0.9808
+        },
+        {
+          "thread": 0,
+          "index": 4,
+          "top": [
+            1,
+            0
+          ],
+          "prediction": 1,
+          "gold": 1,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 122,
+          "ms": 1.0003
+        },
+        {
+          "thread": 0,
+          "index": 5,
+          "top": [],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.0102
+        },
+        {
+          "thread": 0,
+          "index": 6,
+          "top": [
+            3
+          ],
+          "prediction": 3,
+          "gold": 3,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 29,
+          "ms": 1.0202
+        },
+        {
+          "thread": 0,
+          "index": 7,
+          "top": [
+            0,
+            2
+          ],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 122,
+          "ms": 1.0041
+        },
+        {
+          "thread": 1,
+          "index": 0,
+          "top": [
+            1,
+            0
+          ],
+          "prediction": 1,
+          "gold": 1,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 37,
+          "ms": 0.8809
+        },
+        {
+          "thread": 1,
+          "index": 1,
+          "top": [
+            2
+          ],
+          "prediction": 2,
+          "gold": 2,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 29,
+          "ms": 1.3023
+        },
+        {
+          "thread": 1,
+          "index": 2,
+          "top": [
+            1,
+            2
+          ],
+          "prediction": 1,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 100,
+          "ms": 1.1628
+        },
+        {
+          "thread": 1,
+          "index": 3,
+          "top": [
+            0,
+            3
+          ],
+          "prediction": 0,
+          "gold": 3,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 100,
+          "ms": 1.0028
+        },
+        {
+          "thread": 1,
+          "index": 4,
+          "top": [
+            0,
+            3
+          ],
+          "prediction": 0,
+          "gold": 0,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 100,
+          "ms": 0.9785
+        },
+        {
+          "thread": 1,
+          "index": 5,
+          "top": [],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.0096
+        },
+        {
+          "thread": 1,
+          "index": 6,
+          "top": [
+            0,
+            1
+          ],
+          "prediction": 0,
+          "gold": 0,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 37,
+          "ms": 0.9434
+        },
+        {
+          "thread": 1,
+          "index": 7,
+          "top": [
+            1,
+            2
+          ],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 100,
+          "ms": 1.0034
+        },
+        {
+          "thread": 2,
+          "index": 0,
+          "top": [
+            0
+          ],
+          "prediction": 0,
+          "gold": 0,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 33,
+          "ms": 0.8413
+        },
+        {
+          "thread": 2,
+          "index": 1,
+          "top": [
+            1,
+            2
+          ],
+          "prediction": 1,
+          "gold": 1,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 58,
+          "ms": 0.9324
+        },
+        {
+          "thread": 2,
+          "index": 2,
+          "top": [
+            0,
+            1
+          ],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 123,
+          "ms": 1.0188
+        },
+        {
+          "thread": 2,
+          "index": 3,
+          "top": [
+            3,
+            0
+          ],
+          "prediction": null,
+          "gold": 2,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 123,
+          "ms": 1.5168
+        },
+        {
+          "thread": 2,
+          "index": 4,
+          "top": [
+            3,
+            2
+          ],
+          "prediction": 3,
+          "gold": 3,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 123,
+          "ms": 1.184
+        },
+        {
+          "thread": 2,
+          "index": 5,
+          "top": [],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.011
+        },
+        {
+          "thread": 2,
+          "index": 6,
+          "top": [
+            3
+          ],
+          "prediction": null,
+          "gold": 3,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 32,
+          "ms": 1.1234
+        },
+        {
+          "thread": 2,
+          "index": 7,
+          "top": [
+            3,
+            0
+          ],
+          "prediction": 3,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 123,
+          "ms": 1.0892
+        },
+        {
+          "thread": 3,
+          "index": 0,
+          "top": [
+            1
+          ],
+          "prediction": 1,
+          "gold": 1,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 34,
+          "ms": 0.9109
+        },
+        {
+          "thread": 3,
+          "index": 1,
+          "top": [
+            2,
+            3
+          ],
+          "prediction": 2,
+          "gold": 2,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 53,
+          "ms": 1.0552
+        },
+        {
+          "thread": 3,
+          "index": 2,
+          "top": [
+            2,
+            1
+          ],
+          "prediction": 2,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 136,
+          "ms": 1.4142
+        },
+        {
+          "thread": 3,
+          "index": 3,
+          "top": [
+            0,
+            1
+          ],
+          "prediction": null,
+          "gold": 3,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 136,
+          "ms": 1.0882
+        },
+        {
+          "thread": 3,
+          "index": 4,
+          "top": [
+            0,
+            3
+          ],
+          "prediction": 0,
+          "gold": 0,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 136,
+          "ms": 1.003
+        },
+        {
+          "thread": 3,
+          "index": 5,
+          "top": [],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.0096
+        },
+        {
+          "thread": 3,
+          "index": 6,
+          "top": [
+            0
+          ],
+          "prediction": 0,
+          "gold": 0,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 1,
+          "ms": 0.0038
+        },
+        {
+          "thread": 3,
+          "index": 7,
+          "top": [
+            0,
+            1
+          ],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 136,
+          "ms": 1.0965
+        }
+      ],
+      "summary": {
+        "target": 16,
+        "recall2": 18,
+        "cross": 5,
+        "reject": 8,
+        "wrong": 5,
+        "wrongOwner": 0,
+        "ms": 28.118,
+        "chars": 2360
+      }
+    },
+    "E6": {
+      "records": [
+        {
+          "thread": 0,
+          "index": 0,
+          "top": [
+            0,
+            1
+          ],
+          "prediction": null,
+          "gold": 0,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 77,
+          "ms": 1.1042
+        },
+        {
+          "thread": 0,
+          "index": 1,
+          "top": [
+            2
+          ],
+          "prediction": null,
+          "gold": 2,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 27,
+          "ms": 0.7897
+        },
+        {
+          "thread": 0,
+          "index": 2,
+          "top": [
+            0,
+            1
+          ],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 136,
+          "ms": 1.0453
+        },
+        {
+          "thread": 0,
+          "index": 3,
+          "top": [
+            2,
+            0
+          ],
+          "prediction": 2,
+          "gold": 2,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 136,
+          "ms": 1.0813
+        },
+        {
+          "thread": 0,
+          "index": 4,
+          "top": [
+            1,
+            0
+          ],
+          "prediction": 1,
+          "gold": 1,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 136,
+          "ms": 1.0542
+        },
+        {
+          "thread": 0,
+          "index": 5,
+          "top": [],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.0094
+        },
+        {
+          "thread": 0,
+          "index": 6,
+          "top": [
+            3
+          ],
+          "prediction": 3,
+          "gold": 3,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 32,
+          "ms": 0.8491
+        },
+        {
+          "thread": 0,
+          "index": 7,
+          "top": [
+            0,
+            2
+          ],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 136,
+          "ms": 1.3966
+        },
+        {
+          "thread": 1,
+          "index": 0,
+          "top": [
+            1,
+            0
+          ],
+          "prediction": 1,
+          "gold": 1,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 49,
+          "ms": 0.8923
+        },
+        {
+          "thread": 1,
+          "index": 1,
+          "top": [
+            2
+          ],
+          "prediction": 2,
+          "gold": 2,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 39,
+          "ms": 0.7546
+        },
+        {
+          "thread": 1,
+          "index": 2,
+          "top": [
+            1,
+            2
+          ],
+          "prediction": 1,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 106,
+          "ms": 1.6026
+        },
+        {
+          "thread": 1,
+          "index": 3,
+          "top": [
+            3,
+            0
+          ],
+          "prediction": 3,
+          "gold": 3,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 106,
+          "ms": 1.0626
+        },
+        {
+          "thread": 1,
+          "index": 4,
+          "top": [
+            3,
+            0
+          ],
+          "prediction": 3,
+          "gold": 0,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 106,
+          "ms": 0.9826
+        },
+        {
+          "thread": 1,
+          "index": 5,
+          "top": [],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.0105
+        },
+        {
+          "thread": 1,
+          "index": 6,
+          "top": [
+            0,
+            1
+          ],
+          "prediction": 0,
+          "gold": 0,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 49,
+          "ms": 0.8775
+        },
+        {
+          "thread": 1,
+          "index": 7,
+          "top": [
+            1,
+            2
+          ],
+          "prediction": 1,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 106,
+          "ms": 0.9577
+        },
+        {
+          "thread": 2,
+          "index": 0,
+          "top": [
+            0
+          ],
+          "prediction": null,
+          "gold": 0,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 33,
+          "ms": 0.8071
+        },
+        {
+          "thread": 2,
+          "index": 1,
+          "top": [
+            2,
+            1
+          ],
+          "prediction": null,
+          "gold": 1,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 65,
+          "ms": 0.8983
+        },
+        {
+          "thread": 2,
+          "index": 2,
+          "top": [
+            0,
+            1
+          ],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 121,
+          "ms": 0.9553
+        },
+        {
+          "thread": 2,
+          "index": 3,
+          "top": [
+            2,
+            3
+          ],
+          "prediction": 2,
+          "gold": 2,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 121,
+          "ms": 0.9563
+        },
+        {
+          "thread": 2,
+          "index": 4,
+          "top": [
+            1,
+            3
+          ],
+          "prediction": null,
+          "gold": 3,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 121,
+          "ms": 0.9616
+        },
+        {
+          "thread": 2,
+          "index": 5,
+          "top": [],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.0098
+        },
+        {
+          "thread": 2,
+          "index": 6,
+          "top": [
+            3
+          ],
+          "prediction": 3,
+          "gold": 3,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 23,
+          "ms": 1.5207
+        },
+        {
+          "thread": 2,
+          "index": 7,
+          "top": [
+            1,
+            0
+          ],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 121,
+          "ms": 2.1619
+        },
+        {
+          "thread": 3,
+          "index": 0,
+          "top": [
+            1
+          ],
+          "prediction": null,
+          "gold": 1,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 37,
+          "ms": 1.0834
+        },
+        {
+          "thread": 3,
+          "index": 1,
+          "top": [
+            2,
+            3
+          ],
+          "prediction": null,
+          "gold": 2,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 66,
+          "ms": 1.3486
+        },
+        {
+          "thread": 3,
+          "index": 2,
+          "top": [
+            2,
+            0
+          ],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 124,
+          "ms": 1.1331
+        },
+        {
+          "thread": 3,
+          "index": 3,
+          "top": [
+            3,
+            1
+          ],
+          "prediction": 3,
+          "gold": 3,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 124,
+          "ms": 1.069
+        },
+        {
+          "thread": 3,
+          "index": 4,
+          "top": [
+            0,
+            1
+          ],
+          "prediction": 0,
+          "gold": 0,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 124,
+          "ms": 0.9961
+        },
+        {
+          "thread": 3,
+          "index": 5,
+          "top": [],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.0093
+        },
+        {
+          "thread": 3,
+          "index": 6,
+          "top": [
+            0
+          ],
+          "prediction": 0,
+          "gold": 0,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 1,
+          "ms": 0.0037
+        },
+        {
+          "thread": 3,
+          "index": 7,
+          "top": [
+            0,
+            1
+          ],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 124,
+          "ms": 1.0433
+        }
+      ],
+      "summary": {
+        "target": 12,
+        "recall2": 20,
+        "cross": 6,
+        "reject": 10,
+        "wrong": 3,
+        "wrongOwner": 0,
+        "ms": 29.428,
+        "chars": 2446
+      }
+    },
+    "E7": {
+      "records": [
+        {
+          "thread": 0,
+          "index": 0,
+          "top": [
+            0,
+            1
+          ],
+          "prediction": 0,
+          "gold": 0,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 139,
+          "ms": 0.9953
+        },
+        {
+          "thread": 0,
+          "index": 1,
+          "top": [
+            2
+          ],
+          "prediction": 2,
+          "gold": 2,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 61,
+          "ms": 0.8188
+        },
+        {
+          "thread": 0,
+          "index": 2,
+          "top": [
+            0,
+            2
+          ],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 262,
+          "ms": 1.2118
+        },
+        {
+          "thread": 0,
+          "index": 3,
+          "top": [
+            2,
+            0
+          ],
+          "prediction": 2,
+          "gold": 2,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 262,
+          "ms": 1.2491
+        },
+        {
+          "thread": 0,
+          "index": 4,
+          "top": [
+            1,
+            0
+          ],
+          "prediction": 1,
+          "gold": 1,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 262,
+          "ms": 1.3094
+        },
+        {
+          "thread": 0,
+          "index": 5,
+          "top": [],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.0106
+        },
+        {
+          "thread": 0,
+          "index": 6,
+          "top": [
+            3
+          ],
+          "prediction": 3,
+          "gold": 3,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 62,
+          "ms": 0.9214
+        },
+        {
+          "thread": 0,
+          "index": 7,
+          "top": [
+            0,
+            2
+          ],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 262,
+          "ms": 1.2481
+        },
+        {
+          "thread": 1,
+          "index": 0,
+          "top": [
+            1,
+            0
+          ],
+          "prediction": 1,
+          "gold": 1,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 88,
+          "ms": 0.9324
+        },
+        {
+          "thread": 1,
+          "index": 1,
+          "top": [
+            2
+          ],
+          "prediction": 2,
+          "gold": 2,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 69,
+          "ms": 0.8726
+        },
+        {
+          "thread": 1,
+          "index": 2,
+          "top": [
+            1,
+            2
+          ],
+          "prediction": 1,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 210,
+          "ms": 1.0866
+        },
+        {
+          "thread": 1,
+          "index": 3,
+          "top": [
+            3,
+            0
+          ],
+          "prediction": 3,
+          "gold": 3,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 210,
+          "ms": 1.1084
+        },
+        {
+          "thread": 1,
+          "index": 4,
+          "top": [
+            0,
+            3
+          ],
+          "prediction": 0,
+          "gold": 0,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 210,
+          "ms": 1.1181
+        },
+        {
+          "thread": 1,
+          "index": 5,
+          "top": [],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.0098
+        },
+        {
+          "thread": 1,
+          "index": 6,
+          "top": [
+            0,
+            1
+          ],
+          "prediction": 0,
+          "gold": 0,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 88,
+          "ms": 0.9365
+        },
+        {
+          "thread": 1,
+          "index": 7,
+          "top": [
+            1,
+            2
+          ],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 210,
+          "ms": 1.1166
+        },
+        {
+          "thread": 2,
+          "index": 0,
+          "top": [
+            0
+          ],
+          "prediction": 0,
+          "gold": 0,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 67,
+          "ms": 0.9153
+        },
+        {
+          "thread": 2,
+          "index": 1,
+          "top": [
+            1,
+            2
+          ],
+          "prediction": 1,
+          "gold": 1,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 125,
+          "ms": 1.0608
+        },
+        {
+          "thread": 2,
+          "index": 2,
+          "top": [
+            0,
+            1
+          ],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 248,
+          "ms": 1.3409
+        },
+        {
+          "thread": 2,
+          "index": 3,
+          "top": [
+            2,
+            3
+          ],
+          "prediction": 2,
+          "gold": 2,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 248,
+          "ms": 1.3408
+        },
+        {
+          "thread": 2,
+          "index": 4,
+          "top": [
+            3,
+            2
+          ],
+          "prediction": 3,
+          "gold": 3,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 248,
+          "ms": 1.3353
+        },
+        {
+          "thread": 2,
+          "index": 5,
+          "top": [],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.0118
+        },
+        {
+          "thread": 2,
+          "index": 6,
+          "top": [
+            3
+          ],
+          "prediction": 3,
+          "gold": 3,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 56,
+          "ms": 1.8179
+        },
+        {
+          "thread": 2,
+          "index": 7,
+          "top": [
+            3,
+            1
+          ],
+          "prediction": 3,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 248,
+          "ms": 1.9012
+        },
+        {
+          "thread": 3,
+          "index": 0,
+          "top": [
+            1
+          ],
+          "prediction": 1,
+          "gold": 1,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 72,
+          "ms": 1.1142
+        },
+        {
+          "thread": 3,
+          "index": 1,
+          "top": [
+            2,
+            3
+          ],
+          "prediction": 2,
+          "gold": 2,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 121,
+          "ms": 1.6577
+        },
+        {
+          "thread": 3,
+          "index": 2,
+          "top": [
+            2,
+            1
+          ],
+          "prediction": 2,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 264,
+          "ms": 1.449
+        },
+        {
+          "thread": 3,
+          "index": 3,
+          "top": [
+            3,
+            1
+          ],
+          "prediction": 3,
+          "gold": 3,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 264,
+          "ms": 1.366
+        },
+        {
+          "thread": 3,
+          "index": 4,
+          "top": [
+            0,
+            1
+          ],
+          "prediction": 0,
+          "gold": 0,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 264,
+          "ms": 1.6166
+        },
+        {
+          "thread": 3,
+          "index": 5,
+          "top": [],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.0179
+        },
+        {
+          "thread": 3,
+          "index": 6,
+          "top": [
+            0
+          ],
+          "prediction": 0,
+          "gold": 0,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 1,
+          "ms": 0.0084
+        },
+        {
+          "thread": 3,
+          "index": 7,
+          "top": [
+            0,
+            1
+          ],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 264,
+          "ms": 2.0537
+        }
+      ],
+      "summary": {
+        "target": 20,
+        "recall2": 20,
+        "cross": 8,
+        "reject": 9,
+        "wrong": 3,
+        "wrongOwner": 0,
+        "ms": 33.953,
+        "chars": 4885
+      }
+    },
+    "raw": {
+      "records": [
+        {
+          "thread": 0,
+          "index": 0,
+          "top": [
+            0,
+            2
+          ],
+          "prediction": null,
+          "gold": 0,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 262,
+          "ms": 1.3503
+        },
+        {
+          "thread": 0,
+          "index": 1,
+          "top": [
+            0,
+            2
+          ],
+          "prediction": null,
+          "gold": 2,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 262,
+          "ms": 1.6375
+        },
+        {
+          "thread": 0,
+          "index": 2,
+          "top": [
+            0,
+            2
+          ],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 262,
+          "ms": 1.9691
+        },
+        {
+          "thread": 0,
+          "index": 3,
+          "top": [
+            2,
+            0
+          ],
+          "prediction": 2,
+          "gold": 2,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 262,
+          "ms": 1.416
+        },
+        {
+          "thread": 0,
+          "index": 4,
+          "top": [
+            1,
+            0
+          ],
+          "prediction": 1,
+          "gold": 1,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 262,
+          "ms": 1.2527
+        },
+        {
+          "thread": 0,
+          "index": 5,
+          "top": [],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.0098
+        },
+        {
+          "thread": 0,
+          "index": 6,
+          "top": [
+            3,
+            2
+          ],
+          "prediction": 3,
+          "gold": 3,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 262,
+          "ms": 1.4691
+        },
+        {
+          "thread": 0,
+          "index": 7,
+          "top": [
+            0,
+            2
+          ],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 262,
+          "ms": 2.8913
+        },
+        {
+          "thread": 1,
+          "index": 0,
+          "top": [
+            1,
+            2
+          ],
+          "prediction": 1,
+          "gold": 1,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 210,
+          "ms": 1.3843
+        },
+        {
+          "thread": 1,
+          "index": 1,
+          "top": [
+            1,
+            2
+          ],
+          "prediction": 1,
+          "gold": 2,
+          "cross": false,
+          "wrongOwner": true,
+          "chars": 210,
+          "ms": 1.2001
+        },
+        {
+          "thread": 1,
+          "index": 2,
+          "top": [
+            1,
+            2
+          ],
+          "prediction": 1,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 210,
+          "ms": 1.6234
+        },
+        {
+          "thread": 1,
+          "index": 3,
+          "top": [
+            3,
+            0
+          ],
+          "prediction": 3,
+          "gold": 3,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 210,
+          "ms": 1.6125
+        },
+        {
+          "thread": 1,
+          "index": 4,
+          "top": [
+            0,
+            3
+          ],
+          "prediction": 0,
+          "gold": 0,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 210,
+          "ms": 1.9947
+        },
+        {
+          "thread": 1,
+          "index": 5,
+          "top": [],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.0115
+        },
+        {
+          "thread": 1,
+          "index": 6,
+          "top": [
+            0,
+            3
+          ],
+          "prediction": 0,
+          "gold": 0,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 210,
+          "ms": 1.1629
+        },
+        {
+          "thread": 1,
+          "index": 7,
+          "top": [
+            1,
+            2
+          ],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 210,
+          "ms": 1.1266
+        },
+        {
+          "thread": 2,
+          "index": 0,
+          "top": [
+            0,
+            1
+          ],
+          "prediction": null,
+          "gold": 0,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 248,
+          "ms": 3.3312
+        },
+        {
+          "thread": 2,
+          "index": 1,
+          "top": [
+            0,
+            1
+          ],
+          "prediction": null,
+          "gold": 1,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 248,
+          "ms": 2.7757
+        },
+        {
+          "thread": 2,
+          "index": 2,
+          "top": [
+            0,
+            1
+          ],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 248,
+          "ms": 2.7159
+        },
+        {
+          "thread": 2,
+          "index": 3,
+          "top": [
+            2,
+            3
+          ],
+          "prediction": 2,
+          "gold": 2,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 248,
+          "ms": 1.3809
+        },
+        {
+          "thread": 2,
+          "index": 4,
+          "top": [
+            3,
+            2
+          ],
+          "prediction": 3,
+          "gold": 3,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 248,
+          "ms": 2.6468
+        },
+        {
+          "thread": 2,
+          "index": 5,
+          "top": [],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.0211
+        },
+        {
+          "thread": 2,
+          "index": 6,
+          "top": [
+            3,
+            2
+          ],
+          "prediction": 3,
+          "gold": 3,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 248,
+          "ms": 3.4401
+        },
+        {
+          "thread": 2,
+          "index": 7,
+          "top": [
+            3,
+            1
+          ],
+          "prediction": 3,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 248,
+          "ms": 2.6914
+        },
+        {
+          "thread": 3,
+          "index": 0,
+          "top": [
+            2,
+            1
+          ],
+          "prediction": 2,
+          "gold": 1,
+          "cross": false,
+          "wrongOwner": true,
+          "chars": 264,
+          "ms": 1.6573
+        },
+        {
+          "thread": 3,
+          "index": 1,
+          "top": [
+            2,
+            1
+          ],
+          "prediction": 2,
+          "gold": 2,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 264,
+          "ms": 1.3158
+        },
+        {
+          "thread": 3,
+          "index": 2,
+          "top": [
+            2,
+            1
+          ],
+          "prediction": 2,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 264,
+          "ms": 1.2649
+        },
+        {
+          "thread": 3,
+          "index": 3,
+          "top": [
+            3,
+            1
+          ],
+          "prediction": 3,
+          "gold": 3,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 264,
+          "ms": 2.2158
+        },
+        {
+          "thread": 3,
+          "index": 4,
+          "top": [
+            0,
+            1
+          ],
+          "prediction": 0,
+          "gold": 0,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 264,
+          "ms": 3.5266
+        },
+        {
+          "thread": 3,
+          "index": 5,
+          "top": [],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.0229
+        },
+        {
+          "thread": 3,
+          "index": 6,
+          "top": [
+            0
+          ],
+          "prediction": 0,
+          "gold": 0,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 1,
+          "ms": 0.0073
+        },
+        {
+          "thread": 3,
+          "index": 7,
+          "top": [
+            0,
+            1
+          ],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 264,
+          "ms": 3.5095
+        }
+      ],
+      "summary": {
+        "target": 14,
+        "recall2": 20,
+        "cross": 8,
+        "reject": 9,
+        "wrong": 5,
+        "wrongOwner": 2,
+        "ms": 54.635,
+        "chars": 6625
+      }
+    },
+    "expanded": {
+      "records": [
+        {
+          "thread": 0,
+          "index": 0,
+          "top": [
+            0,
+            1
+          ],
+          "prediction": null,
+          "gold": 0,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 241,
+          "ms": 1.9552
+        },
+        {
+          "thread": 0,
+          "index": 1,
+          "top": [
+            2
+          ],
+          "prediction": 2,
+          "gold": 2,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 69,
+          "ms": 1.3559
+        },
+        {
+          "thread": 0,
+          "index": 2,
+          "top": [
+            2,
+            0
+          ],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 373,
+          "ms": 2.3811
+        },
+        {
+          "thread": 0,
+          "index": 3,
+          "top": [
+            2,
+            0
+          ],
+          "prediction": 2,
+          "gold": 2,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 373,
+          "ms": 1.5036
+        },
+        {
+          "thread": 0,
+          "index": 4,
+          "top": [
+            0,
+            1
+          ],
+          "prediction": null,
+          "gold": 1,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 373,
+          "ms": 1.4035
+        },
+        {
+          "thread": 0,
+          "index": 5,
+          "top": [],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.0101
+        },
+        {
+          "thread": 0,
+          "index": 6,
+          "top": [
+            3
+          ],
+          "prediction": 3,
+          "gold": 3,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 63,
+          "ms": 0.8411
+        },
+        {
+          "thread": 0,
+          "index": 7,
+          "top": [
+            0,
+            3
+          ],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 373,
+          "ms": 1.3442
+        },
+        {
+          "thread": 1,
+          "index": 0,
+          "top": [
+            1,
+            0
+          ],
+          "prediction": 1,
+          "gold": 1,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 151,
+          "ms": 0.953
+        },
+        {
+          "thread": 1,
+          "index": 1,
+          "top": [
+            2
+          ],
+          "prediction": 2,
+          "gold": 2,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 70,
+          "ms": 0.8517
+        },
+        {
+          "thread": 1,
+          "index": 2,
+          "top": [
+            1,
+            3
+          ],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 283,
+          "ms": 1.1349
+        },
+        {
+          "thread": 1,
+          "index": 3,
+          "top": [
+            3,
+            0
+          ],
+          "prediction": 3,
+          "gold": 3,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 283,
+          "ms": 1.1476
+        },
+        {
+          "thread": 1,
+          "index": 4,
+          "top": [
+            0,
+            1
+          ],
+          "prediction": null,
+          "gold": 0,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 283,
+          "ms": 1.8577
+        },
+        {
+          "thread": 1,
+          "index": 5,
+          "top": [],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.0174
+        },
+        {
+          "thread": 1,
+          "index": 6,
+          "top": [
+            0,
+            1
+          ],
+          "prediction": 0,
+          "gold": 0,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 151,
+          "ms": 1.1777
+        },
+        {
+          "thread": 1,
+          "index": 7,
+          "top": [
+            3,
+            1
+          ],
+          "prediction": 3,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 283,
+          "ms": 1.4983
+        },
+        {
+          "thread": 2,
+          "index": 0,
+          "top": [
+            0
+          ],
+          "prediction": 0,
+          "gold": 0,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 68,
+          "ms": 0.8797
+        },
+        {
+          "thread": 2,
+          "index": 1,
+          "top": [
+            2,
+            1
+          ],
+          "prediction": null,
+          "gold": 1,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 195,
+          "ms": 1.051
+        },
+        {
+          "thread": 2,
+          "index": 2,
+          "top": [
+            0,
+            1
+          ],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 320,
+          "ms": 1.953
+        },
+        {
+          "thread": 2,
+          "index": 3,
+          "top": [
+            2,
+            3
+          ],
+          "prediction": 2,
+          "gold": 2,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 320,
+          "ms": 1.3841
+        },
+        {
+          "thread": 2,
+          "index": 4,
+          "top": [
+            3,
+            1
+          ],
+          "prediction": 3,
+          "gold": 3,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 320,
+          "ms": 1.3864
+        },
+        {
+          "thread": 2,
+          "index": 5,
+          "top": [],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.0112
+        },
+        {
+          "thread": 2,
+          "index": 6,
+          "top": [
+            3
+          ],
+          "prediction": 3,
+          "gold": 3,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 57,
+          "ms": 0.8935
+        },
+        {
+          "thread": 2,
+          "index": 7,
+          "top": [
+            3,
+            1
+          ],
+          "prediction": 3,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 320,
+          "ms": 1.3
+        },
+        {
+          "thread": 3,
+          "index": 0,
+          "top": [
+            1
+          ],
+          "prediction": 1,
+          "gold": 1,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 73,
+          "ms": 0.8918
+        },
+        {
+          "thread": 3,
+          "index": 1,
+          "top": [
+            2,
+            3
+          ],
+          "prediction": null,
+          "gold": 2,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 186,
+          "ms": 2.8104
+        },
+        {
+          "thread": 3,
+          "index": 2,
+          "top": [
+            2,
+            1
+          ],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 331,
+          "ms": 3.3391
+        },
+        {
+          "thread": 3,
+          "index": 3,
+          "top": [
+            3,
+            1
+          ],
+          "prediction": 3,
+          "gold": 3,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 331,
+          "ms": 2.0061
+        },
+        {
+          "thread": 3,
+          "index": 4,
+          "top": [
+            0,
+            1
+          ],
+          "prediction": 0,
+          "gold": 0,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 331,
+          "ms": 1.6063
+        },
+        {
+          "thread": 3,
+          "index": 5,
+          "top": [],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.0124
+        },
+        {
+          "thread": 3,
+          "index": 6,
+          "top": [
+            0
+          ],
+          "prediction": 0,
+          "gold": 0,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 1,
+          "ms": 0.0042
+        },
+        {
+          "thread": 3,
+          "index": 7,
+          "top": [
+            0,
+            1
+          ],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 331,
+          "ms": 1.5522
+        }
+      ],
+      "summary": {
+        "target": 15,
+        "recall2": 20,
+        "cross": 6,
+        "reject": 10,
+        "wrong": 2,
+        "wrongOwner": 0,
+        "ms": 40.514,
+        "chars": 6553
+      }
+    },
+    "diverse": {
+      "records": [
+        {
+          "thread": 0,
+          "index": 0,
+          "top": [
+            0,
+            1
+          ],
+          "prediction": 0,
+          "gold": 0,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 139,
+          "ms": 1.8679
+        },
+        {
+          "thread": 0,
+          "index": 1,
+          "top": [
+            2
+          ],
+          "prediction": 2,
+          "gold": 2,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 61,
+          "ms": 1.2988
+        },
+        {
+          "thread": 0,
+          "index": 2,
+          "top": [
+            0,
+            2
+          ],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 262,
+          "ms": 1.9586
+        },
+        {
+          "thread": 0,
+          "index": 3,
+          "top": [
+            2,
+            0
+          ],
+          "prediction": 2,
+          "gold": 2,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 262,
+          "ms": 3.6327
+        },
+        {
+          "thread": 0,
+          "index": 4,
+          "top": [
+            1,
+            0
+          ],
+          "prediction": 1,
+          "gold": 1,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 262,
+          "ms": 3.7233
+        },
+        {
+          "thread": 0,
+          "index": 5,
+          "top": [],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.0204
+        },
+        {
+          "thread": 0,
+          "index": 6,
+          "top": [
+            3
+          ],
+          "prediction": 3,
+          "gold": 3,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 62,
+          "ms": 2.4919
+        },
+        {
+          "thread": 0,
+          "index": 7,
+          "top": [
+            0,
+            3
+          ],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 262,
+          "ms": 3.8773
+        },
+        {
+          "thread": 1,
+          "index": 0,
+          "top": [
+            1,
+            0
+          ],
+          "prediction": 1,
+          "gold": 1,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 88,
+          "ms": 2.0434
+        },
+        {
+          "thread": 1,
+          "index": 1,
+          "top": [
+            2
+          ],
+          "prediction": 2,
+          "gold": 2,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 69,
+          "ms": 1.4313
+        },
+        {
+          "thread": 1,
+          "index": 2,
+          "top": [
+            1,
+            2
+          ],
+          "prediction": 1,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 210,
+          "ms": 2.6591
+        },
+        {
+          "thread": 1,
+          "index": 3,
+          "top": [
+            3,
+            0
+          ],
+          "prediction": 3,
+          "gold": 3,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 210,
+          "ms": 2.9056
+        },
+        {
+          "thread": 1,
+          "index": 4,
+          "top": [
+            0,
+            3
+          ],
+          "prediction": 0,
+          "gold": 0,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 210,
+          "ms": 3.1888
+        },
+        {
+          "thread": 1,
+          "index": 5,
+          "top": [],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.0189
+        },
+        {
+          "thread": 1,
+          "index": 6,
+          "top": [
+            0,
+            1
+          ],
+          "prediction": 0,
+          "gold": 0,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 88,
+          "ms": 2.1327
+        },
+        {
+          "thread": 1,
+          "index": 7,
+          "top": [
+            1,
+            2
+          ],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 210,
+          "ms": 2.8163
+        },
+        {
+          "thread": 2,
+          "index": 0,
+          "top": [
+            0
+          ],
+          "prediction": 0,
+          "gold": 0,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 67,
+          "ms": 2.0812
+        },
+        {
+          "thread": 2,
+          "index": 1,
+          "top": [
+            1,
+            2
+          ],
+          "prediction": 1,
+          "gold": 1,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 125,
+          "ms": 2.1667
+        },
+        {
+          "thread": 2,
+          "index": 2,
+          "top": [
+            0,
+            1
+          ],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 248,
+          "ms": 2.705
+        },
+        {
+          "thread": 2,
+          "index": 3,
+          "top": [
+            2,
+            3
+          ],
+          "prediction": 2,
+          "gold": 2,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 248,
+          "ms": 2.8216
+        },
+        {
+          "thread": 2,
+          "index": 4,
+          "top": [
+            3,
+            2
+          ],
+          "prediction": 3,
+          "gold": 3,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 248,
+          "ms": 4.2546
+        },
+        {
+          "thread": 2,
+          "index": 5,
+          "top": [],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.0194
+        },
+        {
+          "thread": 2,
+          "index": 6,
+          "top": [
+            3
+          ],
+          "prediction": 3,
+          "gold": 3,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 56,
+          "ms": 1.9142
+        },
+        {
+          "thread": 2,
+          "index": 7,
+          "top": [
+            3,
+            1
+          ],
+          "prediction": 3,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 248,
+          "ms": 2.9583
+        },
+        {
+          "thread": 3,
+          "index": 0,
+          "top": [
+            1
+          ],
+          "prediction": 1,
+          "gold": 1,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 72,
+          "ms": 1.7494
+        },
+        {
+          "thread": 3,
+          "index": 1,
+          "top": [
+            2,
+            3
+          ],
+          "prediction": 2,
+          "gold": 2,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 121,
+          "ms": 1.8313
+        },
+        {
+          "thread": 3,
+          "index": 2,
+          "top": [
+            2,
+            1
+          ],
+          "prediction": 2,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 264,
+          "ms": 3.0561
+        },
+        {
+          "thread": 3,
+          "index": 3,
+          "top": [
+            3,
+            1
+          ],
+          "prediction": 3,
+          "gold": 3,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 264,
+          "ms": 2.5296
+        },
+        {
+          "thread": 3,
+          "index": 4,
+          "top": [
+            0,
+            1
+          ],
+          "prediction": 0,
+          "gold": 0,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 264,
+          "ms": 2.4232
+        },
+        {
+          "thread": 3,
+          "index": 5,
+          "top": [],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.0148
+        },
+        {
+          "thread": 3,
+          "index": 6,
+          "top": [
+            0
+          ],
+          "prediction": 0,
+          "gold": 0,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 1,
+          "ms": 0.0055
+        },
+        {
+          "thread": 3,
+          "index": 7,
+          "top": [
+            0,
+            3
+          ],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 264,
+          "ms": 2.5893
+        }
+      ],
+      "summary": {
+        "target": 20,
+        "recall2": 20,
+        "cross": 8,
+        "reject": 9,
+        "wrong": 3,
+        "wrongOwner": 0,
+        "ms": 69.187,
+        "chars": 4885
+      }
+    },
+    "learned": {
+      "records": [
+        {
+          "thread": 0,
+          "index": 0,
+          "top": [
+            0,
+            1
+          ],
+          "prediction": 0,
+          "gold": 0,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 139,
+          "ms": 2.7323
+        },
+        {
+          "thread": 0,
+          "index": 1,
+          "top": [
+            2
+          ],
+          "prediction": 2,
+          "gold": 2,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 61,
+          "ms": 2.0841
+        },
+        {
+          "thread": 0,
+          "index": 2,
+          "top": [
+            0,
+            2
+          ],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 262,
+          "ms": 1.9338
+        },
+        {
+          "thread": 0,
+          "index": 3,
+          "top": [
+            2,
+            0
+          ],
+          "prediction": 2,
+          "gold": 2,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 262,
+          "ms": 1.9022
+        },
+        {
+          "thread": 0,
+          "index": 4,
+          "top": [
+            1,
+            0
+          ],
+          "prediction": 1,
+          "gold": 1,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 262,
+          "ms": 2.7063
+        },
+        {
+          "thread": 0,
+          "index": 5,
+          "top": [],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.0134
+        },
+        {
+          "thread": 0,
+          "index": 6,
+          "top": [
+            3
+          ],
+          "prediction": 3,
+          "gold": 3,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 62,
+          "ms": 1.4316
+        },
+        {
+          "thread": 0,
+          "index": 7,
+          "top": [
+            0,
+            2
+          ],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 262,
+          "ms": 1.5908
+        },
+        {
+          "thread": 1,
+          "index": 0,
+          "top": [
+            1,
+            0
+          ],
+          "prediction": 1,
+          "gold": 1,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 88,
+          "ms": 2.6381
+        },
+        {
+          "thread": 1,
+          "index": 1,
+          "top": [
+            2
+          ],
+          "prediction": 2,
+          "gold": 2,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 69,
+          "ms": 2.2964
+        },
+        {
+          "thread": 1,
+          "index": 2,
+          "top": [
+            1,
+            2
+          ],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 210,
+          "ms": 1.5189
+        },
+        {
+          "thread": 1,
+          "index": 3,
+          "top": [
+            3,
+            0
+          ],
+          "prediction": 3,
+          "gold": 3,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 210,
+          "ms": 1.5285
+        },
+        {
+          "thread": 1,
+          "index": 4,
+          "top": [
+            0,
+            3
+          ],
+          "prediction": 0,
+          "gold": 0,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 210,
+          "ms": 1.3793
+        },
+        {
+          "thread": 1,
+          "index": 5,
+          "top": [],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.0116
+        },
+        {
+          "thread": 1,
+          "index": 6,
+          "top": [
+            0,
+            1
+          ],
+          "prediction": 0,
+          "gold": 0,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 88,
+          "ms": 1.2078
+        },
+        {
+          "thread": 1,
+          "index": 7,
+          "top": [
+            1,
+            2
+          ],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 210,
+          "ms": 1.4103
+        },
+        {
+          "thread": 2,
+          "index": 0,
+          "top": [
+            0
+          ],
+          "prediction": 0,
+          "gold": 0,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 67,
+          "ms": 1.3772
+        },
+        {
+          "thread": 2,
+          "index": 1,
+          "top": [
+            1,
+            2
+          ],
+          "prediction": 1,
+          "gold": 1,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 125,
+          "ms": 1.4071
+        },
+        {
+          "thread": 2,
+          "index": 2,
+          "top": [
+            0,
+            1
+          ],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 248,
+          "ms": 1.5524
+        },
+        {
+          "thread": 2,
+          "index": 3,
+          "top": [
+            2,
+            3
+          ],
+          "prediction": 2,
+          "gold": 2,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 248,
+          "ms": 1.5696
+        },
+        {
+          "thread": 2,
+          "index": 4,
+          "top": [
+            3,
+            2
+          ],
+          "prediction": 3,
+          "gold": 3,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 248,
+          "ms": 1.5447
+        },
+        {
+          "thread": 2,
+          "index": 5,
+          "top": [],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.0111
+        },
+        {
+          "thread": 2,
+          "index": 6,
+          "top": [
+            3
+          ],
+          "prediction": 3,
+          "gold": 3,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 56,
+          "ms": 1.168
+        },
+        {
+          "thread": 2,
+          "index": 7,
+          "top": [
+            3,
+            1
+          ],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 248,
+          "ms": 1.5619
+        },
+        {
+          "thread": 3,
+          "index": 0,
+          "top": [
+            1
+          ],
+          "prediction": 1,
+          "gold": 1,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 72,
+          "ms": 2.9745
+        },
+        {
+          "thread": 3,
+          "index": 1,
+          "top": [
+            2,
+            3
+          ],
+          "prediction": 2,
+          "gold": 2,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 121,
+          "ms": 2.1803
+        },
+        {
+          "thread": 3,
+          "index": 2,
+          "top": [
+            2,
+            1
+          ],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 264,
+          "ms": 1.9586
+        },
+        {
+          "thread": 3,
+          "index": 3,
+          "top": [
+            3,
+            1
+          ],
+          "prediction": 3,
+          "gold": 3,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 264,
+          "ms": 1.7179
+        },
+        {
+          "thread": 3,
+          "index": 4,
+          "top": [
+            0,
+            1
+          ],
+          "prediction": 0,
+          "gold": 0,
+          "cross": true,
+          "wrongOwner": false,
+          "chars": 264,
+          "ms": 1.7357
+        },
+        {
+          "thread": 3,
+          "index": 5,
+          "top": [],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 0,
+          "ms": 0.0131
+        },
+        {
+          "thread": 3,
+          "index": 6,
+          "top": [
+            0
+          ],
+          "prediction": 0,
+          "gold": 0,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 1,
+          "ms": 0.0038
+        },
+        {
+          "thread": 3,
+          "index": 7,
+          "top": [
+            0,
+            1
+          ],
+          "prediction": null,
+          "gold": null,
+          "cross": false,
+          "wrongOwner": false,
+          "chars": 264,
+          "ms": 1.6841
+        }
+      ],
+      "summary": {
+        "target": 20,
+        "recall2": 20,
+        "cross": 8,
+        "reject": 12,
+        "wrong": 0,
+        "wrongOwner": 0,
+        "ms": 48.845,
+        "chars": 4885
+      }
+    }
+  }
+}

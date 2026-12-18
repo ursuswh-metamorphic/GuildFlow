@@ -1,0 +1,1 @@
+{"model":"Qwen/Qwen3-8B","revision":"b968826d9c46dd6066d109eabc6255188de91218","precision":"NF4","context":3072,"max_output":240,"batch":7,"temperature":0,"thinking":false,"seed":314159,"shots":2}

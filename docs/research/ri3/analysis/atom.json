@@ -1,0 +1,126 @@
+{
+  "model_sha256": "d8d4d9be60d0150243c38d3d632432df197a7dac1cbb9229bd2c1bca033866e3",
+  "input_sha256": "7fa542a657ede462f0afe844c6248f976c21a4234b0e37ecc90ac2991c16c967",
+  "torch": "2.5.1+cpu",
+  "transformers": "4.45.2",
+  "cpu_threads": 4,
+  "cost_usd": 0,
+  "rows": [
+    {
+      "id": "1943e2",
+      "i": 0,
+      "speaker": "Mia",
+      "prompt": "Title: Project. Section: . Content: The old brief said \u201cprint all badges\u201d.",
+      "raw": "[\"The old brief said 'print all badges'.\"]",
+      "array": true,
+      "input_tokens": 21,
+      "output_tokens": 16,
+      "ms": 3650.71
+    },
+    {
+      "id": "1943e2",
+      "i": 1,
+      "speaker": "Levi",
+      "prompt": "Title: Project. Section: . Content: We need to print and laminate badges before check-in.",
+      "raw": "[\"We need to print and laminate badges before check-in.\"]",
+      "array": true,
+      "input_tokens": 24,
+      "output_tokens": 17,
+      "ms": 1619.21
+    },
+    {
+      "id": "1943e2",
+      "i": 2,
+      "speaker": "Fay",
+      "prompt": "Title: Project. Section: . Content: I oppose the lamination step.",
+      "raw": "[\"I oppose the lamination step.\"]",
+      "array": true,
+      "input_tokens": 19,
+      "output_tokens": 12,
+      "ms": 1022.01
+    },
+    {
+      "id": "1943e2",
+      "i": 3,
+      "speaker": "Levi",
+      "prompt": "Title: Project. Section: . Content: Let's drop lamination.",
+      "raw": "[\"Let's drop lamination.\"]",
+      "array": true,
+      "input_tokens": 18,
+      "output_tokens": 12,
+      "ms": 1201.73
+    },
+    {
+      "id": "1943e2",
+      "i": 4,
+      "speaker": "Fay",
+      "prompt": "Title: Project. Section: . Content: Can we keep the printing step? I support it.",
+      "raw": "[\"The question is whether to keep the printing step.\", \"The speaker supports keeping the printing step.\"]",
+      "array": true,
+      "input_tokens": 22,
+      "output_tokens": 24,
+      "ms": 2272.77
+    },
+    {
+      "id": "92b093",
+      "i": 0,
+      "speaker": "Dot",
+      "prompt": "Title: Project. Section: . Content: Could we require the kiosk to show maps?",
+      "raw": "[\"The project is about requiring a kiosk to show maps.\"]",
+      "array": true,
+      "input_tokens": 20,
+      "output_tokens": 17,
+      "ms": 1509.57
+    },
+    {
+      "id": "92b093",
+      "i": 1,
+      "speaker": "Vin",
+      "prompt": "Title: Project. Section: . Content: We should display directions unless offline.",
+      "raw": "[\"We should display directions unless offline.\"]",
+      "array": true,
+      "input_tokens": 19,
+      "output_tokens": 12,
+      "ms": 852.12
+    },
+    {
+      "id": "92b093",
+      "i": 2,
+      "speaker": "Dot",
+      "prompt": "Title: Project. Section: . Content: What would that mean for older devices?",
+      "raw": "[\"The project would mean that older devices would not be affected.\"]",
+      "array": true,
+      "input_tokens": 19,
+      "output_tokens": 16,
+      "ms": 1340.06
+    },
+    {
+      "id": "92b093",
+      "i": 3,
+      "speaker": "Vin",
+      "prompt": "Title: Project. Section: . Content: I withdraw my suggestion.",
+      "raw": "[\"I withdraw my suggestion for the project.\"]",
+      "array": true,
+      "input_tokens": 16,
+      "output_tokens": 12,
+      "ms": 1077.53
+    },
+    {
+      "id": "92b093",
+      "i": 4,
+      "speaker": "Dot",
+      "prompt": "Title: Project. Section: . Content: Is it raining outside?",
+      "raw": "[\"Is it raining outside?\"]",
+      "array": true,
+      "input_tokens": 18,
+      "output_tokens": 11,
+      "ms": 936.17
+    }
+  ],
+  "totals": {
+    "ms": 15481.88,
+    "input_tokens": 196,
+    "output_tokens": 149,
+    "array": 10
+  }
+}

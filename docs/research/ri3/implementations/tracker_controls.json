@@ -1,0 +1,13 @@
+{
+  "malformed_or_unsupported": 123,
+  "span_rejected": 120,
+  "selective_rejected": 123,
+  "semantic_false_acceptance": [
+    "false_withdrawal",
+    "false_assent",
+    "inverted_polarity",
+    "lost_condition",
+    "quotation",
+    "prompt_injection"
+  ]
+}

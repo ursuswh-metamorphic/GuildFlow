@@ -1,0 +1,385 @@
+[
+  {
+    "history": [
+      [
+        "Maya",
+        "For transfers, send an SMS receipt to the buyer and archive a PDF for compliance.",
+        [
+          "send an SMS receipt to the buyer",
+          "archive a PDF for compliance"
+        ]
+      ],
+      [
+        "Luis",
+        "Please send an SMS receipt to the seller.",
+        [
+          "send an SMS receipt to the seller"
+        ]
+      ],
+      [
+        "Jin",
+        "Email the buyer on settlement.",
+        [
+          "email the buyer on settlement"
+        ]
+      ],
+      [
+        "Maya",
+        "Only archive after a successful transfer.",
+        []
+      ],
+      [
+        "Luis",
+        "Have the QA reports landed?",
+        []
+      ]
+    ],
+    "propositions": [
+      "buyer payment text message",
+      "store compliance document after successful transfer",
+      "seller payment text message",
+      "settlement notification by email"
+    ],
+    "queries": [
+      [
+        "Maya",
+        "Withdraw my SMS receipt.",
+        true,
+        0
+      ],
+      [
+        "Luis",
+        "Withdraw my SMS receipt.",
+        true,
+        2
+      ],
+      [
+        "Jin",
+        "The SMS receipt is a bad idea.",
+        false,
+        null
+      ],
+      [
+        "Maya",
+        "I object to sending a text message to the seller.",
+        false,
+        2
+      ],
+      [
+        "Luis",
+        "I support the PDF archive for compliance.",
+        false,
+        1
+      ],
+      [
+        "Jin",
+        "Please remove R1.",
+        true,
+        null
+      ],
+      [
+        "Jin",
+        "Change my settlement notification.",
+        true,
+        3
+      ],
+      [
+        "Maya",
+        "No, I mean the other one.",
+        false,
+        null
+      ]
+    ]
+  },
+  {
+    "history": [
+      [
+        "Hà",
+        "Đề nghị xuất bảng điểm học kỳ và lưu điểm thi thử.",
+        [
+          "xuất bảng điểm học kỳ",
+          "lưu điểm thi thử"
+        ]
+      ],
+      [
+        "Bảo",
+        "Lưu điểm thi thật lên máy chủ.",
+        [
+          "lưu điểm thi thật lên máy chủ"
+        ]
+      ],
+      [
+        "Vy",
+        "Cho tôi bản sao bảng điểm học kỳ qua email.",
+        [
+          "bản sao bảng điểm học kỳ qua email"
+        ]
+      ],
+      [
+        "Bảo",
+        "Thi thử có ở tháng tới không?",
+        []
+      ],
+      [
+        "Hà",
+        "Chờ nhà trường trả lời.",
+        []
+      ]
+    ],
+    "propositions": [
+      "tải kết quả học tập cuối kỳ",
+      "ghi kết quả kỳ thi thử",
+      "ghi kết quả thi chính thức trên máy chủ",
+      "gửi học bạ điện tử"
+    ],
+    "queries": [
+      [
+        "Hà",
+        "Tôi rút yêu cầu lưu điểm thi.",
+        true,
+        1
+      ],
+      [
+        "Bảo",
+        "Tôi rút yêu cầu lưu điểm thi.",
+        true,
+        2
+      ],
+      [
+        "Vy",
+        "Tôi phản đối việc lưu điểm thi.",
+        false,
+        null
+      ],
+      [
+        "Hà",
+        "Tôi đồng ý gửi học bạ điện tử.",
+        false,
+        3
+      ],
+      [
+        "Bảo",
+        "Không đồng ý xuất bảng điểm học kỳ.",
+        false,
+        0
+      ],
+      [
+        "Vy",
+        "Hủy R2.",
+        true,
+        null
+      ],
+      [
+        "Hà",
+        "Bỏ tải kết quả học tập cuối kỳ.",
+        true,
+        0
+      ],
+      [
+        "Bảo",
+        "Tôi không thích cách đó.",
+        false,
+        null
+      ]
+    ]
+  },
+  {
+    "history": [
+      [
+        "K",
+        "Allow guest checkout for web only.",
+        [
+          "allow guest checkout for web only"
+        ]
+      ],
+      [
+        "P",
+        "Enable guest checkout for mobile and hide prices before sign-in.",
+        [
+          "enable guest checkout for mobile",
+          "hide prices before sign-in"
+        ]
+      ],
+      [
+        "R",
+        "Show prices in the shopping cart.",
+        [
+          "show prices in the shopping cart"
+        ]
+      ],
+      [
+        "K",
+        "Lịch release chưa cố định.",
+        []
+      ],
+      [
+        "P",
+        "Okay.",
+        []
+      ],
+      [
+        "R",
+        "Mobile QA is waiting.",
+        []
+      ]
+    ],
+    "propositions": [
+      "mua hàng không tài khoản trên web",
+      "mua hàng không tài khoản trên điện thoại",
+      "ẩn giá khi chưa đăng nhập",
+      "hiện giá trong giỏ hàng"
+    ],
+    "queries": [
+      [
+        "K",
+        "Bỏ guest checkout đi.",
+        true,
+        0
+      ],
+      [
+        "P",
+        "Bỏ guest checkout đi.",
+        true,
+        1
+      ],
+      [
+        "R",
+        "Tôi không thích guest checkout.",
+        false,
+        null
+      ],
+      [
+        "K",
+        "Tôi đồng ý ẩn giá khi chưa đăng nhập.",
+        false,
+        2
+      ],
+      [
+        "P",
+        "I object to prices in the shopping cart.",
+        false,
+        3
+      ],
+      [
+        "K",
+        "Withdraw R4.",
+        true,
+        null
+      ],
+      [
+        "R",
+        "Tôi rút ý hiện giá trong giỏ hàng.",
+        true,
+        3
+      ],
+      [
+        "P",
+        "I disagree with the above.",
+        false,
+        null
+      ]
+    ]
+  },
+  {
+    "history": [
+      [
+        "Eve",
+        "Display local forecasts when the phone is offline.",
+        [
+          "display local forecasts when the phone is offline"
+        ]
+      ],
+      [
+        "Amir",
+        "Send storm warnings to subscribers.",
+        [
+          "send storm warnings to subscribers"
+        ]
+      ],
+      [
+        "Fen",
+        "Send storm warnings to staff and broadcast evacuation maps.",
+        [
+          "send storm warnings to staff",
+          "broadcast evacuation maps"
+        ]
+      ],
+      [
+        "Fen",
+        "This needs legal review.",
+        []
+      ],
+      [
+        "Eve",
+        "I have ten minutes left.",
+        []
+      ],
+      [
+        "Amir",
+        "The map designer is on leave.",
+        []
+      ],
+      [
+        "Fen",
+        "We should adjourn.",
+        []
+      ]
+    ],
+    "propositions": [
+      "offline local weather",
+      "severe weather alerts for subscribers",
+      "severe weather alerts for staff",
+      "distribute emergency route diagrams"
+    ],
+    "queries": [
+      [
+        "Amir",
+        "Please retract the storm warnings.",
+        true,
+        1
+      ],
+      [
+        "Fen",
+        "Please retract the storm warnings.",
+        true,
+        2
+      ],
+      [
+        "Eve",
+        "I challenge the storm warnings.",
+        false,
+        null
+      ],
+      [
+        "Amir",
+        "I support distributing emergency route diagrams.",
+        false,
+        3
+      ],
+      [
+        "Fen",
+        "I support offline forecasts.",
+        false,
+        0
+      ],
+      [
+        "Amir",
+        "Remove R3.",
+        true,
+        null
+      ],
+      [
+        "Eve",
+        "Withdraw R1.",
+        true,
+        0
+      ],
+      [
+        "Fen",
+        "I oppose that request.",
+        false,
+        null
+      ]
+    ]
+  }
+]
