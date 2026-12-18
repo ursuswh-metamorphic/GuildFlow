@@ -58,33 +58,49 @@ main{margin:24px auto}
 .row{gap:4px 12px;padding:10px 0}
 }
 @media(max-width:365px){header strong{font-size:18px}header label{font-size:13px}header select{padding:3px}}
+.next{background:var(--violet);color:white;padding:12px 20px;margin:0 0 16px;border-radius:6px}
+summary{color:var(--violet);background:transparent;padding-left:0}
+.reader{margin:auto;max-width:1500px;display:grid;grid-template-columns:216px minmax(0,1fr)}
+nav{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:50px 20px;border:0}
+nav>small{margin-bottom:18px}
+nav button{padding:12px 14px;border-bottom:none;border-left:2px solid var(--rule);text-align:left;color:var(--ink)}
+nav button small{display:block;font-size:11px}
+nav button[aria-current]{background:#ede4f3;border-color:var(--violet)}
+@media(max-width:1060px){
+.reader{display:block}
+nav{display:grid;grid-template-columns:repeat(3,1fr);padding:10px 4% 0}
+nav>small{display:none}
+nav button{font-size:14px;padding:6px}
+}
+@media(max-width:530px){nav{grid-template-columns:repeat(2,1fr)}nav button{min-height:46px}}
 </style>
 <header>
 <strong><svg width="28" height="32" viewBox="0 0 28 32" aria-hidden="true"><path d="M2 29V10Q2 3 9 3H26M10 29V16Q10 11 15 11H26M18 29V22Q18 19 22 19H26" stroke="#fc9478" stroke-width="4" fill="none"/></svg>GuildFlow</strong>
 <span>Synthetic · Aevum testnet · No real value</span>
 <label>View as <select><option>Client</option><option>Contributor</option><option>Resolver</option></select></label>
 </header>
-<nav aria-label="Workspace"></nav>
-<main></main>
+<div class="reader"><nav aria-label="Discussion threads"></nav>
+<main></main></div>
 <script>
 const nav=document.querySelector('nav'),main=document.querySelector('main'),role=document.querySelector('select');
 const labels={home:'Brief',work:'Milestone',ai:'AI review',terms:'Agreement',proof:'Evidence',funds:'Escrow'};
 let tab='home',note='';
 const roles=[
-['Check delivery against v2','Inspect PR #42 before deciding whether to accept the submitted work.','proof','Inspect evidence'],
+['Check delivery against v2','Inspect PR #42 before deciding whether to accept the submitted work.','proof','Inspect PR #42'],
 ['Clarify the export fields','Check the missing column against v2 before providing more evidence.','ai','Review the thread'],
 ['Examine the missing column','Only 0.3 tUSD8 is disputed. Compare the competing claims against v2.','funds','Review the case']
 ];
-nav.innerHTML=Object.entries(labels).map(([id,label])=>'<button data-go="'+id+'">'+label+'</button>').join('');
+const topics={home:'What’s next?',work:'What’s due?',ai:'Public fields?',terms:'Which version?',proof:'What’s verified?',funds:'What’s unpaid?'};
+nav.innerHTML='<small>Discussion index</small>'+Object.entries(topics).map(([id,label])=>'<button data-go="'+id+'"><small>'+labels[id]+'</small>'+label+'</button>').join('');
 function render(){
 const [action,next,to,cta]=roles[role.selectedIndex];
 const views={
-home:['Northstar launch',action,next,[['M1 · Delivery','Pending acceptance'],['PR #42','Source verified'],['Escrow · 3 tUSD8','1.8 outstanding · 0.3 disputed']],'Read the handoff','1.2 tUSD8 was paid. Of the 1.8 outstanding, 1.5 is submitted and 0.3 is disputed over a missing export column.'],
+home:['Northstar launch',action,next,[['M1 · Delivery','Pending acceptance'],['PR #42','Source verified'],['Escrow · 3 tUSD8','1.8 tUSD8 outstanding, of which 0.3 tUSD8 is disputed']],'Read the handoff','1.2 tUSD8 was paid. Of the 1.8 tUSD8 outstanding, 1.5 tUSD8 is submitted and 0.3 tUSD8 is disputed over a reported missing export column.'],
 work:['M1 · Delivery','Review the export','The contributor submitted PR #42. The client still needs to review the delivery against active v2.',[['Prepare export','Submitted'],['Check missing column','Disputed'],['Client acceptance','Pending']],'Open task checklist','<label><input type="checkbox"> I compared the export with v2</label><br>Local checklist only. This does not accept delivery.'],
-ai:['Scope review','Which fields are public?','AI suggestion · Include only public fields in the export. Lin’s message supports the restriction but leaves the column list open.',[['Source','Lin · message 01'],['Conflict','One column is missing'],['Human confirmation','Pending']],'Draft clarification','<label>Private draft · not sent<textarea rows="3">Which fields should the export include? Please list them by name.</textarea></label>'],
+ai:['Scope review','Which fields are public?','AI suggestion · Include only public fields in the export. Lin’s message supports the restriction but leaves the column list open.',[['Source','Lin · message 01'],['Reported discrepancy','Client reports a missing column'],['Human confirmation','Pending']],'Draft clarification','<label>Private draft · not sent<textarea rows="3">Which fields should the export include? Please list them by name.</textarea></label>'],
 terms:['Agreement','Delivery scope','Active v2 governs this delivery. Proposed v3 needs human review and all required signatures. Funded terms stay locked.',[['v2 · Active','Provide an export'],['v3 · Proposed','Export public fields only']],'Compare v2 and v3','<b>Added in v3</b> · Restrict the export to public fields. No column list was supplied. A vote alone cannot activate this proposal.'],
 proof:['Evidence','PR #42','The GitHub source was verified. Authorship and quality still require human review.',[['Source','GitHub · PR #42'],['Verification','Source verified'],['Delivery acceptance','Pending']],'Inspect provenance','M1 · Delivery links this record to the export. No proof of inclusion is supplied here. Read the change against active v2 before acceptance.'],
-funds:['Escrow','1.8 tUSD8 outstanding','The missing export column affects only 0.3 tUSD8. The remaining 1.5 awaits client review.',[['Budget','3 tUSD8'],['Paid','1.2 tUSD8'],['Submitted','1.5 tUSD8'],['Disputed','0.3 tUSD8']],'Review dispute','Client · The export lacks a column.<br>Contributor · The field may be private.<br>Resolver · Check evidence under v2. Only the disputed tranche is in scope.']
+funds:['Escrow','1.8 tUSD8 outstanding','The reported missing export column affects only 0.3 tUSD8. The remaining 1.5 tUSD8 awaits client review.',[['Budget','3 tUSD8'],['Paid','1.2 tUSD8'],['Submitted','1.5 tUSD8'],['Disputed','0.3 tUSD8']],'Review dispute','Client · The export lacks a column.<br>Contributor · The field may be private.<br>Resolver · Check evidence under v2. Only the disputed tranche is in scope.']
 };
 const [title,heading,description,rows,button,more]=views[tab];
 nav.querySelectorAll('button').forEach(b=>b.dataset.go===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
@@ -95,16 +111,19 @@ main.innerHTML=`<div data-view="${tab}">
 ${Array.from({length:10},(_,i)=>`<path d="M${i*5} 90 Q${60+i*5} -8 ${112+i*5} 53 T${180+i*2} 60" stroke="#42284b" fill="none" stroke-width="1.7"/>`).join('')}</svg></div>
 <section><article><small>${role.value} · ${labels[tab]}</small>
 <h2>${heading}</h2><p>${description}</p>
+${tab==='home'?'<button class="next" data-link="'+to+'">'+cta+' →</button>':''}
 ${rows.map(([k,v])=>`<div class="row"><span>${k}</span><b>${v}</b></div>`).join('')}
 <details><summary data-action>${button}</summary><p>${more}</p></details></article>
 <aside><small>01 &nbsp; Original message · Lin</small>
 <blockquote>“Export public fields only”</blockquote>
-<hr><small>AI note · advisory</small><p>Proposed v3 echoes Lin’s request. <b>Unclear</b> · Does the missing column contain private data?</p>
+<hr><small>AI note · advisory</small><p>Proposed v3 echoes Lin’s request. <b>Unclear</b> · Does the disputed column contain private data?</p>
 <em>v2 remains binding.</em><br>
-<button data-link="${tab==='home'?to:tab==='ai'?'terms':'ai'}">${tab==='home'?cta:tab==='ai'?'Compare versions':'Review scope'} →</button></aside></section>
+<button data-link="${tab==='ai'?'terms':'ai'}">${tab==='ai'?'Compare versions':'Review scope'} →</button></aside></section>
 <footer><strong>${role.value} · Next</strong><span>${next}</span></footer></div>`;
 const draft=main.querySelector('textarea');if(draft){if(note)draft.value=note;draft.oninput=()=>note=draft.value}
 }
 document.addEventListener('click',e=>{const id=e.target.dataset.go||e.target.dataset.link;if(id){tab=id;render();main.querySelector('h1').focus();scrollTo(0,0)}});
 role.onchange=()=>{note='';render()};render();
 </script></html>
+
+

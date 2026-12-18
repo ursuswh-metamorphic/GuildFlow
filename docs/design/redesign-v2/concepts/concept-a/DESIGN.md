@@ -27,3 +27,6 @@ Chrome through Playwright opened each of six screens, invoked each primary actio
 
 Source checks on 18 December 2026 through the design MCPs yielded a locked Xero login in Refcat, an onboarding welcome rather than a ledger from Made Good Designs, and [Autonomous](https://becomeautonomous.com/) marketing metadata from Inspo. None supplied a transaction detail pattern for this scenario. No visual assets were imported.
 
+## Round 2 · Distinguish the next review from the balance
+
+The critic flagged an ambiguous review amount and the missing M1 route at 390px. The balance now decomposes 1.8 into 1.5 awaiting review and 0.3 disputed. Client review names M1 and its 1.5 allocation. The first ledger entry now opens that milestone. Statement, Milestone and Escrow form the main index. Supporting documents follow the ledger with direct links inside related entries. This saves a row on mobile but the global AI link requires scrolling. The total budget appears once to retain a denominator for the allocation line.

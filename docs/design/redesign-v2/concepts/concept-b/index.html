@@ -58,6 +58,14 @@ aside h3{margin:0}
 aside p,footer{color:var(--muted);font-size:14px}
 footer{border-top:1px solid;padding:16px 0 30px;margin-top:40px}
 @media(max-width:850px){.layout{grid-template-columns:1fr;gap:22px}nav{display:grid;grid-template-columns:repeat(3,1fr)}nav button{padding:0 3px;min-height:44px;font-size:14px}.strip{font-size:11px;letter-spacing:0;padding-top:14px}.hero{padding:18px}.hero>div{max-width:100%}.hero>svg{height:66px;top:4px;right:2px}.hero small{max-width:70%;min-height:40px;display:flex;align-items:center}.brand{font-size:19px;gap:6px}.bar label{font-size:0}.bar select{font-size:14px;padding:0 4px}.bar{padding:8px 0}.layout{margin-top:16px}.line{font-size:15px}.line b{font-size:16px}.line i{max-width:42%;text-align:right}.line i:after{content:none}}
+.receipt{display:none}
+@media(max-width:850px){
+.receipt{display:flex;width:100%;justify-content:space-between;text-align:left;color:#fff;background:var(--ink);padding:14px 18px;line-height:1.35}
+.receipt:hover{background:#3e5148}
+.receipt span:last-child{color:var(--signal);white-space:nowrap;font-size:14px}
+.receipt small{display:block;color:#cfddd5;font-size:12px;letter-spacing:0;margin-bottom:3px}
+.receipt em{display:block;font-size:14px;font-style:normal;font-weight:400}
+}
 </style>
 <header>
 <div class="wrap">
@@ -99,6 +107,7 @@ function render(){
  ];
  main.innerHTML='<section data-view="'+screen+'"><div class="strip"><span>Northstar launch / '+views[screen]+'</span><span>Testnet · Synthetic</span></div>'+
  '<h1 tabindex="-1">'+(screen==='home'?'Northstar launch':views[screen])+'</h1><div class="layout"><div><div class="hero">'+art+'<div><small>'+role.value+' / M1 · Delivery</small><h2>'+title+'</h2><p>'+text+'</p><button class="cta" data-action="inspect" aria-expanded="false" aria-controls="brief">'+action+' +</button></div><section id="brief" class="note" hidden><p>'+detail+'</p><button data-link="'+to+'">Open '+views[to]+' →</button></section></div>'+
+ (screen==='funds'?'':'<button class="receipt" data-link="funds"><span><small>v2 active · Testnet</small>1.8 tUSD8 unpaid<em>Includes 0.3 tUSD8 disputed</em></span><span>Escrow →</span></button>')+
  '<h3>Related work</h3>'+routes.filter(([key])=>key!==screen).map(([key,name,status,state])=>'<button class="line" data-link="'+key+'"><span><b>'+name+'</b><small>'+status+'</small></span><i>'+state+'</i></button>').join('')+'</div>'+
  '<aside><h3>Escrow · v2 active</h3><div class="amount">1.8 <span>tUSD8</span></div><small>Outstanding / 3 funded</small><div class="barcode" aria-hidden="true"></div>'+
  [['Paid','1.2'],['Submitted','1.5'],['Disputed','0.3'],['Refunded','0']].map(([label,value])=>'<div class="line"><span>'+label+'</span><b>'+value+' tUSD8</b></div>').join('')+
@@ -110,3 +119,4 @@ document.addEventListener('click',event=>{const el=event.target.closest('[data-g
 role.onchange=()=>{screen='home';render()};
 render();
 </script></html>
+

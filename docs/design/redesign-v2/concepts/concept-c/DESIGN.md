@@ -4,7 +4,7 @@
 
 ## Why a marked-up document
 
-The question here is whether an omitted export column was required. A chat log makes people reconstruct that argument. This layout keeps the source sentence, the assistant's interpretation and the active version in one reading path. The project brief changes by role. A client checks the submission, a contributor clarifies scope, and the resolver compares claims about just the disputed portion. The six tabs represent the documents needed to make a decision. Opening a detail has no financial effect.
+The question here is whether an omitted export column was required. A chat log makes people reconstruct that argument. This layout keeps the source sentence, the assistant's interpretation and the active version in one reading path. The project brief changes by role. A client checks the submission, a contributor clarifies scope, and the resolver compares claims about just the disputed portion. Six discussion questions index the documents needed to make a decision. Opening a detail has no financial effect.
 
 ## Research record · 18 December 2026
 
@@ -15,7 +15,7 @@ The question here is whether an omitted export column was required. A chat log m
 
 ## System
 
-Warm paper #fffaf1, ink #332339, annotation #ede4f3, action #673b85 and correction #a43633. Georgia titles contrast with Arial body and Courier labels. The original three-stroke mark and overlapping curves suggest multiple viewpoints, with no numeric meaning. Content width is limited to 1100px. A 1.6 to 1 split becomes a single reading column below 801px, with a two-row index and no hidden tabs. Native disclosure and focus outlines carry the interactions. No remote fonts, telemetry, animation or runtime dependencies.
+Warm paper #fffaf1, ink #332339, annotation #ede4f3, action #673b85 and correction #a43633. Georgia titles contrast with Arial body and Courier labels. The original three-stroke mark and overlapping curves suggest multiple viewpoints, with no numeric meaning. Content width is limited to 1100px. A 1.6 to 1 split becomes a single reading column below 801px, with a two-column index at phone widths and no hidden questions. Native disclosure and focus outlines carry the interactions. No remote fonts, telemetry, animation or runtime dependencies.
 
 ## Reproduction and limits
 
@@ -23,3 +23,11 @@ Open index.html in Chrome. Switch preview roles on Brief, open the task checklis
 
 Chrome via Playwright opened each data-go view and its data-action disclosure at 1440×900, 390×844 and 320×844. No document overflow after opening. AxeBuilder with wcag2a, wcag2aa, wcag21a and wcag21aa found zero violations on those six open states at 390. These are script results. No physical devices or human participants.
 
+
+## Round two response
+
+- High severity on the brief. The abbreviated figure could be read as 2.1 outstanding. Explicit units and “of which” tie the disputed 0.3 tUSD8 to the 1.8 tUSD8 outstanding.
+- The client had to scroll past the entire annotation to inspect PR #42 on the phone. The primary link now sits immediately under the instruction, visible at 390×844. The secondary handoff is quieter.
+- AI review previously treated an alleged missing column as fact. The client now owns the report and the discrepancy remains open.
+- The top tabs competed with the reader. A discussion index now groups the work around questions. Retained short domain names above them to aid experienced users. At 390px, this costs one extra row.
+- Repeated Chrome navigation and disclosure checks at 1440, 1024, 768, 390 and 320. No document overflow and no tagged axe violations across the six open states at 390. Reviewed regenerated desktop and phone brief captures.
