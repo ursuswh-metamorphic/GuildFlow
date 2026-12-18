@@ -26,5 +26,5 @@ for(const width of [1440,1024,768,390,320]){
  runs.push({width,...result});await ctx.close();
 }
 console.table(runs);
-writeFileSync("docs/design/redesign-v2/benchmarks/"+process.argv[2]+".json",JSON.stringify(runs,null,2));
+writeFileSync("docs/design/redesign-v2.1/benchmarks/"+process.argv[2]+".json",JSON.stringify(runs,null,2));
 }finally{await browser.close()}

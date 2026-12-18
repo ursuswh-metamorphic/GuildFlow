@@ -1,3 +1,4 @@
+import { TermsImpact } from "./terms-impact";
 import { units, type Schema } from "../lib/api";
 import { Detail, Json } from "./ui";
 
@@ -19,6 +20,10 @@ export function ProposalReview({
         activate an agreement or move funds. Every fixed party must sign a
         matching commitment before activation.
       </p>
+      {baseline ? (
+        <TermsImpact before={baseline.milestones} after={changes.milestones ?? []}
+          removed={changes.removeMilestoneIds ?? []} labels={["Signed v" + proposal.baseVersion, "Proposed"]} />
+      ) : <p className="notice">The active baseline is unavailable for this proposal. Check its base version before relying on changes.</p>}
       {(["scope", "acceptanceCriteria"] as const).map((field) =>
         changes[field] != null ? (
           <div className="diff" key={field}>

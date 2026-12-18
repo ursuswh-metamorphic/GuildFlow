@@ -4,7 +4,7 @@ import {mkdirSync,writeFileSync} from 'node:fs';
 const phase=process.argv[2] || "ci";
 if(!/^[a-z0-9-]+$/.test(phase)) throw Error("Invalid capture folder");
 const stress=phase==="stress";
-const out=phase==="ci"?"test-results/roles":"docs/design/redesign-v2/screenshots/"+phase;
+const out=phase==="ci"?"test-results/roles":"docs/design/redesign-v2.1/screenshots/"+phase;
 mkdirSync(out,{recursive:true});
 const b=await chromium.launch({channel:process.env.CI?undefined:"chrome"});
 try{
@@ -26,20 +26,51 @@ const versions=["2","1"].map(version=>({
  id:"a"+version,version,status:version==="2"?"ACTIVE":"SUPERSEDED", signatures:parties,
  manifest:{title:"Northstar delivery",scope:version==="2"?"Deliver the export and column dictionary.":"Deliver the export.",acceptanceCriteria:"Match the agreed schema.",milestones:[]}
 }));
+mkdirSync("docs/design/redesign-v2.1/benchmarks",{recursive:true});
 const results=[];
+const decisionHash="0x"+"d".repeat(64);
+if(stress){
+ milestone.client=addr(1);
+ for(const version of versions){
+  const m={...milestone,scope:"Public fields only "+"Schema".repeat(60),acceptanceCriteria:"Check column names",
+    submissionDeadline:version.version==="2"?"1810000000":"1800000000",token:project.token,
+    allocations:tranches.map(({payee,amount,fallbackPayeeBps})=>({payee,amount,fallbackPayeeBps}))};
+  Object.assign(version.manifest,{client:addr(1),contributors:[addr(4),addr(5),addr(6)],resolver:addr(3),signDeadline:"1790000000",milestones:[m]});
+  version.signatures=[{signer:addr(1)}];
+ }
+}
 for(const role of ["landing","CLIENT","RESOLVER"]){
 const ctx=await b.newContext({viewport:{width:1440,height:900},reducedMotion:"reduce"});
 
+if(role==="CLIENT"&&phase!=="ci")await ctx.tracing.start({screenshots:false,snapshots:true});
 const page=await ctx.newPage();page.setDefaultTimeout(5000);const errors=[];page.on("pageerror",e=>{errors.push(e.message);console.error(e.message)});
 let attempted=false,complete=false,stale=false;
 await page.route("**/api/v1/**",route=>{
  const req=route.request(),name=new URL(req.url()).pathname.split("/").pop();
  if(role==="landing")return route.fulfill({status:401,json:{}});
  if(req.method()!=="GET"){
- if(name!=="tx-intents"||req.postDataJSON().action!=="ACCEPT")errors.push("unexpected mutation");
+ if(role==="RESOLVER" && name==="decision-draft"){
+  expect(req.postDataJSON()).toMatchObject({payee:addr(5),milestoneId,awardPayeeUnits:"100000",evidenceIds:["42"]});
+  return route.fulfill({json:{hash:decisionHash}});
+ }
+ if(role==="RESOLVER" && name==="tx-intents"){
+  expect(req.postDataJSON()).toEqual({action:"RESOLVE",payee:addr(5),milestoneId,awardPayeeUnits:"100000",decisionHash});
+  attempted=true;return route.fulfill({status:503,json:{message:"Synthetic RPC unavailable"}});
+ }
+ if(name!=="tx-intents" ||req.postDataJSON().action!=="ACCEPT")errors.push("unexpected mutation");
  attempted=true;return route.fulfill({status:503,json:{message:"Synthetic RPC unavailable"}});
  }
  const json={"execution-reviews":[],assessments:[],witnesses:[],agreements:{items:versions},intelligence:{events:[{id:"e",participantId:"u0",sequence:1,baseVersion:"2",observedAt:"2026-12-18T00:00:00Z",message:"Export public fields only"}],issues:[],analyses:[],providerConfigured:false,nextSequence:2},"evidence-matrix":{rows:[]},me:{user:{id:parties.find(p=>p.role===role).userId,email:"synthetic@example.com",displayName:role==="CLIENT"?"Lin":"Ren"},wallets:[],csrfToken:"synthetic"},projects:{items:[project]},[id]:project,settlement:complete?{...settlement,milestones:[{...milestone,tranches:tranches.map(t=>({...t,submittedAt:"1800000000",submissionRoot:"0x"+"b".repeat(64)}))}]}:settlement,proposals:{items:[{id:"change",rationale:"Review export criteria",status:"OPEN",type:"AMENDMENT",baseVersion:"2",votes:[],electorate:["u1"],changes:{scope:"Export public fields only",milestones:[]}}]},milestones:{items:[{milestone}]},sync:{status:stale?"UNINDEXED":"CURRENT",confirmedThrough:"81",missingManifestVersions:[],reorgCount:0},disputes:{items:[{milestoneId,tranche:tranches[1]}]},evidence:{items:[{id:"42",record,acceptance:"ON_CHAIN_SUBMISSION_FACT_SEPARATE"}]}}[name]||{items:[]};
+ if(stress && name==="milestones")Object.assign(json.items[0],{id:"m1",revision:1});
+ if(stress && name==="freshness")return route.fulfill({json:{analysisId:"saved",state:"CURRENT",actionable:true}});
+ if(stress && name==="intelligence"){
+  json.issues=[{id:"scope",title:"Public or private export?"}];
+  json.events[0].issueId="scope";
+  json.analyses=[{id:"saved",status:"SUCCEEDED",issueId:"scope",baseVersion:"2",sequence:2,
+    result:{analysis:{requirements:[],questions:["Which fields are public?"],scope:{label:"UNCERTAIN",explanation:"The field list is missing.",agreementCitations:[]},relations:[]},
+    impacts:[],when:{decision:"ASK",explanation:"Clarify the scope."}}}];
+ }
+ if(stress && name==="proposals")json.items.push({...json.items[0],id:"other",rationale:"Alternate scope",changes:{scope:"Include date only"}});
  return route.fulfill({json});
 });
 await page.goto(phase==="before"?"http://127.0.0.1:3198":"http://127.0.0.1:3197");
@@ -47,6 +78,9 @@ async function take(name){
  for(const width of [1440,1024,768,390,320]){
  await page.setViewportSize({width,height:width===390?844:900});
  await page.evaluate(async()=>{await document.fonts.ready;scrollTo(0,0)});
+ if(name==="preview")await page.locator(".split-preview").evaluate(el=>el.scrollIntoView({block:"center"}));
+ if(name==="terms")await page.getByText("Modified · Delivery",{exact:true}).first().evaluate(el=>el.scrollIntoView({block:"start"}));
+ if(name==="questions")await page.locator(".negotiation").evaluate(el=>el.scrollIntoView({block:"start"}));
  await page.screenshot({path:out+"/"+name+"-"+width+".png"});
  if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth))errors.push(name+" overflow "+width);
  const clipped=await page.locator(".record-state *").evaluateAll(nodes=>nodes.some(el=>el.clientWidth>0 && el.scrollWidth>el.clientWidth+1));
@@ -62,7 +96,7 @@ await page.locator(".project-picker select").selectOption(id);await page.locator
 const nav=name=>page.getByRole("navigation",{name:"Workspace"}).getByRole("button",{name,exact:true}).click();
 if(role==="CLIENT"){
 await take("client-home");
-if(["before","after"].includes(phase)){
+if(["base","after"].includes(phase)){
   for(const width of [1440,1024,768,390,320]){
     await page.setViewportSize({width,height:900});
     for(const [label,detail] of [
@@ -76,15 +110,17 @@ if(["before","after"].includes(phase)){
       const start=performance.now();
       const menuButton=page.getByRole("button",{name:/Menu/});
       const mobile=await menuButton.isVisible();
-      if(mobile)await menuButton.click();
-      await nav(label);
+      const shortcut=page.locator(".journey").getByTitle(label,{exact:true});
+      const direct=await shortcut.isVisible();
+      if(direct)await shortcut.click();
+      else {if(mobile)await menuButton.click();await nav(label);}
       const target=page.locator("summary,button.record").filter({hasText:detail}).first();
       await target.click();
       if(label==="Evidence center"){
         await expect(page.getByRole("dialog")).toBeVisible();
         await page.keyboard.press("Escape");
       }else await expect(target.locator("..")).toHaveAttribute("open","");
-      results.push({width,label,clicks:mobile?3:2,ms:Math.round(performance.now()-start)});
+      results.push({width,label,clicks:mobile&&!direct?3:2,ms:Math.round(performance.now()-start)});
       if(label==="Agreement center"){
         await expect(page.locator(".diff").first()).toBeVisible();
         if(phase==="after"){
@@ -96,7 +132,7 @@ if(["before","after"].includes(phase)){
       }
     }
   }
-  writeFileSync("docs/design/redesign-v2/benchmarks/"+phase+"-workflow.json",JSON.stringify(results,null,2));
+  writeFileSync("docs/design/redesign-v2.1/benchmarks/"+phase+"-workflow.json",JSON.stringify(results,null,2));
   await page.setViewportSize({width:1440,height:900});
 }
 
@@ -118,12 +154,59 @@ await page.getByRole("button",{name:"Refresh",exact:true}).click();
 await expect(review).toBeEnabled();
 await take("client-ready");
 await review.click();await expect(page.getByText("Synthetic RPC unavailable").first()).toBeVisible();expect(attempted).toBe(true);
-await nav("Agreement center");await page.getByText("AMENDMENT · OPEN",{exact:true}).click();
+await nav("Agreement center");if(stress){
+ const signer=page.getByText("Signer records · 1 of 5",{exact:true}).first();
+ await signer.click();await expect(signer.locator("..")).toContainText("No signature in this record");
+ await page.getByText("Compare v1 and v2",{exact:true}).click();
+ await page.getByText("Modified · Delivery",{exact:true}).first().click();
+ await expect(page.getByText("Submit by",{exact:true}).first()).toBeVisible();
+ await take("terms");
+ await expect(page.locator("summary").filter({hasText:"AMENDMENT · OPEN"})).toHaveCount(2);
+}
+await page.locator("summary").filter({hasText:"AMENDMENT · OPEN"}).first().click();
 await expect(page.getByText("Export public fields only",{exact:true})).toBeVisible();
 await take("proposal");
-stale=true;await page.getByRole("button",{name:"Refresh",exact:true}).click();await expect(page.locator(".sync-state")).toContainText("UNINDEXED");
-}else{await expect(page.getByRole("button",{name:"Client acceptance",exact:true})).toHaveCount(0);await nav("Resolution file");await page.getByText("DISPUTED",{exact:true}).first().waitFor();await take("resolver");await expect(page.locator("select[name=case]")).toContainText(milestoneId+" · v2")}
+if(stress){
+ await nav("Agreement intelligence");
+ await page.locator(".intelligence-discussion select").first().selectOption("scope");
+ const message=page.locator("textarea[name=message]");
+ await message.fill("Existing draft.");
+ const draft=page.getByRole("button",{name:"Draft question"});
+ await draft.press("Enter");await expect(message).toBeFocused();
+ await expect(message).toHaveValue(/^Existing draft\.\n.*Which fields are public\?$/);
+ await expect(draft).toBeDisabled();await take("questions");
 }
+stale=true;await page.getByRole("button",{name:"Refresh",exact:true}).click();await expect(page.locator(".sync-state")).toContainText("UNINDEXED");
+}else{await expect(page.getByRole("button",{name:"Client acceptance",exact:true})).toHaveCount(0);await nav("Resolution file");await page.getByText(/^DISPUTED ·/).first().waitFor();await take("resolver");
+const share=page.locator("select[name=case]");
+await expect(share).toContainText(milestoneId+" · v2");
+if(phase!=="base"){
+await page.setViewportSize({width:320,height:900});
+await share.selectOption({index:1});
+const award=page.locator("input[name=award][inputmode=decimal]");
+await expect(award).toHaveValue("");
+await page.locator("input[name=citation]").check();
+if(!stress){
+ for(const [value,expected] of [["0","Client refund 0.3"],["0.1","Client refund 0.2"],["0.4","exceeds"]]){
+ await award.fill(value);await expect(page.locator(".split-preview")).toContainText(expected);
+ }
+}
+await award.fill("0.1");
+await take("preview");
+await share.selectOption("");await expect(award).toHaveCount(0);
+await share.selectOption({index:1});await expect(award).toHaveValue("");
+await expect(page.locator("input[name=citation]")).not.toBeChecked();
+await page.locator("input[name=citation]").check();await award.fill("0.1");
+const form=page.locator("form:has(select[name=case])");
+await form.locator("textarea[name=rationale]").fill("Signed criteria compared with the submitted export.");
+page.once("dialog",dialog=>dialog.accept());
+await form.locator("button[type=submit]").click();
+await page.getByRole("button",{name:"Check transaction details"}).click();
+await expect(page.getByRole("dialog")).toContainText("Synthetic RPC unavailable");
+expect(attempted).toBe(true);
+}}
+}
+if(role==="CLIENT"&&phase!=="ci")await ctx.tracing.stop({path:out+"/client.zip"});
 console.log(role,errors);if(errors.length)process.exitCode=1;await page.close();
 }
 }finally{await b.close()}

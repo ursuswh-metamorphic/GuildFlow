@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Delivery review · GuildFlow</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6ef;color:#192a27;font:17px/1.5 system-ui}header{padding:16px 5%;display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#192a27;color:#fff}header b{color:#dfff59;margin-right:auto}button,select,summary{cursor:pointer;min-height:46px;padding:10px;font:inherit}button{color:inherit;background:transparent;text-align:left;border:0;border-bottom:1px solid #89978c}h2:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #295ebd}main{margin:auto;max-width:1150px;padding:3vw 5%}h1,h2{line-height:1.12;letter-spacing:-.035em;margin:.5em 0}h1{font-size:clamp(32px,5vw,60px)}h2{font-size:clamp(26px,3vw,39px)}small{font:600 13px monospace}section{border-block:2px solid;padding:20px 0}article{display:grid;grid-template-columns:1fr 2fr;gap:32px;margin-top:26px}nav{display:grid;align-content:start}button[aria-current=step]{background:#dfff59;font-weight:bold}#advance{background:#192a27;color:white;padding-inline:20px}details{margin-bottom:16px}summary{padding-left:0}aside{background:#e6ebe1;padding:14px}p{max-width:55ch}@media(max-width:700px){article{display:block}section{margin-top:20px}header{font-size:14px}nav{grid-template-columns:repeat(3,1fr)}nav button{font-size:14px;padding:7px}}
+</style>
+<header><b>GuildFlow</b><label>Preview as <select><option>Client</option><option>Contributor</option><option>Resolver</option></select></label></header>
+<main><p><small>TESTNET / SYNTHETIC · NO REAL MONEY</small></p><h1>M1 · Delivery</h1>
+<aside>Funded under v2 · v2 active<br>1.800000 tUSD8 outstanding, including 0.300000 in dispute.</aside>
+<article><nav aria-label="Review steps"></nav><section><small id="step"></small><h2 tabindex="-1"></h2><p id="explain"></p><details><summary>Inspect the supporting record</summary><div id="extra"></div></details><button id="advance"></button><p role="status"></p></section></article></main>
+<script>
+const $=s=>document.querySelector(s),role=$("select");
+const records={
+Terms:["What was promised?","v2 requires an export and column dictionary. The signed wording does not classify the missing column.","Lin asked “Export public fields only.” Advisory AI suggestion — ask which columns are public. Votes cannot change the terms. Every fixed party must sign any amendment before activation. Funded M1 stays on v2."],
+Evidence:["Trace PR #42","GitHub source verified. Batch inclusion unchecked. Quality and acceptance still require separate review.","The client reports a missing column. The contributor says Lin asked for public fields only. Check the dictionary against v2. No conclusion follows from the account match."],
+Submission:["Inspect the submitted share","1.500000 tUSD8 awaits client review. The disputed share is outside this decision.","Submission root and deadline unavailable. Refresh before any acceptance. This preview cannot authorize a payment."],
+Response:["Prepare a response","Attach the PR record to a statement explaining how you interpreted Lin’s request.","Identify any unclassified fields. The statement does not change an anchored delivery, a payment deadline or an allocation."],
+Case:["Identify the contested work","Only the 0.300000 tUSD8 share is disputed. The parties disagree about the missing column.","Client reports an omission. Contributor cites the request to exclude private data. Compare the signed criterion with both accounts."],
+Impact:["Check decision limits","No verified chain time. No decision available. Only 0.300000 tUSD8 is in dispute. No award has been selected.","Compare both statements with the signed v2 criterion and PR evidence. Before the deadline only the named resolver can allocate this disputed amount. At expiry the signed fallback applies."]};
+const paths={Client:["Terms","Evidence","Submission"],Contributor:["Terms","Evidence","Response"],Resolver:["Case","Evidence","Impact"]};
+function show(i,move=true){
+const path=paths[role.value],r=records[path[i]];
+$("nav").replaceChildren(...path.map((n,j)=>{const b=document.createElement("button");b.textContent=(j+1)+" · "+n;b.onclick=()=>show(j);if(j===i)b.setAttribute("aria-current","step");return b}));
+$("#step").textContent=role.value+" / "+(i+1)+" of 3";$("h2").textContent=r[0];$("#explain").textContent=r[1];$("#extra").textContent=r[2];$("details").open=false;
+$("[role=status]").textContent="";$("#advance").textContent=i===2?"Finish preview":"Next · "+path[i+1]+" →";$("#advance").onclick=()=>{if(i<2)show(i+1);else $("[role=status]").textContent="End of preview. Nothing submitted or signed."};if(move){$("h2").focus({preventScroll:true});$("h2").scrollIntoView({block:"nearest"})}}
+role.onchange=()=>show(0,false);show(0,false);
+</script></html>

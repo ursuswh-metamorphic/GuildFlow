@@ -1,6 +1,12 @@
+import { TermsImpact } from "./terms-impact";
 import { useState } from "react";
 import { units, type Schema } from "../lib/api";
 import { Detail } from "./ui";
+function Amount({value}:{value:string}) {
+  return <strong className="term-value">{units(value).split(",").map((part,i)=>
+    <span key={i}>{i>0 && <>,<wbr/></>}{part}</span>)}</strong>;
+}
+
 export function VersionComparison({
   versions, active,
 }: {
@@ -23,7 +29,7 @@ export function VersionComparison({
       <div className="diff">
         <label className="field">Compare from
           <select value={previous.id} onChange={e=>setBaseId(e.target.value)}>
-            {alternatives.map(a=><option key={a.id} value={a.id}>v{a.version} · {a.status}</option>)}
+            {alternatives.map(a=><option key={a.id} value={a.id}>v{a.version} · {a.status} · {a.id.slice(0,8)}</option>)}
           </select>
         </label>
         <label className="field">Compare with
@@ -32,12 +38,14 @@ export function VersionComparison({
           </select>
         </label>
       </div>
+      <TermsImpact before={previous.manifest.milestones} after={current.manifest.milestones}
+        labels={["From v" + previous.version, "To v" + current.version]} />
       <p role="status">Scope {previous.manifest.scope===current.manifest.scope?"unchanged":"changed"} · Acceptance criteria {previous.manifest.acceptanceCriteria===current.manifest.acceptanceCriteria?"unchanged":"changed"}. Review each milestone and allocation below.</p>
       <div className="diff">
         {[previous, current].map((a) => (
           <section key={a.id}>
             <div className="kicker">
-              Version {a.version} · {a.status} {a.version===active && "· Active version"}
+              Version {a.version} · {a.status} {a.version===active && a.status==="ACTIVE" && "· Active version"}
             </div>
             <h3>{a.manifest.title}</h3>
             <p>{a.manifest.scope}</p>
@@ -46,8 +54,8 @@ export function VersionComparison({
               <div key={m.milestoneId}>
                 <strong>{m.title}</strong>
                 <p>Due {new Date(Number(m.submissionDeadline)*1000).toISOString()}</p>
-                <p>Budget {units(m.budget)} · Token {m.token}</p>
-                {m.allocations.map(row=><div className="line" key={row.payee}><code>{row.payee}</code><strong>{units(row.amount)}</strong></div>)}
+                <p>Budget <Amount value={m.budget}/></p><p>Token <code>{m.token}</code></p>
+                {m.allocations.map(row=><div className="term-share" key={row.payee}><code>{row.payee}</code><Amount value={row.amount}/></div>)}
                 <p>{m.scope}</p>
                 <p>{m.acceptanceCriteria}</p>
               </div>
