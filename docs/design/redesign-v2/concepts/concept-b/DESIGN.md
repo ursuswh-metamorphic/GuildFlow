@@ -27,3 +27,8 @@ Local Chrome via Playwright, file URL. Visit all six destinations by data-go at 
 
 ## Round 2 · 390px receipt visibility
 Accepted the high severity finding. In the original one-column order a reader could miss the dispute or assume the proposed terms were active. Added a compact dark receipt immediately below the brief on narrow layouts. It states v2 active, the unpaid total and the included disputed amount, with a single direct route to escrow. The detailed allocation remains lower on the page. The extra row pushes one related record down but avoids delaying the role-specific brief. The escrow view already shows the disputed amount and active version so it omits this shortcut.
+
+## Round 3 · claims and direct inspection
+Accepted the high severity trust finding. A missing column is the client’s allegation. The contributor’s response that the field was private is a synthetic counterstatement for this test only. Neither is adjudicated. The receipt and resolution limits remain separate from both. Removed assumptions of fault from related rows, resolver brief, AI and evidence. Direct PR inspection opens Evidence in one click from home and escrow. The client brief now follows that action. On contributor and resolver home the role brief remains first. This adds a button row at narrow widths. At 390px the client’s receipt still ends at y633 of 844.
+
+Chrome regression after revision covered six expandable brief views and five widths without document overflow. Checked both inspection paths at all widths for each role, 30 above-fold actions reaching the evidence view. At 390px the inspection button ends at y473 on client home and y545 on escrow. Expanded home and escrow at 1440 and 390 had no axe violations. No transfers or signed actions.

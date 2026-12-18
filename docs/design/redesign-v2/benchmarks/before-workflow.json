@@ -1,0 +1,182 @@
+[
+  {
+    "width": 1440,
+    "label": "Project & milestones",
+    "clicks": 2,
+    "ms": 99
+  },
+  {
+    "width": 1440,
+    "label": "Agreement intelligence",
+    "clicks": 2,
+    "ms": 91
+  },
+  {
+    "width": 1440,
+    "label": "Agreement center",
+    "clicks": 2,
+    "ms": 93
+  },
+  {
+    "width": 1440,
+    "label": "Evidence center",
+    "clicks": 2,
+    "ms": 94
+  },
+  {
+    "width": 1440,
+    "label": "Escrow ledger",
+    "clicks": 2,
+    "ms": 109
+  },
+  {
+    "width": 1440,
+    "label": "Workspace",
+    "clicks": 2,
+    "ms": 90
+  },
+  {
+    "width": 1024,
+    "label": "Project & milestones",
+    "clicks": 2,
+    "ms": 53
+  },
+  {
+    "width": 1024,
+    "label": "Agreement intelligence",
+    "clicks": 2,
+    "ms": 56
+  },
+  {
+    "width": 1024,
+    "label": "Agreement center",
+    "clicks": 2,
+    "ms": 45
+  },
+  {
+    "width": 1024,
+    "label": "Evidence center",
+    "clicks": 2,
+    "ms": 65
+  },
+  {
+    "width": 1024,
+    "label": "Escrow ledger",
+    "clicks": 2,
+    "ms": 54
+  },
+  {
+    "width": 1024,
+    "label": "Workspace",
+    "clicks": 2,
+    "ms": 79
+  },
+  {
+    "width": 768,
+    "label": "Project & milestones",
+    "clicks": 3,
+    "ms": 73
+  },
+  {
+    "width": 768,
+    "label": "Agreement intelligence",
+    "clicks": 3,
+    "ms": 84
+  },
+  {
+    "width": 768,
+    "label": "Agreement center",
+    "clicks": 3,
+    "ms": 75
+  },
+  {
+    "width": 768,
+    "label": "Evidence center",
+    "clicks": 3,
+    "ms": 83
+  },
+  {
+    "width": 768,
+    "label": "Escrow ledger",
+    "clicks": 3,
+    "ms": 88
+  },
+  {
+    "width": 768,
+    "label": "Workspace",
+    "clicks": 3,
+    "ms": 117
+  },
+  {
+    "width": 390,
+    "label": "Project & milestones",
+    "clicks": 3,
+    "ms": 59
+  },
+  {
+    "width": 390,
+    "label": "Agreement intelligence",
+    "clicks": 3,
+    "ms": 88
+  },
+  {
+    "width": 390,
+    "label": "Agreement center",
+    "clicks": 3,
+    "ms": 84
+  },
+  {
+    "width": 390,
+    "label": "Evidence center",
+    "clicks": 3,
+    "ms": 84
+  },
+  {
+    "width": 390,
+    "label": "Escrow ledger",
+    "clicks": 3,
+    "ms": 136
+  },
+  {
+    "width": 390,
+    "label": "Workspace",
+    "clicks": 3,
+    "ms": 91
+  },
+  {
+    "width": 320,
+    "label": "Project & milestones",
+    "clicks": 3,
+    "ms": 68
+  },
+  {
+    "width": 320,
+    "label": "Agreement intelligence",
+    "clicks": 3,
+    "ms": 74
+  },
+  {
+    "width": 320,
+    "label": "Agreement center",
+    "clicks": 3,
+    "ms": 74
+  },
+  {
+    "width": 320,
+    "label": "Evidence center",
+    "clicks": 3,
+    "ms": 86
+  },
+  {
+    "width": 320,
+    "label": "Escrow ledger",
+    "clicks": 3,
+    "ms": 95
+  },
+  {
+    "width": 320,
+    "label": "Workspace",
+    "clicks": 3,
+    "ms": 125
+  }
+]

@@ -122,8 +122,6 @@ ${rows.map(([k,v])=>`<div class="row"><span>${k}</span><b>${v}</b></div>`).join(
 <footer><strong>${role.value} · Next</strong><span>${next}</span></footer></div>`;
 const draft=main.querySelector('textarea');if(draft){if(note)draft.value=note;draft.oninput=()=>note=draft.value}
 }
-document.addEventListener('click',e=>{const id=e.target.dataset.go||e.target.dataset.link;if(id){tab=id;render();main.querySelector('h1').focus();scrollTo(0,0)}});
+document.addEventListener('click',e=>{const trigger=e.target.closest('[data-go],[data-link]');if(!trigger)return;const id=trigger.dataset.go||trigger.dataset.link;if(id){tab=id;render();main.querySelector('h1').focus();scrollTo(0,0)}});
 role.onchange=()=>{note='';render()};render();
 </script></html>
-
-

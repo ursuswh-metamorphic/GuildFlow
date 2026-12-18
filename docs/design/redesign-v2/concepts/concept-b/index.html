@@ -59,6 +59,10 @@ aside p,footer{color:var(--muted);font-size:14px}
 footer{border-top:1px solid;padding:16px 0 30px;margin-top:40px}
 @media(max-width:850px){.layout{grid-template-columns:1fr;gap:22px}nav{display:grid;grid-template-columns:repeat(3,1fr)}nav button{padding:0 3px;min-height:44px;font-size:14px}.strip{font-size:11px;letter-spacing:0;padding-top:14px}.hero{padding:18px}.hero>div{max-width:100%}.hero>svg{height:66px;top:4px;right:2px}.hero small{max-width:70%;min-height:40px;display:flex;align-items:center}.brand{font-size:19px;gap:6px}.bar label{font-size:0}.bar select{font-size:14px;padding:0 4px}.bar{padding:8px 0}.layout{margin-top:16px}.line{font-size:15px}.line b{font-size:16px}.line i{max-width:42%;text-align:right}.line i:after{content:none}}
 .receipt{display:none}
+.actions{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;margin-top:16px}
+.actions .cta{margin-top:0}
+.actions .extra{background:transparent;color:var(--ink);padding:0 4px;text-decoration:underline;text-underline-offset:4px}
+.actions .extra:hover{background:#eeffb1}
 @media(max-width:850px){
 .receipt{display:flex;width:100%;justify-content:space-between;text-align:left;color:#fff;background:var(--ink);padding:14px 18px;line-height:1.35}
 .receipt:hover{background:#3e5148}
@@ -83,7 +87,7 @@ const art='<svg viewBox="0 -15 240 240" aria-hidden="true" fill="none" stroke="#
 const next={
  Client:["Check the delivery","Review PR #42 against v2 before accepting the 1.5 tUSD8 submission.","Read the review brief","The source was verified. Client acceptance is pending. A separate 0.3 tUSD8 share is disputed.","proof"],
  Contributor:["Clarify the export","Compare Lin’s request with the submitted export before changing your work.","Read the request","Lin wrote “Export public fields only”. Verify which fields belong in v3 before editing.","ai"],
- Resolver:["Inspect the dispute","A missing export column affects 0.3 tUSD8. Check the active scope and evidence.","Read case limits","Only the disputed share is in scope. Timing and signed fallback need verification before any ruling.","funds"]
+ Resolver:["Inspect the dispute","The client disputes 0.3 tUSD8 over an export column. Compare both accounts.","Read case limits","Only the disputed share is in scope. Timing and signed fallback need verification before any ruling.","funds"]
 };
 let screen='home';
 nav.innerHTML=Object.entries(views).map(([key,name])=>'<button data-go="'+key+'">'+name+'</button>').join('');
@@ -91,22 +95,26 @@ function render(){
  const pages={
  home:next[role.value],
  work:["M1 · Delivery","Export handoff submitted. The client still needs to review 1.5 tUSD8 of work.","Inspect milestone tasks","Build export · PR #42 submitted. Confirm required columns · open clarification. Attach any correction as new evidence.","proof"],
- ai:["What counts as public?","AI suggestion · Ask Lin to name the included fields. The missing column may be intentional.","Show conversation source","Lin · “Export public fields only”. This suggestion needs human review. No decision recorded. The active terms remain v2.","terms"],
+ ai:["What counts as public?","AI suggestion · Ask Lin to name the included fields. Check the disputed column.","Show conversation source","Lin · “Export public fields only”. This suggestion needs human review. No decision recorded. The active terms remain v2.","terms"],
  terms:["v2 governs delivery","The proposed v3 narrows export scope. All parties must sign before activation. Funded terms stay locked.","Compare v2 and v3","Active v2 · Deliver a CSV export. Proposed v3 · Export public fields only. Field list unresolved. Votes are advisory.","ai"],
- proof:["PR #42 · CSV export","GitHub source verified. Client acceptance pending. Verification alone cannot establish quality or authorship.","Inspect evidence record","Recorded for M1 · Delivery. Source verified against GitHub. Inclusion proof unchecked. Review the missing column against active v2.","work"],
- funds:["0.3 tUSD8 in dispute","Missing export column · This share is included in 1.8 tUSD8 outstanding. The other shares are independent.","Inspect resolution limits","Only the assigned resolver may split this share before the deadline. Deadline and signed fallback unavailable. Refresh required before action.","terms"]
+ proof:["PR #42 · CSV export","GitHub source verified. Client acceptance pending. Verification alone cannot establish quality or authorship.","Inspect evidence record","Recorded for M1 · Delivery. Source verified against GitHub. Inclusion proof unchecked. Check the client’s claim against active v2.","work"],
+ funds:["0.3 tUSD8 in dispute","<b>Client</b> · Reports a missing export column.<br><b>Contributor</b> · Says the field was private.<br><br>Included in 1.8 tUSD8 outstanding under v2. Other shares remain independent.","Inspect resolution limits","Only the assigned resolver may split this share before the deadline. Deadline and signed fallback unavailable. Refresh required before action.","terms"]
  };
  const [title,text,action,detail,to]=pages[screen];
  for(const b of nav.children){if(b.dataset.go===screen)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}
+ const prioritizeProof=screen==='funds'||screen==='home'&&role.value==='Client';
+ const pr='<button class="cta inspect '+(prioritizeProof?'':'extra')+'" data-link="proof">Inspect PR #42 →</button>';
  const routes=[
  ["work","M1 · Delivery","1.5 tUSD8 submitted","Review pending"],
  ["proof","PR #42","Source verified","Acceptance pending"],
  ["terms","Agreement v2","Active · funded terms locked","v3 proposed"],
  ["ai","Public fields","Lin’s request · AI advisory","Clarify scope"],
- ["funds","Missing export column","0.3 tUSD8 disputed","Resolver review"]
+ ["funds","Export column dispute","0.3 tUSD8 disputed","Resolver review"]
  ];
  main.innerHTML='<section data-view="'+screen+'"><div class="strip"><span>Northstar launch / '+views[screen]+'</span><span>Testnet · Synthetic</span></div>'+
- '<h1 tabindex="-1">'+(screen==='home'?'Northstar launch':views[screen])+'</h1><div class="layout"><div><div class="hero">'+art+'<div><small>'+role.value+' / M1 · Delivery</small><h2>'+title+'</h2><p>'+text+'</p><button class="cta" data-action="inspect" aria-expanded="false" aria-controls="brief">'+action+' +</button></div><section id="brief" class="note" hidden><p>'+detail+'</p><button data-link="'+to+'">Open '+views[to]+' →</button></section></div>'+
+ '<h1 tabindex="-1">'+(screen==='home'?'Northstar launch':views[screen])+'</h1><div class="layout"><div><div class="hero">'+art+'<div><small>'+role.value+' / M1 · Delivery</small><h2>'+title+'</h2><p>'+text+'</p><div class="actions">'+
+ (prioritizeProof?pr:'')+
+ '<button class="cta '+(prioritizeProof?'extra':'')+'" data-action="inspect" aria-expanded="false" aria-controls="brief">'+action+' +</button>'+(screen==='home'&&!prioritizeProof?pr:'')+'</div></div><section id="brief" class="note" hidden><p>'+detail+'</p><button data-link="'+to+'">Open '+views[to]+' →</button></section></div>'+
  (screen==='funds'?'':'<button class="receipt" data-link="funds"><span><small>v2 active · Testnet</small>1.8 tUSD8 unpaid<em>Includes 0.3 tUSD8 disputed</em></span><span>Escrow →</span></button>')+
  '<h3>Related work</h3>'+routes.filter(([key])=>key!==screen).map(([key,name,status,state])=>'<button class="line" data-link="'+key+'"><span><b>'+name+'</b><small>'+status+'</small></span><i>'+state+'</i></button>').join('')+'</div>'+
  '<aside><h3>Escrow · v2 active</h3><div class="amount">1.8 <span>tUSD8</span></div><small>Outstanding / 3 funded</small><div class="barcode" aria-hidden="true"></div>'+

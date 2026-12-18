@@ -31,3 +31,16 @@ Chrome via Playwright opened each data-go view and its data-action disclosure at
 - AI review previously treated an alleged missing column as fact. The client now owns the report and the discrepancy remains open.
 - The top tabs competed with the reader. A discussion index now groups the work around questions. Retained short domain names above them to aid experienced users. At 390px, this costs one extra row.
 - Repeated Chrome navigation and disclosure checks at 1440, 1024, 768, 390 and 320. No document overflow and no tagged axe violations across the six open states at 390. Reviewed regenerated desktop and phone brief captures.
+
+## Round three response
+
+High severity · On mobile, tapping the small AI review label left the current screen unchanged. The delegated handler read the inner label instead of the enclosing button. It now uses closest on either navigation attribute. Playwright clicked each nested small element directly and checked the expected visible destination, starting with AI review. All 30 transitions passed across 1440, 1024, 768, 390 and 320px. No horizontal overflow after opening details. The six 390px open states had zero tagged axe violations. Regenerated all six desktop and phone viewport captures before opening details.
+
+| View | Desktop | Mobile |
+|---|---|---|
+| Brief | [1440](home-1440.jpg) | [390](home-390.jpg) |
+| Milestone | [1440](work-1440.jpg) | [390](work-390.jpg) |
+| AI review | [1440](ai-1440.jpg) | [390](ai-390.jpg) |
+| Agreement | [1440](terms-1440.jpg) | [390](terms-390.jpg) |
+| Evidence | [1440](proof-1440.jpg) | [390](proof-390.jpg) |
+| Escrow | [1440](funds-1440.jpg) | [390](funds-390.jpg) |
