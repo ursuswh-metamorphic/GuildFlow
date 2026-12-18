@@ -10,7 +10,7 @@ import { eventLink } from "./activity";
 
 type Ledger = Schema<"SettlementView">;
 export function Status({text}:{text:string}) {
-  return <Theme theme={neutralTheme} mode="dark"><Badge label={text.replaceAll("_"," ")} /></Theme>;
+  return <div className="record-state"><Theme theme={neutralTheme} mode="dark"><Badge label={text.replaceAll("_"," ")} /></Theme></div>;
 }
 export function DisputeWindow({ledger,id,tranche}:{ledger?:Ledger;id:string;tranche:Schema<"TrancheView">}) {
   if(tranche.state!=="DISPUTED")return null;

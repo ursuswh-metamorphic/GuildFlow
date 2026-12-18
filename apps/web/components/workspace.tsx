@@ -1969,7 +1969,7 @@ export default function Workspace() {
                   })}
                 </Detail>}
               <header className="page-head">
-                <h1>{section==="workspace" && project ? project.name : labels[section]}</h1>
+                <h1>{section==="workspace" && project ? <span className={project.name.length>50?"long-project":undefined}>{project.name}</span> : labels[section]}</h1>
               </header>
               {section==="inbox" ? <Activity key={identity.user.id} openIssue={()=>{}}/> : errors.project ? (
                 <Feedback error={errors.project} />

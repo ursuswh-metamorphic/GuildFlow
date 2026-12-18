@@ -1,0 +1,5 @@
+# C · Reconciliation desk
+
+The baseline mobile escrow repeats the RPC error in separate cards and leaves buyers unsure which totals are current. This prototype uses one shared ledger read state, hides the amount strip when unavailable and lets the user retry the current view. A segmented ledger shows 120 paid, 150 open and 30 disputed. The disputed portion belongs within the 180 outstanding. An ivory review slip contrasts with the active record and offers one inspection action. Role preview prioritizes a case for Ren, the submission for Ada and review for Lin. All records are synthetic. Unknown beneficiaries, deadlines and testimony remain missing. No approvals, transactions or correction persistence.
+
+The installed Astryx 0.7.28 CLI docs layout guide informs the shallow TopNav and 380px end panel budget. The panel moves after the record on mobile so evidence precedes actions. This static prototype uses native controls, original inline survey illustration and embedded GuildFlow OFL fonts. Its ledger is a summary only and must never become a payment authorization. The trade-off is persistent financial context taking vertical space during text review.

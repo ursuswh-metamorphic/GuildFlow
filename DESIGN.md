@@ -30,3 +30,14 @@ Use actual authenticated API records. Preserve unknown, loading, empty and faile
 Review the complete manifest and recompute its commitments before EIP-712 signing. Task coordination, evidence provenance, inclusion, financial acceptance and confirmed settlement are distinct facts. Receipt submission stays pending until canonical backend verification. Read failures disable financial decisions. The owner approves public-chain broadcasts separately.
 
 Phase 4 owner authorization (9 December 2026) adds advisory agreement intelligence and mediation inside this visual system. Label generated content and uncertainty, show exact sources, preserve productive silence, and require explicit human proposal review. Intelligence has no signing, voting or settlement authority. Advanced autonomous execution remains deferred.
+
+## Astryx sprint · Modern Guild dispatch board
+
+[Review record](docs/design/astryx/WINNING_DESIGN_DECISION.md) · [Browser comparisons](docs/design/astryx/BROWSER_QA_REPORT.md)
+
+The project name now heads the board. Position a single role-specific review action beside a reconciled balance panel, followed by a review index and recent records. Preserve the survey print inside its own 98:60 frame. Do not make it a chart. The indexed desktop rail expands to 211px to fit the existing domain labels. Use a two-column menu below 850px. Escape returns to its trigger. Project sections lead with records in DOM order. At tablet sizes stack review and editing surfaces.
+
+- Use the existing assembly tokens. #90D6FF marks keyboard focus, #FFE0AA marks a caution. Payment segments use citron, slate blue, hatched amber and lilac for paid, open, disputed and refunded. Disputed funds belong inside outstanding. Include exact values and a text key. Unknown reads must not become zeroes.
+- Retain Barlow Condensed at 35–56px for workspace titles and 27px for panel titles. DM Sans carries body text, with tabular numerals for balances. Use 4, 8, 12, 16, 20 and 28px spacing, fluid panel padding and narrow rules. Use a numbered rail and direction arrows with visible labels. Reserve dark Astryx badges for a status. Do not turn each metadata field into a badge.
+- Use two-column definition lists for proof facts, stacked review rows instead of clipped financial tables and one label per input. Keep long hashes selectable. Never abbreviate a recipient in a wallet confirmation. Use native details for technical data and progressive disclosure. Use the native modal for blocking reviews with Escape and focus return. No second drawer system.
+- Scoped inline pending, unavailable, empty, retry and success messages remain visible in context. Use the personal inbox for durable updates. Avoid transient-only toasts. Keep manual discussion operable without an AI provider. Respect reduced motion. Focus on a new section does not submit a form or request a signature.

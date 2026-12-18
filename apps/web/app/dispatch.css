@@ -103,3 +103,7 @@ dialog .jump,dialog button:not(.primary){display:inline-flex;align-items:center;
 dialog .facts {font-size:14px}
 dialog .facts>* {padding-block:7px}
 @media(max-width:620px){.priority {grid-template-columns:minmax(0,1fr) 78px;gap:8px}.priority h2{font-size:29px}.priority .art {margin-top:8px}.shell .role-line{gap:3px}}
+.shell .record-state {flex:none;max-width:100%}
+.shell .tranche .line,.shell .agreement .section-title {flex-wrap:wrap}
+.shell .tranche .line strong {text-align:left}
+.shell .long-project {display:block;font-size:clamp(22px,2.2vw,34px);line-height:1.15}

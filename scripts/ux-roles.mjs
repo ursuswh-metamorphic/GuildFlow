@@ -1,7 +1,10 @@
 import { chromium, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import {mkdirSync} from 'node:fs';
-const phase=process.argv[2],out="docs/design/astryx/"+phase;
+const phase=process.argv[2] || "ci";
+if(!/^[a-z0-9-]+$/.test(phase)) throw Error("Invalid capture folder");
+const stress=phase==="stress";
+const out=phase==="ci"?"test-results/roles":"docs/design/astryx/"+phase;
 mkdirSync(out,{recursive:true});
 const b=await chromium.launch({channel:process.env.CI?undefined:"chrome"});
 try{
@@ -9,11 +12,16 @@ const id="11111111-1111-4111-8111-111111111111";
 const addr=n=>"0x"+String(n).repeat(40);
 const parties=["CLIENT","CONTRIBUTOR","RESOLVER"].map((role,i)=>({role,userId:"u"+i,walletAddress:addr(i+1)}));
 const project={id,name:"Northstar launch · Synthetic",status:"ACTIVE",chainId:31337,leadUserId:"u1",activeVersion:"2",parties};
-const milestoneId="M1",tranches=["SUBMITTED","DISPUTED","SETTLED"].map((state,i)=>({state,payee:addr(i+4),amount:["150000000","30000000","120000000"][i],paid:i===2?"120000000":"0",refunded:"0",disputedAt:i===1?"1800000000":"0",reasonHash:"0x01",fallbackPayeeBps:5000}));
+const milestoneId=stress?"0x"+"a".repeat(64):"M1",tranches=["SUBMITTED","DISPUTED","SETTLED"].map((state,i)=>({state,payee:addr(i+4),amount:["150000000","30000000","120000000"][i],paid:i===2?"120000000":"0",refunded:"0",disputedAt:i===1?"1800000000":"0",reasonHash:"0x01",fallbackPayeeBps:5000}));
 const summary={budget:"300000000",paid:"120000000",refunded:"0",outstanding:"180000000"};
 const milestone={milestoneId,title:"Delivery",version:"2",...summary,tranches,reviewSeconds:"3600",resolutionSeconds:"3600",challengeSeconds:"60"};
+if(stress){
+  project.name="Synthetic "+"Northstar".repeat(30);
+  for(const t of tranches){t.amount+="0".repeat(30);if(t.paid!=="0")t.paid+="0".repeat(30);}
+  for(const k of ["budget","paid","outstanding"])milestone[k]=summary[k]+="0".repeat(30);
+}
 const settlement={chainId:31337,confirmedBlock:"81",summary,milestones:[milestone]};
-const record={summary:"Delivery · PR #42",verificationLevel:"SOURCE_VERIFIED",taskId:"t1",milestoneId,contributor:addr(4),sourceType:"GITHUB",sourceId:"42"};
+const record={summary:"Delivery · PR #42"+(stress?"e".repeat(156):""),verificationLevel:"SOURCE_VERIFIED",taskId:"t1",milestoneId,contributor:addr(4),sourceType:"GITHUB",sourceId:"42"};
 for(const role of ["landing","CLIENT","RESOLVER"]){
 const ctx=await b.newContext({viewport:{width:1440,height:900},reducedMotion:"reduce"});
 
@@ -36,6 +44,8 @@ async function take(name){
  await page.evaluate(async()=>{await document.fonts.ready;scrollTo(0,0)});
  await page.screenshot({path:out+"/"+name+"-"+width+".png"});
  if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth))errors.push(name+" overflow "+width);
+ const clipped=await page.locator(".record-state *").evaluateAll(nodes=>nodes.some(el=>el.clientWidth>0 && el.scrollWidth>el.clientWidth+1));
+ if(clipped)errors.push(name+" clipped status "+width);
  let audit=await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();
  for(const v of audit.violations)errors.push([name,width,v.id,v.nodes[0].target]);
  }
@@ -46,7 +56,16 @@ else{
 await page.locator(".project-picker select").selectOption(id);await page.locator(".sync-state").waitFor();
 const nav=name=>page.getByRole("navigation",{name:"Workspace"}).getByRole("button",{name,exact:true}).click();
 if(role==="CLIENT"){
-await take("client-home");await nav("Evidence center");await page.getByText(record.summary,{exact:true}).first().click();
+await take("client-home");
+await page.setViewportSize({width:390,height:844});
+const menu=page.getByRole("button",{name:/Menu/});
+await menu.press("Enter");
+await expect(menu).toHaveAttribute("aria-expanded","true");
+await page.keyboard.press("Escape");
+await expect(menu).toBeFocused();
+await expect(menu).toHaveAttribute("aria-expanded","false");
+await page.setViewportSize({width:1440,height:900});
+await nav("Evidence center");await page.getByText(record.summary,{exact:true}).first().click();
 await page.getByText(/Download authorized snapshot/).waitFor();await take("proof");
 await page.keyboard.press("Escape");await expect(page.getByText(record.summary,{exact:true}).first().locator("..").locator("..")).toBeFocused();await nav("Client acceptance");await take("client");await expect(page.getByRole("button",{name:"Inspect evidence",exact:true})).toBeVisible();
 const review=page.getByText("Review acceptance",{exact:true});
@@ -59,7 +78,7 @@ await review.click();await expect(page.getByText("Synthetic RPC unavailable").fi
 await nav("Agreement center");await page.getByText("AMENDMENT · OPEN",{exact:true}).click();
 await expect(page.getByText("Export public fields only",{exact:true})).toBeVisible();
 await take("proposal");
-}else{await nav("Resolution file");await page.getByText("DISPUTED",{exact:true}).first().waitFor();await take("resolver");await expect(page.locator("select[name=case]")).toContainText("M1 · v2")}
+}else{await nav("Resolution file");await page.getByText("DISPUTED",{exact:true}).first().waitFor();await take("resolver");await expect(page.locator("select[name=case]")).toContainText(milestoneId+" · v2")}
 }
 console.log(role,errors);if(errors.length)process.exitCode=1;await page.close();
 }

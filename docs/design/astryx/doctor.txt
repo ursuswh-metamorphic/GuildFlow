@@ -1,0 +1,17 @@
+[ok]    node-version - Node.js version - Node v22.14.0 meets the minimum (>=22.13.0).
+[ok]    core-installed - @astryxdesign/core installed - @astryxdesign/core resolved (v0.7.28).
+[ok]    core-stylesheets - Core's component styles loaded - apps\web\app\layout.tsx loads @astryxdesign/core/astryx.css,
+[ok]    version-alignment - @astryxdesign/core <-> @astryxdesign/cli alignment - @astryxdesign/core v0.7.28 is in step
+[ok]    themes - Theme packages - Theme package(s) installed (@astryxdesign/theme-neutral); wired by import: neutral
+[ok]    button-actions - Button actions - No Astryx button that does nothing when pressed (105 source files read).
+[ok]    core-props - Core props - No prop was found that a Core component does not take (3 props read).
+[warn]  agent-docs - AI agent docs - Agent docs present (AGENTS.md) but no Astryx section markers found. - fix: Add the
+[ok]    peer-deps - @astryxdesign/core peer dependencies - All peer dependencies satisfied (@stylexjs/stylex, react,
+[ok]    authoring-docs - Authoring docs - All 20 authoring schemas are readable in `npx astryx docs
+[ok]    cli-docs - CLI docs - All 104 CLI docs are readable: 84 in the `npx astryx docs cli` tree and 20 in `npx astryx
+[ok]    docs-tree - Docs tree - The docs tree has 205 docs in 33 sections (14 at the top), each at one route.
+[ok]    docs-progressive-disclosure - Documentation navigation and size - 121 topics: every section index and section
+[ok]    built-astryx-usage - Built output uses Astryx - Read 29 source files and 63 built files: 6 imports from
+[ok]    built-astryx-styles - Built output carries Core's component styles - Core's component styles are in
+[warn]  built-astryx-purity - Source uses Astryx well - 789 findings (Styling 191, Astryx components 598):
+No failures - but review the [warn] warnings above when you can.

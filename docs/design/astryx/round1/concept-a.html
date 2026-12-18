@@ -1,0 +1,100 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>GuildFlow • Review desk</title>
+<style>
+@font-face{font-family:DM;src:url('apps/web/public/fonts/dmsans/font.ttf'),url('../../../apps/web/public/fonts/dmsans/font.ttf'),url('../../../../apps/web/public/fonts/dmsans/font.ttf')}
+@font-face{font-family:Barlow;src:url('apps/web/public/fonts/barlowcondensed/font.ttf'),url('../../../apps/web/public/fonts/barlowcondensed/font.ttf'),url('../../../../apps/web/public/fonts/barlowcondensed/font.ttf')}
+*{box-sizing:border-box}
+:root{--lime:#dfed88;--line:#445666;--soft:#b2c2d1;--pale:#c7def0;--deep:#172330}
+body{background:var(--deep);color:#f2f3eb;margin:0;font:16px/1.5 DM,Arial,sans-serif}
+header,.split,footer,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:12px 4vw;border-bottom:1px solid var(--line);background:#111d29}
+b,h1,h2{font:600 30px/1 Barlow,Impact,sans-serif}
+b:before{content:'';display:inline-block;width:16px;height:16px;vertical-align:2px;margin-right:10px;background:repeating-linear-gradient(45deg,var(--lime) 0 2px,transparent 2px 4px);border:4px solid var(--lime)}
+button,select,textarea{border:1px solid var(--line);background:transparent;color:inherit;font:inherit;cursor:pointer;padding:8px 14px;min-height:44px;border-radius:3px}
+select,textarea{background:var(--deep)}
+button:hover{background:#354b5f}
+button:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #ffc78d;outline-offset:3px}
+main,footer{width:min(92%,1180px);margin:28px auto}
+nav{justify-content:start;gap:4px;flex-wrap:wrap;padding:12px 0 20px}
+nav button,footer button{border-color:transparent;font-size:15px}
+[aria-pressed=true]{background:#2d4053;color:var(--lime);box-shadow:inset 0 -3px var(--lime)}
+small,.cap{font-size:13px;color:var(--soft)}
+.cap{font-size:12px;text-transform:uppercase;letter-spacing:.13em;font-weight:700}
+h1,h2{margin:8px 0;text-transform:uppercase}
+h1{font-size:52px}
+h2{font-size:36px}
+p{margin:8px 0 16px;color:var(--soft)}
+.cover{position:relative;overflow:hidden;padding:24px 32px;color:#152b42;background:var(--pale)}
+.cover .cap{color:#284260}
+svg{position:absolute;right:0;top:0;height:100%}
+.grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:24px}
+section,aside{padding:24px;background:#1e2e3d;border:1px solid var(--line);min-width:0}
+aside{background:transparent}
+section{border-top:3px solid var(--lime)}
+.row{border-top:1px solid var(--line);padding:14px 0;flex-wrap:wrap}
+.row span:first-child{color:var(--soft)}
+strong{font-weight:650}
+.pick{text-align:left;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;width:100%;border:0;border-top:1px solid var(--line);padding:18px 4px}
+.pick span:first-child,.accent{color:var(--lime)}
+.pick span:first-child{font:24px Barlow,Impact,sans-serif}
+.pick small{display:block}
+.pick:after{content:'↗';color:var(--lime)}
+.pick.current{background:#2d4053}
+.primary{background:var(--lime);color:#202e24;font-weight:700;margin-top:12px}
+.primary:hover{background:#f6ffbe}
+.alert{color:#ffc78d}
+.bar{height:8px;background:linear-gradient(to right,var(--lime) 40%,#91badd 40% 90%,#ffc78d 90%);margin:20px 0}
+details{border-top:1px solid var(--line);padding-top:8px}
+summary{cursor:pointer;line-height:44px}
+textarea{width:100%;display:block;cursor:text}
+footer{border-top:1px solid var(--line);padding-top:12px;flex-wrap:wrap}
+@media(max-width:920px){.grid{grid-template-columns:1fr}section{order:-1}svg{right:-90px}}
+@media(max-width:620px){
+main,footer{margin:16px auto}
+header{flex-wrap:wrap}header small{order:3;flex-basis:100%}
+.cover{padding:16px}h1{font-size:36px}h2{font-size:28px}svg{right:-58px;top:16px;height:65%;width:58%}
+.cover .cap{font-size:10px}
+section,aside{padding:16px}
+nav{justify-content:center;gap:0;padding:6px 0 12px}nav button,footer button{font-size:14px;padding:8px}
+.pick{padding:12px 4px}
+}
+</style>
+<header><b>GuildFlow</b><small>Design preview · Synthetic testnet data · No transactions</small><select aria-label="Preview role" id=role><option>Lin · Client</option><option>Ada · Contributor</option><option>Ren · Resolver</option></select></header>
+<main>
+<div class=cover><div class=cap>Atlas Studio &nbsp; / &nbsp; Project 01</div><h1>Northstar launch</h1>Agreement v2 · Active
+<svg viewBox="0 0 460 160" aria-hidden=true><defs><pattern id=g width=36 height=20 patternUnits=userSpaceOnUse><path d="M0 0L36 20M0 20L36 0" stroke="#98b7cf" stroke-width=".6"/></pattern></defs><rect width="100%" height="100%" fill="url(#g)"/><g id=terrain></g></svg></div>
+<nav aria-label="Project"></nav>
+<div id=desk></div>
+<footer><small>Preview data states</small><div id=states></div></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+for(let i=0;i<7;i++)for(let j=0;j<7;j++){
+ let n=Math.max(1,7-Math.abs(i-3)-Math.abs(j-3)-((i+j)%3)),x=240+24*(i-j),y=20+11*(i+j),h=n*8;
+ $('terrain').innerHTML+='<g transform="translate('+x+' '+y+')"><path d="M-24 0v-'+h+'l24 11v'+h+'Z" fill="#496e97"/><path d="M24 0v-'+h+'l-24 11v'+h+'Z" fill="#243b60"/><path d="M-24 -'+h+'l24 -11 24 11 -24 11Z" fill="'+(n>=6?'#dfed88':'#93b7d8')+'" stroke="#263d57" stroke-width=".6"/></g>'
+}
+let current='Overview',state='Ready';
+const tabs=['Overview','Agreement','Evidence','Escrow','Intelligence'];
+const row=(a,b)=>'<div class=row><span>'+a+'</span><strong>'+b+'</strong></div>';
+const action=(a,b)=>'<button class=primary onclick="go(\''+a+'\')">'+b+' &nbsp; →</button>';
+const panel=(k,t,p,body)=>'<div class="cap accent">'+k+'</div><h2>'+t+'</h2><p>'+p+'</p>'+body;
+function go(name){current=name;draw();$('focus').focus()}
+function setState(name){state=name;draw();$('focus').focus()}
+function draw(){
+let r=$('role').selectedIndex;
+document.querySelector('nav').innerHTML=tabs.map(t=>'<button aria-pressed="'+(current===t)+'" onclick="go(this.textContent)">'+t+'</button>').join('');
+$('states').innerHTML=['Ready','Loading','Empty','Error'].map(t=>'<button aria-pressed="'+(state===t)+'" onclick="setState(this.textContent)">'+t+'</button>').join('');
+let q=[['Evidence',r===1?'Check your submission':'Review delivery','M1 · Ada · PR #42'],['Agreement','Compare deadlines','M2 · Proposed change'],['Escrow','Inspect dispute','30.000000 MOCK · Ren'],['Intelligence','Clarify export scope','AI suggestion · Uncertain']];
+if(r===2)q.unshift(...q.splice(2,1));
+const aside='<aside><div class=cap>Your desk &nbsp; / &nbsp; '+['Lin','Ada','Ren'][r]+'</div><h2>Review queue</h2>'+q.map(([k,t,s],i)=>'<button class="pick '+(current===k?'current':'')+'" onclick="go(\''+k+'\')"><span>0'+(i+1)+'</span><span><strong>'+t+'</strong><small>'+s+'</small></span></button>').join('')+'</aside>';
+const money=row('Funded','300.000000 MOCK')+'<div class=bar></div>'+row('Paid','120.000000 MOCK')+row('Outstanding','180.000000 MOCK')+row('↳ Includes disputed','<span class=alert>30.000000 MOCK</span>')+row('Refunded','0.000000 MOCK');
+const pages={
+Overview:panel('Next for you · '+q[0][0],q[0][1],['Ada submitted PR #42. Inspect the work before accepting any share.','Verify the evidence link while you wait for Lin to review delivery.','Compare both statements before considering an award.'][r],action(q[0][0],'Open '+q[0][0].toLowerCase())+'<br><br>'+money),
+Agreement:panel('Change request · Draft','Move the M2 deadline','The proposed change applies to unfunded work only. M1 remains locked.',row('Active · signed v2','12 Jan 2027')+row('Proposed · unsigned','19 Jan 2027 (+7 days)')+row('Scope & compensation','Unchanged')+row('Contributor vote','Advisory only')+'<details><summary>What makes the change binding?</summary><p>Every party must sign the exact revised agreement. The new deadline only applies after confirmed activation.</p></details>'+action('Intelligence','Review discussion')),
+Evidence:panel('M1 · Delivery · v2','PR #42 · Ada','Awaiting client review. Verify the work against the signed criteria.',row('GitHub source','Verified')+row('Merkle inclusion','Verified')+row('Meets criteria','Unassessed')+row('Client acceptance','Pending')+'<details><summary>What do these checks prove?</summary><p>Source readback verifies the linked record. Inclusion connects its hash to the batch. Neither proves quality or authorship.</p></details>'+action('Agreement','Inspect agreement')),
+Escrow:panel('Test assets · M1','Payment review','Review only. The disputed amount is already included in outstanding.',money+'<details><summary>Dispute · Resolver Ren</summary>'+row('Client Lin','Statement unavailable')+row('Contributor Ada','Statement unavailable')+'<p>Payee and deadline data unavailable. No resolution or transfer can be prepared.</p></details>'+action('Evidence','Inspect submission')),
+Intelligence:panel('AI suggestion · Uncertain','Does export belong in M2?','The proposed edit concerns timing. No evidence of added scope was supplied.',row('Source · M2 request','12 → 19 Jan 2027')+'<details><summary>Draft a human correction</summary><label>Clarify the requirement<textarea placeholder="Describe the missing context"></textarea></label><p>Local draft only. No vote or change to signed terms.</p></details>'+action('Agreement','Compare terms'))
+};
+$('desk').innerHTML=state==='Ready'?'<div class=grid>'+aside+'<section tabindex=-1 id=focus>'+pages[current]+'</section></div>':'<section id=focus tabindex=-1 role=status>'+panel(current,{Error:'Read failed',Empty:'No records',Loading:'Reading records…'}[state],state==='Error'?'Check the connection. Decisions are paused until data is available.':'No financial values can be inferred.', '<button onclick="setState(\'Ready\')">'+(state==='Error'?'Retry preview':'Return to preview')+'</button>')+'</section>'
+}
+$('role').onchange=()=>go('Overview');draw()
+</script></html>

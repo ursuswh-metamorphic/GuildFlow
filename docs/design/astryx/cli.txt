@@ -1,0 +1,156 @@
+--help status 0
+Usage: astryx [options] [command]
+
+Design system CLI — components, themes, and tooling
+
+Making or changing a theme? Read astryx docs author-a-theme.
+
+Options:
+  -V, --version                     output the version number
+  --zh                              Simplified Chinese for component and hook reads and for docs topics that have a translation (English otherwise)
+  --dense
+manifest --json status 0
+{
+  "apiVersion": 1,
+  "type": "manifest",
+  "data": {
+    "name": "astryx",
+    "version": "0.7.28",
+    "apiVersion": 1,
+    "description": "Design system CLI — components, themes, and tooling\n\nMaking or changing a theme? Read astryx docs author-a-theme.",
+    "globalOptions": [
+      {
+        "flag": "-V, --version",
+        "description": "output the version number",
+
+component --list status 0
+Components (179)
+
+name:   AlertDialog
+import: @astryxdesign/core/AlertDialog
+
+name:   AppShell
+import: @astryxdesign/core/AppShell
+
+name:   AspectRatio
+import: @astryxdesign/core/AspectRatio
+
+name:   Avatar
+import: @astryxdesign/core/Avatar
+
+name:   AvatarGroup
+import: @astryxdesign/core/AvatarGroup
+
+name:   AvatarGroupOverflow
+import: @astryxdesign/core/AvatarGroup
+
+name:   Av
+search dashboard status 0
+Results for "dashboard" (20 of 365)
+
+name:        dashboard
+domain:      template
+package:     @astryxdesign/core
+displayName: Analytics Dashboard
+kind:        page
+description: Three-band analytics: an active-users chart and a row of headline tiles with sparklines, then demographic bars, then top-pages and top-events tables.
+command:     npx astryx template dashboard --type pa
+docs tokens status 0
+All Tokens
+Complete reference for color, data visualization, syntax, spacing, size, border, focus, radius, shadow, motion, and
+typography tokens.
+
+package: @astryxdesign/cli
+
+Use tokens in StyleX code by importing their vars; component props take spacing steps instead (`gap={4}` is
+`--spacing-4`). Never hard-code a color, size, radius, or shadow that a token names.
+
+Token vars
+docs layout status 0
+Layout
+Build an app layout outside-in: scaffold the regions, structure the content, tune the spacing, then adapt across widths.
+
+package: @astryxdesign/cli
+
+Build a layout outside-in. Settle the shell and its region budgets before any content exists, then work inward.
+Content-first layouts drift into a padded column of cards, because every section ends up inventing its own cont
+docs theme status 0
+package: @astryxdesign/cli
+
+# Theming
+
+How to use and create themes: see Use a theme for applying themes, and Author a theme for creating and customizing them.
+
+## Make or change a theme
+
+Make or change a theme in its theme file, never in page code. To change an installed theme, extend it (`extends` in `defineTheme`); to start a new one, `npx astryx theme template <path>` write
+template --list status 0
+Page Templates
+
+id:          ai-chat
+name:        AI Chat Conversation
+description: Transcript of alternating turns carrying mixed rich content inline (markdown, code blocks, collapsible tool-call output) beside a resizable artifact panel that holds generated output while the stream keeps scrolling.
+
+id:          ai-chat-landing
+name:        AI Chat Landing
+description: Zero-st
+build project status 0
+Build kit for "project"
+
+Start from the TEMPLATE and build its parts with COMPONENTS. A BLOCK EXAMPLE shows how a part is built.
+Changing a page you already have? Keep it, and add components; read a block example when it helps.
+
+TEMPLATE
+Search matched `dashboard-progress` only loosely, so start from the app shell. For a new page, scaffold it and build inside it.
+
+name:
+component Button status 0
+package: @astryxdesign/core
+
+# Button
+
+Button triggers an action when clicked. Use it for form submissions, confirmations, navigation, or any interaction that needs a clear call to action.
+
+**Import:** `import { Button } from '@astryxdesign/core/Button';`
+
+## Usage
+
+```tsx
+<Button label="..." />
+```
+
+## Accessibility
+
+- **Text label:** Button text must have at least 4.5:1 contr
+component Badge status 0
+package: @astryxdesign/core
+
+# Badge
+
+Badge highlights a status or category at a glance. Use it sparingly: only when a value represents a distinct state (Active, Failed) or a grouping tag (Engineering, Design). Most metadata (dates, durations, counts, descriptions) should be plain description text, not badges.
+
+**Import:** `import { Badge } from '@astryxdesign/core/Badge';`
+
+##
+docs getting-started status 0
+package: @astryxdesign/cli
+
+# Getting Started
+
+Add the design system to your project and start building.
+
+## Quick Start with AI
+
+Paste this into your AI coding tool and let it handle the setup:
+
+Set up the design system:
+```text
+Install @astryxdesign/core, @stylexjs/stylex, @astryxdesign/theme-neutral, and @astryxdesign/cli in this project, then run `npx astryx init` to set up
+doctor --built apps/web status 1
+astryx doctor
+Each check: status, id, label, message, fix
+
+[ok]    node-version - Node.js version - Node v22.14.0 meets the minimum (>=22.13.0).
+[ok]    core-installed - @astryxdesign/core installed - @astryxdesign/core resolved (v0.7.28).
+[warn]  core-stylesheets - Core's component styles loaded - Found nothing in project source, stylesheets or pages that
+        imports or li
