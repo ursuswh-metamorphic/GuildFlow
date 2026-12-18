@@ -26,7 +26,10 @@ from app.integrations.github import GithubClient
     not os.getenv("GUILDFLOW_RUN_CHAIN_E2E"),
     reason="Enable actual Anvil/SMTP payment integration explicitly",
 )
-def test_evidence_protected_payments_amendments_partial_dispute_and_fallback(api):
+@pytest.mark.parametrize("unanimous_acceptance", [False, True], ids=["dispute", "all-accepted"])
+def test_evidence_protected_payments_amendments_partial_dispute_and_fallback(
+    api, unanimous_acceptance
+):
     root = Path(__file__).parents[2]
     deployed = subprocess.run(
         ["node", "scripts/deploy-local-registry.mjs"],
@@ -198,8 +201,8 @@ def test_evidence_protected_payments_amendments_partial_dispute_and_fallback(api
         milestoneId="0x" + "02" * 32,
         title="Prospective second milestone",
         budget="120000000",
-        reviewSeconds="1",
-        challengeSeconds="15",
+        reviewSeconds="120" if unanimous_acceptance else "1",
+        challengeSeconds="5" if unanimous_acceptance else "15",
         resolutionSeconds="5",
     )
     for allocation, amount in zip(
@@ -268,6 +271,24 @@ def test_evidence_protected_payments_amendments_partial_dispute_and_fallback(api
         next_m2["allocations"], ["50000000", "40000000", "30000000"], strict=True
     ):
         allocation["amount"] = amount
+    discussion = f"/projects/{project['id']}/intelligence"
+    issue = client.post(discussion + "/issues", {"title": "Revise the unfunded milestone"})
+    assert issue.status_code == 201, issue.text
+
+    def comment(person, seq, message, link):
+        response = person.post(
+            discussion + "/discussion",
+            {
+                "expectedSequence": seq,
+                "baseVersion": "1",
+                "issueId": issue.json()["id"],
+                "message": message,
+                "link": link,
+            },
+        )
+        assert response.status_code == 201, response.text
+
+    comment(client, 0, "Please revise the second milestone only.", None)
     proposal = lead.post(
         f"/projects/{project['id']}/proposals",
         {
@@ -279,6 +300,13 @@ def test_evidence_protected_payments_amendments_partial_dispute_and_fallback(api
     )
     assert proposal.status_code == 201, proposal.text
     proposal = proposal.json()
+    comment(
+        lead,
+        1,
+        "Redistribute M2 to 50, 40 and 30. M1 remains fixed.",
+        {"kind": "PROPOSAL", "targetId": proposal["id"]},
+    )
+    assert client.get(discussion).json()["events"][1]["link"]["targetId"] == proposal["id"]
     for p in payees[:2]:
         assert p.post(f"/proposals/{proposal['id']}/votes", {"vote": "YES"}).status_code == 200
     assert lead.get(f"/projects/{project['id']}").json()["activeVersion"] == "1"
@@ -342,6 +370,54 @@ def test_evidence_protected_payments_amendments_partial_dispute_and_fallback(api
         batch = batches[(mid, p.wallet)]
         action(p, {"action": "ANCHOR", "batchId": batch["id"]})
         action(p, {"action": "SUBMIT", "milestoneId": mid, "root": batch["root"]})
+
+    if unanimous_acceptance:
+        # Independent clean path. Every client acceptance follows proof readback.
+        for m in two_manifest["milestones"]:
+            mid = m["milestoneId"]
+            for p in payees:
+                anchor_submit(p, mid)
+                record, batch = records[mid, p.wallet], batches[mid, p.wallet]
+                proof = client.get(f"/evidence/{record['id']}/proof?batchId={batch['id']}")
+                assert proof.status_code == 200, proof.text
+                assert proof.json()["root"] == batch["root"]
+                action(client, {"action": "ACCEPT", "milestoneId": mid, "payee": p.wallet})
+        # Wait for the signed challenge period on the isolated development chain.
+        rpc("evm_increaseTime", [6])
+        rpc("evm_mine", [])
+        rpc("evm_mine", [])
+        for m in two_manifest["milestones"]:
+            for p in payees:
+                action(
+                    lead, {"action": "CLAIM", "milestoneId": m["milestoneId"], "payee": p.wallet}
+                )
+        ledger = client.get(f"/projects/{project['id']}/settlement").json()
+        assert ledger["summary"] == {
+            "budget": "300000000",
+            "outstanding": "0",
+            "paid": "300000000",
+            "refunded": "0",
+        }
+        assert ledger["globalTokenBalance"] == ledger["globalOutstanding"] == "0"
+        assert len(ledger["milestones"]) == 2
+        for m in ledger["milestones"]:
+            assert len(m["tranches"]) == 3
+            assert all(t["state"] == "SETTLED" for t in m["tranches"])
+        for person, expected in zip(
+            [*payees, client], [122000000, 103000000, 75000000, 0], strict=True
+        ):
+            assert (
+                api.state.registry.call(
+                    deployment["token"],
+                    "balanceOf(address)",
+                    ["address"],
+                    [person.wallet],
+                    ["uint256"],
+                )[0]
+                == expected
+            )
+        http.close()
+        return
 
     for p in payees:
         anchor_submit(p, m1["milestoneId"])

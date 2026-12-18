@@ -941,3 +941,39 @@ def test_readonly_claim_recommendation_deadline_and_no_double_payout(state, now,
         assert claims[0]["eligibilityReason"] == (
             "ACCEPTED_CHALLENGE_WINDOW_ELAPSED" if state == "ACCEPTED" else "RESOLVED_AWARD_FINAL"
         )
+
+
+def test_ambiguous_conversation_retains_sources_and_requires_human_review(api):
+    # Explicit fixture to test the application boundary, not semantic recognition quality.
+    people, _, project = setup_team(api)
+    lead, second = people[:2]
+    base, issue, first = issue_and_event(lead, project)
+    clarification = "Do not export data until we agree what offline means."
+    response = second.post(
+        base + "/discussion",
+        {
+            "expectedSequence": 1,
+            "issueId": issue["id"],
+            "baseVersion": "0",
+            "message": clarification,
+        },
+    )
+    assert response.status_code == 201, response.text
+    assert enqueue(api, lead, project, issue, sequence=2).status_code == 202
+
+    def uncertain(value):
+        value["requirements"][0]["uncertainties"] = ["Which data may be exported?"]
+        value["questions"] = ["Which data may be exported?"]
+
+    provider = FixtureProvider(uncertain, no_intervention=True)
+    assert process_one(api.state.engine, api.state.settings, api.state.registry, lambda: provider)
+    overview = lead.get(base).json()
+    assert overview["events"] == [first, response.json()]
+    result = overview["analyses"][0]["result"]
+    assert result["analysis"]["scope"]["label"] == "INSUFFICIENT_INFORMATION"
+    assert result["analysis"]["questions"] == ["Which data may be exported?"]
+    assert result["analysis"]["requirements"][0]["citations"][0]["quote"] == first["message"]
+    assert result["humanReviewRequired"] and result["acceptedObligations"] == []
+    assert result["mediation"] is None
+    assert lead.get(f"/projects/{project['id']}/proposals").json()["items"] == []
+    assert lead.get(f"/projects/{project['id']}").json()["activeVersion"] == "0"

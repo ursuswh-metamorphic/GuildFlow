@@ -37,7 +37,8 @@ export function IntelligenceWorkspace({
   const [data, setData] = useState<S<"IntelligenceView"> | null>(null);
   const [issueId, setIssueId] = useState("");
   const [error, setError] = useState<unknown>();
-  const [context, setContext] = useState<unknown>();
+  const [context, setContext] = useState<{key: string; snapshot: unknown}>();
+  const [originals, setOriginals] = useState<Record<string, S<"Requirement">>>({});
   const [notice, setNotice] = useState("");
   const [reviewId, setReviewId] = useState("");
   const [sharing, setSharing] = useState(false);
@@ -63,12 +64,20 @@ export function IntelligenceWorkspace({
   function linkKey(link: Link) {
     return link.kind + ("targetId" in link ? "/" + link.targetId : "");
   }
-  function reference(link: Link) {
+  const contextKey = [issueId, data?.nextSequence, project.activeVersion].join("/");
+  function reference(link: Link, eventId: string) {
     if (link.kind === "REQUIREMENT") {
       const analysis = data?.analyses.find(a => a.id === link.targetId);
-      const original = analysis?.result?.analysis.requirements.find(r => r.id === link.requirementId);
+      const original = originals[eventId] ?? analysis?.result?.analysis.requirements.find(r => r.id === link.requirementId);
       return <Detail title={link.decision + " / " + link.requirementId + " (advisory)"}>
-        <blockquote>{original?.statement || "Original outside recent analysis history."}</blockquote>
+        {original ? <>
+          <blockquote>{original.statement}</blockquote>
+          {original.citations.map((citation, index) =>
+            <p key={index}>{sourceLabel(citation.sourceId)} / {citation.quote}</p>)}
+        </> : <button onClick={() => void action(async () => {
+          const saved = await api<S<"Requirement">>(base + "/discussion/" + eventId + "/original");
+          setOriginals(previous => ({...previous, [eventId]: saved}));
+        })}>Read original suggestion and sources</button>}
         <code>{link.targetId}</code>
       </Detail>;
     }
@@ -79,7 +88,7 @@ export function IntelligenceWorkspace({
     return <li key={e.id}>
       <p className="kicker">Event {e.sequence} / {personLabel(e.participantId)} / version {e.baseVersion}
         {e.baseVersion !== project.activeVersion && " (earlier agreement)"}</p>
-      {e.link && reference(e.link)}
+      {e.link && reference(e.link, e.id)}
       <p>{e.message}</p>
       <small>{new Date(e.observedAt).toLocaleString()}</small>
     </li>;
@@ -343,13 +352,13 @@ export function IntelligenceWorkspace({
               <button
                 onClick={() =>
                   void action(async () =>
-                    setContext(await api(base + "/context?issueId=" + issueId)),
+                    setContext({key: contextKey, snapshot: await api(base + "/context?issueId=" + issueId)}),
                   )
                 }
               >
                 Load exact context
               </button>
-              {context !== undefined && <Json value={context} />}
+              {context?.key === contextKey && <Json value={context.snapshot} />}
             </Detail>
             <label className="choice-row">
               <input

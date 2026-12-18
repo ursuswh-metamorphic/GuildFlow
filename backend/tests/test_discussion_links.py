@@ -3,7 +3,7 @@
 from uuid import uuid4
 
 import pytest
-from conftest import setup_team
+from conftest import setup_team, sign_in
 from pydantic import ValidationError
 from test_alignment_workflow import prepare
 from test_intelligence import issue_and_event, successful
@@ -111,6 +111,11 @@ def test_review_tracks_exact_requirement_without_mutating_source_or_voting(api):
         assert response.status_code == 201, response.text
     history = lead.get(base).json()
     assert history["events"][0] == event
+    original = base + "/discussion/" + history["events"][1]["id"] + "/original"
+    assert lead.get(original).json() == job["result"]["analysis"]["requirements"][0]
+    assert lead.get(base + "/discussion/" + event["id"] + "/original").status_code == 404
+    outsider = sign_in(api, "discussion-outsider@example.com")
+    assert outsider.get(original).status_code == 404
     assert [row["link"]["decision"] for row in history["events"][1:]] == [
         "CORRECT",
         "REJECT",

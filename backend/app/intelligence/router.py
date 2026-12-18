@@ -60,6 +60,7 @@ from app.intelligence.schemas import (
     IssueView,
     LifecycleRequest,
     PreferenceCreate,
+    Requirement,
     RequirementReview,
 )
 from app.intelligence.service import assert_current
@@ -478,6 +479,39 @@ def create_issue(
     db.add(row)
     db.flush()
     return IssueView(id=row.id, title=row.title, preferences=[])
+
+
+@router.get(
+    "/projects/{project_id}/intelligence/discussion/{event_id}/original",
+    response_model=Requirement,
+)
+def review_original(
+    project_id: UUID,
+    event_id: UUID,
+    identity: Actor = Depends(actor),
+    db: Session = Depends(database),
+):
+    """Return the exact reviewed suggestion even after it leaves the recent jobs window."""
+    project_access(db, project_id, identity)
+    event = db.get(DiscussionEvent, event_id)
+    if not event or event.project_id != project_id:
+        raise missing()
+    link = event.source_link or {}
+    if link.get("kind") != "REQUIREMENT":
+        raise missing()
+    job = db.get(AnalysisJob, UUID(link["targetId"]))
+    if (
+        not job
+        or job.project_id != project_id
+        or job.issue_id != event.issue_id
+        or job.base_version != event.base_version
+        or not job.result
+    ):
+        raise missing()
+    for requirement in job.result["analysis"]["requirements"]:
+        if requirement["id"] == link["requirementId"]:
+            return requirement
+    raise missing()
 
 
 def discussion_link(db: Session, project_id: UUID, payload: DiscussionCreate) -> dict | None:
