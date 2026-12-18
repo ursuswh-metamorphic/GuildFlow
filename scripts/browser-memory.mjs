@@ -1,12 +1,14 @@
 import { chromium, expect } from "@playwright/test";
 import { createInterface } from "node:readline";
+import AxeBuilder from "@axe-core/playwright";
 import assert from "node:assert/strict";
 
 // One FIFO transport to the isolated pytest session. Keep browser diagnostics off stdout.
 const replies = createInterface({ input: process.stdin })[Symbol.asyncIterator]();
 const browser = await chromium.launch({channel: process.env.CI ? undefined : "chrome"});
 try {
-  const page = await browser.newPage({ viewport: {width: 1440, height: 960} });
+  const context = await browser.newContext({ viewport: {width: 1440, height: 960} });
+  const page = await context.newPage();
   page.setDefaultTimeout(8000);
   const failures = [];
   page.on("pageerror", error => failures.push(error.message));
@@ -40,6 +42,32 @@ try {
   await page.locator("textarea[name=message]").fill("Please check outstanding obligations.");
   await page.getByRole("button", {name: "Post to discussion"}).click();
   await expect(history).toContainText("Please check outstanding obligations.");
+  async function inspect(screen) {
+    for(const width of [1440,768,390]){
+      await page.setViewportSize({width,height:960});
+      await page.evaluate(()=>window.scrollTo(0,0));
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),screen+" overflow "+width);
+      await page.screenshot({path:"test-results/"+screen+"-"+width+".png",fullPage:true});
+      const audit=await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();
+      for (const violation of audit.violations)
+        failures.push([screen,width,violation.id,violation.nodes[0].target]);
+    }
+    await page.setViewportSize({width:1440,height:960});
+  }
+  await page.setViewportSize({width:1440,height:960});
+  await page.getByRole("button",{name:"Activity",exact:true}).click();
+  await expect(page.getByText("Please check the access rules.",{exact:true})).toBeVisible();
+  await inspect("activity");
+  await page.getByLabel("Search activity and records").fill("access rules");
+  await page.getByRole("button",{name:"Apply filters"}).press("Enter");
+  await expect(page.getByText("Open record")).toHaveCount(1);
+  await page.getByText("Open record").press("Enter");
+  await expect(page.getByText("Original record",{exact:true})).toBeVisible();
+  await page.getByRole("button",{name:"Notifications",exact:true}).click();
+  await expect(page.getByRole("button",{name:"Mark read",exact:true})).toBeVisible();
+  await inspect("inbox");
+  await page.getByRole("button",{name:"Mark read",exact:true}).click();
+  await expect(page.getByRole("button",{name:"Mark read",exact:true})).toHaveCount(0);
   assert.deepEqual(failures, []);
 } finally {
   await browser.close();

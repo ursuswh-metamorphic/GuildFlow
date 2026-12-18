@@ -1,5 +1,6 @@
 "use client";
-import { useCallback, useEffect, useState } from "react";
+import { eventLink } from "./activity";
+import { useRef, useCallback, useEffect, useState } from "react";
 import { api, units, type Schema } from "../lib/api";
 import { Detail, Feedback, Field, Form, Json, Panel, text } from "./ui";
 import { ScopeWizard } from "./scope-wizard";
@@ -13,6 +14,7 @@ type S<
 
 export function IntelligenceWorkspace({
   project,
+  initialIssue="",
   userId,
   agreements,
   drafts,
@@ -24,6 +26,7 @@ export function IntelligenceWorkspace({
   onEvidenceReview,
 }: {
   project: S<"ProjectView">;
+  initialIssue?:string;
   userId: string;
   agreements: S<"AgreementView">[];
   drafts: S<"MilestoneView">[];
@@ -35,7 +38,13 @@ export function IntelligenceWorkspace({
   onEvidenceReview: () => void;
 }) {
   const [data, setData] = useState<S<"IntelligenceView"> | null>(null);
-  const [issueId, setIssueId] = useState("");
+  const [issueId, setIssueId] = useState(initialIssue);
+  const generation=useRef(0);
+  const activeIssue=useRef(issueId);
+  activeIssue.current=issueId;
+  const [earlier,setEarlier]=useState<S<"DiscussionView">[]>([]);
+  const [exhausted,setExhausted]=useState(false);
+  const [reading,setReading]=useState(false);
   const [error, setError] = useState<unknown>();
   const [context, setContext] = useState<{key: string; snapshot: unknown}>();
   const [originals, setOriginals] = useState<Record<string, S<"Requirement">>>({});
@@ -89,18 +98,23 @@ export function IntelligenceWorkspace({
       <p className="kicker">Event {e.sequence} / {personLabel(e.participantId)} / version {e.baseVersion}
         {e.baseVersion !== project.activeVersion && " (earlier agreement)"}</p>
       {e.link && reference(e.link, e.id)}
-      <p>{e.message}</p>
+      <p>{e.message}</p><a href={eventLink(project.id,"discussion/"+e.id)}>Open event</a>
       <small>{new Date(e.observedAt).toLocaleString()}</small>
     </li>;
   }
   const refresh = useCallback(async () => {
+    if(activeIssue.current!==issueId)return;
+    const request=++generation.current;
     try {
-      setData(await api<S<"IntelligenceView">>(base));
+      const snapshot=await api<S<"IntelligenceView">>(base+(issueId?"?issueId="+issueId:""));
+      if(request!==generation.current || activeIssue.current!==issueId)return;
+      setData(snapshot);
+      setEarlier([]); setExhausted(snapshot.events.length<100);
       setError(undefined);
     } catch (e) {
       setError(e);
     }
-  }, [base]);
+  }, [base,issueId]);
   useEffect(() => {
     void refresh();
   }, [refresh]);
@@ -234,9 +248,10 @@ export function IntelligenceWorkspace({
           Requests, evidence and suggestions stay separate from signed
           commitments. Silence never counts as approval.
         </p>
-        <Detail title={"Project discussion history (" + data.events.length + "/100)"}>
-          <p>All issues, oldest first. Requests and reviews do not close the project, change escrow or cast votes.</p>
-          <ol className="discussion-records">{data.events.map(eventRow)}</ol>
+        <a href={eventLink(project.id,"")}>Find older issues and records in Activity</a>
+        <Detail title={"Discussion history (" + (data.events.length+earlier.length) + " loaded)"}>
+          <p>Loaded messages, oldest first. Requests and reviews do not close the project, change escrow or cast votes.</p>
+          <ol className="discussion-records">{[...earlier,...data.events].map(eventRow)}</ol>
         </Detail>
         <Form
           title="Open a negotiation issue"
@@ -277,20 +292,31 @@ export function IntelligenceWorkspace({
             ))}
           </select>
         </label>
+        {!exhausted && data.events.length>0 && <button disabled={reading} onClick={async()=>{
+          const seq=(earlier[0]||data.events[0]).sequence;
+          const request=generation.current;
+          setReading(true);
+          try {
+            const older=await api<S<"IntelligenceView">>(base+"?before="+seq+(issueId?"&issueId="+issueId:""));
+            if(request===generation.current){
+              setEarlier(v=>[...older.events,...v]);setExhausted(older.events.length<100);
+            }
+          }catch(e){setError(e);}finally{setReading(false);}
+        }}>Load earlier messages</button>}
         {selected && (
           <>
             <ol
               className="discussion-records"
               aria-label="Authenticated project discussion"
             >
-              {data.events
+              {[...earlier,...data.events]
                 .filter((e) => e.issueId === issueId)
                 .map(eventRow)}
             </ol>
             <Form
               key={issueId}
               title="Add a request or response"
-              disabled={data.nextSequence >= 100 || project.status === "ARCHIVED"}
+              disabled={project.status === "ARCHIVED"}
               submit="Post to discussion"
               onSubmit={async (d) => {
                 const choice = text(d, "reference");
@@ -504,6 +530,13 @@ export function IntelligenceWorkspace({
                     >
                       <blockquote>{c.quote}</blockquote>
                       <code>{c.sourceId}</code>
+                      {(() => {
+                        const [type,id]=c.sourceId.split(":");
+                        if(!id)return null;
+                        const prefix=type==="event"?"discussion":type;
+                        if(!["discussion","agreement","evidence","proposal"].includes(prefix))return null;
+                        return <p><a href={eventLink(project.id,prefix+"/"+id)}>Open cited record</a></p>;
+                      })()}
                       <p>
                         Exact characters {c.start}–{c.end}; agreement version{" "}
                         {job.baseVersion}.
@@ -514,7 +547,7 @@ export function IntelligenceWorkspace({
                     <Detail title="Record a human review">
                       <p>Review this wording only. Your statement stays in discussion and does not authorize a vote, agreement or payment.</p>
                       <Form title={"Review " + r.id} submit="Record review"
-                        disabled={data.nextSequence >= 100 || project.status === "ARCHIVED"}
+                        disabled={project.status === "ARCHIVED"}
                         onSubmit={async d => {
                           await api(base + "/discussion", "POST", {
                             issueId, expectedSequence: data.nextSequence, baseVersion: project.activeVersion,

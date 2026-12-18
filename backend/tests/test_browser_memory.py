@@ -14,6 +14,21 @@ from test_intelligence import successful
 def test_human_review_in_browser(api):
     people, _, _, _, base, _, _, job = successful(api)
     api.state.settings.ai_enabled = False
+    issue = job["issueId"]
+    assert (
+        people[1]
+        .post(
+            base + "/discussion",
+            {
+                "issueId": issue,
+                "expectedSequence": 1,
+                "baseVersion": "1",
+                "message": "Please check the access rules.",
+            },
+        )
+        .status_code
+        == 201
+    )
     lead = people[0]
     root = Path(__file__).resolve().parents[2]
     with subprocess.Popen(
@@ -29,7 +44,8 @@ def test_human_review_in_browser(api):
                 req = json.loads(line)
                 assert req["path"].startswith("/api/v1/")
                 assert req["method"] == "GET" or (
-                    req["method"] == "POST" and req["path"] == "/api/v1" + base + "/discussion"
+                    req["method"] == "POST"
+                    and req["path"] in ("/api/v1" + base + "/discussion", "/api/v1/inbox/read")
                 )
                 response = lead.client.request(
                     req["method"],

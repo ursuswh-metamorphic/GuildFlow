@@ -18,6 +18,7 @@ import { ScopeWizard } from "./scope-wizard";
 import { ProposalReview } from "./proposal-review";
 import { PartyManager } from "./party-manager";
 import { CaseNarratives } from "./case-narratives";
+import { Activity, History } from "./activity";
 import { IntelligenceWorkspace } from "./intelligence-workspace";
 import { tokenUnits } from "../lib/authoring";
 import { tokenLabel } from "../lib/token-display";
@@ -26,6 +27,7 @@ type S<
 > = Schema<K>;
 type Page<T> = { items: T[]; nextCursor?: string | null };
 type Section =
+  | "activity" | "inbox"
   | "workspace"
   | "project"
   | "agreement"
@@ -36,6 +38,7 @@ type Section =
   | "intelligence"
   | "settings";
 const labels: Record<Section, string> = {
+  activity: "Activity", inbox: "Notifications",
   workspace: "Dispatch board",
   project: "Project & milestones",
   agreement: "Agreement center",
@@ -70,6 +73,21 @@ export default function Workspace() {
     [authLoading, setAuthLoading] = useState(true);
   const [section, setSection] = useState<Section>("workspace"),
     [menu, setMenu] = useState(false);
+  const [recordKey,setRecordKey]=useState("");
+  const [thread,setThread]=useState("");
+  useEffect(()=>{
+    if(!identity)return;
+    function route(){
+      const match=/^#activity\/([a-f0-9-]{36})\/([a-z0-9/-]*)$/.exec(location.hash);
+      if(!match)return;
+      setTransaction(null);setModal(null);setReviewed({});setMenu(false);
+      setProjectId(match[1]);setRecordKey(match[2]);setSection("activity");
+      document.getElementById("main")?.focus();
+    }
+    route();
+    window.addEventListener("hashchange",route);
+    return ()=>window.removeEventListener("hashchange",route);
+  },[identity]);
   const [guilds, setGuilds] = useState<Page<S<"GuildView">>>({ items: [] }),
     [projects, setProjects] = useState<Page<S<"ProjectView">>>({ items: [] });
   const [projectId, setProjectId] = useState(""),
@@ -210,6 +228,8 @@ export default function Workspace() {
       (w) => w.address === address && w.chainId === project?.chainId,
     );
   function navigate(s: Section) {
+    if(location.hash.startsWith("#activity/"))history.replaceState(null,"",location.pathname+location.search);
+    setRecordKey("");setThread("");
     setSection(s);
     setMenu(false);
     setError(undefined);
@@ -248,7 +268,7 @@ export default function Workspace() {
   }
   function paged<K extends keyof Resources>(key: K, items: Page<unknown>) {
     return items.nextCursor ? (
-      <button
+      <button disabled={busy}
         onClick={() =>
           void run(() =>
             more(path(key), items, (p) =>
@@ -257,7 +277,7 @@ export default function Workspace() {
           )
         }
       >
-        Load more
+        Load more {key}
       </button>
     ) : null;
   }
@@ -373,14 +393,14 @@ export default function Workspace() {
             "dispute",
             "evidence",
             "agreement",
-            "intelligence",
+            "intelligence","activity","inbox",
             "settings",
           ]
         : [
             "workspace",
             "project",
             "agreement",
-            "intelligence",
+            "intelligence","activity","inbox",
             "evidence",
             "escrow",
             ...(client ? ["client" as const] : []),
@@ -602,7 +622,23 @@ export default function Workspace() {
                       Coordination status. Financial acceptance is reviewed
                       separately.
                     </p>
-                    {(lead || identity?.user.id === t.assigneeId) && (
+                    <p>{t.description} {t.dueDate && " · Due "+t.dueDate}</p>
+                    <History key={t.revision} project={project!.id} task={t.id}/>
+                    {lead && project!.status === "DRAFT" && (
+                      <Form title="Edit unsigned task" onSubmit={d=>mutate("/tasks/"+t.id,{
+                        expectedRevision:t.revision,title:text(d,"title"),description:text(d,"description"),
+                        acceptanceCriteria:text(d,"criteria"),dueDate:text(d,"due")||null,assigneeId:text(d,"owner")
+                      },"PATCH")}>
+                        <Field label="Title" name="title" value={t.title}/>
+                        <Field label="Description" name="description" value={t.description} required={false}/>
+                        <Field label="Criteria" name="criteria" value={t.acceptanceCriteria}/>
+                        <Field label="Coordination due date" name="due" type="date" value={t.dueDate||""} required={false}/>
+                        <Field label="Assigned contributor" name="owner" value={t.assigneeId}>
+                         {project!.parties.filter(p=>p.role==="CONTRIBUTOR").map(p=>
+                           <option key={p.userId} value={p.userId}>{p.walletAddress}</option>)}
+                        </Field>
+                      </Form>)}
+                    {identity?.user.id === t.assigneeId && project!.status!=="ARCHIVED" && (
                       <Form
                         title="Update work status"
                         onSubmit={(d) =>
@@ -652,7 +688,7 @@ export default function Workspace() {
                 title="Add a task"
                 onSubmit={(d) =>
                   mutate(path("tasks"), {
-                    title: text(d, "title"),
+                    title: text(d, "title"),description:text(d,"description"),dueDate:text(d,"due")||null,
                     milestoneId: text(d, "milestone"),
                     assigneeId: text(d, "assignee"),
                     acceptanceCriteria: text(d, "criteria"),
@@ -660,6 +696,8 @@ export default function Workspace() {
                 }
               >
                 <Field label="Task title" name="title" />
+                <Field label="Description" name="description" type="textarea" required={false}/>
+                <Field label="Coordination due date" name="due" type="date" required={false}/>
                 <Field label="Milestone" name="milestone">
                   {resources.milestones?.items.map((m) => (
                     <option value={m.milestone.milestoneId} key={m.id}>
@@ -852,7 +890,7 @@ export default function Workspace() {
                     )?.manifest}
                     currency={currency}
                   />
-                  {contributor && (
+                  {contributor && v.baseVersion===project!.activeVersion && !["APPLIED","STALE"].includes(v.status) && v.electorate.includes(identity!.user.id) && (
                     <Form
                       title="Cast your advisory vote"
                       onSubmit={(d) =>
@@ -1871,6 +1909,7 @@ export default function Workspace() {
                   <select
                     value={projectId}
                     onChange={(e) => {
+                      navigate(section);
                       setProjectId(e.target.value);
                       setReviewed({});
                       setTransaction(null);
@@ -1911,10 +1950,17 @@ export default function Workspace() {
                     : ""}
                 </div>
               )}
+              {project && ["intelligence","agreement","project","evidence"].includes(section) &&
+                (["tasks","milestones","agreements","proposals","evidence"] as const).some(k=>resources[k]?.nextCursor) &&
+                <Detail title="More records for selection">
+                  {(["tasks","milestones","agreements","proposals","evidence"] as const).map(k=>{
+                    const page=resources[k];return page?.nextCursor?<div key={k}>{paged(k,page)}</div>:null;
+                  })}
+                </Detail>}
               <header className="page-head">
                 <h1>{labels[section]}</h1>
               </header>
-              {errors.project ? (
+              {section==="inbox" ? <Activity key={identity.user.id} openIssue={()=>{}}/> : errors.project ? (
                 <Feedback error={errors.project} />
               ) : section === "workspace" ? (
                 workspace()
@@ -1933,13 +1979,17 @@ export default function Workspace() {
                 <Panel title="Project access">
                   <p>This view requires a different project role.</p>
                 </Panel>
+              ) : section === "activity" ? (
+                <Activity key={project.id+recordKey} project={project} event={recordKey}
+                  openIssue={id=>{navigate("intelligence");setThread(id);}}/>
               ) : section === "project" ? (
                 projectScreen()
               ) : section === "agreement" ? (
                 agreementScreen()
               ) : section === "intelligence" ? (
                 <IntelligenceWorkspace
-                  key={project.id}
+                  key={project.id+thread}
+                  initialIssue={thread}
                   project={project}
                   userId={identity.user.id}
                   agreements={resources.agreements?.items || []}
