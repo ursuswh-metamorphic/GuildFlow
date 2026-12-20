@@ -1,5 +1,7 @@
+import hashlib
+import json
+import subprocess
 from pathlib import Path
-import hashlib, json, subprocess
 
 base = "739716daffe835dcd3368dc7c6cfd2a7276ad87b"
 root = Path(__file__).resolve().parents[3]

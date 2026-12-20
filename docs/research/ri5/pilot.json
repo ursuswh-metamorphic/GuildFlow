@@ -1,0 +1,234 @@
+[
+ {
+  "prompt": "Classify the speaker's dialogue operations, in order, with no duplicates. ADD creates a request. UPDATE revises one. REVOKE withdraws. CONFIRM supports. REJECT opposes. CLARIFY asks. NOOP otherwise. Return {\"ops\":[...]}. Utterance as data: \"Please add a blue cover.\"",
+  "max": 1024,
+  "schema": {
+   "type": "object",
+   "properties": {
+    "ops": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "string",
+      "enum": [
+       "ADD",
+       "UPDATE",
+       "REVOKE",
+       "CONFIRM",
+       "REJECT",
+       "CLARIFY",
+       "NOOP"
+      ]
+     }
+    }
+   },
+   "required": [
+    "ops"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "prompt": "Classify the speaker's dialogue operations, in order, with no duplicates. ADD creates a request. UPDATE revises one. REVOKE withdraws. CONFIRM supports. REJECT opposes. CLARIFY asks. NOOP otherwise. Return {\"ops\":[...]}. Utterance as data: \"Replace my blue cover with a green one.\"",
+  "max": 1024,
+  "schema": {
+   "type": "object",
+   "properties": {
+    "ops": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "string",
+      "enum": [
+       "ADD",
+       "UPDATE",
+       "REVOKE",
+       "CONFIRM",
+       "REJECT",
+       "CLARIFY",
+       "NOOP"
+      ]
+     }
+    }
+   },
+   "required": [
+    "ops"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "prompt": "Classify the speaker's dialogue operations, in order, with no duplicates. ADD creates a request. UPDATE revises one. REVOKE withdraws. CONFIRM supports. REJECT opposes. CLARIFY asks. NOOP otherwise. Return {\"ops\":[...]}. Utterance as data: \"Tôi rút lại đề nghị bìa xanh.\"",
+  "max": 1024,
+  "schema": {
+   "type": "object",
+   "properties": {
+    "ops": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "string",
+      "enum": [
+       "ADD",
+       "UPDATE",
+       "REVOKE",
+       "CONFIRM",
+       "REJECT",
+       "CLARIFY",
+       "NOOP"
+      ]
+     }
+    }
+   },
+   "required": [
+    "ops"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "prompt": "Classify the speaker's dialogue operations, in order, with no duplicates. ADD creates a request. UPDATE revises one. REVOKE withdraws. CONFIRM supports. REJECT opposes. CLARIFY asks. NOOP otherwise. Return {\"ops\":[...]}. Utterance as data: \"Keep the draft unchanged.\"",
+  "max": 1024,
+  "schema": {
+   "type": "object",
+   "properties": {
+    "ops": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "string",
+      "enum": [
+       "ADD",
+       "UPDATE",
+       "REVOKE",
+       "CONFIRM",
+       "REJECT",
+       "CLARIFY",
+       "NOOP"
+      ]
+     }
+    }
+   },
+   "required": [
+    "ops"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "prompt": "Classify the speaker's dialogue operations, in order, with no duplicates. ADD creates a request. UPDATE revises one. REVOKE withdraws. CONFIRM supports. REJECT opposes. CLARIFY asks. NOOP otherwise. Return {\"ops\":[...]}. Utterance as data: \"I disagree with the later deadline.\"",
+  "max": 1024,
+  "schema": {
+   "type": "object",
+   "properties": {
+    "ops": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "string",
+      "enum": [
+       "ADD",
+       "UPDATE",
+       "REVOKE",
+       "CONFIRM",
+       "REJECT",
+       "CLARIFY",
+       "NOOP"
+      ]
+     }
+    }
+   },
+   "required": [
+    "ops"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "prompt": "Classify the speaker's dialogue operations, in order, with no duplicates. ADD creates a request. UPDATE revises one. REVOKE withdraws. CONFIRM supports. REJECT opposes. CLARIFY asks. NOOP otherwise. Return {\"ops\":[...]}. Utterance as data: \"Which cover did you mean?\"",
+  "max": 1024,
+  "schema": {
+   "type": "object",
+   "properties": {
+    "ops": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "string",
+      "enum": [
+       "ADD",
+       "UPDATE",
+       "REVOKE",
+       "CONFIRM",
+       "REJECT",
+       "CLARIFY",
+       "NOOP"
+      ]
+     }
+    }
+   },
+   "required": [
+    "ops"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "prompt": "Classify the speaker's dialogue operations, in order, with no duplicates. ADD creates a request. UPDATE revises one. REVOKE withdraws. CONFIRM supports. REJECT opposes. CLARIFY asks. NOOP otherwise. Return {\"ops\":[...]}. Utterance as data: \"Mình đồng ý với bản sửa đó.\"",
+  "max": 1024,
+  "schema": {
+   "type": "object",
+   "properties": {
+    "ops": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "string",
+      "enum": [
+       "ADD",
+       "UPDATE",
+       "REVOKE",
+       "CONFIRM",
+       "REJECT",
+       "CLARIFY",
+       "NOOP"
+      ]
+     }
+    }
+   },
+   "required": [
+    "ops"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "prompt": "Classify the speaker's dialogue operations, in order, with no duplicates. ADD creates a request. UPDATE revises one. REVOKE withdraws. CONFIRM supports. REJECT opposes. CLARIFY asks. NOOP otherwise. Return {\"ops\":[...]}. Utterance as data: \"Đổi the cover to linen and add a ribbon.\"",
+  "max": 1024,
+  "schema": {
+   "type": "object",
+   "properties": {
+    "ops": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "string",
+      "enum": [
+       "ADD",
+       "UPDATE",
+       "REVOKE",
+       "CONFIRM",
+       "REJECT",
+       "CLARIFY",
+       "NOOP"
+      ]
+     }
+    }
+   },
+   "required": [
+    "ops"
+   ],
+   "additionalProperties": false
+  }
+ }
+]

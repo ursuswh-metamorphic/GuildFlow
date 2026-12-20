@@ -1,0 +1,574 @@
+{
+  "source_sha256": {
+    "dev-B0.json": "8de8cc988c0bb96c7c2816cd88eae5fe824a15b5f9a9aa0142f2c3574a259e84",
+    "dev-B1.json": "51d2989dd8ea6281be57da9c0de6918b975a37a507ee5c915447ab9e9a68eae7",
+    "dev-B2.json": "67af4cb836aa53c49e5ba7f9b5c461a7a6baa8967c1676f6bfdbcdc31abfdbf4",
+    "dev-B3.json": "f677c6974cbb84e65e7566baada430528fb8706557b8ddee3087262775c33ded",
+    "dev-C0.json": "4fd358860f734076c9943774fa1b0e36594ca5c0f602f18ce9615983fb7e12cc",
+    "dev-C2.json": "faa8b9a664dcee6996eeaad561ccbcbb12ca00cc0fcf7ccdab8f2e0b78de5983",
+    "dev-H1.json": "b1171523d772e088bb9ff2a3b2105c3559e5b6fcfb5a3f2ea3612e72b28d5a84",
+    "dev-H2.json": "2463361a735b769b0460bfe24b489eec8f3ba07818e705dd5b8c9b9bcb3b0f7a",
+    "dev-H3.json": "d1bc12338efc0f12381da698f9ba3a53bb4625c85f7f33e3b3ad5d18329f42e7",
+    "dev-H4.json": "8a29c8437774dcf153ae91911b2d1409473171b3aef2b2c0e170a85df7844e8f",
+    "dev-H5.json": "df0e683c4dd29e03b6417be4ad874187ba434cc4daa8006b1d21cf2fc150b29a",
+    "dev-R1.json": "56324a950e984c9dfc67f7c5c8395e35a69ef473e52b9eb3b5b28d37db5d3ee2"
+  },
+  "byarm": {
+    "B0": {
+      "n": 34,
+      "max_output": 111,
+      "max_input": 789,
+      "at_cap": 0,
+      "json_ok": 34,
+      "nested": 0,
+      "first_ok": 33,
+      "add": 22,
+      "correct": 18,
+      "edit": 10,
+      "edit_add": 10,
+      "edit_correct": 0,
+      "decoded": 24,
+      "valid_post_route": 19,
+      "by_gold": {
+        "ADD": 9,
+        "CONTEST": 3,
+        "CLARIFY": 3,
+        "CONFIRM": 4,
+        "UPDATE": 8,
+        "NOOP": 3,
+        "WITHDRAW": 2,
+        "REPLACE": 2
+      },
+      "first_ops": {
+        "ADD": 22,
+        "CONTEST": 3,
+        "CLARIFY": 4,
+        "WITHDRAW": 1,
+        "CONFIRM": 3,
+        "INVALID": 1
+      }
+    },
+    "B1": {
+      "n": 34,
+      "max_output": 36,
+      "max_input": 634,
+      "at_cap": 0,
+      "json_ok": 34,
+      "nested": 0,
+      "first_ok": 33,
+      "add": 17,
+      "correct": 21,
+      "edit": 10,
+      "edit_add": 7,
+      "edit_correct": 1,
+      "decoded": 24,
+      "valid_post_route": 19,
+      "by_gold": {
+        "ADD": 9,
+        "CONTEST": 3,
+        "CLARIFY": 3,
+        "CONFIRM": 4,
+        "UPDATE": 8,
+        "NOOP": 3,
+        "WITHDRAW": 2,
+        "REPLACE": 2
+      },
+      "first_ops": {
+        "ADD": 17,
+        "CONTEST": 4,
+        "CLARIFY": 6,
+        "INVALID": 1,
+        "WITHDRAW": 2,
+        "CONFIRM": 3,
+        "REPLACE": 1
+      }
+    },
+    "B2": {
+      "n": 34,
+      "max_output": 36,
+      "max_input": 881,
+      "at_cap": 0,
+      "json_ok": 34,
+      "nested": 0,
+      "first_ok": 33,
+      "add": 20,
+      "correct": 20,
+      "edit": 10,
+      "edit_add": 9,
+      "edit_correct": 1,
+      "decoded": 28,
+      "valid_post_route": 17,
+      "by_gold": {
+        "ADD": 9,
+        "CONTEST": 3,
+        "CLARIFY": 3,
+        "CONFIRM": 4,
+        "UPDATE": 8,
+        "NOOP": 3,
+        "WITHDRAW": 2,
+        "REPLACE": 2
+      },
+      "first_ops": {
+        "ADD": 20,
+        "CONTEST": 3,
+        "CLARIFY": 4,
+        "WITHDRAW": 2,
+        "CONFIRM": 3,
+        "INVALID": 1,
+        "REPLACE": 1
+      }
+    },
+    "B3": {
+      "n": 34,
+      "max_output": 39,
+      "max_input": 810,
+      "at_cap": 0,
+      "json_ok": 34,
+      "nested": 0,
+      "first_ok": 34,
+      "add": 20,
+      "correct": 20,
+      "edit": 10,
+      "edit_add": 10,
+      "edit_correct": 0,
+      "decoded": 29,
+      "valid_post_route": 17,
+      "by_gold": {
+        "ADD": 9,
+        "CONTEST": 3,
+        "CLARIFY": 3,
+        "CONFIRM": 4,
+        "UPDATE": 8,
+        "NOOP": 3,
+        "WITHDRAW": 2,
+        "REPLACE": 2
+      },
+      "first_ops": {
+        "ADD": 20,
+        "CONTEST": 3,
+        "CLARIFY": 6,
+        "CONFIRM": 4,
+        "WITHDRAW": 1
+      }
+    },
+    "C0": {
+      "n": 34,
+      "max_output": 38,
+      "max_input": 739,
+      "at_cap": 0,
+      "json_ok": 33,
+      "nested": 34,
+      "first_ok": 0,
+      "add": 0,
+      "correct": 0,
+      "edit": 10,
+      "edit_add": 0,
+      "edit_correct": 0,
+      "decoded": 0,
+      "valid_post_route": 0,
+      "by_gold": {
+        "ADD": 9,
+        "CONTEST": 3,
+        "CLARIFY": 3,
+        "CONFIRM": 4,
+        "UPDATE": 8,
+        "NOOP": 3,
+        "WITHDRAW": 2,
+        "REPLACE": 2
+      },
+      "first_ops": {
+        "INVALID": 34
+      }
+    },
+    "C2": {
+      "n": 34,
+      "max_output": 38,
+      "max_input": 782,
+      "at_cap": 0,
+      "json_ok": 32,
+      "nested": 34,
+      "first_ok": 0,
+      "add": 0,
+      "correct": 0,
+      "edit": 10,
+      "edit_add": 0,
+      "edit_correct": 0,
+      "decoded": 0,
+      "valid_post_route": 0,
+      "by_gold": {
+        "ADD": 9,
+        "CONTEST": 3,
+        "CLARIFY": 3,
+        "CONFIRM": 4,
+        "UPDATE": 8,
+        "NOOP": 3,
+        "WITHDRAW": 2,
+        "REPLACE": 2
+      },
+      "first_ops": {
+        "INVALID": 34
+      }
+    },
+    "H1": {
+      "n": 34,
+      "max_output": 36,
+      "max_input": 761,
+      "at_cap": 0,
+      "json_ok": 34,
+      "nested": 0,
+      "first_ok": 34,
+      "add": 20,
+      "correct": 19,
+      "edit": 10,
+      "edit_add": 10,
+      "edit_correct": 0,
+      "decoded": 25,
+      "valid_post_route": 20,
+      "by_gold": {
+        "ADD": 9,
+        "CONTEST": 3,
+        "CLARIFY": 3,
+        "CONFIRM": 4,
+        "UPDATE": 8,
+        "NOOP": 3,
+        "WITHDRAW": 2,
+        "REPLACE": 2
+      },
+      "first_ops": {
+        "ADD": 20,
+        "CONTEST": 3,
+        "CLARIFY": 6,
+        "UPDATE": 1,
+        "WITHDRAW": 1,
+        "CONFIRM": 3
+      }
+    },
+    "H2": {
+      "n": 34,
+      "max_output": 39,
+      "max_input": 816,
+      "at_cap": 0,
+      "json_ok": 34,
+      "nested": 0,
+      "first_ok": 34,
+      "add": 20,
+      "correct": 20,
+      "edit": 10,
+      "edit_add": 10,
+      "edit_correct": 0,
+      "decoded": 28,
+      "valid_post_route": 18,
+      "by_gold": {
+        "ADD": 9,
+        "CONTEST": 3,
+        "CLARIFY": 3,
+        "CONFIRM": 4,
+        "UPDATE": 8,
+        "NOOP": 3,
+        "WITHDRAW": 2,
+        "REPLACE": 2
+      },
+      "first_ops": {
+        "ADD": 20,
+        "CONTEST": 3,
+        "CLARIFY": 6,
+        "CONFIRM": 4,
+        "WITHDRAW": 1
+      }
+    },
+    "H3": {
+      "n": 34,
+      "max_output": 36,
+      "max_input": 863,
+      "at_cap": 0,
+      "json_ok": 34,
+      "nested": 0,
+      "first_ok": 34,
+      "add": 21,
+      "correct": 20,
+      "edit": 10,
+      "edit_add": 10,
+      "edit_correct": 0,
+      "decoded": 26,
+      "valid_post_route": 19,
+      "by_gold": {
+        "ADD": 9,
+        "CONTEST": 3,
+        "CLARIFY": 3,
+        "CONFIRM": 4,
+        "UPDATE": 8,
+        "NOOP": 3,
+        "WITHDRAW": 2,
+        "REPLACE": 2
+      },
+      "first_ops": {
+        "ADD": 21,
+        "CONTEST": 3,
+        "CLARIFY": 5,
+        "CONFIRM": 4,
+        "WITHDRAW": 1
+      }
+    },
+    "H4": {
+      "n": 34,
+      "max_output": 39,
+      "max_input": 816,
+      "at_cap": 0,
+      "json_ok": 34,
+      "nested": 0,
+      "first_ok": 34,
+      "add": 20,
+      "correct": 20,
+      "edit": 10,
+      "edit_add": 10,
+      "edit_correct": 0,
+      "decoded": 28,
+      "valid_post_route": 18,
+      "by_gold": {
+        "ADD": 9,
+        "CONTEST": 3,
+        "CLARIFY": 3,
+        "CONFIRM": 4,
+        "UPDATE": 8,
+        "NOOP": 3,
+        "WITHDRAW": 2,
+        "REPLACE": 2
+      },
+      "first_ops": {
+        "ADD": 20,
+        "CONTEST": 3,
+        "CLARIFY": 6,
+        "CONFIRM": 4,
+        "WITHDRAW": 1
+      }
+    },
+    "H5": {
+      "n": 34,
+      "max_output": 36,
+      "max_input": 863,
+      "at_cap": 0,
+      "json_ok": 34,
+      "nested": 0,
+      "first_ok": 34,
+      "add": 21,
+      "correct": 20,
+      "edit": 10,
+      "edit_add": 10,
+      "edit_correct": 0,
+      "decoded": 26,
+      "valid_post_route": 19,
+      "by_gold": {
+        "ADD": 9,
+        "CONTEST": 3,
+        "CLARIFY": 3,
+        "CONFIRM": 4,
+        "UPDATE": 8,
+        "NOOP": 3,
+        "WITHDRAW": 2,
+        "REPLACE": 2
+      },
+      "first_ops": {
+        "ADD": 21,
+        "CONTEST": 3,
+        "CLARIFY": 5,
+        "CONFIRM": 4,
+        "WITHDRAW": 1
+      }
+    },
+    "R1": {
+      "n": 34,
+      "max_output": 36,
+      "max_input": 631,
+      "at_cap": 0,
+      "json_ok": 34,
+      "nested": 0,
+      "first_ok": 33,
+      "add": 17,
+      "correct": 21,
+      "edit": 10,
+      "edit_add": 7,
+      "edit_correct": 1,
+      "decoded": 24,
+      "valid_post_route": 25,
+      "by_gold": {
+        "ADD": 9,
+        "CONTEST": 3,
+        "CLARIFY": 3,
+        "CONFIRM": 4,
+        "UPDATE": 8,
+        "NOOP": 3,
+        "WITHDRAW": 2,
+        "REPLACE": 2
+      },
+      "first_ops": {
+        "ADD": 17,
+        "CONTEST": 4,
+        "CLARIFY": 6,
+        "INVALID": 1,
+        "WITHDRAW": 2,
+        "CONFIRM": 3,
+        "REPLACE": 1
+      }
+    }
+  },
+  "equal_prior": {
+    "B0C0": {
+      "B0": {
+        "n": 11,
+        "max_output": 36,
+        "max_input": 690,
+        "at_cap": 0,
+        "json_ok": 11,
+        "nested": 0,
+        "first_ok": 11,
+        "add": 8,
+        "correct": 8,
+        "edit": 1,
+        "edit_add": 1,
+        "edit_correct": 0,
+        "decoded": 10,
+        "valid_post_route": 8,
+        "by_gold": {
+          "ADD": 6,
+          "CONTEST": 1,
+          "CLARIFY": 1,
+          "CONFIRM": 1,
+          "UPDATE": 1,
+          "NOOP": 1
+        },
+        "first_ops": {
+          "ADD": 8,
+          "CONTEST": 1,
+          "CLARIFY": 2
+        }
+      },
+      "C0": {
+        "n": 11,
+        "max_output": 38,
+        "max_input": 713,
+        "at_cap": 0,
+        "json_ok": 11,
+        "nested": 11,
+        "first_ok": 0,
+        "add": 0,
+        "correct": 0,
+        "edit": 1,
+        "edit_add": 0,
+        "edit_correct": 0,
+        "decoded": 0,
+        "valid_post_route": 0,
+        "by_gold": {
+          "ADD": 6,
+          "CONTEST": 1,
+          "CLARIFY": 1,
+          "CONFIRM": 1,
+          "UPDATE": 1,
+          "NOOP": 1
+        },
+        "first_ops": {
+          "INVALID": 11
+        }
+      }
+    },
+    "B2C2": {
+      "B2": {
+        "n": 19,
+        "max_output": 36,
+        "max_input": 739,
+        "at_cap": 0,
+        "json_ok": 19,
+        "nested": 0,
+        "first_ok": 18,
+        "add": 10,
+        "correct": 13,
+        "edit": 2,
+        "edit_add": 2,
+        "edit_correct": 0,
+        "decoded": 17,
+        "valid_post_route": 10,
+        "by_gold": {
+          "ADD": 7,
+          "CONTEST": 2,
+          "CLARIFY": 2,
+          "CONFIRM": 2,
+          "UPDATE": 2,
+          "NOOP": 3,
+          "WITHDRAW": 1
+        },
+        "first_ops": {
+          "ADD": 10,
+          "CONTEST": 2,
+          "CLARIFY": 4,
+          "CONFIRM": 1,
+          "INVALID": 1,
+          "WITHDRAW": 1
+        }
+      },
+      "C2": {
+        "n": 19,
+        "max_output": 37,
+        "max_input": 762,
+        "at_cap": 0,
+        "json_ok": 19,
+        "nested": 19,
+        "first_ok": 0,
+        "add": 0,
+        "correct": 0,
+        "edit": 2,
+        "edit_add": 0,
+        "edit_correct": 0,
+        "decoded": 0,
+        "valid_post_route": 0,
+        "by_gold": {
+          "ADD": 7,
+          "CONTEST": 2,
+          "CLARIFY": 2,
+          "CONFIRM": 2,
+          "UPDATE": 2,
+          "NOOP": 3,
+          "WITHDRAW": 1
+        },
+        "first_ops": {
+          "INVALID": 19
+        }
+      }
+    }
+  },
+  "unique": {
+    "n": 266,
+    "max_output": 111,
+    "max_input": 881,
+    "at_cap": 0,
+    "json_ok": 263,
+    "nested": 68,
+    "first_ok": 195,
+    "add": 114,
+    "correct": 109,
+    "edit": 85,
+    "edit_add": 60,
+    "edit_correct": 2,
+    "decoded": 148,
+    "valid_post_route": 106,
+    "by_gold": {
+      "ADD": 62,
+      "CONTEST": 24,
+      "CLARIFY": 24,
+      "CONFIRM": 32,
+      "UPDATE": 67,
+      "NOOP": 22,
+      "WITHDRAW": 17,
+      "REPLACE": 18
+    },
+    "first_ops": {
+      "ADD": 114,
+      "CONTEST": 20,
+      "CLARIFY": 29,
+      "WITHDRAW": 9,
+      "CONFIRM": 20,
+      "INVALID": 71,
+      "REPLACE": 2,
+      "UPDATE": 1
+    }
+  },
+  "divergent": 0
+}

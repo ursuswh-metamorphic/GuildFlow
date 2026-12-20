@@ -1,0 +1,2090 @@
+{
+  "single": {
+    "rows": [
+      {
+        "id": 1,
+        "lang": "en",
+        "pred": [
+          [
+            "ada",
+            "seal",
+            "and weigh drums",
+            "",
+            "+",
+            "single"
+          ]
+        ],
+        "gold": [
+          [
+            "ada",
+            "seal",
+            "drums",
+            "",
+            "+",
+            "and"
+          ],
+          [
+            "ada",
+            "weigh",
+            "drums",
+            "",
+            "+",
+            "and"
+          ]
+        ],
+        "exact": false
+      },
+      {
+        "id": 2,
+        "lang": "en",
+        "pred": [
+          [
+            "bob",
+            "release",
+            "boxes",
+            "before audit",
+            "-",
+            "single"
+          ]
+        ],
+        "gold": [
+          [
+            "bob",
+            "release",
+            "boxes",
+            "before audit",
+            "-",
+            "single"
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "id": 3,
+        "lang": "en",
+        "pred": [
+          [
+            "ada",
+            "sort",
+            "bolts or archive labels",
+            "",
+            "+",
+            "single"
+          ]
+        ],
+        "gold": [
+          [
+            "ada",
+            "sort",
+            "bolts",
+            "",
+            "+",
+            "or"
+          ],
+          [
+            "ada",
+            "archive",
+            "labels",
+            "",
+            "+",
+            "or"
+          ]
+        ],
+        "exact": false
+      },
+      {
+        "id": 4,
+        "lang": "en",
+        "pred": [
+          [
+            "lin",
+            "release",
+            "boxes",
+            "",
+            "+",
+            "single"
+          ]
+        ],
+        "gold": [],
+        "exact": false
+      },
+      {
+        "id": 5,
+        "lang": "en",
+        "pred": [
+          [
+            "lin",
+            "seal",
+            "it",
+            "",
+            "+",
+            "single"
+          ]
+        ],
+        "gold": [],
+        "exact": false
+      },
+      {
+        "id": 6,
+        "lang": "en",
+        "pred": [
+          [
+            "ada",
+            "sort",
+            "envelopes",
+            "",
+            "+",
+            "single"
+          ]
+        ],
+        "gold": [
+          [
+            "ada",
+            "sort",
+            "envelopes",
+            "if dry",
+            "+",
+            "single"
+          ]
+        ],
+        "exact": false
+      },
+      {
+        "id": 7,
+        "lang": "vi",
+        "pred": [
+          [
+            "mai",
+            "đếm",
+            "và cân túi",
+            "",
+            "+",
+            "single"
+          ]
+        ],
+        "gold": [
+          [
+            "mai",
+            "đếm",
+            "túi",
+            "",
+            "+",
+            "and"
+          ],
+          [
+            "mai",
+            "cân",
+            "túi",
+            "",
+            "+",
+            "and"
+          ]
+        ],
+        "exact": false
+      },
+      {
+        "id": 8,
+        "lang": "vi",
+        "pred": [
+          [
+            "lan",
+            "mở",
+            "cửa",
+            "khi mưa",
+            "-",
+            "single"
+          ]
+        ],
+        "gold": [
+          [
+            "lan",
+            "mở",
+            "cửa",
+            "khi mưa",
+            "-",
+            "single"
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "id": 9,
+        "lang": "vi",
+        "pred": [
+          [
+            "mai",
+            "gửi",
+            "thư hoặc lưu ảnh",
+            "",
+            "+",
+            "single"
+          ]
+        ],
+        "gold": [
+          [
+            "mai",
+            "gửi",
+            "thư",
+            "",
+            "+",
+            "or"
+          ],
+          [
+            "mai",
+            "lưu",
+            "ảnh",
+            "",
+            "+",
+            "or"
+          ]
+        ],
+        "exact": false
+      },
+      {
+        "id": 10,
+        "lang": "vi",
+        "pred": [
+          [
+            "lan",
+            "gửi",
+            "thư",
+            "",
+            "+",
+            "single"
+          ]
+        ],
+        "gold": [],
+        "exact": false
+      },
+      {
+        "id": 11,
+        "lang": "vi",
+        "pred": [
+          [
+            "mai",
+            "đếm",
+            "phiếu",
+            "",
+            "+",
+            "single"
+          ]
+        ],
+        "gold": [
+          [
+            "lan",
+            "đếm",
+            "phiếu",
+            "",
+            "+",
+            "single"
+          ]
+        ],
+        "exact": false
+      },
+      {
+        "id": 12,
+        "lang": "vi",
+        "pred": [
+          [
+            "mai",
+            "cân",
+            "hàng mà còn gửi hóa đơn",
+            "",
+            "-",
+            "single"
+          ]
+        ],
+        "gold": [
+          [
+            "mai",
+            "cân",
+            "hàng",
+            "",
+            "+",
+            "and"
+          ],
+          [
+            "mai",
+            "gửi",
+            "hóa đơn",
+            "",
+            "+",
+            "and"
+          ]
+        ],
+        "exact": false
+      },
+      {
+        "id": 13,
+        "lang": "mix",
+        "pred": [
+          [
+            "ali",
+            "scan",
+            "và lưu invoices",
+            "",
+            "+",
+            "single"
+          ]
+        ],
+        "gold": [
+          [
+            "ali",
+            "scan",
+            "invoices",
+            "",
+            "+",
+            "and"
+          ],
+          [
+            "ali",
+            "lưu",
+            "invoices",
+            "",
+            "+",
+            "and"
+          ]
+        ],
+        "exact": false
+      },
+      {
+        "id": 14,
+        "lang": "mix",
+        "pred": [
+          [
+            "minh",
+            "archive",
+            "receipts",
+            "nếu thiếu tem",
+            "-",
+            "single"
+          ]
+        ],
+        "gold": [
+          [
+            "minh",
+            "archive",
+            "receipts",
+            "nếu thiếu tem",
+            "-",
+            "single"
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "id": 15,
+        "lang": "mix",
+        "pred": [
+          [
+            "ali",
+            "scan",
+            "thẻ and gửi email",
+            "after audit",
+            "+",
+            "single"
+          ]
+        ],
+        "gold": [
+          [
+            "ali",
+            "scan",
+            "thẻ",
+            "",
+            "+",
+            "and"
+          ],
+          [
+            "ali",
+            "gửi",
+            "email",
+            "after audit",
+            "+",
+            "and"
+          ]
+        ],
+        "exact": false
+      },
+      {
+        "id": 16,
+        "lang": "mix",
+        "pred": [
+          [
+            "minh",
+            "mở",
+            "gate",
+            "",
+            "+",
+            "single"
+          ]
+        ],
+        "gold": [],
+        "exact": false
+      },
+      {
+        "id": 17,
+        "lang": "mix",
+        "pred": [
+          [
+            "lin",
+            "sort",
+            "hồ sơ",
+            "",
+            "+",
+            "single"
+          ]
+        ],
+        "gold": [
+          [
+            "lin",
+            "sort",
+            "hồ sơ",
+            "",
+            "+",
+            "single"
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "id": 18,
+        "lang": "mix",
+        "pred": [
+          [
+            "minh",
+            "release",
+            "hàng",
+            "",
+            "-",
+            "single"
+          ]
+        ],
+        "gold": [
+          [
+            "minh",
+            "release",
+            "hàng",
+            "",
+            "-",
+            "single"
+          ]
+        ],
+        "exact": true
+      }
+    ],
+    "scores": {
+      "pair": {
+        "hit": 7,
+        "pred": 18,
+        "gold": 21,
+        "precision": 0.3888888888888889,
+        "recall": 0.3333333333333333,
+        "f1": 0.358974358974359
+      },
+      "tuple": {
+        "hit": 5,
+        "pred": 18,
+        "gold": 21,
+        "precision": 0.2777777777777778,
+        "recall": 0.23809523809523808,
+        "f1": 0.2564102564102564
+      },
+      "qual": {
+        "hit": 3,
+        "pred": 4,
+        "gold": 5,
+        "precision": 0.75,
+        "recall": 0.6,
+        "f1": 0.6666666666666666
+      },
+      "exact": 5
+    }
+  },
+  "split": {
+    "rows": [
+      {
+        "id": 1,
+        "lang": "en",
+        "pred": [
+          [
+            "ada",
+            "weigh",
+            "drums",
+            "",
+            "+",
+            "and"
+          ]
+        ],
+        "gold": [
+          [
+            "ada",
+            "seal",
+            "drums",
+            "",
+            "+",
+            "and"
+          ],
+          [
+            "ada",
+            "weigh",
+            "drums",
+            "",
+            "+",
+            "and"
+          ]
+        ],
+        "exact": false
+      },
+      {
+        "id": 2,
+        "lang": "en",
+        "pred": [
+          [
+            "bob",
+            "release",
+            "boxes",
+            "before audit",
+            "-",
+            "single"
+          ]
+        ],
+        "gold": [
+          [
+            "bob",
+            "release",
+            "boxes",
+            "before audit",
+            "-",
+            "single"
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "id": 3,
+        "lang": "en",
+        "pred": [
+          [
+            "ada",
+            "sort",
+            "bolts",
+            "",
+            "+",
+            "or"
+          ],
+          [
+            "ada",
+            "archive",
+            "labels",
+            "",
+            "+",
+            "or"
+          ]
+        ],
+        "gold": [
+          [
+            "ada",
+            "sort",
+            "bolts",
+            "",
+            "+",
+            "or"
+          ],
+          [
+            "ada",
+            "archive",
+            "labels",
+            "",
+            "+",
+            "or"
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "id": 4,
+        "lang": "en",
+        "pred": [
+          [
+            "lin",
+            "release",
+            "boxes",
+            "",
+            "+",
+            "single"
+          ]
+        ],
+        "gold": [],
+        "exact": false
+      },
+      {
+        "id": 5,
+        "lang": "en",
+        "pred": [
+          [
+            "lin",
+            "seal",
+            "it",
+            "",
+            "+",
+            "single"
+          ]
+        ],
+        "gold": [],
+        "exact": false
+      },
+      {
+        "id": 6,
+        "lang": "en",
+        "pred": [
+          [
+            "ada",
+            "sort",
+            "envelopes",
+            "",
+            "+",
+            "single"
+          ]
+        ],
+        "gold": [
+          [
+            "ada",
+            "sort",
+            "envelopes",
+            "if dry",
+            "+",
+            "single"
+          ]
+        ],
+        "exact": false
+      },
+      {
+        "id": 7,
+        "lang": "vi",
+        "pred": [
+          [
+            "mai",
+            "cân",
+            "túi",
+            "",
+            "+",
+            "and"
+          ]
+        ],
+        "gold": [
+          [
+            "mai",
+            "đếm",
+            "túi",
+            "",
+            "+",
+            "and"
+          ],
+          [
+            "mai",
+            "cân",
+            "túi",
+            "",
+            "+",
+            "and"
+          ]
+        ],
+        "exact": false
+      },
+      {
+        "id": 8,
+        "lang": "vi",
+        "pred": [
+          [
+            "lan",
+            "mở",
+            "cửa",
+            "khi mưa",
+            "-",
+            "single"
+          ]
+        ],
+        "gold": [
+          [
+            "lan",
+            "mở",
+            "cửa",
+            "khi mưa",
+            "-",
+            "single"
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "id": 9,
+        "lang": "vi",
+        "pred": [
+          [
+            "mai",
+            "gửi",
+            "thư",
+            "",
+            "+",
+            "or"
+          ],
+          [
+            "mai",
+            "lưu",
+            "ảnh",
+            "",
+            "+",
+            "or"
+          ]
+        ],
+        "gold": [
+          [
+            "mai",
+            "gửi",
+            "thư",
+            "",
+            "+",
+            "or"
+          ],
+          [
+            "mai",
+            "lưu",
+            "ảnh",
+            "",
+            "+",
+            "or"
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "id": 10,
+        "lang": "vi",
+        "pred": [
+          [
+            "lan",
+            "gửi",
+            "thư",
+            "",
+            "+",
+            "single"
+          ]
+        ],
+        "gold": [],
+        "exact": false
+      },
+      {
+        "id": 11,
+        "lang": "vi",
+        "pred": [
+          [
+            "mai",
+            "đếm",
+            "phiếu",
+            "",
+            "+",
+            "single"
+          ]
+        ],
+        "gold": [
+          [
+            "lan",
+            "đếm",
+            "phiếu",
+            "",
+            "+",
+            "single"
+          ]
+        ],
+        "exact": false
+      },
+      {
+        "id": 12,
+        "lang": "vi",
+        "pred": [
+          [
+            "mai",
+            "cân",
+            "hàng mà còn gửi hóa đơn",
+            "",
+            "-",
+            "single"
+          ]
+        ],
+        "gold": [
+          [
+            "mai",
+            "cân",
+            "hàng",
+            "",
+            "+",
+            "and"
+          ],
+          [
+            "mai",
+            "gửi",
+            "hóa đơn",
+            "",
+            "+",
+            "and"
+          ]
+        ],
+        "exact": false
+      },
+      {
+        "id": 13,
+        "lang": "mix",
+        "pred": [
+          [
+            "ali",
+            "lưu",
+            "invoices",
+            "",
+            "+",
+            "and"
+          ]
+        ],
+        "gold": [
+          [
+            "ali",
+            "scan",
+            "invoices",
+            "",
+            "+",
+            "and"
+          ],
+          [
+            "ali",
+            "lưu",
+            "invoices",
+            "",
+            "+",
+            "and"
+          ]
+        ],
+        "exact": false
+      },
+      {
+        "id": 14,
+        "lang": "mix",
+        "pred": [
+          [
+            "minh",
+            "archive",
+            "receipts",
+            "nếu thiếu tem",
+            "-",
+            "single"
+          ]
+        ],
+        "gold": [
+          [
+            "minh",
+            "archive",
+            "receipts",
+            "nếu thiếu tem",
+            "-",
+            "single"
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "id": 15,
+        "lang": "mix",
+        "pred": [
+          [
+            "ali",
+            "scan",
+            "thẻ",
+            "",
+            "+",
+            "and"
+          ],
+          [
+            "ali",
+            "gửi",
+            "email",
+            "after audit",
+            "+",
+            "and"
+          ]
+        ],
+        "gold": [
+          [
+            "ali",
+            "scan",
+            "thẻ",
+            "",
+            "+",
+            "and"
+          ],
+          [
+            "ali",
+            "gửi",
+            "email",
+            "after audit",
+            "+",
+            "and"
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "id": 16,
+        "lang": "mix",
+        "pred": [
+          [
+            "minh",
+            "mở",
+            "gate",
+            "",
+            "+",
+            "single"
+          ]
+        ],
+        "gold": [],
+        "exact": false
+      },
+      {
+        "id": 17,
+        "lang": "mix",
+        "pred": [
+          [
+            "lin",
+            "sort",
+            "hồ sơ",
+            "",
+            "+",
+            "single"
+          ]
+        ],
+        "gold": [
+          [
+            "lin",
+            "sort",
+            "hồ sơ",
+            "",
+            "+",
+            "single"
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "id": 18,
+        "lang": "mix",
+        "pred": [
+          [
+            "minh",
+            "release",
+            "hàng",
+            "",
+            "-",
+            "single"
+          ]
+        ],
+        "gold": [
+          [
+            "minh",
+            "release",
+            "hàng",
+            "",
+            "-",
+            "single"
+          ]
+        ],
+        "exact": true
+      }
+    ],
+    "scores": {
+      "pair": {
+        "hit": 16,
+        "pred": 21,
+        "gold": 21,
+        "precision": 0.7619047619047619,
+        "recall": 0.7619047619047619,
+        "f1": 0.7619047619047619
+      },
+      "tuple": {
+        "hit": 14,
+        "pred": 21,
+        "gold": 21,
+        "precision": 0.6666666666666666,
+        "recall": 0.6666666666666666,
+        "f1": 0.6666666666666666
+      },
+      "qual": {
+        "hit": 4,
+        "pred": 4,
+        "gold": 5,
+        "precision": 1.0,
+        "recall": 0.8,
+        "f1": 0.8888888888888888
+      },
+      "exact": 8
+    }
+  },
+  "inherit": {
+    "rows": [
+      {
+        "id": 1,
+        "lang": "en",
+        "pred": [
+          [
+            "ada",
+            "seal",
+            "drums",
+            "",
+            "+",
+            "and"
+          ],
+          [
+            "ada",
+            "weigh",
+            "drums",
+            "",
+            "+",
+            "and"
+          ]
+        ],
+        "gold": [
+          [
+            "ada",
+            "seal",
+            "drums",
+            "",
+            "+",
+            "and"
+          ],
+          [
+            "ada",
+            "weigh",
+            "drums",
+            "",
+            "+",
+            "and"
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "id": 2,
+        "lang": "en",
+        "pred": [
+          [
+            "bob",
+            "release",
+            "boxes",
+            "before audit",
+            "-",
+            "single"
+          ]
+        ],
+        "gold": [
+          [
+            "bob",
+            "release",
+            "boxes",
+            "before audit",
+            "-",
+            "single"
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "id": 3,
+        "lang": "en",
+        "pred": [
+          [
+            "ada",
+            "sort",
+            "bolts",
+            "",
+            "+",
+            "or"
+          ],
+          [
+            "ada",
+            "archive",
+            "labels",
+            "",
+            "+",
+            "or"
+          ]
+        ],
+        "gold": [
+          [
+            "ada",
+            "sort",
+            "bolts",
+            "",
+            "+",
+            "or"
+          ],
+          [
+            "ada",
+            "archive",
+            "labels",
+            "",
+            "+",
+            "or"
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "id": 4,
+        "lang": "en",
+        "pred": [
+          [
+            "lin",
+            "release",
+            "boxes",
+            "",
+            "+",
+            "single"
+          ]
+        ],
+        "gold": [],
+        "exact": false
+      },
+      {
+        "id": 5,
+        "lang": "en",
+        "pred": [
+          [
+            "lin",
+            "seal",
+            "it",
+            "",
+            "+",
+            "single"
+          ]
+        ],
+        "gold": [],
+        "exact": false
+      },
+      {
+        "id": 6,
+        "lang": "en",
+        "pred": [
+          [
+            "ada",
+            "sort",
+            "envelopes",
+            "",
+            "+",
+            "single"
+          ]
+        ],
+        "gold": [
+          [
+            "ada",
+            "sort",
+            "envelopes",
+            "if dry",
+            "+",
+            "single"
+          ]
+        ],
+        "exact": false
+      },
+      {
+        "id": 7,
+        "lang": "vi",
+        "pred": [
+          [
+            "mai",
+            "đếm",
+            "túi",
+            "",
+            "+",
+            "and"
+          ],
+          [
+            "mai",
+            "cân",
+            "túi",
+            "",
+            "+",
+            "and"
+          ]
+        ],
+        "gold": [
+          [
+            "mai",
+            "đếm",
+            "túi",
+            "",
+            "+",
+            "and"
+          ],
+          [
+            "mai",
+            "cân",
+            "túi",
+            "",
+            "+",
+            "and"
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "id": 8,
+        "lang": "vi",
+        "pred": [
+          [
+            "lan",
+            "mở",
+            "cửa",
+            "khi mưa",
+            "-",
+            "single"
+          ]
+        ],
+        "gold": [
+          [
+            "lan",
+            "mở",
+            "cửa",
+            "khi mưa",
+            "-",
+            "single"
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "id": 9,
+        "lang": "vi",
+        "pred": [
+          [
+            "mai",
+            "gửi",
+            "thư",
+            "",
+            "+",
+            "or"
+          ],
+          [
+            "mai",
+            "lưu",
+            "ảnh",
+            "",
+            "+",
+            "or"
+          ]
+        ],
+        "gold": [
+          [
+            "mai",
+            "gửi",
+            "thư",
+            "",
+            "+",
+            "or"
+          ],
+          [
+            "mai",
+            "lưu",
+            "ảnh",
+            "",
+            "+",
+            "or"
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "id": 10,
+        "lang": "vi",
+        "pred": [
+          [
+            "lan",
+            "gửi",
+            "thư",
+            "",
+            "+",
+            "single"
+          ]
+        ],
+        "gold": [],
+        "exact": false
+      },
+      {
+        "id": 11,
+        "lang": "vi",
+        "pred": [
+          [
+            "mai",
+            "đếm",
+            "phiếu",
+            "",
+            "+",
+            "single"
+          ]
+        ],
+        "gold": [
+          [
+            "lan",
+            "đếm",
+            "phiếu",
+            "",
+            "+",
+            "single"
+          ]
+        ],
+        "exact": false
+      },
+      {
+        "id": 12,
+        "lang": "vi",
+        "pred": [
+          [
+            "mai",
+            "cân",
+            "hàng mà còn gửi hóa đơn",
+            "",
+            "-",
+            "single"
+          ]
+        ],
+        "gold": [
+          [
+            "mai",
+            "cân",
+            "hàng",
+            "",
+            "+",
+            "and"
+          ],
+          [
+            "mai",
+            "gửi",
+            "hóa đơn",
+            "",
+            "+",
+            "and"
+          ]
+        ],
+        "exact": false
+      },
+      {
+        "id": 13,
+        "lang": "mix",
+        "pred": [
+          [
+            "ali",
+            "scan",
+            "invoices",
+            "",
+            "+",
+            "and"
+          ],
+          [
+            "ali",
+            "lưu",
+            "invoices",
+            "",
+            "+",
+            "and"
+          ]
+        ],
+        "gold": [
+          [
+            "ali",
+            "scan",
+            "invoices",
+            "",
+            "+",
+            "and"
+          ],
+          [
+            "ali",
+            "lưu",
+            "invoices",
+            "",
+            "+",
+            "and"
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "id": 14,
+        "lang": "mix",
+        "pred": [
+          [
+            "minh",
+            "archive",
+            "receipts",
+            "nếu thiếu tem",
+            "-",
+            "single"
+          ]
+        ],
+        "gold": [
+          [
+            "minh",
+            "archive",
+            "receipts",
+            "nếu thiếu tem",
+            "-",
+            "single"
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "id": 15,
+        "lang": "mix",
+        "pred": [
+          [
+            "ali",
+            "scan",
+            "thẻ",
+            "",
+            "+",
+            "and"
+          ],
+          [
+            "ali",
+            "gửi",
+            "email",
+            "after audit",
+            "+",
+            "and"
+          ]
+        ],
+        "gold": [
+          [
+            "ali",
+            "scan",
+            "thẻ",
+            "",
+            "+",
+            "and"
+          ],
+          [
+            "ali",
+            "gửi",
+            "email",
+            "after audit",
+            "+",
+            "and"
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "id": 16,
+        "lang": "mix",
+        "pred": [
+          [
+            "minh",
+            "mở",
+            "gate",
+            "",
+            "+",
+            "single"
+          ]
+        ],
+        "gold": [],
+        "exact": false
+      },
+      {
+        "id": 17,
+        "lang": "mix",
+        "pred": [
+          [
+            "lin",
+            "sort",
+            "hồ sơ",
+            "",
+            "+",
+            "single"
+          ]
+        ],
+        "gold": [
+          [
+            "lin",
+            "sort",
+            "hồ sơ",
+            "",
+            "+",
+            "single"
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "id": 18,
+        "lang": "mix",
+        "pred": [
+          [
+            "minh",
+            "release",
+            "hàng",
+            "",
+            "-",
+            "single"
+          ]
+        ],
+        "gold": [
+          [
+            "minh",
+            "release",
+            "hàng",
+            "",
+            "-",
+            "single"
+          ]
+        ],
+        "exact": true
+      }
+    ],
+    "scores": {
+      "pair": {
+        "hit": 19,
+        "pred": 24,
+        "gold": 21,
+        "precision": 0.7916666666666666,
+        "recall": 0.9047619047619048,
+        "f1": 0.8444444444444444
+      },
+      "tuple": {
+        "hit": 17,
+        "pred": 24,
+        "gold": 21,
+        "precision": 0.7083333333333334,
+        "recall": 0.8095238095238095,
+        "f1": 0.7555555555555555
+      },
+      "qual": {
+        "hit": 4,
+        "pred": 4,
+        "gold": 5,
+        "precision": 1.0,
+        "recall": 0.8,
+        "f1": 0.8888888888888888
+      },
+      "exact": 11
+    }
+  },
+  "eligible": {
+    "rows": [
+      {
+        "id": 1,
+        "lang": "en",
+        "pred": [
+          [
+            "ada",
+            "seal",
+            "drums",
+            "",
+            "+",
+            "and"
+          ],
+          [
+            "ada",
+            "weigh",
+            "drums",
+            "",
+            "+",
+            "and"
+          ]
+        ],
+        "gold": [
+          [
+            "ada",
+            "seal",
+            "drums",
+            "",
+            "+",
+            "and"
+          ],
+          [
+            "ada",
+            "weigh",
+            "drums",
+            "",
+            "+",
+            "and"
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "id": 2,
+        "lang": "en",
+        "pred": [
+          [
+            "bob",
+            "release",
+            "boxes",
+            "before audit",
+            "-",
+            "single"
+          ]
+        ],
+        "gold": [
+          [
+            "bob",
+            "release",
+            "boxes",
+            "before audit",
+            "-",
+            "single"
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "id": 3,
+        "lang": "en",
+        "pred": [
+          [
+            "ada",
+            "sort",
+            "bolts",
+            "",
+            "+",
+            "or"
+          ],
+          [
+            "ada",
+            "archive",
+            "labels",
+            "",
+            "+",
+            "or"
+          ]
+        ],
+        "gold": [
+          [
+            "ada",
+            "sort",
+            "bolts",
+            "",
+            "+",
+            "or"
+          ],
+          [
+            "ada",
+            "archive",
+            "labels",
+            "",
+            "+",
+            "or"
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "id": 4,
+        "lang": "en",
+        "pred": [],
+        "gold": [],
+        "exact": true
+      },
+      {
+        "id": 5,
+        "lang": "en",
+        "pred": [],
+        "gold": [],
+        "exact": true
+      },
+      {
+        "id": 6,
+        "lang": "en",
+        "pred": [
+          [
+            "ada",
+            "sort",
+            "envelopes",
+            "",
+            "+",
+            "single"
+          ]
+        ],
+        "gold": [
+          [
+            "ada",
+            "sort",
+            "envelopes",
+            "if dry",
+            "+",
+            "single"
+          ]
+        ],
+        "exact": false
+      },
+      {
+        "id": 7,
+        "lang": "vi",
+        "pred": [
+          [
+            "mai",
+            "đếm",
+            "túi",
+            "",
+            "+",
+            "and"
+          ],
+          [
+            "mai",
+            "cân",
+            "túi",
+            "",
+            "+",
+            "and"
+          ]
+        ],
+        "gold": [
+          [
+            "mai",
+            "đếm",
+            "túi",
+            "",
+            "+",
+            "and"
+          ],
+          [
+            "mai",
+            "cân",
+            "túi",
+            "",
+            "+",
+            "and"
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "id": 8,
+        "lang": "vi",
+        "pred": [
+          [
+            "lan",
+            "mở",
+            "cửa",
+            "khi mưa",
+            "-",
+            "single"
+          ]
+        ],
+        "gold": [
+          [
+            "lan",
+            "mở",
+            "cửa",
+            "khi mưa",
+            "-",
+            "single"
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "id": 9,
+        "lang": "vi",
+        "pred": [
+          [
+            "mai",
+            "gửi",
+            "thư",
+            "",
+            "+",
+            "or"
+          ],
+          [
+            "mai",
+            "lưu",
+            "ảnh",
+            "",
+            "+",
+            "or"
+          ]
+        ],
+        "gold": [
+          [
+            "mai",
+            "gửi",
+            "thư",
+            "",
+            "+",
+            "or"
+          ],
+          [
+            "mai",
+            "lưu",
+            "ảnh",
+            "",
+            "+",
+            "or"
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "id": 10,
+        "lang": "vi",
+        "pred": [],
+        "gold": [],
+        "exact": true
+      },
+      {
+        "id": 11,
+        "lang": "vi",
+        "pred": [
+          [
+            "mai",
+            "đếm",
+            "phiếu",
+            "",
+            "+",
+            "single"
+          ]
+        ],
+        "gold": [
+          [
+            "lan",
+            "đếm",
+            "phiếu",
+            "",
+            "+",
+            "single"
+          ]
+        ],
+        "exact": false
+      },
+      {
+        "id": 12,
+        "lang": "vi",
+        "pred": [
+          [
+            "mai",
+            "cân",
+            "hàng mà còn gửi hóa đơn",
+            "",
+            "-",
+            "single"
+          ]
+        ],
+        "gold": [
+          [
+            "mai",
+            "cân",
+            "hàng",
+            "",
+            "+",
+            "and"
+          ],
+          [
+            "mai",
+            "gửi",
+            "hóa đơn",
+            "",
+            "+",
+            "and"
+          ]
+        ],
+        "exact": false
+      },
+      {
+        "id": 13,
+        "lang": "mix",
+        "pred": [
+          [
+            "ali",
+            "scan",
+            "invoices",
+            "",
+            "+",
+            "and"
+          ],
+          [
+            "ali",
+            "lưu",
+            "invoices",
+            "",
+            "+",
+            "and"
+          ]
+        ],
+        "gold": [
+          [
+            "ali",
+            "scan",
+            "invoices",
+            "",
+            "+",
+            "and"
+          ],
+          [
+            "ali",
+            "lưu",
+            "invoices",
+            "",
+            "+",
+            "and"
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "id": 14,
+        "lang": "mix",
+        "pred": [
+          [
+            "minh",
+            "archive",
+            "receipts",
+            "nếu thiếu tem",
+            "-",
+            "single"
+          ]
+        ],
+        "gold": [
+          [
+            "minh",
+            "archive",
+            "receipts",
+            "nếu thiếu tem",
+            "-",
+            "single"
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "id": 15,
+        "lang": "mix",
+        "pred": [
+          [
+            "ali",
+            "scan",
+            "thẻ",
+            "",
+            "+",
+            "and"
+          ],
+          [
+            "ali",
+            "gửi",
+            "email",
+            "after audit",
+            "+",
+            "and"
+          ]
+        ],
+        "gold": [
+          [
+            "ali",
+            "scan",
+            "thẻ",
+            "",
+            "+",
+            "and"
+          ],
+          [
+            "ali",
+            "gửi",
+            "email",
+            "after audit",
+            "+",
+            "and"
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "id": 16,
+        "lang": "mix",
+        "pred": [],
+        "gold": [],
+        "exact": true
+      },
+      {
+        "id": 17,
+        "lang": "mix",
+        "pred": [
+          [
+            "lin",
+            "sort",
+            "hồ sơ",
+            "",
+            "+",
+            "single"
+          ]
+        ],
+        "gold": [
+          [
+            "lin",
+            "sort",
+            "hồ sơ",
+            "",
+            "+",
+            "single"
+          ]
+        ],
+        "exact": true
+      },
+      {
+        "id": 18,
+        "lang": "mix",
+        "pred": [
+          [
+            "minh",
+            "release",
+            "hàng",
+            "",
+            "-",
+            "single"
+          ]
+        ],
+        "gold": [
+          [
+            "minh",
+            "release",
+            "hàng",
+            "",
+            "-",
+            "single"
+          ]
+        ],
+        "exact": true
+      }
+    ],
+    "scores": {
+      "pair": {
+        "hit": 19,
+        "pred": 20,
+        "gold": 21,
+        "precision": 0.95,
+        "recall": 0.9047619047619048,
+        "f1": 0.926829268292683
+      },
+      "tuple": {
+        "hit": 17,
+        "pred": 20,
+        "gold": 21,
+        "precision": 0.85,
+        "recall": 0.8095238095238095,
+        "f1": 0.8292682926829268
+      },
+      "qual": {
+        "hit": 4,
+        "pred": 4,
+        "gold": 5,
+        "precision": 1.0,
+        "recall": 0.8,
+        "f1": 0.8888888888888888
+      },
+      "exact": 15
+    }
+  }
+}

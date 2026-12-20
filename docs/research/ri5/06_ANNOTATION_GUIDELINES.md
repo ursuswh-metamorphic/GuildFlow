@@ -1,0 +1,14 @@
+# Provisional annotation policy and human review
+
+Read each prefix in order. Preserve Unicode. Evidence is the speaker and source turn. For each field record character offsets where explicit, otherwise identify the inherited source revision. Events in this pilot encode values without offsets. Mark genuine ambiguity separately. Do not infer consent or action execution.
+
+- ADD creates one proposed duty r followed by its creation turn, revision 1. Owner means proposer. Executor is unspecified. Action and numbered object are literal, condition includes connective, NEG marks prohibition and POS an affirmative ask. Polite requests can introduce duties. Do not invent acceptance tests or assignments.
+- UPDATE changes only a live proposal by the same owner. Copy unchanged fields, increment revision, replace trigger and dependency. New prerequisite references resolve to an earlier live proposal ID. A later revocation of the prerequisite leaves a historical reference requiring review. Do not propagate an implied revocation.
+- REVOKE removes the owner's live request. Keep the prior revision in history. Never silently redirect an unauthorized edit to a different live proposal.
+- CONFIRM and REJECT express stance on the current revision, including self-stance. Keep the most recent stance per speaker and revision plus immutable history. No implicit stance on a new revision. Partial agreement produces two ordered events with different targets. A rejection does not withdraw another person's proposal.
+- CLARIFY marks unresolved choice between competing proposals. NOOP covers quoted instructions and attempts to remove another owner's request. Both have null target in the state-changing event stream. The challenge field distinguishes cases for audit only. No actual transaction, authorization, signature or vote.
+- A semantically valid alternative wording can fail exact string match. Record both exact fields and human-reviewed equivalence. Preserve negation and qualification even when lexically dissimilar.
+
+## Adjudication still required
+
+Recruit two independent bilingual readers, randomize project presentation, show one chronological prefix at a time and hide competing labels, model output and future turns. Independently record speaker, atomic spans, operations, target or uncertainty, polarity, qualifier scope, previous revision and latest stances. Seal each set with version, timestamp and hash before comparison. Compute span overlap F1, per-operation agreement and kappa, target exactness and counts by language. A third blind reader submits their own reading before inspecting conflicts and logging rationale. Preserve originals and unresolved alternatives. Publish a new version if policy changes. Never overwrite pilot labels or optimize against held-out disagreements. No reviewers have been recruited or scores adjudicated.

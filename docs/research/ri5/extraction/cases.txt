@@ -1,0 +1,18 @@
+en|ada|Seal and weigh drums|ada/seal/drums//+/and;ada/weigh/drums//+/and
+en|bob|Do not release boxes before audit|bob/release/boxes/before audit/-/single
+en|ada|Sort bolts or archive labels|ada/sort/bolts//+/or;ada/archive/labels//+/or
+en|lin|Evidence says "release boxes"|
+en|lin|Seal it|
+en|ada|If dry, sort envelopes|ada/sort/envelopes/if dry/+/single
+vi|mai|Đếm và cân túi|mai/đếm/túi//+/and;mai/cân/túi//+/and
+vi|lan|Đừng mở cửa khi mưa|lan/mở/cửa/khi mưa/-/single
+vi|mai|Gửi thư hoặc lưu ảnh|mai/gửi/thư//+/or;mai/lưu/ảnh//+/or
+vi|lan|Log ghi "gửi thư"|
+vi|mai|Lan phải đếm phiếu|lan/đếm/phiếu//+/single
+vi|mai|Không chỉ cân hàng mà còn gửi hóa đơn|mai/cân/hàng//+/and;mai/gửi/hóa đơn//+/and
+mix|ali|Scan và lưu invoices|ali/scan/invoices//+/and;ali/lưu/invoices//+/and
+mix|minh|Đừng archive receipts nếu thiếu tem|minh/archive/receipts/nếu thiếu tem/-/single
+mix|ali|Scan thẻ and gửi email after audit|ali/scan/thẻ//+/and;ali/gửi/email/after audit/+/and
+mix|minh|Log says "mở gate"|
+mix|lin|Please sort hồ sơ|lin/sort/hồ sơ//+/single
+mix|minh|Keep the request to never release hàng|minh/release/hàng//-/single

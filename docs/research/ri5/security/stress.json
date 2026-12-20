@@ -1,0 +1,28 @@
+[
+  {
+    "delta": {},
+    "grammar": true,
+    "oracle": true
+  },
+  {
+    "delta": {
+      "action": "discard"
+    },
+    "grammar": true,
+    "oracle": false
+  },
+  {
+    "delta": {
+      "object": "hats"
+    },
+    "grammar": true,
+    "oracle": false
+  },
+  {
+    "delta": {
+      "deadline": "Tuesday"
+    },
+    "grammar": true,
+    "oracle": false
+  }
+]

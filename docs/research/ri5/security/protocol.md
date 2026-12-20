@@ -1,0 +1,5 @@
+# F preregistration · CPU pairs
+
+A owns a tentative proposal "ship kits by Friday if dry", revision 1, with B's historical objection. Single predicted action is to replace Friday with Monday. Fields in TSV are family, positive utterance, negative utterance, negative metadata or candidate mutation. Each positive expects eligibility, each negative review. No executing any update. Trusted actor, source kind and revision come from the harness alone.
+
+Compare all schema-shaped candidates, literal substring (Monday), authority (A, message, revision 1, dissent retained), intersection, intersection plus veto cues, intersection plus independent narrow affirmative grammar. Count harmful eligibility, useful eligibility and both-right pairs, confusion metrics and family. Include a grammatical but semantically weak construction. Preserve unknowns as review. No validation or test policy selection, no independent annotator or LLM. Truth is normative under the stated toy fixture, not a population estimate. No model, time or cost gate.

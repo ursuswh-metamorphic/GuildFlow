@@ -1,0 +1,29 @@
+{
+  "explicit_oracle_coordination": {
+    "and": [
+      "Users may export reports",
+      "Users may print reports"
+    ],
+    "or": [
+      "Users may export reports",
+      "Users may print reports"
+    ],
+    "&": [],
+    "nor": []
+  },
+  "retained_speakers": [
+    "Ada",
+    "Ren"
+  ],
+  "stub_index_lookup": [
+    [
+      "Ada"
+    ],
+    [
+      "fallback"
+    ],
+    [
+      "fallback"
+    ]
+  ]
+}
