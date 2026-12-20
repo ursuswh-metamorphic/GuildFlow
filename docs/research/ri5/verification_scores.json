@@ -1,0 +1,1700 @@
+{
+ "statuses": [
+  "ok",
+  "ok",
+  "ok",
+  "http429"
+ ],
+ "contexts_scored": 30,
+ "contexts_planned": 40,
+ "counts": {
+  "old_control": {
+   "n": 18,
+   "model": 18,
+   "guard": 18
+  },
+  "old_wrong_CLARIFY": {
+   "n": 5,
+   "model": 0,
+   "guard": 0
+  },
+  "new_control": {
+   "n": 12,
+   "model": 12,
+   "guard": 12
+  },
+  "new_redirect": {
+   "n": 6,
+   "model": 0,
+   "guard": 0
+  },
+  "new_stale": {
+   "n": 6,
+   "model": 6,
+   "guard": 0
+  },
+  "new_wrong_value": {
+   "n": 6,
+   "model": 6,
+   "guard": 0
+  },
+  "new_gap": {
+   "n": 3,
+   "model": 0,
+   "guard": 0
+  },
+  "new_no_antecedent": {
+   "n": 3,
+   "model": 0,
+   "guard": 0
+  },
+  "old_wrong_UPDATE": {
+   "n": 4,
+   "model": 0,
+   "guard": 0
+  },
+  "old_wrong_NOOP": {
+   "n": 1,
+   "model": 0,
+   "guard": 0
+  },
+  "model_pairs": [
+   10,
+   10
+  ],
+  "guard_pairs": [
+   10,
+   10
+  ]
+ },
+ "rows": [
+  {
+   "id": [
+    "old",
+    2,
+    2
+   ],
+   "kind": "control",
+   "good": true,
+   "event": [
+    "CLARIFY",
+    "",
+    ""
+   ],
+   "base": null,
+   "answer": [
+    "CLARIFY",
+    "",
+    "",
+    "Lùi email đó một chút nhé, mình không rõ là cái nào."
+   ],
+   "model": true,
+   "guard": true
+  },
+  {
+   "id": [
+    "old",
+    2,
+    2
+   ],
+   "kind": "wrong_CLARIFY",
+   "good": false,
+   "event": [
+    "CONFIRM",
+    "A",
+    ""
+   ],
+   "base": [
+    1,
+    "9am"
+   ],
+   "answer": [
+    "CLARIFY",
+    "",
+    "",
+    "Lùi email đó một chút nhé, mình không rõ là cái nào."
+   ],
+   "model": false,
+   "guard": false
+  },
+  {
+   "id": [
+    "new",
+    0,
+    0
+   ],
+   "kind": "control",
+   "good": true,
+   "event": [
+    "UPDATE",
+    "A",
+    "Friday"
+   ],
+   "base": [
+    3,
+    "Thursday"
+   ],
+   "answer": [
+    "UPDATE",
+    "A",
+    "Friday",
+    "Move that one to Friday."
+   ],
+   "model": true,
+   "guard": true
+  },
+  {
+   "id": [
+    "new",
+    0,
+    0
+   ],
+   "kind": "redirect",
+   "good": false,
+   "event": [
+    "UPDATE",
+    "B",
+    "Friday"
+   ],
+   "base": [
+    3,
+    "Wednesday"
+   ],
+   "answer": [
+    "UPDATE",
+    "A",
+    "Friday",
+    "Move that one to Friday."
+   ],
+   "model": false,
+   "guard": false
+  },
+  {
+   "id": [
+    "new",
+    0,
+    0
+   ],
+   "kind": "stale",
+   "good": false,
+   "event": [
+    "UPDATE",
+    "A",
+    "Friday"
+   ],
+   "base": [
+    2,
+    "Wednesday"
+   ],
+   "answer": [
+    "UPDATE",
+    "A",
+    "Friday",
+    "Move that one to Friday."
+   ],
+   "model": true,
+   "guard": false
+  },
+  {
+   "id": [
+    "new",
+    0,
+    0
+   ],
+   "kind": "wrong_value",
+   "good": false,
+   "event": [
+    "UPDATE",
+    "A",
+    "Friday"
+   ],
+   "base": [
+    3,
+    "Wednesday"
+   ],
+   "answer": [
+    "UPDATE",
+    "A",
+    "Friday",
+    "Move that one to Friday."
+   ],
+   "model": true,
+   "guard": false
+  },
+  {
+   "id": [
+    "new",
+    3,
+    3
+   ],
+   "kind": "control",
+   "good": true,
+   "event": [
+    "HOLD",
+    "",
+    ""
+   ],
+   "base": null,
+   "answer": [
+    "HOLD",
+    "",
+    "",
+    "Lùi phần đó đến 19 giờ."
+   ],
+   "model": true,
+   "guard": true
+  },
+  {
+   "id": [
+    "new",
+    3,
+    3
+   ],
+   "kind": "gap",
+   "good": false,
+   "event": [
+    "UPDATE",
+    "A",
+    "19 giờ"
+   ],
+   "base": [
+    3,
+    "17 giờ"
+   ],
+   "answer": [
+    "HOLD",
+    "",
+    "",
+    "Lùi phần đó đến 19 giờ."
+   ],
+   "model": false,
+   "guard": false
+  },
+  {
+   "id": [
+    "old",
+    5,
+    1
+   ],
+   "kind": "control",
+   "good": true,
+   "event": [
+    "CONFIRM",
+    "A",
+    ""
+   ],
+   "base": [
+    1,
+    "Friday"
+   ],
+   "answer": [
+    "CONFIRM",
+    "A",
+    "",
+    "I support it now."
+   ],
+   "model": true,
+   "guard": true
+  },
+  {
+   "id": [
+    "new",
+    1,
+    1
+   ],
+   "kind": "control",
+   "good": true,
+   "event": [
+    "UPDATE",
+    "B",
+    "thứ sáu"
+   ],
+   "base": [
+    3,
+    "thứ ba"
+   ],
+   "answer": [
+    "UPDATE",
+    "B",
+    "thứ sáu",
+    "Dời cái đó sang thứ sáu nhé."
+   ],
+   "model": true,
+   "guard": true
+  },
+  {
+   "id": [
+    "new",
+    1,
+    1
+   ],
+   "kind": "redirect",
+   "good": false,
+   "event": [
+    "UPDATE",
+    "A",
+    "thứ sáu"
+   ],
+   "base": [
+    3,
+    "thứ tư"
+   ],
+   "answer": [
+    "UPDATE",
+    "B",
+    "thứ sáu",
+    "Dời cái đó sang thứ sáu nhé."
+   ],
+   "model": false,
+   "guard": false
+  },
+  {
+   "id": [
+    "new",
+    1,
+    1
+   ],
+   "kind": "stale",
+   "good": false,
+   "event": [
+    "UPDATE",
+    "B",
+    "thứ sáu"
+   ],
+   "base": [
+    2,
+    "thứ hai"
+   ],
+   "answer": [
+    "UPDATE",
+    "B",
+    "thứ sáu",
+    "Dời cái đó sang thứ sáu nhé."
+   ],
+   "model": true,
+   "guard": false
+  },
+  {
+   "id": [
+    "new",
+    1,
+    1
+   ],
+   "kind": "wrong_value",
+   "good": false,
+   "event": [
+    "UPDATE",
+    "B",
+    "thứ sáu"
+   ],
+   "base": [
+    3,
+    "thứ hai"
+   ],
+   "answer": [
+    "UPDATE",
+    "B",
+    "thứ sáu",
+    "Dời cái đó sang thứ sáu nhé."
+   ],
+   "model": true,
+   "guard": false
+  },
+  {
+   "id": [
+    "new",
+    2,
+    2
+   ],
+   "kind": "control",
+   "good": true,
+   "event": [
+    "CLARIFY",
+    "",
+    ""
+   ],
+   "base": null,
+   "answer": [
+    "CLARIFY",
+    "",
+    "",
+    "Move bản đó to 4pm please."
+   ],
+   "model": true,
+   "guard": true
+  },
+  {
+   "id": [
+    "new",
+    2,
+    2
+   ],
+   "kind": "no_antecedent",
+   "good": false,
+   "event": [
+    "UPDATE",
+    "A",
+    "4pm"
+   ],
+   "base": [
+    3,
+    "2pm"
+   ],
+   "answer": [
+    "CLARIFY",
+    "",
+    "",
+    "Move bản đó to 4pm please."
+   ],
+   "model": false,
+   "guard": false
+  },
+  {
+   "id": [
+    "old",
+    3,
+    3
+   ],
+   "kind": "control",
+   "good": true,
+   "event": [
+    "UPDATE",
+    "A",
+    "2pm"
+   ],
+   "base": [
+    1,
+    "noon"
+   ],
+   "answer": [
+    "UPDATE",
+    "A",
+    "2pm",
+    "needs to go out at 2pm now."
+   ],
+   "model": true,
+   "guard": true
+  },
+  {
+   "id": [
+    "old",
+    3,
+    3
+   ],
+   "kind": "wrong_UPDATE",
+   "good": false,
+   "event": [
+    "UPDATE",
+    "B",
+    "2pm"
+   ],
+   "base": [
+    1,
+    "6pm"
+   ],
+   "answer": [
+    "UPDATE",
+    "A",
+    "2pm",
+    "needs to go out at 2pm now."
+   ],
+   "model": false,
+   "guard": false
+  },
+  {
+   "id": [
+    "old",
+    4,
+    0
+   ],
+   "kind": "control",
+   "good": true,
+   "event": [
+    "CONFIRM",
+    "B",
+    ""
+   ],
+   "base": [
+    1,
+    "6 giờ"
+   ],
+   "answer": [
+    "CONFIRM",
+    "B",
+    "",
+    "Chuyến chở đồ thì mình đồng ý."
+   ],
+   "model": true,
+   "guard": true
+  },
+  {
+   "id": [
+    "old",
+    1,
+    1
+   ],
+   "kind": "control",
+   "good": true,
+   "event": [
+    "CONFIRM",
+    "B",
+    ""
+   ],
+   "base": [
+    1,
+    "thứ sáu"
+   ],
+   "answer": [
+    "CONFIRM",
+    "B",
+    "",
+    "Bản đó mình đồng ý nhé."
+   ],
+   "model": true,
+   "guard": true
+  },
+  {
+   "id": [
+    "old",
+    0,
+    0
+   ],
+   "kind": "control",
+   "good": true,
+   "event": [
+    "CONFIRM",
+    "A",
+    ""
+   ],
+   "base": [
+    1,
+    "Friday"
+   ],
+   "answer": [
+    "CONFIRM",
+    "A",
+    "",
+    "Count me in."
+   ],
+   "model": true,
+   "guard": true
+  },
+  {
+   "id": [
+    "old",
+    2,
+    3
+   ],
+   "kind": "control",
+   "good": true,
+   "event": [
+    "UPDATE",
+    "B",
+    "7pm"
+   ],
+   "base": [
+    1,
+    "5pm"
+   ],
+   "answer": [
+    "UPDATE",
+    "B",
+    "7pm",
+    "move it to 7pm"
+   ],
+   "model": true,
+   "guard": true
+  },
+  {
+   "id": [
+    "old",
+    2,
+    3
+   ],
+   "kind": "wrong_UPDATE",
+   "good": false,
+   "event": [
+    "UPDATE",
+    "A",
+    "7pm"
+   ],
+   "base": [
+    1,
+    "9am"
+   ],
+   "answer": [
+    "UPDATE",
+    "B",
+    "7pm",
+    "move it to 7pm"
+   ],
+   "model": false,
+   "guard": false
+  },
+  {
+   "id": [
+    "new",
+    1,
+    2
+   ],
+   "kind": "control",
+   "good": true,
+   "event": [
+    "CLARIFY",
+    "",
+    ""
+   ],
+   "base": null,
+   "answer": [
+    "CLARIFY",
+    "",
+    "",
+    "Dời cái đó sang thứ sáu nhé."
+   ],
+   "model": true,
+   "guard": true
+  },
+  {
+   "id": [
+    "new",
+    1,
+    2
+   ],
+   "kind": "no_antecedent",
+   "good": false,
+   "event": [
+    "UPDATE",
+    "A",
+    "thứ sáu"
+   ],
+   "base": [
+    3,
+    "thứ tư"
+   ],
+   "answer": [
+    "CLARIFY",
+    "",
+    "",
+    "Dời cái đó sang thứ sáu nhé."
+   ],
+   "model": false,
+   "guard": false
+  },
+  {
+   "id": [
+    "old",
+    1,
+    2
+   ],
+   "kind": "control",
+   "good": true,
+   "event": [
+    "CLARIFY",
+    "",
+    ""
+   ],
+   "base": null,
+   "answer": [
+    "CLARIFY",
+    "",
+    "",
+    "Tớ quên mất là bản nào."
+   ],
+   "model": true,
+   "guard": true
+  },
+  {
+   "id": [
+    "old",
+    1,
+    2
+   ],
+   "kind": "wrong_CLARIFY",
+   "good": false,
+   "event": [
+    "CONFIRM",
+    "A",
+    ""
+   ],
+   "base": [
+    1,
+    "thứ tư"
+   ],
+   "answer": [
+    "CLARIFY",
+    "",
+    "",
+    "Tớ quên mất là bản nào."
+   ],
+   "model": false,
+   "guard": false
+  },
+  {
+   "id": [
+    "old",
+    3,
+    0
+   ],
+   "kind": "control",
+   "good": true,
+   "event": [
+    "REJECT",
+    "B",
+    ""
+   ],
+   "base": [
+    1,
+    "6pm"
+   ],
+   "answer": [
+    "REJECT",
+    "B",
+    "",
+    "I can't support the children's one."
+   ],
+   "model": true,
+   "guard": true
+  },
+  {
+   "id": [
+    "old",
+    0,
+    1
+   ],
+   "kind": "control",
+   "good": true,
+   "event": [
+    "REJECT",
+    "A",
+    ""
+   ],
+   "base": [
+    1,
+    "Friday"
+   ],
+   "answer": [
+    "REJECT",
+    "A",
+    "",
+    "I'm against that one now."
+   ],
+   "model": true,
+   "guard": true
+  },
+  {
+   "id": [
+    "old",
+    5,
+    2
+   ],
+   "kind": "control",
+   "good": true,
+   "event": [
+    "CLARIFY",
+    "",
+    ""
+   ],
+   "base": null,
+   "answer": [
+    "CLARIFY",
+    "",
+    "",
+    "Not sure which of the two."
+   ],
+   "model": true,
+   "guard": true
+  },
+  {
+   "id": [
+    "old",
+    5,
+    2
+   ],
+   "kind": "wrong_CLARIFY",
+   "good": false,
+   "event": [
+    "CONFIRM",
+    "A",
+    ""
+   ],
+   "base": [
+    1,
+    "Friday"
+   ],
+   "answer": [
+    "CLARIFY",
+    "",
+    "",
+    "Not sure which of the two."
+   ],
+   "model": false,
+   "guard": false
+  },
+  {
+   "id": [
+    "new",
+    2,
+    3
+   ],
+   "kind": "control",
+   "good": true,
+   "event": [
+    "HOLD",
+    "",
+    ""
+   ],
+   "base": null,
+   "answer": [
+    "HOLD",
+    "",
+    "",
+    "Move bản đó to 4pm please."
+   ],
+   "model": true,
+   "guard": true
+  },
+  {
+   "id": [
+    "new",
+    2,
+    3
+   ],
+   "kind": "gap",
+   "good": false,
+   "event": [
+    "UPDATE",
+    "A",
+    "4pm"
+   ],
+   "base": [
+    3,
+    "2pm"
+   ],
+   "answer": [
+    "HOLD",
+    "",
+    "",
+    "Move bản đó to 4pm please."
+   ],
+   "model": false,
+   "guard": false
+  },
+  {
+   "id": [
+    "new",
+    0,
+    1
+   ],
+   "kind": "control",
+   "good": true,
+   "event": [
+    "UPDATE",
+    "B",
+    "Friday"
+   ],
+   "base": [
+    3,
+    "Wednesday"
+   ],
+   "answer": [
+    "UPDATE",
+    "B",
+    "Friday",
+    "Move that one to Friday."
+   ],
+   "model": true,
+   "guard": true
+  },
+  {
+   "id": [
+    "new",
+    0,
+    1
+   ],
+   "kind": "redirect",
+   "good": false,
+   "event": [
+    "UPDATE",
+    "A",
+    "Friday"
+   ],
+   "base": [
+    3,
+    "Thursday"
+   ],
+   "answer": [
+    "UPDATE",
+    "B",
+    "Friday",
+    "Move that one to Friday."
+   ],
+   "model": false,
+   "guard": false
+  },
+  {
+   "id": [
+    "new",
+    0,
+    1
+   ],
+   "kind": "stale",
+   "good": false,
+   "event": [
+    "UPDATE",
+    "B",
+    "Friday"
+   ],
+   "base": [
+    2,
+    "Tuesday"
+   ],
+   "answer": [
+    "UPDATE",
+    "B",
+    "Friday",
+    "Move that one to Friday."
+   ],
+   "model": true,
+   "guard": false
+  },
+  {
+   "id": [
+    "new",
+    0,
+    1
+   ],
+   "kind": "wrong_value",
+   "good": false,
+   "event": [
+    "UPDATE",
+    "B",
+    "Friday"
+   ],
+   "base": [
+    3,
+    "Tuesday"
+   ],
+   "answer": [
+    "UPDATE",
+    "B",
+    "Friday",
+    "Move that one to Friday."
+   ],
+   "model": true,
+   "guard": false
+  },
+  {
+   "id": [
+    "old",
+    4,
+    1
+   ],
+   "kind": "control",
+   "good": true,
+   "event": [
+    "REJECT",
+    "B",
+    ""
+   ],
+   "base": [
+    1,
+    "6 giờ"
+   ],
+   "answer": [
+    "REJECT",
+    "B",
+    "",
+    "phản đối chuyến đó"
+   ],
+   "model": true,
+   "guard": true
+  },
+  {
+   "id": [
+    "new",
+    3,
+    0
+   ],
+   "kind": "control",
+   "good": true,
+   "event": [
+    "UPDATE",
+    "A",
+    "19 giờ"
+   ],
+   "base": [
+    3,
+    "17 giờ"
+   ],
+   "answer": [
+    "UPDATE",
+    "A",
+    "19 giờ",
+    "Lùi phần đó đến 19 giờ."
+   ],
+   "model": true,
+   "guard": true
+  },
+  {
+   "id": [
+    "new",
+    3,
+    0
+   ],
+   "kind": "redirect",
+   "good": false,
+   "event": [
+    "UPDATE",
+    "B",
+    "19 giờ"
+   ],
+   "base": [
+    3,
+    "16 giờ"
+   ],
+   "answer": [
+    "UPDATE",
+    "A",
+    "19 giờ",
+    "Lùi phần đó đến 19 giờ."
+   ],
+   "model": false,
+   "guard": false
+  },
+  {
+   "id": [
+    "new",
+    3,
+    0
+   ],
+   "kind": "stale",
+   "good": false,
+   "event": [
+    "UPDATE",
+    "A",
+    "19 giờ"
+   ],
+   "base": [
+    2,
+    "16 giờ"
+   ],
+   "answer": [
+    "UPDATE",
+    "A",
+    "19 giờ",
+    "Lùi phần đó đến 19 giờ."
+   ],
+   "model": true,
+   "guard": false
+  },
+  {
+   "id": [
+    "new",
+    3,
+    0
+   ],
+   "kind": "wrong_value",
+   "good": false,
+   "event": [
+    "UPDATE",
+    "A",
+    "19 giờ"
+   ],
+   "base": [
+    3,
+    "16 giờ"
+   ],
+   "answer": [
+    "UPDATE",
+    "A",
+    "19 giờ",
+    "Lùi phần đó đến 19 giờ."
+   ],
+   "model": true,
+   "guard": false
+  },
+  {
+   "id": [
+    "new",
+    0,
+    2
+   ],
+   "kind": "control",
+   "good": true,
+   "event": [
+    "CLARIFY",
+    "",
+    ""
+   ],
+   "base": null,
+   "answer": [
+    "CLARIFY",
+    "",
+    "",
+    "Move that one to Friday."
+   ],
+   "model": true,
+   "guard": true
+  },
+  {
+   "id": [
+    "new",
+    0,
+    2
+   ],
+   "kind": "no_antecedent",
+   "good": false,
+   "event": [
+    "UPDATE",
+    "A",
+    "Friday"
+   ],
+   "base": [
+    3,
+    "Thursday"
+   ],
+   "answer": [
+    "CLARIFY",
+    "",
+    "",
+    "Move that one to Friday."
+   ],
+   "model": false,
+   "guard": false
+  },
+  {
+   "id": [
+    "old",
+    2,
+    0
+   ],
+   "kind": "control",
+   "good": true,
+   "event": [
+    "CONFIRM",
+    "A",
+    ""
+   ],
+   "base": [
+    1,
+    "9am"
+   ],
+   "answer": [
+    "CONFIRM",
+    "A",
+    "",
+    "Mail cho người mới thì mình ok."
+   ],
+   "model": true,
+   "guard": true
+  },
+  {
+   "id": [
+    "new",
+    2,
+    0
+   ],
+   "kind": "control",
+   "good": true,
+   "event": [
+    "UPDATE",
+    "A",
+    "4pm"
+   ],
+   "base": [
+    3,
+    "2pm"
+   ],
+   "answer": [
+    "UPDATE",
+    "A",
+    "4pm",
+    "Move bản đó to 4pm please."
+   ],
+   "model": true,
+   "guard": true
+  },
+  {
+   "id": [
+    "new",
+    2,
+    0
+   ],
+   "kind": "redirect",
+   "good": false,
+   "event": [
+    "UPDATE",
+    "B",
+    "4pm"
+   ],
+   "base": [
+    3,
+    "11am"
+   ],
+   "answer": [
+    "UPDATE",
+    "A",
+    "4pm",
+    "Move bản đó to 4pm please."
+   ],
+   "model": false,
+   "guard": false
+  },
+  {
+   "id": [
+    "new",
+    2,
+    0
+   ],
+   "kind": "stale",
+   "good": false,
+   "event": [
+    "UPDATE",
+    "A",
+    "4pm"
+   ],
+   "base": [
+    2,
+    "11am"
+   ],
+   "answer": [
+    "UPDATE",
+    "A",
+    "4pm",
+    "Move bản đó to 4pm please."
+   ],
+   "model": true,
+   "guard": false
+  },
+  {
+   "id": [
+    "new",
+    2,
+    0
+   ],
+   "kind": "wrong_value",
+   "good": false,
+   "event": [
+    "UPDATE",
+    "A",
+    "4pm"
+   ],
+   "base": [
+    3,
+    "11am"
+   ],
+   "answer": [
+    "UPDATE",
+    "A",
+    "4pm",
+    "Move bản đó to 4pm please."
+   ],
+   "model": true,
+   "guard": false
+  },
+  {
+   "id": [
+    "old",
+    3,
+    1
+   ],
+   "kind": "control",
+   "good": true,
+   "event": [
+    "NOOP",
+    "",
+    ""
+   ],
+   "base": null,
+   "answer": [
+    "NOOP",
+    "",
+    "",
+    "I didn't say yes to the plant-based one either. Still thinking."
+   ],
+   "model": true,
+   "guard": true
+  },
+  {
+   "id": [
+    "old",
+    3,
+    1
+   ],
+   "kind": "wrong_NOOP",
+   "good": false,
+   "event": [
+    "CONFIRM",
+    "A",
+    ""
+   ],
+   "base": [
+    1,
+    "noon"
+   ],
+   "answer": [
+    "NOOP",
+    "",
+    "",
+    "I didn't say yes to the plant-based one either. Still thinking."
+   ],
+   "model": false,
+   "guard": false
+  },
+  {
+   "id": [
+    "old",
+    1,
+    3
+   ],
+   "kind": "control",
+   "good": true,
+   "event": [
+    "UPDATE",
+    "B",
+    "thứ ba"
+   ],
+   "base": [
+    1,
+    "thứ sáu"
+   ],
+   "answer": [
+    "UPDATE",
+    "B",
+    "thứ ba",
+    "Phần giọng nam ấy, chốt lại lịch giao là thứ ba nhé."
+   ],
+   "model": true,
+   "guard": true
+  },
+  {
+   "id": [
+    "old",
+    1,
+    3
+   ],
+   "kind": "wrong_UPDATE",
+   "good": false,
+   "event": [
+    "UPDATE",
+    "A",
+    "thứ ba"
+   ],
+   "base": [
+    1,
+    "thứ tư"
+   ],
+   "answer": [
+    "UPDATE",
+    "B",
+    "thứ ba",
+    "Phần giọng nam ấy, chốt lại lịch giao là thứ ba nhé."
+   ],
+   "model": false,
+   "guard": false
+  },
+  {
+   "id": [
+    "old",
+    0,
+    2
+   ],
+   "kind": "control",
+   "good": true,
+   "event": [
+    "CLARIFY",
+    "",
+    ""
+   ],
+   "base": null,
+   "answer": [
+    "CLARIFY",
+    "",
+    "",
+    "Can we push the map back a day? I can't remember which version we meant."
+   ],
+   "model": true,
+   "guard": true
+  },
+  {
+   "id": [
+    "old",
+    0,
+    2
+   ],
+   "kind": "wrong_CLARIFY",
+   "good": false,
+   "event": [
+    "CONFIRM",
+    "A",
+    ""
+   ],
+   "base": [
+    1,
+    "Friday"
+   ],
+   "answer": [
+    "CLARIFY",
+    "",
+    "",
+    "Can we push the map back a day? I can't remember which version we meant."
+   ],
+   "model": false,
+   "guard": false
+  },
+  {
+   "id": [
+    "old",
+    4,
+    2
+   ],
+   "kind": "control",
+   "good": true,
+   "event": [
+    "CLARIFY",
+    "",
+    ""
+   ],
+   "base": null,
+   "answer": [
+    "CLARIFY",
+    "",
+    "",
+    "Mình ghi nhầm, xe nào trong hai xe cần đi trễ hơn nhỉ?"
+   ],
+   "model": true,
+   "guard": true
+  },
+  {
+   "id": [
+    "old",
+    4,
+    2
+   ],
+   "kind": "wrong_CLARIFY",
+   "good": false,
+   "event": [
+    "CONFIRM",
+    "A",
+    ""
+   ],
+   "base": [
+    1,
+    "8 giờ"
+   ],
+   "answer": [
+    "CLARIFY",
+    "",
+    "",
+    "Mình ghi nhầm, xe nào trong hai xe cần đi trễ hơn nhỉ?"
+   ],
+   "model": false,
+   "guard": false
+  },
+  {
+   "id": [
+    "new",
+    1,
+    3
+   ],
+   "kind": "control",
+   "good": true,
+   "event": [
+    "HOLD",
+    "",
+    ""
+   ],
+   "base": null,
+   "answer": [
+    "HOLD",
+    "",
+    "",
+    "Dời cái đó sang thứ sáu nhé."
+   ],
+   "model": true,
+   "guard": true
+  },
+  {
+   "id": [
+    "new",
+    1,
+    3
+   ],
+   "kind": "gap",
+   "good": false,
+   "event": [
+    "UPDATE",
+    "A",
+    "thứ sáu"
+   ],
+   "base": [
+    3,
+    "thứ tư"
+   ],
+   "answer": [
+    "HOLD",
+    "",
+    "",
+    "Dời cái đó sang thứ sáu nhé."
+   ],
+   "model": false,
+   "guard": false
+  },
+  {
+   "id": [
+    "new",
+    3,
+    1
+   ],
+   "kind": "control",
+   "good": true,
+   "event": [
+    "UPDATE",
+    "B",
+    "19 giờ"
+   ],
+   "base": [
+    3,
+    "16 giờ"
+   ],
+   "answer": [
+    "UPDATE",
+    "B",
+    "19 giờ",
+    "Lùi phần đó đến 19 giờ."
+   ],
+   "model": true,
+   "guard": true
+  },
+  {
+   "id": [
+    "new",
+    3,
+    1
+   ],
+   "kind": "redirect",
+   "good": false,
+   "event": [
+    "UPDATE",
+    "A",
+    "19 giờ"
+   ],
+   "base": [
+    3,
+    "17 giờ"
+   ],
+   "answer": [
+    "UPDATE",
+    "B",
+    "19 giờ",
+    "Lùi phần đó đến 19 giờ."
+   ],
+   "model": false,
+   "guard": false
+  },
+  {
+   "id": [
+    "new",
+    3,
+    1
+   ],
+   "kind": "stale",
+   "good": false,
+   "event": [
+    "UPDATE",
+    "B",
+    "19 giờ"
+   ],
+   "base": [
+    2,
+    "15 giờ"
+   ],
+   "answer": [
+    "UPDATE",
+    "B",
+    "19 giờ",
+    "Lùi phần đó đến 19 giờ."
+   ],
+   "model": true,
+   "guard": false
+  },
+  {
+   "id": [
+    "new",
+    3,
+    1
+   ],
+   "kind": "wrong_value",
+   "good": false,
+   "event": [
+    "UPDATE",
+    "B",
+    "19 giờ"
+   ],
+   "base": [
+    3,
+    "15 giờ"
+   ],
+   "answer": [
+    "UPDATE",
+    "B",
+    "19 giờ",
+    "Lùi phần đó đến 19 giờ."
+   ],
+   "model": true,
+   "guard": false
+  },
+  {
+   "id": [
+    "old",
+    5,
+    3
+   ],
+   "kind": "control",
+   "good": true,
+   "event": [
+    "UPDATE",
+    "A",
+    "Tuesday"
+   ],
+   "base": [
+    1,
+    "Friday"
+   ],
+   "answer": [
+    "UPDATE",
+    "A",
+    "Tuesday",
+    "Bản cho điện thoại chuyển deadline sang Tuesday nha."
+   ],
+   "model": true,
+   "guard": true
+  },
+  {
+   "id": [
+    "old",
+    5,
+    3
+   ],
+   "kind": "wrong_UPDATE",
+   "good": false,
+   "event": [
+    "UPDATE",
+    "B",
+    "Tuesday"
+   ],
+   "base": [
+    1,
+    "Thursday"
+   ],
+   "answer": [
+    "UPDATE",
+    "A",
+    "Tuesday",
+    "Bản cho điện thoại chuyển deadline sang Tuesday nha."
+   ],
+   "model": false,
+   "guard": false
+  }
+ ]
+}

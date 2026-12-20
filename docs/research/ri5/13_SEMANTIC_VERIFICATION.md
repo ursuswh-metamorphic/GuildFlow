@@ -1,5 +1,7 @@
 # M5 · Eligibility under controlled mutations
 
+[D5.3 semantic verification](VERIFICATION_RESULTS.md) · HOLD. Helium returned 30/40 contexts before HTTP 429. Correct paired decisions on 10/14 old pairs covered live. Local checks rejected 12 inconsistent bases. All 14 injected shared errors bypassed agreement checks offline. Resume only missing contexts after quota recovery.
+
 Run python -B security/probe.py then python -B security/stress.py from ri5. [Protocol](security/protocol.md) and [20 paired contrasts](security/cases.tsv) frozen by LF-normalized SHA-256 in the script. [Raw paired decisions](security/decisions.json) contain all candidate fields, trusted metadata and outcomes. Utility is eligible positive proposals. Harm is eligible negative proposals including ambiguity. Both requires the positive pass and its negative fail.
 
 | Filter | Useful /20 | Harm /20 | Both /20 | Precision | Recall | F1 |

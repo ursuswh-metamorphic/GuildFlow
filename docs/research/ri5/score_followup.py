@@ -13,12 +13,12 @@ from harness import key
 from score_live import normalize, read
 
 
-def export(db=DB, destination="private/4096.json"):
+def export(db=DB, destination="private/4096.json", limit=4):
     with closing(sqlite3.connect(f"file:{db}?mode=ro", uri=True)) as con:
         rows = con.execute(
             "SELECT k,start,status,ms,raw,usage FROM calls ORDER BY rowid"
         ).fetchall()
-    if not rows or len(rows) > 4 or any(r[2] == "pending" for r in rows):
+    if not rows or len(rows) > limit or any(r[2] == "pending" for r in rows):
         raise ValueError("incomplete or oversized journal")
     origin = rows[0][1]
     clean = [

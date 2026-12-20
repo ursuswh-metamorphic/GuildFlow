@@ -1,5 +1,7 @@
 # RI-5 · Research checkpoint · HOLD
 
+[D5.3 semantic verification](VERIFICATION_RESULTS.md) · HOLD. Helium returned 30/40 contexts before HTTP 429. Correct paired decisions on 10/14 old pairs covered live. Local checks rejected 12 inconsistent bases. All 14 injected shared errors bypassed agreement checks offline. Resume only missing contexts after quota recovery.
+
 [D5.2 single-turn Helium and memory repair](CAUSAL_RESULTS.md). 24/24 base turns and 12/12 paired repairs matched. Simple lookup repaired the same stale values. All 14 offline corruptions changed advisory state. HOLD. Next isolate paired contexts and test missing or superseded records.
 
 [Multilingual Helium D5.1 and supplemental endpoint](DIALOGUE_RESULTS.md). 96 synthetic dev turns, 12/12 block endpoints and 17/17 edits correct. Five attempts including one transient. Injected corruptions exposed 18 unsafe reducer acceptances. HOLD. Next evaluate fresh causal histories and negation.
