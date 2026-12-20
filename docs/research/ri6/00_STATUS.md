@@ -1,4 +1,6 @@
 # GuildFlow RI-6 · HOLD
+
+[RI-6 semantic transfer](28_SEMANTIC_TRANSFER_RESULTS.md) - HOLD. E2 matched 44/45 new turns but changed six reported or conditional deadlines. Both transfer batches consumed. One more Free recheck returned 429. All existing journals spent.
 Start with [decision](23_PRODUCTION_READINESS.md), [measurements](13_EXPERIMENT_RESULTS.md), [costs](19_COST_PERFORMANCE_ANALYSIS.md) and [reproduction](24_REPRODUCIBILITY_GUIDE.md). Resume only from [checkpoint](25_CONTINUATION_CHECKPOINT.md). No branch merge, real project data, AI financial authority, production or shadow integration.
 
 * [RI-5 recovery](04_RI5_COMPLETION_REPORT.md) stopped on 429. The previously missing ten contexts remain unknown. All RI-6 scores come from CPU experiments or archived evidence.

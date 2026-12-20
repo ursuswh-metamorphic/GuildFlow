@@ -64,10 +64,10 @@ def metrics(traces):
     return out
 
 
-def evaluate(factory):
+def evaluate(factory, extra=()):
     groups = {}
     with patch("measure.Tracker", factory):
-        for s, l, ts in (*bench.streams(), *transfer.streams()):
+        for s, l, ts in (*bench.streams(), *transfer.streams(), *extra):
             trace = run("B6", ts)
             for r in trace["rows"]:
                 del r["ns"]

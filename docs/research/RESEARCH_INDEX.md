@@ -1,5 +1,7 @@
 # GuildFlow research · 17 December 2026
 
+[RI-6 semantic transfer](ri6/28_SEMANTIC_TRANSFER_RESULTS.md) - HOLD. E2 matched 44/45 new turns but changed six reported or conditional deadlines. Both transfer batches consumed. One more Free recheck returned 429. All existing journals spent.
+
 [RI-6 reliable semantic state tracking](ri6/00_STATUS.md) - HOLD. [Results](ri6/13_EXPERIMENT_RESULTS.md) and [continuation](ri6/25_CONTINUATION_CHECKPOINT.md).
 
 Start with [RI-1 findings](requirement-intelligence/FINAL_REPORT.md), [review package](requirement-intelligence/ANNOTATION_GUIDELINES.md) and [experiment ledger](requirement-intelligence/EXPERIMENT_REGISTRY.md). These extend the earlier research without replacing prior results.
