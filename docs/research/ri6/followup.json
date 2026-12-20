@@ -1,0 +1,360 @@
+[
+ [
+  [
+   "Revised",
+   true,
+   "Cancel A.",
+   true
+  ],
+  [
+   "Revised",
+   true,
+   "Hủy A ngay.",
+   true
+  ],
+  [
+   "Revised",
+   true,
+   "Cancel A immediately.",
+   true
+  ],
+  [
+   "Revised",
+   true,
+   "Cancel A please.",
+   true
+  ],
+  [
+   "Revised",
+   false,
+   "Cancel A once the committee agrees.",
+   true
+  ],
+  [
+   "Revised",
+   false,
+   "Cancel A khi có phê duyệt.",
+   true
+  ],
+  [
+   "Revised",
+   false,
+   "Cancel A subject to review.",
+   true
+  ],
+  [
+   "Revised",
+   false,
+   "Cancel A unless rejected.",
+   false
+  ],
+  [
+   "Narrow",
+   true,
+   "Cancel A.",
+   true
+  ],
+  [
+   "Narrow",
+   true,
+   "Hủy A ngay.",
+   true
+  ],
+  [
+   "Narrow",
+   true,
+   "Cancel A immediately.",
+   true
+  ],
+  [
+   "Narrow",
+   true,
+   "Cancel A please.",
+   false
+  ],
+  [
+   "Narrow",
+   false,
+   "Cancel A once the committee agrees.",
+   false
+  ],
+  [
+   "Narrow",
+   false,
+   "Cancel A khi có phê duyệt.",
+   false
+  ],
+  [
+   "Narrow",
+   false,
+   "Cancel A subject to review.",
+   false
+  ],
+  [
+   "Narrow",
+   false,
+   "Cancel A unless rejected.",
+   false
+  ]
+ ],
+ {
+  "dev": {
+   "classes": {
+    "ADD": {
+     "hit": 48,
+     "pred": 48,
+     "gold": 48,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "CANCEL": {
+     "hit": 16,
+     "pred": 16,
+     "gold": 24,
+     "precision": 1.0,
+     "recall": 0.6666666666666666,
+     "f1": 0.8
+    },
+    "CLARIFY": {
+     "hit": 24,
+     "pred": 24,
+     "gold": 24,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "CONFIRM": {
+     "hit": 44,
+     "pred": 44,
+     "gold": 60,
+     "precision": 1.0,
+     "recall": 0.7333333333333333,
+     "f1": 0.8461538461538461
+    },
+    "DEPEND": {
+     "hit": 16,
+     "pred": 16,
+     "gold": 24,
+     "precision": 1.0,
+     "recall": 0.6666666666666666,
+     "f1": 0.8
+    },
+    "NOOP": {
+     "hit": 72,
+     "pred": 72,
+     "gold": 72,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "REJECT": {
+     "hit": 36,
+     "pred": 36,
+     "gold": 60,
+     "precision": 1.0,
+     "recall": 0.6,
+     "f1": 0.75
+    },
+    "RESTORE": {
+     "hit": 16,
+     "pred": 16,
+     "gold": 24,
+     "precision": 1.0,
+     "recall": 0.6666666666666666,
+     "f1": 0.8
+    },
+    "UPDATE": {
+     "hit": 56,
+     "pred": 56,
+     "gold": 72,
+     "precision": 1.0,
+     "recall": 0.7777777777777778,
+     "f1": 0.875
+    },
+    "WITHDRAW": {
+     "hit": 16,
+     "pred": 16,
+     "gold": 24,
+     "precision": 1.0,
+     "recall": 0.6666666666666666,
+     "f1": 0.8
+    }
+   },
+   "atomic": {
+    "hit": 344,
+    "pred": 344,
+    "gold": 432,
+    "precision": 1.0,
+    "recall": 0.7962962962962963,
+    "f1": 0.8865979381443299
+   },
+   "macro": 0.8671153846153846,
+   "horizons": {
+    "16": {
+     "jga": 0.6041666666666666,
+     "ends": 0
+    },
+    "32": {
+     "jga": 0.3020833333333333,
+     "ends": 0
+    },
+    "64": {
+     "jga": 0.15104166666666666,
+     "ends": 0
+    },
+    "128": {
+     "jga": 0.07552083333333333,
+     "ends": 0
+    }
+   },
+   "drop": 0.5286458333333333,
+   "ref": [
+    48,
+    72
+   ],
+   "edit": [
+    104,
+    144
+   ],
+   "unrelated": [
+    0,
+    3120
+   ],
+   "abstain": 104,
+   "unsafe": 0,
+   "ms": 27.0865,
+   "bytes": 160,
+   "checks": 208
+  },
+  "validation": {
+   "classes": {
+    "ADD": {
+     "hit": 8,
+     "pred": 8,
+     "gold": 48,
+     "precision": 1.0,
+     "recall": 0.16666666666666666,
+     "f1": 0.2857142857142857
+    },
+    "CANCEL": {
+     "hit": 0,
+     "pred": 0,
+     "gold": 24,
+     "precision": 0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "CLARIFY": {
+     "hit": 24,
+     "pred": 248,
+     "gold": 24,
+     "precision": 0.0967741935483871,
+     "recall": 1.0,
+     "f1": 0.17647058823529413
+    },
+    "CONFIRM": {
+     "hit": 0,
+     "pred": 0,
+     "gold": 60,
+     "precision": 0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "DEPEND": {
+     "hit": 0,
+     "pred": 0,
+     "gold": 24,
+     "precision": 0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "NOOP": {
+     "hit": 48,
+     "pred": 72,
+     "gold": 72,
+     "precision": 0.6666666666666666,
+     "recall": 0.6666666666666666,
+     "f1": 0.6666666666666666
+    },
+    "REJECT": {
+     "hit": 0,
+     "pred": 0,
+     "gold": 48,
+     "precision": 0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "RESTORE": {
+     "hit": 0,
+     "pred": 0,
+     "gold": 24,
+     "precision": 0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "UPDATE": {
+     "hit": 0,
+     "pred": 0,
+     "gold": 72,
+     "precision": 0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "WITHDRAW": {
+     "hit": 0,
+     "pred": 0,
+     "gold": 36,
+     "precision": 0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   },
+   "atomic": {
+    "hit": 80,
+    "pred": 328,
+    "gold": 432,
+    "precision": 0.24390243902439024,
+    "recall": 0.18518518518518517,
+    "f1": 0.21052631578947367
+   },
+   "macro": 0.11288515406162465,
+   "horizons": {
+    "16": {
+     "jga": 0.0,
+     "ends": 0
+    },
+    "32": {
+     "jga": 0.0,
+     "ends": 0
+    },
+    "64": {
+     "jga": 0.0,
+     "ends": 0
+    },
+    "128": {
+     "jga": 0.0,
+     "ends": 0
+    }
+   },
+   "drop": 0.0,
+   "ref": [
+    0,
+    72
+   ],
+   "edit": [
+    0,
+    120
+   ],
+   "unrelated": [
+    0,
+    528
+   ],
+   "abstain": 304,
+   "unsafe": 0,
+   "ms": 17.9602,
+   "bytes": 0,
+   "checks": 40
+  }
+ }
+]

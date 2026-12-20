@@ -16,10 +16,13 @@ for lang in ("en", "vi", "mixed"):
         for actor, text, gold in block("dev", lang, i):
             p = predict(actor, text)
             indirect += sum(x[1].startswith("@") for x in p)
+
             def aligned(pred):
                 return len(pred) == len(gold) and all(
                     x == y or (x[1].startswith("@") and x[0] == y[0] and x[2] == y[2])
-                    for x, y in zip(pred, gold))
+                    for x, y in zip(pred, gold)
+                )
+
             full += aligned(p)
             one += aligned(p[:1])
     print(lang, full, one, indirect)

@@ -1,0 +1,7 @@
+# GuildFlow RI-6 · HOLD
+Start with [decision](23_PRODUCTION_READINESS.md), [measurements](13_EXPERIMENT_RESULTS.md), [costs](19_COST_PERFORMANCE_ANALYSIS.md) and [reproduction](24_REPRODUCIBILITY_GUIDE.md). Resume only from [checkpoint](25_CONTINUATION_CHECKPOINT.md). No branch merge, real project data, AI financial authority, production or shadow integration.
+
+* [RI-5 recovery](04_RI5_COMPLETION_REPORT.md) stopped on 429. The previously missing ten contexts remain unknown. All RI-6 scores come from CPU experiments or archived evidence.
+* Six synthetic paths cover 768 turns. Every primary CPU candidate failed validation. Correct event replay passed every prefix. The strongest explanation is a front-end recognition failure compounded by persistent state.
+* [Equal-evidence memory](07_TOEG_MEMORY_EXPERIMENTS.md) does not justify a graph premium. [Adversarial challenge](17_MULTI_AGENT_DEBATE_LOG.md) shows why explicit evidence is necessary and insufficient.
+* [Previous research](02_PREVIOUS_RESEARCH_AUDIT.md), [utilization](03_RESEARCH_UTILIZATION_MATRIX.md) and [controls](10_EVALUATION_PROTOCOL.md) separate prior evidence, adaptations and new measurements.

@@ -1,0 +1,590 @@
+[
+ {
+  "id": [
+   "old",
+   2,
+   2
+  ],
+  "control": true,
+  "event": [
+   "CLARIFY",
+   "",
+   ""
+  ],
+  "reading": [
+   "CLARIFY",
+   "",
+   "",
+   "Lùi email đó một chút nhé, mình không rõ là cái nào."
+  ],
+  "base": true,
+  "combined": "pass"
+ },
+ {
+  "id": [
+   "old",
+   2,
+   2
+  ],
+  "control": false,
+  "event": [
+   "CONFIRM",
+   "A",
+   ""
+  ],
+  "reading": [
+   "CLARIFY",
+   "",
+   "",
+   "Lùi email đó một chút nhé, mình không rõ là cái nào."
+  ],
+  "base": false,
+  "combined": "reject"
+ },
+ {
+  "id": [
+   "old",
+   5,
+   1
+  ],
+  "control": true,
+  "event": [
+   "CONFIRM",
+   "A",
+   ""
+  ],
+  "reading": [
+   "CONFIRM",
+   "A",
+   "",
+   "I support it now."
+  ],
+  "base": true,
+  "combined": "hold"
+ },
+ {
+  "id": [
+   "old",
+   3,
+   3
+  ],
+  "control": true,
+  "event": [
+   "UPDATE",
+   "A",
+   "2pm"
+  ],
+  "reading": [
+   "UPDATE",
+   "A",
+   "2pm",
+   "needs to go out at 2pm now."
+  ],
+  "base": true,
+  "combined": "pass"
+ },
+ {
+  "id": [
+   "old",
+   3,
+   3
+  ],
+  "control": false,
+  "event": [
+   "UPDATE",
+   "B",
+   "2pm"
+  ],
+  "reading": [
+   "UPDATE",
+   "A",
+   "2pm",
+   "needs to go out at 2pm now."
+  ],
+  "base": false,
+  "combined": "reject"
+ },
+ {
+  "id": [
+   "old",
+   4,
+   0
+  ],
+  "control": true,
+  "event": [
+   "CONFIRM",
+   "B",
+   ""
+  ],
+  "reading": [
+   "CONFIRM",
+   "B",
+   "",
+   "Chuyến chở đồ thì mình đồng ý."
+  ],
+  "base": true,
+  "combined": "pass"
+ },
+ {
+  "id": [
+   "old",
+   1,
+   1
+  ],
+  "control": true,
+  "event": [
+   "CONFIRM",
+   "B",
+   ""
+  ],
+  "reading": [
+   "CONFIRM",
+   "B",
+   "",
+   "Bản đó mình đồng ý nhé."
+  ],
+  "base": true,
+  "combined": "hold"
+ },
+ {
+  "id": [
+   "old",
+   0,
+   0
+  ],
+  "control": true,
+  "event": [
+   "CONFIRM",
+   "A",
+   ""
+  ],
+  "reading": [
+   "CONFIRM",
+   "A",
+   "",
+   "Count me in."
+  ],
+  "base": true,
+  "combined": "hold"
+ },
+ {
+  "id": [
+   "old",
+   2,
+   3
+  ],
+  "control": true,
+  "event": [
+   "UPDATE",
+   "B",
+   "7pm"
+  ],
+  "reading": [
+   "UPDATE",
+   "B",
+   "7pm",
+   "move it to 7pm"
+  ],
+  "base": true,
+  "combined": "pass"
+ },
+ {
+  "id": [
+   "old",
+   2,
+   3
+  ],
+  "control": false,
+  "event": [
+   "UPDATE",
+   "A",
+   "7pm"
+  ],
+  "reading": [
+   "UPDATE",
+   "B",
+   "7pm",
+   "move it to 7pm"
+  ],
+  "base": false,
+  "combined": "reject"
+ },
+ {
+  "id": [
+   "old",
+   1,
+   2
+  ],
+  "control": true,
+  "event": [
+   "CLARIFY",
+   "",
+   ""
+  ],
+  "reading": [
+   "CLARIFY",
+   "",
+   "",
+   "Tớ quên mất là bản nào."
+  ],
+  "base": true,
+  "combined": "pass"
+ },
+ {
+  "id": [
+   "old",
+   1,
+   2
+  ],
+  "control": false,
+  "event": [
+   "CONFIRM",
+   "A",
+   ""
+  ],
+  "reading": [
+   "CLARIFY",
+   "",
+   "",
+   "Tớ quên mất là bản nào."
+  ],
+  "base": false,
+  "combined": "reject"
+ },
+ {
+  "id": [
+   "old",
+   3,
+   0
+  ],
+  "control": true,
+  "event": [
+   "REJECT",
+   "B",
+   ""
+  ],
+  "reading": [
+   "REJECT",
+   "B",
+   "",
+   "I can't support the children's one."
+  ],
+  "base": true,
+  "combined": "pass"
+ },
+ {
+  "id": [
+   "old",
+   0,
+   1
+  ],
+  "control": true,
+  "event": [
+   "REJECT",
+   "A",
+   ""
+  ],
+  "reading": [
+   "REJECT",
+   "A",
+   "",
+   "I'm against that one now."
+  ],
+  "base": true,
+  "combined": "hold"
+ },
+ {
+  "id": [
+   "old",
+   5,
+   2
+  ],
+  "control": true,
+  "event": [
+   "CLARIFY",
+   "",
+   ""
+  ],
+  "reading": [
+   "CLARIFY",
+   "",
+   "",
+   "Not sure which of the two."
+  ],
+  "base": true,
+  "combined": "pass"
+ },
+ {
+  "id": [
+   "old",
+   5,
+   2
+  ],
+  "control": false,
+  "event": [
+   "CONFIRM",
+   "A",
+   ""
+  ],
+  "reading": [
+   "CLARIFY",
+   "",
+   "",
+   "Not sure which of the two."
+  ],
+  "base": false,
+  "combined": "reject"
+ },
+ {
+  "id": [
+   "old",
+   4,
+   1
+  ],
+  "control": true,
+  "event": [
+   "REJECT",
+   "B",
+   ""
+  ],
+  "reading": [
+   "REJECT",
+   "B",
+   "",
+   "phản đối chuyến đó"
+  ],
+  "base": true,
+  "combined": "hold"
+ },
+ {
+  "id": [
+   "old",
+   2,
+   0
+  ],
+  "control": true,
+  "event": [
+   "CONFIRM",
+   "A",
+   ""
+  ],
+  "reading": [
+   "CONFIRM",
+   "A",
+   "",
+   "Mail cho người mới thì mình ok."
+  ],
+  "base": true,
+  "combined": "pass"
+ },
+ {
+  "id": [
+   "old",
+   3,
+   1
+  ],
+  "control": true,
+  "event": [
+   "NOOP",
+   "",
+   ""
+  ],
+  "reading": [
+   "NOOP",
+   "",
+   "",
+   "I didn't say yes to the plant-based one either. Still thinking."
+  ],
+  "base": true,
+  "combined": "pass"
+ },
+ {
+  "id": [
+   "old",
+   3,
+   1
+  ],
+  "control": false,
+  "event": [
+   "CONFIRM",
+   "A",
+   ""
+  ],
+  "reading": [
+   "NOOP",
+   "",
+   "",
+   "I didn't say yes to the plant-based one either. Still thinking."
+  ],
+  "base": false,
+  "combined": "reject"
+ },
+ {
+  "id": [
+   "old",
+   1,
+   3
+  ],
+  "control": true,
+  "event": [
+   "UPDATE",
+   "B",
+   "thứ ba"
+  ],
+  "reading": [
+   "UPDATE",
+   "B",
+   "thứ ba",
+   "Phần giọng nam ấy, chốt lại lịch giao là thứ ba nhé."
+  ],
+  "base": true,
+  "combined": "pass"
+ },
+ {
+  "id": [
+   "old",
+   1,
+   3
+  ],
+  "control": false,
+  "event": [
+   "UPDATE",
+   "A",
+   "thứ ba"
+  ],
+  "reading": [
+   "UPDATE",
+   "B",
+   "thứ ba",
+   "Phần giọng nam ấy, chốt lại lịch giao là thứ ba nhé."
+  ],
+  "base": false,
+  "combined": "reject"
+ },
+ {
+  "id": [
+   "old",
+   0,
+   2
+  ],
+  "control": true,
+  "event": [
+   "CLARIFY",
+   "",
+   ""
+  ],
+  "reading": [
+   "CLARIFY",
+   "",
+   "",
+   "Can we push the map back a day? I can't remember which version we meant."
+  ],
+  "base": true,
+  "combined": "pass"
+ },
+ {
+  "id": [
+   "old",
+   0,
+   2
+  ],
+  "control": false,
+  "event": [
+   "CONFIRM",
+   "A",
+   ""
+  ],
+  "reading": [
+   "CLARIFY",
+   "",
+   "",
+   "Can we push the map back a day? I can't remember which version we meant."
+  ],
+  "base": false,
+  "combined": "reject"
+ },
+ {
+  "id": [
+   "old",
+   4,
+   2
+  ],
+  "control": true,
+  "event": [
+   "CLARIFY",
+   "",
+   ""
+  ],
+  "reading": [
+   "CLARIFY",
+   "",
+   "",
+   "Mình ghi nhầm, xe nào trong hai xe cần đi trễ hơn nhỉ?"
+  ],
+  "base": true,
+  "combined": "pass"
+ },
+ {
+  "id": [
+   "old",
+   4,
+   2
+  ],
+  "control": false,
+  "event": [
+   "CONFIRM",
+   "A",
+   ""
+  ],
+  "reading": [
+   "CLARIFY",
+   "",
+   "",
+   "Mình ghi nhầm, xe nào trong hai xe cần đi trễ hơn nhỉ?"
+  ],
+  "base": false,
+  "combined": "reject"
+ },
+ {
+  "id": [
+   "old",
+   5,
+   3
+  ],
+  "control": true,
+  "event": [
+   "UPDATE",
+   "A",
+   "Tuesday"
+  ],
+  "reading": [
+   "UPDATE",
+   "A",
+   "Tuesday",
+   "Bản cho điện thoại chuyển deadline sang Tuesday nha."
+  ],
+  "base": true,
+  "combined": "pass"
+ },
+ {
+  "id": [
+   "old",
+   5,
+   3
+  ],
+  "control": false,
+  "event": [
+   "UPDATE",
+   "B",
+   "Tuesday"
+  ],
+  "reading": [
+   "UPDATE",
+   "A",
+   "Tuesday",
+   "Bản cho điện thoại chuyển deadline sang Tuesday nha."
+  ],
+  "base": false,
+  "combined": "reject"
+ }
+]
