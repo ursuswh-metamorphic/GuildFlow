@@ -77,9 +77,9 @@ def check_policy(policy, models):
         or "models/" + model not in models
         or "generateContent" not in models["models/" + model][2]
         or policy["date"] != datetime.now(UTC).date().isoformat()
-        or policy["rpm"] < 1
-        or policy["tpm"] < 2048
-        or not 1 <= policy["limit"] <= min(4, policy["remaining"])
+        or policy["local_rpm"] != 1
+        or policy["local_size_guard"] != 2304
+        or not 1 <= policy["limit"] <= min(4, policy["local_dispatch_cap"])
     ):
         raise ValueError()
     return model
@@ -117,6 +117,11 @@ def run(action):
             if i:
                 time.sleep(65)
             check_policy(policy, models)
+            if (
+                case["max"] + len(json.dumps(case, ensure_ascii=False).encode())
+                > policy["local_size_guard"]
+            ):
+                raise ValueError()
             spec = dict(case, model=model, sdk=genai.__version__)
             _, usage = execute(
                 Gemini(c), "private/runs.sqlite", spec, policy["limit"], pause=65

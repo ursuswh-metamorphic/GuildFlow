@@ -1,0 +1,70 @@
+[
+  [
+    0,
+    "c20ad3de257bc1935bd85e7bde4124974758e22d5431e473a05bc009c0f65a13",
+    "ok",
+    9500.0,
+    "{\"ops\":[\"ADD\"]}",
+    {
+      "actual": "gemini-helium",
+      "finish": "FinishReason.STOP",
+      "input": 309,
+      "output": 18,
+      "thinking": 179,
+      "total": 506
+    },
+    1,
+    1
+  ],
+  [
+    1,
+    "37a89ff16e50be8788a359b6daed6ed3f04e7b183ea051833a99701e873006b1",
+    "ok",
+    2625.0,
+    "{\"answers\":[[\"UPDATE\"],[\"REVOKE\"],[\"NOOP\"],[\"REJECT\"],[\"CLARIFY\"],[\"CONFIRM\"],[\"UPDATE\",\"ADD\"]]}",
+    {
+      "actual": "gemini-helium",
+      "finish": "FinishReason.STOP",
+      "input": 393,
+      "output": 37,
+      "thinking": 441,
+      "total": 871
+    },
+    7,
+    7
+  ],
+  [
+    2,
+    "9f08cbe0788fe9bff0052db33248f43cf90d804d6976f0d213cae3a77589069c",
+    "ok",
+    2719.0,
+    "{\"answers\":[[\"1\"],[\"2\"],[\"6\"],[\"4\"],[\"5\"],[\"3\"],[\"1\",\"0\"]]}",
+    {
+      "actual": "gemini-helium",
+      "finish": "FinishReason.STOP",
+      "input": 404,
+      "output": 34,
+      "thinking": 458,
+      "total": 896
+    },
+    7,
+    7
+  ],
+  [
+    3,
+    "cad1f62970437e56e6083c09846d2177695952b0616b3bad06fd204c0dc5023c",
+    "invalid_or_unavailable",
+    4484.0,
+    "{\"answers\":[[\"Seal\"],[\"Cut\",\"wash\"],[\"nếu khách xác nhận\"],[\"NEG\"],[\"Ben\"],[\"REVOKE\"],[\"r1\"],[\"by dusk\",\"if dry\"],[\"r2\",\"posters\"],[\"Attach",
+    {
+      "actual": "gemini-helium",
+      "finish": "FinishReason.MAX_TOKENS",
+      "input": 480,
+      "output": 49,
+      "thinking": 975,
+      "total": 1504
+    },
+    0,
+    10
+  ]
+]

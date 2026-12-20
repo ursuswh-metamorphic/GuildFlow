@@ -14,10 +14,10 @@ class TestPolicy(unittest.TestCase):
             "model": "gemini-helium",
             "tier": "FREE",
             "verified": True,
-            "rpm": 2,
-            "tpm": 4096,
+            "local_rpm": 1,
+            "local_size_guard": 2304,
             "limit": 1,
-            "remaining": 1,
+            "local_dispatch_cap": 1,
         }
         self.models = {"models/" + self.p["model"]: [1, 2, ["generateContent"]]}
 
@@ -28,9 +28,9 @@ class TestPolicy(unittest.TestCase):
             ("tier", "PAID"),
             ("date", "2000-01-01"),
             ("verified", False),
-            ("rpm", 0),
-            ("tpm", 1024),
-            ("remaining", 0),
+            ("local_rpm", 0),
+            ("local_size_guard", 1024),
+            ("local_dispatch_cap", 0),
             ("limit", 2),
         ]:
             with self.assertRaises(ValueError):

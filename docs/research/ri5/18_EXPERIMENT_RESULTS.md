@@ -1,7 +1,9 @@
 # Evidence ledger
 
+[Live Helium checkpoint](HELIUM_RESULTS.md) · Four calls used, 3777 tokens, 19.328 seconds excluding waits. No retry. Preserve the failed MAX_TOKENS batch and the spent journal. HOLD.
+
 [Historical replay](02_PREVIOUS_RESEARCH_AUDIT.md) confirms that only payload and prior interventions among the isolated target, payload and prior replacements deliver sizeable changes on archived dev and validation. Oracle completion is a reducer test. See [Qwen diagnostic](04_MODEL_CAPABILITY_BENCHMARK.md) for raw operation bias.
 
 [Extraction](09_REQUIREMENT_EXTRACTION.md) improved on authored clauses while [operations](10_OPERATION_CLASSIFICATION.md) collapsed across phrase banks. [Memory](11_REFERENCE_RESOLUTION.md) recovered aliases when history was supplied, including invalid cross-version combinations. [Editing](12_SEMANTIC_EDITING.md) exposed stale obligations preserved by patches. [Semantic checks](13_SEMANTIC_VERIFICATION.md) failed substitutions even after passing an initial negative set.
 
-A and B remain unmatched. No attribution to quantization or thinking. C remains component-only. D ran on the historical oracle. E has a frozen synthetic microprobe. No learned free-running RI5 state, quality-gate test or model winner. [Private inference protocol](live_protocol.md) supersedes the original individual-message scheduling.
+A and B remain unmatched. No attribution to quantization or thinking. C remains component-only. D ran on the historical oracle. E ran with one truncated response. No learned free-running RI5 state, quality-gate test or model winner. [Private inference protocol](live_protocol.md) supersedes the original individual-message scheduling.
