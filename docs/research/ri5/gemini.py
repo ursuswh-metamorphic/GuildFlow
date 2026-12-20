@@ -4,8 +4,10 @@ import json
 import logging
 import os
 import re
+import sqlite3
 import sys
 import time
+from contextlib import closing
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -101,6 +103,16 @@ def run(action):
         cases = json.loads(Path("pilot.json").read_bytes())[:1] + json.loads(
             Path("batches.json").read_bytes()
         )
+        if action == "pilot":
+            smoke = key(dict(cases[0], model=model, sdk=genai.__version__))
+            with closing(
+                sqlite3.connect("file:private/runs.sqlite?mode=ro", uri=True)
+            ) as db:
+                row = db.execute(
+                    "SELECT raw FROM calls WHERE k=? AND status='ok'", (smoke,)
+                ).fetchone()
+                if not row or json.loads(row[0]) != {"ops": ["ADD"]}:
+                    raise ValueError()
         for i, case in enumerate(cases[: policy["limit"]]):
             if i:
                 time.sleep(65)

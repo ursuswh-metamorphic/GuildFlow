@@ -1,0 +1,9 @@
+# RI-5 · Research checkpoint · HOLD
+
+Based on 739716d. Eight separate research roles contributed in detached worktrees. No application, UI, financial, credential or prior research files are part of this change. No new T4 allocation or training. Owner credential remains local.
+
+* [Audit](02_PREVIOUS_RESEARCH_AUDIT.md) and [capability](04_MODEL_CAPABILITY_BENCHMARK.md). 266 unique development prompts. None reached the 240-token Qwen output limit. Only two of 85 corrections began with the right operation. 68/68 named responses were nested. Quantization, model and thinking effects remain unidentified.
+* [Provider](03_GEMINI_PROVIDER_SETUP.md) and [frozen microprobe](live_protocol.md). Discovery worked. Zero content generations so far. The owner screenshot shows Hydrogen peak limits 5 RPM, approximately 250k input TPM and 20 RPD. It does not show the project tier, remaining requests or Helium text limits. Shared Chrome tab startup failed again after reset. No billing change.
+* [Dataset](05_DATASET_SPECIFICATION.md), [human review](06_ANNOTATION_GUIDELINES.md), [scoring](07_EVALUATION_PROTOCOL.md). 1152 turns across nine synthetic projects. Test labels stay outside Git. The independent critic recomputed 50 M2 reports. The 384 validation turns shrink to 45 distinct messages after number masking.
+* [Component results](16_COMPONENT_LEADERBOARD.md), [failures](20_ERROR_ANALYSIS.md), [decision](25_PRODUCTION_READINESS.md). No deployable method. Serious semantic and authority counterexamples remain.
+* [Replay](26_REPRODUCIBILITY_GUIDE.md) and [continuation](27_CONTINUATION_CHECKPOINT.md). Eleven CPU script replays passed. Three edit tests, five cue controls and eight provider controls passed. No independent human labels, matched live comparison, broad paper benchmark replication or locked end-to-end evaluation yet.
