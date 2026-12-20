@@ -110,7 +110,7 @@ def parse(actor, text, state):
             except ValueError:
                 return ask
             # The leading directive takes precedence over words inside the item name.
-            verbs = re.search(rf"\b(?:{INTRO}|{CHANGE})\b", x, re.I)
+            verbs = re.search(rf"\b(?:{INTRO}|{CHANGE})\b", x, re.IGNORECASE)
             if not verbs or has(r"not|không", x):
                 return ask
             action = verbs[0]
