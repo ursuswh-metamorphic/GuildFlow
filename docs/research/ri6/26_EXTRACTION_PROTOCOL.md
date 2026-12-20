@@ -1,0 +1,5 @@
+# E1 · Frozen before opening transfer data
+Prior validation is now development material. Expand multilingual act cues, enforce reporting and conditional checks, preserve explicit direction of prerequisites, align identifiers and ISO dates by clause order, use withdrawal polarity or opening-item index and keep B6 transactional reduction. No case IDs, offsets, project titles or split names. No model calls after the separately archived 429.
+
+Run unchanged B6 and Semantic on dev, consumed validation and one separately authored transfer batch after committing the parser. Report micro event F1, macro operation F1, exact turns, full-state JGA over available prefixes, final snapshots, unrelated changes, false mutations and abstention. Retain NOOP/CLARIFY and report non-passive F1 separately. Report delayed reference failures and rerun existing adversarial pairs. No tuning then rebranding transfer as unseen. No human validation or product promotion.
+Transfer SHA256 FFBA19AE6854675406195051201AF0645CB21A58558A81C424C9A94A7F53F060, 18 turns per language. Nominate Semantic before opening this file.

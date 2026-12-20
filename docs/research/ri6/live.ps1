@@ -1,4 +1,4 @@
-param([ValidateSet("resume")][string]$Action="resume")
+param([ValidateSet("resume","recheck")][string]$Action="resume")
 $ErrorActionPreference="Stop"
 Add-Type -AssemblyName System.Security
 $previous=$env:GEMINI_API_KEY

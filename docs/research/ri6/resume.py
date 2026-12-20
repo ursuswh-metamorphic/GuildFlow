@@ -59,6 +59,20 @@ def live():
         (r["digest"], r["status"]) for r in rows
     ] or time.time() - log[-1][2] < 65:
         raise ValueError("journal mismatch")
+    journal = REC
+    destination = Path("private/ri6-resume.json")
+    if sys.argv[1] == "recheck":
+        previous = ledger(REC)
+        if (
+            len(previous) != 1
+            or previous[0][:2] != (rows[-1]["digest"], "http429")
+            or time.time() - previous[0][2] < 65
+        ):
+            raise ValueError("prior stop mismatch")
+        journal = "private/ri6-extraction-v2.sqlite"
+        destination = Path("private/ri6-extraction-v2.json")
+    if Path(journal).exists():
+        raise ValueError("spent journal")
     policy = read("private/free")
     spec = request(3)
     if key(spec) != rows[-1]["digest"] or genai.__version__ != spec["sdk"]:
@@ -67,11 +81,11 @@ def live():
         if check_policy(policy, discover(c)) != spec["model"]:
             raise ValueError("policy")
         try:
-            execute(Gemini(c), REC, spec, 1)
+            execute(Gemini(c), journal, spec, 1)
         finally:
-            row = export(REC, "private/ri6-resume.json", 1)[0]
-            row["start_delta_s"] = round(ledger(REC)[0][2] - log[0][2], 3)
-            Path("private/ri6-resume.json").write_bytes(
+            row = export(journal, destination, 1)[0]
+            row["start_delta_s"] = round(ledger(journal)[0][2] - log[0][2], 3)
+            destination.write_bytes(
                 (json.dumps([row], ensure_ascii=False, indent=1) + "\n").encode()
             )
             print(row["status"], row["ms"], row["usage"])
@@ -80,7 +94,7 @@ def live():
 if __name__ == "__main__":
     if sys.argv[1:] == ["replay"]:
         replay()
-    elif sys.argv[1:] == ["resume"]:
+    elif sys.argv[1:] in (["resume"], ["recheck"]):
         try:
             live()
         except Exception as error:  # noqa: BLE001 - redact provider errors
