@@ -1,0 +1,5788 @@
+{
+ "horizon_en": {
+  "counts": {
+   "direct": 40,
+   "direct_extended": 40,
+   "direct_original": 40,
+   "direct_singleton": 40,
+   "indirect": 38,
+   "indirect_extended": 38,
+   "indirect_original": 16,
+   "indirect_singleton": 16
+  },
+  "rows": [
+   {
+    "n": 1,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "ADD",
+      "id0",
+      "d0"
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "ADD",
+      "id0",
+      "d0"
+     ]
+    ]
+   },
+   {
+    "n": 2,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "id1",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "id1",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 4,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "ADD",
+      "id1",
+      "d0"
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "ADD",
+      "id1",
+      "d0"
+     ]
+    ]
+   },
+   {
+    "n": 6,
+    "group": "indirect",
+    "extended": true,
+    "original": false,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "unbound",
+      ""
+     ]
+    ],
+    "singleton": false,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "unbound",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 9,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "ADD",
+      "id0",
+      "d0"
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "ADD",
+      "id0",
+      "d0"
+     ]
+    ]
+   },
+   {
+    "n": 10,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "REJECT",
+      "id1",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "REJECT",
+      "id1",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 11,
+    "group": "indirect",
+    "extended": true,
+    "original": false,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "unbound",
+      ""
+     ]
+    ],
+    "singleton": false,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "unbound",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 12,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "DEPEND",
+      "id0",
+      "id1"
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "DEPEND",
+      "id0",
+      "id1"
+     ]
+    ]
+   },
+   {
+    "n": 15,
+    "group": "indirect",
+    "extended": true,
+    "original": false,
+    "original_oracle": [
+     [
+      "UPDATE",
+      "unbound",
+      "d0"
+     ]
+    ],
+    "singleton": false,
+    "singleton_oracle": [
+     [
+      "UPDATE",
+      "unbound",
+      "d0"
+     ]
+    ]
+   },
+   {
+    "n": 16,
+    "group": "indirect",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "WITHDRAW",
+      "position",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "WITHDRAW",
+      "position",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 17,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "REJECT",
+      "id0",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "REJECT",
+      "id0",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 21,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "ADD",
+      "id0",
+      "d0"
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "ADD",
+      "id0",
+      "d0"
+     ]
+    ]
+   },
+   {
+    "n": 22,
+    "group": "indirect",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "id0",
+      ""
+     ],
+     [
+      "REJECT",
+      "opening",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "id0",
+      ""
+     ],
+     [
+      "REJECT",
+      "opening",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 25,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "UPDATE",
+      "id1",
+      "d0"
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "UPDATE",
+      "id1",
+      "d0"
+     ]
+    ]
+   },
+   {
+    "n": 26,
+    "group": "indirect",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "opening",
+      ""
+     ],
+     [
+      "REJECT",
+      "id0",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "opening",
+      ""
+     ],
+     [
+      "REJECT",
+      "id0",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 27,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "ADD",
+      "id0",
+      "d0"
+     ],
+     [
+      "ADD",
+      "id1",
+      "d1"
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "ADD",
+      "id0",
+      "d0"
+     ],
+     [
+      "ADD",
+      "id1",
+      "d1"
+     ]
+    ]
+   },
+   {
+    "n": 28,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "id0",
+      ""
+     ],
+     [
+      "REJECT",
+      "id1",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "id0",
+      ""
+     ],
+     [
+      "REJECT",
+      "id1",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 30,
+    "group": "indirect",
+    "extended": true,
+    "original": false,
+    "original_oracle": [
+     [
+      "UPDATE",
+      "unbound",
+      "d0"
+     ]
+    ],
+    "singleton": false,
+    "singleton_oracle": [
+     [
+      "UPDATE",
+      "unbound",
+      "d0"
+     ]
+    ]
+   },
+   {
+    "n": 32,
+    "group": "indirect",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "WITHDRAW",
+      "position",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "WITHDRAW",
+      "position",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 33,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "CANCEL",
+      "id0",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "CANCEL",
+      "id0",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 35,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "id1",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "id1",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 38,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "UPDATE",
+      "id0",
+      "d0"
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "UPDATE",
+      "id0",
+      "d0"
+     ]
+    ]
+   },
+   {
+    "n": 39,
+    "group": "indirect",
+    "extended": true,
+    "original": false,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "unbound",
+      ""
+     ]
+    ],
+    "singleton": false,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "unbound",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 41,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "ADD",
+      "id0",
+      "d0"
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "ADD",
+      "id0",
+      "d0"
+     ]
+    ]
+   },
+   {
+    "n": 42,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "REJECT",
+      "id1",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "REJECT",
+      "id1",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 44,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "ADD",
+      "id0",
+      "d0"
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "ADD",
+      "id0",
+      "d0"
+     ]
+    ]
+   },
+   {
+    "n": 46,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "DEPEND",
+      "id0",
+      "id1"
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "DEPEND",
+      "id0",
+      "id1"
+     ]
+    ]
+   },
+   {
+    "n": 47,
+    "group": "indirect",
+    "extended": true,
+    "original": false,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "unbound",
+      ""
+     ],
+     [
+      "CONFIRM",
+      "unbound",
+      ""
+     ]
+    ],
+    "singleton": false,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "unbound",
+      ""
+     ],
+     [
+      "CONFIRM",
+      "unbound",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 48,
+    "group": "indirect",
+    "extended": true,
+    "original": false,
+    "original_oracle": [
+     [
+      "WITHDRAW",
+      "unbound",
+      ""
+     ]
+    ],
+    "singleton": false,
+    "singleton_oracle": [
+     [
+      "WITHDRAW",
+      "unbound",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 49,
+    "group": "indirect",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "RESTORE",
+      "cancelled",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "RESTORE",
+      "cancelled",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 50,
+    "group": "indirect",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "cancelled",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "cancelled",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 51,
+    "group": "indirect",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "UPDATE",
+      "cancelled",
+      "d0"
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "UPDATE",
+      "cancelled",
+      "d0"
+     ]
+    ]
+   },
+   {
+    "n": 53,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "WITHDRAW",
+      "id1",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "WITHDRAW",
+      "id1",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 56,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "REJECT",
+      "id1",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "REJECT",
+      "id1",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 57,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "CANCEL",
+      "id0",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "CANCEL",
+      "id0",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 59,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "ADD",
+      "id0",
+      "d0"
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "ADD",
+      "id0",
+      "d0"
+     ]
+    ]
+   },
+   {
+    "n": 60,
+    "group": "indirect",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "REJECT",
+      "id1",
+      ""
+     ],
+     [
+      "CONFIRM",
+      "opening",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "REJECT",
+      "id1",
+      ""
+     ],
+     [
+      "CONFIRM",
+      "opening",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 61,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "UPDATE",
+      "id0",
+      "d0"
+     ],
+     [
+      "UPDATE",
+      "id2",
+      "d1"
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "UPDATE",
+      "id0",
+      "d0"
+     ],
+     [
+      "UPDATE",
+      "id2",
+      "d1"
+     ]
+    ]
+   },
+   {
+    "n": 63,
+    "group": "indirect",
+    "extended": true,
+    "original": false,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "unbound",
+      ""
+     ]
+    ],
+    "singleton": false,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "unbound",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 65,
+    "group": "indirect",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "WITHDRAW",
+      "position",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "WITHDRAW",
+      "position",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 66,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "REJECT",
+      "id0",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "REJECT",
+      "id0",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 69,
+    "group": "indirect",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "UPDATE",
+      "opening",
+      "d0"
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "UPDATE",
+      "opening",
+      "d0"
+     ]
+    ]
+   },
+   {
+    "n": 70,
+    "group": "indirect",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "opening",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "opening",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 72,
+    "group": "indirect",
+    "extended": true,
+    "original": false,
+    "original_oracle": [
+     [
+      "UPDATE",
+      "unbound",
+      "d0"
+     ]
+    ],
+    "singleton": false,
+    "singleton_oracle": [
+     [
+      "UPDATE",
+      "unbound",
+      "d0"
+     ]
+    ]
+   },
+   {
+    "n": 73,
+    "group": "indirect",
+    "extended": true,
+    "original": false,
+    "original_oracle": [
+     [
+      "REJECT",
+      "unbound",
+      ""
+     ]
+    ],
+    "singleton": false,
+    "singleton_oracle": [
+     [
+      "REJECT",
+      "unbound",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 74,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "ADD",
+      "id0",
+      "d0"
+     ],
+     [
+      "ADD",
+      "id1",
+      "d1"
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "ADD",
+      "id0",
+      "d0"
+     ],
+     [
+      "ADD",
+      "id1",
+      "d1"
+     ]
+    ]
+   },
+   {
+    "n": 75,
+    "group": "indirect",
+    "extended": true,
+    "original": false,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "unbound",
+      ""
+     ],
+     [
+      "REJECT",
+      "unbound",
+      ""
+     ]
+    ],
+    "singleton": false,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "unbound",
+      ""
+     ],
+     [
+      "REJECT",
+      "unbound",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 77,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "DEPEND",
+      "id0",
+      "id1"
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "DEPEND",
+      "id0",
+      "id1"
+     ]
+    ]
+   },
+   {
+    "n": 80,
+    "group": "indirect",
+    "extended": true,
+    "original": false,
+    "original_oracle": [
+     [
+      "WITHDRAW",
+      "position",
+      ""
+     ]
+    ],
+    "singleton": false,
+    "singleton_oracle": [
+     [
+      "WITHDRAW",
+      "unbound",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 81,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "id1",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "id1",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 82,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "UPDATE",
+      "id1",
+      "d0"
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "UPDATE",
+      "id1",
+      "d0"
+     ]
+    ]
+   },
+   {
+    "n": 83,
+    "group": "indirect",
+    "extended": true,
+    "original": false,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "unbound",
+      ""
+     ]
+    ],
+    "singleton": false,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "unbound",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 85,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "UPDATE",
+      "id0",
+      "d0"
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "UPDATE",
+      "id0",
+      "d0"
+     ]
+    ]
+   },
+   {
+    "n": 88,
+    "group": "indirect",
+    "extended": true,
+    "original": false,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "unbound",
+      ""
+     ]
+    ],
+    "singleton": false,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "unbound",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 89,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "RESTORE",
+      "id0",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "RESTORE",
+      "id0",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 90,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "id0",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "id0",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 91,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "REJECT",
+      "id0",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "REJECT",
+      "id0",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 95,
+    "group": "indirect",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "WITHDRAW",
+      "cancelled",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "WITHDRAW",
+      "cancelled",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 97,
+    "group": "indirect",
+    "extended": true,
+    "original": false,
+    "original_oracle": [
+     [
+      "UPDATE",
+      "unbound",
+      "d0"
+     ]
+    ],
+    "singleton": false,
+    "singleton_oracle": [
+     [
+      "UPDATE",
+      "unbound",
+      "d0"
+     ]
+    ]
+   },
+   {
+    "n": 98,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "id1",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "id1",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 101,
+    "group": "indirect",
+    "extended": true,
+    "original": false,
+    "original_oracle": [
+     [
+      "REJECT",
+      "unbound",
+      ""
+     ]
+    ],
+    "singleton": false,
+    "singleton_oracle": [
+     [
+      "REJECT",
+      "unbound",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 102,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "UPDATE",
+      "id0",
+      "d0"
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "UPDATE",
+      "id0",
+      "d0"
+     ]
+    ]
+   },
+   {
+    "n": 104,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "CANCEL",
+      "id2",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "CANCEL",
+      "id2",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 107,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "ADD",
+      "id0",
+      "d0"
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "ADD",
+      "id0",
+      "d0"
+     ]
+    ]
+   },
+   {
+    "n": 108,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "REJECT",
+      "id1",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "REJECT",
+      "id1",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 109,
+    "group": "indirect",
+    "extended": true,
+    "original": false,
+    "original_oracle": [
+     [
+      "DEPEND",
+      "unbound",
+      "unbound"
+     ]
+    ],
+    "singleton": false,
+    "singleton_oracle": [
+     [
+      "DEPEND",
+      "unbound",
+      "unbound"
+     ]
+    ]
+   },
+   {
+    "n": 110,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "id1",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "id1",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 111,
+    "group": "indirect",
+    "extended": true,
+    "original": false,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "unbound",
+      ""
+     ]
+    ],
+    "singleton": false,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "unbound",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 115,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "UPDATE",
+      "id0",
+      "d0"
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "UPDATE",
+      "id0",
+      "d0"
+     ]
+    ]
+   },
+   {
+    "n": 116,
+    "group": "indirect",
+    "extended": true,
+    "original": false,
+    "original_oracle": [
+     [
+      "REJECT",
+      "unbound",
+      ""
+     ]
+    ],
+    "singleton": false,
+    "singleton_oracle": [
+     [
+      "REJECT",
+      "unbound",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 120,
+    "group": "indirect",
+    "extended": true,
+    "original": false,
+    "original_oracle": [
+     [
+      "UPDATE",
+      "unbound",
+      "d0"
+     ]
+    ],
+    "singleton": false,
+    "singleton_oracle": [
+     [
+      "UPDATE",
+      "unbound",
+      "d0"
+     ]
+    ]
+   },
+   {
+    "n": 121,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "id1",
+      ""
+     ],
+     [
+      "REJECT",
+      "id2",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "id1",
+      ""
+     ],
+     [
+      "REJECT",
+      "id2",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 122,
+    "group": "indirect",
+    "extended": true,
+    "original": false,
+    "original_oracle": [
+     [
+      "WITHDRAW",
+      "position",
+      ""
+     ]
+    ],
+    "singleton": false,
+    "singleton_oracle": [
+     [
+      "WITHDRAW",
+      "unbound",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 124,
+    "group": "indirect",
+    "extended": true,
+    "original": false,
+    "original_oracle": [
+     [
+      "WITHDRAW",
+      "unbound",
+      ""
+     ]
+    ],
+    "singleton": false,
+    "singleton_oracle": [
+     [
+      "WITHDRAW",
+      "unbound",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 125,
+    "group": "indirect",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "RESTORE",
+      "cancelled",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "RESTORE",
+      "cancelled",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 126,
+    "group": "indirect",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "cancelled",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "cancelled",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 127,
+    "group": "indirect",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "UPDATE",
+      "cancelled",
+      "d0"
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "UPDATE",
+      "cancelled",
+      "d0"
+     ]
+    ]
+   },
+   {
+    "n": 128,
+    "group": "indirect",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "REJECT",
+      "position",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "REJECT",
+      "position",
+      ""
+     ]
+    ]
+   }
+  ]
+ },
+ "horizon_vi": {
+  "counts": {
+   "direct": 73,
+   "direct_extended": 73,
+   "direct_original": 73,
+   "direct_singleton": 73,
+   "indirect": 19,
+   "indirect_extended": 19,
+   "indirect_original": 7,
+   "indirect_singleton": 7
+  },
+  "rows": [
+   {
+    "n": 1,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "ADD",
+      "id0",
+      "d0"
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "ADD",
+      "id0",
+      "d0"
+     ]
+    ]
+   },
+   {
+    "n": 2,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "id0",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "id0",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 5,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "ADD",
+      "id0",
+      "d0"
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "ADD",
+      "id0",
+      "d0"
+     ]
+    ]
+   },
+   {
+    "n": 6,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "id0",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "id0",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 7,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "WITHDRAW",
+      "id0",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "WITHDRAW",
+      "id0",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 9,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "id0",
+      ""
+     ],
+     [
+      "REJECT",
+      "id2",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "id0",
+      ""
+     ],
+     [
+      "REJECT",
+      "id2",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 10,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "UPDATE",
+      "id0",
+      "d0"
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "UPDATE",
+      "id0",
+      "d0"
+     ]
+    ]
+   },
+   {
+    "n": 11,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "id0",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "id0",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 12,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "DEPEND",
+      "id0",
+      "id1"
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "DEPEND",
+      "id0",
+      "id1"
+     ]
+    ]
+   },
+   {
+    "n": 15,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "ADD",
+      "id0",
+      "d0"
+     ],
+     [
+      "ADD",
+      "id1",
+      "d1"
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "ADD",
+      "id0",
+      "d0"
+     ],
+     [
+      "ADD",
+      "id1",
+      "d1"
+     ]
+    ]
+   },
+   {
+    "n": 16,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "REJECT",
+      "id0",
+      ""
+     ],
+     [
+      "CONFIRM",
+      "id1",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "REJECT",
+      "id0",
+      ""
+     ],
+     [
+      "CONFIRM",
+      "id1",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 19,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "id0",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "id0",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 20,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "DEPEND",
+      "id0",
+      "id1"
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "DEPEND",
+      "id0",
+      "id1"
+     ]
+    ]
+   },
+   {
+    "n": 21,
+    "group": "indirect",
+    "extended": true,
+    "original": false,
+    "original_oracle": [
+     [
+      "WITHDRAW",
+      "unbound",
+      ""
+     ]
+    ],
+    "singleton": false,
+    "singleton_oracle": [
+     [
+      "WITHDRAW",
+      "unbound",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 22,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "REJECT",
+      "id0",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "REJECT",
+      "id0",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 24,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "UPDATE",
+      "id0",
+      "d0"
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "UPDATE",
+      "id0",
+      "d0"
+     ]
+    ]
+   },
+   {
+    "n": 25,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "id0",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "id0",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 26,
+    "group": "indirect",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "position",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "position",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 28,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "id0",
+      ""
+     ],
+     [
+      "CONFIRM",
+      "id1",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "id0",
+      ""
+     ],
+     [
+      "CONFIRM",
+      "id1",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 29,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "CANCEL",
+      "id0",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "CANCEL",
+      "id0",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 31,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "ADD",
+      "id0",
+      "d0"
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "ADD",
+      "id0",
+      "d0"
+     ]
+    ]
+   },
+   {
+    "n": 32,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "REJECT",
+      "id0",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "REJECT",
+      "id0",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 34,
+    "group": "indirect",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "RESTORE",
+      "cancelled",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "RESTORE",
+      "cancelled",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 35,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "id0",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "id0",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 36,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "UPDATE",
+      "id0",
+      "d0"
+     ],
+     [
+      "UPDATE",
+      "id1",
+      "d1"
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "UPDATE",
+      "id0",
+      "d0"
+     ],
+     [
+      "UPDATE",
+      "id1",
+      "d1"
+     ]
+    ]
+   },
+   {
+    "n": 38,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "WITHDRAW",
+      "id0",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "WITHDRAW",
+      "id0",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 40,
+    "group": "indirect",
+    "extended": true,
+    "original": false,
+    "original_oracle": [
+     [
+      "WITHDRAW",
+      "position",
+      ""
+     ]
+    ],
+    "singleton": false,
+    "singleton_oracle": [
+     [
+      "WITHDRAW",
+      "unbound",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 41,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "DEPEND",
+      "id0",
+      "id1"
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "DEPEND",
+      "id0",
+      "id1"
+     ]
+    ]
+   },
+   {
+    "n": 42,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "id0",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "id0",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 45,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "id0",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "id0",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 46,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "REJECT",
+      "id0",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "REJECT",
+      "id0",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 47,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "CANCEL",
+      "id0",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "CANCEL",
+      "id0",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 48,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "id0",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "id0",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 50,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "ADD",
+      "id0",
+      "d0"
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "ADD",
+      "id0",
+      "d0"
+     ]
+    ]
+   },
+   {
+    "n": 51,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "REJECT",
+      "id0",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "REJECT",
+      "id0",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 52,
+    "group": "indirect",
+    "extended": true,
+    "original": false,
+    "original_oracle": [
+     [
+      "DEPEND",
+      "unbound",
+      "opening"
+     ]
+    ],
+    "singleton": false,
+    "singleton_oracle": [
+     [
+      "DEPEND",
+      "unbound",
+      "opening"
+     ]
+    ]
+   },
+   {
+    "n": 53,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "id0",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "id0",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 54,
+    "group": "indirect",
+    "extended": true,
+    "original": false,
+    "original_oracle": [
+     [
+      "REJECT",
+      "unbound",
+      ""
+     ]
+    ],
+    "singleton": false,
+    "singleton_oracle": [
+     [
+      "REJECT",
+      "unbound",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 55,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "RESTORE",
+      "id0",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "RESTORE",
+      "id0",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 57,
+    "group": "indirect",
+    "extended": true,
+    "original": false,
+    "original_oracle": [
+     [
+      "UPDATE",
+      "unbound",
+      "d0"
+     ]
+    ],
+    "singleton": false,
+    "singleton_oracle": [
+     [
+      "UPDATE",
+      "unbound",
+      "d0"
+     ]
+    ]
+   },
+   {
+    "n": 59,
+    "group": "indirect",
+    "extended": true,
+    "original": false,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "unbound",
+      ""
+     ]
+    ],
+    "singleton": false,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "unbound",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 61,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "WITHDRAW",
+      "id0",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "WITHDRAW",
+      "id0",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 62,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "ADD",
+      "id0",
+      "d0"
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "ADD",
+      "id0",
+      "d0"
+     ]
+    ]
+   },
+   {
+    "n": 63,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "REJECT",
+      "id0",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "REJECT",
+      "id0",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 64,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "id0",
+      ""
+     ],
+     [
+      "CONFIRM",
+      "id1",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "id0",
+      ""
+     ],
+     [
+      "CONFIRM",
+      "id1",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 66,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "id0",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "id0",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 67,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "UPDATE",
+      "id0",
+      "d0"
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "UPDATE",
+      "id0",
+      "d0"
+     ]
+    ]
+   },
+   {
+    "n": 68,
+    "group": "indirect",
+    "extended": true,
+    "original": false,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "unbound",
+      ""
+     ]
+    ],
+    "singleton": false,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "unbound",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 69,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "WITHDRAW",
+      "id0",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "WITHDRAW",
+      "id0",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 70,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "ADD",
+      "id0",
+      "d0"
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "ADD",
+      "id0",
+      "d0"
+     ]
+    ]
+   },
+   {
+    "n": 71,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "REJECT",
+      "id0",
+      ""
+     ],
+     [
+      "CONFIRM",
+      "id1",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "REJECT",
+      "id0",
+      ""
+     ],
+     [
+      "CONFIRM",
+      "id1",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 74,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "id0",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "id0",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 75,
+    "group": "indirect",
+    "extended": true,
+    "original": false,
+    "original_oracle": [
+     [
+      "WITHDRAW",
+      "unbound",
+      ""
+     ]
+    ],
+    "singleton": false,
+    "singleton_oracle": [
+     [
+      "WITHDRAW",
+      "unbound",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 76,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "UPDATE",
+      "id0",
+      "d0"
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "UPDATE",
+      "id0",
+      "d0"
+     ]
+    ]
+   },
+   {
+    "n": 79,
+    "group": "indirect",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "opening",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "opening",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 80,
+    "group": "indirect",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "UPDATE",
+      "opening",
+      "d0"
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "UPDATE",
+      "opening",
+      "d0"
+     ]
+    ]
+   },
+   {
+    "n": 81,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "id0",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "id0",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 82,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "REJECT",
+      "id0",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "REJECT",
+      "id0",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 83,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "ADD",
+      "id0",
+      "d0"
+     ],
+     [
+      "ADD",
+      "id1",
+      "d1"
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "ADD",
+      "id0",
+      "d0"
+     ],
+     [
+      "ADD",
+      "id1",
+      "d1"
+     ]
+    ]
+   },
+   {
+    "n": 84,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "id0",
+      ""
+     ],
+     [
+      "REJECT",
+      "id1",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "id0",
+      ""
+     ],
+     [
+      "REJECT",
+      "id1",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 85,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "DEPEND",
+      "id0",
+      "id1"
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "DEPEND",
+      "id0",
+      "id1"
+     ]
+    ]
+   },
+   {
+    "n": 86,
+    "group": "indirect",
+    "extended": true,
+    "original": false,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "unbound",
+      ""
+     ]
+    ],
+    "singleton": false,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "unbound",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 89,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "REJECT",
+      "id0",
+      ""
+     ],
+     [
+      "REJECT",
+      "id1",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "REJECT",
+      "id0",
+      ""
+     ],
+     [
+      "REJECT",
+      "id1",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 90,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "CANCEL",
+      "id0",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "CANCEL",
+      "id0",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 91,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "REJECT",
+      "id0",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "REJECT",
+      "id0",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 92,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "WITHDRAW",
+      "id0",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "WITHDRAW",
+      "id0",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 95,
+    "group": "indirect",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "RESTORE",
+      "cancelled",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "RESTORE",
+      "cancelled",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 96,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "id0",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "id0",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 97,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "UPDATE",
+      "id0",
+      "d0"
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "UPDATE",
+      "id0",
+      "d0"
+     ]
+    ]
+   },
+   {
+    "n": 98,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "id0",
+      ""
+     ],
+     [
+      "REJECT",
+      "id1",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "id0",
+      ""
+     ],
+     [
+      "REJECT",
+      "id1",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 99,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "WITHDRAW",
+      "id0",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "WITHDRAW",
+      "id0",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 100,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "CANCEL",
+      "id0",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "CANCEL",
+      "id0",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 102,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "id0",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "id0",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 104,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "REJECT",
+      "id0",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "REJECT",
+      "id0",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 105,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "RESTORE",
+      "id0",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "RESTORE",
+      "id0",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 106,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "id0",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "id0",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 107,
+    "group": "indirect",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "UPDATE",
+      "cancelled",
+      "d0"
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "UPDATE",
+      "cancelled",
+      "d0"
+     ]
+    ]
+   },
+   {
+    "n": 108,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "REJECT",
+      "id0",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "REJECT",
+      "id0",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 109,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "id0",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "id0",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 110,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "DEPEND",
+      "id0",
+      "id1"
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "DEPEND",
+      "id0",
+      "id1"
+     ]
+    ]
+   },
+   {
+    "n": 111,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "id0",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "id0",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 115,
+    "group": "indirect",
+    "extended": true,
+    "original": false,
+    "original_oracle": [
+     [
+      "REJECT",
+      "unbound",
+      ""
+     ]
+    ],
+    "singleton": false,
+    "singleton_oracle": [
+     [
+      "REJECT",
+      "unbound",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 116,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "UPDATE",
+      "id0",
+      "d0"
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "UPDATE",
+      "id0",
+      "d0"
+     ]
+    ]
+   },
+   {
+    "n": 117,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "id0",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "id0",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 119,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "id0",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "id0",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 120,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "UPDATE",
+      "id0",
+      "d0"
+     ],
+     [
+      "UPDATE",
+      "id1",
+      "d1"
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "UPDATE",
+      "id0",
+      "d0"
+     ],
+     [
+      "UPDATE",
+      "id1",
+      "d1"
+     ]
+    ]
+   },
+   {
+    "n": 121,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "id0",
+      ""
+     ],
+     [
+      "REJECT",
+      "id1",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "id0",
+      ""
+     ],
+     [
+      "REJECT",
+      "id1",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 122,
+    "group": "indirect",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "WITHDRAW",
+      "cancelled",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "WITHDRAW",
+      "cancelled",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 125,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "WITHDRAW",
+      "id0",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "WITHDRAW",
+      "id0",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 126,
+    "group": "indirect",
+    "extended": true,
+    "original": false,
+    "original_oracle": [
+     [
+      "UPDATE",
+      "unbound",
+      "d0"
+     ]
+    ],
+    "singleton": false,
+    "singleton_oracle": [
+     [
+      "UPDATE",
+      "unbound",
+      "d0"
+     ]
+    ]
+   },
+   {
+    "n": 127,
+    "group": "indirect",
+    "extended": true,
+    "original": false,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "unbound",
+      ""
+     ],
+     [
+      "REJECT",
+      "unbound",
+      ""
+     ]
+    ],
+    "singleton": false,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "unbound",
+      ""
+     ],
+     [
+      "REJECT",
+      "unbound",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 128,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "id0",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "id0",
+      ""
+     ]
+    ]
+   }
+  ]
+ },
+ "horizon_mix": {
+  "counts": {
+   "direct": 46,
+   "direct_extended": 46,
+   "direct_original": 46,
+   "direct_singleton": 46,
+   "indirect": 37,
+   "indirect_extended": 37,
+   "indirect_original": 10,
+   "indirect_singleton": 10
+  },
+  "rows": [
+   {
+    "n": 2,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "ADD",
+      "id0",
+      "d0"
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "ADD",
+      "id0",
+      "d0"
+     ]
+    ]
+   },
+   {
+    "n": 3,
+    "group": "indirect",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "opening",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "opening",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 5,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "ADD",
+      "id0",
+      "d0"
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "ADD",
+      "id0",
+      "d0"
+     ]
+    ]
+   },
+   {
+    "n": 6,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "REJECT",
+      "id1",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "REJECT",
+      "id1",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 9,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "id0",
+      ""
+     ],
+     [
+      "REJECT",
+      "id1",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "id0",
+      ""
+     ],
+     [
+      "REJECT",
+      "id1",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 10,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "UPDATE",
+      "id0",
+      "d0"
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "UPDATE",
+      "id0",
+      "d0"
+     ]
+    ]
+   },
+   {
+    "n": 11,
+    "group": "indirect",
+    "extended": true,
+    "original": false,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "unbound",
+      ""
+     ]
+    ],
+    "singleton": false,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "unbound",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 13,
+    "group": "indirect",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "WITHDRAW",
+      "opening",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "WITHDRAW",
+      "opening",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 14,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "ADD",
+      "id0",
+      "d0"
+     ],
+     [
+      "ADD",
+      "id1",
+      "d1"
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "ADD",
+      "id0",
+      "d0"
+     ],
+     [
+      "ADD",
+      "id1",
+      "d1"
+     ]
+    ]
+   },
+   {
+    "n": 16,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "DEPEND",
+      "id0",
+      "id1"
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "DEPEND",
+      "id0",
+      "id1"
+     ]
+    ]
+   },
+   {
+    "n": 17,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "id1",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "id1",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 18,
+    "group": "indirect",
+    "extended": true,
+    "original": false,
+    "original_oracle": [
+     [
+      "REJECT",
+      "unbound",
+      ""
+     ]
+    ],
+    "singleton": false,
+    "singleton_oracle": [
+     [
+      "REJECT",
+      "unbound",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 20,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "UPDATE",
+      "id0",
+      "d0"
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "UPDATE",
+      "id0",
+      "d0"
+     ]
+    ]
+   },
+   {
+    "n": 21,
+    "group": "indirect",
+    "extended": true,
+    "original": false,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "unbound",
+      ""
+     ]
+    ],
+    "singleton": false,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "unbound",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 22,
+    "group": "indirect",
+    "extended": true,
+    "original": false,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "unbound",
+      ""
+     ]
+    ],
+    "singleton": false,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "unbound",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 23,
+    "group": "indirect",
+    "extended": true,
+    "original": false,
+    "original_oracle": [
+     [
+      "WITHDRAW",
+      "unbound",
+      ""
+     ]
+    ],
+    "singleton": false,
+    "singleton_oracle": [
+     [
+      "WITHDRAW",
+      "unbound",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 24,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "CANCEL",
+      "id0",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "CANCEL",
+      "id0",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 26,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "id1",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "id1",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 28,
+    "group": "indirect",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "RESTORE",
+      "cancelled",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "RESTORE",
+      "cancelled",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 29,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "REJECT",
+      "id0",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "REJECT",
+      "id0",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 30,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "ADD",
+      "id0",
+      "d0"
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "ADD",
+      "id0",
+      "d0"
+     ]
+    ]
+   },
+   {
+    "n": 32,
+    "group": "indirect",
+    "extended": true,
+    "original": false,
+    "original_oracle": [
+     [
+      "REJECT",
+      "unbound",
+      ""
+     ]
+    ],
+    "singleton": false,
+    "singleton_oracle": [
+     [
+      "REJECT",
+      "unbound",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 34,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "DEPEND",
+      "id0",
+      "id1"
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "DEPEND",
+      "id0",
+      "id1"
+     ]
+    ]
+   },
+   {
+    "n": 35,
+    "group": "indirect",
+    "extended": true,
+    "original": false,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "unbound",
+      ""
+     ]
+    ],
+    "singleton": false,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "unbound",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 36,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "id0",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "id0",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 37,
+    "group": "indirect",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "WITHDRAW",
+      "cancelled",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "WITHDRAW",
+      "cancelled",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 38,
+    "group": "indirect",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "UPDATE",
+      "opening",
+      "d0"
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "UPDATE",
+      "opening",
+      "d0"
+     ]
+    ]
+   },
+   {
+    "n": 39,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "REJECT",
+      "id1",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "REJECT",
+      "id1",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 41,
+    "group": "indirect",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "opening",
+      ""
+     ],
+     [
+      "REJECT",
+      "id1",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "opening",
+      ""
+     ],
+     [
+      "REJECT",
+      "id1",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 44,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "WITHDRAW",
+      "id0",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "WITHDRAW",
+      "id0",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 46,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "UPDATE",
+      "id0",
+      "d0"
+     ],
+     [
+      "UPDATE",
+      "id1",
+      "d1"
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "UPDATE",
+      "id0",
+      "d0"
+     ],
+     [
+      "UPDATE",
+      "id1",
+      "d1"
+     ]
+    ]
+   },
+   {
+    "n": 47,
+    "group": "indirect",
+    "extended": true,
+    "original": false,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "unbound",
+      ""
+     ],
+     [
+      "REJECT",
+      "unbound",
+      ""
+     ]
+    ],
+    "singleton": false,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "unbound",
+      ""
+     ],
+     [
+      "REJECT",
+      "unbound",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 49,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "ADD",
+      "id0",
+      "d0"
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "ADD",
+      "id0",
+      "d0"
+     ]
+    ]
+   },
+   {
+    "n": 50,
+    "group": "indirect",
+    "extended": true,
+    "original": false,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "unbound",
+      ""
+     ]
+    ],
+    "singleton": false,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "unbound",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 53,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "REJECT",
+      "id1",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "REJECT",
+      "id1",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 54,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "WITHDRAW",
+      "id1",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "WITHDRAW",
+      "id1",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 55,
+    "group": "indirect",
+    "extended": true,
+    "original": false,
+    "original_oracle": [
+     [
+      "CANCEL",
+      "unbound",
+      ""
+     ]
+    ],
+    "singleton": false,
+    "singleton_oracle": [
+     [
+      "CANCEL",
+      "unbound",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 57,
+    "group": "indirect",
+    "extended": true,
+    "original": false,
+    "original_oracle": [
+     [
+      "WITHDRAW",
+      "unbound",
+      ""
+     ]
+    ],
+    "singleton": false,
+    "singleton_oracle": [
+     [
+      "WITHDRAW",
+      "unbound",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 58,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "ADD",
+      "id0",
+      "d0"
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "ADD",
+      "id0",
+      "d0"
+     ]
+    ]
+   },
+   {
+    "n": 59,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "id0",
+      ""
+     ],
+     [
+      "REJECT",
+      "id1",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "id0",
+      ""
+     ],
+     [
+      "REJECT",
+      "id1",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 60,
+    "group": "indirect",
+    "extended": true,
+    "original": false,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "unbound",
+      ""
+     ]
+    ],
+    "singleton": false,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "unbound",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 62,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "DEPEND",
+      "id0",
+      "id1"
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "DEPEND",
+      "id0",
+      "id1"
+     ]
+    ]
+   },
+   {
+    "n": 63,
+    "group": "indirect",
+    "extended": true,
+    "original": false,
+    "original_oracle": [
+     [
+      "REJECT",
+      "unbound",
+      ""
+     ]
+    ],
+    "singleton": false,
+    "singleton_oracle": [
+     [
+      "REJECT",
+      "unbound",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 64,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "id0",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "id0",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 65,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "id0",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "id0",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 67,
+    "group": "indirect",
+    "extended": true,
+    "original": false,
+    "original_oracle": [
+     [
+      "WITHDRAW",
+      "unbound",
+      ""
+     ]
+    ],
+    "singleton": false,
+    "singleton_oracle": [
+     [
+      "WITHDRAW",
+      "unbound",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 70,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "ADD",
+      "id0",
+      "d0"
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "ADD",
+      "id0",
+      "d0"
+     ]
+    ]
+   },
+   {
+    "n": 71,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "id0",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "id0",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 72,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "DEPEND",
+      "id0",
+      "id1"
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "DEPEND",
+      "id0",
+      "id1"
+     ]
+    ]
+   },
+   {
+    "n": 73,
+    "group": "indirect",
+    "extended": true,
+    "original": false,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "unbound",
+      ""
+     ]
+    ],
+    "singleton": false,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "unbound",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 74,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "REJECT",
+      "id1",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "REJECT",
+      "id1",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 76,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "REJECT",
+      "id0",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "REJECT",
+      "id0",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 77,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "UPDATE",
+      "id0",
+      "d1"
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "UPDATE",
+      "id0",
+      "d1"
+     ]
+    ]
+   },
+   {
+    "n": 78,
+    "group": "indirect",
+    "extended": true,
+    "original": false,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "unbound",
+      ""
+     ]
+    ],
+    "singleton": false,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "unbound",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 80,
+    "group": "indirect",
+    "extended": true,
+    "original": false,
+    "original_oracle": [
+     [
+      "CANCEL",
+      "unbound",
+      ""
+     ]
+    ],
+    "singleton": false,
+    "singleton_oracle": [
+     [
+      "CANCEL",
+      "unbound",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 83,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "RESTORE",
+      "id0",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "RESTORE",
+      "id0",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 84,
+    "group": "indirect",
+    "extended": true,
+    "original": false,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "unbound",
+      ""
+     ],
+     [
+      "REJECT",
+      "unbound",
+      ""
+     ]
+    ],
+    "singleton": false,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "unbound",
+      ""
+     ],
+     [
+      "REJECT",
+      "unbound",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 85,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "id0",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "id0",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 88,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "UPDATE",
+      "id0",
+      "d0"
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "UPDATE",
+      "id0",
+      "d0"
+     ]
+    ]
+   },
+   {
+    "n": 89,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "id1",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "id1",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 91,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "ADD",
+      "id0",
+      "d0"
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "ADD",
+      "id0",
+      "d0"
+     ]
+    ]
+   },
+   {
+    "n": 93,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "DEPEND",
+      "id0",
+      "id1"
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "DEPEND",
+      "id0",
+      "id1"
+     ]
+    ]
+   },
+   {
+    "n": 94,
+    "group": "indirect",
+    "extended": true,
+    "original": false,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "unbound",
+      ""
+     ],
+     [
+      "WITHDRAW",
+      "position",
+      ""
+     ]
+    ],
+    "singleton": false,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "unbound",
+      ""
+     ],
+     [
+      "WITHDRAW",
+      "unbound",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 97,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "UPDATE",
+      "id0",
+      "d0"
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "UPDATE",
+      "id0",
+      "d0"
+     ]
+    ]
+   },
+   {
+    "n": 98,
+    "group": "indirect",
+    "extended": true,
+    "original": false,
+    "original_oracle": [
+     [
+      "REJECT",
+      "unbound",
+      ""
+     ]
+    ],
+    "singleton": false,
+    "singleton_oracle": [
+     [
+      "REJECT",
+      "unbound",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 100,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "id0",
+      ""
+     ],
+     [
+      "REJECT",
+      "id1",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "id0",
+      ""
+     ],
+     [
+      "REJECT",
+      "id1",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 105,
+    "group": "indirect",
+    "extended": true,
+    "original": false,
+    "original_oracle": [
+     [
+      "UPDATE",
+      "unbound",
+      "d0"
+     ]
+    ],
+    "singleton": false,
+    "singleton_oracle": [
+     [
+      "UPDATE",
+      "unbound",
+      "d0"
+     ]
+    ]
+   },
+   {
+    "n": 106,
+    "group": "indirect",
+    "extended": true,
+    "original": false,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "unbound",
+      ""
+     ]
+    ],
+    "singleton": false,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "unbound",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 107,
+    "group": "indirect",
+    "extended": true,
+    "original": false,
+    "original_oracle": [
+     [
+      "WITHDRAW",
+      "unbound",
+      ""
+     ]
+    ],
+    "singleton": false,
+    "singleton_oracle": [
+     [
+      "WITHDRAW",
+      "unbound",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 108,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "UPDATE",
+      "id0",
+      "d0"
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "UPDATE",
+      "id0",
+      "d0"
+     ]
+    ]
+   },
+   {
+    "n": 109,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "id0",
+      ""
+     ],
+     [
+      "REJECT",
+      "id1",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "id0",
+      ""
+     ],
+     [
+      "REJECT",
+      "id1",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 112,
+    "group": "indirect",
+    "extended": true,
+    "original": false,
+    "original_oracle": [
+     [
+      "REJECT",
+      "unbound",
+      ""
+     ]
+    ],
+    "singleton": false,
+    "singleton_oracle": [
+     [
+      "REJECT",
+      "unbound",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 113,
+    "group": "indirect",
+    "extended": true,
+    "original": false,
+    "original_oracle": [
+     [
+      "WITHDRAW",
+      "position",
+      ""
+     ]
+    ],
+    "singleton": false,
+    "singleton_oracle": [
+     [
+      "WITHDRAW",
+      "unbound",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 114,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "CANCEL",
+      "id0",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "CANCEL",
+      "id0",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 116,
+    "group": "indirect",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "RESTORE",
+      "cancelled",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "RESTORE",
+      "cancelled",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 117,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "id1",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "id1",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 118,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "REJECT",
+      "id0",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "REJECT",
+      "id0",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 119,
+    "group": "direct",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "UPDATE",
+      "id0",
+      "d0"
+     ],
+     [
+      "UPDATE",
+      "id1",
+      "d1"
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "UPDATE",
+      "id0",
+      "d0"
+     ],
+     [
+      "UPDATE",
+      "id1",
+      "d1"
+     ]
+    ]
+   },
+   {
+    "n": 123,
+    "group": "indirect",
+    "extended": true,
+    "original": false,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "unbound",
+      ""
+     ]
+    ],
+    "singleton": false,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "unbound",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 124,
+    "group": "indirect",
+    "extended": true,
+    "original": false,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "id1",
+      ""
+     ],
+     [
+      "REJECT",
+      "unbound",
+      ""
+     ]
+    ],
+    "singleton": false,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "id1",
+      ""
+     ],
+     [
+      "REJECT",
+      "unbound",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 126,
+    "group": "indirect",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "WITHDRAW",
+      "opening",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "WITHDRAW",
+      "opening",
+      ""
+     ]
+    ]
+   },
+   {
+    "n": 127,
+    "group": "indirect",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "UPDATE",
+      "opening",
+      "d0"
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "UPDATE",
+      "opening",
+      "d0"
+     ]
+    ]
+   },
+   {
+    "n": 128,
+    "group": "indirect",
+    "extended": true,
+    "original": true,
+    "original_oracle": [
+     [
+      "CONFIRM",
+      "opening",
+      ""
+     ]
+    ],
+    "singleton": true,
+    "singleton_oracle": [
+     [
+      "CONFIRM",
+      "opening",
+      ""
+     ]
+    ]
+   }
+  ]
+ },
+ "injections": [
+  [
+   "report",
+   [
+    [
+     "CONFIRM",
+     "B",
+     ""
+    ]
+   ],
+   true
+  ],
+  [
+   "pronoun",
+   [
+    [
+     "CONFIRM",
+     "I",
+     ""
+    ]
+   ],
+   true
+  ],
+  [
+   "unregistered",
+   [
+    [
+     "CONFIRM",
+     "B",
+     ""
+    ]
+   ],
+   true
+  ],
+  [
+   "wrong_actor",
+   [],
+   false
+  ],
+  [
+   "invalid_date",
+   [],
+   false
+  ],
+  [
+   "mixed_passive",
+   [
+    [
+     "NOOP",
+     "",
+     ""
+    ],
+    [
+     "CONFIRM",
+     "B",
+     ""
+    ]
+   ],
+   true
+  ],
+  [
+   "bad_type",
+   "TypeError",
+   false
+  ],
+  [
+   "rollback",
+   [],
+   false
+  ]
+ ]
+}
