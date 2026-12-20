@@ -1,4 +1,4 @@
-param([ValidateSet('list','smoke','pilot','followup','dialogue','endpoint','causal','recovery')][string]$Action='list')
+param([ValidateSet('list','smoke','pilot','followup','dialogue','endpoint','causal','recovery','verify')][string]$Action='list')
 $ErrorActionPreference='Stop'
 Add-Type -AssemblyName System.Security
 $path=Join-Path $env:LOCALAPPDATA 'GuildFlow-RI5/gemini.dpapi'
@@ -9,7 +9,8 @@ try {
  }
  Push-Location $PSScriptRoot
  try {
-   if ($Action -eq 'recovery') { & ../../../.venv-ri5/Scripts/python.exe -X utf8 -B causal_endpoint.py }
+   if ($Action -eq 'verify') { & ../../../.venv-ri5/Scripts/python.exe -X utf8 -B verify_live.py }
+   elseif ($Action -eq 'recovery') { & ../../../.venv-ri5/Scripts/python.exe -X utf8 -B causal_endpoint.py }
    elseif ($Action -eq 'causal') { & ../../../.venv-ri5/Scripts/python.exe -X utf8 -B causal.py }
    elseif ($Action -eq 'endpoint') { & ../../../.venv-ri5/Scripts/python.exe -X utf8 -B dialogue_extension.py }
    elseif ($Action -eq 'dialogue') { & ../../../.venv-ri5/Scripts/python.exe -X utf8 -B dialogue.py }
