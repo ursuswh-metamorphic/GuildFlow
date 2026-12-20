@@ -1,0 +1,38 @@
+[
+ [
+  "CONFIRM A",
+  "REJECT A",
+  "CLARIFY",
+  "UPDATE A Monday"
+ ],
+ [
+  "REJECT B",
+  "CONFIRM B",
+  "CLARIFY",
+  "UPDATE B thứ ba"
+ ],
+ [
+  "CONFIRM A",
+  "NOOP",
+  "CLARIFY",
+  "UPDATE B 7pm"
+ ],
+ [
+  "REJECT B",
+  "NOOP",
+  "CLARIFY",
+  "UPDATE A 2pm"
+ ],
+ [
+  "CONFIRM B",
+  "REJECT B",
+  "CLARIFY",
+  "UPDATE B 7 giờ"
+ ],
+ [
+  "REJECT A",
+  "CONFIRM A",
+  "CLARIFY",
+  "UPDATE A Tuesday"
+ ]
+]

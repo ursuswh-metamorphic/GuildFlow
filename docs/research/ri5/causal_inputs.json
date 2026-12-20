@@ -1,0 +1,140 @@
+[
+ [
+  "en",
+  "visitor map",
+  "Friday",
+  "staff map",
+  "Tuesday",
+  [
+   "Bea",
+   "The one we hand to visitors? Count me in."
+  ],
+  [
+   "Bea",
+   "Actually, the exits are hard to read. I'm against that one now."
+  ],
+  [
+   "Cam",
+   "Can we push the map back a day? I can't remember which version we meant."
+  ],
+  [
+   "Ari",
+   "For the guests' copy only, make it Monday instead."
+  ]
+ ],
+ [
+  "vi",
+  "bản thu giọng nữ",
+  "thứ tư",
+  "bản thu giọng nam",
+  "thứ sáu",
+  [
+   "Chi",
+   "Bản anh ấy hát nghe hơi đục, mình phản đối."
+  ],
+  [
+   "Chi",
+   "Nghe lại bằng tai nghe rồi. Bản đó mình đồng ý nhé."
+  ],
+  [
+   "An",
+   "Đẩy lịch bản thu sang hôm sau được không? Tớ quên mất là bản nào."
+  ],
+  [
+   "Ari",
+   "Phần giọng nam ấy, chốt lại lịch giao là thứ ba nhé."
+  ]
+ ],
+ [
+  "mixed",
+  "email welcome",
+  "9am",
+  "email reset",
+  "5pm",
+  [
+   "Jo",
+   "Mail cho người mới thì mình ok."
+  ],
+  [
+   "Jo",
+   "Mình chưa bao giờ đồng ý cái reset đâu, đừng ghi là đã duyệt."
+  ],
+  [
+   "Kim",
+   "Lùi email đó một chút nhé, mình không rõ là cái nào."
+  ],
+  [
+   "Ari",
+   "Cái password recovery ấy, move it to 7pm please."
+  ]
+ ],
+ [
+  "en",
+  "vegan menu",
+  "noon",
+  "kids menu",
+  "6pm",
+  [
+   "Sol",
+   "I can't support the children's one."
+  ],
+  [
+   "Sol",
+   "I didn't say yes to the plant-based one either. Still thinking."
+  ],
+  [
+   "Pat",
+   "Could the menu go out later? Either one might be what Sam meant."
+  ],
+  [
+   "Ari",
+   "The one without animal products needs to go out at 2pm now."
+  ]
+ ],
+ [
+  "vi",
+  "xe đón khách",
+  "8 giờ",
+  "xe chở hàng",
+  "6 giờ",
+  [
+   "Bình",
+   "Chuyến chở đồ thì mình đồng ý."
+  ],
+  [
+   "Bình",
+   "Khoan, bên kho chưa mở. Mình đổi ý, phản đối chuyến đó."
+  ],
+  [
+   "Lan",
+   "Mình ghi nhầm, xe nào trong hai xe cần đi trễ hơn nhỉ?"
+  ],
+  [
+   "Ari",
+   "Chiếc đi lấy hàng lùi giờ xuất phát đến 7 giờ nhé."
+  ]
+ ],
+ [
+  "mixed",
+  "mobile preview",
+  "Friday",
+  "desktop preview",
+  "Thursday",
+  [
+   "Lee",
+   "I object to the phone version, chữ bé quá."
+  ],
+  [
+   "Lee",
+   "Đã zoom thử, I support it now."
+  ],
+  [
+   "Bo",
+   "Dời preview sang tuần tới? Not sure which of the two."
+  ],
+  [
+   "Ari",
+   "Bản cho điện thoại chuyển deadline sang Tuesday nha."
+  ]
+ ]
+]
