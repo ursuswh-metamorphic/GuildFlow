@@ -1,5 +1,7 @@
 # GuildFlow research · 17 December 2026
 
+[RI-6 reliable semantic state tracking](ri6/00_STATUS.md) - HOLD. [Results](ri6/13_EXPERIMENT_RESULTS.md) and [continuation](ri6/25_CONTINUATION_CHECKPOINT.md).
+
 Start with [RI-1 findings](requirement-intelligence/FINAL_REPORT.md), [review package](requirement-intelligence/ANNOTATION_GUIDELINES.md) and [experiment ledger](requirement-intelligence/EXPERIMENT_REGISTRY.md). These extend the earlier research without replacing prior results.
 
 Latest [scope review results](SCOPE_REVIEW_RESULTS.md) cover the incomplete paired comparison, alternative segmentations, verification calls and the application review hold. The public replay includes failures and requires no API key.
