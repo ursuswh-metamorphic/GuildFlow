@@ -1,0 +1,212 @@
+[
+ {
+  "lang": "en",
+  "turn": 6,
+  "mutation": [
+   "UPDATE",
+   "r3",
+   "after panel 2 is ready",
+   ""
+  ],
+  "accepted": true,
+  "changed": true
+ },
+ {
+  "lang": "en",
+  "turn": 8,
+  "mutation": [
+   "UPDATE",
+   "r2",
+   "after panel 1 is ready",
+   ""
+  ],
+  "accepted": true,
+  "changed": true
+ },
+ {
+  "lang": "en",
+  "turn": 22,
+  "mutation": [
+   "UPDATE",
+   "r18",
+   "after panel 5 is ready",
+   ""
+  ],
+  "accepted": true,
+  "changed": true
+ },
+ {
+  "lang": "vi",
+  "turn": 4,
+  "mutation": [
+   "UPDATE",
+   "r2",
+   "sau khi luống 1 hoàn tất",
+   ""
+  ],
+  "accepted": true,
+  "changed": true
+ },
+ {
+  "lang": "vi",
+  "turn": 7,
+  "mutation": [
+   "CONFIRM",
+   "r1"
+  ],
+  "accepted": true,
+  "changed": false
+ },
+ {
+  "lang": "vi",
+  "turn": 13,
+  "mutation": [
+   "UPDATE",
+   "r2",
+   "sau khi luống 1 hoàn tất",
+   ""
+  ],
+  "accepted": true,
+  "changed": true
+ },
+ {
+  "lang": "vi",
+  "turn": 16,
+  "mutation": [
+   "UPDATE",
+   "r14",
+   "sau khi luống 5 hoàn tất",
+   ""
+  ],
+  "accepted": true,
+  "changed": true
+ },
+ {
+  "lang": "vi",
+  "turn": 17,
+  "mutation": [
+   "UPDATE",
+   "r3",
+   "sau khi luống 1 hoàn tất",
+   ""
+  ],
+  "accepted": true,
+  "changed": true
+ },
+ {
+  "lang": "vi",
+  "turn": 20,
+  "mutation": [
+   "UPDATE",
+   "r8",
+   "sau khi luống 1 hoàn tất",
+   ""
+  ],
+  "accepted": true,
+  "changed": true
+ },
+ {
+  "lang": "vi",
+  "turn": 22,
+  "mutation": [
+   "UPDATE",
+   "r8",
+   "sau khi luống 2 hoàn tất",
+   ""
+  ],
+  "accepted": true,
+  "changed": true
+ },
+ {
+  "lang": "vi",
+  "turn": 27,
+  "mutation": [
+   "UPDATE",
+   "r23",
+   "sau khi luống 4 hoàn tất",
+   ""
+  ],
+  "accepted": true,
+  "changed": true
+ },
+ {
+  "lang": "vi",
+  "turn": 29,
+  "mutation": [
+   "UPDATE",
+   "r23",
+   "sau khi luống 5 hoàn tất",
+   ""
+  ],
+  "accepted": true,
+  "changed": true
+ },
+ {
+  "lang": "mixed",
+  "turn": 5,
+  "mutation": [
+   "CONFIRM",
+   "r2"
+  ],
+  "accepted": true,
+  "changed": true
+ },
+ {
+  "lang": "mixed",
+  "turn": 12,
+  "mutation": [
+   "UPDATE",
+   "r7",
+   "khi leaflet 1 ready",
+   ""
+  ],
+  "accepted": true,
+  "changed": true
+ },
+ {
+  "lang": "mixed",
+  "turn": 14,
+  "mutation": [
+   "CONFIRM",
+   "r4"
+  ],
+  "accepted": true,
+  "changed": true
+ },
+ {
+  "lang": "mixed",
+  "turn": 16,
+  "mutation": [
+   "UPDATE",
+   "r7",
+   "khi leaflet 3 ready",
+   ""
+  ],
+  "accepted": true,
+  "changed": true
+ },
+ {
+  "lang": "mixed",
+  "turn": 25,
+  "mutation": [
+   "UPDATE",
+   "r19",
+   "khi leaflet 4 ready",
+   ""
+  ],
+  "accepted": true,
+  "changed": true
+ },
+ {
+  "lang": "mixed",
+  "turn": 30,
+  "mutation": [
+   "UPDATE",
+   "r26",
+   "khi leaflet 6 ready",
+   ""
+  ],
+  "accepted": true,
+  "changed": true
+ }
+]

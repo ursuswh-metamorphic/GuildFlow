@@ -1,5 +1,9 @@
 # Resume
 
+[Multilingual Helium D5.1 and supplemental endpoint](DIALOGUE_RESULTS.md). 96 synthetic dev turns, 12/12 block endpoints and 17/17 edits correct. Five attempts including one transient. Injected corruptions exposed 18 unsafe reducer acceptances. HOLD. Next evaluate fresh causal histories and negation.
+
+### Earlier results
+
 **[4096 follow-up](HELIUM_4096.md)**. Default 9/10, MINIMAL 10/10, two default halves 10/10. Four new calls, 4255 tokens. 34 tests passed. Preserve both journals. HOLD.
 
 ### Prior pilot

@@ -1,8 +1,10 @@
 """Read-only inference replay with separate literal event projection and gold reducer."""
 
 import json
+import sqlite3
 import sys
 from collections import Counter
+from contextlib import closing
 from copy import deepcopy
 from pathlib import Path
 
@@ -83,7 +85,15 @@ def replay(rows):
     gold = {k: {} for k in LANGS}
     live = deepcopy(gold)
     trace = []
-    if not 1 <= len(rows) <= 4:
+    if len(rows) == 5 and [r["status"] for r in rows] != [
+        "ok",
+        "transient",
+        "ok",
+        "ok",
+        "ok",
+    ]:
+        raise ValueError("invalid extension")
+    if not 1 <= len(rows) <= 5:
         raise ValueError("count")
     b = 0
     for index, rec in enumerate(rows):
@@ -139,13 +149,30 @@ def summarize(trace):
     return out
 
 
+def combined():
+    from dialogue_extension import EXTRA
+
+    rows = export(DB, "private/dialogue.json")
+    if Path(EXTRA).exists():
+        extra = export(EXTRA, "private/endpoint.json")
+        if len(extra) != 1 or len(rows) != 4:
+            raise ValueError("extension size")
+
+        def first(path):
+            with closing(sqlite3.connect(f"file:{path}?mode=ro", uri=True)) as con:
+                return con.execute("SELECT min(start) FROM calls").fetchone()[0]
+
+        extra[0]["start_delta_s"] = round(first(EXTRA) - first(DB), 3)
+        rows += extra
+        Path("private/dialogue.json").write_bytes(
+            (json.dumps(rows, ensure_ascii=False, indent=2) + "\n").encode()
+        )
+    return rows
+
+
 if __name__ == "__main__":
     local = sys.argv[1:] == ["--export"]
-    rows = (
-        export(DB, "private/dialogue.json")
-        if local
-        else json.loads(Path("dialogue.json").read_bytes())
-    )
+    rows = combined() if local else json.loads(Path("dialogue.json").read_bytes())
     trace = replay(rows)
     metrics = summarize(trace)
     print(json.dumps(metrics))
@@ -156,7 +183,7 @@ if __name__ == "__main__":
             if not r["checks"]["event"] or not r["checks"]["valid"]
         ]
     )
-    if len(rows) == 4 and not local:
+    if len(rows) in (4, 5) and not local:
         Path("dialogue_scores.json").write_bytes(
             (
                 json.dumps({"metrics": metrics, "trace": trace}, ensure_ascii=False)

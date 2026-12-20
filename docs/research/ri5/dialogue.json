@@ -1,0 +1,70 @@
+[
+  {
+    "digest": "d591740c4ffb11e67762f957f3d05e647239051f407348fd9a8942c7a79039da",
+    "start_delta_s": 0.0,
+    "status": "ok",
+    "ms": 5266.0,
+    "raw": "{\n  \"rows\": [\n    [[\"ADD\",\"label\",\"panel 1\",\"after inspection\",\"NEG\"]],\n    [[\"ADD\",\"seal\",\"panel 2\",\"after inspection\",\"POS\"]],\n    [[\"ADD\",\"seal\",\"panel 3\",\"after inspection\",\"POS\"]],\n    [[\"CONFIRM\",\"r3\"]],\n    [[\"REJECT\",\"r3\"]],\n    [[\"UPDATE\",\"r3\",\"after panel 2 is ready\",\"r2\"]],\n    [[\"ADD\",\"label\",\"panel 4\",\"after inspection\",\"POS\"]],\n    [[\"UPDATE\",\"r2\",\"after panel 1 is ready\",\"r1\"]],\n    [[\"ADD\",\"phủ\",\"luống 1\",\"khi đất khô\",\"POS\"]],\n    [[\"ADD\",\"tưới\",\"luống 2\",\"khi đất khô\",\"POS\"]],\n    [[\"ADD\",\"phủ\",\"luống 3\",\"khi đất khô\",\"POS\"]],\n    [[\"UPDATE\",\"r2\",\"sau khi luống 1 hoàn tất\",\"r1\"]],\n    [[\"UPDATE\",\"r2\",\"khi đất khô\",\"\"]],\n    [[\"CONFIRM\",\"r1\"],[\"REJECT\",\"r2\"]],\n    [[\"NOOP\"]],\n    [[\"ADD\",\"phủ\",\"luống 4\",\"khi đất khô\",\"NEG\"]],\n    [[\"ADD\",\"gấp\",\"leaflet 1\",\"sau khi proof xong\",\"POS\"]],\n    [[\"ADD\",\"gấp\",\"leaflet 2\",\"sau khi proof xong\",\"POS\"]],\n    [[\"CLARIFY\"]],\n    [[\"ADD\",\"gấp\",\"leaflet 3\",\"sau khi proof xong\",\"NEG\"]],\n    [[\"NOOP\"]],\n    [[\"CONFIRM\",\"r1\"]],\n    [[\"ADD\",\"scan\",\"leaflet 4\",\"sau khi proof xong\",\"POS\"]],\n    [[\"CONFIRM\",\"r7\"]]\n  ]\n}",
+    "usage": {
+      "actual": "gemini-helium",
+      "finish": "FinishReason.STOP",
+      "input": 1011,
+      "output": 372,
+      "thinking": null,
+      "total": 1383
+    }
+  },
+  {
+    "digest": "25eac5778a390da3ef7358732a24fa426529d1d3a88e7e79ac36927b8e67cc4e",
+    "start_delta_s": 70.278,
+    "status": "transient",
+    "ms": 5469.0,
+    "raw": null,
+    "usage": {}
+  },
+  {
+    "digest": "25eac5778a390da3ef7358732a24fa426529d1d3a88e7e79ac36927b8e67cc4e",
+    "start_delta_s": 140.775,
+    "status": "ok",
+    "ms": 2844.0,
+    "raw": "{\"rows\":[[[\"REJECT\",\"r2\"]],[[\"REJECT\",\"r1\"]],[[\"REVOKE\",\"r7\"]],[[\"ADD\",\"seal\",\"panel 5\",\"after inspection\",\"POS\"]],[[\"CONFIRM\",\"r2\"],[\"REJECT\",\"r12\"]],[[\"CLARIFY\"]],[[\"UPDATE\",\"r2\",\"after inspection\",\"\"]],[[\"ADD\",\"label\",\"panel 6\",\"after inspection\",\"NEG\"]],[[\"CONFIRM\",\"r1\"]],[[\"NOOP\"]],[[\"ADD\",\"phủ\",\"luống 5\",\"khi đất khô\",\"POS\"]],[[\"CONFIRM\",\"r2\"],[\"REJECT\",\"r11\"]],[[\"UPDATE\",\"r2\",\"sau khi luống 1 hoàn tất\",\"r1\"]],[[\"ADD\",\"tưới\",\"luống 6\",\"khi đất khô\",\"POS\"]],[[\"CLARIFY\"]],[[\"UPDATE\",\"r14\",\"sau khi luống 5 hoàn tất\",\"r11\"]],[[\"CONFIRM\",\"r2\"],[\"REJECT\",\"r7\"]],[[\"CONFIRM\",\"r4\"],[\"REJECT\",\"r7\"]],[[\"REJECT\",\"r4\"]],[[\"UPDATE\",\"r7\",\"khi leaflet 1 ready\",\"r1\"]],[[\"ADD\",\"scan\",\"leaflet 5\",\"sau khi proof xong\",\"POS\"]],[[\"NOOP\"]],[[\"ADD\",\"gấp\",\"leaflet 6\",\"sau khi proof xong\",\"POS\"]],[[\"UPDATE\",\"r7\",\"khi leaflet 3 ready\",\"r4\"]]]}",
+    "usage": {
+      "actual": "gemini-helium",
+      "finish": "FinishReason.STOP",
+      "input": 1525,
+      "output": 309,
+      "thinking": null,
+      "total": 1834
+    }
+  },
+  {
+    "digest": "0b783ea684b4cd0683ff41fdfc1f9059e3f01f2cbefa0c9a746433402be83353",
+    "start_delta_s": 208.647,
+    "status": "ok",
+    "ms": 3578.0,
+    "raw": "{\n  \"rows\": [\n    [\n      [\"REVOKE\", \"r2\"]\n    ],\n    [\n      [\"ADD\", \"label\", \"panel 7\", \"after inspection\", \"NEG\"]\n    ],\n    [\n      [\"ADD\", \"seal\", \"panel 8\", \"after inspection\", \"POS\"]\n    ],\n    [\n      [\"ADD\", \"seal\", \"panel 9\", \"after inspection\", \"POS\"]\n    ],\n    [\n      [\"ADD\", \"seal\", \"panel 10\", \"after inspection\", \"POS\"]\n    ],\n    [\n      [\"UPDATE\", \"r18\", \"after panel 5 is ready\", \"r12\"]\n    ],\n    [\n      [\"ADD\", \"seal\", \"panel 11\", \"after inspection\", \"POS\"]\n    ],\n    [\n      [\"REVOKE\", \"r21\"]\n    ],\n    [\n      [\"UPDATE\", \"r3\", \"sau khi luống 1 hoàn tất\", \"r1\"]\n    ],\n    [\n      [\"REVOKE\", \"r3\"]\n    ],\n    [\n      [\"CONFIRM\", \"r14\"],\n      [\"REJECT\", \"r11\"]\n    ],\n    [\n      [\"UPDATE\", \"r8\", \"sau khi luống 1 hoàn tất\", \"r1\"]\n    ],\n    [\n      [\"CONFIRM\", \"r1\"],\n      [\"REJECT\", \"r2\"]\n    ],\n    [\n      [\"UPDATE\", \"r8\", \"sau khi luống 2 hoàn tất\", \"r2\"]\n    ],\n    [\n      [\"ADD\", \"phủ\", \"luống 7\", \"khi đất khô\", \"NEG\"]\n    ],\n    [\n      [\"NOOP\"]\n    ],\n    [\n      [\"CLARIFY\"]\n    ],\n    [\n      [\"ADD\", \"gấp\", \"leaflet 7\", \"sau khi proof xong\", \"POS\"]\n    ],\n    [\n      [\"ADD\", \"gấp\", \"leaflet 8\", \"sau khi proof xong\", \"POS\"]\n    ],\n    [\n      [\"ADD\", \"scan\", \"leaflet 9\", \"sau khi proof xong\", \"POS\"]\n    ],\n    [\n      [\"CONFIRM\", \"r1\"]\n    ],\n    [\n      [\"ADD\", \"scan\", \"leaflet 10\", \"sau khi proof xong\", \"POS\"]\n    ],\n    [\n      [\"REVOKE\", \"r13\"]\n    ],\n    [\n      [\"CLARIFY\"]\n    ]\n  ]\n}",
+    "usage": {
+      "actual": "gemini-helium",
+      "finish": "FinishReason.STOP",
+      "input": 1756,
+      "output": 584,
+      "thinking": null,
+      "total": 2340
+    }
+  },
+  {
+    "digest": "59b36a564b05e4c96d81ad863bee36b925966fec4912e01de7b296dd52160e08",
+    "start_delta_s": 275.716,
+    "status": "ok",
+    "ms": 3032.0,
+    "raw": "{\n  \"rows\": [\n    [[\"REVOKE\", \"r12\"]],\n    [[\"ADD\", \"seal\", \"panel 12\", \"after inspection\", \"POS\"]],\n    [[\"ADD\", \"label\", \"panel 13\", \"after inspection\", \"POS\"]],\n    [[\"CONFIRM\", \"r23\"], [\"REJECT\", \"r26\"]],\n    [[\"CONFIRM\", \"r1\"]],\n    [[\"CONFIRM\", \"r1\"], [\"REJECT\", \"r16\"]],\n    [[\"CONFIRM\", \"r3\"], [\"REJECT\", \"r20\"]],\n    [[\"ADD\", \"label\", \"panel 14\", \"after inspection\", \"POS\"]],\n    [[\"ADD\", \"tưới\", \"luống 8\", \"khi đất khô\", \"POS\"]],\n    [[\"CONFIRM\", \"r11\"]],\n    [[\"UPDATE\", \"r23\", \"sau khi luống 4 hoàn tất\", \"r8\"]],\n    [[\"CONFIRM\", \"r14\"]],\n    [[\"UPDATE\", \"r23\", \"sau khi luống 5 hoàn tất\", \"r11\"]],\n    [[\"ADD\", \"tưới\", \"luống 9\", \"khi đất khô\", \"POS\"]],\n    [[\"ADD\", \"phủ\", \"luống 10\", \"khi đất khô\", \"NEG\"]],\n    [[\"REVOKE\", \"r31\"]],\n    [[\"UPDATE\", \"r19\", \"khi leaflet 4 ready\", \"r7\"]],\n    [[\"ADD\", \"gấp\", \"leaflet 11\", \"sau khi proof xong\", \"POS\"]],\n    [[\"NOOP\"]],\n    [[\"ADD\", \"scan\", \"leaflet 12\", \"sau khi proof xong\", \"NEG\"]],\n    [[\"CONFIRM\", \"r20\"]],\n    [[\"UPDATE\", \"r26\", \"khi leaflet 6 ready\", \"r15\"]],\n    [[\"CONFIRM\", \"r26\"]],\n    [[\"ADD\", \"scan\", \"leaflet 13\", \"sau khi proof xong\", \"POS\"]]\n  ]\n}",
+    "usage": {
+      "actual": "gemini-helium",
+      "finish": "FinishReason.STOP",
+      "input": 2003,
+      "output": 449,
+      "thinking": null,
+      "total": 2452
+    }
+  }
+]
