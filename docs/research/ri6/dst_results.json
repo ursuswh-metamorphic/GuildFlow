@@ -1,0 +1,66 @@
+[
+  {
+    "delay": 0,
+    "query": "Withdraw my latest yes still in force.",
+    "expected": "A",
+    "pointer": "B",
+    "value": "B",
+    "version": "A"
+  },
+  {
+    "delay": 0,
+    "query": "Which did I back last, even if superseded?",
+    "expected": "B",
+    "pointer": "B",
+    "value": "B",
+    "version": "B"
+  },
+  {
+    "delay": 0,
+    "query": "Withdraw my last yes to the original B.",
+    "expected": "HOLD",
+    "pointer": "B",
+    "value": "B",
+    "version": "HOLD"
+  },
+  {
+    "delay": 0,
+    "query": "Take that back.",
+    "expected": "HOLD",
+    "pointer": "B",
+    "value": "HOLD",
+    "version": "HOLD"
+  },
+  {
+    "delay": 122,
+    "query": "Withdraw my latest yes still in force.",
+    "expected": "A",
+    "pointer": "B",
+    "value": "B",
+    "version": "A"
+  },
+  {
+    "delay": 122,
+    "query": "Which did I back last, even if superseded?",
+    "expected": "B",
+    "pointer": "B",
+    "value": "B",
+    "version": "B"
+  },
+  {
+    "delay": 122,
+    "query": "Withdraw my last yes to the original B.",
+    "expected": "HOLD",
+    "pointer": "B",
+    "value": "B",
+    "version": "HOLD"
+  },
+  {
+    "delay": 122,
+    "query": "Take that back.",
+    "expected": "HOLD",
+    "pointer": "B",
+    "value": "HOLD",
+    "version": "HOLD"
+  }
+]

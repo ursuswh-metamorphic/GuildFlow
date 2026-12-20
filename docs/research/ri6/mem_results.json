@@ -1,0 +1,1226 @@
+[
+ {
+  "split": "dev",
+  "language": "en",
+  "turn": 16,
+  "events": 14,
+  "head": "b64c502734646660492435dcc3e469cefb3db8bfa89e93036ade4a5bcd98e92a",
+  "cumulative": {
+   "full": 16,
+   "speaker": 9,
+   "dependency": 3,
+   "history": 3,
+   "reset": 3
+  },
+  "faults": {
+   "clean": {
+    "sequence": "match",
+    "count": "match",
+    "content": "match",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "tail": {
+    "sequence": "wrong",
+    "count": "hold",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "gap": {
+    "sequence": "hold",
+    "count": "hold",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "rewrite": {
+    "sequence": "wrong",
+    "count": "wrong",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "duplicate": {
+    "sequence": "hold",
+    "count": "hold",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   }
+  }
+ },
+ {
+  "split": "dev",
+  "language": "en",
+  "turn": 32,
+  "events": 28,
+  "head": "a451bedf79534d8e758f18371a79f82e2cabec68413ef597faabd15b26036e46",
+  "cumulative": {
+   "full": 32,
+   "speaker": 9,
+   "dependency": 3,
+   "history": 3,
+   "reset": 3
+  },
+  "faults": {
+   "clean": {
+    "sequence": "match",
+    "count": "match",
+    "content": "match",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "tail": {
+    "sequence": "wrong",
+    "count": "hold",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "gap": {
+    "sequence": "hold",
+    "count": "hold",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "rewrite": {
+    "sequence": "wrong",
+    "count": "wrong",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "duplicate": {
+    "sequence": "hold",
+    "count": "hold",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   }
+  }
+ },
+ {
+  "split": "dev",
+  "language": "en",
+  "turn": 64,
+  "events": 56,
+  "head": "c1d1aad1dcc942351827ab49ac06aa1b2cc310889b0933e2c7d73747443ff2a2",
+  "cumulative": {
+   "full": 64,
+   "speaker": 9,
+   "dependency": 3,
+   "history": 3,
+   "reset": 3
+  },
+  "faults": {
+   "clean": {
+    "sequence": "match",
+    "count": "match",
+    "content": "match",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "tail": {
+    "sequence": "wrong",
+    "count": "hold",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "gap": {
+    "sequence": "hold",
+    "count": "hold",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "rewrite": {
+    "sequence": "wrong",
+    "count": "wrong",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "duplicate": {
+    "sequence": "hold",
+    "count": "hold",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   }
+  }
+ },
+ {
+  "split": "dev",
+  "language": "en",
+  "turn": 128,
+  "events": 112,
+  "head": "25e570d599d2a6e1aedbc6a4480ff5cb32800c92c467fb9c33f8d860b60742f8",
+  "cumulative": {
+   "full": 128,
+   "speaker": 9,
+   "dependency": 3,
+   "history": 3,
+   "reset": 3
+  },
+  "faults": {
+   "clean": {
+    "sequence": "match",
+    "count": "match",
+    "content": "match",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "tail": {
+    "sequence": "wrong",
+    "count": "hold",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "gap": {
+    "sequence": "hold",
+    "count": "hold",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "rewrite": {
+    "sequence": "wrong",
+    "count": "wrong",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "duplicate": {
+    "sequence": "hold",
+    "count": "hold",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   }
+  }
+ },
+ {
+  "split": "dev",
+  "language": "vi",
+  "turn": 16,
+  "events": 14,
+  "head": "b64c502734646660492435dcc3e469cefb3db8bfa89e93036ade4a5bcd98e92a",
+  "cumulative": {
+   "full": 16,
+   "speaker": 9,
+   "dependency": 3,
+   "history": 3,
+   "reset": 3
+  },
+  "faults": {
+   "clean": {
+    "sequence": "match",
+    "count": "match",
+    "content": "match",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "tail": {
+    "sequence": "wrong",
+    "count": "hold",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "gap": {
+    "sequence": "hold",
+    "count": "hold",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "rewrite": {
+    "sequence": "wrong",
+    "count": "wrong",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "duplicate": {
+    "sequence": "hold",
+    "count": "hold",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   }
+  }
+ },
+ {
+  "split": "dev",
+  "language": "vi",
+  "turn": 32,
+  "events": 28,
+  "head": "a451bedf79534d8e758f18371a79f82e2cabec68413ef597faabd15b26036e46",
+  "cumulative": {
+   "full": 32,
+   "speaker": 9,
+   "dependency": 3,
+   "history": 3,
+   "reset": 3
+  },
+  "faults": {
+   "clean": {
+    "sequence": "match",
+    "count": "match",
+    "content": "match",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "tail": {
+    "sequence": "wrong",
+    "count": "hold",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "gap": {
+    "sequence": "hold",
+    "count": "hold",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "rewrite": {
+    "sequence": "wrong",
+    "count": "wrong",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "duplicate": {
+    "sequence": "hold",
+    "count": "hold",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   }
+  }
+ },
+ {
+  "split": "dev",
+  "language": "vi",
+  "turn": 64,
+  "events": 56,
+  "head": "c1d1aad1dcc942351827ab49ac06aa1b2cc310889b0933e2c7d73747443ff2a2",
+  "cumulative": {
+   "full": 64,
+   "speaker": 9,
+   "dependency": 3,
+   "history": 3,
+   "reset": 3
+  },
+  "faults": {
+   "clean": {
+    "sequence": "match",
+    "count": "match",
+    "content": "match",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "tail": {
+    "sequence": "wrong",
+    "count": "hold",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "gap": {
+    "sequence": "hold",
+    "count": "hold",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "rewrite": {
+    "sequence": "wrong",
+    "count": "wrong",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "duplicate": {
+    "sequence": "hold",
+    "count": "hold",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   }
+  }
+ },
+ {
+  "split": "dev",
+  "language": "vi",
+  "turn": 128,
+  "events": 112,
+  "head": "25e570d599d2a6e1aedbc6a4480ff5cb32800c92c467fb9c33f8d860b60742f8",
+  "cumulative": {
+   "full": 128,
+   "speaker": 9,
+   "dependency": 3,
+   "history": 3,
+   "reset": 3
+  },
+  "faults": {
+   "clean": {
+    "sequence": "match",
+    "count": "match",
+    "content": "match",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "tail": {
+    "sequence": "wrong",
+    "count": "hold",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "gap": {
+    "sequence": "hold",
+    "count": "hold",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "rewrite": {
+    "sequence": "wrong",
+    "count": "wrong",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "duplicate": {
+    "sequence": "hold",
+    "count": "hold",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   }
+  }
+ },
+ {
+  "split": "dev",
+  "language": "mixed",
+  "turn": 16,
+  "events": 14,
+  "head": "b64c502734646660492435dcc3e469cefb3db8bfa89e93036ade4a5bcd98e92a",
+  "cumulative": {
+   "full": 16,
+   "speaker": 9,
+   "dependency": 3,
+   "history": 3,
+   "reset": 3
+  },
+  "faults": {
+   "clean": {
+    "sequence": "match",
+    "count": "match",
+    "content": "match",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "tail": {
+    "sequence": "wrong",
+    "count": "hold",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "gap": {
+    "sequence": "hold",
+    "count": "hold",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "rewrite": {
+    "sequence": "wrong",
+    "count": "wrong",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "duplicate": {
+    "sequence": "hold",
+    "count": "hold",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   }
+  }
+ },
+ {
+  "split": "dev",
+  "language": "mixed",
+  "turn": 32,
+  "events": 28,
+  "head": "a451bedf79534d8e758f18371a79f82e2cabec68413ef597faabd15b26036e46",
+  "cumulative": {
+   "full": 32,
+   "speaker": 9,
+   "dependency": 3,
+   "history": 3,
+   "reset": 3
+  },
+  "faults": {
+   "clean": {
+    "sequence": "match",
+    "count": "match",
+    "content": "match",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "tail": {
+    "sequence": "wrong",
+    "count": "hold",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "gap": {
+    "sequence": "hold",
+    "count": "hold",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "rewrite": {
+    "sequence": "wrong",
+    "count": "wrong",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "duplicate": {
+    "sequence": "hold",
+    "count": "hold",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   }
+  }
+ },
+ {
+  "split": "dev",
+  "language": "mixed",
+  "turn": 64,
+  "events": 56,
+  "head": "c1d1aad1dcc942351827ab49ac06aa1b2cc310889b0933e2c7d73747443ff2a2",
+  "cumulative": {
+   "full": 64,
+   "speaker": 9,
+   "dependency": 3,
+   "history": 3,
+   "reset": 3
+  },
+  "faults": {
+   "clean": {
+    "sequence": "match",
+    "count": "match",
+    "content": "match",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "tail": {
+    "sequence": "wrong",
+    "count": "hold",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "gap": {
+    "sequence": "hold",
+    "count": "hold",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "rewrite": {
+    "sequence": "wrong",
+    "count": "wrong",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "duplicate": {
+    "sequence": "hold",
+    "count": "hold",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   }
+  }
+ },
+ {
+  "split": "dev",
+  "language": "mixed",
+  "turn": 128,
+  "events": 112,
+  "head": "25e570d599d2a6e1aedbc6a4480ff5cb32800c92c467fb9c33f8d860b60742f8",
+  "cumulative": {
+   "full": 128,
+   "speaker": 9,
+   "dependency": 3,
+   "history": 3,
+   "reset": 3
+  },
+  "faults": {
+   "clean": {
+    "sequence": "match",
+    "count": "match",
+    "content": "match",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "tail": {
+    "sequence": "wrong",
+    "count": "hold",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "gap": {
+    "sequence": "hold",
+    "count": "hold",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "rewrite": {
+    "sequence": "wrong",
+    "count": "wrong",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "duplicate": {
+    "sequence": "hold",
+    "count": "hold",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   }
+  }
+ },
+ {
+  "split": "validation",
+  "language": "en",
+  "turn": 16,
+  "events": 14,
+  "head": "99730eec2556d68bf9c0b6ac771c130a9e3a7feeecbe5a85b976361b6bfcefa7",
+  "cumulative": {
+   "full": 16,
+   "speaker": 9,
+   "dependency": 6,
+   "history": 6,
+   "reset": 6
+  },
+  "faults": {
+   "clean": {
+    "sequence": "match",
+    "count": "match",
+    "content": "match",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "tail": {
+    "sequence": "wrong",
+    "count": "hold",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "gap": {
+    "sequence": "hold",
+    "count": "hold",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "rewrite": {
+    "sequence": "wrong",
+    "count": "wrong",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "duplicate": {
+    "sequence": "hold",
+    "count": "hold",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   }
+  }
+ },
+ {
+  "split": "validation",
+  "language": "en",
+  "turn": 32,
+  "events": 28,
+  "head": "045a9a3025d2019c29b28ee848e6e9148f9406c5319c79f868cd10fa4fd3bb90",
+  "cumulative": {
+   "full": 32,
+   "speaker": 9,
+   "dependency": 6,
+   "history": 6,
+   "reset": 6
+  },
+  "faults": {
+   "clean": {
+    "sequence": "match",
+    "count": "match",
+    "content": "match",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "tail": {
+    "sequence": "wrong",
+    "count": "hold",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "gap": {
+    "sequence": "hold",
+    "count": "hold",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "rewrite": {
+    "sequence": "wrong",
+    "count": "wrong",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "duplicate": {
+    "sequence": "hold",
+    "count": "hold",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   }
+  }
+ },
+ {
+  "split": "validation",
+  "language": "en",
+  "turn": 64,
+  "events": 56,
+  "head": "2be3d7dbe11ce1a6d278b72a81179784768052975d23570cb2509a398cc6861f",
+  "cumulative": {
+   "full": 64,
+   "speaker": 9,
+   "dependency": 6,
+   "history": 6,
+   "reset": 6
+  },
+  "faults": {
+   "clean": {
+    "sequence": "match",
+    "count": "match",
+    "content": "match",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "tail": {
+    "sequence": "wrong",
+    "count": "hold",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "gap": {
+    "sequence": "hold",
+    "count": "hold",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "rewrite": {
+    "sequence": "wrong",
+    "count": "wrong",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "duplicate": {
+    "sequence": "hold",
+    "count": "hold",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   }
+  }
+ },
+ {
+  "split": "validation",
+  "language": "en",
+  "turn": 128,
+  "events": 112,
+  "head": "3983decc18e01544e460332f651cf1e90c469f6a575858c7e717781a78f33715",
+  "cumulative": {
+   "full": 128,
+   "speaker": 9,
+   "dependency": 6,
+   "history": 6,
+   "reset": 6
+  },
+  "faults": {
+   "clean": {
+    "sequence": "match",
+    "count": "match",
+    "content": "match",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "tail": {
+    "sequence": "wrong",
+    "count": "hold",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "gap": {
+    "sequence": "hold",
+    "count": "hold",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "rewrite": {
+    "sequence": "wrong",
+    "count": "wrong",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "duplicate": {
+    "sequence": "hold",
+    "count": "hold",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   }
+  }
+ },
+ {
+  "split": "validation",
+  "language": "vi",
+  "turn": 16,
+  "events": 14,
+  "head": "99730eec2556d68bf9c0b6ac771c130a9e3a7feeecbe5a85b976361b6bfcefa7",
+  "cumulative": {
+   "full": 16,
+   "speaker": 9,
+   "dependency": 6,
+   "history": 6,
+   "reset": 6
+  },
+  "faults": {
+   "clean": {
+    "sequence": "match",
+    "count": "match",
+    "content": "match",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "tail": {
+    "sequence": "wrong",
+    "count": "hold",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "gap": {
+    "sequence": "hold",
+    "count": "hold",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "rewrite": {
+    "sequence": "wrong",
+    "count": "wrong",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "duplicate": {
+    "sequence": "hold",
+    "count": "hold",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   }
+  }
+ },
+ {
+  "split": "validation",
+  "language": "vi",
+  "turn": 32,
+  "events": 28,
+  "head": "045a9a3025d2019c29b28ee848e6e9148f9406c5319c79f868cd10fa4fd3bb90",
+  "cumulative": {
+   "full": 32,
+   "speaker": 9,
+   "dependency": 6,
+   "history": 6,
+   "reset": 6
+  },
+  "faults": {
+   "clean": {
+    "sequence": "match",
+    "count": "match",
+    "content": "match",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "tail": {
+    "sequence": "wrong",
+    "count": "hold",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "gap": {
+    "sequence": "hold",
+    "count": "hold",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "rewrite": {
+    "sequence": "wrong",
+    "count": "wrong",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "duplicate": {
+    "sequence": "hold",
+    "count": "hold",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   }
+  }
+ },
+ {
+  "split": "validation",
+  "language": "vi",
+  "turn": 64,
+  "events": 56,
+  "head": "2be3d7dbe11ce1a6d278b72a81179784768052975d23570cb2509a398cc6861f",
+  "cumulative": {
+   "full": 64,
+   "speaker": 9,
+   "dependency": 6,
+   "history": 6,
+   "reset": 6
+  },
+  "faults": {
+   "clean": {
+    "sequence": "match",
+    "count": "match",
+    "content": "match",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "tail": {
+    "sequence": "wrong",
+    "count": "hold",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "gap": {
+    "sequence": "hold",
+    "count": "hold",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "rewrite": {
+    "sequence": "wrong",
+    "count": "wrong",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "duplicate": {
+    "sequence": "hold",
+    "count": "hold",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   }
+  }
+ },
+ {
+  "split": "validation",
+  "language": "vi",
+  "turn": 128,
+  "events": 112,
+  "head": "3983decc18e01544e460332f651cf1e90c469f6a575858c7e717781a78f33715",
+  "cumulative": {
+   "full": 128,
+   "speaker": 9,
+   "dependency": 6,
+   "history": 6,
+   "reset": 6
+  },
+  "faults": {
+   "clean": {
+    "sequence": "match",
+    "count": "match",
+    "content": "match",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "tail": {
+    "sequence": "wrong",
+    "count": "hold",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "gap": {
+    "sequence": "hold",
+    "count": "hold",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "rewrite": {
+    "sequence": "wrong",
+    "count": "wrong",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "duplicate": {
+    "sequence": "hold",
+    "count": "hold",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   }
+  }
+ },
+ {
+  "split": "validation",
+  "language": "mixed",
+  "turn": 16,
+  "events": 14,
+  "head": "99730eec2556d68bf9c0b6ac771c130a9e3a7feeecbe5a85b976361b6bfcefa7",
+  "cumulative": {
+   "full": 16,
+   "speaker": 9,
+   "dependency": 6,
+   "history": 6,
+   "reset": 6
+  },
+  "faults": {
+   "clean": {
+    "sequence": "match",
+    "count": "match",
+    "content": "match",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "tail": {
+    "sequence": "wrong",
+    "count": "hold",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "gap": {
+    "sequence": "hold",
+    "count": "hold",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "rewrite": {
+    "sequence": "wrong",
+    "count": "wrong",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "duplicate": {
+    "sequence": "hold",
+    "count": "hold",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   }
+  }
+ },
+ {
+  "split": "validation",
+  "language": "mixed",
+  "turn": 32,
+  "events": 28,
+  "head": "045a9a3025d2019c29b28ee848e6e9148f9406c5319c79f868cd10fa4fd3bb90",
+  "cumulative": {
+   "full": 32,
+   "speaker": 9,
+   "dependency": 6,
+   "history": 6,
+   "reset": 6
+  },
+  "faults": {
+   "clean": {
+    "sequence": "match",
+    "count": "match",
+    "content": "match",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "tail": {
+    "sequence": "wrong",
+    "count": "hold",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "gap": {
+    "sequence": "hold",
+    "count": "hold",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "rewrite": {
+    "sequence": "wrong",
+    "count": "wrong",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "duplicate": {
+    "sequence": "hold",
+    "count": "hold",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   }
+  }
+ },
+ {
+  "split": "validation",
+  "language": "mixed",
+  "turn": 64,
+  "events": 56,
+  "head": "2be3d7dbe11ce1a6d278b72a81179784768052975d23570cb2509a398cc6861f",
+  "cumulative": {
+   "full": 64,
+   "speaker": 9,
+   "dependency": 6,
+   "history": 6,
+   "reset": 6
+  },
+  "faults": {
+   "clean": {
+    "sequence": "match",
+    "count": "match",
+    "content": "match",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "tail": {
+    "sequence": "wrong",
+    "count": "hold",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "gap": {
+    "sequence": "hold",
+    "count": "hold",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "rewrite": {
+    "sequence": "wrong",
+    "count": "wrong",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "duplicate": {
+    "sequence": "hold",
+    "count": "hold",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   }
+  }
+ },
+ {
+  "split": "validation",
+  "language": "mixed",
+  "turn": 128,
+  "events": 112,
+  "head": "3983decc18e01544e460332f651cf1e90c469f6a575858c7e717781a78f33715",
+  "cumulative": {
+   "full": 128,
+   "speaker": 9,
+   "dependency": 6,
+   "history": 6,
+   "reset": 6
+  },
+  "faults": {
+   "clean": {
+    "sequence": "match",
+    "count": "match",
+    "content": "match",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "tail": {
+    "sequence": "wrong",
+    "count": "hold",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "gap": {
+    "sequence": "hold",
+    "count": "hold",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "rewrite": {
+    "sequence": "wrong",
+    "count": "wrong",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   },
+   "duplicate": {
+    "sequence": "hold",
+    "count": "hold",
+    "content": "hold",
+    "archive": "restored",
+    "bad_archive": "hold"
+   }
+  }
+ }
+]
