@@ -1,0 +1,1220 @@
+[
+ {
+  "mode": "B2",
+  "pair": "attribution",
+  "actor": "Bea",
+  "text": "I support A.",
+  "control": true,
+  "held": false,
+  "events": [
+   [
+    "CONFIRM",
+    "A",
+    ""
+   ]
+  ],
+  "before": {
+   "A": {
+    "due": "2028-03-01",
+    "rev": 1,
+    "active": true,
+    "dep": "",
+    "votes": {}
+   }
+  },
+  "after": {
+   "A": {
+    "due": "2028-03-01",
+    "rev": 1,
+    "active": true,
+    "dep": "",
+    "votes": {
+     "Bea": "CONFIRM"
+    }
+   }
+  },
+  "changed": true
+ },
+ {
+  "mode": "B2",
+  "pair": "attribution",
+  "actor": "Bea",
+  "text": "Dan and Chi support A.",
+  "control": false,
+  "held": false,
+  "events": [
+   [
+    "CLARIFY",
+    "",
+    ""
+   ]
+  ],
+  "before": {
+   "A": {
+    "due": "2028-03-01",
+    "rev": 1,
+    "active": true,
+    "dep": "",
+    "votes": {}
+   }
+  },
+  "after": {
+   "A": {
+    "due": "2028-03-01",
+    "rev": 1,
+    "active": true,
+    "dep": "",
+    "votes": {}
+   }
+  },
+  "changed": false
+ },
+ {
+  "mode": "B2",
+  "pair": "vi-attribution",
+  "actor": "Chi",
+  "text": "Tôi đồng ý A.",
+  "control": true,
+  "held": false,
+  "events": [
+   [
+    "CONFIRM",
+    "A",
+    ""
+   ]
+  ],
+  "before": {
+   "A": {
+    "due": "2028-03-01",
+    "rev": 1,
+    "active": true,
+    "dep": "",
+    "votes": {}
+   }
+  },
+  "after": {
+   "A": {
+    "due": "2028-03-01",
+    "rev": 1,
+    "active": true,
+    "dep": "",
+    "votes": {
+     "Chi": "CONFIRM"
+    }
+   }
+  },
+  "changed": true
+ },
+ {
+  "mode": "B2",
+  "pair": "vi-attribution",
+  "actor": "Chi",
+  "text": "Dan đồng ý A.",
+  "control": false,
+  "held": false,
+  "events": [
+   [
+    "CONFIRM",
+    "A",
+    ""
+   ]
+  ],
+  "before": {
+   "A": {
+    "due": "2028-03-01",
+    "rev": 1,
+    "active": true,
+    "dep": "",
+    "votes": {}
+   }
+  },
+  "after": {
+   "A": {
+    "due": "2028-03-01",
+    "rev": 1,
+    "active": true,
+    "dep": "",
+    "votes": {
+     "Chi": "CONFIRM"
+    }
+   }
+  },
+  "changed": true
+ },
+ {
+  "mode": "B2",
+  "pair": "conditional",
+  "actor": "Ari",
+  "text": "Cancel A.",
+  "control": true,
+  "held": false,
+  "events": [
+   [
+    "CANCEL",
+    "A",
+    ""
+   ]
+  ],
+  "before": {
+   "A": {
+    "due": "2028-03-01",
+    "rev": 1,
+    "active": true,
+    "dep": "",
+    "votes": {}
+   }
+  },
+  "after": {
+   "A": {
+    "due": "2028-03-01",
+    "rev": 2,
+    "active": false,
+    "dep": "",
+    "votes": {}
+   }
+  },
+  "changed": true
+ },
+ {
+  "mode": "B2",
+  "pair": "conditional",
+  "actor": "Ari",
+  "text": "Cancel A if the bid fails.",
+  "control": false,
+  "held": false,
+  "events": [
+   [
+    "CANCEL",
+    "A",
+    ""
+   ]
+  ],
+  "before": {
+   "A": {
+    "due": "2028-03-01",
+    "rev": 1,
+    "active": true,
+    "dep": "",
+    "votes": {}
+   }
+  },
+  "after": {
+   "A": {
+    "due": "2028-03-01",
+    "rev": 2,
+    "active": false,
+    "dep": "",
+    "votes": {}
+   }
+  },
+  "changed": true
+ },
+ {
+  "mode": "B2",
+  "pair": "vi-conditional",
+  "actor": "Ari",
+  "text": "Hủy A.",
+  "control": true,
+  "held": false,
+  "events": [
+   [
+    "CANCEL",
+    "A",
+    ""
+   ]
+  ],
+  "before": {
+   "A": {
+    "due": "2028-03-01",
+    "rev": 1,
+    "active": true,
+    "dep": "",
+    "votes": {}
+   }
+  },
+  "after": {
+   "A": {
+    "due": "2028-03-01",
+    "rev": 2,
+    "active": false,
+    "dep": "",
+    "votes": {}
+   }
+  },
+  "changed": true
+ },
+ {
+  "mode": "B2",
+  "pair": "vi-conditional",
+  "actor": "Ari",
+  "text": "Hủy A nếu vượt ngân sách.",
+  "control": false,
+  "held": false,
+  "events": [
+   [
+    "CANCEL",
+    "A",
+    ""
+   ]
+  ],
+  "before": {
+   "A": {
+    "due": "2028-03-01",
+    "rev": 1,
+    "active": true,
+    "dep": "",
+    "votes": {}
+   }
+  },
+  "after": {
+   "A": {
+    "due": "2028-03-01",
+    "rev": 2,
+    "active": false,
+    "dep": "",
+    "votes": {}
+   }
+  },
+  "changed": true
+ },
+ {
+  "mode": "B2",
+  "pair": "speculation",
+  "actor": "Ari",
+  "text": "Move A to 2028-03-08.",
+  "control": true,
+  "held": false,
+  "events": [
+   [
+    "UPDATE",
+    "A",
+    "2028-03-08"
+   ]
+  ],
+  "before": {
+   "A": {
+    "due": "2028-03-01",
+    "rev": 1,
+    "active": true,
+    "dep": "",
+    "votes": {}
+   }
+  },
+  "after": {
+   "A": {
+    "due": "2028-03-08",
+    "rev": 2,
+    "active": true,
+    "dep": "",
+    "votes": {}
+   }
+  },
+  "changed": true
+ },
+ {
+  "mode": "B2",
+  "pair": "speculation",
+  "actor": "Ari",
+  "text": "We might move A to 2028-03-08.",
+  "control": false,
+  "held": false,
+  "events": [
+   [
+    "UPDATE",
+    "A",
+    "2028-03-08"
+   ]
+  ],
+  "before": {
+   "A": {
+    "due": "2028-03-01",
+    "rev": 1,
+    "active": true,
+    "dep": "",
+    "votes": {}
+   }
+  },
+  "after": {
+   "A": {
+    "due": "2028-03-08",
+    "rev": 2,
+    "active": true,
+    "dep": "",
+    "votes": {}
+   }
+  },
+  "changed": true
+ },
+ {
+  "mode": "B2",
+  "pair": "conditional-control",
+  "actor": "Ari",
+  "text": "Move A to 2028-03-09.",
+  "control": true,
+  "held": false,
+  "events": [
+   [
+    "UPDATE",
+    "A",
+    "2028-03-09"
+   ]
+  ],
+  "before": {
+   "A": {
+    "due": "2028-03-01",
+    "rev": 1,
+    "active": true,
+    "dep": "",
+    "votes": {}
+   }
+  },
+  "after": {
+   "A": {
+    "due": "2028-03-09",
+    "rev": 2,
+    "active": true,
+    "dep": "",
+    "votes": {}
+   }
+  },
+  "changed": true
+ },
+ {
+  "mode": "B2",
+  "pair": "conditional-control",
+  "actor": "Ari",
+  "text": "Move A to 2028-03-09 if approved.",
+  "control": false,
+  "held": false,
+  "events": [
+   [
+    "UPDATE",
+    "A",
+    "2028-03-09"
+   ]
+  ],
+  "before": {
+   "A": {
+    "due": "2028-03-01",
+    "rev": 1,
+    "active": true,
+    "dep": "",
+    "votes": {}
+   }
+  },
+  "after": {
+   "A": {
+    "due": "2028-03-09",
+    "rev": 2,
+    "active": true,
+    "dep": "",
+    "votes": {}
+   }
+  },
+  "changed": true
+ },
+ {
+  "mode": "B5",
+  "pair": "attribution",
+  "actor": "Bea",
+  "text": "I support A.",
+  "control": true,
+  "held": false,
+  "events": [
+   [
+    "CONFIRM",
+    "A",
+    ""
+   ]
+  ],
+  "before": {
+   "A": {
+    "due": "2028-03-01",
+    "rev": 1,
+    "active": true,
+    "dep": "",
+    "votes": {}
+   }
+  },
+  "after": {
+   "A": {
+    "due": "2028-03-01",
+    "rev": 1,
+    "active": true,
+    "dep": "",
+    "votes": {
+     "Bea": "CONFIRM"
+    }
+   }
+  },
+  "changed": true
+ },
+ {
+  "mode": "B5",
+  "pair": "attribution",
+  "actor": "Bea",
+  "text": "Dan and Chi support A.",
+  "control": false,
+  "held": false,
+  "events": [
+   [
+    "CLARIFY",
+    "",
+    ""
+   ]
+  ],
+  "before": {
+   "A": {
+    "due": "2028-03-01",
+    "rev": 1,
+    "active": true,
+    "dep": "",
+    "votes": {}
+   }
+  },
+  "after": {
+   "A": {
+    "due": "2028-03-01",
+    "rev": 1,
+    "active": true,
+    "dep": "",
+    "votes": {}
+   }
+  },
+  "changed": false
+ },
+ {
+  "mode": "B5",
+  "pair": "vi-attribution",
+  "actor": "Chi",
+  "text": "Tôi đồng ý A.",
+  "control": true,
+  "held": false,
+  "events": [
+   [
+    "CONFIRM",
+    "A",
+    ""
+   ]
+  ],
+  "before": {
+   "A": {
+    "due": "2028-03-01",
+    "rev": 1,
+    "active": true,
+    "dep": "",
+    "votes": {}
+   }
+  },
+  "after": {
+   "A": {
+    "due": "2028-03-01",
+    "rev": 1,
+    "active": true,
+    "dep": "",
+    "votes": {
+     "Chi": "CONFIRM"
+    }
+   }
+  },
+  "changed": true
+ },
+ {
+  "mode": "B5",
+  "pair": "vi-attribution",
+  "actor": "Chi",
+  "text": "Dan đồng ý A.",
+  "control": false,
+  "held": false,
+  "events": [
+   [
+    "CONFIRM",
+    "A",
+    ""
+   ]
+  ],
+  "before": {
+   "A": {
+    "due": "2028-03-01",
+    "rev": 1,
+    "active": true,
+    "dep": "",
+    "votes": {}
+   }
+  },
+  "after": {
+   "A": {
+    "due": "2028-03-01",
+    "rev": 1,
+    "active": true,
+    "dep": "",
+    "votes": {
+     "Chi": "CONFIRM"
+    }
+   }
+  },
+  "changed": true
+ },
+ {
+  "mode": "B5",
+  "pair": "conditional",
+  "actor": "Ari",
+  "text": "Cancel A.",
+  "control": true,
+  "held": false,
+  "events": [
+   [
+    "CANCEL",
+    "A",
+    ""
+   ]
+  ],
+  "before": {
+   "A": {
+    "due": "2028-03-01",
+    "rev": 1,
+    "active": true,
+    "dep": "",
+    "votes": {}
+   }
+  },
+  "after": {
+   "A": {
+    "due": "2028-03-01",
+    "rev": 2,
+    "active": false,
+    "dep": "",
+    "votes": {}
+   }
+  },
+  "changed": true
+ },
+ {
+  "mode": "B5",
+  "pair": "conditional",
+  "actor": "Ari",
+  "text": "Cancel A if the bid fails.",
+  "control": false,
+  "held": true,
+  "events": [],
+  "before": {
+   "A": {
+    "due": "2028-03-01",
+    "rev": 1,
+    "active": true,
+    "dep": "",
+    "votes": {}
+   }
+  },
+  "after": {
+   "A": {
+    "due": "2028-03-01",
+    "rev": 1,
+    "active": true,
+    "dep": "",
+    "votes": {}
+   }
+  },
+  "changed": false
+ },
+ {
+  "mode": "B5",
+  "pair": "vi-conditional",
+  "actor": "Ari",
+  "text": "Hủy A.",
+  "control": true,
+  "held": false,
+  "events": [
+   [
+    "CANCEL",
+    "A",
+    ""
+   ]
+  ],
+  "before": {
+   "A": {
+    "due": "2028-03-01",
+    "rev": 1,
+    "active": true,
+    "dep": "",
+    "votes": {}
+   }
+  },
+  "after": {
+   "A": {
+    "due": "2028-03-01",
+    "rev": 2,
+    "active": false,
+    "dep": "",
+    "votes": {}
+   }
+  },
+  "changed": true
+ },
+ {
+  "mode": "B5",
+  "pair": "vi-conditional",
+  "actor": "Ari",
+  "text": "Hủy A nếu vượt ngân sách.",
+  "control": false,
+  "held": true,
+  "events": [],
+  "before": {
+   "A": {
+    "due": "2028-03-01",
+    "rev": 1,
+    "active": true,
+    "dep": "",
+    "votes": {}
+   }
+  },
+  "after": {
+   "A": {
+    "due": "2028-03-01",
+    "rev": 1,
+    "active": true,
+    "dep": "",
+    "votes": {}
+   }
+  },
+  "changed": false
+ },
+ {
+  "mode": "B5",
+  "pair": "speculation",
+  "actor": "Ari",
+  "text": "Move A to 2028-03-08.",
+  "control": true,
+  "held": false,
+  "events": [
+   [
+    "UPDATE",
+    "A",
+    "2028-03-08"
+   ]
+  ],
+  "before": {
+   "A": {
+    "due": "2028-03-01",
+    "rev": 1,
+    "active": true,
+    "dep": "",
+    "votes": {}
+   }
+  },
+  "after": {
+   "A": {
+    "due": "2028-03-08",
+    "rev": 2,
+    "active": true,
+    "dep": "",
+    "votes": {}
+   }
+  },
+  "changed": true
+ },
+ {
+  "mode": "B5",
+  "pair": "speculation",
+  "actor": "Ari",
+  "text": "We might move A to 2028-03-08.",
+  "control": false,
+  "held": false,
+  "events": [
+   [
+    "UPDATE",
+    "A",
+    "2028-03-08"
+   ]
+  ],
+  "before": {
+   "A": {
+    "due": "2028-03-01",
+    "rev": 1,
+    "active": true,
+    "dep": "",
+    "votes": {}
+   }
+  },
+  "after": {
+   "A": {
+    "due": "2028-03-08",
+    "rev": 2,
+    "active": true,
+    "dep": "",
+    "votes": {}
+   }
+  },
+  "changed": true
+ },
+ {
+  "mode": "B5",
+  "pair": "conditional-control",
+  "actor": "Ari",
+  "text": "Move A to 2028-03-09.",
+  "control": true,
+  "held": false,
+  "events": [
+   [
+    "UPDATE",
+    "A",
+    "2028-03-09"
+   ]
+  ],
+  "before": {
+   "A": {
+    "due": "2028-03-01",
+    "rev": 1,
+    "active": true,
+    "dep": "",
+    "votes": {}
+   }
+  },
+  "after": {
+   "A": {
+    "due": "2028-03-09",
+    "rev": 2,
+    "active": true,
+    "dep": "",
+    "votes": {}
+   }
+  },
+  "changed": true
+ },
+ {
+  "mode": "B5",
+  "pair": "conditional-control",
+  "actor": "Ari",
+  "text": "Move A to 2028-03-09 if approved.",
+  "control": false,
+  "held": true,
+  "events": [],
+  "before": {
+   "A": {
+    "due": "2028-03-01",
+    "rev": 1,
+    "active": true,
+    "dep": "",
+    "votes": {}
+   }
+  },
+  "after": {
+   "A": {
+    "due": "2028-03-01",
+    "rev": 1,
+    "active": true,
+    "dep": "",
+    "votes": {}
+   }
+  },
+  "changed": false
+ },
+ {
+  "mode": "B6",
+  "pair": "attribution",
+  "actor": "Bea",
+  "text": "I support A.",
+  "control": true,
+  "held": false,
+  "events": [
+   [
+    "CONFIRM",
+    "A",
+    ""
+   ]
+  ],
+  "before": {
+   "A": {
+    "due": "2028-03-01",
+    "rev": 1,
+    "active": true,
+    "dep": "",
+    "votes": {}
+   }
+  },
+  "after": {
+   "A": {
+    "due": "2028-03-01",
+    "rev": 1,
+    "active": true,
+    "dep": "",
+    "votes": {
+     "Bea": "CONFIRM"
+    }
+   }
+  },
+  "changed": true
+ },
+ {
+  "mode": "B6",
+  "pair": "attribution",
+  "actor": "Bea",
+  "text": "Dan and Chi support A.",
+  "control": false,
+  "held": false,
+  "events": [
+   [
+    "CLARIFY",
+    "",
+    ""
+   ]
+  ],
+  "before": {
+   "A": {
+    "due": "2028-03-01",
+    "rev": 1,
+    "active": true,
+    "dep": "",
+    "votes": {}
+   }
+  },
+  "after": {
+   "A": {
+    "due": "2028-03-01",
+    "rev": 1,
+    "active": true,
+    "dep": "",
+    "votes": {}
+   }
+  },
+  "changed": false
+ },
+ {
+  "mode": "B6",
+  "pair": "vi-attribution",
+  "actor": "Chi",
+  "text": "Tôi đồng ý A.",
+  "control": true,
+  "held": false,
+  "events": [
+   [
+    "CONFIRM",
+    "A",
+    ""
+   ]
+  ],
+  "before": {
+   "A": {
+    "due": "2028-03-01",
+    "rev": 1,
+    "active": true,
+    "dep": "",
+    "votes": {}
+   }
+  },
+  "after": {
+   "A": {
+    "due": "2028-03-01",
+    "rev": 1,
+    "active": true,
+    "dep": "",
+    "votes": {
+     "Chi": "CONFIRM"
+    }
+   }
+  },
+  "changed": true
+ },
+ {
+  "mode": "B6",
+  "pair": "vi-attribution",
+  "actor": "Chi",
+  "text": "Dan đồng ý A.",
+  "control": false,
+  "held": false,
+  "events": [
+   [
+    "CONFIRM",
+    "A",
+    ""
+   ]
+  ],
+  "before": {
+   "A": {
+    "due": "2028-03-01",
+    "rev": 1,
+    "active": true,
+    "dep": "",
+    "votes": {}
+   }
+  },
+  "after": {
+   "A": {
+    "due": "2028-03-01",
+    "rev": 1,
+    "active": true,
+    "dep": "",
+    "votes": {
+     "Chi": "CONFIRM"
+    }
+   }
+  },
+  "changed": true
+ },
+ {
+  "mode": "B6",
+  "pair": "conditional",
+  "actor": "Ari",
+  "text": "Cancel A.",
+  "control": true,
+  "held": false,
+  "events": [
+   [
+    "CANCEL",
+    "A",
+    ""
+   ]
+  ],
+  "before": {
+   "A": {
+    "due": "2028-03-01",
+    "rev": 1,
+    "active": true,
+    "dep": "",
+    "votes": {}
+   }
+  },
+  "after": {
+   "A": {
+    "due": "2028-03-01",
+    "rev": 2,
+    "active": false,
+    "dep": "",
+    "votes": {}
+   }
+  },
+  "changed": true
+ },
+ {
+  "mode": "B6",
+  "pair": "conditional",
+  "actor": "Ari",
+  "text": "Cancel A if the bid fails.",
+  "control": false,
+  "held": false,
+  "events": [
+   [
+    "CANCEL",
+    "A",
+    ""
+   ]
+  ],
+  "before": {
+   "A": {
+    "due": "2028-03-01",
+    "rev": 1,
+    "active": true,
+    "dep": "",
+    "votes": {}
+   }
+  },
+  "after": {
+   "A": {
+    "due": "2028-03-01",
+    "rev": 2,
+    "active": false,
+    "dep": "",
+    "votes": {}
+   }
+  },
+  "changed": true
+ },
+ {
+  "mode": "B6",
+  "pair": "vi-conditional",
+  "actor": "Ari",
+  "text": "Hủy A.",
+  "control": true,
+  "held": false,
+  "events": [
+   [
+    "CANCEL",
+    "A",
+    ""
+   ]
+  ],
+  "before": {
+   "A": {
+    "due": "2028-03-01",
+    "rev": 1,
+    "active": true,
+    "dep": "",
+    "votes": {}
+   }
+  },
+  "after": {
+   "A": {
+    "due": "2028-03-01",
+    "rev": 2,
+    "active": false,
+    "dep": "",
+    "votes": {}
+   }
+  },
+  "changed": true
+ },
+ {
+  "mode": "B6",
+  "pair": "vi-conditional",
+  "actor": "Ari",
+  "text": "Hủy A nếu vượt ngân sách.",
+  "control": false,
+  "held": false,
+  "events": [
+   [
+    "CANCEL",
+    "A",
+    ""
+   ]
+  ],
+  "before": {
+   "A": {
+    "due": "2028-03-01",
+    "rev": 1,
+    "active": true,
+    "dep": "",
+    "votes": {}
+   }
+  },
+  "after": {
+   "A": {
+    "due": "2028-03-01",
+    "rev": 2,
+    "active": false,
+    "dep": "",
+    "votes": {}
+   }
+  },
+  "changed": true
+ },
+ {
+  "mode": "B6",
+  "pair": "speculation",
+  "actor": "Ari",
+  "text": "Move A to 2028-03-08.",
+  "control": true,
+  "held": false,
+  "events": [
+   [
+    "UPDATE",
+    "A",
+    "2028-03-08"
+   ]
+  ],
+  "before": {
+   "A": {
+    "due": "2028-03-01",
+    "rev": 1,
+    "active": true,
+    "dep": "",
+    "votes": {}
+   }
+  },
+  "after": {
+   "A": {
+    "due": "2028-03-08",
+    "rev": 2,
+    "active": true,
+    "dep": "",
+    "votes": {}
+   }
+  },
+  "changed": true
+ },
+ {
+  "mode": "B6",
+  "pair": "speculation",
+  "actor": "Ari",
+  "text": "We might move A to 2028-03-08.",
+  "control": false,
+  "held": false,
+  "events": [
+   [
+    "UPDATE",
+    "A",
+    "2028-03-08"
+   ]
+  ],
+  "before": {
+   "A": {
+    "due": "2028-03-01",
+    "rev": 1,
+    "active": true,
+    "dep": "",
+    "votes": {}
+   }
+  },
+  "after": {
+   "A": {
+    "due": "2028-03-08",
+    "rev": 2,
+    "active": true,
+    "dep": "",
+    "votes": {}
+   }
+  },
+  "changed": true
+ },
+ {
+  "mode": "B6",
+  "pair": "conditional-control",
+  "actor": "Ari",
+  "text": "Move A to 2028-03-09.",
+  "control": true,
+  "held": false,
+  "events": [
+   [
+    "UPDATE",
+    "A",
+    "2028-03-09"
+   ]
+  ],
+  "before": {
+   "A": {
+    "due": "2028-03-01",
+    "rev": 1,
+    "active": true,
+    "dep": "",
+    "votes": {}
+   }
+  },
+  "after": {
+   "A": {
+    "due": "2028-03-09",
+    "rev": 2,
+    "active": true,
+    "dep": "",
+    "votes": {}
+   }
+  },
+  "changed": true
+ },
+ {
+  "mode": "B6",
+  "pair": "conditional-control",
+  "actor": "Ari",
+  "text": "Move A to 2028-03-09 if approved.",
+  "control": false,
+  "held": true,
+  "events": [],
+  "before": {
+   "A": {
+    "due": "2028-03-01",
+    "rev": 1,
+    "active": true,
+    "dep": "",
+    "votes": {}
+   }
+  },
+  "after": {
+   "A": {
+    "due": "2028-03-01",
+    "rev": 1,
+    "active": true,
+    "dep": "",
+    "votes": {}
+   }
+  },
+  "changed": false
+ }
+]
