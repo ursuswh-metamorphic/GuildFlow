@@ -1,0 +1,80 @@
+{
+  "simulated": true,
+  "entry": "A",
+  "sections": [
+    "landing",
+    "onboarding",
+    "dashboard",
+    "agreement",
+    "discussion",
+    "evidence",
+    "change",
+    "escrow",
+    "dispute"
+  ],
+  "votes": [
+    "AAABAAAAA",
+    "AAATAAAAA",
+    "AAAAAAAAA"
+  ],
+  "dimensions": [
+    "craft",
+    "brand",
+    "type and composition",
+    "consistency"
+  ],
+  "ratings": [
+    [
+      9.2,
+      9.3,
+      9,
+      8.9
+    ],
+    [
+      9.2,
+      9.4,
+      9.1,
+      9
+    ],
+    [
+      9.2,
+      9.3,
+      9.1,
+      9
+    ]
+  ],
+  "control": [
+    [
+      8.5,
+      8.7,
+      8.4,
+      8.7
+    ],
+    [
+      8.5,
+      8.6,
+      8.4,
+      8.8
+    ],
+    [
+      8.4,
+      8.6,
+      8.3,
+      8.7
+    ]
+  ],
+  "first": [
+    "A-1440",
+    "B-390",
+    "B-768"
+  ],
+  "native": [
+    "discussion",
+    "dispute",
+    "onboarding"
+  ],
+  "commonNative": [
+    "dashboard-768",
+    "escrow-320"
+  ]
+}

@@ -1,0 +1,132 @@
+<!doctype html><html lang="en"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>GuildFlow</title>
+<style>
+*{box-sizing:border-box;min-width:0;overflow-wrap:anywhere}
+body{margin:auto;color:#20233c;background:#f7f7f3;font:16px/1.5 'Segoe UI',Arial,sans-serif;font-variant-numeric:tabular-nums}
+header{background:white;border-bottom:1px solid #dddde4}
+header>div,main{width:min(1192px,92%);margin:auto}
+header>div,nav,a,.line,section,footer{display:flex;align-items:center;gap:12px}
+header>div{min-height:80px;justify-content:space-between}
+a,button{color:inherit;font:inherit;font-weight:600;text-decoration:none;border-radius:12px;cursor:pointer}
+nav{gap:2px;flex-wrap:wrap}
+nav a,button{font-size:14px;padding:12px}
+a:hover,button:hover{background:#ececf9}
+[aria-current]{background:#e7e8ff;color:#393db7}
+.logo{font:bold 24px Arial;letter-spacing:-1.2px;gap:8px}
+.logo svg,i{flex:none}
+button{background:white;border:1px solid #cccedd}
+#menu{display:none}
+main{margin-block:36px}
+small{font:bold 12px/1.5 Consolas,monospace;text-transform:uppercase;letter-spacing:1px;color:#51557a}
+section{background:#dcdffe;border-radius:28px;justify-content:space-between;padding-inline:5% 2%;margin-block:20px 28px}
+section>div{padding-block:40px}
+section svg{width:34%;flex:none}
+h1,h2,p{margin:0}
+h1{font:600 clamp(40px,4.5vw,68px)/1.03 Arial;letter-spacing:-.055em;margin-block:14px 18px;text-wrap:balance}
+h2{font:600 26px/1.15 Arial;letter-spacing:-1px}
+p{color:#50526a;max-width:57ch}
+section p{font-size:18px;color:#393d61}
+.cta{background:#4145d8;color:white;padding:14px 22px;justify-content:space-between;gap:24px;width:fit-content;max-width:100%;margin-block-start:26px}
+.cta:hover{background:#282da6}
+article{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:24px}
+aside,.paper{padding:clamp(20px,3vw,36px);border-radius:24px;background:white;border:1px solid #e1e1e7}
+aside{background:#fff1c3;border:none}
+.line{margin-block-start:24px;gap:16px;flex-wrap:wrap}
+.line div{flex:1 1 120px}
+.line p{font-size:15px;margin-block-start:3px;font-weight:400}
+.line strong{margin-inline-start:auto}
+i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;font:600 17px Arial;background:#dde1ff}
+.line:nth-child(3) i{background:#ffb7a7}
+.line:nth-child(4) i{background:#93dec0}
+aside a,footer a{text-decoration:underline;text-underline-offset:4px}
+aside p,aside a,aside h2{margin-block-start:16px}
+footer{margin-block:28px;color:#5a5e75;justify-content:space-between;flex-wrap:wrap;font-size:14px}
+textarea{width:100%;padding:16px;font:inherit;border-radius:12px;border:1px solid #8085a7;margin-block:12px;resize:vertical}
+output{display:block;margin-block-start:16px}
+.bar{height:16px;border-radius:8px;display:flex;overflow:hidden;margin-block-start:24px}
+.bar b{width:40%;background:#309a78}.bar b+b{width:50%;background:#6469f4}.bar b:last-child{width:10%;background:#ec785e}
+.home section{min-height:490px;background:#dcdffe}
+.home section svg{width:45%}
+.home h1{font-size:clamp(46px,5.4vw,80px)}
+@media(max-width:1000px){
+#menu{display:block}header>div{flex-wrap:wrap;padding-block:12px;min-height:68px}nav{width:100%;display:none}nav.open{display:flex}article{gap:16px;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+}
+@media(max-width:730px){
+main{margin-block:20px}article{display:block}aside{margin-block-start:16px}
+section{position:relative;display:block;padding:0 20px;margin-block:12px 16px;border-radius:20px}
+section>div{padding-block:26px}
+section svg{position:absolute;width:74px;inset-inline-end:5px;inset-block-start:-10px}
+.home section svg{position:static;width:90%;display:block;margin:auto}
+.home section>div{padding-block-end:0}
+section small{display:block;max-width:75%}
+h1{font-size:36px;margin-block-start:22px}
+section p{font-size:16px}
+.cta{margin-block-start:18px}
+.line{gap:10px}
+}
+</style>
+<header><div><a href="#landing" class=logo><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><path fill="#4145d8" d="M0 18Q0 0 18 0h18L23 13H12v11h11v-4h-8l5-5h16v21H18Q0 36 0 18"/></svg>GuildFlow</a><button id=menu aria-expanded=false>Menu ☰</button><nav></nav></div></header>
+<main></main>
+<template><svg viewBox="0 0 400 330" aria-hidden="true" fill="none" stroke="#212441" stroke-linejoin="round" stroke-width="3">
+<circle cx="196" cy="168" r="145" fill="#b3b9ff" stroke="none"/>
+<path d="M13 233C-13 144 369 43 387 113S44 326 13 233Z" stroke="white" stroke-dasharray="7 6"/>
+<g transform="translate(80 66) rotate(9 110 100)">
+<rect x="9" y="11" width="220" height="204" rx="15" fill="#212441"/>
+<rect width="220" height="204" rx="15" fill="#ff997f"/></g>
+<g transform="translate(77 45) rotate(-10 110 100)">
+<rect width="220" height="212" rx="14" fill="#fffef8"/>
+<path d="M0 38h220M20 19h11m8 0h11m8 0h11M26 70h90M26 90h164M26 110h133M26 130h109" stroke-width="6"/>
+<path d="M26 183c75-89 29 23 28-9s26-4 28 0 14-14 16-3l26-2" stroke="#474ae0" stroke-width="4"/>
+<circle cx="178" cy="163" r="30" fill="#88e1be"/><path d="m162 162 12 12 20-24" stroke-width="6"/></g>
+<path fill="#ffdc62" d="m67 29 10 30 30-12-15 29 30 12-31 8 10 32-27-18-16 30-4-34-34 6 22-24L16 67l34 2-3-34 19 25Z"/>
+<path d="M51 87q13 19 29 2M60 74v8m14-8v8" stroke-linecap="round"/>
+<path d="m278 205 89 39-43 9-20 40Z" fill="#454be4" stroke-width="4"/>
+<path d="m338 39 5 20 20 6-20 4-5 21-5-21-20-4 20-6Z" fill="white"/>
+</svg></template><script>
+const labels={landing:'Welcome',onboarding:'Start',dashboard:'Overview',agreement:'Agreement',discussion:'Discussion',evidence:'Evidence',change:'Changes',escrow:'Escrow',dispute:'Dispute'}
+const main=document.querySelector('main'),nav=document.querySelector('nav')
+menu.onclick=()=>menu.setAttribute('aria-expanded',nav.classList.toggle('open'))
+nav.onclick=()=>{if(nav.classList.contains('open'))menu.click()}
+const row=(icon,title,text,to='',end='')=>{
+let tag=to?'a':'div'
+return `<${tag} class=line ${to?'href="#'+to+'"':''}><i>${icon}</i><div><b>${title}</b><p>${text}</p></div><strong>${end||(to?'↗':'')}</strong></${tag}>`}
+const roster=row('L','Lin','Client')+row('K','Kai','Contributor')+row('R','Ren','Resolver')
+const signed=row('✓','Signed v2 · Active','Public PDF only','agreement')
+const csv=row('+','CSV export','Proposed · Unsigned','change')
+const proof=row('⑂','PR #42 · Source verified','Quality still needs human review.','evidence')
+const funds='<div class=bar aria-hidden=true><b></b><b></b><b></b></div>'+row('✓','Paid','To date','','1.200000')+row('…','Submitted','Awaiting review','','1.500000')+row('!','Disputed','Affected portion only','dispute','0.300000 ↗')
+const preview=row('K','Kai · Payee','Proposed award','','0.100000')+row('L','Lin · Client','Proposed refund','','0.200000')
+let draft=''
+const editor='<label for=q>Private draft · Never posted</label><textarea id=q rows=3 placeholder="Ask about the CSV fields…"></textarea><button id=save>Keep draft in this tab</button><output role=status>Cleared on reload.</output>'
+const pages={
+landing:['Collaborative studio','Work together.\nAgree in writing.','Give your team one place to define delivery, check evidence and follow each payment.','Explore the demo','onboarding','Inside Northstar launch',signed+proof,'Your team',roster],
+onboarding:['Studio tour / 01','Meet Northstar','Follow Delivery M1 from the signed brief to a new request. Explore as a viewer without connecting a wallet.','Enter workspace','dashboard','Project members',roster,'Before you begin','<p>Lin and Kai signed for a public PDF only. Look for the CSV request and see what still needs agreement.</p>'],
+dashboard:['Delivery M1 · Open question','CSV needs clarity','Lin requested a CSV export. Kai’s signed scope still covers a public PDF only.','Read discussion','discussion','Delivery M1',signed+csv+proof,'Project members',roster],
+agreement:['Delivery M1 · Agreement','Public PDF only','Signed v2 is active. A CSV export needs separate agreement before it can change delivery.','Compare proposal','change','Agreement record',row('✓','Lin · Client','Signed v2')+row('✓','Kai · Contributor','Signed v2')+row('R','Ren','Named resolver'),'Linked work',proof],
+discussion:['Delivery M1 · Discussion','Which fields are public?','AI suggested this question about the CSV request. Only you can edit the local draft.','Draft question','draft','Project thread',row('L','Lin · Client','Can we include a CSV export?')+row('K','Kai · Contributor','Our signed brief only covers the public PDF.')+'<br>'+editor,'Scope check',signed+csv],
+evidence:['Delivery M1 · Evidence','Pull request #42','Source verified. This check establishes the source of the record. Quality and acceptance still need human review.','Check agreement','agreement','Evidence record',row('⑂','PR #42','Linked by Kai · Contributor')+row('✓','Source verified','Synthetic repository record')+row('…','Acceptance pending','Client review required'),'Review against',signed],
+change:['Delivery M1 · Proposed change','Add CSV export','Unsigned proposal. Signed v2 stays active while the team decides which fields can be shared.','Discuss fields','discussion','Scope comparison',signed+row('+','Proposed addition','CSV export · Fields unspecified')+row('…','Signatures pending','Lin and Kai'),'AI suggestion','<h2>Which fields are public?</h2><p>Clarify the fields before revising the brief. AI cannot approve changes.</p>'],
+escrow:['Funded · tUSD8','3.000000 tUSD8','Delivery M1 has 0.300000 tUSD8 in dispute. The breakdown below accounts for the full funded amount.','Review dispute','dispute','Allocation · tUSD8',funds,'Governing terms',signed],
+dispute:['Delivery M1 · Dispute','0.300000 tUSD8','Ren is the named resolver. This preview only covers the disputed portion. No ruling or transfer has been made.','Review evidence','evidence','Split preview · tUSD8',preview+row('=','Total','Preview only','','0.300000'),'Case materials',signed+proof]
+}
+function render(){
+let key=location.hash.slice(1)
+if(!Object.hasOwn(pages,key))key='landing'
+const [k,title,body,action,to,h,content,side,extra]=pages[key]
+nav.innerHTML=Object.entries(labels).slice(1).map(([id,label])=>`<a href="#${id}" ${key===id?'aria-current="page"':''}>${label}</a>`).join('')
+document.title=labels[key]+' · GuildFlow'
+main.className=key==='landing'?'home':''
+main.innerHTML=`<small>Northstar launch · Synthetic</small>
+<section><div><small>${k}</small><h1>${title.replace('\n','<br>')}</h1><p>${body}</p>${['escrow','dispute'].includes(key)?'<p><b>Aevum TESTNET · Test assets only · No real value</b></p>':''}
+${to==='draft'?'<button class=cta id=ask>Draft question ↘</button>':'<a class=cta href="#'+to+'">'+action+' <span>→</span></a>'}</div>${document.querySelector('template').innerHTML}</section>
+<article><div class=paper><h2>${h}</h2>${content}</div><aside><small>${side}</small>${extra}</aside></article>
+<footer>Studio demo · Test assets only<a href="#landing">GuildFlow home</a></footer>`
+if(key==='discussion'){
+q.value=draft
+ask.onclick=()=>{if(!q.value.trim())q.value=title;q.focus();q.scrollIntoView({block:'center'})}
+save.onclick=()=>{draft=q.value;document.querySelector('output').textContent='Saved locally until reload. Nothing posted.'}
+}
+window.scrollTo(0,0)
+}
+onhashchange=render
+render()
+</script></html>

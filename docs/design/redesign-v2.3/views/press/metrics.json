@@ -1,0 +1,498 @@
+[
+  {
+    "view": "landing",
+    "width": 1440,
+    "selected": [],
+    "projectNameDisclosure": false,
+    "overflow": 0,
+    "height": 1712,
+    "heading": "From signed scope to paid work.",
+    "violations": []
+  },
+  {
+    "view": "landing",
+    "width": 768,
+    "selected": [],
+    "projectNameDisclosure": false,
+    "overflow": 0,
+    "height": 1530,
+    "heading": "From signed scope to paid work.",
+    "violations": []
+  },
+  {
+    "view": "landing",
+    "width": 390,
+    "selected": [],
+    "projectNameDisclosure": false,
+    "overflow": 0,
+    "height": 2473,
+    "heading": "From signed scope to paid work.",
+    "violations": []
+  },
+  {
+    "view": "landing",
+    "width": 320,
+    "selected": [],
+    "projectNameDisclosure": false,
+    "overflow": 0,
+    "height": 2569,
+    "heading": "From signed scope to paid work.",
+    "violations": []
+  },
+  {
+    "view": "onboarding",
+    "width": 1440,
+    "selected": [],
+    "projectNameDisclosure": false,
+    "overflow": 0,
+    "height": 1712,
+    "heading": "From signed scope to paid work.",
+    "violations": []
+  },
+  {
+    "view": "onboarding",
+    "width": 768,
+    "selected": [],
+    "projectNameDisclosure": false,
+    "overflow": 0,
+    "height": 1530,
+    "heading": "From signed scope to paid work.",
+    "violations": []
+  },
+  {
+    "view": "onboarding",
+    "width": 390,
+    "selected": [],
+    "projectNameDisclosure": false,
+    "overflow": 0,
+    "height": 2473,
+    "heading": "From signed scope to paid work.",
+    "violations": []
+  },
+  {
+    "view": "onboarding",
+    "width": 320,
+    "selected": [],
+    "projectNameDisclosure": false,
+    "overflow": 0,
+    "height": 2569,
+    "heading": "From signed scope to paid work.",
+    "violations": []
+  },
+  {
+    "view": "dashboard",
+    "width": 1440,
+    "selected": [
+      "Overview"
+    ],
+    "projectNameDisclosure": false,
+    "shortcutsY": 0,
+    "overflow": 0,
+    "height": 1146,
+    "heading": "OverviewNorthstar launch · Synthetic",
+    "violations": []
+  },
+  {
+    "view": "dashboard",
+    "width": 768,
+    "selected": [
+      "Overview"
+    ],
+    "projectNameDisclosure": false,
+    "shortcutsY": 140.796875,
+    "overflow": 0,
+    "height": 1589,
+    "heading": "OverviewNorthstar launch · Synthetic",
+    "violations": []
+  },
+  {
+    "view": "dashboard",
+    "width": 390,
+    "selected": [
+      "Overview"
+    ],
+    "projectNameDisclosure": false,
+    "shortcutsY": 140.796875,
+    "overflow": 0,
+    "height": 1827,
+    "heading": "OverviewNorthstar launch · Synthetic",
+    "violations": []
+  },
+  {
+    "view": "dashboard",
+    "width": 320,
+    "selected": [
+      "Overview"
+    ],
+    "projectNameDisclosure": false,
+    "shortcutsY": 140.796875,
+    "overflow": 0,
+    "height": 1930,
+    "heading": "OverviewNorthstar launch · Synthetic",
+    "violations": []
+  },
+  {
+    "view": "agreement",
+    "width": 1440,
+    "selected": [
+      "Terms"
+    ],
+    "projectNameDisclosure": false,
+    "shortcutsY": 0,
+    "overflow": 0,
+    "height": 1386,
+    "heading": "Agreement center",
+    "violations": []
+  },
+  {
+    "view": "agreement",
+    "width": 768,
+    "selected": [
+      "Terms"
+    ],
+    "projectNameDisclosure": false,
+    "shortcutsY": 140.796875,
+    "overflow": 0,
+    "height": 1989,
+    "heading": "Agreement center",
+    "violations": []
+  },
+  {
+    "view": "agreement",
+    "width": 390,
+    "selected": [
+      "Terms"
+    ],
+    "projectNameDisclosure": false,
+    "shortcutsY": 140.796875,
+    "overflow": 0,
+    "height": 2149,
+    "heading": "Agreement center",
+    "violations": []
+  },
+  {
+    "view": "agreement",
+    "width": 320,
+    "selected": [
+      "Terms"
+    ],
+    "projectNameDisclosure": false,
+    "shortcutsY": 140.796875,
+    "overflow": 0,
+    "height": 2432,
+    "heading": "Agreement center",
+    "violations": []
+  },
+  {
+    "view": "change",
+    "width": 1440,
+    "selected": [
+      "Terms"
+    ],
+    "projectNameDisclosure": false,
+    "shortcutsY": 0,
+    "overflow": 0,
+    "height": 1634,
+    "heading": "Agreement center",
+    "violations": []
+  },
+  {
+    "view": "change",
+    "width": 768,
+    "selected": [
+      "Terms"
+    ],
+    "projectNameDisclosure": false,
+    "shortcutsY": -1283.203125,
+    "overflow": 0,
+    "height": 2452,
+    "heading": "Agreement center",
+    "violations": []
+  },
+  {
+    "view": "change",
+    "width": 390,
+    "selected": [
+      "Terms"
+    ],
+    "projectNameDisclosure": false,
+    "shortcutsY": -1402.203125,
+    "overflow": 0,
+    "height": 2728,
+    "heading": "Agreement center",
+    "violations": []
+  },
+  {
+    "view": "change",
+    "width": 320,
+    "selected": [
+      "Terms"
+    ],
+    "projectNameDisclosure": false,
+    "shortcutsY": -1621.203125,
+    "overflow": 0,
+    "height": 3052,
+    "heading": "Agreement center",
+    "violations": []
+  },
+  {
+    "view": "discussion",
+    "width": 1440,
+    "selected": [
+      "Discuss"
+    ],
+    "projectNameDisclosure": false,
+    "shortcutsY": 0,
+    "overflow": 0,
+    "height": 3695,
+    "heading": "Agreement intelligence",
+    "violations": []
+  },
+  {
+    "view": "discussion",
+    "width": 768,
+    "selected": [
+      "Discuss"
+    ],
+    "projectNameDisclosure": false,
+    "shortcutsY": -251.203125,
+    "overflow": 0,
+    "height": 4561,
+    "heading": "Agreement intelligence",
+    "violations": []
+  },
+  {
+    "view": "discussion",
+    "width": 390,
+    "selected": [
+      "Discuss"
+    ],
+    "projectNameDisclosure": false,
+    "shortcutsY": -227.203125,
+    "overflow": 0,
+    "height": 5099,
+    "heading": "Agreement intelligence",
+    "violations": []
+  },
+  {
+    "view": "discussion",
+    "width": 320,
+    "selected": [
+      "Discuss"
+    ],
+    "projectNameDisclosure": false,
+    "shortcutsY": -223.203125,
+    "overflow": 0,
+    "height": 5556,
+    "heading": "Agreement intelligence",
+    "violations": []
+  },
+  {
+    "view": "evidence",
+    "width": 1440,
+    "selected": [
+      "Evidence"
+    ],
+    "projectNameDisclosure": false,
+    "shortcutsY": 0,
+    "overflow": 0,
+    "height": 900,
+    "heading": "Evidence center",
+    "violations": []
+  },
+  {
+    "view": "evidence",
+    "width": 768,
+    "selected": [
+      "Evidence"
+    ],
+    "projectNameDisclosure": false,
+    "shortcutsY": 140.796875,
+    "overflow": 0,
+    "height": 948,
+    "heading": "Evidence center",
+    "violations": []
+  },
+  {
+    "view": "evidence",
+    "width": 390,
+    "selected": [
+      "Evidence"
+    ],
+    "projectNameDisclosure": false,
+    "shortcutsY": 140.796875,
+    "overflow": 0,
+    "height": 1023,
+    "heading": "Evidence center",
+    "violations": []
+  },
+  {
+    "view": "evidence",
+    "width": 320,
+    "selected": [
+      "Evidence"
+    ],
+    "projectNameDisclosure": false,
+    "shortcutsY": 140.796875,
+    "overflow": 0,
+    "height": 1064,
+    "heading": "Evidence center",
+    "violations": []
+  },
+  {
+    "view": "escrow",
+    "width": 1440,
+    "selected": [
+      "Funds"
+    ],
+    "projectNameDisclosure": false,
+    "shortcutsY": 0,
+    "overflow": 0,
+    "height": 1936,
+    "heading": "Escrow ledger",
+    "violations": []
+  },
+  {
+    "view": "escrow",
+    "width": 768,
+    "selected": [
+      "Funds"
+    ],
+    "projectNameDisclosure": false,
+    "shortcutsY": 140.796875,
+    "overflow": 0,
+    "height": 2988,
+    "heading": "Escrow ledger",
+    "violations": []
+  },
+  {
+    "view": "escrow",
+    "width": 390,
+    "selected": [
+      "Funds"
+    ],
+    "projectNameDisclosure": false,
+    "shortcutsY": 140.796875,
+    "overflow": 0,
+    "height": 3269,
+    "heading": "Escrow ledger",
+    "violations": []
+  },
+  {
+    "view": "escrow",
+    "width": 320,
+    "selected": [
+      "Funds"
+    ],
+    "projectNameDisclosure": false,
+    "shortcutsY": 140.796875,
+    "overflow": 0,
+    "height": 3663,
+    "heading": "Escrow ledger",
+    "violations": []
+  },
+  {
+    "view": "client",
+    "width": 1440,
+    "selected": [
+      "Review"
+    ],
+    "projectNameDisclosure": false,
+    "shortcutsY": 0,
+    "overflow": 0,
+    "height": 1936,
+    "heading": "Client acceptance",
+    "violations": []
+  },
+  {
+    "view": "client",
+    "width": 768,
+    "selected": [
+      "Review"
+    ],
+    "projectNameDisclosure": false,
+    "shortcutsY": 140.796875,
+    "overflow": 0,
+    "height": 2973,
+    "heading": "Client acceptance",
+    "violations": []
+  },
+  {
+    "view": "client",
+    "width": 390,
+    "selected": [
+      "Review"
+    ],
+    "projectNameDisclosure": false,
+    "shortcutsY": 140.796875,
+    "overflow": 0,
+    "height": 3253,
+    "heading": "Client acceptance",
+    "violations": []
+  },
+  {
+    "view": "client",
+    "width": 320,
+    "selected": [
+      "Review"
+    ],
+    "projectNameDisclosure": false,
+    "shortcutsY": 140.796875,
+    "overflow": 0,
+    "height": 3626,
+    "heading": "Client acceptance",
+    "violations": []
+  },
+  {
+    "view": "dispute",
+    "width": 1440,
+    "selected": [
+      "Cases"
+    ],
+    "projectNameDisclosure": false,
+    "shortcutsY": 0,
+    "overflow": 0,
+    "height": 1884,
+    "heading": "Resolution file",
+    "violations": []
+  },
+  {
+    "view": "dispute",
+    "width": 768,
+    "selected": [
+      "Cases"
+    ],
+    "projectNameDisclosure": false,
+    "shortcutsY": -1820.203125,
+    "overflow": 0,
+    "height": 2861,
+    "heading": "Resolution file",
+    "violations": []
+  },
+  {
+    "view": "dispute",
+    "width": 390,
+    "selected": [
+      "Cases"
+    ],
+    "projectNameDisclosure": false,
+    "shortcutsY": -2172.203125,
+    "overflow": 0,
+    "height": 3157,
+    "heading": "Resolution file",
+    "violations": []
+  },
+  {
+    "view": "dispute",
+    "width": 320,
+    "selected": [
+      "Cases"
+    ],
+    "projectNameDisclosure": false,
+    "shortcutsY": -2493.203125,
+    "overflow": 0,
+    "height": 3374,
+    "heading": "Resolution file",
+    "violations": []
+  }
+]

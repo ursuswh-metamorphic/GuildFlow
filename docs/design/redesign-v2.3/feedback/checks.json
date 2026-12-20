@@ -1,0 +1,38 @@
+[
+  {
+    "reducedMotion": "no-preference",
+    "i": 1,
+    "ms": 200,
+    "y": 656
+  },
+  {
+    "reducedMotion": "no-preference",
+    "i": 2,
+    "ms": 200,
+    "y": 656
+  },
+  {
+    "reducedMotion": "no-preference",
+    "i": 0,
+    "ms": 200,
+    "y": 656
+  },
+  {
+    "reducedMotion": "reduce",
+    "i": 1,
+    "ms": 0,
+    "y": 656
+  },
+  {
+    "reducedMotion": "reduce",
+    "i": 2,
+    "ms": 0,
+    "y": 656
+  },
+  {
+    "reducedMotion": "reduce",
+    "i": 0,
+    "ms": 0,
+    "y": 656
+  }
+]

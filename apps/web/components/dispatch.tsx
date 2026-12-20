@@ -3,7 +3,7 @@ import { Exact } from "./exact";
 import { useState, useEffect, type ReactNode } from "react";
 
 import { api, type Schema } from "../lib/api";
-import Art from "./art";
+import { Plates } from "./plates";
 import { Panel } from "./ui";
 import { eventLink } from "./activity";
 
@@ -14,14 +14,18 @@ export function Status({text}:{text:string}) {
 export function DisputeWindow({ledger,id,tranche}:{ledger?:Ledger;id:string;tranche:Schema<"TrancheView">}) {
   if(tranche.state!=="DISPUTED")return null;
   const m=ledger?.milestones.find(row=>row.milestoneId===id);
-  const pinned=m?.tranches.some(t=>t.payee===tranche.payee && t.disputedAt===tranche.disputedAt && t.state===tranche.state);
-  const until = new Date((Number(tranche.disputedAt)+Number(m?.resolutionSeconds))*1000);
-  const iso = pinned && Number(tranche.disputedAt)>0 && Number(m?.resolutionSeconds)>0 &&
-    Number.isFinite(until.valueOf()) ? until.toISOString() : null;
+  const iso=resolutionEnd(m,tranche);
   return <div className="notice">
     <strong>{iso ? <>Resolver deadline · <time dateTime={iso}>{iso.slice(0,10)} {iso.slice(11,19)} UTC</time></> : "Deadline unavailable. Refresh chain data."}</strong>
     <p>Only the named resolver can split this share before the deadline. The signed fallback applies from the deadline. Other shares remain independent.</p>
   </div>;
+}
+
+export function resolutionEnd(m:Schema<"MilestoneSnapshot">|undefined,tranche:Schema<"TrancheView">) {
+  const pinned=m?.tranches.some(t=>t.payee===tranche.payee && t.disputedAt===tranche.disputedAt && t.state===tranche.state);
+  const until = new Date((Number(tranche.disputedAt)+Number(m?.resolutionSeconds))*1000);
+  return pinned && Number(tranche.disputedAt)>0 && Number(m?.resolutionSeconds)>0 &&
+    Number.isFinite(until.valueOf()) ? until.toISOString() : null;
 }
 export function Allocation({ledger,currency}:{ledger:Ledger;currency:string}){
   const {budget,paid,outstanding,refunded}=ledger.summary;
@@ -71,7 +75,7 @@ export function Dispatch({items,funds,role,go,secondary}:{secondary?:ReactNode;i
         <h2>{first[1]}</h2><p>{first[2]}</p>
         <button className="primary" onClick={()=>go(first[0])}>{first[0]==="dispute"?"Review disputes":first[0]==="client"?"Review submissions":"Open "+first[0]} →</button>
         {secondary}
-      </div><Art/>
+      </div><Plates compact selected={first[0]==="agreement"?0:first[0]==="dispute"?2:1}/>
     </section>
     {funds}
     {rest.length>0 && <Panel title="Related work" className="review-index">

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>GuildFlow</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f5f8;color:#221d30;font:16px/1.52 "Segoe UI",Arial,sans-serif}
+header{background:radial-gradient(ellipse at 82% 82%,#502471,transparent 50%),#171326;color:white;position:relative;isolation:isolate;overflow:hidden}
+.wrap{width:min(90%,1190px);margin:auto}
+a,button{text-decoration:none;color:inherit;cursor:pointer}
+a:hover,button:hover{text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:3px solid #eb719d;outline-offset:3px}
+.flex,nav,.row{display:flex;align-items:center;gap:14px}
+.top{height:78px;border-bottom:1px solid #ffffff26;font-size:14px;color:#d5d0e6}
+.brand{font-size:24px;font-weight:650;letter-spacing:-1px;color:white;gap:9px;margin-right:auto}
+.avatar{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;color:#371f3e;background:#ffc3ae;font-weight:700}
+#sky{position:absolute;right:0;bottom:0;width:64%;height:100%;z-index:-1}
+.hero{padding:42px 0 40px}
+small{display:block;font:600 12px/1.5 Consolas,monospace;letter-spacing:1.1px;text-transform:uppercase;color:#6740a6}
+header small{color:#ffccb9}
+h1,h2,h3,p{margin:0}
+h1{font:normal clamp(40px,4.6vw,72px)/1.08 Georgia,serif;letter-spacing:-.045em;margin:11px 0 15px}
+.hero p{color:#ded9ef;max-width:520px}
+nav{gap:6px;flex-wrap:wrap;padding:0 0 16px;font-size:14px;font-weight:600}
+nav a{padding:10px 16px;border-radius:8px;background:#211b33ed;color:#ece7fb}
+nav a[aria-current]{background:#fff;color:#271639}
+main{display:grid;grid-template-columns:1.72fr 1fr;gap:26px;padding:36px 0;align-items:start}
+article,aside{border-radius:20px;border:1px solid #e1dee8;background:white;box-shadow:0 5px 12px #28154604;padding:clamp(20px,2.6vw,40px)}
+aside{background:linear-gradient(140deg,#f1eaff,#e8e3fe);border-color:#dbd2f6;padding:28px}
+h2{font-size:clamp(26px,2.4vw,36px);letter-spacing:-.04em;line-height:1.18;margin:10px 0 14px;font-weight:600}
+p{color:#615c70}
+.rows{margin:24px 0}
+.row{border-top:1px solid #e7e4ec;padding:16px 0;flex-wrap:wrap;gap:6px 16px}
+.row b{font-size:17px;font-weight:600;margin-right:auto}
+.row p{width:100%;font-size:15px}
+em{background:#f1eff6;color:#4a425d;font:600 13px "Segoe UI",sans-serif;padding:5px 10px;border-radius:7px}
+.good{background:#def5ec;color:#156049}
+.wait{background:#ffeddb;color:#8a410b}
+.btn{display:inline-flex;justify-content:space-between;align-items:center;gap:24px;background:#2a1c41;color:white;border:0;border-radius:10px;padding:13px 19px;font:600 15px "Segoe UI",sans-serif;max-width:100%}
+.btn span{font:21px Arial}
+aside .btn{background:#6038ae}
+aside h3{font:normal 31px/1.13 Georgia;letter-spacing:-1px;margin:22px 0 12px}
+aside p{font-size:15px;margin-bottom:20px;color:#55496b}
+aside a{font-weight:600;text-decoration:underline;text-underline-offset:3px;color:#563487}
+textarea{display:block;width:100%;border-radius:10px;padding:12px;font:inherit;border:1px solid #b9abd7;margin-bottom:12px;resize:vertical}
+footer{border-top:1px solid #dcd9e3;padding:18px 0 34px;color:#645d72;font-size:14px;flex-wrap:wrap}
+footer a{margin-left:auto}
+.bar{display:flex;height:14px;border-radius:5px;overflow:hidden;gap:3px;margin-top:24px}
+.money{font:600 17px Consolas,monospace}
+.landing .hero{padding:86px 0}
+.landing h1{font-size:clamp(50px,6vw,94px)}
+.landing .btn{background:#ffcfb8;color:#291b35;margin-top:28px}
+@media(max-width:960px){
+main{gap:14px;grid-template-columns:1.25fr 1fr}
+.wrap{width:94%}nav a{padding:10px}
+#sky{width:56%;opacity:.65}
+.hero p{max-width:55%}
+aside{padding:20px}
+}
+@media(max-width:700px){
+.wrap{width:91%}
+.top{height:60px;gap:9px;font-size:12px}
+.brand{font-size:20px}.role{display:none}
+.hero,.landing .hero{padding:30px 0 23px}
+.hero p{max-width:100%;font-size:14px}
+#sky{width:87%;right:-28%;opacity:.42;bottom:14%}
+main{display:flex;flex-direction:column;padding:18px 0}
+article,aside{width:100%;border-radius:15px;padding:18px}
+nav{display:grid;grid-template-columns:repeat(3,1fr);font-size:13px;gap:4px}
+nav a{text-align:center;padding:10px 0}
+.rows{margin:18px 0}
+.row{padding:12px 0}
+h1{font-size:37px}
+footer a{margin-left:0}
+}
+</style>
+<header><svg id="sky" viewBox="0 0 800 360" preserveAspectRatio="none" aria-hidden="true"></svg>
+<div class=wrap>
+<div class="flex top"><a class="brand flex" href="#landing"><svg width="31" height="33" viewBox="0 0 32 32" aria-hidden="true"><path fill="#ffbb99" d="M0 16 16 0h14L14 16l8 8-7 7Z"/><path fill="#cdabff" d="M18 16 31 3v26Z"/></svg>GuildFlow</a>Test assets only <span class=role>Lin · Client</span><span class=avatar>L</span></div>
+<div id="hero" class=hero></div><nav aria-label="Workspace"></nav></div></header>
+<main class=wrap><article></article><aside>
+<div class=flex><svg width="38" height="38" viewBox="-20 -20 40 40" aria-hidden="true"><g fill="none" stroke="#693bbb" stroke-width="2" id="orb"></g></svg><small>AI assistant</small></div>
+<h3>Which fields are public?</h3><p>The <a href="#agreement">signed PDF scope</a> lists no CSV fields. Ask Kai to name the columns before you consider the <a href="#change">change</a>.</p>
+<div id="edit" hidden><label for="question">Private draft</label><textarea id="question" rows="4">Kai, which fields are public? Please list each column you plan to include in the CSV.</textarea></div>
+<button class=btn type="button" id="draft">Draft question <span>↗</span></button>
+<p style="margin:14px 0 0;font-size:13px" id="status" aria-live="polite">Draft only. Nothing will be posted.</p>
+</aside></main>
+<footer class="wrap flex">Northstar launch · Synthetic <a href="#onboarding">Meet the team ↗</a></footer>
+<script>
+const $=s=>document.querySelector(s);
+for(let i=0;i<8;i++)$('#orb').innerHTML+='<ellipse rx="8" ry="17" transform="rotate('+22.5*i+')"/>';
+let art='<defs><linearGradient id="dawn"><stop stop-color="#7551d9" stop-opacity="0"/><stop offset=".4" stop-color="#ae89ff"/><stop offset=".72" stop-color="#ffc7a0"/><stop offset="1" stop-color="#dc83ff"/></linearGradient></defs>';
+for(let i=0;i<48;i++){
+ let y=210+i*2.9;
+ art+='<path d="M0 '+y+' C215 '+y+' '+(235+i*3)+' '+(105+i*5)+' 369 '+(196+i*2)+' S'+(490+i*4)+' '+(15+i*4)+' 605 '+(104+i*4)+' S750 '+(200+i*2)+' 850 '+(84+i*3)+'" fill="none" stroke="url(#dawn)" stroke-width="1.15"/>';
+}
+$('#sky').innerHTML=art+'<path fill="#ffe3c8" d="M547 91q2 18 17 20-15 2-17 20-2-18-17-20 15-2 17-20"/>';
+const signed=['Public PDF only','Signed · v2','The active agreement covers one public PDF.'], csv=['CSV export','Unsigned','Outside the signed scope. No change to payment.'], pr=['PR #42','Source verified','Source verification does not establish quality or acceptance.'], team=[['Lin','Client','Reviews the delivery and any proposed changes.'],['Kai','Contributor','Delivers the work and clarifies scope.'],['Ren','Resolver','Reviews disputes within the signed bounds.']];
+const screens={
+landing:['Home','Northstar launch · Synthetic','One project, three people','See how Lin and Kai handle an extra request while keeping the signed terms visible.',[signed,csv],'onboarding','Explore the demo'],
+onboarding:['Team','Setup / 01','Meet the team','You’re viewing this synthetic project as Lin.',team,'dashboard','Enter workspace'],
+dashboard:['Overview','Delivery M1 · Needs review','A CSV was requested','Check what Kai agreed to deliver before responding to the new request.',[signed,csv,pr],'change','Compare scope'],
+agreement:['Agreement','Agreement / v2','Delivery M1','The signed version stays active while the CSV proposal is open.',[signed,['Lin & Kai','Signed','Client and contributor agreed to v2.'],['Ren','Resolver','Limited to disputed funds.']],'evidence','Check evidence'],
+discussion:['Discussion','Delivery M1 / Thread','An extra export','A conversation can clarify the request. Only signed terms change the scope.',[['Lin','Client','Could we include a CSV with the public PDF?'],['Kai','Contributor','Which columns should the export include? The PDF is the only signed deliverable.'],csv],'change','Review proposal'],
+evidence:['Evidence','Delivery M1 / Evidence','Pull request #42','Review the source and compare the work with the signed delivery.',[pr,['Delivery M1','Submitted','Acceptance is still pending.'],signed],'agreement','Read agreement'],
+change:['Change','Delivery M1 / Scope','Add a CSV export?','The proposal needs a list of public fields and agreement from both parties.',[signed,csv,['Public fields','Open question','Ask Kai which columns the export would contain.']],'discussion','View discussion'],
+escrow:['Escrow','Escrow / tUSD8','3.000000 funded','Test assets only. Each amount below is in tUSD8.',[['Paid','1.200000'],['Submitted','1.500000'],['Disputed','0.300000']],'dispute','Inspect dispute'],
+dispute:['Dispute','Ren / Resolver preview','0.300000 disputed','Preview in tUSD8. The split below is illustrative and moves no funds.',[['Kai · Payee','0.100000'],['Lin · Refund','0.200000'],['Total','0.300000']],'escrow','Back to escrow']
+};
+function render(){
+let key=location.hash.slice(1);
+if(!Object.hasOwn(screens,key))key='landing';
+const [name,label,title,intro,rows,to,cta]=screens[key],home=key==='landing',money=['escrow','dispute'].includes(key);
+document.title=name+' · GuildFlow';
+document.body.className=home?'landing':'';
+const go='<a class=btn href="#'+to+'">'+cta+' <span>→</span></a>';
+$('#hero').innerHTML=home?'<small>Freelance workspace</small><h1>Keep scope<br>in sight.</h1><p>Follow a project from signed agreement to payout. Get help drafting the questions that keep work on track.</p>'+go:'<small>Workspace &nbsp; / &nbsp; '+name+'</small><h1>Northstar launch</h1><p>Synthetic &nbsp; · &nbsp; Delivery M1 &nbsp; · &nbsp; Signed v2</p>';
+$('nav').innerHTML=home?'':Object.keys(screens).slice(1).map(k=>'<a href="#'+k+'" '+(key===k?'aria-current="page"':'')+'>'+screens[k][0]+'</a>').join('');
+$('article').innerHTML='<small>'+label+'</small><h2>'+title+'</h2><p>'+intro+'</p>'+(money?'<div aria-hidden="true" class=bar><div style="background:#408e81;flex:'+(key==='escrow'?4:1)+'"></div><div style="background:#956adb;flex:'+(key==='escrow'?5:2)+'"></div>'+(key==='escrow'?'<div style="background:#f69c66;flex:1"></div>':'')+'</div>':'')+'<div class=rows>'+rows.map(([a,b,c])=>'<div class=row><b>'+a+'</b><em class="'+(money?'money':/Signed|verified/.test(b)?'good':/Unsigned|Open/.test(b)?'wait':'')+'">'+b+'</em>'+(c?'<p>'+c+'</p>':'')+'</div>').join('')+'</div>'+go;
+scrollTo(0,0)
+}
+$('#draft').onclick=()=>{
+let e=$('#edit');
+if(!e.hidden&&!$('#question').value.trim()){ $('#question').focus();return }
+e.hidden=!e.hidden;
+$('#draft').textContent=e.hidden?'Edit draft':'Keep private draft';
+$('#status').textContent=e.hidden?'Kept until reload. Nothing posted.':'Only you can see this. Nothing will be posted.';
+if(!e.hidden)$('#question').focus()
+};
+onhashchange=render;render();
+</script></html>

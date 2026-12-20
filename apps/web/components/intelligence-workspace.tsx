@@ -325,8 +325,8 @@ export function IntelligenceWorkspace({
           <h3>{selected.title}</h3>
           {latest && <><small>Latest · {personLabel(latest.participantId)}</small>
             <p className="narrative-text">{latest.message}</p></>}
-          <a href="#discussion-log">Read the conversation</a>
-          <button type="button" className="quiet update-thread" onClick={()=>void refresh()}>Check for updates</button>
+          <div className="thread-tools"><a href="#discussion-log">Read conversation</a>
+          <button type="button" className="quiet update-thread" onClick={()=>void refresh()}>Check for updates</button></div>
         </div>
         <div>
           <div className="kicker">Signed scope · {active?"v"+active.version:"—"}</div>
@@ -334,10 +334,11 @@ export function IntelligenceWorkspace({
           <a href="#obligations">Check signed criteria</a>
         </div>
         {job && <div className="clarify">
-          <div className="kicker">AI advice · {stale?"Unverified context":!result?"No result": "Based on v"+job.baseVersion}</div>
+          <div className="kicker">{data.providerConfigured?"AI advice":"Saved AI advice"} · {stale?"Unverified context":!result?"No result": "Based on v"+job.baseVersion}</div>
           {stale ? <p role="status">This analysis may be out of date. Discuss manually until it can be verified.</p> :
             result && <><h3>{result.analysis.scope.label.replaceAll("_"," ")}</h3><p>{result.analysis.scope.explanation}</p></>}
-          {!data.providerConfigured && <p>New AI analysis is offline. You can still reply.</p>}
+          {!data.providerConfigured && <p>Analysis offline. Manual replies available.</p>}
+
           {result && result.analysis.requirements.map((r,i)=>
             <article key={r.id} className="decision-item">
               <strong>{stale?"Saved reading · ":""}{r.id} · {r.classification.replaceAll("_"," ")}</strong>
@@ -350,8 +351,6 @@ export function IntelligenceWorkspace({
                 <p key={j}>{rel.kind} · {rel.explanation}</p>)}
               <a href={"#candidate-"+i}>{stale?"Inspect historical sources":"Review sources or correct wording"}</a>
             </article>)}
-          <a href="#ai-review">Read the full analysis</a>
-          <p>Confirm wording with the team. Only signed, activated terms change obligations.</p>
           {draftChanged && <p className="notice">Review your existing draft before adding a new suggestion.</p>}
           {!stale && job.status==="SUCCEEDED" && project.status!=="ARCHIVED" &&
             openQuestions.map(q=><div className="citation-row" key={q}><span>{q}
@@ -361,6 +360,9 @@ export function IntelligenceWorkspace({
               </span>
               <button type="button" disabled={draftChanged || message.length+q.length+34>8000 || message.includes("Could we clarify the following? "+q)}
                 onClick={()=>draftQuestion(q)}>Draft question</button></div>)}
+          <a href="#ai-review">Read the full analysis</a>
+          <p>Confirm wording with the team. Only signed, activated terms change obligations.</p>
+
         </div>}
       </section>}
       {selected && <div className="reply-box">

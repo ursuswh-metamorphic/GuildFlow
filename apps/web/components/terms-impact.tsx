@@ -112,7 +112,7 @@ export function SignatureProgress({agreement}: {agreement: Schema<"AgreementView
   return (
     <>
     {agreement.status==="ACTIVE" && recorded < parties.length && <p role="note">Active version · incomplete signer history here. Missing records do not establish missing consent. Check the original signatures and activation receipt.</p>}
-    <Detail title={"Signer records · " + recorded + " of " + parties.length}>
+    <Detail title={"Signer history · " + recorded + " of " + parties.length + " records available here"}>
       <p>Every listed party must sign. Votes do not count. Activation is confirmed separately on chain.</p>
       {parties.map(({role,wallet}) => (
         <div key={wallet} style={{overflowWrap:"anywhere"}}>
