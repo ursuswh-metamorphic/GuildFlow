@@ -61,16 +61,18 @@ def live():
         raise ValueError("journal mismatch")
     journal = REC
     destination = Path("private/ri6-resume.json")
-    if sys.argv[1] == "recheck":
-        previous = ledger(REC)
+    for stage, name in [("resume", "extraction-v2"), ("recheck", "intent-v3")]:
+        if sys.argv[1] == stage:
+            break
+        previous = ledger(journal)
         if (
             len(previous) != 1
             or previous[0][:2] != (rows[-1]["digest"], "http429")
             or time.time() - previous[0][2] < 65
         ):
             raise ValueError("prior stop mismatch")
-        journal = "private/ri6-extraction-v2.sqlite"
-        destination = Path("private/ri6-extraction-v2.json")
+        journal = f"private/ri6-{name}.sqlite"
+        destination = Path(f"private/ri6-{name}.json")
     if Path(journal).exists():
         raise ValueError("spent journal")
     policy = read("private/free")
@@ -94,7 +96,7 @@ def live():
 if __name__ == "__main__":
     if sys.argv[1:] == ["replay"]:
         replay()
-    elif sys.argv[1:] in (["resume"], ["recheck"]):
+    elif sys.argv[1:] in (["resume"], ["recheck"], ["intent"]):
         try:
             live()
         except Exception as error:  # noqa: BLE001 - redact provider errors
