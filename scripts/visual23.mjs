@@ -13,13 +13,18 @@ const b=await chromium.launch({channel:process.env.CI?undefined:"chrome"});
 async function take(page,view,anchor){
  for(const [width,height] of sizes){
   await page.setViewportSize({width,height});
+  if(!["base","control","one","two","three"].includes(phase))await page.mouse.move(0,0);
   await page.evaluate(async()=>{await document.fonts.ready;scrollTo(0,0)});
   if(anchor)await anchor.evaluate(e=>e.scrollIntoView({block:"start",behavior:"instant"}));
   await page.waitForTimeout(320);
-  const stats=await page.evaluate(()=>({overflow:document.documentElement.scrollWidth-innerWidth,height:document.documentElement.scrollHeight,
+  const stats=await page.evaluate(()=>({
+    selected:[...document.querySelectorAll(".journey [aria-current]")].map(e=>e.textContent),
+    projectNameDisclosure:!!document.querySelector(".project-name"),
+    shortcutsY:document.querySelector(".journey")?.getBoundingClientRect().top,
+    overflow:document.documentElement.scrollWidth-innerWidth,height:document.documentElement.scrollHeight,
     heading:document.querySelector("h1,h2")?.textContent?.slice(0,55)}));
   await page.screenshot({path:out+"/"+view+"-"+width+".png",animations:"disabled"});
-  const violations=(!concept && ["base","final"].includes(phase))?
+  const violations=(!concept && ["base","final","press","release","edition"].includes(phase))?
    (await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze()).violations.map(v=>[v.id,v.impact,v.nodes[0].target]):null;
   rows.push({view,width,...stats,violations});
   writeFileSync(out+"/metrics.json",JSON.stringify(rows,null,2)+"\n");
@@ -122,6 +127,12 @@ if(role==="landing"){
   await page.waitForTimeout(500);
   await nav("Evidence center");await take(page,"evidence");
   await nav("Escrow ledger");await take(page,"escrow");
+  if(["release","edition"].includes(phase)){
+   if(phase==="edition")await expect(page.locator(".funded-total:has(+ .strata)")).toHaveText(/Funded breakdown\s*3.000000 tUSD8/);
+   await page.locator(".review-warning").click();
+   await expect(page.locator("#review-data")).toBeInViewport();
+   await expect(page.locator("#review-data")).toContainText("Refresh before acceptance");
+  }
   await nav("Client acceptance");await take(page,"client");
  }else{
   await nav("Resolution file");
@@ -135,5 +146,6 @@ expect(errors).toEqual([]);
 await ctx.close();await page.video().saveAs(out+"/"+role+".webm");await page.video().delete();
 }
 }
+if(rows.length!==(concept?36:40)||rows.some(r=>r.overflow>0||r.violations?.length))process.exitCode=1;
 console.log(phase,rows.length);
 }finally{await b.close()}

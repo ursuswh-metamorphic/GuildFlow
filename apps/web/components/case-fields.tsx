@@ -1,3 +1,4 @@
+import { resolutionEnd } from "./dispatch";
 import { Exact } from "./exact";
 import { useEffect, useId, useRef, useState } from "react";
 import { units, type Schema } from "../lib/api";
@@ -30,7 +31,8 @@ export function CaseRecord({snapshot,share,agreements}:{
   </section>;
 }
 
-function Award({amount,currency}:{amount:string;currency:string}){
+function Award({amount,currency,share,milestone}:{amount:string;currency:string;share:Share;milestone:Snapshot}){
+  const end=resolutionEnd(milestone,share);
   const [value,setValue]=useState("");
   const id = useId();
   const input = useRef<HTMLInputElement>(null);
@@ -43,8 +45,8 @@ function Award({amount,currency}:{amount:string;currency:string}){
       const rest = BigInt(amount)-BigInt(award);
       if(rest<0n) error="Award exceeds the disputed share. Enter up to "+units(amount)+" "+currency+".";
       else split = <>
-        <small>Preview only · no payment</small><div>Payee <Exact value={award}/> {currency}</div>
-        <div>Client refund <Exact value={String(rest)}/> {currency}</div>
+        <small>Preview only · no payment</small><div>Payee <strong><Exact value={award}/> {currency}</strong></div>
+        <div>Client refund <strong><Exact value={String(rest)}/> {currency}</strong></div>
       </>;
     }catch{error="Use a nonnegative amount with up to six decimal places."}
   }
@@ -74,6 +76,7 @@ function Award({amount,currency}:{amount:string;currency:string}){
   },[value]);
   return <>
     <h4>4 · Preview the split</h4>
+    <p className="split-source">{milestone.milestoneId} · v{milestone.version} · <Exact value={amount}/> {currency} disputed<br/>Payee <code className="payee-address">{share.payee.slice(0,2)}{share.payee.slice(2).match(/.{1,4}/g)?.map((chunk,i)=><span key={i}>{chunk}</span>)}</code>{end ? <><time dateTime={end}>{end.slice(0,10)} {end.slice(11,19)} UTC</time>Resolver deadline · signed fallback from this time.</> : "Deadline unavailable. Refresh chain data."}</p>
     <label className="field">Payee award ({currency})
       <input ref={input} required name="award" inputMode="decimal" value={value}
         aria-invalid={!!error} aria-describedby={id} onChange={e=>setValue(e.target.value)}/>
@@ -121,7 +124,7 @@ export function CaseFields({choices,resolver,currency,evidence,inspect,more}:{
       {more && <p>Only loaded evidence is listed. Use More records for selection above to load the next page.</p>}
       <Detail title="Reference another record by ID"><Field name="evidence" label="Additional IDs, comma separated" required={false}/></Detail>
       <Field name="rationale" label="Rationale" type="textarea" />
-      {resolver && <Award amount={selected.t.amount} currency={currency}/>}
+      {resolver && <Award amount={selected.t.amount} currency={currency} share={selected.t} milestone={selected.m}/>}
     </div>}
   </>;
 }

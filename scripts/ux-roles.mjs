@@ -1,6 +1,7 @@
 import { chromium, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import {mkdirSync,writeFileSync} from 'node:fs';
+const root=process.env.GF_VISUAL23 ? "docs/design/redesign-v2.3/regression" : "docs/design/redesign-v2.2";
 const phase=process.argv[2] || "ci";
 if(!/^[a-z0-9-]+$/.test(phase)) throw Error("Invalid capture folder");
 const stress=phase.includes("stress");
@@ -15,9 +16,9 @@ async function measure(page,width,goal,action){
  const act=async p=>{count++;let t=performance.now();await p;await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>r())));latency.push(Math.round(performance.now()-t))};
  let failure;try{await action(act)}catch(error){failure=error}
  metrics.push({goal,width,count,completed:!failure,error:failure?.message.slice(0,140),ms:Math.round(performance.now()-start),peak:await page.evaluate(()=>Math.max(window.peak,scrollY)),latency});
- writeFileSync("docs/design/redesign-v2.2/benchmarks/"+phase+"-actions.json",JSON.stringify(metrics,null,2));if(failure)throw failure;
+ writeFileSync(root+"/benchmarks/"+phase+"-actions.json",JSON.stringify(metrics,null,2));if(failure)throw failure;
 }
-const out=phase==="ci"?"test-results/roles":"docs/design/redesign-v2.2/screenshots/"+phase;
+const out=phase==="ci"?"test-results/roles":root+"/screenshots/"+phase;
 mkdirSync(out,{recursive:true});
 const b=await chromium.launch({channel:process.env.CI?undefined:"chrome"});
 try{
@@ -39,7 +40,7 @@ const versions=["2","1"].map(version=>({
  id:"a"+version,version,status:version==="2"?"ACTIVE":"SUPERSEDED", signatures:parties,
  manifest:{title:"Northstar delivery",scope:version==="2"?"Deliver the export and column dictionary.":"Deliver the export.",acceptanceCriteria:"Match the agreed schema.",milestones:[]}
 }));
-mkdirSync("docs/design/redesign-v2.2/benchmarks",{recursive:true});
+mkdirSync(root+"/benchmarks",{recursive:true});
 const results=[];
 const decisionHash="0x"+"d".repeat(64);
 if(stress){
@@ -153,7 +154,7 @@ if(["base","after"].includes(phase)){
       }
     }
   }
-  writeFileSync("docs/design/redesign-v2.2/benchmarks/"+phase+"-workflow.json",JSON.stringify(results,null,2));
+  writeFileSync(root+"/benchmarks/"+phase+"-workflow.json",JSON.stringify(results,null,2));
   await page.setViewportSize({width:1440,height:900});
 }
 
@@ -176,7 +177,7 @@ await expect(review).toBeEnabled();
 await take("client-ready");
 await review.click();await expect(page.getByText("Synthetic RPC unavailable").first()).toBeVisible();expect(attempted).toBe(true);
 await nav("Agreement center");if(stress){
- const signer=page.getByText("Signer records · 1 of 5",{exact:true}).first();
+ const signer=page.getByText(baseline ? "Signer records · 1 of 5" : "Signer history · 1 of 5 records available here",{exact:true}).first();
  await signer.click();await expect(signer.locator("..")).toContainText("No signature in this record");
  await page.getByText("Compare v1 and v2",{exact:true}).click();
  if(!await page.getByText("Submit by",{exact:true}).first().isVisible())await page.getByText("Modified · Delivery",{exact:true}).first().click();

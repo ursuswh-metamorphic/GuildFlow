@@ -1,0 +1,88 @@
+test23.txt
+# tests 69
+# suites 0
+# pass 69
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2530.2974
+
+types23.txt
+> guildflow@0.0.0 typecheck
+> tsc --noEmit && npm run typecheck -w @guildflow/web
+
+
+> @guildflow/web@0.0.0 typecheck
+> next typegen && tsc --noEmit
+
+Generating route types...
+✓ Types generated successfully
+
+gen23.txt
+OpenAPI, protocol types, ABI and golden vectors are current.
+
+legacy23.txt
+  37 passed (44.6s)
+
+buildedition.txt
+✓ Generating static pages using 6 workers (4/4) in 746ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ƒ /api/v1/[...path]
+└ ○ /icon.svg
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+role23-after-stress.txt
+landing []
+source 320 inline
+source 360 inline
+source 390 inline
+source 430 inline
+source 768 inline
+source 1024 inline
+source 1440 inline
+Revised suggestion blocked until manual recovery
+CLIENT []
+RESOLVER []
+
+role23-after.txt
+landing []
+CLIENT []
+RESOLVER []
+
+access23.txt
+1440 session, email, retry, empty workspace, denied project passed
+1024 session, email, retry, empty workspace, denied project passed
+768 session, email, retry, empty workspace, denied project passed
+430 session, email, retry, empty workspace, denied project passed
+390 session, email, retry, empty workspace, denied project passed
+360 session, email, retry, empty workspace, denied project passed
+320 session, email, retry, empty workspace, denied project passed
+
+lead23.log
+Synthetic rejection, creation and invitation passed 7
+
+bridge23.log
+1 passed, 1 warning in 50.13s
+
+edition23.log
+edition 40
+
+feedback23.log
+┌─────────┬─────────────────┬───┬─────┬─────┐
+│ (index) │ reducedMotion   │ i │ ms  │ y   │
+├─────────┼─────────────────┼───┼─────┼─────┤
+│ 0       │ 'no-preference' │ 1 │ 200 │ 656 │
+│ 1       │ 'no-preference' │ 2 │ 200 │ 656 │
+│ 2       │ 'no-preference' │ 0 │ 200 │ 656 │
+│ 3       │ 'reduce'        │ 1 │ 0   │ 656 │
+│ 4       │ 'reduce'        │ 2 │ 0   │ 656 │
+│ 5       │ 'reduce'        │ 0 │ 0   │ 656 │
+└─────────┴─────────────────┴───┴─────┴─────┘

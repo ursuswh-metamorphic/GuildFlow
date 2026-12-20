@@ -1,7 +1,7 @@
 import {chromium,expect} from "@playwright/test";
 import {writeFileSync} from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
-const root="docs/design/redesign-v2.2";
+const root=process.env.GF_VISUAL23 ? "docs/design/redesign-v2.3/regression" : "docs/design/redesign-v2.2";
 const browser=await chromium.launch({channel:process.env.CI?undefined:"chrome"});
 const rows=[];
 try{

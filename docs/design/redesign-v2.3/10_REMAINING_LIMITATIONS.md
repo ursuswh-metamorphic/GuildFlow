@@ -1,0 +1,9 @@
+# Review boundaries
+
+The [final trial](09_FINAL_EVALUATION.md) misses both type/composition and consistency. No critical defect surfaced. Small secondary text, icon recognition, desktop whitespace and mobile title spacing remain. The signature illustration postpones role choices on compact screens. The summary postpones individual allocations even though the direct link works.
+
+The independent compact header challenge and the subsequent reconciliation-first layout addressed measured issues. Across the last two trials preference stayed at 25/27 and disagreement moved from sign-in to agreement. More height competes with signer visibility. Showing the allocation first competed with reconciliation. A further preference ballot on the same evidence cannot tell which task people need first. Preserve this candidate for review. Next compare time to identify the signed version and locate the allocation with missing review data on a phone. Observe whether participants use the warning and recognize refresh. Obtain permission before recruiting anyone.
+
+Agents saw different crops and scroll positions across versions. Static screenshots cannot measure comprehension. The browser tests use synthetic fixtures and scripted timings. No evidence of real settlement, live AI accuracy or real-user task speed. Chrome emulation does not cover real devices, Safari, screen readers or all combinations of identifiers, locales and states. Automated axe coverage is a subset of accessibility. The research matrix explains tool and dataset limits.
+
+The legacy Playwright run refreshed 28 tracked files under docs/design/qa. Automatic approval review blocked restoring those paths because doing so could discard local edits. They remain unstaged in the UI worktree and outside this PR. No merge, deployment or changes to the parallel AI checkout.

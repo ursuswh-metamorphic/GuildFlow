@@ -1,0 +1,85 @@
+/* Keep the SVG registration marks and layer coordinates fixed. */
+body[data-edition="shift"] {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --feedback-time: 140ms;
+}
+
+.print-stage .plates > g[data-selected="true"] > path[fill-rule="evenodd"][fill^="url"] {
+  opacity: 0.35;
+}
+
+.print-stage .plates > g[data-selected="true"] circle {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(1.5);
+}
+
+/* Selection changes foreground and background together. Avoid a low-contrast midpoint. */
+body .layer-switch button {
+  transition: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .layer-switch button:enabled[aria-pressed="false"]:hover {
+    background: var(--soft);
+  }
+
+  .role-guide summary:hover,
+  .example-flow > summary:hover,
+  .layer-switch button:enabled:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+
+.role-guide details[open] > summary,
+.example-flow[open] > summary {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Keep the session check readable throughout. Other live regions can report success. */
+.session-check {
+  cursor: progress;
+}
+
+.session-check::before {
+  content: "";
+  display: inline-block;
+  width: 0.55em;
+  height: 0.55em;
+  margin-inline-end: 0.6em;
+  background: currentColor;
+  border-radius: 50%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .session-check::before {
+    animation: session-pulse 1s linear 3;
+  }
+
+  @keyframes session-pulse {
+    50% { opacity: 0.35; }
+  }
+
+  .print-demo:not(:has(:focus-visible)) .plates > g[data-selected] > path[fill-rule="evenodd"][fill^="url"] {
+    transition: opacity 200ms var(--ease-out);
+  }
+
+  .print-demo:not(:has(:focus-visible)) .plates > g[data-selected] circle {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 200ms var(--ease-out);
+  }
+
+  body .layer-switch button:enabled:not(:focus-visible),
+  body .public-page .primary:not(:disabled, :focus-visible, [aria-disabled="true"]) {
+    transition: transform 100ms var(--ease-out);
+  }
+
+  body .layer-switch button:enabled:not(:focus-visible):active,
+  body .public-page .primary:not(:disabled, :focus-visible, [aria-disabled="true"]):active {
+    transform: scale(0.98);
+    transition-duration: var(--feedback-time);
+  }
+}
