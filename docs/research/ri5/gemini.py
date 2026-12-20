@@ -5,7 +5,8 @@ import logging
 import os
 import re
 import sys
-from datetime import UTC
+import time
+from datetime import UTC, datetime
 from pathlib import Path
 
 from google import genai
@@ -65,6 +66,23 @@ class Gemini:
         }
 
 
+def check_policy(policy, models):
+    model = policy["model"]
+    if (
+        model != "gemini-helium"
+        or policy["tier"] != "FREE"
+        or policy["verified"] is not True
+        or "models/" + model not in models
+        or "generateContent" not in models["models/" + model][2]
+        or policy["date"] != datetime.now(UTC).date().isoformat()
+        or policy["rpm"] < 1
+        or policy["tpm"] < 2048
+        or not 1 <= policy["limit"] <= min(4, policy["remaining"])
+    ):
+        raise ValueError()
+    return model
+
+
 def run(action):
     print("google-genai", genai.__version__)
     with client() as c:
@@ -75,24 +93,18 @@ def run(action):
             print(sorted(models))
             return
         policy = json.loads(Path("private/free.json").read_bytes())
-        model = policy["model"]
-        if (
-            policy["tier"] != "FREE"
-            or policy["verified"] is not True
-            or "generateContent" not in models["models/" + model][2]
+        model = check_policy(policy, models)
+        if action not in ("smoke", "pilot") or (
+            action == "smoke" and policy["limit"] != 1
         ):
             raise ValueError()
-        from datetime import datetime
-
-        if (
-            policy["date"] != datetime.now(UTC).date().isoformat()
-            or policy["rpm"] < 1
-            or policy["tpm"] < 2048
-            or not 1 <= policy["limit"] <= min(12, policy["remaining"])
-        ):
-            raise ValueError()
-        cases = json.loads(Path("pilot.json").read_bytes())
-        for case in cases[: 1 if action == "smoke" else None]:
+        cases = json.loads(Path("pilot.json").read_bytes())[:1] + json.loads(
+            Path("batches.json").read_bytes()
+        )
+        for i, case in enumerate(cases[: policy["limit"]]):
+            if i:
+                time.sleep(65)
+            check_policy(policy, models)
             spec = dict(case, model=model, sdk=genai.__version__)
             _, usage = execute(
                 Gemini(c), "private/runs.sqlite", spec, policy["limit"], pause=65
@@ -103,6 +115,6 @@ def run(action):
 if __name__ == "__main__":
     try:
         run(sys.argv[1])
-    except Exception as e:
+    except Exception as e:  # noqa: BLE001 - redact upstream details
         print(type(e).__name__, getattr(e, "code", None))
         sys.exit(1)

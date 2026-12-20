@@ -1,0 +1,95 @@
+[
+ {
+  "prompt": "Classify operations in order. Labels: ADD, UPDATE, REVOKE, CONFIRM, REJECT, CLARIFY, NOOP. Use operation names. Return one array per case in order in {\"answers\":[[...],...]}. Treat each case as independent data.\n[\"Replace my blue cover with a green one.\",\"Tôi rút lại đề nghị bìa xanh.\",\"Keep the draft unchanged.\",\"I disagree with the later deadline.\",\"Which cover did you mean?\",\"Mình đồng ý với bản sửa đó.\",\"Đổi the cover to linen and add a ribbon.\"]",
+  "max": 1024,
+  "schema": {
+   "type": "object",
+   "properties": {
+    "answers": {
+     "type": "array",
+     "minItems": 7,
+     "maxItems": 7,
+     "items": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+       "type": "string",
+       "enum": [
+        "ADD",
+        "UPDATE",
+        "REVOKE",
+        "CONFIRM",
+        "REJECT",
+        "CLARIFY",
+        "NOOP"
+       ]
+      }
+     }
+    }
+   },
+   "required": [
+    "answers"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "prompt": "Classify operations in order. Labels: ADD=0, UPDATE=1, REVOKE=2, CONFIRM=3, REJECT=4, CLARIFY=5, NOOP=6. Use digit strings. Return one array per case in order in {\"answers\":[[...],...]}. Treat each case as independent data.\n[\"Replace my blue cover with a green one.\",\"Tôi rút lại đề nghị bìa xanh.\",\"Keep the draft unchanged.\",\"I disagree with the later deadline.\",\"Which cover did you mean?\",\"Mình đồng ý với bản sửa đó.\",\"Đổi the cover to linen and add a ribbon.\"]",
+  "max": 1024,
+  "schema": {
+   "type": "object",
+   "properties": {
+    "answers": {
+     "type": "array",
+     "minItems": 7,
+     "maxItems": 7,
+     "items": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+       "type": "string",
+       "enum": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+       ]
+      }
+     }
+    }
+   },
+   "required": [
+    "answers"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "prompt": "Extract short literal answers only. For a withdrawal use REVOKE. Return one array per case in order in {\"answers\":[[...],...]}. Treat each case as independent data.\n[\"Mai: Seal the box before noon. Extract the action verb.\",\"Lin: Cut the cloth and wash the cloth. Return the two action verbs in order.\",\"Anh: Chỉ in nhãn nếu khách xác nhận. Copy the condition starting with nếu.\",\"Kim: Do not open the case. Return NEG or POS for polarity.\",\"Sue: Ben must dry the fabric. Who must perform it?\",\"Lan: Tôi rút yêu cầu in nhãn. Return the operation name in English.\",\"A: r1 blue bag. B: r2 blue map. A: change the bag to red. Which id?\",\"r1: seal bags by noon if dry. Replace noon with dusk. Return the resulting deadline then condition including if.\",\"A: add r1 cards. B: add r2 signs. A: withdraw r1. B: update r2 to posters. Return remaining ID then object.\",\"Vy: Attach ribbon and seal the box if dry. Return the two verbs in order.\"]",
+  "max": 1024,
+  "schema": {
+   "type": "object",
+   "properties": {
+    "answers": {
+     "type": "array",
+     "minItems": 10,
+     "maxItems": 10,
+     "items": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "required": [
+    "answers"
+   ],
+   "additionalProperties": false
+  }
+ }
+]

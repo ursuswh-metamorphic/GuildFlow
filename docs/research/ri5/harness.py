@@ -1,11 +1,10 @@
-from contextlib import closing
-
 """Bounded synthetic experiment runner. Failed or interrupted calls consume budget."""
 
 import hashlib
 import json
 import sqlite3
 import time
+from contextlib import closing
 from typing import Protocol
 
 from jsonschema import Draft202012Validator
@@ -58,7 +57,7 @@ def execute(provider: Provider, db, spec, limit, pause=0, sleep=time.sleep):
                 parsed = json.loads(raw)
                 validator.validate(parsed)
                 status = "ok"
-            except Exception as err:
+            except Exception as err:  # noqa: BLE001 - never persist provider messages
                 code = getattr(err, "code", None)
                 status = (
                     "transient"

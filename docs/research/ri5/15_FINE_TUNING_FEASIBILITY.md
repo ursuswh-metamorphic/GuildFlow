@@ -1,0 +1,5 @@
+# Training decision · defer
+
+No training, distillation, external teacher corpus or GPU allocation. Failure with a prefilled numeric representation and unknown model precision effects is insufficient reason to tune. Current labels confound template, domain and language. Separate independently annotated intent, referent and edited fields first. Test zero-shot and matched few-shot, then operationally compare parameter count and precision only under a newly approved compute envelope.
+
+[Gemini API terms](https://ai.google.dev/gemini-api/docs/terms) restrict competitive model development and describe handling of unpaid service data. No license to train from outputs is assumed. Keep any synthetic calls for evaluation alone. A future experiment on permissible human-labeled data should use family-disjoint splits, quantify reviewer agreement, and compare a small classifier against retrieval and a strong generative control before LoRA. Require a license review for each checkpoint, data source and intended use.
