@@ -1,6 +1,10 @@
 # RI-5 · Research checkpoint · HOLD
 
-**[Live Helium results](HELIUM_RESULTS.md)** � 7/7 named, 7/7 numeric on the same cases. The final batch was truncated, scoring 0/10. 28 tests passed. No additional calls.
+**[4096 follow-up](HELIUM_4096.md)**. Default 9/10, MINIMAL 10/10, two default halves 10/10. Four new calls, 4255 tokens. 34 tests passed. Preserve both journals. HOLD.
+
+### Prior pilot
+
+**[Live Helium results](HELIUM_RESULTS.md)** - 7/7 named, 7/7 numeric on the same cases. The final batch was truncated, scoring 0/10. 28 tests passed. No additional calls.
 
 Based on 739716d. Eight separate research roles contributed in detached worktrees. No application, UI, financial, credential or prior research files are part of this change. No new T4 allocation or training. Owner credential remains local.
 

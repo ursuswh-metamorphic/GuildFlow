@@ -1,0 +1,62 @@
+[
+  {
+    "digest": "0e81bcd9a5a04054c5e01e2048af0925853173a692f4acbc1330ee505f6a7230",
+    "start_delta_s": 0.0,
+    "status": "ok",
+    "ms": 5609.0,
+    "raw": "{\"answers\":[[\"Seal\"],[\"Cut\",\"wash\"],[\"nếu khách xác nhận\"],[\"NEG\"],[\"Ben\"],[\"REVOKE\"],[\"r1\"],[\"by dusk\",\"if dry\"],[\"r2\",\"posters\"],[\"Attach\",\"seal\"]]}",
+    "usage": {
+      "actual": "gemini-helium",
+      "finish": "FinishReason.STOP",
+      "input": 480,
+      "output": 57,
+      "thinking": 1102,
+      "total": 1639
+    }
+  },
+  {
+    "digest": "3456a31da8ed0991d7ec13616314f08c71c27dc01c70d68fe11fccc798b1f81c",
+    "start_delta_s": 70.652,
+    "status": "ok",
+    "ms": 11063.0,
+    "raw": "{\n  \"answers\": [\n    [\"Seal\"],\n    [\"Cut\", \"wash\"],\n    [\"nếu khách xác nhận\"],\n    [\"NEG\"],\n    [\"Ben\"],\n    [\"REVOKE\"],\n    [\"r1\"],\n    [\"dusk\", \"if dry\"],\n    [\"r2\", \"posters\"],\n    [\"Attach\", \"seal\"]\n  ]\n}",
+    "usage": {
+      "actual": "gemini-helium",
+      "finish": "FinishReason.STOP",
+      "input": 480,
+      "output": 96,
+      "thinking": null,
+      "total": 576
+    }
+  },
+  {
+    "digest": "5bfa4a792baf2bf7ca0bfceffaf86af978f159050d899745532da1ac279f951d",
+    "start_delta_s": 146.747,
+    "status": "ok",
+    "ms": 6172.0,
+    "raw": "{\"answers\":[[\"Seal\"],[\"Cut\",\"wash\"],[\"nếu khách xác nhận\"],[\"NEG\"],[\"Ben\"]]}",
+    "usage": {
+      "actual": "gemini-helium",
+      "finish": "FinishReason.STOP",
+      "input": 360,
+      "output": 35,
+      "thinking": 378,
+      "total": 773
+    }
+  },
+  {
+    "digest": "71f8bd29020dc2065717a468c293077b58839da95accf151b49bfd1c639cf163",
+    "start_delta_s": 217.939,
+    "status": "ok",
+    "ms": 4297.0,
+    "raw": "{\"answers\":[[\"REVOKE\"],[\"r1\"],[\"dusk\",\"if dry\"],[\"r2\",\"posters\"],[\"Attach\",\"seal\"]]}",
+    "usage": {
+      "actual": "gemini-helium",
+      "finish": "FinishReason.STOP",
+      "input": 401,
+      "output": 39,
+      "thinking": 827,
+      "total": 1267
+    }
+  }
+]

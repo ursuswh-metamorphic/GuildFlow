@@ -1,6 +1,10 @@
 # Cost and timing
 
-[Live Helium checkpoint](HELIUM_RESULTS.md) · Four calls used, 3777 tokens, 19.328 seconds excluding waits. No retry. Preserve the failed MAX_TOKENS batch and the spent journal. HOLD.
+**[4096 follow-up](HELIUM_4096.md)**. Default 9/10, MINIMAL 10/10, two default halves 10/10. Four new calls, 4255 tokens. 34 tests passed. Preserve both journals. HOLD.
+
+### Prior pilot
+
+[Live Helium checkpoint](HELIUM_RESULTS.md) - Four calls used, 3777 tokens, 19.328 seconds excluding waits. No retry. Preserve the failed MAX_TOKENS batch and the spent journal. HOLD.
 
 The historical 708 generations are archived. RI5 used no additional GPU session. No funds or billing changes. Two successful SDK catalog scans provide metadata, without generation token usage. Rate limits are separate from model context. Never extrapolate remaining quota from an empty peak graph.
 

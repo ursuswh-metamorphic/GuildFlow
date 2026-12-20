@@ -1,6 +1,10 @@
 # Resume
 
-[Live Helium checkpoint](HELIUM_RESULTS.md) · Four calls used, 3777 tokens, 19.328 seconds excluding waits. No retry. Preserve the failed MAX_TOKENS batch and the spent journal. HOLD.
+**[4096 follow-up](HELIUM_4096.md)**. Default 9/10, MINIMAL 10/10, two default halves 10/10. Four new calls, 4255 tokens. 34 tests passed. Preserve both journals. HOLD.
+
+### Prior pilot
+
+[Live Helium checkpoint](HELIUM_RESULTS.md) - Four calls used, 3777 tokens, 19.328 seconds excluding waits. No retry. Preserve the failed MAX_TOKENS batch and the spent journal. HOLD.
 
 Continue on research/ri5-model-capability-component-specialization. Check HEAD and registry, then check current quota evidence before running any model. The prior RI4 T4 session is consumed. Do not request more capacity automatically. Never use paid Carbon or Neon under the current budget. Use only synthetic cases with matching model availability, verified project tier and sufficient remaining quota. Count failures. Stop on any ambiguous dispatch. Check existing private journal before resuming.
 

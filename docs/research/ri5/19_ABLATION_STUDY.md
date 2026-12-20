@@ -7,3 +7,5 @@
 * Security grammar and cue arms tie on F1 with different error costs. The payload mutation test was added after observing the tie. Keep it exploratory.
 
 No C0–C5 model interaction estimate. Do not add component effects from different sample spaces.
+
+[Follow-up protocol](followup.md) and [results](HELIUM_4096.md). The new experiment varies the ceiling, batch size and thinking setting separately. The full prompt and labels were preserved. The smaller calls necessarily changed the response count, position and surrounding items. There was one generation per input configuration, no randomized order or replication. Do not use this for an estimate of deployment latency or semantic F1.

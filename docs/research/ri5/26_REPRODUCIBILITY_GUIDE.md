@@ -36,3 +36,9 @@ python -X utf8 -B -m unittest test_provider provider_checks test_helium
 ~~~
 
 The replay rebuilds four request identifiers from the frozen cases, model ID and SDK version, checks order, completion and schema, then compares exact ordered arrays ignoring case and outer whitespace. The checked-in responses contain only synthetic predictions and usage. A digest checks linkage to the input, not provider authenticity. Do not rerun live dispatch to reproduce these metrics. The private operator can rescore the existing journal with python -B score_live.py.
+
+## 4096 follow-up
+
+Run python -X utf8 -B score_followup.py from this folder to recompute the three arms against batch_key.json. Run python -X utf8 -B -m unittest test_followup in the SDK environment for split content, configuration, request matching, timing and scoring controls. No live API needed. The local-only --export option reads the separate existing journal and writes into private for screening. Never share that directory. A first Windows console preview failed to encode Vietnamese under cp1252. Re-reading with -X utf8 fixed the display without another request.
+
+The live operator command was powershell.exe -NoProfile -File ./run.ps1 followup. Do not re-execute for replay. This was a new owner-authorized experiment with a fixed 4096-token cap, four attempts and exact input digest verification. It shares the original operator's Free Tier attestation and 65-second cooldown but uses a separate spent journal. The old pilot size heuristic applies only to the 1024 protocol. No provider, credential or billing changes.

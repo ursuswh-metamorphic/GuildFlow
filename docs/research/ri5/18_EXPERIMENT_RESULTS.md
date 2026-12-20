@@ -1,6 +1,10 @@
 # Evidence ledger
 
-[Live Helium checkpoint](HELIUM_RESULTS.md) · Four calls used, 3777 tokens, 19.328 seconds excluding waits. No retry. Preserve the failed MAX_TOKENS batch and the spent journal. HOLD.
+**[4096 follow-up](HELIUM_4096.md)**. Default 9/10, MINIMAL 10/10, two default halves 10/10. Four new calls, 4255 tokens. 34 tests passed. Preserve both journals. HOLD.
+
+### Prior pilot
+
+[Live Helium checkpoint](HELIUM_RESULTS.md) - Four calls used, 3777 tokens, 19.328 seconds excluding waits. No retry. Preserve the failed MAX_TOKENS batch and the spent journal. HOLD.
 
 [Historical replay](02_PREVIOUS_RESEARCH_AUDIT.md) confirms that only payload and prior interventions among the isolated target, payload and prior replacements deliver sizeable changes on archived dev and validation. Oracle completion is a reducer test. See [Qwen diagnostic](04_MODEL_CAPABILITY_BENCHMARK.md) for raw operation bias.
 

@@ -46,6 +46,9 @@ class Gemini:
     def generate(self, spec):
         cfg = types.GenerateContentConfig(
             max_output_tokens=spec["max"],
+            thinking_config=types.ThinkingConfig(thinking_level=spec["thinking"])
+            if "thinking" in spec
+            else None,
             response_mime_type="application/json",
             response_json_schema=spec["schema"],
             automatic_function_calling=types.AutomaticFunctionCallingConfig(
