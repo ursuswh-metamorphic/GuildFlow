@@ -1,0 +1,56 @@
+role-after-stress.txt
+landing []
+source 320 inline
+source 360 inline
+source 390 inline
+source 430 inline
+source 768 inline
+source 1024 inline
+source 1440 inline
+Revised suggestion blocked until manual recovery
+CLIENT []
+RESOLVER []
+
+role-after.txt
+landing []
+CLIENT []
+RESOLVER []
+
+lead22.log
+Synthetic rejection, creation and invitation passed 7
+
+access22.txt
+1440 session, email, retry, empty workspace, denied project passed
+1024 session, email, retry, empty workspace, denied project passed
+768 session, email, retry, empty workspace, denied project passed
+430 session, email, retry, empty workspace, denied project passed
+390 session, email, retry, empty workspace, denied project passed
+360 session, email, retry, empty workspace, denied project passed
+320 session, email, retry, empty workspace, denied project passed
+
+bridge22-after.log
+1 passed, 1 warning in 46.69s
+
+unit22.txt
+# tests 69
+# suites 0
+# pass 69
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3030.5775
+
+build22.txt
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+└ ƒ /api/v1/[...path]
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+Legacy design regression
+37 passed (46.2s)

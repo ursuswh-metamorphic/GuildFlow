@@ -62,7 +62,7 @@ export function Recent({id,revision}:{id:string;revision:number}){
   </Panel>;
 }
 export type Destination="dispute"|"agreement"|"client"|"evidence"|"project"|"settings"|"activity";
-type Entry=[Destination,string,string];
+type Entry=[Destination,string,ReactNode];
 export function Dispatch({items,funds,role,go,secondary}:{secondary?:ReactNode;items:Entry[];funds:ReactNode;role:string;go:(to:Destination)=>void}) {
   const [first,...rest]=items;
   return <div className="dispatch-desk">

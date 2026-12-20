@@ -33,3 +33,7 @@ node scripts/summarize22.mjs
 ```
 
 To repeat historical base-1 through base-3, run v2-performance.mjs with base-$i while the baseline alone occupies 3197. For the bridge, configure GUILDFLOW_TEST_DATABASE_URL for disposable PostgreSQL only. In backend set GF_BROWSER_MEMORY=1 and GF_PHASE=after, then run uv run --frozen python -m pytest -q tests/test_browser_memory.py against the integrated server. Browser traces contain synthetic data. Keep any new traces from authenticated environments private.
+
+## Final regression replay
+
+Round 10 repeated npm test (69 passed), npm run typecheck, npm run build, both role suites, onboarding and lead checks. PostgreSQL passed once in 46.69 s with the Starlette TestClient httpx deprecation warning. The initial npm run test:design -- --output=test-results/design22 invocation lost the output argument in PowerShell. Stopped it after default temporary output cleanup removed scratch logs. The extracted results, screenshots and traces under this report were already saved. Use node node_modules/@playwright/test/cli.js test --output=test-results/design22 to isolate the output. This passed 37 of 37 legacy checks in 46.2 s. The legacy suite refreshes docs/design/qa snapshots, so use a separate checkout when preserving those images. Keep temporary PostgreSQL data outside Playwright output folders in future runs.

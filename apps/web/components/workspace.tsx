@@ -554,7 +554,7 @@ export default function Workspace() {
     );
   }
   function workspace() {
-    const items: [Destination,string,string][]=[];
+    const items: [Destination,string,ReactNode][]=[];
     if (!project) {
       if(projectId)return <p role="status">Reading project…</p>;
       items.push(["settings","Set up your workspace","Choose a project above. Open settings to connect a test wallet, accept an invitation or create your team."]);
@@ -566,9 +566,9 @@ export default function Workspace() {
       const submitted=shares.filter(t=>t.state==="SUBMITTED");
       if(client && submitted.length){
         const detail = submitted.length===1
-          ? units(submitted[0].amount)+" "+currency+" submitted"
+          ? <><Exact value={submitted[0].amount}/> {currency} submitted</>
           : submitted.length+" submitted shares";
-        items.unshift(["client","Review submitted work",detail+" · Check the evidence before accepting each share."]);
+        items.unshift(["client","Review submitted work",<>{detail} · Check the evidence before accepting each share.</>]);
       }
       const signing=resources.agreements?.items.find(a=>a.status==="SIGNING");
       if(signing)items.push(["agreement","Review candidate v"+signing.version,signing.signatures.length+" signatures recorded · check the complete terms"]);
@@ -613,7 +613,7 @@ export default function Workspace() {
         <Allocation ledger={s} currency={currency}/>
 
         {Object.entries(s.summary).filter(([k])=>k==="budget").map(([k, v]) => (
-          <div className="line" key={k}>
+          <div className="line funded-total" key={k}>
             <span>{k==="budget"?"Funded":k.charAt(0).toUpperCase()+k.slice(1)}</span>
             <strong>
               <Exact value={v}/> <small>{currency}</small>

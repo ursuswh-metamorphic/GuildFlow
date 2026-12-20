@@ -97,6 +97,13 @@ async function take(name){
  if(name==="questions")await page.locator(".negotiation").evaluate(el=>el.scrollIntoView({block:"start"}));
  await page.screenshot({path:out+"/"+name+"-"+width+".png"});
  if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth))errors.push(name+" overflow "+width);
+ if(!baseline && await page.locator(".keyline").count()){
+   const markers=await page.locator(".keyline").first().evaluate(el=>
+     [...el.querySelectorAll("span")].filter(s=>getComputedStyle(s,"::before").content!=="none")
+       .map(s=>s.parentElement===el));
+   expect(markers).toEqual([true,true,true,true]);
+ }
+ if(!baseline && name==="client-home")await expect(page.locator(".dispatch-desk .priority .exact-units").first()).toBeVisible();
  const clipped=await page.locator(".record-state *").evaluateAll(nodes=>nodes.some(el=>el.clientWidth>0 && el.scrollWidth>el.clientWidth+1));
  if(clipped)errors.push(name+" clipped status "+width);
  let audit=await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();
