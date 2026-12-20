@@ -1,5 +1,7 @@
+import { Exact } from "./exact";
+import { WordChanges } from "./word-changes";
 import { TermsImpact } from "./terms-impact";
-import { units, type Schema } from "../lib/api";
+import { type Schema } from "../lib/api";
 import { Detail, Json } from "./ui";
 
 export function ProposalReview({
@@ -26,16 +28,9 @@ export function ProposalReview({
       ) : <p className="notice">The active baseline is unavailable for this proposal. Check its base version before relying on changes.</p>}
       {(["scope", "acceptanceCriteria"] as const).map((field) =>
         changes[field] != null ? (
-          <div className="diff" key={field}>
-            <section>
-              <h4>Signed {field === "scope" ? "scope" : "acceptance criteria"}</h4>
-              <p>{baseline?.[field] || "Prior signed text is not loaded."}</p>
-            </section>
-            <section>
-              <h4>Proposed {field === "scope" ? "scope" : "acceptance criteria"}</h4>
-              <p>{changes[field]}</p>
-            </section>
-          </div>
+          <WordChanges key={field} before={baseline?.[field]} after={changes[field]}
+            labels={field === "scope" ? ["Signed scope", "Proposed scope"] :
+              ["Signed acceptance criteria", "Proposed acceptance criteria"]}/>
         ) : null,
       )}
       {changes.scope == null && changes.acceptanceCriteria == null && (
@@ -55,8 +50,8 @@ export function ProposalReview({
             <h4>Proposed acceptance criteria</h4>
             <p>{milestone.acceptanceCriteria}</p>
             <p>
-              Budget: <strong>{units(milestone.budget)} {currency}</strong>
-              {prior && <> · prior signed budget {units(prior.budget)} {currency}</>}
+              Budget: <strong><Exact value={milestone.budget}/> {currency}</strong>
+              {prior && <> · prior signed budget <Exact value={prior.budget}/> {currency}</>}
             </p>
             <p>
               Deadline {new Date(Number(milestone.submissionDeadline) * 1000).toISOString()}
@@ -68,7 +63,7 @@ export function ProposalReview({
               <div key={allocation.payee}>
                 <code>{allocation.payee}</code>
                 <p>
-                  {units(allocation.amount)} {currency} · timeout fallback{" "}
+                  <Exact value={allocation.amount}/> {currency} · timeout fallback{" "}
                   {allocation.fallbackPayeeBps}/10,000 basis points to this payee;
                   remainder to Client under the existing timeout rules.
                 </p>

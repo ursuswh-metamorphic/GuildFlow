@@ -7,3 +7,8 @@ Round 1 · Four independent studies under neutral names. Each completed 35 scrip
 Round 2 · Seven critics disagreed over efficiency versus result visibility. Resized browser probe found 0/16 original phone outcomes fully visible.
 Round 3 · Folio 326 vs Pair 564.5 median peak phone scroll. Keep separate signed and AI content and one task at a time. Both need reduced-height recovery.
 Round 4 · Integration under the same existing authority. Preserve the isolated baseline and seven viewport harness.
+
+Round 5 · Independent review found a high risk in draft reuse after analysis revision. First measured 71 interactions. See round5.
+Round 6 · Blocked reuse, added explicit recovery and tested short viewport outcomes. Fresh navigation exposed intermittent source disclosure. See round6.
+Round 7 · Kept historical quote visible. Seven inline sources. Onboarding, lead writes, role suites and local PostgreSQL bridge passed. Independent assessments disagreed on measurement rigor.
+Round 8 · Shared precise rendering, incomplete signer notice and viewport assertions for both UTC dates. Replayed fresh baseline and integrated stress test on seven widths. Build 4cO5nRxzTrU_Ozgzc-Kl1. Final verification in progress.

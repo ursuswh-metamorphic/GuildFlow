@@ -52,4 +52,3 @@ Synthetic GuildFlow review controls reproduce the earlier shortcut label regress
 ## Catalog search log
 
 The same public query, `review queue`, limit one, was sent without uploads. Refcat returned locked metadata for Matter iOS, Filtering queues (search and filter). No screen interpretation beyond metadata. Inspo surfaced creativereview-co-uk, an editorial result irrelevant to deciding a case. [Made Good Designs](https://madegooddesigns.com/inspiration/ui) returned Fernway approval-queue 721f5b505bf6. Its selected request beside a filtered list suggests retaining context, while bulk approvals are unsuitable for independent shares. These are catalog observations with no causal UI comparison. The [Vercel Web Interface Guidelines](https://vercel.com/design/guidelines) provide focus and interaction review prompts alongside the pilot. Live pages can drift. The pinned agent skills entry above does not freeze the external guidelines.
-
