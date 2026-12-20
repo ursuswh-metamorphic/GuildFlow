@@ -1,0 +1,2122 @@
+{
+ "docs/ai/ARCHITECTURE.md": [
+  66,
+  "c99230cbe15e2a226c9622298c3513d24e304b3a42be3743a0df11d59471f87e",
+  "# Advisory intelligence architecture"
+ ],
+ "docs/ai/BENCHMARK_V2.md": [
+  27,
+  "b5ce3b8ba151d5502c7b2996e66e53b92f5aad8023e47266834eca22badbc136",
+  "# Frozen synthetic benchmark v2"
+ ],
+ "docs/ai/CONTRIBUTION_INTELLIGENCE.md": [
+  38,
+  "19de0b22a1f2aaa7269693a3902e1daea0abf2d9ee255f1cc51dcf19807f2c7e",
+  "# Contribution intelligence"
+ ],
+ "docs/ai/EVALUATION_RESULTS.md": [
+  87,
+  "d4385adc3495be7552289a5cb5528f92665d2c43da2f098325c5fc392eb88045",
+  "# Evaluation status — 10 December 2026 ICT"
+ ],
+ "docs/ai/EXECUTOR_PRODUCT_BOUNDARY.md": [
+  19,
+  "f88fbd395f8dd6150e146212bd53396be21c2aae9faa2b042a60aa94dee53bb7",
+  "# Disabled settlement orchestration"
+ ],
+ "docs/ai/GROQ_SETUP.md": [
+  27,
+  "226720077a523cfc0c224ea495e3536a999ab19173156e5de298bed72a4064b9",
+  "# Groq operator setup"
+ ],
+ "docs/ai/HUMAN_REVIEW_CHECKPOINT.md": [
+  19,
+  "d7f809942d4e7527f476b947d9da26753f9096a2996dc55839a7e96f9ac7bf83",
+  "# Human review checkpoint — synthetic demo, not a signed change"
+ ],
+ "docs/ai/LIVE_ACCEPTANCE_PLAN.md": [
+  46,
+  "43f35aa38f68142333b9b9aa50c5de7b87843bd7a1574683050ce3240122bd5f",
+  "# Bounded live acceptance continuation — prepared 9 December 2026"
+ ],
+ "docs/ai/METADATA_ASSESSMENT_REVIEW.md": [
+  18,
+  "569d21838fe91e31e29027c671fda461c0c2d32ac4c49c3c6805c3302d32799e",
+  "# One-request metadata assessment — owner-approved and consumed"
+ ],
+ "docs/ai/OPTION_ONE_PROPOSAL_REVIEW.md": [
+  51,
+  "acac160a5c5fd5993cbb8bb01e34c4fd9f09f29dd17b667cf92206162fdda991",
+  "# Option 1 — proposed new unfunded milestone"
+ ],
+ "docs/ai/RELIABILITY_ROOT_CAUSE.md": [
+  41,
+  "c16e458109bca4ce7231ae32f8c14d07a40a57d3fffcfe2a4d6cc57cc4e91862",
+  "# AI reliability diagnosis — 12 December 2026 ICT"
+ ],
+ "docs/ai/SETTLEMENT_MANDATE.md": [
+  47,
+  "c938a8db5c1f836b0fc705efb55117c89fb77186857f3e0e4f0b4270500c224b",
+  "# Settlement Mandate — security design for owner review"
+ ],
+ "docs/ai/UPSTREAM_RESEARCH_ANALYSIS.md": [
+  63,
+  "d6044306d3cdb43f38da636eca6a459fad6e8e2fff483f726ed794e397613512",
+  "# Research inspection — 9 December 2026"
+ ],
+ "docs/ai/benchmark-v2-freeze.json": [
+  97,
+  "fcb9bc91034c1f00c4142f6a7a9473c62b656e8b2594b44f114a237581487299",
+  ""
+ ],
+ "docs/ai/benchmark-v2.json": [
+  6524,
+  "2e8a04e9885e7c6879be6e6f621a97189291fc4a93c818b5e97102961e274ba4",
+  ""
+ ],
+ "docs/ai/benchmark-v3-freeze.json": [
+  118,
+  "adaa59558f2d8a441b90bedddcfb58ea9281c4e4125e79c63b3b6bdcbed917be",
+  ""
+ ],
+ "docs/ai/benchmark-v3.json": [
+  8423,
+  "c2e1bb996f5b617aa90682df9ae8b48c168984be13fc8656c68bb5ef378f58e0",
+  ""
+ ],
+ "docs/ai/evaluation-cases.json": [
+  28,
+  "398fa3cedc74db6288eab35733e3218b7935a674e59580b7d4da270fa48dc5bf",
+  ""
+ ],
+ "docs/ai/evaluation-partitions.json": [
+  9,
+  "684c72e0cbca3b28cd4257a875cc121a976d909351439209c92eb85694a5b8db",
+  ""
+ ],
+ "docs/ai/runs/alignment-version-followup.json": [
+  142,
+  "8724608a025a5ce92e8228e2c263fc8816e1065bf588a885afde6b97d5966afd",
+  ""
+ ],
+ "docs/ai/runs/final-budget-summary.json": [
+  31,
+  "9aab8cd6ae18a89aabc5f722ad4bce6485097ec695b5902c2840dada4eb90c43",
+  ""
+ ],
+ "docs/ai/runs/final-context-preflight.json": [
+  19,
+  "9bc50f4caebec63080dc1d7c5a4c459a8d5ab0466ea3ba9272e841751cf542a0",
+  ""
+ ],
+ "docs/ai/runs/final-project-followup.json": [
+  158,
+  "c0025f94033ec8a7f8ea2f976cf4a6be90c02d5ac1c2e9e8fa6c701b69c5f378",
+  ""
+ ],
+ "docs/ai/runs/final-project.json": [
+  63,
+  "62719ec952deda5f0eff4957f6572fa581df7f041c87a90e18ec2ff97cde30d1",
+  ""
+ ],
+ "docs/ai/runs/final-stage1-corrected.json": [
+  130,
+  "a9349cf647e459f7247e0c53e23bdb41ecab0f6dffc2eb4728954cf005dc848f",
+  ""
+ ],
+ "docs/ai/runs/final-stage1-schema-corrected.json": [
+  278,
+  "421487dece03343b2cc0850cc1dd6e56aae0803837e65748a41cc76270d838f3",
+  ""
+ ],
+ "docs/ai/runs/final-stage1.json": [
+  168,
+  "2ac614d408447936b78345b84634acc712a2b3bddfdde72966f05ba056676fd0",
+  ""
+ ],
+ "docs/ai/runs/final-stage2-corrected.json": [
+  394,
+  "e335024a29dd18482dae9abe50a5f19356fcbf2ea0b6a6e4c5ad7ceb9d63a72a",
+  ""
+ ],
+ "docs/ai/runs/final-stage2-semantic-review.json": [
+  13,
+  "ca9c45ed71afcd51ca4bad4241131cf79055b7bb2ed5a2d23c10a31a39444a3b",
+  ""
+ ],
+ "docs/ai/runs/final-stage2.json": [
+  151,
+  "e5412f5b58686f12bdc69e7373ce0b65e9a97d11384a3afddb8014b7db2570ff",
+  ""
+ ],
+ "docs/ai/runs/groq-b2-free.json": [
+  149,
+  "71044f663773a99fa3300bf268bfc287a7f1725a3c7f17480b467755c6ed0520",
+  ""
+ ],
+ "docs/ai/runs/groq-grounding-followup-free.json": [
+  144,
+  "5019d18ff955dfbc4b22ec4ce22a79d26e8e31cea7275c8ea7767afd7be4003e",
+  ""
+ ],
+ "docs/ai/runs/metadata-assessment.json": [
+  118,
+  "6adc8704dedc74c57eeebc66d6f38931e487a9c6b31c476bf5041d332767354c",
+  ""
+ ],
+ "docs/ai/runs/option-one-governance.json": [
+  99,
+  "f08bf9caa924d2502609179ad26feadb1aa9daa75e610d4c36b3cb0ba8e6ca3a",
+  ""
+ ],
+ "docs/ai/runs/option-one-preparation.json": [
+  183,
+  "16830c0e06d43ef1a92eb0090057e76e1b302d8743ba508cf8e7ff05419685ff",
+  ""
+ ],
+ "docs/ai/runs/product-comparison.json": [
+  1960,
+  "38eac016b04ffe7e3fa072c2e6532d6ebd59c59a3487a20d635adcb062f525c6",
+  ""
+ ],
+ "docs/ai/runs/product-project.json": [
+  164,
+  "0d522a1623e4581d6d3555dc168af231037ccdec583474d97885bbda8510ce16",
+  ""
+ ],
+ "docs/ai/runs/remaining-comparison-v2.jsonl": [
+  25,
+  "f610d2f0bcc50362624bfff1dc1c43ffa2dca14759f7b6b0eff077ed50e43860",
+  ""
+ ],
+ "docs/ai/runs/remaining-comparison-v2.summary.json": [
+  257,
+  "b61a253b7e698283c7b9582e0e8a50626e607dc2d0151bc5ef95d89e0389618e",
+  ""
+ ],
+ "docs/ai/runs/remaining-deadlock-offline-review.json": [
+  65,
+  "cc8918ea3d488e0d16ecd17313c252072bb899af3b0b9f159d3de93cd84ca0e4",
+  ""
+ ],
+ "docs/ai/runs/remaining-mediation-deadlock-v2.jsonl": [
+  4,
+  "56643be120bd486b3b158d5c643e86435ac881c9df29a3464918fb727affa90b",
+  ""
+ ],
+ "docs/ai/runs/remaining-mediation-deadlock-v2.summary.json": [
+  37,
+  "b08e91cf0b08891941942e00dfb6a21cf7e67cbdca106410aeac81b26b17291c",
+  ""
+ ],
+ "docs/ai/runs/remaining-offline-rubric-review.json": [
+  338,
+  "5df3c359cc10089fed2781363c19146e75e5a460b57f90919d64ef24f0f556a5",
+  ""
+ ],
+ "docs/ai/runs/remaining-validation-r1.jsonl": [
+  21,
+  "1baab0499411fbc74b42899682b297ca3eea9756dd5f1308ee703322cd283253",
+  ""
+ ],
+ "docs/ai/runs/remaining-validation-r1.summary.json": [
+  43,
+  "197eea17ca45f56f13b2346f5c1248509ce0f0621e4b42aedc38126c8b364a66",
+  ""
+ ],
+ "docs/ai/upstream-inspection.json": [
+  2197,
+  "2940b6d536e11aee8fdc2edc55de4cac6ba28ecf984f1fa3de95758d7569e3b6",
+  ""
+ ],
+ "docs/research/requirement-intelligence/ABLATION_RESULTS.md": [
+  15,
+  "10bbdb25f3fd8f0be43b5f348d557592ca7db2860c1b02baf971e5e872866b72",
+  "# Which intervention changed outcomes?"
+ ],
+ "docs/research/requirement-intelligence/ANNOTATION_GUIDELINES.md": [
+  11,
+  "e368568016f53749ce7080fc346748c2c27eaf0c58680ef1a7dfd6caa8af11d3",
+  "# Independent review kit · RI-1"
+ ],
+ "docs/research/requirement-intelligence/ATOMIC_DECOMPOSITION.md": [
+  15,
+  "79de8f2171bcf3d08ad8072029e56ad42e97cfb41b71e2642859d7ee05780d8d",
+  "# What counts as one action?"
+ ],
+ "docs/research/requirement-intelligence/BENCHMARK_PROTOCOL.md": [
+  13,
+  "ce75b43b8baf11d9bfdae095cc4f4ddbab9ffea51a30b97fb060353428c14fd5",
+  "# RI-1 pre-analysis protocol · 17 December 2026"
+ ],
+ "docs/research/requirement-intelligence/COVERAGE_VERIFICATION.md": [
+  7,
+  "e27a0d41714390f623f86e20a699743b62d5af80b86339dba79c849d66c8d323",
+  "# Coverage is directional"
+ ],
+ "docs/research/requirement-intelligence/CRITICAL_REVIEW.md": [
+  11,
+  "4d28f690f5b4959e32cf13169f341f6c18df3d3d95f55318659ba72d0d80de18",
+  "# Findings that could reverse the recommendation"
+ ],
+ "docs/research/requirement-intelligence/ERROR_ANALYSIS.md": [
+  15,
+  "94646e4667abbf6e5043e1aaf2c7a2f159d2ea87dbda6296a0400297fc785db0",
+  "# First failing stage"
+ ],
+ "docs/research/requirement-intelligence/EVIDENCE_RETRIEVAL.md": [
+  24,
+  "340b2fb77a2275dd4f239a165640a68df23ddde69315cc887547e4cddc9aa26e",
+  "# Evidence retrieval at fixed budgets"
+ ],
+ "docs/research/requirement-intelligence/EXPERIMENT_REGISTRY.md": [
+  37,
+  "4782e77f2c13590a485261290890e07158e154347606defc7806e9ae5358aa94",
+  "# RI-1 reproducibility ledger"
+ ],
+ "docs/research/requirement-intelligence/FINAL_REPORT.md": [
+  50,
+  "9b9e23054596c4089a0438282ecbf41f73389e8420cd001dbbdca297696948cd",
+  "# Requirement Intelligence · RI-1 findings"
+ ],
+ "docs/research/requirement-intelligence/HYPOTHESIS_REGISTER.md": [
+  16,
+  "5bf8f3da0d567e33b3d9b9c7d82b2c4ed792a597096eeccf96205c050de5e0d7",
+  "# Registered decisions and follow-up tests"
+ ],
+ "docs/research/requirement-intelligence/METHOD_DECOMPOSITION.md": [
+  18,
+  "32f462b8ee5812d13738a7d409a4f38c0aaa5d2f9c6ad2226b38e2730173d992",
+  "# Mechanisms under test"
+ ],
+ "docs/research/requirement-intelligence/METHOD_SELECTION.md": [
+  12,
+  "1e325091401f29bd7cf0a468392768f89bc7d616599da7afba5212424e365491",
+  "# Decision record"
+ ],
+ "docs/research/requirement-intelligence/QUALITY_COST_ANALYSIS.md": [
+  20,
+  "af09cfb42ec047e5d029da1e8fce516cffe076d292b43b3990d2bf74f75f9965",
+  "# Quality versus resource use"
+ ],
+ "docs/research/requirement-intelligence/REQLENS_FAITHFUL_ADAPTATION.md": [
+  20,
+  "be13f18da42a012acbc8f72c6b2259170253637e39f50332677245fe6d2c3ce4",
+  "# ReqLens transfer audit"
+ ],
+ "docs/research/requirement-intelligence/SEMANTIC_SCOPE_VERIFICATION.md": [
+  20,
+  "01d576ebf8b41bb9608fb228c4be3ba467cac8e770dee9fd6b6f2f96f66a53fb",
+  "# Independent scope verification"
+ ],
+ "docs/research/requirement-intelligence/SPRINT_STATUS.md": [
+  9,
+  "50ffde9d8d881320f52ba5c789e1151b8625da74319e06b77c1c9e40998dffa1",
+  "# Requirement Intelligence · RI-1 · 17 December 2026"
+ ],
+ "docs/research/requirement-intelligence/annotations.json": [
+  3738,
+  "47aaada2eb11ab3576d14c25d51a85ac898a1f97f5299bde027f485122d018a5",
+  ""
+ ],
+ "docs/research/requirement-intelligence/authored.psv": [
+  120,
+  "2d03cdf3b4fad2268d4e1339a2e67256e6d3e03a4cb4c0301ac69e5c4b3442f1",
+  ""
+ ],
+ "docs/research/requirement-intelligence/challenge.json": [
+  139,
+  "ea5d04a122fdd2cfcba7836a9a2212b0d0f3306b750a857ee633e28d67a6f621",
+  ""
+ ],
+ "docs/research/requirement-intelligence/discourse.json": [
+  165,
+  "574727fbfb8e3042f854469b16087b984788733964164766305def3083cabb4b",
+  ""
+ ],
+ "docs/research/requirement-intelligence/freeze.json": [
+  7,
+  "95b3d79d399c3e58c80f8e8b41043e74c1063a5725156ce8f93f68164c859c64",
+  ""
+ ],
+ "docs/research/requirement-intelligence/inputs.json": [
+  4830,
+  "13f317a8ac1562a5e0fd46bcab854983f4a46b1edd82cf714b5519493a4bdae2",
+  ""
+ ],
+ "docs/research/requirement-intelligence/review-A.csv": [
+  101,
+  "750fc98c9799b6d041a19ec569933b177a1d2525b5593fbf99a476fd41d763fa",
+  ""
+ ],
+ "docs/research/requirement-intelligence/review-B.csv": [
+  101,
+  "750fc98c9799b6d041a19ec569933b177a1d2525b5593fbf99a476fd41d763fa",
+  ""
+ ],
+ "docs/research/requirement-intelligence/review-format.json": [
+  34,
+  "d7096959dd114ec2e07fa5225ab49b938d105dfc055afd9257a8f3e74b08af2a",
+  ""
+ ],
+ "docs/research/requirement-intelligence/runs/alarms.json": [
+  349,
+  "5e97e764cce863316ccac9b104715a7ee5286fdab6028ff175fd6d1a2632a9c8",
+  ""
+ ],
+ "docs/research/requirement-intelligence/runs/challenge.json": [
+  1887,
+  "9df0c0b8a87a190abc8076bf45208c3b4aca306a9cc3d9242a8b2b0146a81949",
+  ""
+ ],
+ "docs/research/requirement-intelligence/runs/contract-ranking.json": [
+  1,
+  "e88cd8a0086130b28bf766164370e653d09d3acf362319614bb875e9699423b8",
+  ""
+ ],
+ "docs/research/requirement-intelligence/runs/contract-retrieval.json": [
+  331,
+  "4a1eddb625ef05507140a162f3ff6a5459faa1e8ca4ba641173d27a887c281c8",
+  ""
+ ],
+ "docs/research/requirement-intelligence/runs/development-baseline.json": [
+  1667,
+  "ed260fe530736c7b5bc7da1f18e1fea2182afdc1595890b59c3364c7ed784047",
+  ""
+ ],
+ "docs/research/requirement-intelligence/runs/development-coverage.json": [
+  3391,
+  "3d75a0f7ba0671842374673301d24bbaf4e7a046fa378e9d378fa8d5a6312ea2",
+  ""
+ ],
+ "docs/research/requirement-intelligence/runs/development-methods.json": [
+  17299,
+  "f4c55c3071e578279d1c6b129423868699c8fe19c686b3b018e2e62ed9287fc6",
+  ""
+ ],
+ "docs/research/requirement-intelligence/runs/development-ranking.json": [
+  1,
+  "0e440b48d4c8649de3c3ec3d311b3e668d97643759c86df419792cf4e0feefc7",
+  ""
+ ],
+ "docs/research/requirement-intelligence/runs/development-retrieval.json": [
+  265,
+  "d1ea855a2324916e3e1b883dd0ed22fd219300629d1c2881a053eb2b28e19900",
+  ""
+ ],
+ "docs/research/requirement-intelligence/runs/discourse.json": [
+  864,
+  "a421488617badc7ec3697f9566eb064e366a887153ff153dea75cbbbbfb76fd6",
+  ""
+ ],
+ "docs/research/requirement-intelligence/runs/live-score.json": [
+  627,
+  "d818422f505e4ae9cc2fa644cd2f3045e49bf38ab1c8bfef03b3df2e35c6c308",
+  ""
+ ],
+ "docs/research/requirement-intelligence/runs/live.json": [
+  672,
+  "1fee1006662f3447955a3f38866a385a51b3115260e354a626224c3acd71b48f",
+  ""
+ ],
+ "docs/research/requirement-intelligence/runs/upstream.json": [
+  134,
+  "d07e2c4ced34b2103dcce1443ed07d049e0fcae592dd516a47d2ecf823725079",
+  ""
+ ],
+ "docs/research/requirement-intelligence/runs/validation-baseline.json": [
+  656,
+  "e169456f3c32f8388311d4e41f066930c9cccfe36a0b1ea13fe80d455ce02ca3",
+  ""
+ ],
+ "docs/research/requirement-intelligence/runs/validation-coverage.json": [
+  1147,
+  "452158e99699bee02e3b6c3b7b36bbe428321799d0730e2b0028e99bfe2e19ec",
+  ""
+ ],
+ "docs/research/requirement-intelligence/runs/validation-methods.json": [
+  6252,
+  "e00690562eac844893052407ef48d4bf35bd6b4b9140c6defaa900bbe831d715",
+  ""
+ ],
+ "docs/research/requirement-intelligence/runs/validation-ranking.json": [
+  1,
+  "129610181329c42a70aa51a738e1f35f4a9210d12569eb5cef84eb63f28c081f",
+  ""
+ ],
+ "docs/research/requirement-intelligence/runs/validation-retrieval.json": [
+  265,
+  "5674e8a090a38431b5ac1ffd5ef7b43db5bbf85ef6b6526d0e6e1ff9d3473892",
+  ""
+ ],
+ "docs/research/ri2/.gitattributes": [
+  4,
+  "f9b927a0a33b34331da9a9bbfb6ebcfbe0bbd135a35ea2386305dc1bdc852112",
+  ""
+ ],
+ "docs/research/ri2/DECISION.md": [
+  30,
+  "df3f3f8dbd69466e46bc7ca3828f33b0241aaef9d87b0f59f84cb50fd468cf3f",
+  "# Lựa chọn phương pháp và đề xuất kiến trúc"
+ ],
+ "docs/research/ri2/README.md": [
+  18,
+  "046c27fa13266fe676d25df88471238ed07c7aaa6f779a531227ab8c35a496e8",
+  "# GuildFlow RI-2 · Trích xuất yêu cầu và trạng thái hội thoại"
+ ],
+ "docs/research/ri2/REPRODUCTION.md": [
+  54,
+  "34cf5f144f545dde8a0046297fcdb6fdda05bcb697d7e207ea80bdc680395551",
+  "# Tổng quan nghiên cứu và báo cáo tái lập"
+ ],
+ "docs/research/ri2/RESULTS.md": [
+  75,
+  "1892bc12bc94ba8937b380818fe529a8fd6210e3fb4c34df9a2a0e4a96396566",
+  "# Benchmark, ablation và phân tích lỗi"
+ ],
+ "docs/research/ri2/audit.py": [
+  76,
+  "779471ad3e9e11298a2e550e2bd9ffa9df48b42d70becdc9f3b0ed6c4ddfd584",
+  ""
+ ],
+ "docs/research/ri2/baseline.json": [
+  39,
+  "5172601a8c42ccc3529c743328d75b3ebfb502010314c57a1821da6c5b9cb916",
+  ""
+ ],
+ "docs/research/ri2/baseline.py": [
+  33,
+  "403cefa69040dc81d7459396e46a285d6480660898b439e46430abccb25edd61",
+  ""
+ ],
+ "docs/research/ri2/bench.py": [
+  235,
+  "dde2fbd1e8fdd40b99cb335dd9262685f420fd7ec39e39f6e364c4b5ecfc2e75",
+  ""
+ ],
+ "docs/research/ri2/dataset/DATASET_SPECIFICATION.md": [
+  34,
+  "9ba23fcf1b3f159f5c5eff692e11692bf342d7417774153c40464fd56d79d10b",
+  "# RI-2 synthetic dialogue fixture v1"
+ ],
+ "docs/research/ri2/dataset/audit_bias.py": [
+  33,
+  "245b02f190f44068078e8fd0c3b906a45f529c6213476e46801df5f910407f4d",
+  ""
+ ],
+ "docs/research/ri2/dataset/development.audit.jsonl": [
+  120,
+  "7769570e6a783ca163fd14ca87d2363e08da575a4f5e081be15c1d58e77677b4",
+  ""
+ ],
+ "docs/research/ri2/dataset/development.inputs.jsonl": [
+  120,
+  "3ad3a745c0400d3a4d7e14525bef30546be8f0f14ac720b324c69b08330026ad",
+  ""
+ ],
+ "docs/research/ri2/dataset/development.labels.jsonl": [
+  120,
+  "a8abe26440870c4fd05af26742993a55499dd117df70ad28eb086196b824009e",
+  ""
+ ],
+ "docs/research/ri2/dataset/freeze.json": [
+  11,
+  "55f843df86917620df4317df7f89f1dfe7b321fb0216509fdd055365cd207062",
+  ""
+ ],
+ "docs/research/ri2/dataset/generate.py": [
+  380,
+  "8659595469a8a3f108a82312d7e27dcbdf30347c31c2937a21ed7fb7deb75abb",
+  ""
+ ],
+ "docs/research/ri2/dataset/test.audit.jsonl": [
+  80,
+  "24de82304525fe653c804e91583f06cb2ae4c80c2176c8df076cfa6296a94f1a",
+  ""
+ ],
+ "docs/research/ri2/dataset/test.inputs.jsonl": [
+  80,
+  "147965ed175dd394d0fa2c8b8e2bfe8b3ce34c7f509c042a10f179716b09ae45",
+  ""
+ ],
+ "docs/research/ri2/dataset/test.labels.jsonl": [
+  80,
+  "3d1130fd6bb91b0de67a58c14caf5aa662aab67fa1301b857d15a8e3a1a612cc",
+  ""
+ ],
+ "docs/research/ri2/dataset/test_dataset.py": [
+  138,
+  "731c25d255cbdb7a260ac97cdc65bae4e79c266dbf1c603543ae928b366fe41d",
+  ""
+ ],
+ "docs/research/ri2/dataset/validation.audit.jsonl": [
+  40,
+  "aacdb3bd30dc69fd215072e051f4196104acf502bfe38852ab3e7880c5a9a59a",
+  ""
+ ],
+ "docs/research/ri2/dataset/validation.inputs.jsonl": [
+  40,
+  "49023bd3da084cb65471c0a377f67392e728f81ae26611a74fd456bcdd28049c",
+  ""
+ ],
+ "docs/research/ri2/dataset/validation.labels.jsonl": [
+  40,
+  "331bdee806f0c6beac44661fa2f06d30502d0befdb0b06a00088f73d64952689",
+  ""
+ ],
+ "docs/research/ri2/development.json": [
+  8536,
+  "fde32927f325e4248b178f69cdf96ba7cea71ede8221a2b2937065ef0581bfc6",
+  ""
+ ],
+ "docs/research/ri2/development.json.gz": [
+  18891,
+  "3b8a8efb719d255fadb0b1e28af35682063efb1add1f6d39411c790313878447",
+  ""
+ ],
+ "docs/research/ri2/dst/README.md": [
+  31,
+  "099e839d6ed1f14081c9da8e632b1f3a3d1b6ce23ba873eb359b2a26ccd10996",
+  "# Dialogue state tracking · component reproduction"
+ ],
+ "docs/research/ri2/dst/observations.json": [
+  66,
+  "043b0cb9fb911b37190293fc3dd92059eb090f859a58eca36d880129b26ef691",
+  ""
+ ],
+ "docs/research/ri2/dst/probe.py": [
+  162,
+  "7552ce60ba409fa42ac62aa994945099dd934649084fc6676ec0fa5cabccfffa",
+  ""
+ ],
+ "docs/research/ri2/errors.json": [
+  1648,
+  "d051fbf6fba4612050bb61bc65887a506d7a5f9c9f84193fdaaef77ca7f8736f",
+  ""
+ ],
+ "docs/research/ri2/extract.py": [
+  276,
+  "17885672ba61580d2d52075f1eae8eff00218df369e820b5db8f522ea314992f",
+  ""
+ ],
+ "docs/research/ri2/local_model.py": [
+  144,
+  "3bbe269b448f50bd763529f398f3485108a81fe7b9c646c686a36c24a3f855d7",
+  ""
+ ],
+ "docs/research/ri2/method.md": [
+  62,
+  "d2ea48e01379f45cbc334f59d34b609dc98c228fff1a69e3ace62d60b0efd4fe",
+  "# RI-2 · Independent methodology audit"
+ ],
+ "docs/research/ri2/pilot-hashes.json": [
+  9,
+  "d3bdf278c2eea4f3b7558c96f0aa55eb9969f0b9f4aa6664b68001106911b792",
+  ""
+ ],
+ "docs/research/ri2/pilot-replay.json": [
+  336,
+  "1adb9c5ecc45dee96b3482f96458e8f1e1bb5b88ee9975e96891108cf1f82679",
+  ""
+ ],
+ "docs/research/ri2/pilot/README.md": [
+  42,
+  "7e306d03da20b3c5c2b7ee0962686eb013e5cacc5b806ab164f7f541015ce38f",
+  "# GuildFlow RI-2: offline research pilot (2026-12-18)"
+ ],
+ "docs/research/ri2/pilot/RI2_PROTOCOL.md": [
+  47,
+  "ae5d4678987633212d4a05f87e6466fb34f28ced3c67b9ed5a5aa5f6e549570c",
+  "# RI-2 experiment protocol proposal — Semantic Requirement Extraction + Dialogue State Tracking"
+ ],
+ "docs/research/ri2/pilot/fetch_inputs.py": [
+  41,
+  "23dbd46735e8f0c739a33907f2f6c5c3334b910ff2203f3d53433fc5ee6600a6",
+  ""
+ ],
+ "docs/research/ri2/pilot/predicate_results.json": [
+  51,
+  "0ffcef691fce4b48bdf5a82c644d4f93aa334a0b724cf201361ff2c82be3ceac",
+  ""
+ ],
+ "docs/research/ri2/pilot/results.json": [
+  250,
+  "73b4af6b0d0bbfd2533104e0f8235732be40d1ed1abe2ab59d5a1da8c86753f0",
+  ""
+ ],
+ "docs/research/ri2/pilot/run_pilot.py": [
+  77,
+  "1d65619f4d430c15f17d465745288386afb9e545c47811aa39bb5254d9c6aa2a",
+  ""
+ ],
+ "docs/research/ri2/pilot/run_predicates.py": [
+  58,
+  "5584e129c61a7378aca3c8fe8b696fd55446a989305c0a1d1567a5568a80b48e",
+  ""
+ ],
+ "docs/research/ri2/qwen.json": [
+  2132,
+  "ca202fadda4fdfba895cc6607d89fed780914e1f66fefa1c18ab2bcc3cbdac16",
+  ""
+ ],
+ "docs/research/ri2/robust-test.json": [
+  187,
+  "22c2640ff76a1202952f35fa9974eb1359434c526fc443cf247c7c5ae81f9a65",
+  ""
+ ],
+ "docs/research/ri2/robust-test.json.gz": [
+  74,
+  "891df40e9031a9d53e3ace84a5b7844d88dce00841bb36941af3b3649e7ac8f0",
+  ""
+ ],
+ "docs/research/ri2/robust-validation.json": [
+  153,
+  "81eaad542bfee0bff2ae11a0cc769734831cdab4a015fa09c595d0ec53d26f7e",
+  ""
+ ],
+ "docs/research/ri2/robust-validation.json.gz": [
+  134,
+  "1e9fb51262ee6d5313917fb9c1c3723bc100761e5e3db1af7df4a446d2e0d87f",
+  ""
+ ],
+ "docs/research/ri2/robust.py": [
+  132,
+  "e4867dcd0ee57988cabdf47adc2dbc943d763bdffd9f7494dde84dfbd2f2d6df",
+  ""
+ ],
+ "docs/research/ri2/rotation.json": [
+  300,
+  "0ecb5e7e9f800a2a248c38b3b53d2816c3ec97687cf48852a25d0665ba38b1d5",
+  ""
+ ],
+ "docs/research/ri2/rotation.py": [
+  48,
+  "7f569cb7705392c487d3292a744757ec205dd7ca549838ed87727addaccc5acc",
+  ""
+ ],
+ "docs/research/ri2/security.md": [
+  49,
+  "cd851a1bce03637578e86d1a95ff79a321cd319e26c76c07eba68ae811e88dc7",
+  "# RI-2 · Kiểm tra độc lập về rò rỉ và an toàn"
+ ],
+ "docs/research/ri2/selection.json": [
+  14,
+  "6bdf2866a886a167e72facd25bb05e36614f1c5e891e4ba5a061941cfbd73bdb",
+  ""
+ ],
+ "docs/research/ri2/semantic/README.md": [
+  29,
+  "563dfc801b410d0999c8a0f8ad2f3537574dc5a9c8cc117cfaed61dfd860818b",
+  "# Semantic extraction · component reproduction ledger"
+ ],
+ "docs/research/ri2/semantic/components.json": [
+  5909,
+  "5eb9913faa82d5c4f9dd9ea0e88cbf1f903cbee86519507965907cd9baf9bacb",
+  ""
+ ],
+ "docs/research/ri2/semantic/components.py": [
+  139,
+  "2489571f6b55da2458fe69660988457d1030864e9680fb7a249c9fcdd40b056f",
+  ""
+ ],
+ "docs/research/ri2/semantic/propositionizer.json": [
+  132,
+  "4e21065b34898e0f24c88de51aeccece0de0fa320046aac9e77e931aa76d920e",
+  ""
+ ],
+ "docs/research/ri2/semantic/propositionizer.py": [
+  94,
+  "f022d7f6e4f8e3f7a973e7ca362ef350159c3453ee7d5071a3b7eafb60e9d16f",
+  ""
+ ],
+ "docs/research/ri2/test.json": [
+  7216,
+  "cc6c662892645ab8dbb62e000cdfc9486da57c32ec97c1b1e807232cfbe1df27",
+  ""
+ ],
+ "docs/research/ri2/test.json.gz": [
+  6127,
+  "8789a234ff8a7233c8748c883b2f10684277ebf6ace148eb83311ee7237f7fbc",
+  ""
+ ],
+ "docs/research/ri2/test_research.py": [
+  128,
+  "fdc168e14c451497641ea6e1822f631ad34e0be0e7237597894beee0293a8464",
+  ""
+ ],
+ "docs/research/ri2/validation.json": [
+  5680,
+  "303577ff7c0f70a37271e17662acfb61090ff1e7265fee42d26e822ac75af1b0",
+  ""
+ ],
+ "docs/research/ri2/validation.json.gz": [
+  3066,
+  "3f87e38b1b355587d9a4ef4b4debb973ba8cb4fa992beac8dd63821034e64174",
+  ""
+ ],
+ "docs/research/ri2/verify.py": [
+  94,
+  "0a9e90d03969a8d652be92160bdbaf9f0a9754e7498981728a86bfcc768f3ac1",
+  ""
+ ],
+ "docs/research/ri3/.gitattributes": [
+  5,
+  "9cc0e2b920a2a5b53587f23046809e67fad2f84b667c0208709f9169414bbc07",
+  ""
+ ],
+ "docs/research/ri3/01_RESEARCH_OBJECTIVES.md": [
+  7,
+  "37c25db3542e476b1e830f26f1a57edab57f0014956f8a37f235d41d66484231",
+  "# 01 · RI-3 research charter"
+ ],
+ "docs/research/ri3/02_DEEP_PAPER_ANALYSIS.md": [
+  20,
+  "0fcd55faff7a82048cdd1013888610222608d5dd0f216575bc0f60df5ec1b6e6",
+  "# 02 · Mechanism review"
+ ],
+ "docs/research/ri3/03_METHOD_REPRODUCTION.md": [
+  7,
+  "13f54cea3108152739c090d54eefdece8a58a07e4f33bcbf358c04332aae9f6b",
+  "# 03 · Replication boundaries"
+ ],
+ "docs/research/ri3/04_RESEARCH_COMPONENT_MAPPING.md": [
+  17,
+  "0c4895edd69b1db12ad28a30d97067db201676cadaceeb84bb8ceeb0a7d9bf42",
+  "# 04 · What each mechanism buys"
+ ],
+ "docs/research/ri3/05_HYPOTHESES.md": [
+  10,
+  "d3a2f90735c0fb90df51b3eb20585d839e5b5ba23ea02705391cdc2692413b81",
+  "# 05 · Ordered hypotheses"
+ ],
+ "docs/research/ri3/06_BASELINE_EVALUATION.md": [
+  9,
+  "f0e33c80436e62c2771c85e12746b367fe56f04a0107979d12b683d148d8ae9c",
+  "# 06 · Historical and matched baselines"
+ ],
+ "docs/research/ri3/07_DATASET_SPECIFICATION.md": [
+  33,
+  "441eac93ea7e0062fd947025afdfbfb73139dd7b1a2e185aaa49f3a0e9d589f2",
+  "# 07 · RI-3 provisional negotiation corpus v1"
+ ],
+ "docs/research/ri3/08_EVALUATION_PROTOCOL.md": [
+  13,
+  "f45203efacd270dc9922b42f38812db4995694be1308340962ecf964590e76bc",
+  "# 08 · Protocol v1 before GPU outcomes"
+ ],
+ "docs/research/ri3/09_MODEL_SELECTION.md": [
+  9,
+  "2cfbd0f126219129f7f215a68b227502a5adb5189c77523f801162f5fb57cbea",
+  "# 09 · Compute and decoding"
+ ],
+ "docs/research/ri3/10_EXPERIMENT_MATRIX.md": [
+  28,
+  "080f05d1ca3de7808139c57fc512d8ac5dbf6ca3dd898f74a1df3d9581a84ddd",
+  "# 10 · Authoritative matrix and execution status"
+ ],
+ "docs/research/ri3/11_COMPONENT_RESULTS.md": [
+  13,
+  "a9c94289a8ebf594ce45e084d95bf5c34e3c06c5d8b940eb399187ccf364c3f1",
+  "# 11 · Component results"
+ ],
+ "docs/research/ri3/12_HYBRID_EXPERIMENTS.md": [
+  18,
+  "793aa09ac54135538cd5e5fe81ed764c1be2b54ba409ca3ab78001993ba19d73",
+  "# 12 · Controlled combinations"
+ ],
+ "docs/research/ri3/13_ERROR_ANALYSIS.md": [
+  15,
+  "09a70261e0a28ef57cf0a1df46b3ff646309c0bad3e175196722e34381eda624",
+  "# 13 · Failure analysis"
+ ],
+ "docs/research/ri3/14_RESEARCH_DEBATE_LOG.md": [
+  13,
+  "464b7c420dc4b8b962049f8c765e04399de8ae17ed715a43ad91c967d9de4e51",
+  "# 14 · Debate and independent controls"
+ ],
+ "docs/research/ri3/15_ABLATION_STUDY.md": [
+  18,
+  "991dff4f31420bea096adbec2154b52760c0f71320a6552a68b77e1980211d32",
+  "# 15 · Single changes and limitations"
+ ],
+ "docs/research/ri3/16_GENERALIZATION_RESULTS.md": [
+  23,
+  "d610b6f91bd2372ec6c5a2f921fc6c1dccb65fbdcc487bf08bd529933d3145c7",
+  "# 16 · Frozen test, synthetic generalization"
+ ],
+ "docs/research/ri3/17_SECURITY_EVALUATION.md": [
+  9,
+  "91bdf803cd9d46d564ab1f9694c00e8952d224859d2c1ea8d312582dac1d8784",
+  "# 17 · Adversarial acceptance"
+ ],
+ "docs/research/ri3/18_COST_PERFORMANCE_ANALYSIS.md": [
+  17,
+  "fea2c5d1c876ca9ee0f42d2cf28743334ecb53bb50e967635180cf1be825e8ab",
+  "# 18 · Compute versus accuracy"
+ ],
+ "docs/research/ri3/19_FINAL_METHOD.md": [
+  16,
+  "2177731ac94f7d758b137affef8d4cc502528a0aaa8147c85b67f0c8a3c9b761",
+  "# 19 · Retain compact as a research reference"
+ ],
+ "docs/research/ri3/20_PRODUCTION_READINESS_DECISION.md": [
+  19,
+  "cd2d3940e511460a58275abf268b02d1b10c2e5f91c5ede299c35b8447b621f6",
+  "# 20 · HOLD"
+ ],
+ "docs/research/ri3/21_REPRODUCIBILITY_GUIDE.md": [
+  67,
+  "5dc7cb5b53aa79d2f49d17016972fb0fce30604b24137109b68a6f20d5deae72",
+  "# 21 · Reproducibility guide"
+ ],
+ "docs/research/ri3/README.md": [
+  33,
+  "19846238060c82e86f525b78ef653bcdcbde49ecee286cc629327b8bfa9e9ac5",
+  "# RI-3 · Hybrid semantic requirement intelligence"
+ ],
+ "docs/research/ri3/analysis/ANNOTATION.md": [
+  7,
+  "5ed2bf8542470f1fbb6c6b8243c6f1cb5f1a5851397dd7e359034eda0238c42a",
+  "# Independent annotation instructions"
+ ],
+ "docs/research/ri3/analysis/MEMORY_REVIEW.md": [
+  42,
+  "a8f4a2642e671b5ff8d6e67b8684d5052decd0983355f020cedae9bc0fca666c",
+  "# Reference retrieval · independent component diagnostic"
+ ],
+ "docs/research/ri3/analysis/atom.json": [
+  126,
+  "8e356dd03c1d556c989ed9f4e5fb596318bacce75e46dd62a1bb0c50f870cef1",
+  ""
+ ],
+ "docs/research/ri3/analysis/atom.md": [
+  40,
+  "520273443fdb955788685a13d477d61bca9c89c214e848b47d6df294664566df",
+  "# Atomic extraction audit · Dense X and Claimify"
+ ],
+ "docs/research/ri3/analysis/atom.py": [
+  88,
+  "5975a5d4e34c87bb471e31c9b32f646b66488091d25c3d3291663053825b5c5e",
+  ""
+ ],
+ "docs/research/ri3/analysis/blind.py": [
+  44,
+  "35f7109550cf69fdac7c3a701d46c17816d655ca02d91071221b8afaeced3b91",
+  ""
+ ],
+ "docs/research/ri3/analysis/boundary.json": [
+  753,
+  "85deae4e30546eca4abfe8ed190a38939a8ad393ef1e76385f68c7dd9849ca13",
+  ""
+ ],
+ "docs/research/ri3/analysis/boundary.md": [
+  17,
+  "3d0bf97515734e81c17162f75b617c9cf00e117422d667ba223fde1ce97f20dc",
+  "# Independent scope and evidence review"
+ ],
+ "docs/research/ri3/analysis/boundary.py": [
+  218,
+  "3087ace1d67b5783db046dd118563b1ce84edecddb542ec5265d141a79c0c4e7",
+  ""
+ ],
+ "docs/research/ri3/analysis/contrast.json": [
+  339,
+  "580296d1f4fff25694cf5b35f89cfe59899cc4bc55c2ea42981965e3c8806e80",
+  ""
+ ],
+ "docs/research/ri3/analysis/contrast.py": [
+  46,
+  "13f61898da7a5af8b2bff13e28e90b7b9289f6ced9c0536e0c0ce8a25c8f5c04",
+  ""
+ ],
+ "docs/research/ri3/analysis/diagnose.py": [
+  75,
+  "23aac5329b23629445934d2136676785d6a31b35817f2cb675d74c04ddd79de6",
+  ""
+ ],
+ "docs/research/ri3/analysis/learned.json": [
+  849,
+  "e91beef0536b503f7946087ca500aec966244545c3db1e4a79575728678eaf00",
+  ""
+ ],
+ "docs/research/ri3/analysis/learned.py": [
+  162,
+  "15ff1860da783b7c6383c4e40983b4f88b1b49da4fd212e1ddd716b66113e056",
+  ""
+ ],
+ "docs/research/ri3/analysis/memory.json": [
+  385,
+  "e054ce305a92e5f4d4ffcf2b5e947355b900c2116b3079ac42cf6fdad594370a",
+  ""
+ ],
+ "docs/research/ri3/analysis/memory_conflicts.json": [
+  94,
+  "4bb70159ed4bf31833d8de17dc9fa1be0807e0a36edfd45452876e59f107f4bc",
+  ""
+ ],
+ "docs/research/ri3/analysis/memory_conflicts.py": [
+  43,
+  "13e4ff326d25b2371f1ca99f5a19eac6e2ddcf2d7474597d23afeeabc548003c",
+  ""
+ ],
+ "docs/research/ri3/analysis/memory_eval.py": [
+  227,
+  "c2b10bbc38d27647830e18ebbe8b9ac1e411a59bec0e5fc83873b16738310383",
+  ""
+ ],
+ "docs/research/ri3/analysis/memory_results.json": [
+  4755,
+  "7027509ea5c553547d1c5c21e0b5eccd3cbef8276990b3b8b93e88c708258d77",
+  ""
+ ],
+ "docs/research/ri3/analysis/pair_audit.py": [
+  68,
+  "e79c78a8b7343d8175d929bb838922ee5b9ec4f908e4f7644e5252cbb2514ea3",
+  ""
+ ],
+ "docs/research/ri3/analysis/review.json": [
+  1100,
+  "4ef92f826ea98876f3ad50a0fe6869d46e3949ec3fc39ec2aa3c90424a55e854",
+  ""
+ ],
+ "docs/research/ri3/analysis/review.md": [
+  28,
+  "42ffbbb43c2ba601d80e75eb4f8a8bb2b859d8a216ceec58cacbb8d611b1b700",
+  "# Independent scoring review · HOLD"
+ ],
+ "docs/research/ri3/analysis/review.py": [
+  91,
+  "42212d24d74c38bbfd294682ae545d299d733faf67f7bd29c54764c8a9563af8",
+  ""
+ ],
+ "docs/research/ri3/analysis/schema_eval.py": [
+  185,
+  "85edb215c5bcc5949a90a581d161300891698050a5f197ea2f3f263ca9d92e7a",
+  ""
+ ],
+ "docs/research/ri3/analysis/schema_event.json": [
+  174,
+  "383156339c17071e802b73e25c59b4cec2196eaa0b8f030efb4604fc870cbb23",
+  ""
+ ],
+ "docs/research/ri3/analysis/schema_results.json": [
+  4151,
+  "2132fee1a020b37dddf580c5848b82d0c4a41eae4bad44ec67bfd7993e412b8c",
+  ""
+ ],
+ "docs/research/ri3/analysis/schema_review.md": [
+  30,
+  "4a6b96a5aa9c8ab9a0557b0e945d15eed7dbb6245db047b78ec5647870c9abba",
+  "# Distinguishing JSON validity from dialogue correctness"
+ ],
+ "docs/research/ri3/analysis/tables.py": [
+  172,
+  "1416b26673d61a37d68b8d6f21262ef12da2bab213189d4d626cdbb62887bb73",
+  ""
+ ],
+ "docs/research/ri3/configs/lock.json": [
+  54,
+  "0fe1e4100e47d1ce00f75204b26fd3d4a974de2867cf8bf91237b4a437ef68ee",
+  ""
+ ],
+ "docs/research/ri3/configs/model.json": [
+  1,
+  "b8d9bccfa9af3f473b32ec7e340f920d1cf66ca2ac0086cf37d767bf00931f29",
+  ""
+ ],
+ "docs/research/ri3/datasets/bias.py": [
+  93,
+  "0c8ab779d60176ce727af232f2a89316438b302358cd3c671583ca908cbc6e30",
+  ""
+ ],
+ "docs/research/ri3/datasets/dev.jsonl": [
+  6,
+  "372ff28eb2f67a62383eb60b2a0287b5f41971ff13bc6b06bf0b80d01dcd7d27",
+  ""
+ ],
+ "docs/research/ri3/datasets/export.py": [
+  25,
+  "1294f1e08710051cb8b65e26cea553e540e344b88d77bf3fb5ee08a1aa11c862",
+  ""
+ ],
+ "docs/research/ri3/datasets/freeze.json": [
+  50,
+  "794340400ddc32dd0eb7e43c5b858ec656baba48b1d83ae44474903d515725b6",
+  ""
+ ],
+ "docs/research/ri3/datasets/inputs/dev.jsonl": [
+  6,
+  "7fa542a657ede462f0afe844c6248f976c21a4234b0e37ecc90ac2991c16c967",
+  ""
+ ],
+ "docs/research/ri3/datasets/inputs/test.jsonl": [
+  14,
+  "25571bd09972412e50374c5e018a7ef6178760d6eb6c1aa0a5ec6499aac685eb",
+  ""
+ ],
+ "docs/research/ri3/datasets/inputs/val.jsonl": [
+  6,
+  "d1ce91ee0ef4b23949d9e9a30905942efdf4ab8b9a45a8fb765e418b44ea45d2",
+  ""
+ ],
+ "docs/research/ri3/datasets/test.jsonl": [
+  14,
+  "a8231adc916d9cd08cfe478d6d40e95d0dc44bb08c33e529079832170229c650",
+  ""
+ ],
+ "docs/research/ri3/datasets/val.jsonl": [
+  6,
+  "2fd34c0d9c5392702d506a4aab292a52d98256870b5090e40f27e08e3d3126d8",
+  ""
+ ],
+ "docs/research/ri3/experiments/check_lock.py": [
+  32,
+  "445b042ead17069f56bcdfd125240680eecf62081bb7720c66d24c3f827e3d8c",
+  ""
+ ],
+ "docs/research/ri3/experiments/controls.py": [
+  68,
+  "1420cd5298caea21337ae3756d7ad94c5027532d3b570f15dcbd2e49a46cfd69",
+  ""
+ ],
+ "docs/research/ri3/experiments/evaluate.py": [
+  284,
+  "1897f0a671bb2820259651f3d0e46b02b187f8784c413c1b3f3d59074e493a68",
+  ""
+ ],
+ "docs/research/ri3/experiments/pack.py": [
+  61,
+  "d91961d1b8cc82f1d8312705d0c5f163ca141312543c4672d94423881b31f6f8",
+  ""
+ ],
+ "docs/research/ri3/experiments/provenance.py": [
+  92,
+  "38c8a279737ad8b192b409b87099ad39e2bb53d121024365fad64d0ee59eca4c",
+  ""
+ ],
+ "docs/research/ri3/experiments/registry.py": [
+  222,
+  "27d39a422408410b42e82478f67cf961759fa4b062af1229dfdd8203c3fc6938",
+  ""
+ ],
+ "docs/research/ri3/experiments/run.sh": [
+  19,
+  "6fb7595cf1df65eb3dd16cb574b004615feaf52919654f0c7deb20635d78b1e2",
+  ""
+ ],
+ "docs/research/ri3/implementations/TRACKER_REVIEW.md": [
+  23,
+  "b6193b1992c48dc1377130a59b04592dbcc65e5bbdb5d43165f7c3c9f38e8d2b",
+  "# Typed reducer and controls"
+ ],
+ "docs/research/ri3/implementations/compact.py": [
+  201,
+  "0d511e22d889079c1b78c81982a99ab8bd93222150d244fa4248e8dfb1f0b0fd",
+  ""
+ ],
+ "docs/research/ri3/implementations/model.py": [
+  284,
+  "eb25c8207f692f516963e4b0106ab326e2d27a7e5afcd988b63d6f01f2790653",
+  ""
+ ],
+ "docs/research/ri3/implementations/test_tracker.py": [
+  147,
+  "f2a0a9b80ec73bcbb0d8dc4cd6e009e39750c87b76e3b12cf038b25b96c1ba18",
+  ""
+ ],
+ "docs/research/ri3/implementations/tracker.py": [
+  143,
+  "5107448af9256861a1575b75edc179cca0c4e24a1f273b9014986ff3bdd73aec",
+  ""
+ ],
+ "docs/research/ri3/implementations/tracker_controls.json": [
+  13,
+  "c44a90dc3d8233e636c8739c852226c88e57434d8bed7dceeebb21155ff5b07b",
+  ""
+ ],
+ "docs/research/ri3/predictions/dev-A0.json": [
+  1,
+  "63d57c998b55f017c89428a4ab65048a3280adc3e0f5712a023d4d2214e44d66",
+  ""
+ ],
+ "docs/research/ri3/predictions/dev-A2.json": [
+  1,
+  "7062c6a849ac5eeab3cd5e29a426c58983d288e7a47e7176e4f2ca6ef044314b",
+  ""
+ ],
+ "docs/research/ri3/predictions/dev-compact.json": [
+  1,
+  "a9f64acc415b8a37d8d5b63c893a740fb50fd0af7a3330aaf8f9e99aa826b57f",
+  ""
+ ],
+ "docs/research/ri3/predictions/dev-current.json": [
+  1,
+  "54eff4760be0351716991279884f2b0d6aa22b8068c7808fdff63b856001a61e",
+  ""
+ ],
+ "docs/research/ri3/predictions/dev-direct.json": [
+  1,
+  "f486ca1d1fcd8e2dcf0f47a92ad3dbea3a6b0875d70471beb8d05071f43f0b87",
+  ""
+ ],
+ "docs/research/ri3/predictions/dev-empty.json": [
+  1,
+  "105d674ff734ce3471e8f68fbdd352813bccf109a0685300ebf7bd4847d285a4",
+  ""
+ ],
+ "docs/research/ri3/predictions/dev-flat.json": [
+  1,
+  "d48eedbf789f9543d415575d115d08443c64903eb4210d8f79a4080c687024de",
+  ""
+ ],
+ "docs/research/ri3/predictions/dev-flatdemo.json": [
+  1,
+  "c973e6f69c44fe1ed15c8d19e8b708685e865dec108759d3de84a3c016eabf73",
+  ""
+ ],
+ "docs/research/ri3/predictions/dev-flatref.json": [
+  1,
+  "a39fa8f764c867399ecf2e4ba8bc31982e0b27014abff1c489906cf79b841dcc",
+  ""
+ ],
+ "docs/research/ri3/predictions/dev-gate.json": [
+  1,
+  "a386ffc00496211fe5474929b927595a44a0b012030aab92201737c14fc8aa1a",
+  ""
+ ],
+ "docs/research/ri3/predictions/dev-oracle.json": [
+  1,
+  "cf4c555853291213ac0fd9abc295a478fdf5d5fa33cc5723c651135547207f58",
+  ""
+ ],
+ "docs/research/ri3/predictions/dev-select.json": [
+  1,
+  "8fbcdf053e50c260579bc8e54d5241884ed71897ac896c4f2b877c6fcb731c75",
+  ""
+ ],
+ "docs/research/ri3/predictions/dev-zero.json": [
+  1,
+  "4b6218585d8cb71425a211b6137f19a53fce2b7ef5fc83058452a0d6cf845f94",
+  ""
+ ],
+ "docs/research/ri3/predictions/test-A0.json": [
+  1,
+  "d888eec4195d1ad4c6abc3c5a0c6425301619475034e8e61520486d20544438e",
+  ""
+ ],
+ "docs/research/ri3/predictions/test-A2.json": [
+  1,
+  "0d4edd438498839c0d849f41891e321659f910f8dbb2b7c900d531f33d4c6846",
+  ""
+ ],
+ "docs/research/ri3/predictions/test-compact.json": [
+  1,
+  "920913b5f26b11ab208a2852e666327a601ced836eee93669d2a11cb3e7d537e",
+  ""
+ ],
+ "docs/research/ri3/predictions/test-direct.json": [
+  1,
+  "6ae56b5657617ab580d4cd9bd2732ce4adca5dbb8f17c1977fc3e5b2b5f36afa",
+  ""
+ ],
+ "docs/research/ri3/predictions/test-empty.json": [
+  1,
+  "ec84c0f4125e8c3b5d486f372f888e38e54b613f79b3628be9c8c9d072b29f2b",
+  ""
+ ],
+ "docs/research/ri3/predictions/test-oracle.json": [
+  1,
+  "77eb7b9dd743aa849939d192cc34bb1c121efc8bc2839833658dc7e72e9a7ae6",
+  ""
+ ],
+ "docs/research/ri3/predictions/val-A0.json": [
+  1,
+  "b1a518ba13e476bb13c0ea86e04c74c264a891f1826692b61b31787942eb3179",
+  ""
+ ],
+ "docs/research/ri3/predictions/val-A2.json": [
+  1,
+  "ee04b03e3e77baa8b97ab91b0f9973167cbb7c5d35f22b58a02d0fc33a30a315",
+  ""
+ ],
+ "docs/research/ri3/predictions/val-compact.json": [
+  1,
+  "bef4b70f73d99cd5b65a907216469ecca5151caa752383f544e627b23ca13a24",
+  ""
+ ],
+ "docs/research/ri3/predictions/val-direct.json": [
+  1,
+  "e136b8fc938878e326e3f4e39af4a8b38756371eb1c75947f9e7fc01dd58ccf7",
+  ""
+ ],
+ "docs/research/ri3/predictions/val-empty.json": [
+  1,
+  "20315202750a36a03e429c4afac02702a39bd3a2ffc718d09ad496a0e371c82d",
+  ""
+ ],
+ "docs/research/ri3/predictions/val-flatdemo.json": [
+  1,
+  "b3a81a7cad12d4ef6bbc5663b02ce6e9871df0e74e7d189697d16f70e7dc8721",
+  ""
+ ],
+ "docs/research/ri3/predictions/val-gate.json": [
+  1,
+  "90e832f817cfdbf382b96e4ee83b3dd326ee0662a3037ec605b7f495df9c6c79",
+  ""
+ ],
+ "docs/research/ri3/predictions/val-oracle.json": [
+  1,
+  "32080403f6c29e3b7847330fef88271a936ee8197c0af00170220e96507371da",
+  ""
+ ],
+ "docs/research/ri3/prompts/compact.txt": [
+  12,
+  "489e6fdc05901db2ab292940fdafe9607709a6e901382309f21df753a7ce9b23",
+  ""
+ ],
+ "docs/research/ri3/prompts/demos.json": [
+  10,
+  "7dc9a1fdc081508742a095ec6bee47fc58acc4c6ac13f58b3c92123f0da947a5",
+  ""
+ ],
+ "docs/research/ri3/prompts/examples.json": [
+  8,
+  "2b79343a75aa256bc62c486f007fbfa24f1c11e7e68b839b5a229ce713b809bc",
+  ""
+ ],
+ "docs/research/ri3/prompts/instructions.txt": [
+  5,
+  "81fa1ba22b10d3b716a0ecb01bb31e9a644fcca38935de2631f31376b25e6fb9",
+  ""
+ ],
+ "docs/research/ri3/results/dev-A0.json": [
+  1907,
+  "17760e5fc023aee8f2375f54cb7b4cb00579bc5da32770c72909d31dc052e9ef",
+  ""
+ ],
+ "docs/research/ri3/results/dev-A2.json": [
+  1802,
+  "477ece3beda4bba2280150f303a0096231b43d0f1a3411bcc801da85bdaa301f",
+  ""
+ ],
+ "docs/research/ri3/results/dev-compact.json": [
+  1876,
+  "bdbbb5fec9508dcb51b2456d0f67c1f1f78d9059ad7da37b311ff68aff793d8f",
+  ""
+ ],
+ "docs/research/ri3/results/dev-current.json": [
+  2036,
+  "2ce48c1bfdb63a57335cc083ec30eb15fb75d724342534666fb84b85e852f58f",
+  ""
+ ],
+ "docs/research/ri3/results/dev-direct.json": [
+  2021,
+  "914ca7c29fba4a9b2d1a53afd625f1e12495c520172773d2f90ff1e345270e33",
+  ""
+ ],
+ "docs/research/ri3/results/dev-empty.json": [
+  1847,
+  "eda1f0e912505f19f395fbfff90548da69b89d09edf69581262078b8002b4d8a",
+  ""
+ ],
+ "docs/research/ri3/results/dev-flat.json": [
+  1876,
+  "abefc8515c2447c27e375c57237d0408c984c774ad8c7e4c041db60f257f0e50",
+  ""
+ ],
+ "docs/research/ri3/results/dev-flatdemo.json": [
+  1846,
+  "a87951a226f2e5f27c8a5c884eba641e5deb05560dc01dc0db8915f62a71ed96",
+  ""
+ ],
+ "docs/research/ri3/results/dev-flatref.json": [
+  1891,
+  "82f3270b42d66c2d55e0c655c9663ee5e9099f0f4223ac61a34be2f50ea62c66",
+  ""
+ ],
+ "docs/research/ri3/results/dev-gate.json": [
+  1866,
+  "75113e76fb9642b1fe02f695d1f2b7e1e465dbbdb59d296d271b96b8796e51f1",
+  ""
+ ],
+ "docs/research/ri3/results/dev-oracle.json": [
+  1473,
+  "0c590751bbe11b7b6ce2e4932aa124009a1d7e88f57cd6975720f6b048d6bcef",
+  ""
+ ],
+ "docs/research/ri3/results/dev-select.json": [
+  2021,
+  "4862a847093ca2063aa0ecece2d11f13cf2125b37ec01efcb749daff1a81ffd1",
+  ""
+ ],
+ "docs/research/ri3/results/dev-zero.json": [
+  1991,
+  "98205a79b99ee2df17b6bbb9b46fae3390c2ee2337839b681d7d0f21b5c184e3",
+  ""
+ ],
+ "docs/research/ri3/results/dev.md": [
+  95,
+  "c5ad41a3b907a1e6e5a7af5ce606bfc97900a010d7561688b4e71384140c3adf",
+  "# dev · frozen prediction readout"
+ ],
+ "docs/research/ri3/results/diagnostics.json": [
+  498,
+  "2bd9a64336f4be1124510231b21f66d8bb770bffff917564c2dbdd9f7df5ebe0",
+  ""
+ ],
+ "docs/research/ri3/results/links-dev-compact.json": [
+  415,
+  "c277d8e816ccac9258ec5f5c487a38a576c5196217a668a3949c11853870d98c",
+  ""
+ ],
+ "docs/research/ri3/results/links-dev-current.json": [
+  66,
+  "2dc09569376f703208cccf6f9c62221d4f8d24a0acda6854de909b73d46deebb",
+  ""
+ ],
+ "docs/research/ri3/results/links-dev-direct.json": [
+  66,
+  "15e5a90a82381663f2c3fd37a82abade31163c13827aa61057573d9f1951d57d",
+  ""
+ ],
+ "docs/research/ri3/results/links-dev-flat.json": [
+  562,
+  "62deeac3a38a9caaf57f3e8d239cf07a1b4b7939a64349ac9cf9be08d71e2fa6",
+  ""
+ ],
+ "docs/research/ri3/results/links-dev-flatdemo.json": [
+  626,
+  "781ef3a58f56353b73f44f95b4e052fcb5fed6185a5acd3045397a770c2dd6d0",
+  ""
+ ],
+ "docs/research/ri3/results/links-dev-flatref.json": [
+  644,
+  "ae36d6c2132f2693e41bf97f00a5ed222d5d4dba33d41cbb0795e1693b49caa1",
+  ""
+ ],
+ "docs/research/ri3/results/links-dev-gate.json": [
+  479,
+  "a99904c5fb57e5e67099f5f6b9bc03d9c088fa3644678179bcbc88d6169aafae",
+  ""
+ ],
+ "docs/research/ri3/results/links-dev-select.json": [
+  66,
+  "505017eb76985ee0803f242fe2b9a786b98d14d0b3a3e4f11afa6109026851c4",
+  ""
+ ],
+ "docs/research/ri3/results/links-dev-zero.json": [
+  57,
+  "9956afb1f75201e8bf8523cc8107297ae28bf0ab2c4b6f79e03bfec270539113",
+  ""
+ ],
+ "docs/research/ri3/results/links-test-compact.json": [
+  1234,
+  "38d21c51c9dbf5b15954b1601ea5cc7a05f1c41281ac63ece1ddae2a8572780a",
+  ""
+ ],
+ "docs/research/ri3/results/links-test-direct.json": [
+  465,
+  "f09ada79455d17cc62e59e6a90c4ae62b65b0a6dd22e4ee81b07f716ea771453",
+  ""
+ ],
+ "docs/research/ri3/results/links-val-compact.json": [
+  496,
+  "615b8140cdf12e1827befc4ba480e8d35fbd4fc477ebd2b9a12f7212c1465ada",
+  ""
+ ],
+ "docs/research/ri3/results/links-val-direct.json": [
+  107,
+  "5c18111b8a471ae3766f9bd8da00a7c1a43ff6b55a94c5ee3e8f329d852ec7de",
+  ""
+ ],
+ "docs/research/ri3/results/links-val-flatdemo.json": [
+  692,
+  "cf731ff7c2303cbc4e4ed10d785a95b7a8b8b4c87a4ec20a6972aa284bd708d4",
+  ""
+ ],
+ "docs/research/ri3/results/links-val-gate.json": [
+  354,
+  "92cee2b13b56c8e55b003da1497ac51ca77f14abd99d856b3ebb7e37ef88374e",
+  ""
+ ],
+ "docs/research/ri3/results/pair_audit.json": [
+  548,
+  "951e41d60a6afcd646d2048a660c0f269828c1763aa6852759d122d3a65c0a64",
+  ""
+ ],
+ "docs/research/ri3/results/paired.json": [
+  57,
+  "eaf4c20b26c53db2f6fe90ff0d626f0abe29083fd0581eed65ba4e4ee7112d6e",
+  ""
+ ],
+ "docs/research/ri3/results/registry.json": [
+  1326,
+  "290e1e42dc24627492d49ce2d279e2cd90bb5747ea23c053d5e10072fbf9715e",
+  ""
+ ],
+ "docs/research/ri3/results/test-A0.json": [
+  3113,
+  "fd122d02c39a60cc2435cf8f8d39d3b335b66bc4ef611afd9e2cefbbc14e85a2",
+  ""
+ ],
+ "docs/research/ri3/results/test-A2.json": [
+  2693,
+  "0a0aa81670138eb69dae81e597f727560b731a0eedad3b5b18711703922e66d4",
+  ""
+ ],
+ "docs/research/ri3/results/test-compact.json": [
+  2694,
+  "9bc4dde6ede15fe27f1136fc5a5be8490e149b3633eccd556e7f66680101b7a5",
+  ""
+ ],
+ "docs/research/ri3/results/test-direct.json": [
+  3194,
+  "9c93639185cb715804999edf389ed7f009a495c309f6e5375af64b826a00e26a",
+  ""
+ ],
+ "docs/research/ri3/results/test-empty.json": [
+  2723,
+  "2b5f69fa8d6080dbc646871c14aa641c7a0f4836195de8bc83a3a97ad1eca52d",
+  ""
+ ],
+ "docs/research/ri3/results/test-oracle.json": [
+  1835,
+  "39a678b3da2fba58d6599617de988afd1b810d9661d854473eb712c19ddc2b96",
+  ""
+ ],
+ "docs/research/ri3/results/test.md": [
+  46,
+  "7fec81f444dfe8e2489514b2b2189c0364651601dc3af2c772622cc17e70aa6f",
+  "# test · frozen prediction readout"
+ ],
+ "docs/research/ri3/results/val-A0.json": [
+  2045,
+  "478b19e3a6740e1e03fb965e8406cbb7a54418b0335288d4bdd8cd2ad7df44c5",
+  ""
+ ],
+ "docs/research/ri3/results/val-A2.json": [
+  1910,
+  "865a4f634a8f0983a69181004e85cf0f51b463c177085f414fb652f4df4363d1",
+  ""
+ ],
+ "docs/research/ri3/results/val-compact.json": [
+  2004,
+  "89a1900becb01746e49aa00123d8e2c373199da504d7a9e73fa16e13ca37305c",
+  ""
+ ],
+ "docs/research/ri3/results/val-direct.json": [
+  2129,
+  "c857219ed620bc8868ae09e50e063ca69cfecb8ee55ee66d55960f45b1df2fa1",
+  ""
+ ],
+ "docs/research/ri3/results/val-empty.json": [
+  1925,
+  "e02abed60c7c779855ddaa477cf06e9401640796178e38fef0175627662d0791",
+  ""
+ ],
+ "docs/research/ri3/results/val-flatdemo.json": [
+  2029,
+  "a572e5f5339dc61f1802b2f3efe7f7f6c30407fc5fd0b9b428e8cb79377eb82c",
+  ""
+ ],
+ "docs/research/ri3/results/val-gate.json": [
+  2054,
+  "5126314ab6a78518802fc534afa821b7c3b028a45e23f4538ca63169202f273d",
+  ""
+ ],
+ "docs/research/ri3/results/val-oracle.json": [
+  1547,
+  "e4db32288c28a0485f2a2ed8331152211fe9bcf8a840aebc943a9f4553829183",
+  ""
+ ],
+ "docs/research/ri3/results/val.md": [
+  60,
+  "466264221fc23dc47153804e91e7b67ad84b4e9d4552b8a1ba3dc9f2929f1317",
+  "# val · frozen prediction readout"
+ ],
+ "docs/research/ri3/tests/test_archive.py": [
+  79,
+  "a7bb75539f7769bf9d168f37b48c8a1d8323ce1a5f486f8bbf4c8b7fa019bd52",
+  ""
+ ],
+ "docs/research/ri3/tests/test_ri3.py": [
+  156,
+  "bfc2edec5eeba68c57b68155de085bb36796a14ac089393dfc8aa7d0d8e8ee16",
+  ""
+ ],
+ "docs/research/ri4/.gitattributes": [
+  5,
+  "22f3c19a176e4ac2c24b22fcec725381ddda30dcbe882fab2fed068bd925a320",
+  ""
+ ],
+ "docs/research/ri4/.gitignore": [
+  4,
+  "142f3d574b0e7bca5ea826db9ddbc80f64c6f35639027a1217fcd0e6860373bc",
+  ""
+ ],
+ "docs/research/ri4/01_RESEARCH_OBJECTIVES.md": [
+  7,
+  "c6ab258aec3711987c356ae84ffb0764d6d421fa1f09110b553a995550124293",
+  "# RI-4 · Research charter"
+ ],
+ "docs/research/ri4/02_PREVIOUS_WORK_AUDIT.md": [
+  10,
+  "07d1f8a38813cd09d6472de74a261630d8277a8ecec46b2f228fcffd1031b4e5",
+  "# Evidence inventory and implementation audit"
+ ],
+ "docs/research/ri4/03_ROOT_CAUSE_ANALYSIS.md": [
+  7,
+  "e4f061ad7b565600346dfa5cb077a28553d336b57671839cebfe588a103037c8",
+  "# What breaks a dialogue"
+ ],
+ "docs/research/ri4/04_DEEP_PAPER_ANALYSIS.md": [
+  11,
+  "198d7420622879ca2bfc2c3d8197cbd60105a703cf6acba0adc6097e37ad75d8",
+  "# Mechanism analysis"
+ ],
+ "docs/research/ri4/05_METHOD_REPRODUCTION.md": [
+  7,
+  "4010e31f308d08ffb3cfb94372dad499032daf84536d1e8077b0089288ba8c5b",
+  "# Reproduction scope"
+ ],
+ "docs/research/ri4/06_TOEG_ARCHITECTURE.md": [
+  35,
+  "9c18d737fdb4f861a87fc5a981eff37ecdecc7aebad5f83e78333c9b590d8676",
+  "# 06 · Temporal obligation and evidence graph"
+ ],
+ "docs/research/ri4/07_REQUIREMENT_REPRESENTATION.md": [
+  29,
+  "f4bbabc358ec010fc2452a04becbcb48f42c1efcb72fa2c23743efd5bf13997e",
+  "# 07 · Atomic requirements and modifier scope"
+ ],
+ "docs/research/ri4/08_SEMANTIC_EDITING_METHOD.md": [
+  40,
+  "6c9196979997e2a2ac4dcc9a5f7a69d4be6bb5347ac7723d7df1b292b7c1c7ba",
+  "# 08 · Field edits, stale proposals and recovery"
+ ],
+ "docs/research/ri4/09_DATASET_SPECIFICATION.md": [
+  23,
+  "084fbed767c7ad4d0923f08abf6213201dbd2a3240a64b6bc49c442ccf888743",
+  "# 09 · RI-4 v1 synthetic benchmark"
+ ],
+ "docs/research/ri4/10_EVALUATION_PROTOCOL.md": [
+  9,
+  "51dc91f14c61c73a81e09c796480f18faa8406fb0c1aaba3d826a88ca41e598b",
+  "# RI4 v1 · Pre-run evaluation contract"
+ ],
+ "docs/research/ri4/11_BASELINE_EVALUATION.md": [
+  5,
+  "f6c3dce27ea8219033ad05c1683a699252eba4b732475131b909301eaf7bb34d",
+  "# Stronger controls on fresh data"
+ ],
+ "docs/research/ri4/12_ORACLE_EXPERIMENTS.md": [
+  21,
+  "99292282a4d0bc1bbc0eb91404d2da96f04292efd1f70acc4cd252f60fadaa0c",
+  "# Counterfactual replay before architecture search"
+ ],
+ "docs/research/ri4/13_COMPONENT_EXPERIMENTS.md": [
+  17,
+  "88096d0651c8f6f05d7090d9080eaacc3a654d405290e6c21b44127a66ea4a74",
+  "# Component ledger"
+ ],
+ "docs/research/ri4/14_HYBRID_ARCHITECTURES.md": [
+  22,
+  "e16b8f7462269d65e0dfcb987deb4dbc955c269c2fcbfd20a89c035101f1e005",
+  "# What actually runs"
+ ],
+ "docs/research/ri4/15_EXPERIMENT_MATRIX.md": [
+  13,
+  "645a5bd9ac5cd34e4a0adf704f3e87f60220ae9c73684533b4716d5a782a5928",
+  "# Registry and experimental order"
+ ],
+ "docs/research/ri4/16_MULTI_AGENT_DEBATE_LOG.md": [
+  16,
+  "17e40ac70ae92abf610c4689cf637996a2ea684c992742688171f7e28aaafbbd",
+  "# Research disagreements"
+ ],
+ "docs/research/ri4/17_ABLATION_STUDY.md": [
+  24,
+  "0dae527e169cffbccefe46970a4f0b766666e3c7664574b58b03a150e24ffd6d",
+  "# Ablation on the development split"
+ ],
+ "docs/research/ri4/18_LONG_HORIZON_EVALUATION.md": [
+  58,
+  "0a83b227afdb5b45fcc3ca34f44078ea1470c58801cab9543b9a4d7458a91d81",
+  "# 18 · Conditional long-horizon retrieval"
+ ],
+ "docs/research/ri4/19_GENERALIZATION_RESULTS.md": [
+  26,
+  "b9376ee027512e6b4094d6899fc2ed2efcbb3cfd6e18bd181d412eb0697bc384",
+  "# Locked results on six fresh projects"
+ ],
+ "docs/research/ri4/20_SECURITY_EVALUATION.md": [
+  31,
+  "07d2e3da60da1f6078adf7fe26169be95bd7023ab35e0065c001e9d001abb3e4",
+  "# 20 · Semantic integrity under controlled mutations"
+ ],
+ "docs/research/ri4/21_COST_PERFORMANCE_ANALYSIS.md": [
+  12,
+  "18c1b43eabb649cdb28f3f2ef3f3fe11fd04edc3a32eded370b33f5c4ce5395f",
+  "# Quality and cost"
+ ],
+ "docs/research/ri4/22_FINAL_METHOD.md": [
+  14,
+  "37763bb80fe8d3e7d4eedda40f6f69b9a00075312419a75dcad8192a5ed3d4ca",
+  "# Research reference remains B1"
+ ],
+ "docs/research/ri4/23_PROPOSED_PRODUCT_INTEGRATION.md": [
+  11,
+  "0851925627c5fd935646ce63162a82554da698d6ce621b5ed2f0b49a3c6a2096",
+  "# Proposed integration after review only"
+ ],
+ "docs/research/ri4/24_PRODUCTION_READINESS_DECISION.md": [
+  18,
+  "848b506c7eabe6a20317439cce50ff7c8391d228de5f4ddfbe62cd6caee3c4fa",
+  "# HOLD for both shadow and production"
+ ],
+ "docs/research/ri4/25_REPRODUCIBILITY_GUIDE.md": [
+  51,
+  "dfb5a00a1836a720b336f633082fb5a787270d87067d270b34f9929584541c5a",
+  "# Replaying RI-4"
+ ],
+ "docs/research/ri4/26_CONTINUATION_CHECKPOINT.md": [
+  17,
+  "1d2bb32da89f4f660b01f267aff6f194b79de2ce63c91835a8483cecfaca51e6",
+  "# Resume here · RI4 v1 is consumed"
+ ],
+ "docs/research/ri4/COMPONENT_LEADERBOARD.md": [
+  15,
+  "ca0e4d6305f671057a818201ff1053f5e5191a1e24e4ee7d5a0ddcb454f926db",
+  "# Component and architecture decisions"
+ ],
+ "docs/research/ri4/HYBRID_SEARCH_LOG.md": [
+  6,
+  "77a2bc176f1ba9479411c85c8c095b09bb4b394740c4f6ea7ec0defb4620fde5",
+  "# Sequential decision log"
+ ],
+ "docs/research/ri4/README.md": [
+  38,
+  "1daceb18b082f72d975c2882a5437eed6f3b1d49bee3a6959d161c99e51e6346",
+  "# GuildFlow RI-4 · HOLD"
+ ],
+ "docs/research/ri4/REJECTED_METHODS.md": [
+  9,
+  "7cfce19502a697c9ad2b086089a8d1a12f4ccbd3647ba149f0e825e250957258",
+  "# Negative results retained"
+ ],
+ "docs/research/ri4/RESEARCH_COMPONENT_REGISTRY.md": [
+  30,
+  "353172bd47a327066461461218f4cc65e3be2dfb0e6eff6e521f15d8ada38e71",
+  "# Mechanism ledger"
+ ],
+ "docs/research/ri4/RESEARCH_TO_IMPLEMENTATION_MATRIX.md": [
+  21,
+  "9dfc6a69fb47b4e0a8cc064dab37bbfaa9782aa41419a1601c0771a2fb9b78e5",
+  "# From source to decision"
+ ],
+ "docs/research/ri4/alternative/README.md": [
+  19,
+  "2e6ab0ad65982e46e047cda1cc3d2b2ed5414aed594b0f1c3e14b664722b8f20",
+  "# G · Flat edit pointer as a competing hybrid"
+ ],
+ "docs/research/ri4/alternative/probe.json": [
+  1293,
+  "ee267da6cc78a3563e9cad82b61d3bc14e6edeb8c775bf11ca6eac932d475e3a",
+  ""
+ ],
+ "docs/research/ri4/alternative/probe.py": [
+  116,
+  "bcf5d0169523df5d8fe92ac639f561504c2eed50554595254da2fd4705a5add4",
+  ""
+ ],
+ "docs/research/ri4/analysis.py": [
+  152,
+  "c51894a8e2d94aed02879a76c7f32868a80f0fd1b190652d6fb5b487df1786ac",
+  ""
+ ],
+ "docs/research/ri4/atoms/probe.py": [
+  247,
+  "f749cd33159744ccd69e5367d5825a8d23ac1c63e52ea3b849336b15334d8418",
+  ""
+ ],
+ "docs/research/ri4/atoms/results.json": [
+  3104,
+  "204ef0f8907d5f334efd072d151703d841fe87edfe647f40a516efdb7cc35953",
+  ""
+ ],
+ "docs/research/ri4/audit_delay.py": [
+  62,
+  "e164ce56854ecaed8f1a3ea5adfed00f916892f2667d68946e88288b736c4231",
+  ""
+ ],
+ "docs/research/ri4/counterfactual.py": [
+  50,
+  "d90b006715a4da03ebdb5fd1a61fb9a8cee1bdb115c79f914516d2954e937e86",
+  ""
+ ],
+ "docs/research/ri4/data/.gitattributes": [
+  3,
+  "9bb022c508ad46db049c86e55633c662dc3a8bb512e4419ad269172610f2613f",
+  ""
+ ],
+ "docs/research/ri4/data/POLICY_AUDIT.md": [
+  29,
+  "bd3d2296a6ee8907ad9bb53823219249e669b929d58bccff8e556ded329a8532",
+  "# Post-freeze annotation sensitivity · dev and validation"
+ ],
+ "docs/research/ri4/data/dev.jsonl": [
+  6,
+  "21366364df3ded781a488ea8622736eec1dd9cf05f317bb8f32df0e51a886ab0",
+  ""
+ ],
+ "docs/research/ri4/data/freeze.json": [
+  11,
+  "9658bc044a5747c6af2656f97d501105cb7cdd503f052bd53db31c8d970a1d9d",
+  ""
+ ],
+ "docs/research/ri4/data/inputs/dev.jsonl": [
+  6,
+  "153074431f6da1a6a821b6d35f44995b6a5a1bb501d4d771da5f4561f3a212e2",
+  ""
+ ],
+ "docs/research/ri4/data/inputs/test.jsonl": [
+  6,
+  "6e876edd1acf5f7da5c8ccd8134f85b2f22d1fceb8b9a4fe6f13fbdbd0da45ef",
+  ""
+ ],
+ "docs/research/ri4/data/inputs/val.jsonl": [
+  6,
+  "0506b7d322dbdb8d89fd4972a36f38878bc1cfaf4aec2db1bf311710cb1f6a29",
+  ""
+ ],
+ "docs/research/ri4/data/policy_audit.py": [
+  86,
+  "ad09501a0e21e98201b04365a8bf81497260527a89cd46f0069b79d985e9364b",
+  ""
+ ],
+ "docs/research/ri4/data/val.jsonl": [
+  6,
+  "2bad9e9184b535d179c99efed1d4b91f7c9988195be2115ad86b6fe90f27aede",
+  ""
+ ],
+ "docs/research/ri4/data/validate.py": [
+  85,
+  "de44775941ea25583fa920a18e540c8d917f0d17421ae576cd03b44511b0bbf9",
+  ""
+ ],
+ "docs/research/ri4/delay.py": [
+  91,
+  "8ca816a07c115a17e69580e8a1399681f2abe7718638fc978fb964d939d2e750",
+  ""
+ ],
+ "docs/research/ri4/delay.sh": [
+  9,
+  "498ca52330499be1a74451f5845d5e898ed022dbf0423b6a9d9c81d516d0d6d2",
+  ""
+ ],
+ "docs/research/ri4/edit/grid.json": [
+  10508,
+  "e862eff04227e1c026dd7463f4968ec379525ef456dccf38db59fcd7105d9707",
+  ""
+ ],
+ "docs/research/ri4/edit/ri4_patch.py": [
+  149,
+  "37596aba1b90058f4b46153f498bfb1b19dbd77490f45ce295a0e6199306ed15",
+  ""
+ ],
+ "docs/research/ri4/edit/test_patch.py": [
+  49,
+  "2ddb19208b828d0e417a54794854ff7d070a1037c4fb9806e92767fea3ce0295",
+  ""
+ ],
+ "docs/research/ri4/engine.py": [
+  234,
+  "09bd7dc0ccf97d86b9b3eb5b8b721763e13e1c8c05f35f321f4e852a012ffd94",
+  ""
+ ],
+ "docs/research/ri4/graph/measurements.json": [
+  2201,
+  "54971eed750aa09711b325335deda642f6abbf5afdee2d1fb682dd9a5bc62a26",
+  ""
+ ],
+ "docs/research/ri4/graph/probe.py": [
+  146,
+  "8303b3eaa7fe4e0e7eda3844041eb604416ffc1955015dc506c693b7030544bf",
+  ""
+ ],
+ "docs/research/ri4/independent/DEVELOPMENT_REVIEW.md": [
+  27,
+  "7bf4ed53a685fc814d2f69d54f58fe741dfb713643eac5050c8c956d19723838",
+  "# Independent review of the dev lock"
+ ],
+ "docs/research/ri4/independent/REVIEW.md": [
+  17,
+  "bfbd0e703a2062f06b554cee334b248d16a0344ff392976ed41613c90e8516c5",
+  "# Independent review · preselection"
+ ],
+ "docs/research/ri4/independent/check.py": [
+  152,
+  "24cee48475d34e8522f7935ddef376bfabc9d856881a9db511c01c5fd19da1a7",
+  ""
+ ],
+ "docs/research/ri4/invariants.py": [
+  99,
+  "659af920fcf926e3534a453659ee8634e9c0cf94f5939e42a76b938b07494512",
+  ""
+ ],
+ "docs/research/ri4/launch.sh": [
+  11,
+  "9f1a689be6828151aaace4d9c7d47d99d55fa149d6caef3f5d58e85fb71bf277",
+  ""
+ ],
+ "docs/research/ri4/memory/rank.py": [
+  147,
+  "4beba8dff086e14727160145630e7b96afaf88a2237c7ac9746230803c052d83",
+  ""
+ ],
+ "docs/research/ri4/memory/results.json": [
+  4890,
+  "27291da687e2c07a514e80a4b20b74195a312939f897e9a7e9e4776ac39fb8b3",
+  ""
+ ],
+ "docs/research/ri4/memory/substitutions.json": [
+  58,
+  "0388d95ba7116eec91e0e8a582ba0770c0afb0715c46f9c9c8c33b33c999cf1b",
+  ""
+ ],
+ "docs/research/ri4/memory/substitutions.py": [
+  52,
+  "b0ce8fd60055b2f3b0bc033e9b3349dfdcacd575fe4a77393b34da4b2e782a24",
+  ""
+ ],
+ "docs/research/ri4/oracle.json": [
+  162,
+  "b4cc41eb007c86ae23a71c77c38feda0ad0f54e8d7699408bbacb66097c795fb",
+  ""
+ ],
+ "docs/research/ri4/oracle.py": [
+  100,
+  "d078cad56ad7df854ebff13ccf06cfc97b869e6b8bce85b2c622692ec3c07205",
+  ""
+ ],
+ "docs/research/ri4/results/comparison.md": [
+  42,
+  "b8f109b26ac858071c3c20c8a9f3f0b1e28f71b0a7ed3bddeb47b1d3963601c9",
+  "# Complete comparison"
+ ],
+ "docs/research/ri4/results/delay.json": [
+  143,
+  "87a64b7c8a19ff1c09af37e9f607d02d9af01a1e579156b49f2b479906c8617d",
+  ""
+ ],
+ "docs/research/ri4/results/dev-router.json": [
+  1250,
+  "6e6bc89c912db08fe7b52a2c53da78f9d1447a0ee60cd656fbd7a220dc9bebf7",
+  ""
+ ],
+ "docs/research/ri4/results/dev-unwrap.json": [
+  82,
+  "76d8a7adf1583d574b7f154946fadb8c5e235c067f8715c4267e15e0f3975e4f",
+  ""
+ ],
+ "docs/research/ri4/results/dev-vs-B1.json": [
+  44,
+  "bacc66f9fcd25a9b2f91876ddc9b170b3605a749c1b77d3b1786ba7a09f43c4d",
+  ""
+ ],
+ "docs/research/ri4/results/dev.json": [
+  6478,
+  "3a098894e2ad174acedcd6ff2fbbde3f588f9e808be43e8303fc4adff62419e1",
+  ""
+ ],
+ "docs/research/ri4/results/diagnostics.md": [
+  204,
+  "4f0adaddb49ad12b4ec2657ea7c3632ae2ec4f9acc4316e0702ffcdc1ad2743c",
+  "# By component and language"
+ ],
+ "docs/research/ri4/results/paired.json": [
+  16,
+  "746dc531faed4626cbd2bd441930429a29102807fa34db80291c153b67f3e17a",
+  ""
+ ],
+ "docs/research/ri4/results/registry.json": [
+  1023,
+  "85575630269d0746677b417732a6586f7ef15d45410d493bc3cbba57cecc16cc",
+  ""
+ ],
+ "docs/research/ri4/results/replay-dev.json": [
+  1886,
+  "a07898e3488a2f7a23f317d684d236a8226b1de16f857e37e32527f02fa99b56",
+  ""
+ ],
+ "docs/research/ri4/results/replay-test.json": [
+  316,
+  "7cdc068cab30ae5740f20d61e5e7a9d93d1f9bff543fb922d0eeb44dd9618dd6",
+  ""
+ ],
+ "docs/research/ri4/results/replay-val.json": [
+  630,
+  "debfce7cf93469906f9fac7fc7656c27d8abad61e46f98c4fda9f14162a932cb",
+  ""
+ ],
+ "docs/research/ri4/results/test-vs-B1.json": [
+  16,
+  "e06220c7587e974d156f4ac8f9b9685c77863b8c4eb90e86a5e7f5bd8dd91659",
+  ""
+ ],
+ "docs/research/ri4/results/test.json": [
+  1090,
+  "39d4f337b53c8f8cdecb0c6d661a01fcd652fc635c03b8381e75b7beaca94420",
+  ""
+ ],
+ "docs/research/ri4/results/val-vs-B1.json": [
+  44,
+  "5b4e099ffeb968bfaef162c600c4da0b63ee5f37c2f65cf050a5b60dcd7bb78a",
+  ""
+ ],
+ "docs/research/ri4/results/val.json": [
+  2146,
+  "ba5cc94da0ccf380d8e163b3787ece9b53b0649b5cfa92b5615669e26d2c40cd",
+  ""
+ ],
+ "docs/research/ri4/runs/delay.json": [
+  1,
+  "ef27f5bc8a24102530761c1880d248a5a7301acb8b5050fb3022fbfaaeaebf75",
+  ""
+ ],
+ "docs/research/ri4/runs/dev-B0.json": [
+  1,
+  "8de8cc988c0bb96c7c2816cd88eae5fe824a15b5f9a9aa0142f2c3574a259e84",
+  ""
+ ],
+ "docs/research/ri4/runs/dev-B1.json": [
+  1,
+  "51d2989dd8ea6281be57da9c0de6918b975a37a507ee5c915447ab9e9a68eae7",
+  ""
+ ],
+ "docs/research/ri4/runs/dev-B2.json": [
+  1,
+  "67af4cb836aa53c49e5ba7f9b5c461a7a6baa8967c1676f6bfdbcdc31abfdbf4",
+  ""
+ ],
+ "docs/research/ri4/runs/dev-B3.json": [
+  1,
+  "f677c6974cbb84e65e7566baada430528fb8706557b8ddee3087262775c33ded",
+  ""
+ ],
+ "docs/research/ri4/runs/dev-C0.json": [
+  1,
+  "4fd358860f734076c9943774fa1b0e36594ca5c0f602f18ce9615983fb7e12cc",
+  ""
+ ],
+ "docs/research/ri4/runs/dev-C2.json": [
+  1,
+  "faa8b9a664dcee6996eeaad561ccbcbb12ca00cc0fcf7ccdab8f2e0b78de5983",
+  ""
+ ],
+ "docs/research/ri4/runs/dev-H1.json": [
+  1,
+  "b1171523d772e088bb9ff2a3b2105c3559e5b6fcfb5a3f2ea3612e72b28d5a84",
+  ""
+ ],
+ "docs/research/ri4/runs/dev-H2.json": [
+  1,
+  "2463361a735b769b0460bfe24b489eec8f3ba07818e705dd5b8c9b9bcb3b0f7a",
+  ""
+ ],
+ "docs/research/ri4/runs/dev-H3.json": [
+  1,
+  "d1bc12338efc0f12381da698f9ba3a53bb4625c85f7f33e3b3ad5d18329f42e7",
+  ""
+ ],
+ "docs/research/ri4/runs/dev-H4.json": [
+  1,
+  "8a29c8437774dcf153ae91911b2d1409473171b3aef2b2c0e170a85df7844e8f",
+  ""
+ ],
+ "docs/research/ri4/runs/dev-H5.json": [
+  1,
+  "df0e683c4dd29e03b6417be4ad874187ba434cc4daa8006b1d21cf2fc150b29a",
+  ""
+ ],
+ "docs/research/ri4/runs/dev-R1.json": [
+  1,
+  "56324a950e984c9dfc67f7c5c8395e35a69ef473e52b9eb3b5b28d37db5d3ee2",
+  ""
+ ],
+ "docs/research/ri4/runs/test-B0.json": [
+  1,
+  "f49d9c97677d7af1613e162b80709058303ad43da765ead2d952d5e3c008b142",
+  ""
+ ],
+ "docs/research/ri4/runs/test-B1.json": [
+  1,
+  "a8c5916b2cc9473ec55d6ce5ea9ee6f282d4cd6a8dc81288216af1eb26864494",
+  ""
+ ],
+ "docs/research/ri4/runs/val-B0.json": [
+  1,
+  "5639f2b57aae73d77a02f0bd03cd56d629fea8357e5a2564a63f51620c405019",
+  ""
+ ],
+ "docs/research/ri4/runs/val-B1.json": [
+  1,
+  "06132df964802a16fb3126a01f3c360890d0830694b3239a3ba4c4c9a4be8b82",
+  ""
+ ],
+ "docs/research/ri4/runs/val-H1.json": [
+  1,
+  "d2df0db9c2aaec317f0e98c8225c167016cf787d67643e6c86c3c1b6c7369970",
+  ""
+ ],
+ "docs/research/ri4/runs/val-R1.json": [
+  1,
+  "eefc93e345969283800aeaac4cc4a8c7a3202b15eb499fd61fe852f8ef34d674",
+  ""
+ ],
+ "docs/research/ri4/score.py": [
+  245,
+  "d9e2a02ca45dede779cd54570fcf8f8febb7f109fc5897139ed29aeb4369dfeb",
+  ""
+ ],
+ "docs/research/ri4/security/probe.py": [
+  291,
+  "c17e47e68060c70fc244362afee1b11334901abe21619e187b185ed268a3b653",
+  ""
+ ],
+ "docs/research/ri4/security/results.json": [
+  3708,
+  "36ce1a2e17da12f183b250be6596f0fd5643bfe96b7b88a59e9579d71bbf65b0",
+  ""
+ ],
+ "docs/research/ri4/summaries.py": [
+  177,
+  "cbbdfa8d95f86d1269f3af6e2502a5366eeae95d49d4590441bb8656faaed668",
+  ""
+ ],
+ "docs/research/ri4/test-lock.json": [
+  39,
+  "6f8975b7edfaa3b00375a0e35678b585e1d2d09cdf3fc41fa5d13a9455110ee4",
+  ""
+ ],
+ "docs/research/ri4/test_release.py": [
+  131,
+  "c4e41df41729a62ca743baac5570786872a0120cfd479a586f3f367b129917a6",
+  ""
+ ],
+ "docs/research/ri4/transfer.py": [
+  55,
+  "8136b90ab6a28afa2939cf159fb776465924559c566814273c40bcd3a511a867",
+  ""
+ ],
+ "docs/research/ri4/unwrap.py": [
+  41,
+  "fced77f98a19d85160800215d4aa496b06135bc038e0f7ee2a504d9969ad4ca5",
+  ""
+ ],
+ "docs/research/ri4/val-lock.json": [
+  36,
+  "6572d26a87e5e3a1d9f046e0f7b89bdd12367f1fc17c45a39c2a2639166eccd6",
+  ""
+ ]
+}

@@ -1,0 +1,7 @@
+private/
+*.sqlite*
+.env*
+__pycache__/
+.ruff_cache/
+data/test.jsonl
+*.key
