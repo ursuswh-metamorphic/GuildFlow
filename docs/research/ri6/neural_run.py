@@ -19,7 +19,7 @@ FRESH = "31d764fa3d591b60919adab40e20ca064a166183a7bbc0fdced65b6d14b96f1b"
 
 def samples():
     if (
-        sha256(Path("nb_fresh.py").read_bytes().replace(b"\\r\\n", b"\\n")).hexdigest()
+        sha256(Path("nb_fresh.py").read_bytes().replace(b"\r\n", b"\n")).hexdigest()
         != FRESH
     ):
         raise ValueError("input drift")

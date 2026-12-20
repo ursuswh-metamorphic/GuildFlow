@@ -18,3 +18,5 @@ This extends [RI-6 source ledger](03_RESEARCH_UTILIZATION_MATRIX.md), including 
 | [ProMediate](https://aclanthology.org/2026.findings-acl.1479/) and [Eval](https://github.com/microsoft/ProMediate-Eval/tree/6b4b857d1304a9f18ef100511d53f9694762f597) determine whether and how to intervene using participant-specific history | [Earlier actual runs](../REPRODUCTION_REPORT.md) two metrics and four helpers on synthetic objects. No simulator or preference labels. | N7 adapt the intervention split as selective review only. Disagreement between parties never establishes consent or authorizes a vote. |
 
 Retrieval similarity cannot establish direction of dependency or participant support. Cross equal-entity counterfactuals with swapped actors, order and modality. Measure coverage lost by abstention, first-turn misses and downstream propagation before claiming that verifier cost is justified. No qualifier in this matrix is a production approval.
+
+[ProMediate upstream control replay](np_mediation.md) exercised timing and option routing with fixed decisions. No new mediator inference.

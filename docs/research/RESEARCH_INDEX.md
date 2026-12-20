@@ -1,5 +1,7 @@
 # GuildFlow research · 17 December 2026
 
+[RI-6 neural experiments](ri6/CONTINUATION_CHECKPOINT.md) · HOLD. Supersedes lexical candidate selection. Six matched CPU decoders, archival Gemini verification, temporal retrieval and adversarial contrasts. Baseline 3ab99a1. No billing or production changes.
+
 [RI-6 E3 long dialogue](ri6/30_LONG_RESULTS.md) - HOLD. Frozen E3 recovered 16/38 schedule edits and changed 0/90 passive controls. Exploratory guarded aliases recovered 24/38 with no exact endpoint. Gemini 429, intent journal spent.
 
 [RI-6 semantic transfer](ri6/28_SEMANTIC_TRANSFER_RESULTS.md) - HOLD. E2 matched 44/45 new turns but changed six reported or conditional deadlines. Both transfer batches consumed. One more Free recheck returned 429. All existing journals spent.

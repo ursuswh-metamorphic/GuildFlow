@@ -1,0 +1,9 @@
+# HOLD · no qualified candidate
+
+Reject any candidate using E1–E3, Clause, alias dictionaries, keyword cues or regular expressions to decide intent, entailment or referents. Those methods remain historical controls only. The neural study uses explicit schema syntax for capital item slots and ISO dates. Single-letter collisions are an observed limitation. An item span is never proof of approval.
+
+The [matched evidence](MATCHED_BENCHMARK_RESULTS.md) fails the inherited [gates](23_PRODUCTION_READINESS.md). In particular the primary joint arm loses 14 unrelated records in 571 checks, resolves 0/94 indirect turns, and gets only 1/384 joint snapshots. Its 194 long-turn confidences above or equal to .8 include only 32 exact event lists. Raw softmax cannot authorize state change. No independent clause-level semantic F1, conditional recall qualification, cost qualification, or human-adjudicated hidden set exists. The high recall of a few archived Gemini readings cannot fill these gaps.
+
+Retain a research interface with a neural event generator, attributed source spans, learned ranking over revision-specific evidence and an independently evaluated verifier. Preserve original messages alongside decompositions. Prefer a versioned relational join until graph queries demonstrate incremental benefit. Reject auto-execution. Proposed items remain untrusted. [Simulator boundary](neural_contract.py) checks structural invariants. No authorized access to business data, inference-triggered writes, participant impersonation, consent, voting, signing, payments or funded amendments. No merge, deployment or shadow traffic. The [rollback plan](21_INTEGRATION_PLAN.md) stays dormant.
+
+This is a research direction, not a selected winner. A new benchmark must be independently annotated and locked before final selection. Reusing these exposed challenge sets would invalidate selection.
