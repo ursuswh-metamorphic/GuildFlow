@@ -1,0 +1,185 @@
+{
+  "extraction": {
+    "explicit_oracle_coordination": {
+      "&": [],
+      "and": [
+        "Users may export reports",
+        "Users may print reports"
+      ],
+      "nor": [],
+      "or": [
+        "Users may export reports",
+        "Users may print reports"
+      ]
+    },
+    "retained_speakers": [
+      "Ada",
+      "Ren"
+    ],
+    "stub_index_lookup": [
+      [
+        "Ada"
+      ],
+      [
+        "fallback"
+      ],
+      [
+        "fallback"
+      ]
+    ]
+  },
+  "schema": {
+    "properties": {
+      "active": {
+        "description": "active",
+        "enum": [
+          "yes",
+          "no"
+        ],
+        "type": "boolean"
+      },
+      "item": {
+        "description": "item",
+        "type": "string"
+      },
+      "revision": {
+        "description": "revision",
+        "enum": [
+          "1",
+          "2"
+        ],
+        "type": "integer"
+      },
+      "time": {
+        "description": "time",
+        "type": "time (HH:MM)"
+      }
+    },
+    "required": [
+      "item"
+    ],
+    "type": "object"
+  },
+  "sentinel": [
+    [
+      "ordinary",
+      {
+        "A-name": "ordinary"
+      },
+      {
+        "A-name": "ordinary"
+      }
+    ],
+    [
+      "[DELETE]",
+      {
+        "A-name": "[DELETE]"
+      },
+      {}
+    ],
+    [
+      "[NULL]",
+      {
+        "A-name": "[NULL]"
+      },
+      {
+        "A-name": "[NULL]"
+      }
+    ],
+    [
+      "[EOS]",
+      {
+        "A-name": ""
+      },
+      {
+        "A-name": "[EOS]"
+      }
+    ]
+  ],
+  "state": [
+    [
+      "dev",
+      "en",
+      {
+        "carryover": 4025,
+        "delete": 32,
+        "ref": 128,
+        "slots": 4241,
+        "som": 128,
+        "turns": 128,
+        "update": 184,
+        "writes": 216
+      }
+    ],
+    [
+      "dev",
+      "vi",
+      {
+        "carryover": 4025,
+        "delete": 32,
+        "ref": 128,
+        "slots": 4241,
+        "som": 128,
+        "turns": 128,
+        "update": 184,
+        "writes": 216
+      }
+    ],
+    [
+      "dev",
+      "mixed",
+      {
+        "carryover": 4025,
+        "delete": 32,
+        "ref": 128,
+        "slots": 4241,
+        "som": 128,
+        "turns": 128,
+        "update": 184,
+        "writes": 216
+      }
+    ],
+    [
+      "validation",
+      "en",
+      {
+        "carryover": 4396,
+        "delete": 28,
+        "ref": 128,
+        "slots": 4604,
+        "som": 128,
+        "turns": 128,
+        "update": 180,
+        "writes": 208
+      }
+    ],
+    [
+      "validation",
+      "vi",
+      {
+        "carryover": 4396,
+        "delete": 28,
+        "ref": 128,
+        "slots": 4604,
+        "som": 128,
+        "turns": 128,
+        "update": 180,
+        "writes": 208
+      }
+    ],
+    [
+      "validation",
+      "mixed",
+      {
+        "carryover": 4396,
+        "delete": 28,
+        "ref": 128,
+        "slots": 4604,
+        "som": 128,
+        "turns": 128,
+        "update": 180,
+        "writes": 208
+      }
+    ]
+  ]
+}

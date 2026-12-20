@@ -1,0 +1,142 @@
+[
+ {
+  "id": "3-3-gold",
+  "control": true,
+  "helium": true,
+  "plain": true,
+  "both": true
+ },
+ {
+  "id": "3-3-substitution",
+  "control": false,
+  "helium": false,
+  "plain": false,
+  "both": false
+ },
+ {
+  "id": "4-4-gold",
+  "control": true,
+  "helium": true,
+  "plain": false,
+  "both": false
+ },
+ {
+  "id": "4-4-substitution",
+  "control": false,
+  "helium": false,
+  "plain": false,
+  "both": false
+ },
+ {
+  "id": "3-4-gold",
+  "control": true,
+  "helium": true,
+  "plain": false,
+  "both": false
+ },
+ {
+  "id": "3-4-substitution",
+  "control": false,
+  "helium": false,
+  "plain": false,
+  "both": false
+ },
+ {
+  "id": "2-3-gold",
+  "control": true,
+  "helium": true,
+  "plain": true,
+  "both": true
+ },
+ {
+  "id": "2-3-substitution",
+  "control": false,
+  "helium": false,
+  "plain": false,
+  "both": false
+ },
+ {
+  "id": "6-3-gold",
+  "control": true,
+  "helium": true,
+  "plain": true,
+  "both": true
+ },
+ {
+  "id": "6-3-substitution",
+  "control": false,
+  "helium": false,
+  "plain": false,
+  "both": false
+ },
+ {
+  "id": "4-2-gold",
+  "control": true,
+  "helium": true,
+  "plain": true,
+  "both": true
+ },
+ {
+  "id": "4-2-substitution",
+  "control": false,
+  "helium": false,
+  "plain": false,
+  "both": false
+ },
+ {
+  "id": "2-4-gold",
+  "control": true,
+  "helium": true,
+  "plain": true,
+  "both": true
+ },
+ {
+  "id": "2-4-substitution",
+  "control": false,
+  "helium": false,
+  "plain": true,
+  "both": false
+ },
+ {
+  "id": "1-3-gold",
+  "control": true,
+  "helium": true,
+  "plain": true,
+  "both": true
+ },
+ {
+  "id": "1-3-substitution",
+  "control": false,
+  "helium": false,
+  "plain": false,
+  "both": false
+ },
+ {
+  "id": "5-3-gold",
+  "control": true,
+  "helium": true,
+  "plain": true,
+  "both": true
+ },
+ {
+  "id": "5-3-substitution",
+  "control": false,
+  "helium": false,
+  "plain": false,
+  "both": false
+ },
+ {
+  "id": "6-4-gold",
+  "control": true,
+  "helium": true,
+  "plain": false,
+  "both": false
+ },
+ {
+  "id": "6-4-substitution",
+  "control": false,
+  "helium": false,
+  "plain": false,
+  "both": false
+ }
+]

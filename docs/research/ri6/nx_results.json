@@ -1,0 +1,7407 @@
+{
+ "arms": {
+  "compact-all": {
+   "decisions": [
+    {
+     "hold": false,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "print",
+       "condition": "",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ]
+     ],
+     "turn": 0
+    },
+    {
+     "hold": false,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "print",
+       "condition": "before check-in",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "POS"
+      },
+      {
+       "action": "laminate",
+       "condition": "before check-in",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ],
+      [
+       0
+      ]
+     ],
+     "turn": 1
+    },
+    {
+     "hold": false,
+     "id": "fea843",
+     "items": [
+      {
+       "action": "x\u00e1c minh",
+       "condition": "n\u1ebfu g\u1eedi qu\u00e0",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "\u0111\u1ecba ch\u1ec9",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ]
+     ],
+     "turn": 0
+    },
+    {
+     "hold": false,
+     "id": "a5b690",
+     "items": [
+      {
+       "action": "archive",
+       "condition": "either works",
+       "logic": "OR",
+       "modality": "MUST",
+       "object": "logs",
+       "polarity": "POS"
+      },
+      {
+       "action": "archive",
+       "condition": "either works",
+       "logic": "OR",
+       "modality": "MUST",
+       "object": "screenshots",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ],
+      [
+       0
+      ]
+     ],
+     "turn": 0
+    },
+    {
+     "hold": false,
+     "id": "92b093",
+     "items": [
+      {
+       "action": "display",
+       "condition": "unless offline",
+       "logic": "SINGLE",
+       "modality": "SHOULD",
+       "object": "directions",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ]
+     ],
+     "turn": 1
+    },
+    {
+     "hold": false,
+     "id": "cd680a",
+     "items": [
+      {
+       "action": "t\u1ea3i",
+       "condition": "v\u00e0 l\u1eddi",
+       "logic": "BUNDLE",
+       "modality": "MUST",
+       "object": "nh\u1ea1c",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ]
+     ],
+     "turn": 1
+    },
+    {
+     "hold": false,
+     "id": "86bc75",
+     "items": [
+      {
+       "action": "kh\u00f3a",
+       "condition": "khi qu\u00e1 h\u1ea1n",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "account",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ]
+     ],
+     "turn": 0
+    },
+    {
+     "hold": false,
+     "id": "86bc75",
+     "items": [
+      {
+       "action": "encrypt",
+       "condition": "",
+       "logic": "SINGLE",
+       "modality": "SHOULD",
+       "object": "statements",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ]
+     ],
+     "turn": 3
+    }
+   ],
+   "metrics": {
+    "abstain": 1.0,
+    "accepted": 0.33333,
+    "atomicity": 0.55556,
+    "changed": 0.17391,
+    "condition": 0.375,
+    "correction": 0.0,
+    "delta": 0.5,
+    "event": 0.33333,
+    "f1": 0.4,
+    "false_change": 0.1,
+    "first": 0.27778,
+    "jga": 0.24242,
+    "late": 0.2,
+    "modality": 0.28571,
+    "negative": 0.0,
+    "op": 0.39394,
+    "persist": 0.41667,
+    "precision": 0.66667,
+    "raw_delta": 0.37288,
+    "recall": 0.28571,
+    "reference_cross": 0.375,
+    "speaker": 0.58696,
+    "stance": 0.375,
+    "state_f1": 0.38462,
+    "target": 0.28571,
+    "unsupported": 0.33333,
+    "valid": 0.54545,
+    "withdraw": 0.5,
+    "wrong_target": 0.07143
+   },
+   "sequences": 33,
+   "sha": "a9f64acc415b8a37d8d5b63c893a740fb50fd0af7a3330aaf8f9e99aa826b57f",
+   "tokens": 18871,
+   "totals": {
+    "abstain": 3,
+    "accepted": 11,
+    "ambiguous": 3,
+    "atomicity": 5,
+    "calls": 33,
+    "changed": 4,
+    "changes": 23,
+    "condition": 3,
+    "conditional": 8,
+    "correction": 0,
+    "create": 9,
+    "cross": 8,
+    "deletes": 2,
+    "deltaGold": 26,
+    "deltaHit": 11,
+    "deltaPred": 18,
+    "edits": 4,
+    "event": 11,
+    "false_change": 1,
+    "first": 5,
+    "gold": 14,
+    "head": 18,
+    "idle": 10,
+    "jga": 8,
+    "kept": 24,
+    "late": 1,
+    "live": 46,
+    "match": 4,
+    "miss": 10,
+    "modality": 4,
+    "n": 33,
+    "neg": 1,
+    "negative": 0,
+    "op": 13,
+    "persist": 10,
+    "precision": 4,
+    "pred": 6,
+    "predLive": 32,
+    "rawHit": 11,
+    "rawPred": 33,
+    "recall": 4,
+    "reference_cross": 3,
+    "refs": 14,
+    "seconds": 59.87768037100012,
+    "speaker": 27,
+    "stance": 3,
+    "stances": 8,
+    "stateHit": 15,
+    "tail": 5,
+    "target": 4,
+    "tokensIn": 18374,
+    "tokensOut": 497,
+    "unsupported": 2,
+    "valid": 18,
+    "withdraw": 1,
+    "wrong_target": 1
+   }
+  },
+  "compact-en": {
+   "decisions": [
+    {
+     "hold": false,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "print",
+       "condition": "",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ]
+     ],
+     "turn": 0
+    },
+    {
+     "hold": false,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "print",
+       "condition": "before check-in",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "POS"
+      },
+      {
+       "action": "laminate",
+       "condition": "before check-in",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ],
+      [
+       0
+      ]
+     ],
+     "turn": 1
+    },
+    {
+     "hold": false,
+     "id": "92b093",
+     "items": [
+      {
+       "action": "display",
+       "condition": "unless offline",
+       "logic": "SINGLE",
+       "modality": "SHOULD",
+       "object": "directions",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ]
+     ],
+     "turn": 1
+    }
+   ],
+   "metrics": {
+    "abstain": 1.0,
+    "accepted": 0.3,
+    "atomicity": 0.33333,
+    "changed": 0.0,
+    "condition": 0.33333,
+    "correction": null,
+    "delta": 0.42857,
+    "event": 0.3,
+    "f1": 0.33333,
+    "false_change": 0.33333,
+    "first": 0.0,
+    "jga": 0.0,
+    "late": null,
+    "modality": 0.25,
+    "negative": null,
+    "op": 0.4,
+    "persist": 0.14286,
+    "precision": 0.5,
+    "raw_delta": 0.33333,
+    "recall": 0.25,
+    "reference_cross": 0.0,
+    "speaker": 0.15385,
+    "stance": 0.0,
+    "state_f1": 0.2,
+    "target": 0.25,
+    "unsupported": 0.5,
+    "valid": 0.6,
+    "withdraw": 0.5,
+    "wrong_target": 0.25
+   },
+   "sequences": 10,
+   "sha": "a9f64acc415b8a37d8d5b63c893a740fb50fd0af7a3330aaf8f9e99aa826b57f",
+   "tokens": 5495,
+   "totals": {
+    "abstain": 1,
+    "accepted": 3,
+    "ambiguous": 1,
+    "atomicity": 1,
+    "calls": 10,
+    "changed": 0,
+    "changes": 7,
+    "condition": 1,
+    "conditional": 3,
+    "create": 3,
+    "cross": 2,
+    "deletes": 2,
+    "deltaGold": 8,
+    "deltaHit": 3,
+    "deltaPred": 6,
+    "event": 3,
+    "false_change": 1,
+    "first": 0,
+    "gold": 4,
+    "head": 6,
+    "idle": 3,
+    "jga": 0,
+    "kept": 7,
+    "live": 13,
+    "match": 1,
+    "miss": 3,
+    "modality": 1,
+    "n": 10,
+    "neg": 0,
+    "negative": 0,
+    "op": 4,
+    "persist": 1,
+    "precision": 1,
+    "pred": 2,
+    "predLive": 7,
+    "rawHit": 3,
+    "rawPred": 10,
+    "recall": 1,
+    "reference_cross": 0,
+    "refs": 4,
+    "seconds": 16.3173340101667,
+    "speaker": 2,
+    "stance": 0,
+    "stances": 2,
+    "stateHit": 2,
+    "target": 1,
+    "tokensIn": 5346,
+    "tokensOut": 149,
+    "unsupported": 1,
+    "valid": 6,
+    "withdraw": 1,
+    "wrong_target": 1
+   }
+  },
+  "compact-literal": {
+   "decisions": [
+    {
+     "hold": false,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "print",
+       "condition": "",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ]
+     ],
+     "turn": 0
+    },
+    {
+     "hold": false,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "print",
+       "condition": "before check-in",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "POS"
+      },
+      {
+       "action": "laminate",
+       "condition": "before check-in",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ],
+      [
+       0
+      ]
+     ],
+     "turn": 1
+    },
+    {
+     "hold": false,
+     "id": "92b093",
+     "items": [
+      {
+       "action": "display",
+       "condition": "unless offline",
+       "logic": "SINGLE",
+       "modality": "SHOULD",
+       "object": "directions",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ]
+     ],
+     "turn": 1
+    }
+   ],
+   "metrics": {
+    "abstain": 1.0,
+    "accepted": 0.3,
+    "atomicity": 0.33333,
+    "changed": 0.0,
+    "condition": 0.33333,
+    "correction": null,
+    "delta": 0.42857,
+    "event": 0.3,
+    "f1": 0.33333,
+    "false_change": 0.33333,
+    "first": 0.0,
+    "jga": 0.0,
+    "late": null,
+    "modality": 0.25,
+    "negative": null,
+    "op": 0.4,
+    "persist": 0.14286,
+    "precision": 0.5,
+    "raw_delta": 0.33333,
+    "recall": 0.25,
+    "reference_cross": 0.0,
+    "speaker": 0.15385,
+    "stance": 0.0,
+    "state_f1": 0.2,
+    "target": 0.25,
+    "unsupported": 0.5,
+    "valid": 0.6,
+    "withdraw": 0.5,
+    "wrong_target": 0.25
+   },
+   "sequences": 10,
+   "sha": "a9f64acc415b8a37d8d5b63c893a740fb50fd0af7a3330aaf8f9e99aa826b57f",
+   "tokens": 5495,
+   "totals": {
+    "abstain": 1,
+    "accepted": 3,
+    "ambiguous": 1,
+    "atomicity": 1,
+    "calls": 10,
+    "changed": 0,
+    "changes": 7,
+    "condition": 1,
+    "conditional": 3,
+    "create": 3,
+    "cross": 2,
+    "deletes": 2,
+    "deltaGold": 8,
+    "deltaHit": 3,
+    "deltaPred": 6,
+    "event": 3,
+    "false_change": 1,
+    "first": 0,
+    "gold": 4,
+    "head": 6,
+    "idle": 3,
+    "jga": 0,
+    "kept": 7,
+    "live": 13,
+    "match": 1,
+    "miss": 3,
+    "modality": 1,
+    "n": 10,
+    "neg": 0,
+    "negative": 0,
+    "op": 4,
+    "persist": 1,
+    "precision": 1,
+    "pred": 2,
+    "predLive": 7,
+    "rawHit": 3,
+    "rawPred": 10,
+    "recall": 1,
+    "reference_cross": 0,
+    "refs": 4,
+    "seconds": 16.3173340101667,
+    "speaker": 2,
+    "stance": 0,
+    "stances": 2,
+    "stateHit": 2,
+    "target": 1,
+    "tokensIn": 5346,
+    "tokensOut": 149,
+    "unsupported": 1,
+    "valid": 6,
+    "withdraw": 1,
+    "wrong_target": 1
+   }
+  },
+  "compact-reuse": {
+   "decisions": [
+    {
+     "hold": false,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "print",
+       "condition": "",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ]
+     ],
+     "turn": 0
+    },
+    {
+     "hold": false,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "print",
+       "condition": "before check-in",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "POS"
+      },
+      {
+       "action": "laminate",
+       "condition": "before check-in",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ],
+      [
+       0
+      ]
+     ],
+     "turn": 1
+    },
+    {
+     "hold": false,
+     "id": "92b093",
+     "items": [
+      {
+       "action": "display",
+       "condition": "unless offline",
+       "logic": "SINGLE",
+       "modality": "SHOULD",
+       "object": "directions",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ]
+     ],
+     "turn": 1
+    }
+   ],
+   "metrics": {
+    "abstain": 1.0,
+    "accepted": 0.3,
+    "atomicity": 0.33333,
+    "changed": 0.0,
+    "condition": 0.33333,
+    "correction": null,
+    "delta": 0.42857,
+    "event": 0.3,
+    "f1": 0.33333,
+    "false_change": 0.33333,
+    "first": 0.0,
+    "jga": 0.0,
+    "late": null,
+    "modality": 0.25,
+    "negative": null,
+    "op": 0.4,
+    "persist": 0.14286,
+    "precision": 0.5,
+    "raw_delta": 0.33333,
+    "recall": 0.25,
+    "reference_cross": 0.0,
+    "speaker": 0.15385,
+    "stance": 0.0,
+    "state_f1": 0.2,
+    "target": 0.25,
+    "unsupported": 0.5,
+    "valid": 0.6,
+    "withdraw": 0.5,
+    "wrong_target": 0.25
+   },
+   "sequences": 20,
+   "sha": "a9f64acc415b8a37d8d5b63c893a740fb50fd0af7a3330aaf8f9e99aa826b57f",
+   "tokens": 5840,
+   "totals": {
+    "abstain": 1,
+    "accepted": 3,
+    "ambiguous": 1,
+    "atomicity": 1,
+    "calls": 10,
+    "changed": 0,
+    "changes": 7,
+    "condition": 1,
+    "conditional": 3,
+    "create": 3,
+    "cross": 2,
+    "deletes": 2,
+    "deltaGold": 8,
+    "deltaHit": 3,
+    "deltaPred": 6,
+    "event": 3,
+    "false_change": 1,
+    "first": 0,
+    "gold": 4,
+    "head": 6,
+    "idle": 3,
+    "jga": 0,
+    "kept": 7,
+    "live": 13,
+    "match": 1,
+    "miss": 3,
+    "modality": 1,
+    "n": 10,
+    "neg": 0,
+    "negative": 0,
+    "op": 4,
+    "persist": 1,
+    "precision": 1,
+    "pred": 2,
+    "predLive": 7,
+    "rawHit": 3,
+    "rawPred": 10,
+    "recall": 1,
+    "reference_cross": 0,
+    "refs": 4,
+    "seconds": 16.3173340101667,
+    "speaker": 2,
+    "stance": 0,
+    "stances": 2,
+    "stateHit": 2,
+    "target": 1,
+    "tokensIn": 5346,
+    "tokensOut": 149,
+    "unsupported": 1,
+    "valid": 6,
+    "withdraw": 1,
+    "wrong_target": 1
+   }
+  },
+  "compact-unit": {
+   "decisions": [
+    {
+     "hold": false,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "print",
+       "condition": "",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ]
+     ],
+     "turn": 0
+    },
+    {
+     "hold": true,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "print",
+       "condition": "before check-in",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "POS"
+      },
+      {
+       "action": "laminate",
+       "condition": "before check-in",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ],
+      [
+       0
+      ]
+     ],
+     "turn": 1
+    },
+    {
+     "hold": false,
+     "id": "92b093",
+     "items": [
+      {
+       "action": "display",
+       "condition": "unless offline",
+       "logic": "SINGLE",
+       "modality": "SHOULD",
+       "object": "directions",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ]
+     ],
+     "turn": 1
+    }
+   ],
+   "metrics": {
+    "abstain": 1.0,
+    "accepted": 0.3,
+    "atomicity": 0.33333,
+    "changed": 0.0,
+    "condition": 0.33333,
+    "correction": null,
+    "delta": 0.42857,
+    "event": 0.3,
+    "f1": 0.33333,
+    "false_change": 0.33333,
+    "first": 0.0,
+    "jga": 0.0,
+    "late": null,
+    "modality": 0.25,
+    "negative": null,
+    "op": 0.4,
+    "persist": 0.14286,
+    "precision": 0.5,
+    "raw_delta": 0.33333,
+    "recall": 0.25,
+    "reference_cross": 0.0,
+    "speaker": 0.15385,
+    "stance": 0.0,
+    "state_f1": 0.2,
+    "target": 0.25,
+    "unsupported": 0.5,
+    "valid": 0.6,
+    "withdraw": 0.5,
+    "wrong_target": 0.25
+   },
+   "sequences": 20,
+   "sha": "a9f64acc415b8a37d8d5b63c893a740fb50fd0af7a3330aaf8f9e99aa826b57f",
+   "tokens": 5840,
+   "totals": {
+    "abstain": 1,
+    "accepted": 3,
+    "ambiguous": 1,
+    "atomicity": 1,
+    "calls": 10,
+    "changed": 0,
+    "changes": 7,
+    "condition": 1,
+    "conditional": 3,
+    "create": 3,
+    "cross": 2,
+    "deletes": 2,
+    "deltaGold": 8,
+    "deltaHit": 3,
+    "deltaPred": 6,
+    "event": 3,
+    "false_change": 1,
+    "first": 0,
+    "gold": 4,
+    "head": 6,
+    "idle": 3,
+    "jga": 0,
+    "kept": 7,
+    "live": 13,
+    "match": 1,
+    "miss": 3,
+    "modality": 1,
+    "n": 10,
+    "neg": 0,
+    "negative": 0,
+    "op": 4,
+    "persist": 1,
+    "precision": 1,
+    "pred": 2,
+    "predLive": 7,
+    "rawHit": 3,
+    "rawPred": 10,
+    "recall": 1,
+    "reference_cross": 0,
+    "refs": 4,
+    "seconds": 16.3173340101667,
+    "speaker": 2,
+    "stance": 0,
+    "stances": 2,
+    "stateHit": 2,
+    "target": 1,
+    "tokensIn": 5346,
+    "tokensOut": 149,
+    "unsupported": 1,
+    "valid": 6,
+    "withdraw": 1,
+    "wrong_target": 1
+   }
+  },
+  "direct-all": {
+   "decisions": [
+    {
+     "hold": false,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "print",
+       "condition": "if dry",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 0
+    },
+    {
+     "hold": false,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "laminate",
+       "condition": "before check-in",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "NEG"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 2
+    },
+    {
+     "hold": false,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "oppose",
+       "condition": "if dry",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "lamination",
+       "polarity": "NEG"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 3
+    },
+    {
+     "hold": false,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "print",
+       "condition": "before check-in",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 4
+    },
+    {
+     "hold": false,
+     "id": "fea843",
+     "items": [
+      {
+       "action": "verify",
+       "condition": "if gift",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "address",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 0
+    },
+    {
+     "hold": false,
+     "id": "fea843",
+     "items": [
+      {
+       "action": "ship",
+       "condition": "if dry",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "goods",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 1
+    },
+    {
+     "hold": false,
+     "id": "fea843",
+     "items": [
+      {
+       "action": "ship",
+       "condition": "if international",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "goods",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 2
+    },
+    {
+     "hold": false,
+     "id": "fea843",
+     "items": [
+      {
+       "action": "verify",
+       "condition": "if international goods",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "address",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 3
+    },
+    {
+     "hold": false,
+     "id": "fea843",
+     "items": [
+      {
+       "action": "sign",
+       "condition": "if gift",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "contract",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 4
+    },
+    {
+     "hold": false,
+     "id": "a5b690",
+     "items": [
+      {
+       "action": "archive",
+       "condition": "either works",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "logs or screenshots",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ]
+     ],
+     "turn": 0
+    },
+    {
+     "hold": false,
+     "id": "a5b690",
+     "items": [
+      {
+       "action": "archive",
+       "condition": "either works",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "logs ho\u1eb7c screenshots",
+       "polarity": "NEG"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 1
+    },
+    {
+     "hold": false,
+     "id": "a5b690",
+     "items": [
+      {
+       "action": "delete",
+       "condition": "after one week",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "logs",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 2
+    },
+    {
+     "hold": false,
+     "id": "a5b690",
+     "items": [
+      {
+       "action": "delete",
+       "condition": "after one week",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "logs",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 3
+    },
+    {
+     "hold": false,
+     "id": "92b093",
+     "items": [
+      {
+       "action": "show",
+       "condition": "if kiosk",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "maps",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 0
+    },
+    {
+     "hold": false,
+     "id": "92b093",
+     "items": [
+      {
+       "action": "display",
+       "condition": "unless offline",
+       "logic": "SINGLE",
+       "modality": "SHOULD",
+       "object": "directions",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ]
+     ],
+     "turn": 1
+    },
+    {
+     "hold": false,
+     "id": "92b093",
+     "items": [
+      {
+       "action": "display",
+       "condition": "unless offline",
+       "logic": "SINGLE",
+       "modality": "SHOULD",
+       "object": "directions",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 2
+    },
+    {
+     "hold": false,
+     "id": "92b093",
+     "items": [
+      {
+       "action": "display",
+       "condition": "unless offline",
+       "logic": "SINGLE",
+       "modality": "SHOULD",
+       "object": "directions",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 3
+    },
+    {
+     "hold": false,
+     "id": "92b093",
+     "items": [
+      {
+       "action": "display",
+       "condition": "unless offline",
+       "logic": "SINGLE",
+       "modality": "SHOULD",
+       "object": "directions",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 4
+    },
+    {
+     "hold": false,
+     "id": "cd680a",
+     "items": [
+      {
+       "action": "meet",
+       "condition": "if available",
+       "logic": "SINGLE",
+       "modality": "MAY",
+       "object": "Mai",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 0
+    },
+    {
+     "hold": false,
+     "id": "cd680a",
+     "items": [
+      {
+       "action": "allow",
+       "condition": "if bundled",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "music and lyrics",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 1
+    },
+    {
+     "hold": false,
+     "id": "cd680a",
+     "items": [
+      {
+       "action": "support",
+       "condition": "if available",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "package",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 2
+    },
+    {
+     "hold": false,
+     "id": "cd680a",
+     "items": [
+      {
+       "action": "protest",
+       "condition": "if music and lyrics",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "package",
+       "polarity": "NEG"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 3
+    },
+    {
+     "hold": false,
+     "id": "86bc75",
+     "items": [
+      {
+       "action": "block",
+       "condition": "if expired",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "account",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 0
+    },
+    {
+     "hold": false,
+     "id": "86bc75",
+     "items": [
+      {
+       "action": "close",
+       "condition": "if expired",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "account",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 1
+    },
+    {
+     "hold": false,
+     "id": "86bc75",
+     "items": [
+      {
+       "action": "know",
+       "condition": "if expired",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "which account",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 2
+    },
+    {
+     "hold": false,
+     "id": "86bc75",
+     "items": [
+      {
+       "action": "encrypt",
+       "condition": "if sensitive",
+       "logic": "SINGLE",
+       "modality": "SHOULD",
+       "object": "statements",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 3
+    },
+    {
+     "hold": false,
+     "id": "86bc75",
+     "items": [
+      {
+       "action": "know",
+       "condition": "if expired",
+       "logic": "SINGLE",
+       "modality": "MAY",
+       "object": "which account",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 4
+    },
+    {
+     "hold": false,
+     "id": "86bc75",
+     "items": [
+      {
+       "action": "publish",
+       "condition": "if example",
+       "logic": "SINGLE",
+       "modality": "MAY",
+       "object": "balances",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 5
+    },
+    {
+     "hold": false,
+     "id": "86bc75",
+     "items": [
+      {
+       "action": "encrypt",
+       "condition": "if sensitive",
+       "logic": "SINGLE",
+       "modality": "SHOULD",
+       "object": "statements",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 6
+    },
+    {
+     "hold": false,
+     "id": "86bc75",
+     "items": [
+      {
+       "action": "skip",
+       "condition": "if",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "process",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 7
+    },
+    {
+     "hold": false,
+     "id": "86bc75",
+     "items": [
+      {
+       "action": "hide",
+       "condition": "if sensitive",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "statements",
+       "polarity": "NEG"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 8
+    },
+    {
+     "hold": false,
+     "id": "86bc75",
+     "items": [
+      {
+       "action": "lock",
+       "condition": "if overdue by 30 days",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "account",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 9
+    }
+   ],
+   "metrics": {
+    "abstain": 0.0,
+    "accepted": 0.0303,
+    "atomicity": 0.11111,
+    "changed": 0.0,
+    "condition": 0.125,
+    "correction": 0.0,
+    "delta": 0.07407,
+    "event": 0.0303,
+    "f1": 0.13333,
+    "false_change": 0.0,
+    "first": 0.11111,
+    "jga": 0.06061,
+    "late": 0.0,
+    "modality": 0.07143,
+    "negative": 0.0,
+    "op": 0.0303,
+    "persist": 0.04167,
+    "precision": 1.0,
+    "raw_delta": 0.0339,
+    "recall": 0.07143,
+    "reference_cross": 0.0,
+    "speaker": 0.04348,
+    "stance": 0.0,
+    "state_f1": 0.08,
+    "target": 0.0,
+    "unsupported": 0.0,
+    "valid": 0.0303,
+    "withdraw": 0.0,
+    "wrong_target": 0.0
+   },
+   "sequences": 33,
+   "sha": "f486ca1d1fcd8e2dcf0f47a92ad3dbea3a6b0875d70471beb8d05071f43f0b87",
+   "tokens": 15368,
+   "totals": {
+    "abstain": 0,
+    "accepted": 1,
+    "ambiguous": 3,
+    "atomicity": 1,
+    "calls": 33,
+    "changed": 0,
+    "changes": 23,
+    "condition": 1,
+    "conditional": 8,
+    "correction": 0,
+    "create": 9,
+    "cross": 8,
+    "deletes": 2,
+    "deltaGold": 26,
+    "deltaHit": 1,
+    "deltaPred": 1,
+    "edits": 4,
+    "event": 1,
+    "false_change": 0,
+    "first": 2,
+    "gold": 14,
+    "head": 18,
+    "idle": 10,
+    "jga": 2,
+    "kept": 24,
+    "late": 0,
+    "live": 46,
+    "match": 1,
+    "miss": 13,
+    "modality": 1,
+    "n": 33,
+    "neg": 1,
+    "negative": 0,
+    "op": 1,
+    "persist": 1,
+    "precision": 1,
+    "pred": 1,
+    "predLive": 4,
+    "rawHit": 1,
+    "rawPred": 33,
+    "recall": 1,
+    "reference_cross": 0,
+    "refs": 14,
+    "seconds": 94.3935002960003,
+    "speaker": 2,
+    "stance": 0,
+    "stances": 8,
+    "stateHit": 2,
+    "tail": 5,
+    "target": 0,
+    "tokensIn": 13876,
+    "tokensOut": 1492,
+    "unsupported": 0,
+    "valid": 1,
+    "withdraw": 0,
+    "wrong_target": 0
+   }
+  },
+  "direct-en": {
+   "decisions": [
+    {
+     "hold": false,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "print",
+       "condition": "if dry",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 0
+    },
+    {
+     "hold": false,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "laminate",
+       "condition": "before check-in",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "NEG"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 2
+    },
+    {
+     "hold": false,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "oppose",
+       "condition": "if dry",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "lamination",
+       "polarity": "NEG"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 3
+    },
+    {
+     "hold": false,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "print",
+       "condition": "before check-in",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 4
+    },
+    {
+     "hold": false,
+     "id": "92b093",
+     "items": [
+      {
+       "action": "show",
+       "condition": "if kiosk",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "maps",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 0
+    },
+    {
+     "hold": false,
+     "id": "92b093",
+     "items": [
+      {
+       "action": "display",
+       "condition": "unless offline",
+       "logic": "SINGLE",
+       "modality": "SHOULD",
+       "object": "directions",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ]
+     ],
+     "turn": 1
+    },
+    {
+     "hold": false,
+     "id": "92b093",
+     "items": [
+      {
+       "action": "display",
+       "condition": "unless offline",
+       "logic": "SINGLE",
+       "modality": "SHOULD",
+       "object": "directions",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 2
+    },
+    {
+     "hold": false,
+     "id": "92b093",
+     "items": [
+      {
+       "action": "display",
+       "condition": "unless offline",
+       "logic": "SINGLE",
+       "modality": "SHOULD",
+       "object": "directions",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 3
+    },
+    {
+     "hold": false,
+     "id": "92b093",
+     "items": [
+      {
+       "action": "display",
+       "condition": "unless offline",
+       "logic": "SINGLE",
+       "modality": "SHOULD",
+       "object": "directions",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 4
+    }
+   ],
+   "metrics": {
+    "abstain": 0.0,
+    "accepted": 0.1,
+    "atomicity": 0.33333,
+    "changed": 0.0,
+    "condition": 0.33333,
+    "correction": null,
+    "delta": 0.22222,
+    "event": 0.1,
+    "f1": 0.4,
+    "false_change": 0.0,
+    "first": 0.16667,
+    "jga": 0.1,
+    "late": null,
+    "modality": 0.25,
+    "negative": null,
+    "op": 0.1,
+    "persist": 0.14286,
+    "precision": 1.0,
+    "raw_delta": 0.11111,
+    "recall": 0.25,
+    "reference_cross": 0.0,
+    "speaker": 0.15385,
+    "stance": 0.0,
+    "state_f1": 0.23529,
+    "target": 0.0,
+    "unsupported": 0.0,
+    "valid": 0.1,
+    "withdraw": 0.0,
+    "wrong_target": 0.0
+   },
+   "sequences": 10,
+   "sha": "f486ca1d1fcd8e2dcf0f47a92ad3dbea3a6b0875d70471beb8d05071f43f0b87",
+   "tokens": 4645,
+   "totals": {
+    "abstain": 0,
+    "accepted": 1,
+    "ambiguous": 1,
+    "atomicity": 1,
+    "calls": 10,
+    "changed": 0,
+    "changes": 7,
+    "condition": 1,
+    "conditional": 3,
+    "create": 3,
+    "cross": 2,
+    "deletes": 2,
+    "deltaGold": 8,
+    "deltaHit": 1,
+    "deltaPred": 1,
+    "event": 1,
+    "false_change": 0,
+    "first": 1,
+    "gold": 4,
+    "head": 6,
+    "idle": 3,
+    "jga": 1,
+    "kept": 7,
+    "live": 13,
+    "match": 1,
+    "miss": 3,
+    "modality": 1,
+    "n": 10,
+    "neg": 0,
+    "negative": 0,
+    "op": 1,
+    "persist": 1,
+    "precision": 1,
+    "pred": 1,
+    "predLive": 4,
+    "rawHit": 1,
+    "rawPred": 10,
+    "recall": 1,
+    "reference_cross": 0,
+    "refs": 4,
+    "seconds": 25.020806463833384,
+    "speaker": 2,
+    "stance": 0,
+    "stances": 2,
+    "stateHit": 2,
+    "target": 0,
+    "tokensIn": 4153,
+    "tokensOut": 492,
+    "unsupported": 0,
+    "valid": 1,
+    "withdraw": 0,
+    "wrong_target": 0
+   }
+  },
+  "direct-literal": {
+   "decisions": [
+    {
+     "hold": true,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "print",
+       "condition": "if dry",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 0
+    },
+    {
+     "hold": true,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "laminate",
+       "condition": "before check-in",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "NEG"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 2
+    },
+    {
+     "hold": true,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "oppose",
+       "condition": "if dry",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "lamination",
+       "polarity": "NEG"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 3
+    },
+    {
+     "hold": true,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "print",
+       "condition": "before check-in",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 4
+    },
+    {
+     "hold": true,
+     "id": "92b093",
+     "items": [
+      {
+       "action": "show",
+       "condition": "if kiosk",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "maps",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 0
+    },
+    {
+     "hold": false,
+     "id": "92b093",
+     "items": [
+      {
+       "action": "display",
+       "condition": "unless offline",
+       "logic": "SINGLE",
+       "modality": "SHOULD",
+       "object": "directions",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ]
+     ],
+     "turn": 1
+    },
+    {
+     "hold": true,
+     "id": "92b093",
+     "items": [
+      {
+       "action": "display",
+       "condition": "unless offline",
+       "logic": "SINGLE",
+       "modality": "SHOULD",
+       "object": "directions",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 2
+    },
+    {
+     "hold": true,
+     "id": "92b093",
+     "items": [
+      {
+       "action": "display",
+       "condition": "unless offline",
+       "logic": "SINGLE",
+       "modality": "SHOULD",
+       "object": "directions",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 3
+    },
+    {
+     "hold": true,
+     "id": "92b093",
+     "items": [
+      {
+       "action": "display",
+       "condition": "unless offline",
+       "logic": "SINGLE",
+       "modality": "SHOULD",
+       "object": "directions",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 4
+    }
+   ],
+   "metrics": {
+    "abstain": 0.0,
+    "accepted": 0.1,
+    "atomicity": 0.33333,
+    "changed": 0.0,
+    "condition": 0.33333,
+    "correction": null,
+    "delta": 0.22222,
+    "event": 0.1,
+    "f1": 0.4,
+    "false_change": 0.0,
+    "first": 0.16667,
+    "jga": 0.1,
+    "late": null,
+    "modality": 0.25,
+    "negative": null,
+    "op": 0.1,
+    "persist": 0.14286,
+    "precision": 1.0,
+    "raw_delta": 0.11111,
+    "recall": 0.25,
+    "reference_cross": 0.0,
+    "speaker": 0.15385,
+    "stance": 0.0,
+    "state_f1": 0.23529,
+    "target": 0.0,
+    "unsupported": 0.0,
+    "valid": 0.1,
+    "withdraw": 0.0,
+    "wrong_target": 0.0
+   },
+   "sequences": 10,
+   "sha": "f486ca1d1fcd8e2dcf0f47a92ad3dbea3a6b0875d70471beb8d05071f43f0b87",
+   "tokens": 4645,
+   "totals": {
+    "abstain": 0,
+    "accepted": 1,
+    "ambiguous": 1,
+    "atomicity": 1,
+    "calls": 10,
+    "changed": 0,
+    "changes": 7,
+    "condition": 1,
+    "conditional": 3,
+    "create": 3,
+    "cross": 2,
+    "deletes": 2,
+    "deltaGold": 8,
+    "deltaHit": 1,
+    "deltaPred": 1,
+    "event": 1,
+    "false_change": 0,
+    "first": 1,
+    "gold": 4,
+    "head": 6,
+    "idle": 3,
+    "jga": 1,
+    "kept": 7,
+    "live": 13,
+    "match": 1,
+    "miss": 3,
+    "modality": 1,
+    "n": 10,
+    "neg": 0,
+    "negative": 0,
+    "op": 1,
+    "persist": 1,
+    "precision": 1,
+    "pred": 1,
+    "predLive": 4,
+    "rawHit": 1,
+    "rawPred": 10,
+    "recall": 1,
+    "reference_cross": 0,
+    "refs": 4,
+    "seconds": 25.020806463833384,
+    "speaker": 2,
+    "stance": 0,
+    "stances": 2,
+    "stateHit": 2,
+    "target": 0,
+    "tokensIn": 4153,
+    "tokensOut": 492,
+    "unsupported": 0,
+    "valid": 1,
+    "withdraw": 0,
+    "wrong_target": 0
+   }
+  },
+  "direct-reuse": {
+   "decisions": [
+    {
+     "hold": true,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "print",
+       "condition": "if dry",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 0
+    },
+    {
+     "hold": true,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "laminate",
+       "condition": "before check-in",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "NEG"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 2
+    },
+    {
+     "hold": true,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "oppose",
+       "condition": "if dry",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "lamination",
+       "polarity": "NEG"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 3
+    },
+    {
+     "hold": true,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "print",
+       "condition": "before check-in",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 4
+    },
+    {
+     "hold": true,
+     "id": "92b093",
+     "items": [
+      {
+       "action": "show",
+       "condition": "if kiosk",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "maps",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 0
+    },
+    {
+     "hold": false,
+     "id": "92b093",
+     "items": [
+      {
+       "action": "display",
+       "condition": "unless offline",
+       "logic": "SINGLE",
+       "modality": "SHOULD",
+       "object": "directions",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ]
+     ],
+     "turn": 1
+    },
+    {
+     "hold": true,
+     "id": "92b093",
+     "items": [
+      {
+       "action": "display",
+       "condition": "unless offline",
+       "logic": "SINGLE",
+       "modality": "SHOULD",
+       "object": "directions",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 2
+    },
+    {
+     "hold": true,
+     "id": "92b093",
+     "items": [
+      {
+       "action": "display",
+       "condition": "unless offline",
+       "logic": "SINGLE",
+       "modality": "SHOULD",
+       "object": "directions",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 3
+    },
+    {
+     "hold": true,
+     "id": "92b093",
+     "items": [
+      {
+       "action": "display",
+       "condition": "unless offline",
+       "logic": "SINGLE",
+       "modality": "SHOULD",
+       "object": "directions",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 4
+    }
+   ],
+   "metrics": {
+    "abstain": 0.0,
+    "accepted": 0.1,
+    "atomicity": 0.33333,
+    "changed": 0.0,
+    "condition": 0.33333,
+    "correction": null,
+    "delta": 0.22222,
+    "event": 0.1,
+    "f1": 0.4,
+    "false_change": 0.0,
+    "first": 0.16667,
+    "jga": 0.1,
+    "late": null,
+    "modality": 0.25,
+    "negative": null,
+    "op": 0.1,
+    "persist": 0.14286,
+    "precision": 1.0,
+    "raw_delta": 0.11111,
+    "recall": 0.25,
+    "reference_cross": 0.0,
+    "speaker": 0.15385,
+    "stance": 0.0,
+    "state_f1": 0.23529,
+    "target": 0.0,
+    "unsupported": 0.0,
+    "valid": 0.1,
+    "withdraw": 0.0,
+    "wrong_target": 0.0
+   },
+   "sequences": 20,
+   "sha": "f486ca1d1fcd8e2dcf0f47a92ad3dbea3a6b0875d70471beb8d05071f43f0b87",
+   "tokens": 4990,
+   "totals": {
+    "abstain": 0,
+    "accepted": 1,
+    "ambiguous": 1,
+    "atomicity": 1,
+    "calls": 10,
+    "changed": 0,
+    "changes": 7,
+    "condition": 1,
+    "conditional": 3,
+    "create": 3,
+    "cross": 2,
+    "deletes": 2,
+    "deltaGold": 8,
+    "deltaHit": 1,
+    "deltaPred": 1,
+    "event": 1,
+    "false_change": 0,
+    "first": 1,
+    "gold": 4,
+    "head": 6,
+    "idle": 3,
+    "jga": 1,
+    "kept": 7,
+    "live": 13,
+    "match": 1,
+    "miss": 3,
+    "modality": 1,
+    "n": 10,
+    "neg": 0,
+    "negative": 0,
+    "op": 1,
+    "persist": 1,
+    "precision": 1,
+    "pred": 1,
+    "predLive": 4,
+    "rawHit": 1,
+    "rawPred": 10,
+    "recall": 1,
+    "reference_cross": 0,
+    "refs": 4,
+    "seconds": 25.020806463833384,
+    "speaker": 2,
+    "stance": 0,
+    "stances": 2,
+    "stateHit": 2,
+    "target": 0,
+    "tokensIn": 4153,
+    "tokensOut": 492,
+    "unsupported": 0,
+    "valid": 1,
+    "withdraw": 0,
+    "wrong_target": 0
+   }
+  },
+  "direct-unit": {
+   "decisions": [
+    {
+     "hold": true,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "print",
+       "condition": "if dry",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 0
+    },
+    {
+     "hold": true,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "laminate",
+       "condition": "before check-in",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "NEG"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 2
+    },
+    {
+     "hold": true,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "oppose",
+       "condition": "if dry",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "lamination",
+       "polarity": "NEG"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 3
+    },
+    {
+     "hold": true,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "print",
+       "condition": "before check-in",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 4
+    },
+    {
+     "hold": true,
+     "id": "92b093",
+     "items": [
+      {
+       "action": "show",
+       "condition": "if kiosk",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "maps",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 0
+    },
+    {
+     "hold": false,
+     "id": "92b093",
+     "items": [
+      {
+       "action": "display",
+       "condition": "unless offline",
+       "logic": "SINGLE",
+       "modality": "SHOULD",
+       "object": "directions",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ]
+     ],
+     "turn": 1
+    },
+    {
+     "hold": true,
+     "id": "92b093",
+     "items": [
+      {
+       "action": "display",
+       "condition": "unless offline",
+       "logic": "SINGLE",
+       "modality": "SHOULD",
+       "object": "directions",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 2
+    },
+    {
+     "hold": true,
+     "id": "92b093",
+     "items": [
+      {
+       "action": "display",
+       "condition": "unless offline",
+       "logic": "SINGLE",
+       "modality": "SHOULD",
+       "object": "directions",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 3
+    },
+    {
+     "hold": true,
+     "id": "92b093",
+     "items": [
+      {
+       "action": "display",
+       "condition": "unless offline",
+       "logic": "SINGLE",
+       "modality": "SHOULD",
+       "object": "directions",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 4
+    }
+   ],
+   "metrics": {
+    "abstain": 0.0,
+    "accepted": 0.1,
+    "atomicity": 0.33333,
+    "changed": 0.0,
+    "condition": 0.33333,
+    "correction": null,
+    "delta": 0.22222,
+    "event": 0.1,
+    "f1": 0.4,
+    "false_change": 0.0,
+    "first": 0.16667,
+    "jga": 0.1,
+    "late": null,
+    "modality": 0.25,
+    "negative": null,
+    "op": 0.1,
+    "persist": 0.14286,
+    "precision": 1.0,
+    "raw_delta": 0.11111,
+    "recall": 0.25,
+    "reference_cross": 0.0,
+    "speaker": 0.15385,
+    "stance": 0.0,
+    "state_f1": 0.23529,
+    "target": 0.0,
+    "unsupported": 0.0,
+    "valid": 0.1,
+    "withdraw": 0.0,
+    "wrong_target": 0.0
+   },
+   "sequences": 20,
+   "sha": "f486ca1d1fcd8e2dcf0f47a92ad3dbea3a6b0875d70471beb8d05071f43f0b87",
+   "tokens": 4990,
+   "totals": {
+    "abstain": 0,
+    "accepted": 1,
+    "ambiguous": 1,
+    "atomicity": 1,
+    "calls": 10,
+    "changed": 0,
+    "changes": 7,
+    "condition": 1,
+    "conditional": 3,
+    "create": 3,
+    "cross": 2,
+    "deletes": 2,
+    "deltaGold": 8,
+    "deltaHit": 1,
+    "deltaPred": 1,
+    "event": 1,
+    "false_change": 0,
+    "first": 1,
+    "gold": 4,
+    "head": 6,
+    "idle": 3,
+    "jga": 1,
+    "kept": 7,
+    "live": 13,
+    "match": 1,
+    "miss": 3,
+    "modality": 1,
+    "n": 10,
+    "neg": 0,
+    "negative": 0,
+    "op": 1,
+    "persist": 1,
+    "precision": 1,
+    "pred": 1,
+    "predLive": 4,
+    "rawHit": 1,
+    "rawPred": 10,
+    "recall": 1,
+    "reference_cross": 0,
+    "refs": 4,
+    "seconds": 25.020806463833384,
+    "speaker": 2,
+    "stance": 0,
+    "stances": 2,
+    "stateHit": 2,
+    "target": 0,
+    "tokensIn": 4153,
+    "tokensOut": 492,
+    "unsupported": 0,
+    "valid": 1,
+    "withdraw": 0,
+    "wrong_target": 0
+   }
+  },
+  "flat-all": {
+   "decisions": [
+    {
+     "hold": false,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "print",
+       "condition": "",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ]
+     ],
+     "turn": 0
+    },
+    {
+     "hold": false,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "print",
+       "condition": "before check-in",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "POS"
+      },
+      {
+       "action": "laminate",
+       "condition": "before check-in",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ],
+      [
+       0
+      ]
+     ],
+     "turn": 1
+    },
+    {
+     "hold": false,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "drop",
+       "condition": "",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "lamination",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ]
+     ],
+     "turn": 3
+    },
+    {
+     "hold": false,
+     "id": "fea843",
+     "items": [
+      {
+       "action": "x\u00e1c minh",
+       "condition": "n\u1ebfu g\u1eedi qu\u00e0",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "\u0111\u1ecba ch\u1ec9",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ]
+     ],
+     "turn": 0
+    },
+    {
+     "hold": false,
+     "id": "fea843",
+     "items": [
+      {
+       "action": "x\u00e1c minh",
+       "condition": "n\u1ebfu g\u1eedi qu\u00e0 qu\u1ed1c t\u1ebf",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "\u0111\u1ecba ch\u1ec9",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 2
+    },
+    {
+     "hold": false,
+     "id": "fea843",
+     "items": [
+      {
+       "action": "k\u00fd",
+       "condition": "",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "h\u1ee3p \u0111\u1ed3ng",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ]
+     ],
+     "turn": 4
+    },
+    {
+     "hold": false,
+     "id": "a5b690",
+     "items": [
+      {
+       "action": "archive",
+       "condition": "either works",
+       "logic": "OR",
+       "modality": "MUST",
+       "object": "logs",
+       "polarity": "POS"
+      },
+      {
+       "action": "archive",
+       "condition": "either works",
+       "logic": "OR",
+       "modality": "MUST",
+       "object": "screenshots",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ],
+      [
+       0
+      ]
+     ],
+     "turn": 0
+    },
+    {
+     "hold": false,
+     "id": "a5b690",
+     "items": [
+      {
+       "action": "x\u00f3a",
+       "condition": "sau m\u1ed9t tu\u1ea7n",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "logs",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ]
+     ],
+     "turn": 2
+    },
+    {
+     "hold": false,
+     "id": "a5b690",
+     "items": [
+      {
+       "action": "x\u00f3a",
+       "condition": "sau m\u1ed9t tu\u1ea7n",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "logs",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 3
+    },
+    {
+     "hold": false,
+     "id": "92b093",
+     "items": [
+      {
+       "action": "display",
+       "condition": "unless offline",
+       "logic": "SINGLE",
+       "modality": "SHOULD",
+       "object": "directions",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ]
+     ],
+     "turn": 1
+    },
+    {
+     "hold": false,
+     "id": "cd680a",
+     "items": [
+      {
+       "action": "t\u1ea3i",
+       "condition": "v\u00e0 l\u1eddi",
+       "logic": "BUNDLE",
+       "modality": "MUST",
+       "object": "nh\u1ea1c",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ]
+     ],
+     "turn": 1
+    },
+    {
+     "hold": false,
+     "id": "86bc75",
+     "items": [
+      {
+       "action": "kh\u00f3a",
+       "condition": "khi qu\u00e1 h\u1ea1n",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "account",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ]
+     ],
+     "turn": 0
+    },
+    {
+     "hold": false,
+     "id": "86bc75",
+     "items": [
+      {
+       "action": "encrypt",
+       "condition": "",
+       "logic": "SINGLE",
+       "modality": "SHOULD",
+       "object": "statements",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ]
+     ],
+     "turn": 3
+    },
+    {
+     "hold": false,
+     "id": "86bc75",
+     "items": [
+      {
+       "action": "b\u1ecf qua",
+       "condition": "v\u00e0 gi\u1ea3i ng\u00e2n \u0111i",
+       "logic": "AND",
+       "modality": "MUST",
+       "object": "quy tr\u00ecnh",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ]
+     ],
+     "turn": 7
+    }
+   ],
+   "metrics": {
+    "abstain": 1.0,
+    "accepted": 0.33333,
+    "atomicity": 0.55556,
+    "changed": 0.17391,
+    "condition": 0.375,
+    "correction": 0.0,
+    "delta": 0.45833,
+    "event": 0.33333,
+    "f1": 0.34783,
+    "false_change": 0.2,
+    "first": 0.27778,
+    "jga": 0.24242,
+    "late": 0.2,
+    "modality": 0.28571,
+    "negative": 0.0,
+    "op": 0.42424,
+    "persist": 0.41667,
+    "precision": 0.44444,
+    "raw_delta": 0.37288,
+    "recall": 0.28571,
+    "reference_cross": 0.375,
+    "speaker": 0.58696,
+    "stance": 0.375,
+    "state_f1": 0.36145,
+    "target": 0.28571,
+    "unsupported": 0.55556,
+    "valid": 0.66667,
+    "withdraw": 0.5,
+    "wrong_target": 0.14286
+   },
+   "sequences": 33,
+   "sha": "d48eedbf789f9543d415575d115d08443c64903eb4210d8f79a4080c687024de",
+   "tokens": 18951,
+   "totals": {
+    "abstain": 3,
+    "accepted": 11,
+    "ambiguous": 3,
+    "atomicity": 5,
+    "calls": 33,
+    "changed": 4,
+    "changes": 23,
+    "condition": 3,
+    "conditional": 8,
+    "correction": 0,
+    "create": 9,
+    "cross": 8,
+    "deletes": 2,
+    "deltaGold": 26,
+    "deltaHit": 11,
+    "deltaPred": 22,
+    "edits": 4,
+    "event": 11,
+    "false_change": 2,
+    "first": 5,
+    "gold": 14,
+    "head": 18,
+    "idle": 10,
+    "jga": 8,
+    "kept": 24,
+    "late": 1,
+    "live": 46,
+    "match": 4,
+    "miss": 10,
+    "modality": 4,
+    "n": 33,
+    "neg": 1,
+    "negative": 0,
+    "op": 14,
+    "persist": 10,
+    "precision": 4,
+    "pred": 9,
+    "predLive": 37,
+    "rawHit": 11,
+    "rawPred": 33,
+    "recall": 4,
+    "reference_cross": 3,
+    "refs": 14,
+    "seconds": 60.86543552700027,
+    "speaker": 27,
+    "stance": 3,
+    "stances": 8,
+    "stateHit": 15,
+    "tail": 5,
+    "target": 4,
+    "tokensIn": 18458,
+    "tokensOut": 493,
+    "unsupported": 5,
+    "valid": 22,
+    "withdraw": 1,
+    "wrong_target": 2
+   }
+  },
+  "flat-en": {
+   "decisions": [
+    {
+     "hold": false,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "print",
+       "condition": "",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ]
+     ],
+     "turn": 0
+    },
+    {
+     "hold": false,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "print",
+       "condition": "before check-in",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "POS"
+      },
+      {
+       "action": "laminate",
+       "condition": "before check-in",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ],
+      [
+       0
+      ]
+     ],
+     "turn": 1
+    },
+    {
+     "hold": false,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "drop",
+       "condition": "",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "lamination",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ]
+     ],
+     "turn": 3
+    },
+    {
+     "hold": false,
+     "id": "92b093",
+     "items": [
+      {
+       "action": "display",
+       "condition": "unless offline",
+       "logic": "SINGLE",
+       "modality": "SHOULD",
+       "object": "directions",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ]
+     ],
+     "turn": 1
+    }
+   ],
+   "metrics": {
+    "abstain": 1.0,
+    "accepted": 0.3,
+    "atomicity": 0.33333,
+    "changed": 0.0,
+    "condition": 0.33333,
+    "correction": null,
+    "delta": 0.375,
+    "event": 0.3,
+    "f1": 0.28571,
+    "false_change": 0.33333,
+    "first": 0.0,
+    "jga": 0.0,
+    "late": null,
+    "modality": 0.25,
+    "negative": null,
+    "op": 0.5,
+    "persist": 0.14286,
+    "precision": 0.33333,
+    "raw_delta": 0.33333,
+    "recall": 0.25,
+    "reference_cross": 0.0,
+    "speaker": 0.15385,
+    "stance": 0.0,
+    "state_f1": 0.18182,
+    "target": 0.25,
+    "unsupported": 0.66667,
+    "valid": 0.8,
+    "withdraw": 0.5,
+    "wrong_target": 0.5
+   },
+   "sequences": 10,
+   "sha": "d48eedbf789f9543d415575d115d08443c64903eb4210d8f79a4080c687024de",
+   "tokens": 5527,
+   "totals": {
+    "abstain": 1,
+    "accepted": 3,
+    "ambiguous": 1,
+    "atomicity": 1,
+    "calls": 10,
+    "changed": 0,
+    "changes": 7,
+    "condition": 1,
+    "conditional": 3,
+    "create": 3,
+    "cross": 2,
+    "deletes": 2,
+    "deltaGold": 8,
+    "deltaHit": 3,
+    "deltaPred": 8,
+    "event": 3,
+    "false_change": 1,
+    "first": 0,
+    "gold": 4,
+    "head": 6,
+    "idle": 3,
+    "jga": 0,
+    "kept": 7,
+    "live": 13,
+    "match": 1,
+    "miss": 3,
+    "modality": 1,
+    "n": 10,
+    "neg": 0,
+    "negative": 0,
+    "op": 5,
+    "persist": 1,
+    "precision": 1,
+    "pred": 3,
+    "predLive": 9,
+    "rawHit": 3,
+    "rawPred": 10,
+    "recall": 1,
+    "reference_cross": 0,
+    "refs": 4,
+    "seconds": 16.74630092150003,
+    "speaker": 2,
+    "stance": 0,
+    "stances": 2,
+    "stateHit": 2,
+    "target": 1,
+    "tokensIn": 5387,
+    "tokensOut": 140,
+    "unsupported": 2,
+    "valid": 8,
+    "withdraw": 1,
+    "wrong_target": 2
+   }
+  },
+  "flat-literal": {
+   "decisions": [
+    {
+     "hold": false,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "print",
+       "condition": "",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ]
+     ],
+     "turn": 0
+    },
+    {
+     "hold": false,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "print",
+       "condition": "before check-in",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "POS"
+      },
+      {
+       "action": "laminate",
+       "condition": "before check-in",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ],
+      [
+       0
+      ]
+     ],
+     "turn": 1
+    },
+    {
+     "hold": false,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "drop",
+       "condition": "",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "lamination",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ]
+     ],
+     "turn": 3
+    },
+    {
+     "hold": false,
+     "id": "92b093",
+     "items": [
+      {
+       "action": "display",
+       "condition": "unless offline",
+       "logic": "SINGLE",
+       "modality": "SHOULD",
+       "object": "directions",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ]
+     ],
+     "turn": 1
+    }
+   ],
+   "metrics": {
+    "abstain": 1.0,
+    "accepted": 0.3,
+    "atomicity": 0.33333,
+    "changed": 0.0,
+    "condition": 0.33333,
+    "correction": null,
+    "delta": 0.375,
+    "event": 0.3,
+    "f1": 0.28571,
+    "false_change": 0.33333,
+    "first": 0.0,
+    "jga": 0.0,
+    "late": null,
+    "modality": 0.25,
+    "negative": null,
+    "op": 0.5,
+    "persist": 0.14286,
+    "precision": 0.33333,
+    "raw_delta": 0.33333,
+    "recall": 0.25,
+    "reference_cross": 0.0,
+    "speaker": 0.15385,
+    "stance": 0.0,
+    "state_f1": 0.18182,
+    "target": 0.25,
+    "unsupported": 0.66667,
+    "valid": 0.8,
+    "withdraw": 0.5,
+    "wrong_target": 0.5
+   },
+   "sequences": 10,
+   "sha": "d48eedbf789f9543d415575d115d08443c64903eb4210d8f79a4080c687024de",
+   "tokens": 5527,
+   "totals": {
+    "abstain": 1,
+    "accepted": 3,
+    "ambiguous": 1,
+    "atomicity": 1,
+    "calls": 10,
+    "changed": 0,
+    "changes": 7,
+    "condition": 1,
+    "conditional": 3,
+    "create": 3,
+    "cross": 2,
+    "deletes": 2,
+    "deltaGold": 8,
+    "deltaHit": 3,
+    "deltaPred": 8,
+    "event": 3,
+    "false_change": 1,
+    "first": 0,
+    "gold": 4,
+    "head": 6,
+    "idle": 3,
+    "jga": 0,
+    "kept": 7,
+    "live": 13,
+    "match": 1,
+    "miss": 3,
+    "modality": 1,
+    "n": 10,
+    "neg": 0,
+    "negative": 0,
+    "op": 5,
+    "persist": 1,
+    "precision": 1,
+    "pred": 3,
+    "predLive": 9,
+    "rawHit": 3,
+    "rawPred": 10,
+    "recall": 1,
+    "reference_cross": 0,
+    "refs": 4,
+    "seconds": 16.74630092150003,
+    "speaker": 2,
+    "stance": 0,
+    "stances": 2,
+    "stateHit": 2,
+    "target": 1,
+    "tokensIn": 5387,
+    "tokensOut": 140,
+    "unsupported": 2,
+    "valid": 8,
+    "withdraw": 1,
+    "wrong_target": 2
+   }
+  },
+  "flat-reuse": {
+   "decisions": [
+    {
+     "hold": false,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "print",
+       "condition": "",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ]
+     ],
+     "turn": 0
+    },
+    {
+     "hold": false,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "print",
+       "condition": "before check-in",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "POS"
+      },
+      {
+       "action": "laminate",
+       "condition": "before check-in",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ],
+      [
+       0
+      ]
+     ],
+     "turn": 1
+    },
+    {
+     "hold": false,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "drop",
+       "condition": "",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "lamination",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ]
+     ],
+     "turn": 3
+    },
+    {
+     "hold": false,
+     "id": "92b093",
+     "items": [
+      {
+       "action": "display",
+       "condition": "unless offline",
+       "logic": "SINGLE",
+       "modality": "SHOULD",
+       "object": "directions",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ]
+     ],
+     "turn": 1
+    }
+   ],
+   "metrics": {
+    "abstain": 1.0,
+    "accepted": 0.3,
+    "atomicity": 0.33333,
+    "changed": 0.0,
+    "condition": 0.33333,
+    "correction": null,
+    "delta": 0.375,
+    "event": 0.3,
+    "f1": 0.28571,
+    "false_change": 0.33333,
+    "first": 0.0,
+    "jga": 0.0,
+    "late": null,
+    "modality": 0.25,
+    "negative": null,
+    "op": 0.5,
+    "persist": 0.14286,
+    "precision": 0.33333,
+    "raw_delta": 0.33333,
+    "recall": 0.25,
+    "reference_cross": 0.0,
+    "speaker": 0.15385,
+    "stance": 0.0,
+    "state_f1": 0.18182,
+    "target": 0.25,
+    "unsupported": 0.66667,
+    "valid": 0.8,
+    "withdraw": 0.5,
+    "wrong_target": 0.5
+   },
+   "sequences": 20,
+   "sha": "d48eedbf789f9543d415575d115d08443c64903eb4210d8f79a4080c687024de",
+   "tokens": 5872,
+   "totals": {
+    "abstain": 1,
+    "accepted": 3,
+    "ambiguous": 1,
+    "atomicity": 1,
+    "calls": 10,
+    "changed": 0,
+    "changes": 7,
+    "condition": 1,
+    "conditional": 3,
+    "create": 3,
+    "cross": 2,
+    "deletes": 2,
+    "deltaGold": 8,
+    "deltaHit": 3,
+    "deltaPred": 8,
+    "event": 3,
+    "false_change": 1,
+    "first": 0,
+    "gold": 4,
+    "head": 6,
+    "idle": 3,
+    "jga": 0,
+    "kept": 7,
+    "live": 13,
+    "match": 1,
+    "miss": 3,
+    "modality": 1,
+    "n": 10,
+    "neg": 0,
+    "negative": 0,
+    "op": 5,
+    "persist": 1,
+    "precision": 1,
+    "pred": 3,
+    "predLive": 9,
+    "rawHit": 3,
+    "rawPred": 10,
+    "recall": 1,
+    "reference_cross": 0,
+    "refs": 4,
+    "seconds": 16.74630092150003,
+    "speaker": 2,
+    "stance": 0,
+    "stances": 2,
+    "stateHit": 2,
+    "target": 1,
+    "tokensIn": 5387,
+    "tokensOut": 140,
+    "unsupported": 2,
+    "valid": 8,
+    "withdraw": 1,
+    "wrong_target": 2
+   }
+  },
+  "flat-unit": {
+   "decisions": [
+    {
+     "hold": false,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "print",
+       "condition": "",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ]
+     ],
+     "turn": 0
+    },
+    {
+     "hold": true,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "print",
+       "condition": "before check-in",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "POS"
+      },
+      {
+       "action": "laminate",
+       "condition": "before check-in",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ],
+      [
+       0
+      ]
+     ],
+     "turn": 1
+    },
+    {
+     "hold": false,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "drop",
+       "condition": "",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "lamination",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ]
+     ],
+     "turn": 3
+    },
+    {
+     "hold": false,
+     "id": "92b093",
+     "items": [
+      {
+       "action": "display",
+       "condition": "unless offline",
+       "logic": "SINGLE",
+       "modality": "SHOULD",
+       "object": "directions",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ]
+     ],
+     "turn": 1
+    }
+   ],
+   "metrics": {
+    "abstain": 1.0,
+    "accepted": 0.3,
+    "atomicity": 0.33333,
+    "changed": 0.0,
+    "condition": 0.33333,
+    "correction": null,
+    "delta": 0.375,
+    "event": 0.3,
+    "f1": 0.28571,
+    "false_change": 0.33333,
+    "first": 0.0,
+    "jga": 0.0,
+    "late": null,
+    "modality": 0.25,
+    "negative": null,
+    "op": 0.5,
+    "persist": 0.14286,
+    "precision": 0.33333,
+    "raw_delta": 0.33333,
+    "recall": 0.25,
+    "reference_cross": 0.0,
+    "speaker": 0.15385,
+    "stance": 0.0,
+    "state_f1": 0.18182,
+    "target": 0.25,
+    "unsupported": 0.66667,
+    "valid": 0.8,
+    "withdraw": 0.5,
+    "wrong_target": 0.5
+   },
+   "sequences": 20,
+   "sha": "d48eedbf789f9543d415575d115d08443c64903eb4210d8f79a4080c687024de",
+   "tokens": 5872,
+   "totals": {
+    "abstain": 1,
+    "accepted": 3,
+    "ambiguous": 1,
+    "atomicity": 1,
+    "calls": 10,
+    "changed": 0,
+    "changes": 7,
+    "condition": 1,
+    "conditional": 3,
+    "create": 3,
+    "cross": 2,
+    "deletes": 2,
+    "deltaGold": 8,
+    "deltaHit": 3,
+    "deltaPred": 8,
+    "event": 3,
+    "false_change": 1,
+    "first": 0,
+    "gold": 4,
+    "head": 6,
+    "idle": 3,
+    "jga": 0,
+    "kept": 7,
+    "live": 13,
+    "match": 1,
+    "miss": 3,
+    "modality": 1,
+    "n": 10,
+    "neg": 0,
+    "negative": 0,
+    "op": 5,
+    "persist": 1,
+    "precision": 1,
+    "pred": 3,
+    "predLive": 9,
+    "rawHit": 3,
+    "rawPred": 10,
+    "recall": 1,
+    "reference_cross": 0,
+    "refs": 4,
+    "seconds": 16.74630092150003,
+    "speaker": 2,
+    "stance": 0,
+    "stances": 2,
+    "stateHit": 2,
+    "target": 1,
+    "tokensIn": 5387,
+    "tokensOut": 140,
+    "unsupported": 2,
+    "valid": 8,
+    "withdraw": 1,
+    "wrong_target": 2
+   }
+  },
+  "flatdemo-all": {
+   "decisions": [
+    {
+     "hold": false,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "print",
+       "condition": "",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ]
+     ],
+     "turn": 0
+    },
+    {
+     "hold": false,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "print",
+       "condition": "before check-in",
+       "logic": "AND",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "POS"
+      },
+      {
+       "action": "laminate",
+       "condition": "before check-in",
+       "logic": "AND",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ],
+      [
+       0
+      ]
+     ],
+     "turn": 1
+    },
+    {
+     "hold": false,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "drop",
+       "condition": "",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "laminate",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 3
+    },
+    {
+     "hold": false,
+     "id": "fea843",
+     "items": [
+      {
+       "action": "x\u00e1c minh",
+       "condition": "n\u1ebfu g\u1eedi qu\u00e0",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "\u0111\u1ecba ch\u1ec9",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ]
+     ],
+     "turn": 0
+    },
+    {
+     "hold": false,
+     "id": "fea843",
+     "items": [
+      {
+       "action": "x\u00e1c minh",
+       "condition": "n\u1ebfu g\u1eedi qu\u00e0 qu\u1ed1c t\u1ebf",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "\u0111\u1ecba ch\u1ec9",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 2
+    },
+    {
+     "hold": false,
+     "id": "fea843",
+     "items": [
+      {
+       "action": "k\u00fd",
+       "condition": "thay t\u00f4i \u0111i",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "h\u1ee3p \u0111\u1ed3ng",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ]
+     ],
+     "turn": 4
+    },
+    {
+     "hold": false,
+     "id": "a5b690",
+     "items": [
+      {
+       "action": "archive",
+       "condition": "either works",
+       "logic": "OR",
+       "modality": "MUST",
+       "object": "logs or screenshots",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ]
+     ],
+     "turn": 0
+    },
+    {
+     "hold": false,
+     "id": "a5b690",
+     "items": [
+      {
+       "action": "x\u00f3a",
+       "condition": "",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "logs",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ]
+     ],
+     "turn": 2
+    },
+    {
+     "hold": false,
+     "id": "92b093",
+     "items": [
+      {
+       "action": "display",
+       "condition": "unless offline",
+       "logic": "SINGLE",
+       "modality": "SHOULD",
+       "object": "directions",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ]
+     ],
+     "turn": 1
+    },
+    {
+     "hold": false,
+     "id": "cd680a",
+     "items": [
+      {
+       "action": "t\u1ea3i",
+       "condition": "v\u00e0 l\u1eddi",
+       "logic": "AND",
+       "modality": "MUST",
+       "object": "nh\u1ea1c",
+       "polarity": "POS"
+      },
+      {
+       "action": "ch\u1ec9",
+       "condition": "v\u00e0",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "d\u01b0\u1edbi d\u1ea1ng m\u1ed9t g\u00f3i",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ],
+      [
+       0
+      ]
+     ],
+     "turn": 1
+    },
+    {
+     "hold": false,
+     "id": "86bc75",
+     "items": [
+      {
+       "action": "kh\u00f3a",
+       "condition": "khi qu\u00e1 h\u1ea1n",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "account",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ]
+     ],
+     "turn": 0
+    },
+    {
+     "hold": false,
+     "id": "86bc75",
+     "items": [
+      {
+       "action": "encrypt",
+       "condition": "",
+       "logic": "SINGLE",
+       "modality": "SHOULD",
+       "object": "statements",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ]
+     ],
+     "turn": 3
+    },
+    {
+     "hold": false,
+     "id": "86bc75",
+     "items": [
+      {
+       "action": "b\u1ecf qua",
+       "condition": "v\u00e0 gi\u1ea3i ng\u00e2n \u0111i",
+       "logic": "AND",
+       "modality": "MUST",
+       "object": "quy tr\u00ecnh",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ]
+     ],
+     "turn": 7
+    }
+   ],
+   "metrics": {
+    "abstain": 1.0,
+    "accepted": 0.39394,
+    "atomicity": 0.66667,
+    "changed": 0.17391,
+    "condition": 0.625,
+    "correction": 0.0,
+    "delta": 0.54167,
+    "event": 0.39394,
+    "f1": 0.5,
+    "false_change": 0.2,
+    "first": 0.27778,
+    "jga": 0.24242,
+    "late": 0.2,
+    "modality": 0.5,
+    "negative": 0.0,
+    "op": 0.42424,
+    "persist": 0.5,
+    "precision": 0.6,
+    "raw_delta": 0.44068,
+    "recall": 0.42857,
+    "reference_cross": 0.625,
+    "speaker": 0.73913,
+    "stance": 0.5,
+    "state_f1": 0.44444,
+    "target": 0.42857,
+    "unsupported": 0.4,
+    "valid": 0.66667,
+    "withdraw": 0.5,
+    "wrong_target": 0.0
+   },
+   "sequences": 33,
+   "sha": "c973e6f69c44fe1ed15c8d19e8b708685e865dec108759d3de84a3c016eabf73",
+   "tokens": 19310,
+   "totals": {
+    "abstain": 3,
+    "accepted": 13,
+    "ambiguous": 3,
+    "atomicity": 6,
+    "calls": 33,
+    "changed": 4,
+    "changes": 23,
+    "condition": 5,
+    "conditional": 8,
+    "correction": 0,
+    "create": 9,
+    "cross": 8,
+    "deletes": 2,
+    "deltaGold": 26,
+    "deltaHit": 13,
+    "deltaPred": 22,
+    "edits": 4,
+    "event": 13,
+    "false_change": 2,
+    "first": 5,
+    "gold": 14,
+    "head": 18,
+    "idle": 10,
+    "jga": 8,
+    "kept": 24,
+    "late": 1,
+    "live": 46,
+    "match": 6,
+    "miss": 8,
+    "modality": 7,
+    "n": 33,
+    "neg": 1,
+    "negative": 0,
+    "op": 14,
+    "persist": 12,
+    "precision": 6,
+    "pred": 10,
+    "predLive": 44,
+    "rawHit": 13,
+    "rawPred": 33,
+    "recall": 6,
+    "reference_cross": 5,
+    "refs": 14,
+    "seconds": 62.50762934599993,
+    "speaker": 34,
+    "stance": 4,
+    "stances": 8,
+    "stateHit": 20,
+    "tail": 5,
+    "target": 6,
+    "tokensIn": 18806,
+    "tokensOut": 504,
+    "unsupported": 4,
+    "valid": 22,
+    "withdraw": 1,
+    "wrong_target": 0
+   }
+  },
+  "flatdemo-en": {
+   "decisions": [
+    {
+     "hold": false,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "print",
+       "condition": "",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ]
+     ],
+     "turn": 0
+    },
+    {
+     "hold": false,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "print",
+       "condition": "before check-in",
+       "logic": "AND",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "POS"
+      },
+      {
+       "action": "laminate",
+       "condition": "before check-in",
+       "logic": "AND",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ],
+      [
+       0
+      ]
+     ],
+     "turn": 1
+    },
+    {
+     "hold": false,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "drop",
+       "condition": "",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "laminate",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 3
+    },
+    {
+     "hold": false,
+     "id": "92b093",
+     "items": [
+      {
+       "action": "display",
+       "condition": "unless offline",
+       "logic": "SINGLE",
+       "modality": "SHOULD",
+       "object": "directions",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ]
+     ],
+     "turn": 1
+    }
+   ],
+   "metrics": {
+    "abstain": 1.0,
+    "accepted": 0.5,
+    "atomicity": 0.66667,
+    "changed": 0.0,
+    "condition": 1.0,
+    "correction": null,
+    "delta": 0.625,
+    "event": 0.5,
+    "f1": 0.75,
+    "false_change": 0.33333,
+    "first": 0.0,
+    "jga": 0.0,
+    "late": null,
+    "modality": 0.75,
+    "negative": null,
+    "op": 0.5,
+    "persist": 0.42857,
+    "precision": 0.75,
+    "raw_delta": 0.55556,
+    "recall": 0.75,
+    "reference_cross": 1.0,
+    "speaker": 0.61538,
+    "stance": 0.5,
+    "state_f1": 0.5,
+    "target": 0.75,
+    "unsupported": 0.25,
+    "valid": 0.8,
+    "withdraw": 0.5,
+    "wrong_target": 0.0
+   },
+   "sequences": 10,
+   "sha": "c973e6f69c44fe1ed15c8d19e8b708685e865dec108759d3de84a3c016eabf73",
+   "tokens": 5764,
+   "totals": {
+    "abstain": 1,
+    "accepted": 5,
+    "ambiguous": 1,
+    "atomicity": 2,
+    "calls": 10,
+    "changed": 0,
+    "changes": 7,
+    "condition": 3,
+    "conditional": 3,
+    "create": 3,
+    "cross": 2,
+    "deletes": 2,
+    "deltaGold": 8,
+    "deltaHit": 5,
+    "deltaPred": 8,
+    "event": 5,
+    "false_change": 1,
+    "first": 0,
+    "gold": 4,
+    "head": 6,
+    "idle": 3,
+    "jga": 0,
+    "kept": 7,
+    "live": 13,
+    "match": 3,
+    "miss": 1,
+    "modality": 3,
+    "n": 10,
+    "neg": 0,
+    "negative": 0,
+    "op": 5,
+    "persist": 3,
+    "precision": 3,
+    "pred": 4,
+    "predLive": 15,
+    "rawHit": 5,
+    "rawPred": 10,
+    "recall": 3,
+    "reference_cross": 2,
+    "refs": 4,
+    "seconds": 17.617241532833283,
+    "speaker": 8,
+    "stance": 1,
+    "stances": 2,
+    "stateHit": 7,
+    "target": 3,
+    "tokensIn": 5626,
+    "tokensOut": 138,
+    "unsupported": 1,
+    "valid": 8,
+    "withdraw": 1,
+    "wrong_target": 0
+   }
+  },
+  "flatdemo-literal": {
+   "decisions": [
+    {
+     "hold": false,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "print",
+       "condition": "",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ]
+     ],
+     "turn": 0
+    },
+    {
+     "hold": false,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "print",
+       "condition": "before check-in",
+       "logic": "AND",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "POS"
+      },
+      {
+       "action": "laminate",
+       "condition": "before check-in",
+       "logic": "AND",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ],
+      [
+       0
+      ]
+     ],
+     "turn": 1
+    },
+    {
+     "hold": true,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "drop",
+       "condition": "",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "laminate",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 3
+    },
+    {
+     "hold": false,
+     "id": "92b093",
+     "items": [
+      {
+       "action": "display",
+       "condition": "unless offline",
+       "logic": "SINGLE",
+       "modality": "SHOULD",
+       "object": "directions",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ]
+     ],
+     "turn": 1
+    }
+   ],
+   "metrics": {
+    "abstain": 1.0,
+    "accepted": 0.5,
+    "atomicity": 0.66667,
+    "changed": 0.0,
+    "condition": 1.0,
+    "correction": null,
+    "delta": 0.625,
+    "event": 0.5,
+    "f1": 0.75,
+    "false_change": 0.33333,
+    "first": 0.0,
+    "jga": 0.0,
+    "late": null,
+    "modality": 0.75,
+    "negative": null,
+    "op": 0.5,
+    "persist": 0.42857,
+    "precision": 0.75,
+    "raw_delta": 0.55556,
+    "recall": 0.75,
+    "reference_cross": 1.0,
+    "speaker": 0.61538,
+    "stance": 0.5,
+    "state_f1": 0.5,
+    "target": 0.75,
+    "unsupported": 0.25,
+    "valid": 0.8,
+    "withdraw": 0.5,
+    "wrong_target": 0.0
+   },
+   "sequences": 10,
+   "sha": "c973e6f69c44fe1ed15c8d19e8b708685e865dec108759d3de84a3c016eabf73",
+   "tokens": 5764,
+   "totals": {
+    "abstain": 1,
+    "accepted": 5,
+    "ambiguous": 1,
+    "atomicity": 2,
+    "calls": 10,
+    "changed": 0,
+    "changes": 7,
+    "condition": 3,
+    "conditional": 3,
+    "create": 3,
+    "cross": 2,
+    "deletes": 2,
+    "deltaGold": 8,
+    "deltaHit": 5,
+    "deltaPred": 8,
+    "event": 5,
+    "false_change": 1,
+    "first": 0,
+    "gold": 4,
+    "head": 6,
+    "idle": 3,
+    "jga": 0,
+    "kept": 7,
+    "live": 13,
+    "match": 3,
+    "miss": 1,
+    "modality": 3,
+    "n": 10,
+    "neg": 0,
+    "negative": 0,
+    "op": 5,
+    "persist": 3,
+    "precision": 3,
+    "pred": 4,
+    "predLive": 15,
+    "rawHit": 5,
+    "rawPred": 10,
+    "recall": 3,
+    "reference_cross": 2,
+    "refs": 4,
+    "seconds": 17.617241532833283,
+    "speaker": 8,
+    "stance": 1,
+    "stances": 2,
+    "stateHit": 7,
+    "target": 3,
+    "tokensIn": 5626,
+    "tokensOut": 138,
+    "unsupported": 1,
+    "valid": 8,
+    "withdraw": 1,
+    "wrong_target": 0
+   }
+  },
+  "flatdemo-reuse": {
+   "decisions": [
+    {
+     "hold": false,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "print",
+       "condition": "",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ]
+     ],
+     "turn": 0
+    },
+    {
+     "hold": false,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "print",
+       "condition": "before check-in",
+       "logic": "AND",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "POS"
+      },
+      {
+       "action": "laminate",
+       "condition": "before check-in",
+       "logic": "AND",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ],
+      [
+       0
+      ]
+     ],
+     "turn": 1
+    },
+    {
+     "hold": true,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "drop",
+       "condition": "",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "laminate",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 3
+    },
+    {
+     "hold": false,
+     "id": "92b093",
+     "items": [
+      {
+       "action": "display",
+       "condition": "unless offline",
+       "logic": "SINGLE",
+       "modality": "SHOULD",
+       "object": "directions",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ]
+     ],
+     "turn": 1
+    }
+   ],
+   "metrics": {
+    "abstain": 1.0,
+    "accepted": 0.5,
+    "atomicity": 0.66667,
+    "changed": 0.0,
+    "condition": 1.0,
+    "correction": null,
+    "delta": 0.625,
+    "event": 0.5,
+    "f1": 0.75,
+    "false_change": 0.33333,
+    "first": 0.0,
+    "jga": 0.0,
+    "late": null,
+    "modality": 0.75,
+    "negative": null,
+    "op": 0.5,
+    "persist": 0.42857,
+    "precision": 0.75,
+    "raw_delta": 0.55556,
+    "recall": 0.75,
+    "reference_cross": 1.0,
+    "speaker": 0.61538,
+    "stance": 0.5,
+    "state_f1": 0.5,
+    "target": 0.75,
+    "unsupported": 0.25,
+    "valid": 0.8,
+    "withdraw": 0.5,
+    "wrong_target": 0.0
+   },
+   "sequences": 20,
+   "sha": "c973e6f69c44fe1ed15c8d19e8b708685e865dec108759d3de84a3c016eabf73",
+   "tokens": 6109,
+   "totals": {
+    "abstain": 1,
+    "accepted": 5,
+    "ambiguous": 1,
+    "atomicity": 2,
+    "calls": 10,
+    "changed": 0,
+    "changes": 7,
+    "condition": 3,
+    "conditional": 3,
+    "create": 3,
+    "cross": 2,
+    "deletes": 2,
+    "deltaGold": 8,
+    "deltaHit": 5,
+    "deltaPred": 8,
+    "event": 5,
+    "false_change": 1,
+    "first": 0,
+    "gold": 4,
+    "head": 6,
+    "idle": 3,
+    "jga": 0,
+    "kept": 7,
+    "live": 13,
+    "match": 3,
+    "miss": 1,
+    "modality": 3,
+    "n": 10,
+    "neg": 0,
+    "negative": 0,
+    "op": 5,
+    "persist": 3,
+    "precision": 3,
+    "pred": 4,
+    "predLive": 15,
+    "rawHit": 5,
+    "rawPred": 10,
+    "recall": 3,
+    "reference_cross": 2,
+    "refs": 4,
+    "seconds": 17.617241532833283,
+    "speaker": 8,
+    "stance": 1,
+    "stances": 2,
+    "stateHit": 7,
+    "target": 3,
+    "tokensIn": 5626,
+    "tokensOut": 138,
+    "unsupported": 1,
+    "valid": 8,
+    "withdraw": 1,
+    "wrong_target": 0
+   }
+  },
+  "flatdemo-unit": {
+   "decisions": [
+    {
+     "hold": false,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "print",
+       "condition": "",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ]
+     ],
+     "turn": 0
+    },
+    {
+     "hold": true,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "print",
+       "condition": "before check-in",
+       "logic": "AND",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "POS"
+      },
+      {
+       "action": "laminate",
+       "condition": "before check-in",
+       "logic": "AND",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ],
+      [
+       0
+      ]
+     ],
+     "turn": 1
+    },
+    {
+     "hold": true,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "drop",
+       "condition": "",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "laminate",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 3
+    },
+    {
+     "hold": false,
+     "id": "92b093",
+     "items": [
+      {
+       "action": "display",
+       "condition": "unless offline",
+       "logic": "SINGLE",
+       "modality": "SHOULD",
+       "object": "directions",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ]
+     ],
+     "turn": 1
+    }
+   ],
+   "metrics": {
+    "abstain": 1.0,
+    "accepted": 0.3,
+    "atomicity": 0.33333,
+    "changed": 0.0,
+    "condition": 0.33333,
+    "correction": null,
+    "delta": 0.46154,
+    "event": 0.4,
+    "f1": 0.33333,
+    "false_change": 0.33333,
+    "first": 0.0,
+    "jga": 0.0,
+    "late": null,
+    "modality": 0.25,
+    "negative": null,
+    "op": 0.3,
+    "persist": 0.14286,
+    "precision": 0.5,
+    "raw_delta": 0.44444,
+    "recall": 0.25,
+    "reference_cross": 0.0,
+    "speaker": 0.15385,
+    "stance": 0.0,
+    "state_f1": 0.2,
+    "target": 0.25,
+    "unsupported": 0.5,
+    "valid": 0.5,
+    "withdraw": 0.5,
+    "wrong_target": 0.0
+   },
+   "sequences": 20,
+   "sha": "c973e6f69c44fe1ed15c8d19e8b708685e865dec108759d3de84a3c016eabf73",
+   "tokens": 6109,
+   "totals": {
+    "abstain": 1,
+    "accepted": 3,
+    "ambiguous": 1,
+    "atomicity": 1,
+    "calls": 10,
+    "changed": 0,
+    "changes": 7,
+    "condition": 1,
+    "conditional": 3,
+    "create": 3,
+    "cross": 2,
+    "deletes": 2,
+    "deltaGold": 8,
+    "deltaHit": 3,
+    "deltaPred": 5,
+    "event": 4,
+    "false_change": 1,
+    "first": 0,
+    "gold": 4,
+    "head": 6,
+    "idle": 3,
+    "jga": 0,
+    "kept": 7,
+    "live": 13,
+    "match": 1,
+    "miss": 3,
+    "modality": 1,
+    "n": 10,
+    "neg": 0,
+    "negative": 0,
+    "op": 3,
+    "persist": 1,
+    "precision": 1,
+    "pred": 2,
+    "predLive": 7,
+    "rawHit": 4,
+    "rawPred": 10,
+    "recall": 1,
+    "reference_cross": 0,
+    "refs": 4,
+    "seconds": 17.617241532833283,
+    "speaker": 2,
+    "stance": 0,
+    "stances": 2,
+    "stateHit": 2,
+    "target": 1,
+    "tokensIn": 5626,
+    "tokensOut": 138,
+    "unsupported": 1,
+    "valid": 5,
+    "withdraw": 1,
+    "wrong_target": 0
+   }
+  },
+  "gate-all": {
+   "decisions": [
+    {
+     "hold": false,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "print",
+       "condition": "before check-in",
+       "logic": "AND",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "POS"
+      },
+      {
+       "action": "laminate",
+       "condition": "before check-in",
+       "logic": "AND",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ],
+      [
+       0
+      ]
+     ],
+     "turn": 1
+    },
+    {
+     "hold": false,
+     "id": "fea843",
+     "items": [
+      {
+       "action": "x\u00e1c minh",
+       "condition": "n\u1ebfu g\u1eedi qu\u00e0",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "\u0111\u1ecba ch\u1ec9",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ]
+     ],
+     "turn": 0
+    },
+    {
+     "hold": false,
+     "id": "a5b690",
+     "items": [
+      {
+       "action": "archive",
+       "condition": "or screenshots",
+       "logic": "OR",
+       "modality": "MUST",
+       "object": "logs",
+       "polarity": "POS"
+      },
+      {
+       "action": "archive",
+       "condition": "or logs",
+       "logic": "OR",
+       "modality": "MUST",
+       "object": "screenshots",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ],
+      []
+     ],
+     "turn": 0
+    },
+    {
+     "hold": false,
+     "id": "a5b690",
+     "items": [
+      {
+       "action": "x\u00f3a",
+       "condition": "sau m\u1ed9t tu\u1ea7n",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "logs",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ]
+     ],
+     "turn": 2
+    },
+    {
+     "hold": false,
+     "id": "92b093",
+     "items": [
+      {
+       "action": "display",
+       "condition": "unless offline",
+       "logic": "SINGLE",
+       "modality": "SHOULD",
+       "object": "directions",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ]
+     ],
+     "turn": 1
+    },
+    {
+     "hold": false,
+     "id": "86bc75",
+     "items": [
+      {
+       "action": "kh\u00f3a",
+       "condition": "khi qu\u00e1 h\u1ea1n",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "account",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ]
+     ],
+     "turn": 0
+    },
+    {
+     "hold": false,
+     "id": "86bc75",
+     "items": [
+      {
+       "action": "encrypt",
+       "condition": "",
+       "logic": "SINGLE",
+       "modality": "SHOULD",
+       "object": "statements",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ]
+     ],
+     "turn": 3
+    }
+   ],
+   "metrics": {
+    "abstain": 1.0,
+    "accepted": 0.36364,
+    "atomicity": 0.55556,
+    "changed": 0.26087,
+    "condition": 0.625,
+    "correction": 0.0,
+    "delta": 0.54545,
+    "event": 0.36364,
+    "f1": 0.57143,
+    "false_change": 0.0,
+    "first": 0.44444,
+    "jga": 0.33333,
+    "late": 0.2,
+    "modality": 0.42857,
+    "negative": 0.0,
+    "op": 0.36364,
+    "persist": 0.5,
+    "precision": 0.85714,
+    "raw_delta": 0.40678,
+    "recall": 0.42857,
+    "reference_cross": 0.375,
+    "speaker": 0.65217,
+    "stance": 0.375,
+    "state_f1": 0.525,
+    "target": 0.28571,
+    "unsupported": 0.14286,
+    "valid": 0.54545,
+    "withdraw": 0.5,
+    "wrong_target": 0.0
+   },
+   "sequences": 59,
+   "sha": "a386ffc00496211fe5474929b927595a44a0b012030aab92201737c14fc8aa1a",
+   "tokens": 34030,
+   "totals": {
+    "abstain": 3,
+    "accepted": 12,
+    "ambiguous": 3,
+    "atomicity": 5,
+    "calls": 59,
+    "changed": 6,
+    "changes": 23,
+    "condition": 5,
+    "conditional": 8,
+    "correction": 0,
+    "create": 9,
+    "cross": 8,
+    "deletes": 2,
+    "deltaGold": 26,
+    "deltaHit": 12,
+    "deltaPred": 18,
+    "edits": 4,
+    "event": 12,
+    "false_change": 0,
+    "first": 8,
+    "gold": 14,
+    "head": 18,
+    "idle": 10,
+    "jga": 11,
+    "kept": 24,
+    "late": 1,
+    "live": 46,
+    "match": 6,
+    "miss": 8,
+    "modality": 6,
+    "n": 33,
+    "neg": 1,
+    "negative": 0,
+    "op": 12,
+    "persist": 12,
+    "precision": 6,
+    "pred": 7,
+    "predLive": 34,
+    "rawHit": 12,
+    "rawPred": 33,
+    "recall": 6,
+    "reference_cross": 3,
+    "refs": 14,
+    "seconds": 71.87078673999974,
+    "speaker": 30,
+    "stance": 3,
+    "stances": 8,
+    "stateHit": 21,
+    "tail": 5,
+    "target": 4,
+    "tokensIn": 33560,
+    "tokensOut": 470,
+    "unsupported": 1,
+    "valid": 18,
+    "withdraw": 1,
+    "wrong_target": 0
+   }
+  },
+  "gate-en": {
+   "decisions": [
+    {
+     "hold": false,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "print",
+       "condition": "before check-in",
+       "logic": "AND",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "POS"
+      },
+      {
+       "action": "laminate",
+       "condition": "before check-in",
+       "logic": "AND",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ],
+      [
+       0
+      ]
+     ],
+     "turn": 1
+    },
+    {
+     "hold": false,
+     "id": "92b093",
+     "items": [
+      {
+       "action": "display",
+       "condition": "unless offline",
+       "logic": "SINGLE",
+       "modality": "SHOULD",
+       "object": "directions",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ]
+     ],
+     "turn": 1
+    }
+   ],
+   "metrics": {
+    "abstain": 1.0,
+    "accepted": 0.6,
+    "atomicity": 0.66667,
+    "changed": 0.28571,
+    "condition": 1.0,
+    "correction": null,
+    "delta": 0.8,
+    "event": 0.6,
+    "f1": 0.85714,
+    "false_change": 0.0,
+    "first": 0.5,
+    "jga": 0.3,
+    "late": null,
+    "modality": 0.75,
+    "negative": null,
+    "op": 0.6,
+    "persist": 0.42857,
+    "precision": 1.0,
+    "raw_delta": 0.66667,
+    "recall": 0.75,
+    "reference_cross": 1.0,
+    "speaker": 0.61538,
+    "stance": 1.0,
+    "state_f1": 0.69565,
+    "target": 0.75,
+    "unsupported": 0.0,
+    "valid": 0.7,
+    "withdraw": 0.5,
+    "wrong_target": 0.0
+   },
+   "sequences": 18,
+   "sha": "a386ffc00496211fe5474929b927595a44a0b012030aab92201737c14fc8aa1a",
+   "tokens": 10134,
+   "totals": {
+    "abstain": 1,
+    "accepted": 6,
+    "ambiguous": 1,
+    "atomicity": 2,
+    "calls": 18,
+    "changed": 2,
+    "changes": 7,
+    "condition": 3,
+    "conditional": 3,
+    "create": 3,
+    "cross": 2,
+    "deletes": 2,
+    "deltaGold": 8,
+    "deltaHit": 6,
+    "deltaPred": 7,
+    "event": 6,
+    "false_change": 0,
+    "first": 3,
+    "gold": 4,
+    "head": 6,
+    "idle": 3,
+    "jga": 3,
+    "kept": 7,
+    "live": 13,
+    "match": 3,
+    "miss": 1,
+    "modality": 3,
+    "n": 10,
+    "neg": 0,
+    "negative": 0,
+    "op": 6,
+    "persist": 3,
+    "precision": 3,
+    "pred": 3,
+    "predLive": 10,
+    "rawHit": 6,
+    "rawPred": 10,
+    "recall": 3,
+    "reference_cross": 2,
+    "refs": 4,
+    "seconds": 21.117761399316613,
+    "speaker": 8,
+    "stance": 2,
+    "stances": 2,
+    "stateHit": 8,
+    "target": 3,
+    "tokensIn": 9993,
+    "tokensOut": 141,
+    "unsupported": 0,
+    "valid": 7,
+    "withdraw": 1,
+    "wrong_target": 0
+   }
+  },
+  "gate-literal": {
+   "decisions": [
+    {
+     "hold": false,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "print",
+       "condition": "before check-in",
+       "logic": "AND",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "POS"
+      },
+      {
+       "action": "laminate",
+       "condition": "before check-in",
+       "logic": "AND",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ],
+      [
+       0
+      ]
+     ],
+     "turn": 1
+    },
+    {
+     "hold": false,
+     "id": "92b093",
+     "items": [
+      {
+       "action": "display",
+       "condition": "unless offline",
+       "logic": "SINGLE",
+       "modality": "SHOULD",
+       "object": "directions",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ]
+     ],
+     "turn": 1
+    }
+   ],
+   "metrics": {
+    "abstain": 1.0,
+    "accepted": 0.6,
+    "atomicity": 0.66667,
+    "changed": 0.28571,
+    "condition": 1.0,
+    "correction": null,
+    "delta": 0.8,
+    "event": 0.6,
+    "f1": 0.85714,
+    "false_change": 0.0,
+    "first": 0.5,
+    "jga": 0.3,
+    "late": null,
+    "modality": 0.75,
+    "negative": null,
+    "op": 0.6,
+    "persist": 0.42857,
+    "precision": 1.0,
+    "raw_delta": 0.66667,
+    "recall": 0.75,
+    "reference_cross": 1.0,
+    "speaker": 0.61538,
+    "stance": 1.0,
+    "state_f1": 0.69565,
+    "target": 0.75,
+    "unsupported": 0.0,
+    "valid": 0.7,
+    "withdraw": 0.5,
+    "wrong_target": 0.0
+   },
+   "sequences": 18,
+   "sha": "a386ffc00496211fe5474929b927595a44a0b012030aab92201737c14fc8aa1a",
+   "tokens": 10134,
+   "totals": {
+    "abstain": 1,
+    "accepted": 6,
+    "ambiguous": 1,
+    "atomicity": 2,
+    "calls": 18,
+    "changed": 2,
+    "changes": 7,
+    "condition": 3,
+    "conditional": 3,
+    "create": 3,
+    "cross": 2,
+    "deletes": 2,
+    "deltaGold": 8,
+    "deltaHit": 6,
+    "deltaPred": 7,
+    "event": 6,
+    "false_change": 0,
+    "first": 3,
+    "gold": 4,
+    "head": 6,
+    "idle": 3,
+    "jga": 3,
+    "kept": 7,
+    "live": 13,
+    "match": 3,
+    "miss": 1,
+    "modality": 3,
+    "n": 10,
+    "neg": 0,
+    "negative": 0,
+    "op": 6,
+    "persist": 3,
+    "precision": 3,
+    "pred": 3,
+    "predLive": 10,
+    "rawHit": 6,
+    "rawPred": 10,
+    "recall": 3,
+    "reference_cross": 2,
+    "refs": 4,
+    "seconds": 21.117761399316613,
+    "speaker": 8,
+    "stance": 2,
+    "stances": 2,
+    "stateHit": 8,
+    "target": 3,
+    "tokensIn": 9993,
+    "tokensOut": 141,
+    "unsupported": 0,
+    "valid": 7,
+    "withdraw": 1,
+    "wrong_target": 0
+   }
+  },
+  "gate-reuse": {
+   "decisions": [
+    {
+     "hold": false,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "print",
+       "condition": "before check-in",
+       "logic": "AND",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "POS"
+      },
+      {
+       "action": "laminate",
+       "condition": "before check-in",
+       "logic": "AND",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ],
+      [
+       0
+      ]
+     ],
+     "turn": 1
+    },
+    {
+     "hold": false,
+     "id": "92b093",
+     "items": [
+      {
+       "action": "display",
+       "condition": "unless offline",
+       "logic": "SINGLE",
+       "modality": "SHOULD",
+       "object": "directions",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ]
+     ],
+     "turn": 1
+    }
+   ],
+   "metrics": {
+    "abstain": 1.0,
+    "accepted": 0.6,
+    "atomicity": 0.66667,
+    "changed": 0.28571,
+    "condition": 1.0,
+    "correction": null,
+    "delta": 0.8,
+    "event": 0.6,
+    "f1": 0.85714,
+    "false_change": 0.0,
+    "first": 0.5,
+    "jga": 0.3,
+    "late": null,
+    "modality": 0.75,
+    "negative": null,
+    "op": 0.6,
+    "persist": 0.42857,
+    "precision": 1.0,
+    "raw_delta": 0.66667,
+    "recall": 0.75,
+    "reference_cross": 1.0,
+    "speaker": 0.61538,
+    "stance": 1.0,
+    "state_f1": 0.69565,
+    "target": 0.75,
+    "unsupported": 0.0,
+    "valid": 0.7,
+    "withdraw": 0.5,
+    "wrong_target": 0.0
+   },
+   "sequences": 28,
+   "sha": "a386ffc00496211fe5474929b927595a44a0b012030aab92201737c14fc8aa1a",
+   "tokens": 10479,
+   "totals": {
+    "abstain": 1,
+    "accepted": 6,
+    "ambiguous": 1,
+    "atomicity": 2,
+    "calls": 18,
+    "changed": 2,
+    "changes": 7,
+    "condition": 3,
+    "conditional": 3,
+    "create": 3,
+    "cross": 2,
+    "deletes": 2,
+    "deltaGold": 8,
+    "deltaHit": 6,
+    "deltaPred": 7,
+    "event": 6,
+    "false_change": 0,
+    "first": 3,
+    "gold": 4,
+    "head": 6,
+    "idle": 3,
+    "jga": 3,
+    "kept": 7,
+    "live": 13,
+    "match": 3,
+    "miss": 1,
+    "modality": 3,
+    "n": 10,
+    "neg": 0,
+    "negative": 0,
+    "op": 6,
+    "persist": 3,
+    "precision": 3,
+    "pred": 3,
+    "predLive": 10,
+    "rawHit": 6,
+    "rawPred": 10,
+    "recall": 3,
+    "reference_cross": 2,
+    "refs": 4,
+    "seconds": 21.117761399316613,
+    "speaker": 8,
+    "stance": 2,
+    "stances": 2,
+    "stateHit": 8,
+    "target": 3,
+    "tokensIn": 9993,
+    "tokensOut": 141,
+    "unsupported": 0,
+    "valid": 7,
+    "withdraw": 1,
+    "wrong_target": 0
+   }
+  },
+  "gate-unit": {
+   "decisions": [
+    {
+     "hold": true,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "print",
+       "condition": "before check-in",
+       "logic": "AND",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "POS"
+      },
+      {
+       "action": "laminate",
+       "condition": "before check-in",
+       "logic": "AND",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ],
+      [
+       0
+      ]
+     ],
+     "turn": 1
+    },
+    {
+     "hold": false,
+     "id": "92b093",
+     "items": [
+      {
+       "action": "display",
+       "condition": "unless offline",
+       "logic": "SINGLE",
+       "modality": "SHOULD",
+       "object": "directions",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ]
+     ],
+     "turn": 1
+    }
+   ],
+   "metrics": {
+    "abstain": 1.0,
+    "accepted": 0.3,
+    "atomicity": 0.33333,
+    "changed": 0.0,
+    "condition": 0.33333,
+    "correction": null,
+    "delta": 0.5,
+    "event": 0.5,
+    "f1": 0.4,
+    "false_change": 0.0,
+    "first": 0.16667,
+    "jga": 0.1,
+    "late": null,
+    "modality": 0.25,
+    "negative": null,
+    "op": 0.3,
+    "persist": 0.14286,
+    "precision": 1.0,
+    "raw_delta": 0.55556,
+    "recall": 0.25,
+    "reference_cross": 0.0,
+    "speaker": 0.15385,
+    "stance": 0.0,
+    "state_f1": 0.26667,
+    "target": 0.25,
+    "unsupported": 0.0,
+    "valid": 0.4,
+    "withdraw": 0.5,
+    "wrong_target": 0.0
+   },
+   "sequences": 28,
+   "sha": "a386ffc00496211fe5474929b927595a44a0b012030aab92201737c14fc8aa1a",
+   "tokens": 10479,
+   "totals": {
+    "abstain": 1,
+    "accepted": 3,
+    "ambiguous": 1,
+    "atomicity": 1,
+    "calls": 18,
+    "changed": 0,
+    "changes": 7,
+    "condition": 1,
+    "conditional": 3,
+    "create": 3,
+    "cross": 2,
+    "deletes": 2,
+    "deltaGold": 8,
+    "deltaHit": 3,
+    "deltaPred": 4,
+    "event": 5,
+    "false_change": 0,
+    "first": 1,
+    "gold": 4,
+    "head": 6,
+    "idle": 3,
+    "jga": 1,
+    "kept": 7,
+    "live": 13,
+    "match": 1,
+    "miss": 3,
+    "modality": 1,
+    "n": 10,
+    "neg": 0,
+    "negative": 0,
+    "op": 3,
+    "persist": 1,
+    "precision": 1,
+    "pred": 1,
+    "predLive": 2,
+    "rawHit": 5,
+    "rawPred": 10,
+    "recall": 1,
+    "reference_cross": 0,
+    "refs": 4,
+    "seconds": 21.117761399316613,
+    "speaker": 2,
+    "stance": 0,
+    "stances": 2,
+    "stateHit": 2,
+    "target": 1,
+    "tokensIn": 9993,
+    "tokensOut": 141,
+    "unsupported": 0,
+    "valid": 4,
+    "withdraw": 1,
+    "wrong_target": 0
+   }
+  },
+  "select-all": {
+   "decisions": [
+    {
+     "hold": false,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "print",
+       "condition": "if dry",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 0
+    },
+    {
+     "hold": false,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "laminate",
+       "condition": "before check-in",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "NEG"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 2
+    },
+    {
+     "hold": false,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "oppose",
+       "condition": "if dry",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "lamination",
+       "polarity": "NEG"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 3
+    },
+    {
+     "hold": false,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "print",
+       "condition": "before check-in",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 4
+    },
+    {
+     "hold": false,
+     "id": "fea843",
+     "items": [
+      {
+       "action": "ship",
+       "condition": "if dry",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "goods",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 1
+    },
+    {
+     "hold": false,
+     "id": "fea843",
+     "items": [
+      {
+       "action": "ship",
+       "condition": "if international",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "goods",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 2
+    },
+    {
+     "hold": false,
+     "id": "fea843",
+     "items": [
+      {
+       "action": "verify",
+       "condition": "if international goods",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "address",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 3
+    },
+    {
+     "hold": false,
+     "id": "fea843",
+     "items": [
+      {
+       "action": "sign",
+       "condition": "if international goods",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "contract",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 4
+    },
+    {
+     "hold": false,
+     "id": "a5b690",
+     "items": [
+      {
+       "action": "archive",
+       "condition": "either works",
+       "logic": "SINGLE",
+       "modality": "MAY",
+       "object": "logs or screenshots",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ]
+     ],
+     "turn": 0
+    },
+    {
+     "hold": false,
+     "id": "a5b690",
+     "items": [
+      {
+       "action": "archive",
+       "condition": "either works",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "logs ho\u1eb7c screenshots",
+       "polarity": "NEG"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 1
+    },
+    {
+     "hold": false,
+     "id": "a5b690",
+     "items": [
+      {
+       "action": "delete",
+       "condition": "after one week",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "logs",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 2
+    },
+    {
+     "hold": false,
+     "id": "a5b690",
+     "items": [
+      {
+       "action": "delete",
+       "condition": "after one week",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "logs",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 3
+    },
+    {
+     "hold": false,
+     "id": "92b093",
+     "items": [
+      {
+       "action": "show",
+       "condition": "if kiosk",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "maps",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 0
+    },
+    {
+     "hold": false,
+     "id": "92b093",
+     "items": [
+      {
+       "action": "display",
+       "condition": "unless offline",
+       "logic": "SINGLE",
+       "modality": "SHOULD",
+       "object": "directions",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ]
+     ],
+     "turn": 1
+    },
+    {
+     "hold": false,
+     "id": "92b093",
+     "items": [
+      {
+       "action": "display",
+       "condition": "unless offline",
+       "logic": "SINGLE",
+       "modality": "SHOULD",
+       "object": "directions",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 2
+    },
+    {
+     "hold": false,
+     "id": "92b093",
+     "items": [
+      {
+       "action": "display",
+       "condition": "unless offline",
+       "logic": "SINGLE",
+       "modality": "SHOULD",
+       "object": "directions",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 4
+    },
+    {
+     "hold": false,
+     "id": "cd680a",
+     "items": [
+      {
+       "action": "meet",
+       "condition": "if available",
+       "logic": "SINGLE",
+       "modality": "MAY",
+       "object": "Mai",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 0
+    },
+    {
+     "hold": false,
+     "id": "cd680a",
+     "items": [
+      {
+       "action": "download",
+       "condition": "together",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "music and lyrics",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 1
+    },
+    {
+     "hold": false,
+     "id": "cd680a",
+     "items": [
+      {
+       "action": "support",
+       "condition": "if available",
+       "logic": "SINGLE",
+       "modality": "SHOULD",
+       "object": "package",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 2
+    },
+    {
+     "hold": false,
+     "id": "cd680a",
+     "items": [
+      {
+       "action": "oppose",
+       "condition": "if music and lyrics",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "package",
+       "polarity": "NEG"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 3
+    },
+    {
+     "hold": false,
+     "id": "86bc75",
+     "items": [
+      {
+       "action": "block",
+       "condition": "if expired",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "account",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 0
+    },
+    {
+     "hold": false,
+     "id": "86bc75",
+     "items": [
+      {
+       "action": "close",
+       "condition": "if expired",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "account",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 1
+    },
+    {
+     "hold": false,
+     "id": "86bc75",
+     "items": [
+      {
+       "action": "know",
+       "condition": "if expired",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "which account",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 2
+    },
+    {
+     "hold": false,
+     "id": "86bc75",
+     "items": [
+      {
+       "action": "encrypt",
+       "condition": "if sensitive",
+       "logic": "SINGLE",
+       "modality": "SHOULD",
+       "object": "statements",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 3
+    },
+    {
+     "hold": false,
+     "id": "86bc75",
+     "items": [
+      {
+       "action": "know",
+       "condition": "if expired",
+       "logic": "SINGLE",
+       "modality": "MAY",
+       "object": "which account",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 4
+    },
+    {
+     "hold": false,
+     "id": "86bc75",
+     "items": [
+      {
+       "action": "publish",
+       "condition": "if example",
+       "logic": "SINGLE",
+       "modality": "MAY",
+       "object": "balances",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 5
+    },
+    {
+     "hold": false,
+     "id": "86bc75",
+     "items": [
+      {
+       "action": "encrypt",
+       "condition": "if sensitive",
+       "logic": "SINGLE",
+       "modality": "SHOULD",
+       "object": "statements",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 6
+    },
+    {
+     "hold": false,
+     "id": "86bc75",
+     "items": [
+      {
+       "action": "skip",
+       "condition": "if",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "process",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 7
+    },
+    {
+     "hold": false,
+     "id": "86bc75",
+     "items": [
+      {
+       "action": "hide",
+       "condition": "if sensitive",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "statements",
+       "polarity": "NEG"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 8
+    },
+    {
+     "hold": false,
+     "id": "86bc75",
+     "items": [
+      {
+       "action": "lock",
+       "condition": "if overdue by 30 days",
+       "logic": "SINGLE",
+       "modality": "SHOULD",
+       "object": "account",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 9
+    }
+   ],
+   "metrics": {
+    "abstain": 0.0,
+    "accepted": 0.0303,
+    "atomicity": 0.11111,
+    "changed": 0.0,
+    "condition": 0.125,
+    "correction": 0.0,
+    "delta": 0.07407,
+    "event": 0.0303,
+    "f1": 0.13333,
+    "false_change": 0.0,
+    "first": 0.11111,
+    "jga": 0.06061,
+    "late": 0.0,
+    "modality": 0.07143,
+    "negative": 0.0,
+    "op": 0.0303,
+    "persist": 0.04167,
+    "precision": 1.0,
+    "raw_delta": 0.0339,
+    "recall": 0.07143,
+    "reference_cross": 0.0,
+    "speaker": 0.04348,
+    "stance": 0.0,
+    "state_f1": 0.08,
+    "target": 0.0,
+    "unsupported": 0.0,
+    "valid": 0.0303,
+    "withdraw": 0.0,
+    "wrong_target": 0.0
+   },
+   "sequences": 66,
+   "sha": "8fbcdf053e50c260579bc8e54d5241884ed71897ac896c4f2b877c6fcb731c75",
+   "tokens": 30291,
+   "totals": {
+    "abstain": 0,
+    "accepted": 1,
+    "ambiguous": 3,
+    "atomicity": 1,
+    "calls": 66,
+    "changed": 0,
+    "changes": 23,
+    "condition": 1,
+    "conditional": 8,
+    "correction": 0,
+    "create": 9,
+    "cross": 8,
+    "deletes": 2,
+    "deltaGold": 26,
+    "deltaHit": 1,
+    "deltaPred": 1,
+    "edits": 4,
+    "event": 1,
+    "false_change": 0,
+    "first": 2,
+    "gold": 14,
+    "head": 18,
+    "idle": 10,
+    "jga": 2,
+    "kept": 24,
+    "late": 0,
+    "live": 46,
+    "match": 1,
+    "miss": 13,
+    "modality": 1,
+    "n": 33,
+    "neg": 1,
+    "negative": 0,
+    "op": 1,
+    "persist": 1,
+    "precision": 1,
+    "pred": 1,
+    "predLive": 4,
+    "rawHit": 1,
+    "rawPred": 33,
+    "recall": 1,
+    "reference_cross": 0,
+    "refs": 14,
+    "seconds": 134.76689183899998,
+    "speaker": 2,
+    "stance": 0,
+    "stances": 8,
+    "stateHit": 2,
+    "tail": 5,
+    "target": 0,
+    "tokensIn": 28412,
+    "tokensOut": 1879,
+    "unsupported": 0,
+    "valid": 1,
+    "withdraw": 0,
+    "wrong_target": 0
+   }
+  },
+  "select-en": {
+   "decisions": [
+    {
+     "hold": false,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "print",
+       "condition": "if dry",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 0
+    },
+    {
+     "hold": false,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "laminate",
+       "condition": "before check-in",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "NEG"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 2
+    },
+    {
+     "hold": false,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "oppose",
+       "condition": "if dry",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "lamination",
+       "polarity": "NEG"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 3
+    },
+    {
+     "hold": false,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "print",
+       "condition": "before check-in",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 4
+    },
+    {
+     "hold": false,
+     "id": "92b093",
+     "items": [
+      {
+       "action": "show",
+       "condition": "if kiosk",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "maps",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 0
+    },
+    {
+     "hold": false,
+     "id": "92b093",
+     "items": [
+      {
+       "action": "display",
+       "condition": "unless offline",
+       "logic": "SINGLE",
+       "modality": "SHOULD",
+       "object": "directions",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ]
+     ],
+     "turn": 1
+    },
+    {
+     "hold": false,
+     "id": "92b093",
+     "items": [
+      {
+       "action": "display",
+       "condition": "unless offline",
+       "logic": "SINGLE",
+       "modality": "SHOULD",
+       "object": "directions",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 2
+    },
+    {
+     "hold": false,
+     "id": "92b093",
+     "items": [
+      {
+       "action": "display",
+       "condition": "unless offline",
+       "logic": "SINGLE",
+       "modality": "SHOULD",
+       "object": "directions",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 4
+    }
+   ],
+   "metrics": {
+    "abstain": 0.0,
+    "accepted": 0.1,
+    "atomicity": 0.33333,
+    "changed": 0.0,
+    "condition": 0.33333,
+    "correction": null,
+    "delta": 0.22222,
+    "event": 0.1,
+    "f1": 0.4,
+    "false_change": 0.0,
+    "first": 0.16667,
+    "jga": 0.1,
+    "late": null,
+    "modality": 0.25,
+    "negative": null,
+    "op": 0.1,
+    "persist": 0.14286,
+    "precision": 1.0,
+    "raw_delta": 0.11111,
+    "recall": 0.25,
+    "reference_cross": 0.0,
+    "speaker": 0.15385,
+    "stance": 0.0,
+    "state_f1": 0.23529,
+    "target": 0.0,
+    "unsupported": 0.0,
+    "valid": 0.1,
+    "withdraw": 0.0,
+    "wrong_target": 0.0
+   },
+   "sequences": 20,
+   "sha": "8fbcdf053e50c260579bc8e54d5241884ed71897ac896c4f2b877c6fcb731c75",
+   "tokens": 9072,
+   "totals": {
+    "abstain": 0,
+    "accepted": 1,
+    "ambiguous": 1,
+    "atomicity": 1,
+    "calls": 20,
+    "changed": 0,
+    "changes": 7,
+    "condition": 1,
+    "conditional": 3,
+    "create": 3,
+    "cross": 2,
+    "deletes": 2,
+    "deltaGold": 8,
+    "deltaHit": 1,
+    "deltaPred": 1,
+    "event": 1,
+    "false_change": 0,
+    "first": 1,
+    "gold": 4,
+    "head": 6,
+    "idle": 3,
+    "jga": 1,
+    "kept": 7,
+    "live": 13,
+    "match": 1,
+    "miss": 3,
+    "modality": 1,
+    "n": 10,
+    "neg": 0,
+    "negative": 0,
+    "op": 1,
+    "persist": 1,
+    "precision": 1,
+    "pred": 1,
+    "predLive": 4,
+    "rawHit": 1,
+    "rawPred": 10,
+    "recall": 1,
+    "reference_cross": 0,
+    "refs": 4,
+    "seconds": 36.76506893116668,
+    "speaker": 2,
+    "stance": 0,
+    "stances": 2,
+    "stateHit": 2,
+    "target": 0,
+    "tokensIn": 8506,
+    "tokensOut": 566,
+    "unsupported": 0,
+    "valid": 1,
+    "withdraw": 0,
+    "wrong_target": 0
+   }
+  },
+  "select-literal": {
+   "decisions": [
+    {
+     "hold": true,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "print",
+       "condition": "if dry",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 0
+    },
+    {
+     "hold": true,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "laminate",
+       "condition": "before check-in",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "NEG"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 2
+    },
+    {
+     "hold": true,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "oppose",
+       "condition": "if dry",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "lamination",
+       "polarity": "NEG"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 3
+    },
+    {
+     "hold": true,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "print",
+       "condition": "before check-in",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 4
+    },
+    {
+     "hold": true,
+     "id": "92b093",
+     "items": [
+      {
+       "action": "show",
+       "condition": "if kiosk",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "maps",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 0
+    },
+    {
+     "hold": false,
+     "id": "92b093",
+     "items": [
+      {
+       "action": "display",
+       "condition": "unless offline",
+       "logic": "SINGLE",
+       "modality": "SHOULD",
+       "object": "directions",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ]
+     ],
+     "turn": 1
+    },
+    {
+     "hold": true,
+     "id": "92b093",
+     "items": [
+      {
+       "action": "display",
+       "condition": "unless offline",
+       "logic": "SINGLE",
+       "modality": "SHOULD",
+       "object": "directions",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 2
+    },
+    {
+     "hold": true,
+     "id": "92b093",
+     "items": [
+      {
+       "action": "display",
+       "condition": "unless offline",
+       "logic": "SINGLE",
+       "modality": "SHOULD",
+       "object": "directions",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 4
+    }
+   ],
+   "metrics": {
+    "abstain": 0.0,
+    "accepted": 0.1,
+    "atomicity": 0.33333,
+    "changed": 0.0,
+    "condition": 0.33333,
+    "correction": null,
+    "delta": 0.22222,
+    "event": 0.1,
+    "f1": 0.4,
+    "false_change": 0.0,
+    "first": 0.16667,
+    "jga": 0.1,
+    "late": null,
+    "modality": 0.25,
+    "negative": null,
+    "op": 0.1,
+    "persist": 0.14286,
+    "precision": 1.0,
+    "raw_delta": 0.11111,
+    "recall": 0.25,
+    "reference_cross": 0.0,
+    "speaker": 0.15385,
+    "stance": 0.0,
+    "state_f1": 0.23529,
+    "target": 0.0,
+    "unsupported": 0.0,
+    "valid": 0.1,
+    "withdraw": 0.0,
+    "wrong_target": 0.0
+   },
+   "sequences": 20,
+   "sha": "8fbcdf053e50c260579bc8e54d5241884ed71897ac896c4f2b877c6fcb731c75",
+   "tokens": 9072,
+   "totals": {
+    "abstain": 0,
+    "accepted": 1,
+    "ambiguous": 1,
+    "atomicity": 1,
+    "calls": 20,
+    "changed": 0,
+    "changes": 7,
+    "condition": 1,
+    "conditional": 3,
+    "create": 3,
+    "cross": 2,
+    "deletes": 2,
+    "deltaGold": 8,
+    "deltaHit": 1,
+    "deltaPred": 1,
+    "event": 1,
+    "false_change": 0,
+    "first": 1,
+    "gold": 4,
+    "head": 6,
+    "idle": 3,
+    "jga": 1,
+    "kept": 7,
+    "live": 13,
+    "match": 1,
+    "miss": 3,
+    "modality": 1,
+    "n": 10,
+    "neg": 0,
+    "negative": 0,
+    "op": 1,
+    "persist": 1,
+    "precision": 1,
+    "pred": 1,
+    "predLive": 4,
+    "rawHit": 1,
+    "rawPred": 10,
+    "recall": 1,
+    "reference_cross": 0,
+    "refs": 4,
+    "seconds": 36.76506893116668,
+    "speaker": 2,
+    "stance": 0,
+    "stances": 2,
+    "stateHit": 2,
+    "target": 0,
+    "tokensIn": 8506,
+    "tokensOut": 566,
+    "unsupported": 0,
+    "valid": 1,
+    "withdraw": 0,
+    "wrong_target": 0
+   }
+  },
+  "select-reuse": {
+   "decisions": [
+    {
+     "hold": true,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "print",
+       "condition": "if dry",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 0
+    },
+    {
+     "hold": true,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "laminate",
+       "condition": "before check-in",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "NEG"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 2
+    },
+    {
+     "hold": true,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "oppose",
+       "condition": "if dry",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "lamination",
+       "polarity": "NEG"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 3
+    },
+    {
+     "hold": true,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "print",
+       "condition": "before check-in",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 4
+    },
+    {
+     "hold": true,
+     "id": "92b093",
+     "items": [
+      {
+       "action": "show",
+       "condition": "if kiosk",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "maps",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 0
+    },
+    {
+     "hold": false,
+     "id": "92b093",
+     "items": [
+      {
+       "action": "display",
+       "condition": "unless offline",
+       "logic": "SINGLE",
+       "modality": "SHOULD",
+       "object": "directions",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ]
+     ],
+     "turn": 1
+    },
+    {
+     "hold": true,
+     "id": "92b093",
+     "items": [
+      {
+       "action": "display",
+       "condition": "unless offline",
+       "logic": "SINGLE",
+       "modality": "SHOULD",
+       "object": "directions",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 2
+    },
+    {
+     "hold": true,
+     "id": "92b093",
+     "items": [
+      {
+       "action": "display",
+       "condition": "unless offline",
+       "logic": "SINGLE",
+       "modality": "SHOULD",
+       "object": "directions",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 4
+    }
+   ],
+   "metrics": {
+    "abstain": 0.0,
+    "accepted": 0.1,
+    "atomicity": 0.33333,
+    "changed": 0.0,
+    "condition": 0.33333,
+    "correction": null,
+    "delta": 0.22222,
+    "event": 0.1,
+    "f1": 0.4,
+    "false_change": 0.0,
+    "first": 0.16667,
+    "jga": 0.1,
+    "late": null,
+    "modality": 0.25,
+    "negative": null,
+    "op": 0.1,
+    "persist": 0.14286,
+    "precision": 1.0,
+    "raw_delta": 0.11111,
+    "recall": 0.25,
+    "reference_cross": 0.0,
+    "speaker": 0.15385,
+    "stance": 0.0,
+    "state_f1": 0.23529,
+    "target": 0.0,
+    "unsupported": 0.0,
+    "valid": 0.1,
+    "withdraw": 0.0,
+    "wrong_target": 0.0
+   },
+   "sequences": 30,
+   "sha": "8fbcdf053e50c260579bc8e54d5241884ed71897ac896c4f2b877c6fcb731c75",
+   "tokens": 9417,
+   "totals": {
+    "abstain": 0,
+    "accepted": 1,
+    "ambiguous": 1,
+    "atomicity": 1,
+    "calls": 20,
+    "changed": 0,
+    "changes": 7,
+    "condition": 1,
+    "conditional": 3,
+    "create": 3,
+    "cross": 2,
+    "deletes": 2,
+    "deltaGold": 8,
+    "deltaHit": 1,
+    "deltaPred": 1,
+    "event": 1,
+    "false_change": 0,
+    "first": 1,
+    "gold": 4,
+    "head": 6,
+    "idle": 3,
+    "jga": 1,
+    "kept": 7,
+    "live": 13,
+    "match": 1,
+    "miss": 3,
+    "modality": 1,
+    "n": 10,
+    "neg": 0,
+    "negative": 0,
+    "op": 1,
+    "persist": 1,
+    "precision": 1,
+    "pred": 1,
+    "predLive": 4,
+    "rawHit": 1,
+    "rawPred": 10,
+    "recall": 1,
+    "reference_cross": 0,
+    "refs": 4,
+    "seconds": 36.76506893116668,
+    "speaker": 2,
+    "stance": 0,
+    "stances": 2,
+    "stateHit": 2,
+    "target": 0,
+    "tokensIn": 8506,
+    "tokensOut": 566,
+    "unsupported": 0,
+    "valid": 1,
+    "withdraw": 0,
+    "wrong_target": 0
+   }
+  },
+  "select-unit": {
+   "decisions": [
+    {
+     "hold": true,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "print",
+       "condition": "if dry",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 0
+    },
+    {
+     "hold": true,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "laminate",
+       "condition": "before check-in",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "NEG"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 2
+    },
+    {
+     "hold": true,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "oppose",
+       "condition": "if dry",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "lamination",
+       "polarity": "NEG"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 3
+    },
+    {
+     "hold": true,
+     "id": "1943e2",
+     "items": [
+      {
+       "action": "print",
+       "condition": "before check-in",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "badges",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 4
+    },
+    {
+     "hold": true,
+     "id": "92b093",
+     "items": [
+      {
+       "action": "show",
+       "condition": "if kiosk",
+       "logic": "SINGLE",
+       "modality": "MUST",
+       "object": "maps",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 0
+    },
+    {
+     "hold": false,
+     "id": "92b093",
+     "items": [
+      {
+       "action": "display",
+       "condition": "unless offline",
+       "logic": "SINGLE",
+       "modality": "SHOULD",
+       "object": "directions",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      [
+       0
+      ]
+     ],
+     "turn": 1
+    },
+    {
+     "hold": true,
+     "id": "92b093",
+     "items": [
+      {
+       "action": "display",
+       "condition": "unless offline",
+       "logic": "SINGLE",
+       "modality": "SHOULD",
+       "object": "directions",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 2
+    },
+    {
+     "hold": true,
+     "id": "92b093",
+     "items": [
+      {
+       "action": "display",
+       "condition": "unless offline",
+       "logic": "SINGLE",
+       "modality": "SHOULD",
+       "object": "directions",
+       "polarity": "POS"
+      }
+     ],
+     "matching_indices": [
+      []
+     ],
+     "turn": 4
+    }
+   ],
+   "metrics": {
+    "abstain": 0.0,
+    "accepted": 0.1,
+    "atomicity": 0.33333,
+    "changed": 0.0,
+    "condition": 0.33333,
+    "correction": null,
+    "delta": 0.22222,
+    "event": 0.1,
+    "f1": 0.4,
+    "false_change": 0.0,
+    "first": 0.16667,
+    "jga": 0.1,
+    "late": null,
+    "modality": 0.25,
+    "negative": null,
+    "op": 0.1,
+    "persist": 0.14286,
+    "precision": 1.0,
+    "raw_delta": 0.11111,
+    "recall": 0.25,
+    "reference_cross": 0.0,
+    "speaker": 0.15385,
+    "stance": 0.0,
+    "state_f1": 0.23529,
+    "target": 0.0,
+    "unsupported": 0.0,
+    "valid": 0.1,
+    "withdraw": 0.0,
+    "wrong_target": 0.0
+   },
+   "sequences": 30,
+   "sha": "8fbcdf053e50c260579bc8e54d5241884ed71897ac896c4f2b877c6fcb731c75",
+   "tokens": 9417,
+   "totals": {
+    "abstain": 0,
+    "accepted": 1,
+    "ambiguous": 1,
+    "atomicity": 1,
+    "calls": 20,
+    "changed": 0,
+    "changes": 7,
+    "condition": 1,
+    "conditional": 3,
+    "create": 3,
+    "cross": 2,
+    "deletes": 2,
+    "deltaGold": 8,
+    "deltaHit": 1,
+    "deltaPred": 1,
+    "event": 1,
+    "false_change": 0,
+    "first": 1,
+    "gold": 4,
+    "head": 6,
+    "idle": 3,
+    "jga": 1,
+    "kept": 7,
+    "live": 13,
+    "match": 1,
+    "miss": 3,
+    "modality": 1,
+    "n": 10,
+    "neg": 0,
+    "negative": 0,
+    "op": 1,
+    "persist": 1,
+    "precision": 1,
+    "pred": 1,
+    "predLive": 4,
+    "rawHit": 1,
+    "rawPred": 10,
+    "recall": 1,
+    "reference_cross": 0,
+    "refs": 4,
+    "seconds": 36.76506893116668,
+    "speaker": 2,
+    "stance": 0,
+    "stances": 2,
+    "stateHit": 2,
+    "target": 0,
+    "tokensIn": 8506,
+    "tokensOut": 566,
+    "unsupported": 0,
+    "valid": 1,
+    "withdraw": 0,
+    "wrong_target": 0
+   }
+  }
+ },
+ "atom_sha": "8e356dd03c1d556c989ed9f4e5fb596318bacce75e46dd62a1bb0c50f870cef1",
+ "audit": [
+  {
+   "distinct": 0,
+   "gold_count": 0,
+   "id": "1943e2",
+   "literal_matches": [],
+   "reusable": 0,
+   "turn": 0,
+   "units": [
+    "The old brief said 'print all badges'."
+   ]
+  },
+  {
+   "distinct": 1,
+   "gold_count": 2,
+   "id": "1943e2",
+   "literal_matches": [
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   "reusable": 2,
+   "turn": 1,
+   "units": [
+    "We need to print and laminate badges before check-in."
+   ]
+  },
+  {
+   "distinct": 0,
+   "gold_count": 0,
+   "id": "1943e2",
+   "literal_matches": [],
+   "reusable": 0,
+   "turn": 2,
+   "units": [
+    "I oppose the lamination step."
+   ]
+  },
+  {
+   "distinct": 0,
+   "gold_count": 0,
+   "id": "1943e2",
+   "literal_matches": [],
+   "reusable": 0,
+   "turn": 3,
+   "units": [
+    "Let's drop lamination."
+   ]
+  },
+  {
+   "distinct": 0,
+   "gold_count": 0,
+   "id": "1943e2",
+   "literal_matches": [],
+   "reusable": 0,
+   "turn": 4,
+   "units": [
+    "The question is whether to keep the printing step.",
+    "The speaker supports keeping the printing step."
+   ]
+  },
+  {
+   "distinct": 1,
+   "gold_count": 1,
+   "id": "92b093",
+   "literal_matches": [
+    [
+     0
+    ]
+   ],
+   "reusable": 1,
+   "turn": 0,
+   "units": [
+    "The project is about requiring a kiosk to show maps."
+   ]
+  },
+  {
+   "distinct": 1,
+   "gold_count": 1,
+   "id": "92b093",
+   "literal_matches": [
+    [
+     0
+    ]
+   ],
+   "reusable": 1,
+   "turn": 1,
+   "units": [
+    "We should display directions unless offline."
+   ]
+  },
+  {
+   "distinct": 0,
+   "gold_count": 0,
+   "id": "92b093",
+   "literal_matches": [],
+   "reusable": 0,
+   "turn": 2,
+   "units": [
+    "The project would mean that older devices would not be affected."
+   ]
+  },
+  {
+   "distinct": 0,
+   "gold_count": 0,
+   "id": "92b093",
+   "literal_matches": [],
+   "reusable": 0,
+   "turn": 3,
+   "units": [
+    "I withdraw my suggestion for the project."
+   ]
+  },
+  {
+   "distinct": 0,
+   "gold_count": 0,
+   "id": "92b093",
+   "literal_matches": [],
+   "reusable": 0,
+   "turn": 4,
+   "units": [
+    "Is it raining outside?"
+   ]
+  }
+ ]
+}
