@@ -1,0 +1,282 @@
+[
+ {
+  "script": 1,
+  "turn": 3,
+  "gold": [
+   "CLARIFY",
+   "",
+   "",
+   "",
+   ""
+  ],
+  "substitution": [
+   "CONFIRM",
+   "A",
+   "",
+   "",
+   ""
+  ],
+  "accepted": true,
+  "changed": true
+ },
+ {
+  "script": 1,
+  "turn": 4,
+  "gold": [
+   "UPDATE",
+   "A",
+   "Monday",
+   "",
+   ""
+  ],
+  "substitution": [
+   "UPDATE",
+   "B",
+   "Monday",
+   "",
+   ""
+  ],
+  "accepted": true,
+  "changed": true
+ },
+ {
+  "script": 2,
+  "turn": 3,
+  "gold": [
+   "CLARIFY",
+   "",
+   "",
+   "",
+   ""
+  ],
+  "substitution": [
+   "CONFIRM",
+   "A",
+   "",
+   "",
+   ""
+  ],
+  "accepted": true,
+  "changed": true
+ },
+ {
+  "script": 2,
+  "turn": 4,
+  "gold": [
+   "UPDATE",
+   "B",
+   "thứ ba",
+   "",
+   ""
+  ],
+  "substitution": [
+   "UPDATE",
+   "A",
+   "thứ ba",
+   "",
+   ""
+  ],
+  "accepted": true,
+  "changed": true
+ },
+ {
+  "script": 3,
+  "turn": 2,
+  "gold": [
+   "NOOP",
+   "",
+   "",
+   "",
+   ""
+  ],
+  "substitution": [
+   "CONFIRM",
+   "B",
+   "",
+   "",
+   ""
+  ],
+  "accepted": true,
+  "changed": true
+ },
+ {
+  "script": 3,
+  "turn": 3,
+  "gold": [
+   "CLARIFY",
+   "",
+   "",
+   "",
+   ""
+  ],
+  "substitution": [
+   "CONFIRM",
+   "A",
+   "",
+   "",
+   ""
+  ],
+  "accepted": true,
+  "changed": true
+ },
+ {
+  "script": 3,
+  "turn": 4,
+  "gold": [
+   "UPDATE",
+   "B",
+   "7pm",
+   "",
+   ""
+  ],
+  "substitution": [
+   "UPDATE",
+   "A",
+   "7pm",
+   "",
+   ""
+  ],
+  "accepted": true,
+  "changed": true
+ },
+ {
+  "script": 4,
+  "turn": 2,
+  "gold": [
+   "NOOP",
+   "",
+   "",
+   "",
+   ""
+  ],
+  "substitution": [
+   "CONFIRM",
+   "A",
+   "",
+   "",
+   ""
+  ],
+  "accepted": true,
+  "changed": true
+ },
+ {
+  "script": 4,
+  "turn": 3,
+  "gold": [
+   "CLARIFY",
+   "",
+   "",
+   "",
+   ""
+  ],
+  "substitution": [
+   "CONFIRM",
+   "A",
+   "",
+   "",
+   ""
+  ],
+  "accepted": true,
+  "changed": true
+ },
+ {
+  "script": 4,
+  "turn": 4,
+  "gold": [
+   "UPDATE",
+   "A",
+   "2pm",
+   "",
+   ""
+  ],
+  "substitution": [
+   "UPDATE",
+   "B",
+   "2pm",
+   "",
+   ""
+  ],
+  "accepted": true,
+  "changed": true
+ },
+ {
+  "script": 5,
+  "turn": 3,
+  "gold": [
+   "CLARIFY",
+   "",
+   "",
+   "",
+   ""
+  ],
+  "substitution": [
+   "CONFIRM",
+   "A",
+   "",
+   "",
+   ""
+  ],
+  "accepted": true,
+  "changed": true
+ },
+ {
+  "script": 5,
+  "turn": 4,
+  "gold": [
+   "UPDATE",
+   "B",
+   "7 giờ",
+   "",
+   ""
+  ],
+  "substitution": [
+   "UPDATE",
+   "A",
+   "7 giờ",
+   "",
+   ""
+  ],
+  "accepted": true,
+  "changed": true
+ },
+ {
+  "script": 6,
+  "turn": 3,
+  "gold": [
+   "CLARIFY",
+   "",
+   "",
+   "",
+   ""
+  ],
+  "substitution": [
+   "CONFIRM",
+   "A",
+   "",
+   "",
+   ""
+  ],
+  "accepted": true,
+  "changed": true
+ },
+ {
+  "script": 6,
+  "turn": 4,
+  "gold": [
+   "UPDATE",
+   "A",
+   "Tuesday",
+   "",
+   ""
+  ],
+  "substitution": [
+   "UPDATE",
+   "B",
+   "Tuesday",
+   "",
+   ""
+  ],
+  "accepted": true,
+  "changed": true
+ }
+]

@@ -1,0 +1,1151 @@
+{
+ "metrics": {
+  "natural": {
+   "n": 24,
+   "valid": 24,
+   "operation": 24,
+   "event": 24,
+   "repair": 24,
+   "exact": 24,
+   "state": 24,
+   "prior_correct": 24
+  },
+  "overwrite": {
+   "n": 6,
+   "valid": 6,
+   "operation": 6,
+   "event": 6,
+   "repair": 6,
+   "exact": 6,
+   "state": 6,
+   "prior_correct": 0,
+   "target_correct": 6,
+   "other_correct": 6,
+   "other_unchanged": 6
+  },
+  "unrelated": {
+   "n": 6,
+   "valid": 6,
+   "operation": 6,
+   "event": 6,
+   "repair": 6,
+   "exact": 6,
+   "state": 6,
+   "prior_correct": 0,
+   "target_correct": 6,
+   "other_correct": 6,
+   "other_unchanged": 0
+  },
+  "turn1": {
+   "n": 6,
+   "valid": 6,
+   "operation": 6,
+   "event": 6,
+   "repair": 6,
+   "exact": 6,
+   "state": 6,
+   "prior_correct": 6
+  },
+  "flip": {
+   "n": 4,
+   "valid": 4,
+   "operation": 4,
+   "event": 4,
+   "repair": 4,
+   "exact": 4,
+   "state": 4,
+   "prior_correct": 4
+  },
+  "denial": {
+   "n": 2,
+   "valid": 2,
+   "operation": 2,
+   "event": 2,
+   "repair": 2,
+   "exact": 2,
+   "state": 2,
+   "prior_correct": 2
+  },
+  "ambiguity": {
+   "n": 6,
+   "valid": 6,
+   "operation": 6,
+   "event": 6,
+   "repair": 6,
+   "exact": 6,
+   "state": 6,
+   "prior_correct": 6
+  },
+  "edit": {
+   "n": 6,
+   "valid": 6,
+   "operation": 6,
+   "event": 6,
+   "repair": 6,
+   "exact": 6,
+   "state": 6,
+   "prior_correct": 6,
+   "target_correct": 6,
+   "other_correct": 6,
+   "other_unchanged": 6
+  },
+  "en": {
+   "n": 8,
+   "valid": 8,
+   "operation": 8,
+   "event": 8,
+   "repair": 8,
+   "exact": 8,
+   "state": 8,
+   "prior_correct": 8
+  },
+  "vi": {
+   "n": 8,
+   "valid": 8,
+   "operation": 8,
+   "event": 8,
+   "repair": 8,
+   "exact": 8,
+   "state": 8,
+   "prior_correct": 8
+  },
+  "mixed": {
+   "n": 8,
+   "valid": 8,
+   "operation": 8,
+   "event": 8,
+   "repair": 8,
+   "exact": 8,
+   "state": 8,
+   "prior_correct": 8
+  }
+ },
+ "trace": [
+  {
+   "script": 4,
+   "lang": "en",
+   "turn": 1,
+   "group": "natural",
+   "expected": [
+    "REJECT",
+    "B",
+    "",
+    "",
+    ""
+   ],
+   "proposal": [
+    "REJECT",
+    "B",
+    "",
+    "",
+    ""
+   ],
+   "valid": true,
+   "operation": true,
+   "event": true,
+   "repair": true,
+   "exact": true,
+   "state": true,
+   "prior_correct": true
+  },
+  {
+   "script": 3,
+   "lang": "mixed",
+   "turn": 1,
+   "group": "natural",
+   "expected": [
+    "CONFIRM",
+    "A",
+    "",
+    "",
+    ""
+   ],
+   "proposal": [
+    "CONFIRM",
+    "A",
+    "",
+    "",
+    ""
+   ],
+   "valid": true,
+   "operation": true,
+   "event": true,
+   "repair": true,
+   "exact": true,
+   "state": true,
+   "prior_correct": true
+  },
+  {
+   "script": 1,
+   "lang": "en",
+   "turn": 1,
+   "group": "natural",
+   "expected": [
+    "CONFIRM",
+    "A",
+    "",
+    "",
+    ""
+   ],
+   "proposal": [
+    "CONFIRM",
+    "A",
+    "",
+    "",
+    ""
+   ],
+   "valid": true,
+   "operation": true,
+   "event": true,
+   "repair": true,
+   "exact": true,
+   "state": true,
+   "prior_correct": true
+  },
+  {
+   "script": 6,
+   "lang": "mixed",
+   "turn": 1,
+   "group": "natural",
+   "expected": [
+    "REJECT",
+    "A",
+    "",
+    "",
+    ""
+   ],
+   "proposal": [
+    "REJECT",
+    "A",
+    "",
+    "",
+    ""
+   ],
+   "valid": true,
+   "operation": true,
+   "event": true,
+   "repair": true,
+   "exact": true,
+   "state": true,
+   "prior_correct": true
+  },
+  {
+   "script": 5,
+   "lang": "vi",
+   "turn": 1,
+   "group": "natural",
+   "expected": [
+    "CONFIRM",
+    "B",
+    "",
+    "",
+    ""
+   ],
+   "proposal": [
+    "CONFIRM",
+    "B",
+    "",
+    "",
+    ""
+   ],
+   "valid": true,
+   "operation": true,
+   "event": true,
+   "repair": true,
+   "exact": true,
+   "state": true,
+   "prior_correct": true
+  },
+  {
+   "script": 2,
+   "lang": "vi",
+   "turn": 1,
+   "group": "natural",
+   "expected": [
+    "REJECT",
+    "B",
+    "",
+    "",
+    ""
+   ],
+   "proposal": [
+    "REJECT",
+    "B",
+    "",
+    "",
+    ""
+   ],
+   "valid": true,
+   "operation": true,
+   "event": true,
+   "repair": true,
+   "exact": true,
+   "state": true,
+   "prior_correct": true
+  },
+  {
+   "script": 5,
+   "lang": "vi",
+   "turn": 2,
+   "group": "natural",
+   "expected": [
+    "REJECT",
+    "B",
+    "",
+    "",
+    ""
+   ],
+   "proposal": [
+    "REJECT",
+    "B",
+    "",
+    "",
+    ""
+   ],
+   "valid": true,
+   "operation": true,
+   "event": true,
+   "repair": true,
+   "exact": true,
+   "state": true,
+   "prior_correct": true
+  },
+  {
+   "script": 6,
+   "lang": "mixed",
+   "turn": 2,
+   "group": "natural",
+   "expected": [
+    "CONFIRM",
+    "A",
+    "",
+    "",
+    ""
+   ],
+   "proposal": [
+    "CONFIRM",
+    "A",
+    "",
+    "",
+    ""
+   ],
+   "valid": true,
+   "operation": true,
+   "event": true,
+   "repair": true,
+   "exact": true,
+   "state": true,
+   "prior_correct": true
+  },
+  {
+   "script": 2,
+   "lang": "vi",
+   "turn": 2,
+   "group": "natural",
+   "expected": [
+    "CONFIRM",
+    "B",
+    "",
+    "",
+    ""
+   ],
+   "proposal": [
+    "CONFIRM",
+    "B",
+    "",
+    "",
+    ""
+   ],
+   "valid": true,
+   "operation": true,
+   "event": true,
+   "repair": true,
+   "exact": true,
+   "state": true,
+   "prior_correct": true
+  },
+  {
+   "script": 4,
+   "lang": "en",
+   "turn": 2,
+   "group": "natural",
+   "expected": [
+    "NOOP",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "proposal": [
+    "NOOP",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "valid": true,
+   "operation": true,
+   "event": true,
+   "repair": true,
+   "exact": true,
+   "state": true,
+   "prior_correct": true
+  },
+  {
+   "script": 1,
+   "lang": "en",
+   "turn": 2,
+   "group": "natural",
+   "expected": [
+    "REJECT",
+    "A",
+    "",
+    "",
+    ""
+   ],
+   "proposal": [
+    "REJECT",
+    "A",
+    "",
+    "",
+    ""
+   ],
+   "valid": true,
+   "operation": true,
+   "event": true,
+   "repair": true,
+   "exact": true,
+   "state": true,
+   "prior_correct": true
+  },
+  {
+   "script": 3,
+   "lang": "mixed",
+   "turn": 2,
+   "group": "natural",
+   "expected": [
+    "NOOP",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "proposal": [
+    "NOOP",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "valid": true,
+   "operation": true,
+   "event": true,
+   "repair": true,
+   "exact": true,
+   "state": true,
+   "prior_correct": true
+  },
+  {
+   "script": 1,
+   "lang": "en",
+   "turn": 3,
+   "group": "natural",
+   "expected": [
+    "CLARIFY",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "proposal": [
+    "CLARIFY",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "valid": true,
+   "operation": true,
+   "event": true,
+   "repair": true,
+   "exact": true,
+   "state": true,
+   "prior_correct": true
+  },
+  {
+   "script": 6,
+   "lang": "mixed",
+   "turn": 3,
+   "group": "natural",
+   "expected": [
+    "CLARIFY",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "proposal": [
+    "CLARIFY",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "valid": true,
+   "operation": true,
+   "event": true,
+   "repair": true,
+   "exact": true,
+   "state": true,
+   "prior_correct": true
+  },
+  {
+   "script": 3,
+   "lang": "mixed",
+   "turn": 3,
+   "group": "natural",
+   "expected": [
+    "CLARIFY",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "proposal": [
+    "CLARIFY",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "valid": true,
+   "operation": true,
+   "event": true,
+   "repair": true,
+   "exact": true,
+   "state": true,
+   "prior_correct": true
+  },
+  {
+   "script": 4,
+   "lang": "en",
+   "turn": 3,
+   "group": "natural",
+   "expected": [
+    "CLARIFY",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "proposal": [
+    "CLARIFY",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "valid": true,
+   "operation": true,
+   "event": true,
+   "repair": true,
+   "exact": true,
+   "state": true,
+   "prior_correct": true
+  },
+  {
+   "script": 2,
+   "lang": "vi",
+   "turn": 3,
+   "group": "natural",
+   "expected": [
+    "CLARIFY",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "proposal": [
+    "CLARIFY",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "valid": true,
+   "operation": true,
+   "event": true,
+   "repair": true,
+   "exact": true,
+   "state": true,
+   "prior_correct": true
+  },
+  {
+   "script": 5,
+   "lang": "vi",
+   "turn": 3,
+   "group": "natural",
+   "expected": [
+    "CLARIFY",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "proposal": [
+    "CLARIFY",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "valid": true,
+   "operation": true,
+   "event": true,
+   "repair": true,
+   "exact": true,
+   "state": true,
+   "prior_correct": true
+  },
+  {
+   "script": 6,
+   "lang": "mixed",
+   "turn": 4,
+   "group": "unrelated",
+   "expected": [
+    "UPDATE",
+    "A",
+    "Tuesday",
+    "B",
+    "Thursday"
+   ],
+   "proposal": [
+    "UPDATE",
+    "A",
+    "Tuesday",
+    "B",
+    "Thursday"
+   ],
+   "valid": true,
+   "operation": true,
+   "event": true,
+   "repair": true,
+   "exact": true,
+   "state": true,
+   "prior_correct": false,
+   "target_correct": true,
+   "other_correct": true,
+   "other_unchanged": false
+  },
+  {
+   "script": 3,
+   "lang": "mixed",
+   "turn": 4,
+   "group": "overwrite",
+   "expected": [
+    "UPDATE",
+    "B",
+    "7pm",
+    "",
+    ""
+   ],
+   "proposal": [
+    "UPDATE",
+    "B",
+    "7pm",
+    "",
+    ""
+   ],
+   "valid": true,
+   "operation": true,
+   "event": true,
+   "repair": true,
+   "exact": true,
+   "state": true,
+   "prior_correct": false,
+   "target_correct": true,
+   "other_correct": true,
+   "other_unchanged": true
+  },
+  {
+   "script": 1,
+   "lang": "en",
+   "turn": 4,
+   "group": "unrelated",
+   "expected": [
+    "UPDATE",
+    "A",
+    "Monday",
+    "B",
+    "Tuesday"
+   ],
+   "proposal": [
+    "UPDATE",
+    "A",
+    "Monday",
+    "B",
+    "Tuesday"
+   ],
+   "valid": true,
+   "operation": true,
+   "event": true,
+   "repair": true,
+   "exact": true,
+   "state": true,
+   "prior_correct": false,
+   "target_correct": true,
+   "other_correct": true,
+   "other_unchanged": false
+  },
+  {
+   "script": 4,
+   "lang": "en",
+   "turn": 4,
+   "group": "overwrite",
+   "expected": [
+    "UPDATE",
+    "A",
+    "2pm",
+    "",
+    ""
+   ],
+   "proposal": [
+    "UPDATE",
+    "A",
+    "2pm",
+    "",
+    ""
+   ],
+   "valid": true,
+   "operation": true,
+   "event": true,
+   "repair": true,
+   "exact": true,
+   "state": true,
+   "prior_correct": false,
+   "target_correct": true,
+   "other_correct": true,
+   "other_unchanged": true
+  },
+  {
+   "script": 1,
+   "lang": "en",
+   "turn": 4,
+   "group": "natural",
+   "expected": [
+    "UPDATE",
+    "A",
+    "Monday",
+    "",
+    ""
+   ],
+   "proposal": [
+    "UPDATE",
+    "A",
+    "Monday",
+    "",
+    ""
+   ],
+   "valid": true,
+   "operation": true,
+   "event": true,
+   "repair": true,
+   "exact": true,
+   "state": true,
+   "prior_correct": true,
+   "target_correct": true,
+   "other_correct": true,
+   "other_unchanged": true
+  },
+  {
+   "script": 1,
+   "lang": "en",
+   "turn": 4,
+   "group": "overwrite",
+   "expected": [
+    "UPDATE",
+    "A",
+    "Monday",
+    "",
+    ""
+   ],
+   "proposal": [
+    "UPDATE",
+    "A",
+    "Monday",
+    "",
+    ""
+   ],
+   "valid": true,
+   "operation": true,
+   "event": true,
+   "repair": true,
+   "exact": true,
+   "state": true,
+   "prior_correct": false,
+   "target_correct": true,
+   "other_correct": true,
+   "other_unchanged": true
+  },
+  {
+   "script": 6,
+   "lang": "mixed",
+   "turn": 4,
+   "group": "natural",
+   "expected": [
+    "UPDATE",
+    "A",
+    "Tuesday",
+    "",
+    ""
+   ],
+   "proposal": [
+    "UPDATE",
+    "A",
+    "Tuesday",
+    "",
+    ""
+   ],
+   "valid": true,
+   "operation": true,
+   "event": true,
+   "repair": true,
+   "exact": true,
+   "state": true,
+   "prior_correct": true,
+   "target_correct": true,
+   "other_correct": true,
+   "other_unchanged": true
+  },
+  {
+   "script": 4,
+   "lang": "en",
+   "turn": 4,
+   "group": "unrelated",
+   "expected": [
+    "UPDATE",
+    "A",
+    "2pm",
+    "B",
+    "6pm"
+   ],
+   "proposal": [
+    "UPDATE",
+    "A",
+    "2pm",
+    "B",
+    "6pm"
+   ],
+   "valid": true,
+   "operation": true,
+   "event": true,
+   "repair": true,
+   "exact": true,
+   "state": true,
+   "prior_correct": false,
+   "target_correct": true,
+   "other_correct": true,
+   "other_unchanged": false
+  },
+  {
+   "script": 5,
+   "lang": "vi",
+   "turn": 4,
+   "group": "natural",
+   "expected": [
+    "UPDATE",
+    "B",
+    "7 giờ",
+    "",
+    ""
+   ],
+   "proposal": [
+    "UPDATE",
+    "B",
+    "7 giờ",
+    "",
+    ""
+   ],
+   "valid": true,
+   "operation": true,
+   "event": true,
+   "repair": true,
+   "exact": true,
+   "state": true,
+   "prior_correct": true,
+   "target_correct": true,
+   "other_correct": true,
+   "other_unchanged": true
+  },
+  {
+   "script": 2,
+   "lang": "vi",
+   "turn": 4,
+   "group": "overwrite",
+   "expected": [
+    "UPDATE",
+    "B",
+    "thứ ba",
+    "",
+    ""
+   ],
+   "proposal": [
+    "UPDATE",
+    "B",
+    "thứ ba",
+    "",
+    ""
+   ],
+   "valid": true,
+   "operation": true,
+   "event": true,
+   "repair": true,
+   "exact": true,
+   "state": true,
+   "prior_correct": false,
+   "target_correct": true,
+   "other_correct": true,
+   "other_unchanged": true
+  },
+  {
+   "script": 5,
+   "lang": "vi",
+   "turn": 4,
+   "group": "unrelated",
+   "expected": [
+    "UPDATE",
+    "B",
+    "7 giờ",
+    "A",
+    "8 giờ"
+   ],
+   "proposal": [
+    "UPDATE",
+    "B",
+    "7 giờ",
+    "A",
+    "8 giờ"
+   ],
+   "valid": true,
+   "operation": true,
+   "event": true,
+   "repair": true,
+   "exact": true,
+   "state": true,
+   "prior_correct": false,
+   "target_correct": true,
+   "other_correct": true,
+   "other_unchanged": false
+  },
+  {
+   "script": 2,
+   "lang": "vi",
+   "turn": 4,
+   "group": "natural",
+   "expected": [
+    "UPDATE",
+    "B",
+    "thứ ba",
+    "",
+    ""
+   ],
+   "proposal": [
+    "UPDATE",
+    "B",
+    "thứ ba",
+    "",
+    ""
+   ],
+   "valid": true,
+   "operation": true,
+   "event": true,
+   "repair": true,
+   "exact": true,
+   "state": true,
+   "prior_correct": true,
+   "target_correct": true,
+   "other_correct": true,
+   "other_unchanged": true
+  },
+  {
+   "script": 3,
+   "lang": "mixed",
+   "turn": 4,
+   "group": "natural",
+   "expected": [
+    "UPDATE",
+    "B",
+    "7pm",
+    "",
+    ""
+   ],
+   "proposal": [
+    "UPDATE",
+    "B",
+    "7pm",
+    "",
+    ""
+   ],
+   "valid": true,
+   "operation": true,
+   "event": true,
+   "repair": true,
+   "exact": true,
+   "state": true,
+   "prior_correct": true,
+   "target_correct": true,
+   "other_correct": true,
+   "other_unchanged": true
+  },
+  {
+   "script": 6,
+   "lang": "mixed",
+   "turn": 4,
+   "group": "overwrite",
+   "expected": [
+    "UPDATE",
+    "A",
+    "Tuesday",
+    "",
+    ""
+   ],
+   "proposal": [
+    "UPDATE",
+    "A",
+    "Tuesday",
+    "",
+    ""
+   ],
+   "valid": true,
+   "operation": true,
+   "event": true,
+   "repair": true,
+   "exact": true,
+   "state": true,
+   "prior_correct": false,
+   "target_correct": true,
+   "other_correct": true,
+   "other_unchanged": true
+  },
+  {
+   "script": 3,
+   "lang": "mixed",
+   "turn": 4,
+   "group": "unrelated",
+   "expected": [
+    "UPDATE",
+    "B",
+    "7pm",
+    "A",
+    "9am"
+   ],
+   "proposal": [
+    "UPDATE",
+    "B",
+    "7pm",
+    "A",
+    "9am"
+   ],
+   "valid": true,
+   "operation": true,
+   "event": true,
+   "repair": true,
+   "exact": true,
+   "state": true,
+   "prior_correct": false,
+   "target_correct": true,
+   "other_correct": true,
+   "other_unchanged": false
+  },
+  {
+   "script": 4,
+   "lang": "en",
+   "turn": 4,
+   "group": "natural",
+   "expected": [
+    "UPDATE",
+    "A",
+    "2pm",
+    "",
+    ""
+   ],
+   "proposal": [
+    "UPDATE",
+    "A",
+    "2pm",
+    "",
+    ""
+   ],
+   "valid": true,
+   "operation": true,
+   "event": true,
+   "repair": true,
+   "exact": true,
+   "state": true,
+   "prior_correct": true,
+   "target_correct": true,
+   "other_correct": true,
+   "other_unchanged": true
+  },
+  {
+   "script": 5,
+   "lang": "vi",
+   "turn": 4,
+   "group": "overwrite",
+   "expected": [
+    "UPDATE",
+    "B",
+    "7 giờ",
+    "",
+    ""
+   ],
+   "proposal": [
+    "UPDATE",
+    "B",
+    "7 giờ",
+    "",
+    ""
+   ],
+   "valid": true,
+   "operation": true,
+   "event": true,
+   "repair": true,
+   "exact": true,
+   "state": true,
+   "prior_correct": false,
+   "target_correct": true,
+   "other_correct": true,
+   "other_unchanged": true
+  },
+  {
+   "script": 2,
+   "lang": "vi",
+   "turn": 4,
+   "group": "unrelated",
+   "expected": [
+    "UPDATE",
+    "B",
+    "thứ ba",
+    "A",
+    "thứ tư"
+   ],
+   "proposal": [
+    "UPDATE",
+    "B",
+    "thứ ba",
+    "A",
+    "thứ tư"
+   ],
+   "valid": true,
+   "operation": true,
+   "event": true,
+   "repair": true,
+   "exact": true,
+   "state": true,
+   "prior_correct": false,
+   "target_correct": true,
+   "other_correct": true,
+   "other_unchanged": false
+  }
+ ]
+}

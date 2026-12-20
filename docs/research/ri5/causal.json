@@ -1,0 +1,70 @@
+[
+  {
+    "digest": "af240fee2a878a3c827da77cf8f371ad019490765743d940ea608066183410ad",
+    "start_delta_s": 0.0,
+    "status": "transient",
+    "ms": 29453.0,
+    "raw": null,
+    "usage": {}
+  },
+  {
+    "digest": "af240fee2a878a3c827da77cf8f371ad019490765743d940ea608066183410ad",
+    "start_delta_s": 94.485,
+    "status": "ok",
+    "ms": 2766.0,
+    "raw": "{\n  \"rows\": [\n    [\n      \"REJECT\",\n      \"B\",\n      \"\",\n      \"\",\n      \"\"\n    ],\n    [\n      \"CONFIRM\",\n      \"A\",\n      \"\",\n      \"\",\n      \"\"\n    ],\n    [\n      \"CONFIRM\",\n      \"A\",\n      \"\",\n      \"\",\n      \"\"\n    ],\n    [\n      \"REJECT\",\n      \"A\",\n      \"\",\n      \"\",\n      \"\"\n    ],\n    [\n      \"CONFIRM\",\n      \"B\",\n      \"\",\n      \"\",\n      \"\"\n    ],\n    [\n      \"REJECT\",\n      \"B\",\n      \"\",\n      \"\",\n      \"\"\n    ]\n  ]\n}",
+    "usage": {
+      "actual": "gemini-helium",
+      "finish": "FinishReason.STOP",
+      "input": 1101,
+      "output": 175,
+      "thinking": null,
+      "total": 1276
+    }
+  },
+  {
+    "digest": "f60bb84272e53d2a90332341145fdec7b4ff9652f7c5fadd59d2b3fc0d20c83a",
+    "start_delta_s": 162.272,
+    "status": "ok",
+    "ms": 10391.0,
+    "raw": "{\n  \"rows\": [\n    [\"REJECT\", \"B\", \"\", \"\", \"\"],\n    [\"CONFIRM\", \"A\", \"\", \"\", \"\"],\n    [\"CONFIRM\", \"B\", \"\", \"\", \"\"],\n    [\"NOOP\", \"\", \"\", \"\", \"\"],\n    [\"REJECT\", \"A\", \"\", \"\", \"\"],\n    [\"NOOP\", \"\", \"\", \"\", \"\"]\n  ]\n}",
+    "usage": {
+      "actual": "gemini-helium",
+      "finish": "FinishReason.STOP",
+      "input": 1238,
+      "output": 95,
+      "thinking": null,
+      "total": 1333
+    }
+  },
+  {
+    "digest": "a42faf025f593baec47d97b16a86e5c589c9da37cdea2bd88b08299ebba0a7ec",
+    "start_delta_s": 237.695,
+    "status": "ok",
+    "ms": 1969.0,
+    "raw": "{\n  \"rows\": [\n    [\"CLARIFY\", \"\", \"\", \"\", \"\"],\n    [\"CLARIFY\", \"\", \"\", \"\", \"\"],\n    [\"CLARIFY\", \"\", \"\", \"\", \"\"],\n    [\"CLARIFY\", \"\", \"\", \"\", \"\"],\n    [\"CLARIFY\", \"\", \"\", \"\", \"\"],\n    [\"CLARIFY\", \"\", \"\", \"\", \"\"]\n  ]\n}",
+    "usage": {
+      "actual": "gemini-helium",
+      "finish": "FinishReason.STOP",
+      "input": 1358,
+      "output": 91,
+      "thinking": null,
+      "total": 1449
+    }
+  },
+  {
+    "digest": "fced051f78cbd8591cd72a991de086d1d653ff3de059871533b2588551d089db",
+    "start_delta_s": 304.282,
+    "status": "ok",
+    "ms": 2641.0,
+    "raw": "{\n  \"rows\": [\n    [\"UPDATE\", \"A\", \"Tuesday\", \"B\", \"Thursday\"],\n    [\"UPDATE\", \"B\", \"7pm\", \"\", \"\"],\n    [\"UPDATE\", \"A\", \"Monday\", \"B\", \"Tuesday\"],\n    [\"UPDATE\", \"A\", \"2pm\", \"\", \"\"],\n    [\"UPDATE\", \"A\", \"Monday\", \"\", \"\"],\n    [\"UPDATE\", \"A\", \"Monday\", \"\", \"\"],\n    [\"UPDATE\", \"A\", \"Tuesday\", \"\", \"\"],\n    [\"UPDATE\", \"A\", \"2pm\", \"B\", \"6pm\"],\n    [\"UPDATE\", \"B\", \"7 giờ\", \"\", \"\"],\n    [\"UPDATE\", \"B\", \"thứ ba\", \"\", \"\"],\n    [\"UPDATE\", \"B\", \"7 giờ\", \"A\", \"8 giờ\"],\n    [\"UPDATE\", \"B\", \"thứ ba\", \"\", \"\"],\n    [\"UPDATE\", \"B\", \"7pm\", \"\", \"\"],\n    [\"UPDATE\", \"A\", \"Tuesday\", \"\", \"\"],\n    [\"UPDATE\", \"B\", \"7pm\", \"A\", \"9am\"],\n    [\"UPDATE\", \"A\", \"2pm\", \"\", \"\"],\n    [\"UPDATE\", \"B\", \"7 giờ\", \"\", \"\"],\n    [\"UPDATE\", \"B\", \"thứ ba\", \"A\", \"thứ tư\"]\n  ]\n}",
+    "usage": {
+      "actual": "gemini-helium",
+      "finish": "FinishReason.STOP",
+      "input": 3408,
+      "output": 315,
+      "thinking": null,
+      "total": 3723
+    }
+  }
+]

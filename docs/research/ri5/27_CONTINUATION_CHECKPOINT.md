@@ -1,5 +1,7 @@
 # Resume
 
+[D5.2 single-turn Helium and memory repair](CAUSAL_RESULTS.md). 24/24 base turns and 12/12 paired repairs matched. Simple lookup repaired the same stale values. All 14 offline corruptions changed advisory state. HOLD. Next isolate paired contexts and test missing or superseded records.
+
 [Multilingual Helium D5.1 and supplemental endpoint](DIALOGUE_RESULTS.md). 96 synthetic dev turns, 12/12 block endpoints and 17/17 edits correct. Five attempts including one transient. Injected corruptions exposed 18 unsafe reducer acceptances. HOLD. Next evaluate fresh causal histories and negation.
 
 ### Earlier results
