@@ -1,0 +1,4 @@
+# E2 · frozen second transfer
+E1 produced 16 exact turns vs 12 for B6 but actionable F1 fell from .160 to .122 on first transfer. That batch is now development material. E2 uses predicted identity and active positions, topical focus for anaphora, deadline alignment and a broader polarity vocabulary. Some vocabulary and exception rules directly reflect first transfer mistakes. Preserve E1 results.
+
+Nominate Grounded before opening unseen.py SHA256 98355ded262326638c1087cacb43d8c90e0ce579d5c2f531068db832a36ac349. Evaluate B6, E1 and E2 on identical input prefixes with E1 metrics. Primary transfer comparison is actionable micro F1, reporting exact state and false changes even if worse. A current owner directive is required for editing in the fixture. Probe dangerous false changes separately. No human labels, model calls or deployment.
