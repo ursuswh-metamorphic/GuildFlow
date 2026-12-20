@@ -1,0 +1,5 @@
+# D5.1b · supplemental endpoint
+
+D5.1 remains capped at four dispatches. Its second dispatch returned no prediction (transient server error), and the identical retry occupied a slot. Before scoring the final group, register one separate supplemental dispatch solely for the previously unseen turns 25–32 if three verified blocks are available, with identical settings, credential, speaker order, prior projection and scoring. No repeat for a scored prompt. No calls if the earlier journal ends with a failure, quota or incomplete record. No automatic retry. Report the supplemental endpoint and its cost separately as well as combined coverage. No selection by observed scores. Do not generalize to independent dialogues.
+
+Offline falsification: under correct priors, substitute either an omitted prerequisite on each dependency-bearing UPDATE or a false confirmation of the first named live object inside a quote. Report accepted corruptions separately from observed model events. These are counterexamples to the reducer, not model errors.

@@ -1,4 +1,4 @@
-param([ValidateSet('list','smoke','pilot','followup','dialogue')][string]$Action='list')
+param([ValidateSet('list','smoke','pilot','followup','dialogue','endpoint')][string]$Action='list')
 $ErrorActionPreference='Stop'
 Add-Type -AssemblyName System.Security
 $path=Join-Path $env:LOCALAPPDATA 'GuildFlow-RI5/gemini.dpapi'
@@ -9,7 +9,8 @@ try {
  }
  Push-Location $PSScriptRoot
  try {
-   if ($Action -eq 'dialogue') { & ../../../.venv-ri5/Scripts/python.exe -X utf8 -B dialogue.py }
+   if ($Action -eq 'endpoint') { & ../../../.venv-ri5/Scripts/python.exe -X utf8 -B dialogue_extension.py }
+   elseif ($Action -eq 'dialogue') { & ../../../.venv-ri5/Scripts/python.exe -X utf8 -B dialogue.py }
    elseif ($Action -eq 'followup') { & ../../../.venv-ri5/Scripts/python.exe -X utf8 -B followup.py }
    else { & ../../../.venv-ri5/Scripts/python.exe -X utf8 -B gemini.py $Action }
  if($LASTEXITCODE){throw 'Provider stopped'} } finally { Pop-Location }

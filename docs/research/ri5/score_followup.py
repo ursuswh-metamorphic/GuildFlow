@@ -13,8 +13,8 @@ from harness import key
 from score_live import normalize, read
 
 
-def export():
-    with closing(sqlite3.connect(f"file:{DB}?mode=ro", uri=True)) as con:
+def export(db=DB, destination="private/4096.json"):
+    with closing(sqlite3.connect(f"file:{db}?mode=ro", uri=True)) as con:
         rows = con.execute(
             "SELECT k,start,status,ms,raw,usage FROM calls ORDER BY rowid"
         ).fetchall()
@@ -32,7 +32,7 @@ def export():
         }
         for k, start, status, ms, raw, usage in rows
     ]
-    Path("private/4096.json").write_bytes(
+    Path(destination).write_bytes(
         (json.dumps(clean, ensure_ascii=False, indent=2) + "\n").encode()
     )
     return clean
