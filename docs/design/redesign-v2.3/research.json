@@ -1,0 +1,228 @@
+[
+  {
+    "repo": "jakubkrehel/skills",
+    "sha": "2c72762dbc0c87b787ee4ec3e8c9de2579e57c5a",
+    "files": [
+      [
+        "LICENSE",
+        "ed1dfe988fc40511b4845ccd9050a143a2002fee3bedc8064c47fa342b5d8d4f"
+      ],
+      [
+        "README.md",
+        "9c2e77debe4fa36ccb9261c69d123d26e8517b301f4a002fd875322cd6198776"
+      ],
+      [
+        "skills_better-accessibility_SKILL.md",
+        "61e2d7a619c3f9dcc8377fff0b7a4052e96e9e1307b75af0343f6da6105a2602"
+      ],
+      [
+        "skills_better-colors_SKILL.md",
+        "2cf6ea56e3dd6acae58f4d87c738ef1c636d37cc49e74544da5995f15c9f2889"
+      ],
+      [
+        "skills_better-interface_SKILL.md",
+        "a2a33cad3cd3d9192fcf959a83af09d933f468e166825d8b9ea99f05e6e27120"
+      ],
+      [
+        "skills_better-layout_SKILL.md",
+        "1678ef28c62e5d915fc216f318d629ca48cc213be24e3adad0a56ce25625506e"
+      ],
+      [
+        "skills_better-typography_SKILL.md",
+        "b3ce4facc8a774baa5b456d1f1958e91bf4b12e489789ea4308a25dcdc9bf2b4"
+      ],
+      [
+        "skills_interface-review_SKILL.md",
+        "51d38e6a44a6580db709d76c15ffe496539a6456c53318167f4198e43d42ed15"
+      ]
+    ]
+  },
+  {
+    "repo": "MengTo/Skills",
+    "sha": "d31559888b95b13c0a6fe63e802007746cc0ecb3",
+    "files": [
+      [
+        "agent-skills_ui_audit-ai-design-slop_SKILL.md",
+        "91e1e68e624d911fd66f672db5930484c6d024ba1834bb837acc3af4e14601ca"
+      ],
+      [
+        "agent-skills_ui_no-ai-design-slop_SKILL.md",
+        "a433154b01f99eed1f0c0744cee557451c898253dd7abc5f1921f234ff592998"
+      ],
+      [
+        "agent-skills_web-design_editorial-portfolio-chapters_SKILL.md",
+        "763b2eb851228aee7af65914b2f45f062677e03a17f8d2dd50441bdd733b5d8e"
+      ],
+      [
+        "LICENSE",
+        "b2a071ba22fefd803f4e9d1f5c777dd79c62d191695586a1a73fd4d0ebd051c6"
+      ],
+      [
+        "README.md",
+        "f207a224c5eedfc55de704b90b398fd83bd6ef51685e08de60fee8de92274ff3"
+      ]
+    ]
+  },
+  {
+    "repo": "emilkowalski/skills",
+    "sha": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+    "files": [
+      [
+        "LICENSE",
+        "4ff5bdb7887ec1435c9cab0e8d1a7caee704d894d65c2a008ccc68b1cc2f260b"
+      ],
+      [
+        "README.md",
+        "6400a21f8c57b63f7330cd63154ec1edb2a8c95d8012a98c06f2c14a50ec45c4"
+      ],
+      [
+        "skills_animate_SKILL.md",
+        "939215f29270167564e16538112ab4c4a344427665afe4c8d30cbf5b1d7c5e79"
+      ],
+      [
+        "skills_animation-performance_SKILL.md",
+        "dbe7b3e2291ca5aeab851f846d5de8a10792e8f191f77c64e9b2c957c529fea0"
+      ],
+      [
+        "skills_review-animations_SKILL.md",
+        "1b883627bc5b1fc7ed0b37dd5277ca37195b678e0474429af91129a179235d2f"
+      ]
+    ]
+  },
+  {
+    "repo": "garrytan/gstack",
+    "sha": "9b070988efb5f0c82266efd4deeebd94d0f35884",
+    "files": [
+      [
+        "design-review_SKILL.md",
+        "dca04e81702aab7cb0f5e617e8b36fe9f6e61fe3b19c61c7693a5eada4fb7883"
+      ],
+      [
+        "LICENSE",
+        "e56fbb5b3d95756f3fa1cfefa24732ec79f18ece1ad08a4e79e00df57e8b198c"
+      ],
+      [
+        "package.json",
+        "54d2854d91bf6c74641c6eb518006fd12e89fa696f75ff0b9fb266b2b5fbc0f7"
+      ],
+      [
+        "README.md",
+        "77a001113cfd6df8ab0306b9d7fc34451a613d942bc177908cb2cb9bdd4af176"
+      ],
+      [
+        "setup",
+        "40ad2078f6fdf5db133ea8c75fc9e6f7898f4240e242e37ace6a1e7c18991770"
+      ]
+    ]
+  },
+  {
+    "repo": "superdesigndev/superdesign-skill",
+    "sha": "f9f05cd988c247dce6c072eaf9ac6b162f2ffc4b",
+    "files": [
+      [
+        "LICENSE",
+        "40ef0633533bfca94a5152b8ecc9032beb30533cab3575e4f14f324ecd94afab"
+      ],
+      [
+        "package.json",
+        "315254c6fb6d1bbe25ce725617a5bc6cc3c748f1c919988468ccde0d4f1a4fa1"
+      ],
+      [
+        "README.md",
+        "a0e6bc4a48711da35b865e559a986a1eae9e74081030c94b1a52485a1516c86b"
+      ],
+      [
+        "skills_superdesign_SKILL.md",
+        "f782f8776dbf7277cea88d77ea6dfc35bc0437b02a094ef79bbcfc716ef8c567"
+      ]
+    ]
+  },
+  {
+    "repo": "mblode/agent-skills",
+    "sha": "f95cf3bbeb2991b7ca69cf5c3225af8c079335b4",
+    "files": [
+      [
+        "LICENSE.md",
+        "81ac64b19ea7ae7f9a8d197705df58f48ffca02c74fca13e565dedf4f7595b46"
+      ],
+      [
+        "README.md",
+        "7133888a7d4c7862a7b942229e88deb8f3fe125df0454a6acad844fd83945a5e"
+      ],
+      [
+        "skills_typography-audit_SKILL.md",
+        "9b603c6abfaccf85422e7c0a767231fd9f44aaaf0d4ef065975296facae7dcbd"
+      ]
+    ]
+  },
+  {
+    "repo": "benjitaylor/skills",
+    "sha": "299140fafd08df55a9c234e610c3f64af3f45531",
+    "files": [
+      [
+        "README.md",
+        "81b4ddda3f65c7f80051062bf039aed6134d2dc9702f003a405c1c37571acafb"
+      ],
+      [
+        "stageshow_LICENSE",
+        "f9420246652580af24aa2bc48531c17f0f377b064bc7ea218afeb983923ef643"
+      ],
+      [
+        "stageshow_package.json",
+        "46f0183be9ef4f7d0a43651d5185ffe1bd01d5ac63b9f30c8ba92522100fbe59"
+      ],
+      [
+        "stageshow_SKILL.md",
+        "e4df76406d63644d5051d79855c3f7931d48fdbe9aec15b3d5c12a2601aa2de6"
+      ]
+    ]
+  },
+  {
+    "repo": "github/awesome-copilot",
+    "sha": "ccf3a00b8ff9e1f885aa0b6d6599d04ec11d226b",
+    "files": [
+      [
+        "LICENSE",
+        "e32449d23085399adc1222f7a17408b730550258e51627c153cb108ca9955823"
+      ],
+      [
+        "package.json",
+        "35c696d12b81c6ca9b82efa4c23ec73e91d76faee5e5101f7f07969597e488ba"
+      ],
+      [
+        "README.md",
+        "ac926b0ef35fbcd2a4489ecc9580c299bf07fcb398d35fa33dab2b67475217de"
+      ],
+      [
+        "skills_web-design-reviewer_SKILL.md",
+        "a08a147cfe555dabe30f2c8f2e267f287e992f74f2b802e68989884338e23b17"
+      ]
+    ]
+  },
+  {
+    "repo": "sony/web_gen_v_bench",
+    "sha": "cd13ad84315375bc97238bd0b1db7b5420417079",
+    "files": [
+      [
+        "evaluator_gemini_eval.py",
+        "1b69cb414ddf59b4f0098d1d03ca94a9a45fb1e25073f7702fc9ea1c312bd6b2"
+      ],
+      [
+        "LICENSE",
+        "c9b7c49cdeb4ccab2f2cb69e67f3405518e4bcf611bd3b01de101b070659d11d"
+      ],
+      [
+        "pipeline_eval_aggregate.py",
+        "7f2769335f61b06edd48fde64e9c64dcf72ef3863d41fcbaf5a1c276795e75e8"
+      ],
+      [
+        "README.md",
+        "e865239123afb717875ba3e31bfcc8bf1683511a1cbdc73169efbaad287910a1"
+      ],
+      [
+        "requirements.txt",
+        "fc4fdb8318363cbea2df6b27fbc7ef8a85fe15b045b867c9ddbfda5112884cc3"
+      ]
+    ]
+  }
+]

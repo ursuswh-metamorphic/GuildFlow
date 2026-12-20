@@ -1,0 +1,322 @@
+[
+  {
+    "view": "landing",
+    "width": 1440,
+    "overflow": 0,
+    "height": 1476,
+    "heading": "From signed scopeto paid work.",
+    "violations": []
+  },
+  {
+    "view": "landing",
+    "width": 768,
+    "overflow": 0,
+    "height": 1484,
+    "heading": "From signed scopeto paid work.",
+    "violations": []
+  },
+  {
+    "view": "landing",
+    "width": 390,
+    "overflow": 0,
+    "height": 2252,
+    "heading": "From signed scopeto paid work.",
+    "violations": []
+  },
+  {
+    "view": "landing",
+    "width": 320,
+    "overflow": 0,
+    "height": 2393,
+    "heading": "From signed scopeto paid work.",
+    "violations": []
+  },
+  {
+    "view": "onboarding",
+    "width": 1440,
+    "overflow": 0,
+    "height": 1476,
+    "heading": "From signed scopeto paid work.",
+    "violations": []
+  },
+  {
+    "view": "onboarding",
+    "width": 768,
+    "overflow": 0,
+    "height": 1484,
+    "heading": "From signed scopeto paid work.",
+    "violations": []
+  },
+  {
+    "view": "onboarding",
+    "width": 390,
+    "overflow": 0,
+    "height": 2252,
+    "heading": "From signed scopeto paid work.",
+    "violations": []
+  },
+  {
+    "view": "onboarding",
+    "width": 320,
+    "overflow": 0,
+    "height": 2393,
+    "heading": "From signed scopeto paid work.",
+    "violations": []
+  },
+  {
+    "view": "dashboard",
+    "width": 1440,
+    "overflow": 0,
+    "height": 1216,
+    "heading": "Northstar launch · Synthetic",
+    "violations": []
+  },
+  {
+    "view": "dashboard",
+    "width": 768,
+    "overflow": 0,
+    "height": 1694,
+    "heading": "Northstar launch · Synthetic",
+    "violations": []
+  },
+  {
+    "view": "dashboard",
+    "width": 390,
+    "overflow": 0,
+    "height": 1975,
+    "heading": "Northstar launch · Synthetic",
+    "violations": []
+  },
+  {
+    "view": "dashboard",
+    "width": 320,
+    "overflow": 0,
+    "height": 2215,
+    "heading": "Northstar launch · Synthetic",
+    "violations": []
+  },
+  {
+    "view": "agreement",
+    "width": 1440,
+    "overflow": 0,
+    "height": 1349,
+    "heading": "Agreement center",
+    "violations": []
+  },
+  {
+    "view": "agreement",
+    "width": 768,
+    "overflow": 0,
+    "height": 2034,
+    "heading": "Agreement center",
+    "violations": []
+  },
+  {
+    "view": "agreement",
+    "width": 390,
+    "overflow": 0,
+    "height": 2173,
+    "heading": "Agreement center",
+    "violations": []
+  },
+  {
+    "view": "agreement",
+    "width": 320,
+    "overflow": 0,
+    "height": 2434,
+    "heading": "Agreement center",
+    "violations": []
+  },
+  {
+    "view": "change",
+    "width": 1440,
+    "overflow": 0,
+    "height": 1586,
+    "heading": "Agreement center",
+    "violations": []
+  },
+  {
+    "view": "change",
+    "width": 768,
+    "overflow": 0,
+    "height": 2493,
+    "heading": "Agreement center",
+    "violations": []
+  },
+  {
+    "view": "change",
+    "width": 390,
+    "overflow": 0,
+    "height": 2745,
+    "heading": "Agreement center",
+    "violations": []
+  },
+  {
+    "view": "change",
+    "width": 320,
+    "overflow": 0,
+    "height": 3047,
+    "heading": "Agreement center",
+    "violations": []
+  },
+  {
+    "view": "discussion",
+    "width": 1440,
+    "overflow": 0,
+    "height": 3650,
+    "heading": "Agreement intelligence",
+    "violations": []
+  },
+  {
+    "view": "discussion",
+    "width": 768,
+    "overflow": 0,
+    "height": 4649,
+    "heading": "Agreement intelligence",
+    "violations": []
+  },
+  {
+    "view": "discussion",
+    "width": 390,
+    "overflow": 0,
+    "height": 5098,
+    "heading": "Agreement intelligence",
+    "violations": []
+  },
+  {
+    "view": "discussion",
+    "width": 320,
+    "overflow": 0,
+    "height": 5570,
+    "heading": "Agreement intelligence",
+    "violations": []
+  },
+  {
+    "view": "evidence",
+    "width": 1440,
+    "overflow": 0,
+    "height": 900,
+    "heading": "Evidence center",
+    "violations": []
+  },
+  {
+    "view": "evidence",
+    "width": 768,
+    "overflow": 0,
+    "height": 1020,
+    "heading": "Evidence center",
+    "violations": []
+  },
+  {
+    "view": "evidence",
+    "width": 390,
+    "overflow": 0,
+    "height": 1138,
+    "heading": "Evidence center",
+    "violations": []
+  },
+  {
+    "view": "evidence",
+    "width": 320,
+    "overflow": 0,
+    "height": 1222,
+    "heading": "Evidence center",
+    "violations": []
+  },
+  {
+    "view": "escrow",
+    "width": 1440,
+    "overflow": 0,
+    "height": 1883,
+    "heading": "Escrow ledger",
+    "violations": []
+  },
+  {
+    "view": "escrow",
+    "width": 768,
+    "overflow": 0,
+    "height": 2989,
+    "heading": "Escrow ledger",
+    "violations": []
+  },
+  {
+    "view": "escrow",
+    "width": 390,
+    "overflow": 0,
+    "height": 3203,
+    "heading": "Escrow ledger",
+    "violations": []
+  },
+  {
+    "view": "escrow",
+    "width": 320,
+    "overflow": 0,
+    "height": 3666,
+    "heading": "Escrow ledger",
+    "violations": []
+  },
+  {
+    "view": "client",
+    "width": 1440,
+    "overflow": 0,
+    "height": 1883,
+    "heading": "Client acceptance",
+    "violations": []
+  },
+  {
+    "view": "client",
+    "width": 768,
+    "overflow": 0,
+    "height": 2989,
+    "heading": "Client acceptance",
+    "violations": []
+  },
+  {
+    "view": "client",
+    "width": 390,
+    "overflow": 0,
+    "height": 3203,
+    "heading": "Client acceptance",
+    "violations": []
+  },
+  {
+    "view": "client",
+    "width": 320,
+    "overflow": 0,
+    "height": 3666,
+    "heading": "Client acceptance",
+    "violations": []
+  },
+  {
+    "view": "dispute",
+    "width": 1440,
+    "overflow": 0,
+    "height": 1852,
+    "heading": "Resolution file",
+    "violations": []
+  },
+  {
+    "view": "dispute",
+    "width": 768,
+    "overflow": 0,
+    "height": 2797,
+    "heading": "Resolution file",
+    "violations": []
+  },
+  {
+    "view": "dispute",
+    "width": 390,
+    "overflow": 0,
+    "height": 3124,
+    "heading": "Resolution file",
+    "violations": []
+  },
+  {
+    "view": "dispute",
+    "width": 320,
+    "overflow": 0,
+    "height": 3387,
+    "heading": "Resolution file",
+    "violations": []
+  }
+]

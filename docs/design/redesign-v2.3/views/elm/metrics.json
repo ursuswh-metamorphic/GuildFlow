@@ -1,0 +1,290 @@
+[
+  {
+    "view": "landing",
+    "width": 1440,
+    "overflow": 0,
+    "height": 1257,
+    "heading": "Keep scopein sight.",
+    "violations": null
+  },
+  {
+    "view": "landing",
+    "width": 768,
+    "overflow": 0,
+    "height": 1158,
+    "heading": "Keep scopein sight.",
+    "violations": null
+  },
+  {
+    "view": "landing",
+    "width": 390,
+    "overflow": 0,
+    "height": 1333,
+    "heading": "Keep scopein sight.",
+    "violations": null
+  },
+  {
+    "view": "landing",
+    "width": 320,
+    "overflow": 0,
+    "height": 1467,
+    "heading": "Keep scopein sight.",
+    "violations": null
+  },
+  {
+    "view": "onboarding",
+    "width": 1440,
+    "overflow": 0,
+    "height": 1052,
+    "heading": "Northstar launch",
+    "violations": null
+  },
+  {
+    "view": "onboarding",
+    "width": 768,
+    "overflow": 0,
+    "height": 978,
+    "heading": "Northstar launch",
+    "violations": null
+  },
+  {
+    "view": "onboarding",
+    "width": 390,
+    "overflow": 0,
+    "height": 1293,
+    "heading": "Northstar launch",
+    "violations": null
+  },
+  {
+    "view": "onboarding",
+    "width": 320,
+    "overflow": 0,
+    "height": 1375,
+    "heading": "Northstar launch",
+    "violations": null
+  },
+  {
+    "view": "dashboard",
+    "width": 1440,
+    "overflow": 0,
+    "height": 1052,
+    "heading": "Northstar launch",
+    "violations": null
+  },
+  {
+    "view": "dashboard",
+    "width": 768,
+    "overflow": 0,
+    "height": 1026,
+    "heading": "Northstar launch",
+    "violations": null
+  },
+  {
+    "view": "dashboard",
+    "width": 390,
+    "overflow": 0,
+    "height": 1340,
+    "heading": "Northstar launch",
+    "violations": null
+  },
+  {
+    "view": "dashboard",
+    "width": 320,
+    "overflow": 0,
+    "height": 1422,
+    "heading": "Northstar launch",
+    "violations": null
+  },
+  {
+    "view": "agreement",
+    "width": 1440,
+    "overflow": 0,
+    "height": 1052,
+    "heading": "Northstar launch",
+    "violations": null
+  },
+  {
+    "view": "agreement",
+    "width": 768,
+    "overflow": 0,
+    "height": 1003,
+    "heading": "Northstar launch",
+    "violations": null
+  },
+  {
+    "view": "agreement",
+    "width": 390,
+    "overflow": 0,
+    "height": 1295,
+    "heading": "Northstar launch",
+    "violations": null
+  },
+  {
+    "view": "agreement",
+    "width": 320,
+    "overflow": 0,
+    "height": 1352,
+    "heading": "Northstar launch",
+    "violations": null
+  },
+  {
+    "view": "discussion",
+    "width": 1440,
+    "overflow": 0,
+    "height": 1052,
+    "heading": "Northstar launch",
+    "violations": null
+  },
+  {
+    "view": "discussion",
+    "width": 768,
+    "overflow": 0,
+    "height": 1026,
+    "heading": "Northstar launch",
+    "violations": null
+  },
+  {
+    "view": "discussion",
+    "width": 390,
+    "overflow": 0,
+    "height": 1340,
+    "heading": "Northstar launch",
+    "violations": null
+  },
+  {
+    "view": "discussion",
+    "width": 320,
+    "overflow": 0,
+    "height": 1445,
+    "heading": "Northstar launch",
+    "violations": null
+  },
+  {
+    "view": "evidence",
+    "width": 1440,
+    "overflow": 0,
+    "height": 1052,
+    "heading": "Northstar launch",
+    "violations": null
+  },
+  {
+    "view": "evidence",
+    "width": 768,
+    "overflow": 0,
+    "height": 1026,
+    "heading": "Northstar launch",
+    "violations": null
+  },
+  {
+    "view": "evidence",
+    "width": 390,
+    "overflow": 0,
+    "height": 1317,
+    "heading": "Northstar launch",
+    "violations": null
+  },
+  {
+    "view": "evidence",
+    "width": 320,
+    "overflow": 0,
+    "height": 1375,
+    "heading": "Northstar launch",
+    "violations": null
+  },
+  {
+    "view": "change",
+    "width": 1440,
+    "overflow": 0,
+    "height": 1052,
+    "heading": "Northstar launch",
+    "violations": null
+  },
+  {
+    "view": "change",
+    "width": 768,
+    "overflow": 0,
+    "height": 1003,
+    "heading": "Northstar launch",
+    "violations": null
+  },
+  {
+    "view": "change",
+    "width": 390,
+    "overflow": 0,
+    "height": 1340,
+    "heading": "Northstar launch",
+    "violations": null
+  },
+  {
+    "view": "change",
+    "width": 320,
+    "overflow": 0,
+    "height": 1422,
+    "heading": "Northstar launch",
+    "violations": null
+  },
+  {
+    "view": "escrow",
+    "width": 1440,
+    "overflow": 0,
+    "height": 1012,
+    "heading": "Northstar launch",
+    "violations": null
+  },
+  {
+    "view": "escrow",
+    "width": 768,
+    "overflow": 0,
+    "height": 939,
+    "heading": "Northstar launch",
+    "violations": null
+  },
+  {
+    "view": "escrow",
+    "width": 390,
+    "overflow": 0,
+    "height": 1255,
+    "heading": "Northstar launch",
+    "violations": null
+  },
+  {
+    "view": "escrow",
+    "width": 320,
+    "overflow": 0,
+    "height": 1290,
+    "heading": "Northstar launch",
+    "violations": null
+  },
+  {
+    "view": "dispute",
+    "width": 1440,
+    "overflow": 0,
+    "height": 1012,
+    "heading": "Northstar launch",
+    "violations": null
+  },
+  {
+    "view": "dispute",
+    "width": 768,
+    "overflow": 0,
+    "height": 963,
+    "heading": "Northstar launch",
+    "violations": null
+  },
+  {
+    "view": "dispute",
+    "width": 390,
+    "overflow": 0,
+    "height": 1255,
+    "heading": "Northstar launch",
+    "violations": null
+  },
+  {
+    "view": "dispute",
+    "width": 320,
+    "overflow": 0,
+    "height": 1290,
+    "heading": "Northstar launch",
+    "violations": null
+  }
+]
