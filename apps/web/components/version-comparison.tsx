@@ -1,10 +1,11 @@
+import { Exact } from "./exact";
+import { WordChanges } from "./word-changes";
 import { TermsImpact } from "./terms-impact";
 import { useState } from "react";
-import { units, type Schema } from "../lib/api";
+import { type Schema } from "../lib/api";
 import { Detail } from "./ui";
 function Amount({value}:{value:string}) {
-  return <strong className="term-value">{units(value).split(",").map((part,i)=>
-    <span key={i}>{i>0 && <>,<wbr/></>}{part}</span>)}</strong>;
+  return <strong className="term-value"><Exact value={value}/></strong>;
 }
 
 export function VersionComparison({
@@ -38,9 +39,16 @@ export function VersionComparison({
           </select>
         </label>
       </div>
+      <p role="status">Scope {previous.manifest.scope===current.manifest.scope?"unchanged":"changed"} · Acceptance criteria {previous.manifest.acceptanceCriteria===current.manifest.acceptanceCriteria?"unchanged":"changed"}</p>
       <TermsImpact before={previous.manifest.milestones} after={current.manifest.milestones}
         labels={["From v" + previous.version, "To v" + current.version]} />
-      <p role="status">Scope {previous.manifest.scope===current.manifest.scope?"unchanged":"changed"} · Acceptance criteria {previous.manifest.acceptanceCriteria===current.manifest.acceptanceCriteria?"unchanged":"changed"}. Review each milestone and allocation below.</p>
+      {(["scope","acceptanceCriteria"] as const).map(field => {
+        if (previous.manifest[field] === current.manifest[field]) return null;
+        const name = field === "scope" ? "Scope" : "Acceptance criteria";
+        return <WordChanges key={field} before={previous.manifest[field]} after={current.manifest[field]}
+          labels={[name + " · v" + previous.version, name + " · v" + current.version]}/>;
+      })}
+      <Detail title="Read both versions in full">
       <div className="diff">
         {[previous, current].map((a) => (
           <section key={a.id}>
@@ -63,6 +71,7 @@ export function VersionComparison({
           </section>
         ))}
       </div>
+      </Detail>
       <p>
         Funded terms stay attached to the version used at funding. Signatures
         apply to the complete readable candidate.

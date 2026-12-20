@@ -1,0 +1,7 @@
+# The annotated export record
+
+One signed deliverable acts as the table of contents. Read the requester’s exact words, unfold the terms beneath them, annotate locally and inspect the attached delivery. Ren’s worksheet sits beside the source on a wide desk and follows it in reading order on mobile. No page routing, active role switching or implicit obligation creation. A shared sheet is an isolated demonstration of several perspectives, not a permission model.
+
+Methods adapted from the project DESIGN.md dispatch guidance and V2.1 disclosure and human-AI review evidence. Native buttons expose expanded state, linked IDs and a persistent editable question. The disputed bar begins hatched and changes only on valid integer millionths. A full text ledger duplicates the illustration. Cancel clears just the preview and retains discussion. This avoids visually recommending a split. No network, no new dependency or live AI. System font fallback is deliberate for the single file test.
+
+I favor simultaneous notes over a wizard because an adjudicator may need to reopen a source after editing. Mobile scrolling is a known cost. A wizard could win if first-use tests show premature entry. Do not gate inspection on clicks that cannot establish reading. Production must preserve trusted freshness checks, permissions, separate signed confirmation and exact bound checks. Staleness, posting and wallet signing are outside this study. Test 320 to 1440, compare, draft, inspect, enter 0.1, verify 0.100000 and 0.200000, cancel and confirm blank input and retained question.

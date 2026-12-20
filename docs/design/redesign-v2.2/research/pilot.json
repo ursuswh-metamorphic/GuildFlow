@@ -1,0 +1,227 @@
+{
+  "chrome": "159.0.8154.110",
+  "rows": [
+    {
+      "width": 320,
+      "fault": true,
+      "dom": {
+        "overflow": false,
+        "emptyButtons": 0,
+        "unlabeled": 1
+      },
+      "domMs": 8.896099999999933,
+      "axeMs": 554.1978,
+      "violations": [
+        [
+          "color-contrast",
+          "serious"
+        ],
+        [
+          "label-content-name-mismatch",
+          "serious"
+        ],
+        [
+          "label",
+          "critical"
+        ]
+      ]
+    },
+    {
+      "width": 320,
+      "fault": false,
+      "dom": {
+        "overflow": false,
+        "emptyButtons": 0,
+        "unlabeled": 0
+      },
+      "domMs": 1.4945000000000164,
+      "axeMs": 286.4269999999999,
+      "violations": []
+    },
+    {
+      "width": 360,
+      "fault": true,
+      "dom": {
+        "overflow": false,
+        "emptyButtons": 0,
+        "unlabeled": 1
+      },
+      "domMs": 2.0190000000000055,
+      "axeMs": 257.32770000000005,
+      "violations": [
+        [
+          "color-contrast",
+          "serious"
+        ],
+        [
+          "label-content-name-mismatch",
+          "serious"
+        ],
+        [
+          "label",
+          "critical"
+        ]
+      ]
+    },
+    {
+      "width": 360,
+      "fault": false,
+      "dom": {
+        "overflow": false,
+        "emptyButtons": 0,
+        "unlabeled": 0
+      },
+      "domMs": 1.0214999999998327,
+      "axeMs": 365.03880000000026,
+      "violations": []
+    },
+    {
+      "width": 390,
+      "fault": true,
+      "dom": {
+        "overflow": false,
+        "emptyButtons": 0,
+        "unlabeled": 1
+      },
+      "domMs": 1.3607999999999265,
+      "axeMs": 290.1560999999997,
+      "violations": [
+        [
+          "color-contrast",
+          "serious"
+        ],
+        [
+          "label-content-name-mismatch",
+          "serious"
+        ],
+        [
+          "label",
+          "critical"
+        ]
+      ]
+    },
+    {
+      "width": 390,
+      "fault": false,
+      "dom": {
+        "overflow": false,
+        "emptyButtons": 0,
+        "unlabeled": 0
+      },
+      "domMs": 0.9679000000000997,
+      "axeMs": 280.41359999999986,
+      "violations": []
+    },
+    {
+      "width": 430,
+      "fault": true,
+      "dom": {
+        "overflow": false,
+        "emptyButtons": 0,
+        "unlabeled": 1
+      },
+      "domMs": 1.2182999999999993,
+      "axeMs": 275.1896999999999,
+      "violations": [
+        [
+          "color-contrast",
+          "serious"
+        ],
+        [
+          "label-content-name-mismatch",
+          "serious"
+        ],
+        [
+          "label",
+          "critical"
+        ]
+      ]
+    },
+    {
+      "width": 430,
+      "fault": false,
+      "dom": {
+        "overflow": false,
+        "emptyButtons": 0,
+        "unlabeled": 0
+      },
+      "domMs": 1.199200000000019,
+      "axeMs": 247.76339999999982,
+      "violations": []
+    },
+    {
+      "width": 768,
+      "fault": true,
+      "dom": {
+        "overflow": false,
+        "emptyButtons": 0,
+        "unlabeled": 1
+      },
+      "domMs": 1.2210999999997512,
+      "axeMs": 303.8800000000001,
+      "violations": [
+        [
+          "color-contrast",
+          "serious"
+        ],
+        [
+          "label-content-name-mismatch",
+          "serious"
+        ],
+        [
+          "label",
+          "critical"
+        ]
+      ]
+    },
+    {
+      "width": 768,
+      "fault": false,
+      "dom": {
+        "overflow": false,
+        "emptyButtons": 0,
+        "unlabeled": 0
+      },
+      "domMs": 2.361499999999978,
+      "axeMs": 328.8185000000003,
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "fault": true,
+      "dom": {
+        "overflow": false,
+        "emptyButtons": 0,
+        "unlabeled": 1
+      },
+      "domMs": 2.2601000000004206,
+      "axeMs": 347.60909999999967,
+      "violations": [
+        [
+          "color-contrast",
+          "serious"
+        ],
+        [
+          "label-content-name-mismatch",
+          "serious"
+        ],
+        [
+          "label",
+          "critical"
+        ]
+      ]
+    },
+    {
+      "width": 1440,
+      "fault": false,
+      "dom": {
+        "overflow": false,
+        "emptyButtons": 0,
+        "unlabeled": 0
+      },
+      "domMs": 4.443300000000818,
+      "axeMs": 317.09179999999924,
+      "violations": []
+    }
+  ]
+}

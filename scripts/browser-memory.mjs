@@ -47,11 +47,11 @@ try {
   await page.getByRole("button", {name: "Post to discussion"}).click();
   await expect(history).toContainText("Please check outstanding obligations.");
   async function inspect(screen) {
-    for(const width of [1440,1024,768,390,320]){
+    for(const width of [1440,1024,768,430,390,360,320]){
       await page.setViewportSize({width,height:width===390?844:900});
       await page.evaluate(()=>window.scrollTo(0,0));
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),screen+" overflow "+width);
-      await page.screenshot({path:(process.env.GF_PHASE?"docs/design/redesign-v2.1/screenshots/"+process.env.GF_PHASE+"/":"test-results/")+screen+"-"+width+".png",fullPage:false});
+      await page.screenshot({path:(process.env.GF_PHASE?"docs/design/redesign-v2.2/screenshots/"+process.env.GF_PHASE+"/":"test-results/")+screen+"-"+width+".png",fullPage:false});
       const audit=await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();
       for (const violation of audit.violations)
         failures.push([screen,width,violation.id,violation.nodes[0].target]);

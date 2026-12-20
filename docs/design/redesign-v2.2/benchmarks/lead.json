@@ -1,0 +1,65 @@
+[
+  {
+    "width": 320,
+    "accountRejected": true,
+    "syntheticWrites": [
+      "/guilds/g/projects",
+      "/guilds/g/invites"
+    ],
+    "violations": 0
+  },
+  {
+    "width": 360,
+    "accountRejected": true,
+    "syntheticWrites": [
+      "/guilds/g/projects",
+      "/guilds/g/invites"
+    ],
+    "violations": 0
+  },
+  {
+    "width": 390,
+    "accountRejected": true,
+    "syntheticWrites": [
+      "/guilds/g/projects",
+      "/guilds/g/invites"
+    ],
+    "violations": 0
+  },
+  {
+    "width": 430,
+    "accountRejected": true,
+    "syntheticWrites": [
+      "/guilds/g/projects",
+      "/guilds/g/invites"
+    ],
+    "violations": 0
+  },
+  {
+    "width": 768,
+    "accountRejected": true,
+    "syntheticWrites": [
+      "/guilds/g/projects",
+      "/guilds/g/invites"
+    ],
+    "violations": 0
+  },
+  {
+    "width": 1024,
+    "accountRejected": true,
+    "syntheticWrites": [
+      "/guilds/g/projects",
+      "/guilds/g/invites"
+    ],
+    "violations": 0
+  },
+  {
+    "width": 1440,
+    "accountRejected": true,
+    "syntheticWrites": [
+      "/guilds/g/projects",
+      "/guilds/g/invites"
+    ],
+    "violations": 0
+  }
+]

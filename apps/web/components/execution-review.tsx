@@ -1,6 +1,7 @@
 "use client";
+import { Exact } from "./exact";
 import { useCallback, useEffect, useState } from "react";
-import { api, units, type Schema } from "../lib/api";
+import { api, type Schema } from "../lib/api";
 import { Detail, Feedback, Json } from "./ui";
 
 export function ExecutionReview({ projectId, claims, currency }: {
@@ -34,7 +35,7 @@ export function ExecutionReview({ projectId, claims, currency }: {
     <Feedback error={error} />
     {claims?.items.map(item => <article key={item.milestoneId + item.payee}>
       <p>Fixed beneficiary {item.payee}</p>
-      <p>{units(item.payeeUnits)} {currency} payout · {units(item.refundUnits)} {currency} client refund</p>
+      <p><Exact value={item.payeeUnits}/> {currency} payout · <Exact value={item.refundUnits}/> {currency} client refund</p>
       <p>{item.eligibilityReason.replaceAll("_", " ")} · agreement v{item.agreementVersion}</p>
       <button type="button" disabled={busy} onClick={async () => {
         setBusy(true); setError(undefined);

@@ -1,0 +1,234 @@
+{
+  "base": {
+    "reads": 42,
+    "readClicks": 84,
+    "focus": {
+      "tasks": 21,
+      "medianActions": 3,
+      "actions": 84,
+      "medianPeak": 1413,
+      "medianMs": 137,
+      "actionMs": 30,
+      "failures": 0
+    },
+    "byGoal": {
+      "Record and check decision": {
+        "tasks": 7,
+        "medianActions": 7,
+        "actions": 49,
+        "medianPeak": 2231,
+        "medianMs": 329,
+        "actionMs": 30,
+        "failures": 0
+      },
+      "Clarify from source": {
+        "tasks": 7,
+        "medianActions": 3,
+        "actions": 21,
+        "medianPeak": 2525,
+        "medianMs": 137,
+        "actionMs": 30,
+        "failures": 0
+      },
+      "Find changed deadline": {
+        "tasks": 7,
+        "medianActions": 2,
+        "actions": 14,
+        "medianPeak": 612,
+        "medianMs": 85,
+        "actionMs": 30,
+        "failures": 0
+      }
+    },
+    "perf": {
+      "lcp": 180,
+      "cls": 0,
+      "js": 785525,
+      "css": 47597,
+      "encoded": 238905,
+      "route": 118.80000000074506,
+      "heap": 5697738
+    },
+    "byWidth": {
+      "320": {
+        "lcp": 192,
+        "cls": 0,
+        "js": 785525,
+        "css": 47597,
+        "encoded": 238905,
+        "route": 118.80000000074506,
+        "heap": 5699102
+      },
+      "360": {
+        "lcp": 180,
+        "cls": 0,
+        "js": 785525,
+        "css": 47597,
+        "encoded": 238905,
+        "route": 119.40000000037253,
+        "heap": 5718304
+      },
+      "390": {
+        "lcp": 184,
+        "cls": 0,
+        "js": 785525,
+        "css": 47597,
+        "encoded": 238905,
+        "route": 115.3999999994412,
+        "heap": 5686610
+      },
+      "430": {
+        "lcp": 180,
+        "cls": 0,
+        "js": 785525,
+        "css": 47597,
+        "encoded": 238905,
+        "route": 121.40000000037253,
+        "heap": 5674250
+      },
+      "768": {
+        "lcp": 160,
+        "cls": 0,
+        "js": 785525,
+        "css": 47597,
+        "encoded": 238905,
+        "route": 104.6000000005588,
+        "heap": 5692534
+      },
+      "1024": {
+        "lcp": 172,
+        "cls": 0,
+        "js": 785525,
+        "css": 47597,
+        "encoded": 238905,
+        "route": 112.80000000074506,
+        "heap": 5682710
+      },
+      "1440": {
+        "lcp": 524,
+        "cls": 0,
+        "js": 785525,
+        "css": 47597,
+        "encoded": 238905,
+        "route": 157.09999999962747,
+        "heap": 5718736
+      }
+    }
+  },
+  "after": {
+    "reads": 42,
+    "readClicks": 84,
+    "focus": {
+      "tasks": 21,
+      "medianActions": 2,
+      "actions": 71,
+      "medianPeak": 735,
+      "medianMs": 86,
+      "actionMs": 24,
+      "failures": 0
+    },
+    "byGoal": {
+      "Record and check decision": {
+        "tasks": 7,
+        "medianActions": 7,
+        "actions": 49,
+        "medianPeak": 2252,
+        "medianMs": 222,
+        "actionMs": 23,
+        "failures": 0
+      },
+      "Clarify from source": {
+        "tasks": 7,
+        "medianActions": 2,
+        "actions": 15,
+        "medianPeak": 735,
+        "medianMs": 86,
+        "actionMs": 27,
+        "failures": 0
+      },
+      "Find changed deadline": {
+        "tasks": 7,
+        "medianActions": 1,
+        "actions": 7,
+        "medianPeak": 0,
+        "medianMs": 45,
+        "actionMs": 30,
+        "failures": 0
+      }
+    },
+    "perf": {
+      "lcp": 188,
+      "cls": 0,
+      "js": 793306,
+      "css": 50347,
+      "encoded": 241848,
+      "route": 123.30000000074506,
+      "heap": 5722410
+    },
+    "byWidth": {
+      "320": {
+        "lcp": 180,
+        "cls": 0,
+        "js": 793306,
+        "css": 50347,
+        "encoded": 241848,
+        "route": 121.90000000037253,
+        "heap": 5715688
+      },
+      "360": {
+        "lcp": 188,
+        "cls": 0,
+        "js": 793306,
+        "css": 50347,
+        "encoded": 241848,
+        "route": 123.30000000074506,
+        "heap": 5711576
+      },
+      "390": {
+        "lcp": 176,
+        "cls": 0,
+        "js": 793306,
+        "css": 50347,
+        "encoded": 241848,
+        "route": 121.5,
+        "heap": 5731568
+      },
+      "430": {
+        "lcp": 184,
+        "cls": 0,
+        "js": 793306,
+        "css": 50347,
+        "encoded": 241848,
+        "route": 120.5,
+        "heap": 5721768
+      },
+      "768": {
+        "lcp": 172,
+        "cls": 0,
+        "js": 793306,
+        "css": 50347,
+        "encoded": 241848,
+        "route": 114,
+        "heap": 5722410
+      },
+      "1024": {
+        "lcp": 196,
+        "cls": 0,
+        "js": 793306,
+        "css": 50347,
+        "encoded": 241848,
+        "route": 129,
+        "heap": 5709178
+      },
+      "1440": {
+        "lcp": 516,
+        "cls": 0,
+        "js": 793306,
+        "css": 50347,
+        "encoded": 241848,
+        "route": 178.20000000018626,
+        "heap": 5745914
+      }
+    }
+  }
+}

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Northstar · M1 review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eeefe6;color:#182b27;font:16px/1.43 system-ui,sans-serif;overflow-wrap:anywhere}
+header,main,footer{max-width:780px;margin:auto;padding:16px clamp(14px,4vw,30px)}
+header{display:flex;align-items:center;justify-content:space-between;background:#182b27;color:#fffdf4;gap:8px}
+header b{font-size:18px;letter-spacing:-.7px}header b:before{content:"";display:inline-block;background:#dfff59;width:15px;height:15px;box-shadow:inset 0 -6px #b1cd36;margin-right:8px;transform:skewY(-20deg)}
+small,.tag{display:block;font:700 12px/1.45 ui-monospace,monospace;letter-spacing:.035em;text-transform:uppercase}
+header small{color:#dfff59;text-align:right}
+main{background:#fffef8}h1,h2,p{margin:0 0 8px}h1,h2{letter-spacing:-.045em;line-height:1.16}h1{font-size:clamp(28px,6vw,38px)}h2{font-size:22px}
+.tag{color:#365948;margin-bottom:7px}
+.request{padding:14px;background:#dfff59;border-top:3px solid;margin-bottom:12px}
+.request p:last-child{margin:0}
+button,input,textarea{color:inherit;font:inherit;border-radius:2px;border:1px solid;min-height:46px;padding:10px 12px;background:white;scroll-margin-block:12dvh;max-width:100%}
+button{font-weight:650;cursor:pointer}
+button:hover{background:#f2f6dd}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #1366ae;outline-offset:2px}
+button[aria-controls]{display:flex;align-items:center;gap:10px;padding:12px 4px;text-align:left;width:100%;background:none;border:0;border-top:1px solid #b6c2b4}
+button[aria-controls] span{font:700 13px monospace;color:#426254}
+button[aria-controls]:after{content:"+";margin-left:auto;font-size:20px}
+button[aria-expanded=true]:after{content:"−"}button[aria-expanded=true]{background:#edf0e5}
+.sheet{background:#edf0e5;padding:6px 14px 14px}.sheet p:last-child{margin:0}
+label,textarea,input{display:block;width:100%}label{font-weight:650;margin:6px 0}
+textarea{resize:vertical}
+.money{border-top:3px solid #182b27;padding:12px 0 0;margin-top:10px;font-variant-numeric:tabular-nums}
+output{display:block;margin:10px 0;background:#182b27;color:white;padding:12px}output b{color:#dfff59}
+output div{display:flex;gap:3px;flex-wrap:wrap;justify-content:space-between}
+footer{color:#41594d;font-size:14px}
+@media(min-width:690px){main{display:grid;grid-template-columns:1.15fr 1fr;gap:30px;padding-block:32px}.money{margin:0}}
+aside{border-left:4px solid #315a49;padding:6px 12px;margin-bottom:10px}.money{scroll-margin-top:6px}</style>
+<header><b>GuildFlow</b><small>Test case · No funds</small></header>
+<main>
+<section>
+<div class="tag">Northstar / M1 · Case review</div>
+<div class="request">
+<h1>“Add CSV too”</h1>
+<p>Lin · Client request</p>
+<p>Signed v2 · PDF only</p></div><aside><b>AI suggestion · message 1</b> <br>CSV may expand scope. Ask which columns to include.</aside><div hidden>
+</div>
+<button data-act="compare" aria-expanded="false" aria-controls="compare"><span>01</span>Compare signed scope</button>
+<div class="sheet" data-result="compare" id="compare" hidden>
+<p><b>Source · Lin’s message</b><br>“Add CSV too”</p>
+<p><b>Funded v1 · M1</b><br>PDF delivery. Judge this share under v1.</p>
+<p><b>Active v2 · Signed</b><br>PDF only. No CSV change was signed.</p>
+<p>A reviewed proposal still needs signatures and activation. It cannot change funded M1.</p>
+</div>
+<button data-act="draft" aria-expanded="false" aria-controls="draft"><span>02</span>Draft a question</button>
+<div class="sheet" id="draft" hidden>
+<label for="question">Question for Lin · unsent</label>
+<textarea id="question" rows="2" data-result="draft">Which columns?</textarea>
+<p id="feedback" role="status">Local draft only. No approval or scope change.</p>
+</div>
+<button data-act="proof" aria-expanded="false" aria-controls="proof"><span>03</span>Inspect PR #42</button>
+<div class="sheet" id="proof" data-result="proof" hidden>
+<p><b>PR #42 · Source verified</b></p>
+<p>Compare the delivery against the funded v1 PDF requirement. Verification does not prove authorship, quality or acceptance.</p>
+<p>Neither party’s dispute statement is included here. No finding of fault.</p>
+</div>
+</section>
+<section class="money">
+<div class="tag">Ren · Resolver / M1 · Funded v1</div>
+<h2>Kai’s disputed share</h2><p>M1 · PDF under v1. Both accounts missing. No transfers here.</p>
+<p>Disputed · <b>0.300000 tUSD8</b></p>
+<label for="amount">Kai’s award in tUSD8</label>
+<input inputmode="decimal" autocomplete="off" data-act="amount" id="amount" aria-describedby="limit">
+<p id="limit">From 0 to 0.300000. Up to six decimals.</p>
+<output for="amount" data-result="amount" id="result" aria-live="polite">Enter an amount to preview both shares.</output>
+<button data-act="cancel" id="cancel">Cancel preview</button>
+</section>
+</main>
+<footer>Simulation · No decision, wallet request or payment is sent.</footer>
+<script>
+const $=id=>document.getElementById(id), buttons=[...document.querySelectorAll('[aria-controls]')];
+function show(active){
+ for(const button of buttons){
+   const open=active===button;
+   $(button.dataset.act).hidden=!open;
+   button.setAttribute('aria-expanded',String(open));
+ }
+}
+for(const button of buttons)button.onclick=()=>{
+ const opening=button.getAttribute('aria-expanded')!=='true';
+ show(opening?button:null);
+ if(opening && button.dataset.act==='draft')$('question').focus();
+ else button.focus();
+ button.scrollIntoView({block:'nearest'});
+};
+document.addEventListener('keydown',e=>{
+ if(e.key!=='Escape')return;
+ const active=buttons.find(b=>b.getAttribute('aria-expanded')==='true');
+ if(active){show(null);active.focus()}
+});
+$('question').oninput=()=>{$('feedback').textContent=$('question').value.trim()?'Edited here · still unsent.':'Type a question to keep a local draft.'};
+const amount=$('amount'),result=$('result');
+const fmt=n=>'0.'+String(n).padStart(6,'0');
+amount.onfocus=()=>document.querySelector('.money').scrollIntoView({block:'nearest'});amount.oninput=()=>{
+ const v=amount.value.trim();
+ if(!v){result.textContent='Enter an amount to preview both shares.';return}
+ if(!/^0(?:\.\d{1,6})?$/.test(v)||Number(v.slice(2).padEnd(6,'0'))>300000){
+ result.textContent='Check the award. Enter 0 to 0.300000 with up to six decimals.';return}
+ const units=Number(v.slice(2).padEnd(6,'0'));
+ requestAnimationFrame(()=>result.scrollIntoView({block:'nearest'}));result.innerHTML='<div>Kai · Award <b>'+fmt(units)+'</b></div><div>Lin · Refund <b>'+fmt(300000-units)+'</b></div><small>Preview only · tUSD8</small>';
+};
+$('cancel').onclick=()=>{amount.value='';result.textContent='Preview cleared. No payment made.';amount.focus()};
+</script></html>

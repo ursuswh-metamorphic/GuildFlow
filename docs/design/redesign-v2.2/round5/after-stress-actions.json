@@ -1,0 +1,164 @@
+[
+  {
+    "goal": "Clarify from source",
+    "width": 320,
+    "count": 3,
+    "completed": true,
+    "ms": 140,
+    "peak": 2879,
+    "latency": [
+      32,
+      38,
+      27
+    ]
+  },
+  {
+    "goal": "Find changed deadline",
+    "width": 320,
+    "count": 1,
+    "completed": true,
+    "ms": 41,
+    "peak": 0,
+    "latency": [
+      23
+    ]
+  },
+  {
+    "goal": "Clarify from source",
+    "width": 360,
+    "count": 2,
+    "completed": true,
+    "ms": 81,
+    "peak": 756,
+    "latency": [
+      28,
+      24
+    ]
+  },
+  {
+    "goal": "Find changed deadline",
+    "width": 360,
+    "count": 1,
+    "completed": true,
+    "ms": 42,
+    "peak": 0,
+    "latency": [
+      23
+    ]
+  },
+  {
+    "goal": "Clarify from source",
+    "width": 390,
+    "count": 2,
+    "completed": true,
+    "ms": 86,
+    "peak": 735,
+    "latency": [
+      23,
+      27
+    ]
+  },
+  {
+    "goal": "Find changed deadline",
+    "width": 390,
+    "count": 1,
+    "completed": true,
+    "ms": 62,
+    "peak": 0,
+    "latency": [
+      37
+    ]
+  },
+  {
+    "goal": "Clarify from source",
+    "width": 430,
+    "count": 2,
+    "completed": true,
+    "ms": 91,
+    "peak": 738,
+    "latency": [
+      33,
+      25
+    ]
+  },
+  {
+    "goal": "Find changed deadline",
+    "width": 430,
+    "count": 1,
+    "completed": true,
+    "ms": 64,
+    "peak": 0,
+    "latency": [
+      41
+    ]
+  },
+  {
+    "goal": "Clarify from source",
+    "width": 768,
+    "count": 2,
+    "completed": true,
+    "ms": 122,
+    "peak": 693,
+    "latency": [
+      27,
+      33
+    ]
+  },
+  {
+    "goal": "Find changed deadline",
+    "width": 768,
+    "count": 1,
+    "completed": true,
+    "ms": 65,
+    "peak": 0,
+    "latency": [
+      38
+    ]
+  },
+  {
+    "goal": "Clarify from source",
+    "width": 1024,
+    "count": 2,
+    "completed": true,
+    "ms": 79,
+    "peak": 500,
+    "latency": [
+      22,
+      19
+    ]
+  },
+  {
+    "goal": "Find changed deadline",
+    "width": 1024,
+    "count": 1,
+    "completed": true,
+    "ms": 45,
+    "peak": 0,
+    "latency": [
+      29
+    ]
+  },
+  {
+    "goal": "Clarify from source",
+    "width": 1440,
+    "count": 2,
+    "completed": true,
+    "ms": 86,
+    "peak": 519,
+    "latency": [
+      24,
+      23
+    ]
+  },
+  {
+    "goal": "Find changed deadline",
+    "width": 1440,
+    "count": 1,
+    "completed": true,
+    "ms": 45,
+    "peak": 0,
+    "latency": [
+      30
+    ]
+  }
+]

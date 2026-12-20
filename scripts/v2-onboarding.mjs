@@ -4,7 +4,7 @@ import AxeBuilder from "@axe-core/playwright";
 // Browser-only authentication projection. No email, key or wallet leaves this context.
 const browser = await chromium.launch({channel:process.env.CI ? undefined : "chrome"});
 try {
-  for (const width of [1440,1024,768,390,320]) {
+  for (const width of [1440,1024,768,430,390,360,320]) {
     const context = await browser.newContext({ viewport:{width,height:900}, reducedMotion:"reduce" });
     const page = await context.newPage();
     page.setDefaultTimeout(6000);

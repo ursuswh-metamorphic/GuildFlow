@@ -157,6 +157,9 @@ export function IntelligenceWorkspace({
   const selected = data?.issues.find((i) => i.id === issueId);
   const job = data?.analyses.find((a) => a.issueId === issueId);
   const result = job?.result;
+  const latest=data?.events.filter(e=>e.issueId===issueId).at(-1);
+  const [origin,setOrigin]=useState<string>();
+
   useEffect(() => {
     setFreshness(undefined);
     if (!job || job.status !== "SUCCEEDED") return;
@@ -182,6 +185,7 @@ export function IntelligenceWorkspace({
     (job.baseVersion !== project.activeVersion ||
       job.sequence !== data?.nextSequence ||
       freshness?.analysisId !== job.id || freshness?.actionable !== true);
+  const draftChanged=!!origin && (origin!==job?.id || !!stale);
   const canPropose = project.parties.some(
     (p) => p.userId === userId && p.role !== "RESOLVER",
   );
@@ -251,6 +255,8 @@ export function IntelligenceWorkspace({
     ...(result?.analysis.requirements.flatMap(r=>r.uncertainties) ?? []),
   ])].filter(q=>q.trim());
   function draftQuestion(q:string) {
+    if(draftChanged || stale || !job || job.status!=="SUCCEEDED")return;
+    setOrigin(job?.id);
     setAutoAnalyze(false);
     setMessage(old=>[old,"Could we clarify the following? "+q].filter(Boolean).join("\n"));
     document.querySelector<HTMLTextAreaElement>('textarea[name="message"]')?.focus();
@@ -265,40 +271,162 @@ export function IntelligenceWorkspace({
     );
   return (
     <>
-      <div className="review-path">
-        <a href="#discussion-log">Discussion</a>
-        {job ? <a href="#ai-review">AI review</a> : <span>No analysis</span>}
-        <a href="#obligations">Signed criteria</a>
+      <div className="intelligence-discussion issue-tools">
+        <label className="field">
+          Negotiation issue
+          <select
+            value={issueId}
+            onChange={(e) => {
+              if(message.trim() && !window.confirm("Discard this unsent reply and switch issues?"))return;
+              setIssueId(e.target.value);
+              setReviewId("");
+              setContext(undefined);
+              setSharing(false);
+              setAutoAnalyze(false);
+              setMessage("");setOrigin(undefined);
+            }}
+          >
+            <option value="">Choose an issue</option>
+            {data.issues.map((i) => (
+              <option key={i.id} value={i.id}>
+                {i.title}
+              </option>
+            ))}
+          </select>
+        </label>
+
+        <Detail title="Start a new issue">
+        <Form
+          title="Open a negotiation issue"
+          submit="Create issue"
+          onSubmit={async (d) => {
+            if(message.trim() && !window.confirm("Discard this unsent reply and start a new issue?"))throw Error("Your reply is still here.");
+            const issue = await api<S<"IssueView">>(base + "/issues", "POST", {
+              title: text(d, "title"),
+            });
+            setIssueId(issue.id);
+            setMessage('');setOrigin(undefined);
+            setReviewId('');
+            setContext(undefined);
+            setSharing(false);
+            setAutoAnalyze(false);
+            await refresh();
+          }}
+        >
+          <Field label="Issue title" name="title" />
+        </Form>
+
+        </Detail>
       </div>
+      {!selected && <p className="notice">Select a request to check its sources and reply, or start a new issue. You can discuss changes without AI.</p>}
       {selected && <section className="negotiation" aria-label="Negotiation brief">
         <div>
-          <div className="kicker">In discussion</div>
+          <div className="kicker">Discussion · not signed</div>
           <h3>{selected.title}</h3>
-          <p>{!job ? "Compare the request with the current scope. Ask for any missing details." :
-            stale ? "Saved analysis needs verification. Continue manually in discussion." :
-            !result ? "Analysis has no usable result. Continue the conversation." :
-            "Review sources and correct the wording before proposing a change."}</p>
+          {latest && <><small>Latest · {personLabel(latest.participantId)}</small>
+            <p className="narrative-text">{latest.message}</p></>}
+          <a href="#discussion-log">Read the conversation</a>
+          <button type="button" className="quiet update-thread" onClick={()=>void refresh()}>Check for updates</button>
         </div>
         <div>
-          <div className="kicker">Active agreement · {active?"v"+active.version:"—"}</div>
+          <div className="kicker">Signed scope · {active?"v"+active.version:"—"}</div>
           <p className="narrative-text">{active?.manifest.scope || (project.activeVersion==="0"?"No active scope yet.":"Active terms not loaded.")}</p>
-          <a href="#obligations">Check signed criteria ↓</a>
+          <a href="#obligations">Check signed criteria</a>
         </div>
-        {!!openQuestions.length && <div className="clarify">
-          <strong>Saved AI suggestions · {openQuestions.length} to clarify</strong>
-          {stale || job?.status!=="SUCCEEDED" || project.status==="ARCHIVED"
-            ? <p>Drafting is unavailable. <a href="#ai-review">Read saved questions and sources</a></p>
-            : <p><a href="#ai-review">Check the reasoning and sources</a> before posting. A question cannot amend terms.</p>}
-          {!stale && job?.status==="SUCCEEDED" && project.status!=="ARCHIVED" &&
+        {job && <div className="clarify">
+          <div className="kicker">AI advice · {stale?"Unverified context":!result?"No result": "Based on v"+job.baseVersion}</div>
+          {stale ? <p role="status">This analysis may be out of date. Discuss manually until it can be verified.</p> :
+            result && <><h3>{result.analysis.scope.label.replaceAll("_"," ")}</h3><p>{result.analysis.scope.explanation}</p></>}
+          {!data.providerConfigured && <p>New AI analysis is offline. You can still reply.</p>}
+          {result && result.analysis.requirements.map((r,i)=>
+            <article key={r.id} className="decision-item">
+              <strong>{stale?"Saved reading · ":""}{r.id} · {r.classification.replaceAll("_"," ")}</strong>
+              <p>{r.statement}</p>
+              {r.citations[0] ? <blockquote>“<span>{r.citations[0].quote}</span>”
+                <cite>{sourceLabel(r.citations[0].sourceId)}</cite></blockquote>
+                : <p>No quoted source. Ask for confirmation.</p>}
+              {r.uncertainties.map(q=><p key={q}>Unresolved · {q}</p>)}
+              {result.analysis.relations.filter(rel=>rel.source===r.id||rel.target===r.id).map((rel,j)=>
+                <p key={j}>{rel.kind} · {rel.explanation}</p>)}
+              <a href={"#candidate-"+i}>{stale?"Inspect historical sources":"Review sources or correct wording"}</a>
+            </article>)}
+          <a href="#ai-review">Read the full analysis</a>
+          <p>Confirm wording with the team. Only signed, activated terms change obligations.</p>
+          {draftChanged && <p className="notice">Review your existing draft before adding a new suggestion.</p>}
+          {!stale && job.status==="SUCCEEDED" && project.status!=="ARCHIVED" &&
             openQuestions.map(q=><div className="citation-row" key={q}><span>{q}
-                {message.includes("Could we clarify the following? "+q)
-                  ? <small>Added to your draft · not posted</small>
-                  : message.length+q.length+34>8000 && <small>Shorten the draft to add this question.</small>}
+              {message.includes("Could we clarify the following? "+q)
+                ? <small>Added to your draft · not posted</small>
+                : message.length+q.length+34>8000 && <small>Shorten the draft to add this question.</small>}
               </span>
-              <button type="button" disabled={message.length+q.length+34>8000 || message.includes("Could we clarify the following? "+q)}
+              <button type="button" disabled={draftChanged || message.length+q.length+34>8000 || message.includes("Could we clarify the following? "+q)}
                 onClick={()=>draftQuestion(q)}>Draft question</button></div>)}
         </div>}
       </section>}
+      {selected && <div className="reply-box">
+            <Form
+              key={issueId}
+              title={"Reply to · "+selected.title}
+              disabled={project.status === "ARCHIVED"}
+              submit="Post to discussion"
+              onSubmit={async (d) => {
+                if(draftChanged)throw Error("Review the changed context before posting.");
+                if(!message.trim()) throw Error("Write a question or response before posting.");
+                const choice = text(d, "reference");
+                const source = sources.find(s => linkKey(s.link) === choice);
+                if (choice && !source) throw new Error("Refresh and select a current reference.");
+                const posted = await api<S<"DiscussionView">>(
+                  base + "/discussion",
+                  "POST",
+                  {
+                    expectedSequence: data.nextSequence,
+                    baseVersion: project.activeVersion,
+                    issueId,
+                    message,
+                    link: source?.link,
+                  },
+                );
+                setMessage("");setOrigin(undefined);
+                await refresh();
+                if (
+                  autoAnalyze &&
+                  sharing &&
+                  data.providerConfigured &&
+                  !pending
+                ) {
+                  await action(async () => {
+                    await requestAnalysis(posted.sequence);
+                  });
+                }
+              }}
+            >
+              <label className="field">
+                Attach a record or request (optional)
+                <select name="reference">
+                  <option value="">No additional reference</option>
+                  {sources.map(({label, link}) => <option key={linkKey(link)} value={linkKey(link)}>
+                    {label} {"targetId" in link && link.targetId.slice(0,10)}
+                  </option>)}
+                </select>
+              </label>
+              <small>Posting asks the team. Signed terms stay in force.</small>
+              {draftChanged && <div className="notice" role="alert">The analysis changed. Your text is still here. Check the current conversation before posting.
+                <button type="button" onClick={()=>setOrigin(undefined)}>Keep as my manual draft</button>
+                <button type="button" onClick={()=>{setOrigin(undefined);setMessage("");}}>Clear draft</button>
+              </div>}
+              <label className="field">
+                Your message · {selected.title}
+                <textarea
+                  name="message"
+                  required
+                  maxLength={8000}
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                />
+              </label>
+            </Form>
+
+      </div>}
       <div className="intelligence-workspace">
       <Panel id="discussion-log" title="Project discussion" className="intelligence-discussion">
         <div className="notice">{data.providerConfigured?"Optional analysis · review every source":"AI unavailable · manual discussion stays open. Saved advice may still be reviewed."}</div>
@@ -311,45 +439,6 @@ export function IntelligenceWorkspace({
           <p>Loaded messages, oldest first. Requests and reviews do not close the project, change escrow or cast votes.</p>
           <ol className="discussion-records">{[...earlier,...data.events].map(eventRow)}</ol>
         </Detail>
-        <Form
-          title="Open a negotiation issue"
-          submit="Create issue"
-          onSubmit={async (d) => {
-            const issue = await api<S<"IssueView">>(base + "/issues", "POST", {
-              title: text(d, "title"),
-            });
-            setIssueId(issue.id);
-            setMessage('');
-            setReviewId('');
-            setContext(undefined);
-            setSharing(false);
-            setAutoAnalyze(false);
-            await refresh();
-          }}
-        >
-          <Field label="Issue title" name="title" />
-        </Form>
-        <label className="field">
-          Negotiation issue
-          <select
-            value={issueId}
-            onChange={(e) => {
-              setIssueId(e.target.value);
-              setReviewId("");
-              setContext(undefined);
-              setSharing(false);
-              setAutoAnalyze(false);
-              setMessage("");
-            }}
-          >
-            <option value="">Choose an issue</option>
-            {data.issues.map((i) => (
-              <option key={i.id} value={i.id}>
-                {i.title}
-              </option>
-            ))}
-          </select>
-        </label>
         {!exhausted && data.events.length>0 && <button disabled={reading} onClick={async()=>{
           const seq=(earlier[0]||data.events[0]).sequence;
           const request=generation.current;
@@ -371,62 +460,6 @@ export function IntelligenceWorkspace({
                 .filter((e) => e.issueId === issueId)
                 .map(eventRow)}
             </ol>
-            <Form
-              key={issueId}
-              title="Add a request or response"
-              disabled={project.status === "ARCHIVED"}
-              submit="Post to discussion"
-              onSubmit={async (d) => {
-                if(!message.trim()) throw Error("Write a question or response before posting.");
-                const choice = text(d, "reference");
-                const source = sources.find(s => linkKey(s.link) === choice);
-                if (choice && !source) throw new Error("Refresh and select a current reference.");
-                const posted = await api<S<"DiscussionView">>(
-                  base + "/discussion",
-                  "POST",
-                  {
-                    expectedSequence: data.nextSequence,
-                    baseVersion: project.activeVersion,
-                    issueId,
-                    message,
-                    link: source?.link,
-                  },
-                );
-                setMessage("");
-                await refresh();
-                if (
-                  autoAnalyze &&
-                  sharing &&
-                  data.providerConfigured &&
-                  !pending
-                ) {
-                  await action(async () => {
-                    await requestAnalysis(posted.sequence);
-                  });
-                }
-              }}
-            >
-              <label className="field">
-                Related record or request
-                <select name="reference">
-                  <option value="">General discussion</option>
-                  {sources.map(({label, link}) => <option key={linkKey(link)} value={linkKey(link)}>
-                    {label} {"targetId" in link && link.targetId.slice(0,10)}
-                  </option>)}
-                </select>
-              </label>
-              <p>Completion and cancellation requests are advisory. All signed obligations remain in force.</p>
-              <label className="field">
-                Your message
-                <textarea
-                  name="message"
-                  required
-                  maxLength={8000}
-                  value={message}
-                  onChange={(e) => setMessage(e.target.value)}
-                />
-              </label>
-            </Form>
             <Detail title="Review the context shared with the model">
               <p>
                 Only authorized agreement prose, task metadata, discussion,
@@ -569,8 +602,8 @@ export function IntelligenceWorkspace({
                 </blockquote>
               ))}
               <h3>Candidate requirements</h3><p>Compare each suggestion with the quoted source before recording your review.</p>
-              {result.analysis.requirements.map((r) => (
-                <section className="review-term" key={job.id + r.id}>
+              {result.analysis.requirements.map((r,i) => (
+                <section tabIndex={-1} id={"candidate-"+i} className="review-term" key={job.id + r.id}>
                   <strong>
                     {r.id} · {r.classification.replaceAll("_", " ")}
                   </strong>

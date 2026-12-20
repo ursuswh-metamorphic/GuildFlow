@@ -1,7 +1,8 @@
 "use client";
+import { Exact } from "./exact";
 import { useState, useEffect, type ReactNode } from "react";
 
-import { api, units, type Schema } from "../lib/api";
+import { api, type Schema } from "../lib/api";
 import Art from "./art";
 import { Panel } from "./ui";
 import { eventLink } from "./activity";
@@ -14,8 +15,11 @@ export function DisputeWindow({ledger,id,tranche}:{ledger?:Ledger;id:string;tran
   if(tranche.state!=="DISPUTED")return null;
   const m=ledger?.milestones.find(row=>row.milestoneId===id);
   const pinned=m?.tranches.some(t=>t.payee===tranche.payee && t.disputedAt===tranche.disputedAt && t.state===tranche.state);
+  const until = new Date((Number(tranche.disputedAt)+Number(m?.resolutionSeconds))*1000);
+  const iso = pinned && Number(tranche.disputedAt)>0 && Number(m?.resolutionSeconds)>0 &&
+    Number.isFinite(until.valueOf()) ? until.toISOString() : null;
   return <div className="notice">
-    <strong>{pinned && m ? "Resolver deadline · "+new Date((Number(tranche.disputedAt)+Number(m.resolutionSeconds))*1000).toISOString() : "Deadline unavailable. Refresh chain data."}</strong>
+    <strong>{iso ? <>Resolver deadline · <time dateTime={iso}>{iso.slice(0,10)} {iso.slice(11,19)} UTC</time></> : "Deadline unavailable. Refresh chain data."}</strong>
     <p>Only the named resolver can split this share before the deadline. The signed fallback applies from the deadline. Other shares remain independent.</p>
   </div>;
 }
@@ -30,8 +34,13 @@ export function Allocation({ledger,currency}:{ledger:Ledger;currency:string}){
   const slices=[BigInt(paid),BigInt(outstanding)-held,held,BigInt(refunded)];
   return <>
     <div className="strata" aria-hidden="true">{slices.map((v,i)=><i key={i} style={{flexGrow:Number(v*1000000n/total)}}/>)}</div>
-    <div className="legend keyline">{["Paid","Open","Disputed","Refunded"].map(k=><span key={k}>{k}</span>)}</div>
-    {held>0n && <div className="notice">Outstanding includes <strong>{units(String(held))} {currency}</strong> in dispute.</div>}
+    <div className="legend keyline" style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%, 9rem),1fr))"}}>
+      {["Paid","Pending","Disputed","Refunded"].map((label,i)=>
+        <span key={label} style={{overflowWrap:"anywhere"}}>{label}
+          <strong style={{display:"block",fontVariantNumeric:"tabular-nums"}}><Exact value={String(slices[i])}/> {currency}</strong>
+        </span>)}
+    </div>
+    {held>0n && <div className="notice">Outstanding includes <strong><Exact value={String(held)}/> {currency}</strong> in dispute.</div>}
   </>;
 }
 export function Recent({id,revision}:{id:string;revision:number}){
@@ -53,7 +62,7 @@ export function Recent({id,revision}:{id:string;revision:number}){
   </Panel>;
 }
 export type Destination="dispute"|"agreement"|"client"|"evidence"|"project"|"settings"|"activity";
-type Entry=[Destination,string,string];
+type Entry=[Destination,string,ReactNode];
 export function Dispatch({items,funds,role,go,secondary}:{secondary?:ReactNode;items:Entry[];funds:ReactNode;role:string;go:(to:Destination)=>void}) {
   const [first,...rest]=items;
   return <div className="dispatch-desk">

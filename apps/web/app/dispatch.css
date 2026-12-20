@@ -95,10 +95,10 @@ body[data-edition] .navside nav button {display:flex;gap:10px;align-items:baseli
 .shell .dispatch-desk .paper>p {margin-block:8px}
 .dispatch-desk .paper .notice {padding-block:6px;margin-block:6px}
 .keyline {display:flex;gap:6px 14px;flex-wrap:wrap;margin-block:8px}
-.keyline span:before {content:"";display:inline-block;width:10px;height:10px;margin-right:5px;background:var(--accent)}
-.keyline span:nth-child(2):before{background:#a2c5e2}
-.keyline span:nth-child(3):before{background:repeating-linear-gradient(125deg,#fcbe6a 0 3px,#63492e 3px 6px)}
-.keyline span:nth-child(4):before{background:#e6d6ff}
+.keyline > span:before {content:"";display:inline-block;width:10px;height:10px;margin-right:5px;background:var(--accent)}
+.keyline > span:nth-child(2):before{background:#a2c5e2}
+.keyline > span:nth-child(3):before{background:repeating-linear-gradient(125deg,#fcbe6a 0 3px,#63492e 3px 6px)}
+.keyline > span:nth-child(4):before{background:#e6d6ff}
 dialog .jump,dialog button:not(.primary){display:inline-flex;align-items:center;min-height:44px;padding-inline:8px;text-decoration:underline}
 dialog .facts {font-size:14px}
 dialog .facts>* {padding-block:7px}
