@@ -1,5 +1,7 @@
 # GuildFlow research · 17 December 2026
 
+[RI-6 E3 long dialogue](ri6/30_LONG_RESULTS.md) - HOLD. Frozen E3 recovered 16/38 schedule edits and changed 0/90 passive controls. Exploratory guarded aliases recovered 24/38 with no exact endpoint. Gemini 429, intent journal spent.
+
 [RI-6 semantic transfer](ri6/28_SEMANTIC_TRANSFER_RESULTS.md) - HOLD. E2 matched 44/45 new turns but changed six reported or conditional deadlines. Both transfer batches consumed. One more Free recheck returned 429. All existing journals spent.
 
 [RI-6 reliable semantic state tracking](ri6/00_STATUS.md) - HOLD. [Results](ri6/13_EXPERIMENT_RESULTS.md) and [continuation](ri6/25_CONTINUATION_CHECKPOINT.md).
