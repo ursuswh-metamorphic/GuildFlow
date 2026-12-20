@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northstar · Export record</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f6ef;color:#192a27;font:16px/1.42 "DM Sans",Arial,sans-serif}
+header,.index,.line{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+header{background:#192a27;color:#fffef8;padding:14px max(5vw,calc((100% - 1120px)/2))}
+header b{color:#dfff59;font-size:20px;letter-spacing:-.8px}
+header span,small,.index{font:700 12px/1.5 Consolas,monospace;text-transform:uppercase;letter-spacing:.06em}
+main{width:min(1120px,90%);margin:clamp(16px,4vw,46px) auto}
+.index{border-bottom:1px solid;padding-bottom:8px}
+h1,h2,p{margin:0}
+h1{font:700 clamp(34px,5vw,64px)/1.05 "Barlow Condensed",Arial,sans-serif;letter-spacing:-.05em;margin:16px 0 22px}
+h2{font-size:23px;letter-spacing:-.04em;line-height:1.2}
+article{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(32px,6vw,84px)}
+section{padding:16px 0;border-top:2px solid}
+section>*+*{margin-top:12px}
+small{display:block;color:#425c53}
+mark{background:#dfff59;color:inherit;padding:2px 5px}
+.voice{border-left:4px solid #145944;padding-left:12px}
+button,input,textarea{font:inherit;border:1px solid #192a27;border-radius:2px;background:#fffef8;color:inherit;min-height:46px;padding:10px 12px;max-width:100%}
+button{cursor:pointer;font-weight:700;font-size:15px}
+button[aria-expanded=true]{background:#e3eadf}
+button:hover{box-shadow:inset 0 -3px #145944}
+button[data-act=draft]{color:#dfff59;background:#192a27}
+:focus-visible{outline:3px solid #165489;outline-offset:3px}
+input,textarea{display:block;width:100%;margin-top:5px;scroll-margin:100px 0}
+label{display:block;font-weight:bold}
+textarea{resize:vertical}
+.note{padding:14px;background:#e8ebe1}
+.note>*+*{margin-top:9px}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+.money{font-variant-numeric:tabular-nums}
+.strip{height:12px;background:repeating-linear-gradient(-45deg,#ffe0aa 0 4px,#926035 4px 6px);display:flex}
+.strip span:first-child{background:#dfff59}
+.strip span:last-child{background:#d5bfff}
+.output{background:#192a27;color:white;padding:16px}
+.output p{display:flex;flex-wrap:wrap;gap:4px;justify-content:space-between}
+.output p+p{margin-top:7px}
+.output b{color:#dfff59}
+.output p+p b{color:#e0ccff}
+#response{font-size:14px}
+@media(max-width:760px){article{display:block}aside{margin-top:18px}h1{margin:12px 0 14px}section{padding:14px 0}header{padding-block:10px}}
+</style>
+<header><b>◩ GuildFlow</b><span>Synthetic demo</span></header>
+<main>
+<div class="index"><span>Northstar / M1</span><span>Export record</span></div>
+<h1>What did we agree to?</h1>
+<article>
+<div>
+<section>
+<small>01 / Client note · Lin</small>
+<h2>“Add CSV too”</h2>
+<div class="voice"><small>AI suggestion · unconfirmed</small><p>Check which columns Lin needs. The signed scope covers <mark>PDF only</mark>.</p></div>
+<div class="actions"><button data-act="compare" aria-expanded="false" aria-controls="compare">Compare terms</button><button data-act="draft" aria-expanded="false" aria-controls="reply">Draft question</button></div>
+<div class="note" id="compare" data-result="compare" hidden>
+<small>Source · Lin’s message</small><p>“Add CSV too”</p>
+<p><b>v1 · signed and funded M1</b><br>Deliver the PDF export.</p>
+<p><b>v2 · active signed scope</b><br>Deliver the PDF export.</p>
+<p><b>Requested addition · CSV</b><br>Neither version includes CSV. Lin and Kai still need to agree on columns, price and timing. Any change needs all required signatures and activation. M1 stays on v1.</p></div>
+<div id="reply" hidden><label>Unsent question for Lin<textarea data-result="draft" rows="2">Which columns?</textarea></label><p id="response" role="status">Editable draft only. No approval or scope change.</p></div>
+</section>
+<section>
+<small>02 / Delivery · Kai</small>
+<div class="line"><h2>GitHub PR #42</h2><button data-act="proof" aria-controls="proof" aria-expanded="false">Inspect proof</button></div>
+<div id="proof" data-result="proof" hidden class="note"><small>Source verified · GitHub PR #42</small>
+<p>Compare the work with the funded v1 PDF obligation. Source verification cannot establish authorship, quality or acceptance.</p>
+<p>No separate statements supplied in this demo. A missing statement does not establish fault.</p></div>
+</section>
+</div>
+<aside class="money">
+<section><small>03 / Resolver worksheet · Ren</small>
+<h2>0.300000 disputed</h2>
+<div class="strip" aria-hidden="true"><span></span><span></span></div>
+<p>M1 · funded v1 PDF. Check both accounts and proof before deciding.</p>
+<label>Amount to Kai<input data-act="amount" inputmode="decimal" autocomplete="off" aria-describedby="split"></label>
+<div class="output" id="split" data-result="amount" role="status">Enter an amount to preview Lin’s refund.</div>
+<p>Preview only. No funds move.</p>
+<button data-act="cancel">Cancel preview</button>
+</section>
+</aside>
+</article>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+for(const button of document.querySelectorAll('[aria-controls]')){
+ button.onclick=()=>{
+  const el=document.getElementById(button.getAttribute('aria-controls'));
+  el.hidden=!el.hidden;
+  button.setAttribute('aria-expanded',String(!el.hidden));
+  if(!el.hidden&&el.id==='reply')$('textarea').focus();
+ };
+}
+const amount=$('input'), split=$('#split'), bars=document.querySelectorAll('.strip span');
+function reset(msg){
+ bars.forEach(b=>b.style.width='0%');
+ split.textContent=msg;
+}
+const decimal=n=>'0.'+String(n).padStart(6,'0');
+amount.oninput=()=>{
+ const value=amount.value;
+ if(!value)return reset('Enter an amount to preview Lin’s refund.');
+ if(!/^0(\.\d{1,6})?$/.test(value))return reset('Use 0 to 0.300000 with at most six decimals.');
+ const kai=Number((value.split('.')[1]||'').padEnd(6,'0'));
+ if(kai>300000)return reset('Award exceeds the disputed share.');
+ bars[0].style.width=kai/3000+'%';bars[1].style.width=(300000-kai)/3000+'%';
+ split.innerHTML='<p>Kai receives <b>'+decimal(kai)+'</b></p><p>Lin’s refund <b>'+decimal(300000-kai)+'</b></p>';
+};
+$('[data-act=cancel]').onclick=()=>{
+ amount.value='';
+ reset('Preview cancelled. No payment or decision recorded.');
+ amount.focus();
+};
+</script>
+</html>

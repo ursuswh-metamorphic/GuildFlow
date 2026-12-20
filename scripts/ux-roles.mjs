@@ -3,8 +3,20 @@ import AxeBuilder from "@axe-core/playwright";
 import {mkdirSync,writeFileSync} from 'node:fs';
 const phase=process.argv[2] || "ci";
 if(!/^[a-z0-9-]+$/.test(phase)) throw Error("Invalid capture folder");
-const stress=phase==="stress";
-const out=phase==="ci"?"test-results/roles":"docs/design/redesign-v2.1/screenshots/"+phase;
+const stress=phase.includes("stress");
+const widths=[320,360,390,430,768,1024,1440];
+const metrics=[];
+async function measure(page,width,goal,action){
+ await page.setViewportSize({width,height:width<768?740:900});
+ await page.evaluate(()=>{scrollTo(0,0);window.peak=0;window.onscroll=()=>window.peak=Math.max(window.peak,scrollY)});
+ let count=0,latency=[];
+ const start=performance.now();
+ const act=async p=>{count++;let t=performance.now();await p;await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>r())));latency.push(Math.round(performance.now()-t))};
+ let failure;try{await action(act)}catch(error){failure=error}
+ metrics.push({goal,width,count,completed:!failure,error:failure?.message.slice(0,140),ms:Math.round(performance.now()-start),peak:await page.evaluate(()=>Math.max(window.peak,scrollY)),latency});
+ writeFileSync("docs/design/redesign-v2.2/benchmarks/"+phase+"-actions.json",JSON.stringify(metrics,null,2));if(failure)throw failure;
+}
+const out=phase==="ci"?"test-results/roles":"docs/design/redesign-v2.2/screenshots/"+phase;
 mkdirSync(out,{recursive:true});
 const b=await chromium.launch({channel:process.env.CI?undefined:"chrome"});
 try{
@@ -26,7 +38,7 @@ const versions=["2","1"].map(version=>({
  id:"a"+version,version,status:version==="2"?"ACTIVE":"SUPERSEDED", signatures:parties,
  manifest:{title:"Northstar delivery",scope:version==="2"?"Deliver the export and column dictionary.":"Deliver the export.",acceptanceCriteria:"Match the agreed schema.",milestones:[]}
 }));
-mkdirSync("docs/design/redesign-v2.1/benchmarks",{recursive:true});
+mkdirSync("docs/design/redesign-v2.2/benchmarks",{recursive:true});
 const results=[];
 const decisionHash="0x"+"d".repeat(64);
 if(stress){
@@ -39,11 +51,11 @@ if(stress){
   version.signatures=[{signer:addr(1)}];
  }
 }
-for(const role of ["landing","CLIENT","RESOLVER"]){
+for(const role of (process.env.CASE_ONLY ? ["RESOLVER"] : ["landing","CLIENT","RESOLVER"])){
 const ctx=await b.newContext({viewport:{width:1440,height:900},reducedMotion:"reduce"});
 
-if(role==="CLIENT"&&phase!=="ci")await ctx.tracing.start({screenshots:false,snapshots:true});
-const page=await ctx.newPage();page.setDefaultTimeout(5000);const errors=[];page.on("pageerror",e=>{errors.push(e.message);console.error(e.message)});
+if(role==="CLIENT"&&phase!=="ci"&&!stress)await ctx.tracing.start({screenshots:false,snapshots:true});
+const page=await ctx.newPage();page.setDefaultTimeout(9000);const errors=[];page.on("pageerror",e=>{errors.push(e.message);console.error(e.message)});
 let attempted=false,complete=false,stale=false;
 await page.route("**/api/v1/**",route=>{
  const req=route.request(),name=new URL(req.url()).pathname.split("/").pop();
@@ -65,17 +77,17 @@ await page.route("**/api/v1/**",route=>{
  if(stress && name==="freshness")return route.fulfill({json:{analysisId:"saved",state:"CURRENT",actionable:true}});
  if(stress && name==="intelligence"){
   json.issues=[{id:"scope",title:"Public or private export?"}];
-  json.events[0].issueId="scope";
+  json.events[0].issueId="scope";json.events[0].message="Only public fields please.";
   json.analyses=[{id:"saved",status:"SUCCEEDED",issueId:"scope",baseVersion:"2",sequence:2,
-    result:{analysis:{requirements:[],questions:["Which fields are public?"],scope:{label:"UNCERTAIN",explanation:"The field list is missing.",agreementCitations:[]},relations:[]},
-    impacts:[],when:{decision:"ASK",explanation:"Clarify the scope."}}}];
+    result:{analysis:{requirements:[{id:"R1",statement:"Share a public export",classification:"UNCERTAIN",citations:[{sourceId:"event:e",quote:"Only public fields please.",start:0,end:26}],uncertainties:[]}],questions:["Which fields are public?"],scope:{label:"UNCERTAIN",explanation:"The field list is missing.",agreementCitations:[]},relations:[]},
+    grounding:{assessments:[]},impacts:[],when:{decision:"ASK",explanation:"Clarify the scope."}}}];
  }
  if(stress && name==="proposals")json.items.push({...json.items[0],id:"other",rationale:"Alternate scope",changes:{scope:"Include date only"}});
  return route.fulfill({json});
 });
 await page.goto(phase==="before"?"http://127.0.0.1:3198":"http://127.0.0.1:3197");
 async function take(name){
- for(const width of [1440,1024,768,390,320]){
+ for(const width of [1440,1024,768,430,390,360,320]){
  await page.setViewportSize({width,height:width===390?844:900});
  await page.evaluate(async()=>{await document.fonts.ready;scrollTo(0,0)});
  if(name==="preview")await page.locator(".split-preview").evaluate(el=>el.scrollIntoView({block:"center"}));
@@ -97,7 +109,7 @@ const nav=name=>page.getByRole("navigation",{name:"Workspace"}).getByRole("butto
 if(role==="CLIENT"){
 await take("client-home");
 if(["base","after"].includes(phase)){
-  for(const width of [1440,1024,768,390,320]){
+  for(const width of [1440,1024,768,430,390,360,320]){
     await page.setViewportSize({width,height:900});
     for(const [label,detail] of [
       ["Project & milestones",/Delivery · revision/],
@@ -132,7 +144,7 @@ if(["base","after"].includes(phase)){
       }
     }
   }
-  writeFileSync("docs/design/redesign-v2.1/benchmarks/"+phase+"-workflow.json",JSON.stringify(results,null,2));
+  writeFileSync("docs/design/redesign-v2.2/benchmarks/"+phase+"-workflow.json",JSON.stringify(results,null,2));
   await page.setViewportSize({width:1440,height:900});
 }
 
@@ -158,7 +170,7 @@ await nav("Agreement center");if(stress){
  const signer=page.getByText("Signer records · 1 of 5",{exact:true}).first();
  await signer.click();await expect(signer.locator("..")).toContainText("No signature in this record");
  await page.getByText("Compare v1 and v2",{exact:true}).click();
- await page.getByText("Modified · Delivery",{exact:true}).first().click();
+ if(!await page.getByText("Submit by",{exact:true}).first().isVisible())await page.getByText("Modified · Delivery",{exact:true}).first().click();
  await expect(page.getByText("Submit by",{exact:true}).first()).toBeVisible();
  await take("terms");
  await expect(page.locator("summary").filter({hasText:"AMENDMENT · OPEN"})).toHaveCount(2);
@@ -167,6 +179,28 @@ await page.locator("summary").filter({hasText:"AMENDMENT · OPEN"}).first().clic
 await expect(page.getByText("Export public fields only",{exact:true})).toBeVisible();
 await take("proposal");
 if(stress){
+ for(const w of widths){
+  await nav("Agreement intelligence");
+  await page.locator(".intelligence-discussion select").first().waitFor();
+  await measure(page,w,"Clarify from source",async act=>{
+   const pick=page.locator(".intelligence-discussion select").first();
+   if(await pick.inputValue()!=="scope")await act(pick.selectOption("scope"));
+   const quote=page.locator("blockquote").filter({hasText:"Only public fields please."}).first();
+   await page.getByRole("button",{name:"Draft question"}).waitFor();
+   if(!await quote.isVisible())await act(page.getByText(/^Source 1: Discussion event/).first().click());
+   await expect(quote).toBeVisible();
+   await act(page.getByRole("button",{name:"Draft question"}).press("Enter"));
+   await expect(page.locator("textarea[name=message]")).toHaveValue(/Which fields/);
+  });
+  await page.setViewportSize({width:1440,height:900});await nav("Agreement center");
+  await measure(page,w,"Find changed deadline",async act=>{
+    const changes=page.getByText("Modified · Delivery",{exact:true}).first();
+    if(!await changes.isVisible())await act(page.getByText("Compare v1 and v2",{exact:true}).click());
+    if(!await page.getByText("Submit by",{exact:true}).first().isVisible())await act(changes.click());
+    await expect(page.getByText("Submit by",{exact:true}).first()).toBeVisible();
+  });
+  await page.setViewportSize({width:1440,height:900});
+ }
  await nav("Agreement intelligence");
  await page.locator(".intelligence-discussion select").first().selectOption("scope");
  const message=page.locator("textarea[name=message]");
@@ -180,7 +214,7 @@ stale=true;await page.getByRole("button",{name:"Refresh",exact:true}).click();aw
 }else{await expect(page.getByRole("button",{name:"Client acceptance",exact:true})).toHaveCount(0);await nav("Resolution file");await page.getByText(/^DISPUTED(?: ·|$)/).first().waitFor();await take("resolver");
 const share=page.locator("select[name=case]");
 await expect(share).toContainText(milestoneId+" · v2");
-if(phase!=="base"){
+{
 await page.setViewportSize({width:320,height:900});
 await share.selectOption({index:1});
 const award=page.locator("input[name=award][inputmode=decimal]");
@@ -196,8 +230,25 @@ await take("preview");
 await share.selectOption("");await expect(award).toHaveCount(0);
 await share.selectOption({index:1});await expect(award).toHaveValue("");
 await expect(page.locator("input[name=citation]")).not.toBeChecked();
-await page.locator("input[name=citation]").check();await award.fill("0.1");
 const form=page.locator("form:has(select[name=case])");
+if(!stress){
+ await share.selectOption("");
+ for(const w of widths){
+  await measure(page,w,"Record and check decision",async act=>{
+   if(!await share.inputValue())await act(share.selectOption({index:1}));
+   await act(page.locator("input[name=citation]").check());
+   await act(award.fill("0.1"));
+   await act(form.locator("textarea[name=rationale]").fill("Compare the public export."));
+   const confirmed=page.waitForEvent("dialog").then(dialog=>act(dialog.accept()));
+   await act(form.locator("button[type=submit]").click());await confirmed;
+   await act(page.getByRole("button",{name:"Check transaction details"}).click());
+   await expect(page.getByRole("dialog")).toContainText("Synthetic RPC unavailable");
+  });
+  await page.keyboard.press("Escape");await page.setViewportSize({width:1440,height:900});
+  await nav("Evidence center");await nav("Resolution file");
+ }
+}
+await share.selectOption({index:1});await page.locator("input[name=citation]").check();await award.fill("0.1");
 await form.locator("textarea[name=rationale]").fill("Signed criteria compared with the submitted export.");
 page.once("dialog",dialog=>dialog.accept());
 await form.locator("button[type=submit]").click();
@@ -208,7 +259,7 @@ await expect(page.getByRole("dialog")).toContainText("Synthetic RPC unavailable"
 expect(attempted).toBe(true);
 }}
 }
-if(role==="CLIENT"&&phase!=="ci")await ctx.tracing.stop({path:out+"/client.zip"});
+if(role==="CLIENT"&&phase!=="ci"&&!stress)await ctx.tracing.stop({path:out+"/client.zip"});
 console.log(role,errors);if(errors.length)process.exitCode=1;await page.close();
 }
 }finally{await b.close()}

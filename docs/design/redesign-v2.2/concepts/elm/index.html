@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northstar · Share review · GuildFlow</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f5ed;color:#192e2a;font:16px/1.45 Arial,sans-serif}
+header{background:#192e2a;color:#fff}
+nav,main{max-width:1080px;margin:auto;padding:16px clamp(14px,4vw,40px)}
+nav,.row,.actions{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+nav b{font-size:20px;letter-spacing:-.8px}
+nav b:before{content:"◩";color:#dfff59;margin-right:8px}
+nav span,small{font:600 12px/1.5 monospace;letter-spacing:.04em;text-transform:uppercase}
+nav span{color:#dfff59}
+h1,h2,p{margin:0}
+h1{font-size:clamp(26px,4vw,42px);letter-spacing:-.04em;line-height:1.12;margin:6px 0 14px}
+h2{font-size:21px;line-height:1.2;letter-spacing:-.03em}
+main>small{color:#496059}
+.grid{display:grid;gap:32px;grid-template-columns:1.22fr 1fr;align-items:start}
+section{padding:16px 0;border-top:2px solid}
+p{margin:8px 0;color:#3d524c}
+button,input,textarea{font:inherit;padding:10px 12px;border:1px solid #41564e;color:inherit;background:#fffef9;min-height:44px;border-radius:3px;max-width:100%}
+button{cursor:pointer;font-size:14px;font-weight:bold}
+button:hover{background:#edf3d8}
+button:focus-visible,input:focus,textarea:focus{outline:3px solid #2367d5;outline-offset:3px}
+input,textarea{display:block;width:100%;margin:5px 0 10px}
+textarea{resize:vertical}
+.actions{justify-content:flex-start}
+.primary{background:#dfff59;border-color:#192e2a}
+aside{position:sticky;top:12px;background:#fffef9;border:1px solid #bbc2b6;box-shadow:0 4px 0 #dde2d9}
+.sheet,.total{padding:18px}
+.total{background:#192e2a;color:#fff}
+.total strong{font-size:clamp(26px,3vw,38px);letter-spacing:-.04em;color:#dfff59}
+.total p{color:#e2e9d8;margin-bottom:0}
+strong,input,output{font-variant-numeric:tabular-nums}
+input{font-size:20px}
+output{display:block;margin:10px 0}
+.row{padding:8px 0;border-bottom:1px solid #d1d8cc}
+.bar{height:10px;display:flex;background:#d3dbce;margin-top:10px}
+.bar i{background:#145944}
+.bar em{flex:1;background:repeating-linear-gradient(135deg,#a34a10 0 3px,#f9cc9c 3px 6px)}
+.detail{margin-top:12px;background:#e8ece1;padding:12px;border-left:3px solid #175d43}
+label{font-weight:bold}
+.detail p:last-child{margin-bottom:0}
+.error{color:#97230a}
+@media(max-width:760px){.grid{display:block}aside{position:static}.total,.sheet{padding:14px}nav{padding-block:10px}section{padding:12px 0}button{padding-inline:9px}.detail{font-size:15px}textarea{font-size:16px}}
+</style>
+<header><nav aria-label="Workspace"><b>GuildFlow</b><span>Synthetic · No funds</span></nav></header>
+<main>
+<small>Northstar / M1 · Resolver Ren</small>
+<h1>Review Kai’s disputed share</h1>
+<div class="grid">
+<div>
+<section>
+<h2>Does the agreement cover CSV?</h2>
+<p>Lin requested “Add CSV too”. The signed deliverable is PDF only. The request changes no funded terms.</p>
+<div class="actions">
+<button class="primary" data-act="compare" aria-expanded="false" aria-controls="terms">Compare terms</button>
+<button data-act="draft" aria-expanded="false" aria-controls="note">Draft question</button>
+</div>
+<div id="terms" class="detail" data-result="compare" hidden>
+<small>Signed scope · No change</small>
+<div class="row"><b>v1 · Funded M1</b><span>PDF only</span></div>
+<div class="row"><b>v2 · Active</b><span>PDF only</span></div>
+<p>Source · Lin in project discussion — “Add CSV too”. CSV is absent from both versions. Apply v1 here.</p>
+</div>
+<div id="note" class="detail" hidden>
+<label for="draft">AI suggestion · Unsent question for Lin</label>
+<p>Lin’s message leaves the CSV fields unspecified. Edit this private note to clarify scope.</p>
+<textarea rows="2" id="draft" data-result="draft">Which columns?</textarea>
+<p>Drafting cannot approve a proposal, sign terms or release money.</p>
+</div>
+</section>
+<section>
+<h2>What did Kai submit?</h2>
+<p>Review PR #42 against the funded PDF obligation. Neither party’s formal statement is available here.</p>
+<button data-act="proof" aria-controls="proof" aria-expanded="false">Inspect PR #42</button>
+<div hidden class="detail" id="proof" data-result="proof">
+<small>GitHub PR #42 · Source verified</small>
+<p>Source verification establishes provenance only. Authorship, delivery quality and client acceptance remain unconfirmed.</p>
+<p>The file itself is unavailable in this exercise. Seek both accounts before deciding.</p>
+</div>
+</section>
+</div>
+<aside aria-label="Allocation worksheet">
+<div class="total">
+<small>Held in dispute · M1 · v1</small>
+<div><strong>0.300000</strong> test tokens</div>
+<p>Only Kai’s share is under review.</p>
+</div>
+<div class="sheet">
+<h2>Preview the split</h2>
+<p>Explore the two outcomes together. No payout is recommended.</p>
+<label for="amount">Amount for Kai</label>
+<input data-act="amount" id="amount" autocomplete="off" inputmode="decimal" maxlength="30" aria-describedby="limit">
+<small id="limit">0 to 0.300000 · up to 6 decimals</small>
+<output for="amount" data-result="amount" aria-live="polite">Enter an amount to calculate Lin’s refund.</output>
+<button data-act="cancel">Cancel preview</button>
+<p>Simulation only. No decision recorded or payment sent.</p>
+</div>
+</aside>
+</div>
+</main>
+<script>
+const get=id=>document.getElementById(id);
+for(const b of document.querySelectorAll('[aria-controls]')){
+ b.onclick=()=>{
+   const target=get(b.getAttribute('aria-controls'));
+   target.hidden=!target.hidden;
+   b.setAttribute('aria-expanded',String(!target.hidden));
+   if(!target.hidden&&target.id==='note')get('draft').focus();
+ };
+}
+const field=get('amount'), result=document.querySelector('output');
+const format=n=>'0.'+String(n).padStart(6,'0');
+function preview(){
+ const v=field.value.trim();
+ const valid=/^0(?:\.\d{1,6})?$/.test(v);
+ const kai=valid?Number((v.split('.')[1]||'').padEnd(6,'0')):Infinity;
+ const error=v!==''&&kai>300000;
+ field.setAttribute('aria-invalid',String(error));
+ result.className=error?'error':'';
+ if(!v||error){
+  result.textContent=!v?'Enter an amount to calculate Lin’s refund.':'Enter 0 to 0.300000 using at most six decimals.';
+  return;
+ }
+ result.innerHTML='<div class="bar" aria-hidden="true"><i style="width:'+kai/3000+'%"></i><em></em></div><div class="row">Kai · Award<strong>'+format(kai)+'</strong></div><div class="row">Lin · Refund<strong>'+format(300000-kai)+'</strong></div>';
+}
+field.oninput=preview;
+document.querySelector('[data-act=cancel]').onclick=()=>{
+ field.value='';preview();result.textContent='Preview cancelled. Nothing was paid.';field.focus();
+};
+</script>
+</html>

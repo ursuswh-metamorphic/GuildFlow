@@ -1,0 +1,7 @@
+# Case in one hand
+
+The signed comparison, editable question and PR inspection share a single expansion slot. A narrow viewport keeps the request, current task and the next choices together. Switching sections hides the previous section without destroying the draft. Escape closes the slot and returns focus. Amount preview remains a separate role-specific worksheet. On wider screens it sits beside the reading column. The combined fixture exposes multiple perspectives to the tester. Production must use the authenticated role.
+
+The prior 390px issue began near y474. Remove account controls in this isolated task, keep a small case heading, and avoid bottom-fixed controls that collide with keyboards. Adapt the WAI disclosure interaction and the V2.1 phone study of preserved draft state. Native buttons retain keyboard activation. No new package or remote font. Compare the scroll needed to move from signed text to clarification and back. Inspect focus in a short viewport.
+
+A single slot forces recall between sources. Keep the source quote and both versions in one view and repeat the funded version beside the award. A preview always remains reachable, risking early anchoring. Leave the amount blank, state missing testimony, omit recommendation and never enable execution. The shared six-place fixture uses bounded integer millionths. Local drafts survive switching panels only. No proof of physical keyboard usability or user understanding is implied.

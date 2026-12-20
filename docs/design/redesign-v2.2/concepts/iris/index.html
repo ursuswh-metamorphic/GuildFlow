@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<title>Northstar · Decision thread</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f6ef;color:#192a27;font:16px/1.45 Arial,sans-serif;overflow-wrap:anywhere}
+main,header>div{width:min(1100px,91%);margin:auto}
+header{background:#192a27;color:white}
+header>div,.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:space-between}
+header>div{padding:14px 0}
+header strong{font-size:21px;letter-spacing:-1px}
+header strong:before{content:"";display:inline-block;width:15px;height:15px;transform:skewY(-24deg);background:#dfff59;margin-right:10px}
+small,.tag{font:700 12px/1.45 monospace;text-transform:uppercase;letter-spacing:.05em}
+header small{color:#dfff59}
+h1{font-size:clamp(31px,5vw,62px);line-height:1;letter-spacing:-.05em;margin:26px 0}
+h2{font-size:24px;letter-spacing:-.04em;margin:8px 0}
+.grid{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(24px,5vw,80px);padding-bottom:60px}
+section{border-top:3px solid;padding-top:15px;min-width:0}
+p{margin:8px 0 14px}
+blockquote{font-size:clamp(25px,3vw,38px);font-weight:bold;letter-spacing:-.04em;margin:5px 0}
+mark{color:inherit;background:#dfff59}
+.branch{margin:8px 0 0 8px;padding:14px 0 0 18px;border-left:2px solid #145944;position:relative}
+.branch:before{content:"";position:absolute;top:17px;left:-6px;width:10px;height:10px;border-radius:50%;background:#145944}
+button,input,textarea{max-width:100%;min-height:46px;border:1px solid #41534e;color:inherit;background:#fffef8;padding:10px 12px;font:inherit;border-radius:3px}
+button{cursor:pointer;font-weight:bold;font-size:15px}
+button:hover{box-shadow:inset 0 -3px #145944}
+button[aria-expanded=true]{background:#e8ebe1}
+button.primary{background:#192a27;color:#dfff59}
+:focus-visible{outline:3px solid #1e56d0;outline-offset:3px;scroll-margin-block:50px}
+button:disabled{cursor:default;background:#e8ebe1;color:#50605b}
+label{display:block;font-weight:bold;margin:14px 0 6px}
+textarea,input{width:100%}
+input,output{font-variant-numeric:tabular-nums}
+output{display:block;margin:12px 0;padding:15px;background:#192a27;color:#dfff59;font-size:18px;font-weight:bold}
+.note{padding:14px;background:#e8ebe1;margin:10px 0}
+.note p:last-child{margin-bottom:0}
+.tag{color:#145944}
+hr{margin:20px 0;border:0;border-top:1px solid #a8b3a4}
+@media(max-width:760px){.grid{grid-template-columns:1fr}h1{margin:18px 0}.row button{flex:auto}}
+</style>
+<header><div><strong>GuildFlow</strong><small>Synthetic · No payments</small></div></header>
+<main>
+<h1>Northstar <span style="color:#52645d">/</span> M1</h1>
+<div class="grid">
+<section aria-labelledby="subject">
+<div class="row"><small>Lin · Client · Message 1</small><small>Unconfirmed</small></div>
+<h2 id="subject">Export request</h2>
+<blockquote>“Add <mark>CSV</mark> too”</blockquote>
+<div class="branch">
+<div class="tag">AI suggestion · Based on message 1</div>
+<p>The active agreement covers PDF only. CSV would expand scope. Lin has not identified the columns.</p>
+<div class="row">
+<button data-act="compare" aria-expanded="false" aria-controls="terms">Compare signed terms</button>
+<button class="primary" data-act="draft" aria-controls="compose">Draft question</button>
+</div>
+<div class="note" id="terms" hidden data-result="compare">
+<strong>Signed v1 · M1 funding</strong>
+<p>PDF export. This version governs the disputed share.</p>
+<strong>Signed v2 · Active</strong>
+<p>PDF export only. No change to the format.</p>
+<strong>Source · Lin, message 1</strong>
+<p>“Add CSV too” is a request. Even a reviewed proposal needs all required signatures and activation before it changes future obligations.</p>
+</div>
+<div id="compose" hidden>
+<label for="reply">Your reply to Lin · Unsent</label>
+<textarea id="reply" data-result="draft" rows="3">Which columns?</textarea>
+<p>Clarifying does not approve a change. Nothing leaves this prototype.</p>
+<button id="dismiss">Keep draft and close</button>
+</div>
+<hr>
+<button id="simulate" aria-pressed="false">Simulate a newer message</button>
+<p role="status" id="notice">Saved analysis matches message 1. Manual replies remain available.</p>
+</div>
+</section>
+<section aria-labelledby="case">
+<div class="row"><small>Ren · Resolver view</small><small>M1 · v1</small></div>
+<h2 id="case">Disputed share</h2>
+<p><strong>0.300000 tUSD8</strong> held for review. Assess the signed PDF requirement independently of the CSV request.</p>
+<button data-act="proof" aria-controls="proof" aria-expanded="false">Inspect PR #42</button>
+<div class="note" id="proof" data-result="proof" hidden>
+<strong>GitHub PR #42 · Source verified</strong>
+<p>This verifies the source record. Quality and acceptance still need review. Neither party’s statement is supplied here.</p>
+</div>
+<hr>
+<div class="tag">Manual preview · No AI allocation</div>
+<label for="award">Amount to Kai in tUSD8</label>
+<input id="award" inputmode="decimal" autocomplete="off" data-act="amount" aria-describedby="split">
+<output id="split" for="award" data-result="amount">Enter 0 to 0.300000. The remainder goes back to Lin.</output>
+<button data-act="cancel">Cancel preview</button>
+<p>A draft decision does not execute a transfer.</p>
+</section>
+</div>
+</main>
+<script>
+const get=id=>document.getElementById(id),act=id=>document.querySelector('[data-act="'+id+'"]');
+for(const name of ['compare','proof']){
+ const btn=act(name),panel=get(btn.getAttribute('aria-controls'));
+ btn.onclick=()=>{panel.hidden=!panel.hidden;btn.setAttribute('aria-expanded',String(!panel.hidden))};
+}
+act('draft').onclick=()=>{get('compose').hidden=false;get('reply').focus()};
+get('dismiss').onclick=()=>{get('compose').hidden=true;act('draft').focus()};
+get('simulate').onclick=()=>{
+ const stale=get('simulate').getAttribute('aria-pressed')==='false';
+ get('simulate').setAttribute('aria-pressed',String(stale));
+ get('simulate').textContent=stale?'Restore message 1':'Simulate a newer message';
+ get('notice').textContent=stale?'Outdated AI suggestion. Recheck the conversation before using it. Review or edit your own text manually.':'Saved analysis matches message 1. Manual replies remain available.';
+ if(stale&&get('compose').hidden){get('reply').value=get('reply').defaultValue===get('reply').value?'':get('reply').value}
+ act('draft').textContent=stale?'Write manually':'Draft question';
+ if(!stale&&!get('reply').value)get('reply').value='Which columns?';
+};
+const amount=act('amount'),split=get('split'),initial=split.textContent;
+const units=n=>'0.'+String(n).padStart(6,'0');
+amount.oninput=()=>{
+ const v=amount.value;
+ const valid=/^0(?:\.[0-9]{1,6})?$/.test(v);
+ const n=valid?Number((v.split('.')[1]||'').padEnd(6,'0')):Infinity;
+ amount.setAttribute('aria-invalid',String(!!v&&n>300000));
+ split.textContent=!v?initial:n>300000?'Use 0 to 0.300000 with at most six decimal places.':'Kai '+units(n)+' · Lin refund '+units(300000-n)+' tUSD8';
+};
+act('cancel').onclick=()=>{amount.value='';amount.oninput();amount.focus()};
+</script>
+</html>

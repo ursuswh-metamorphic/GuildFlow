@@ -1,0 +1,113 @@
+[
+  {
+    "goal": "Record and check decision",
+    "width": 320,
+    "count": 6,
+    "ms": 153,
+    "peak": 2570,
+    "latency": [
+      26,
+      12,
+      13,
+      12,
+      52,
+      45
+    ]
+  },
+  {
+    "goal": "Record and check decision",
+    "width": 360,
+    "count": 7,
+    "ms": 162,
+    "peak": 2439,
+    "latency": [
+      15,
+      24,
+      12,
+      17,
+      8,
+      44,
+      41
+    ]
+  },
+  {
+    "goal": "Record and check decision",
+    "width": 390,
+    "count": 7,
+    "ms": 193,
+    "peak": 2418,
+    "latency": [
+      18,
+      29,
+      19,
+      19,
+      10,
+      52,
+      50
+    ]
+  },
+  {
+    "goal": "Record and check decision",
+    "width": 430,
+    "count": 7,
+    "ms": 136,
+    "peak": 2231,
+    "latency": [
+      8,
+      24,
+      12,
+      12,
+      7,
+      38,
+      36
+    ]
+  },
+  {
+    "goal": "Record and check decision",
+    "width": 768,
+    "count": 7,
+    "ms": 153,
+    "peak": 1529,
+    "latency": [
+      8,
+      24,
+      12,
+      13,
+      9,
+      57,
+      33
+    ]
+  },
+  {
+    "goal": "Record and check decision",
+    "width": 1024,
+    "count": 7,
+    "ms": 142,
+    "peak": 1037,
+    "latency": [
+      10,
+      24,
+      12,
+      12,
+      27,
+      43,
+      35
+    ]
+  },
+  {
+    "goal": "Record and check decision",
+    "width": 1440,
+    "count": 7,
+    "ms": 137,
+    "peak": 788,
+    "latency": [
+      11,
+      18,
+      13,
+      12,
+      8,
+      41,
+      36
+    ]
+  }
+]

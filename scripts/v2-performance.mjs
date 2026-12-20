@@ -3,7 +3,7 @@ import {writeFileSync} from "node:fs";
 const browser=await chromium.launch({channel:"chrome"});
 const runs=[];
 try{
-for(const width of [1440,1024,768,390,320]){
+for(const width of [1440,1024,768,430,390,360,320]){
  const ctx=await browser.newContext({viewport:{width,height:900},reducedMotion:"reduce"});
  const page=await ctx.newPage();
  await page.route("**/api/v1/**",r=>r.fulfill({status:401,json:{}}));
@@ -21,10 +21,10 @@ for(const width of [1440,1024,768,390,320]){
  const result=await page.evaluate(()=>{
  const rows=performance.getEntriesByType("resource");
  function sum(ext,prop){return rows.filter(e=>new URL(e.name).pathname.endsWith(ext)).reduce((n,e)=>n+e[prop],0)}
- return {...window.metrics,fcp:performance.getEntriesByName("first-contentful-paint")[0]?.startTime,js:sum(".js","decodedBodySize"),css:sum(".css","decodedBodySize"),encoded:sum(".js","encodedBodySize")+sum(".css","encodedBodySize")};
+ const nav=performance.getEntriesByType("navigation")[0];return {route:nav.loadEventEnd,heap:performance.memory?.usedJSHeapSize,...window.metrics,fcp:performance.getEntriesByName("first-contentful-paint")[0]?.startTime,js:sum(".js","decodedBodySize"),css:sum(".css","decodedBodySize"),encoded:sum(".js","encodedBodySize")+sum(".css","encodedBodySize")};
  });
  runs.push({width,...result});await ctx.close();
 }
 console.table(runs);
-writeFileSync("docs/design/redesign-v2.1/benchmarks/"+process.argv[2]+".json",JSON.stringify(runs,null,2));
+writeFileSync("docs/design/redesign-v2.2/benchmarks/"+process.argv[2]+".json",JSON.stringify(runs,null,2));
 }finally{await browser.close()}
