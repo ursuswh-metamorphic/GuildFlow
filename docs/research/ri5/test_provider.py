@@ -60,3 +60,15 @@ class Test(unittest.TestCase):
     def test_cap(self):
         with self.assertRaisesRegex(RuntimeError, "budget"):
             self.call([503, "1"], 1)
+
+    def test_other_prompt_after_quota(self):
+        with self.assertRaisesRegex(RuntimeError, "http429"):
+            self.call([429])
+        self.spec["prompt"] = "different"
+        with self.assertRaisesRegex(RuntimeError, "reconciliation"):
+            self.call(["1"])
+
+    def test_transient_resolved(self):
+        self.call([503, "1"])
+        self.spec["prompt"] = "different"
+        self.assertEqual(self.call(["2"])[0], 2)

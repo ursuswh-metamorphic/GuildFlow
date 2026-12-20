@@ -37,6 +37,14 @@ def execute(provider: Provider, db, spec, limit, pause=0, sleep=time.sleep):
                 return json.loads(row[1]), json.loads(row[2])
             if row and (attempt == 0 or row[0] != "transient"):
                 raise RuntimeError("previous failure or uncertain dispatch")
+            # A different prompt must not sidestep a provider stop or uncertain retry.
+            blocked = con.execute(
+                "SELECT 1 FROM calls WHERE k<>? AND status<>'ok' AND rowid IN "
+                "(SELECT max(rowid) FROM calls GROUP BY k) LIMIT 1",
+                (digest,),
+            ).fetchone()
+            if blocked:
+                raise RuntimeError("journal requires reconciliation")
             count, last, pending = con.execute(
                 "SELECT count(*),max(start),sum(status='pending') FROM calls"
             ).fetchone()

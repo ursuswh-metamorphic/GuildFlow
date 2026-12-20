@@ -7,3 +7,7 @@ Based on 739716d. Eight separate research roles contributed in detached worktree
 * [Dataset](05_DATASET_SPECIFICATION.md), [human review](06_ANNOTATION_GUIDELINES.md), [scoring](07_EVALUATION_PROTOCOL.md). 1152 turns across nine synthetic projects. Test labels stay outside Git. The independent critic recomputed 50 M2 reports. The 384 validation turns shrink to 45 distinct messages after number masking.
 * [Component results](16_COMPONENT_LEADERBOARD.md), [failures](20_ERROR_ANALYSIS.md), [decision](25_PRODUCTION_READINESS.md). No deployable method. Serious semantic and authority counterexamples remain.
 * [Replay](26_REPRODUCIBILITY_GUIDE.md) and [continuation](27_CONTINUATION_CHECKPOINT.md). Eleven CPU script replays passed. Three edit tests, five cue controls and eight provider controls passed. No independent human labels, matched live comparison, broad paper benchmark replication or locked end-to-end evaluation yet.
+
+## Continuation · Gemini remains the live candidate
+
+The [archived comparator](qwen/paired.md) separates format from event errors using existing dev outputs only. No new Qwen execution. No Helium generation before confirming free tier and remaining limits. Provider journal now blocks new prompts after an unresolved provider failure. Offline checks passed with python -B -X utf8 qwen/paired.py, python -B -m unittest test_pairs test_cues (8), python -B -m unittest discover -s editing (3), SDK environment python -B -m unittest provider_checks test_provider (10), Ruff check and format check.

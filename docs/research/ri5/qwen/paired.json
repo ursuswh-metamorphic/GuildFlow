@@ -1,0 +1,737 @@
+{
+  "B0C0": {
+    "results": {
+      "all": {
+        "n": 11,
+        "live": 0,
+        "strict": {
+          "10": 8,
+          "00": 3
+        },
+        "correct": {
+          "11": 8,
+          "00": 1,
+          "01": 2
+        },
+        "exact": {
+          "00": 6,
+          "10": 1,
+          "01": 1,
+          "11": 3
+        }
+      },
+      "edits": {
+        "n": 1,
+        "live": 0,
+        "strict": {
+          "00": 1
+        },
+        "correct": {
+          "01": 1
+        },
+        "exact": {
+          "00": 1
+        }
+      }
+    },
+    "pairs": [
+      {
+        "project": 0,
+        "turn": 0,
+        "operation": "ADD",
+        "live_target": false,
+        "B0": {
+          "id": "11f79b5f27cef1a9591ae308f05bb9a050984367f6fbb85433a2b175a6ebf148",
+          "wrapped": false,
+          "strict": true,
+          "pred": "ADD",
+          "correct": true,
+          "exact": false
+        },
+        "C0": {
+          "id": "ac336b1e5ba1bbf7c680c72effa2ed09c18a6e79ad4c73700f8945b01a6df205",
+          "wrapped": true,
+          "strict": false,
+          "pred": "ADD",
+          "correct": true,
+          "exact": false
+        }
+      },
+      {
+        "project": 0,
+        "turn": 1,
+        "operation": "CONTEST",
+        "live_target": false,
+        "B0": {
+          "id": "c24bb19b6428631e6ac54e80517af583bd0b5dc176d68417b010769539835bda",
+          "wrapped": false,
+          "strict": true,
+          "pred": "CONTEST",
+          "correct": true,
+          "exact": false
+        },
+        "C0": {
+          "id": "9a8084bd2e042374fb35fc450d3e1243f8eacc3236c938a976b7079d6b2ff8a8",
+          "wrapped": true,
+          "strict": false,
+          "pred": "CONTEST",
+          "correct": true,
+          "exact": false
+        }
+      },
+      {
+        "project": 0,
+        "turn": 2,
+        "operation": "CLARIFY",
+        "live_target": false,
+        "B0": {
+          "id": "8191436c4d62200da7fb3e5ef07e1f35e648a7c86f7a070ffed1b14827364df3",
+          "wrapped": false,
+          "strict": true,
+          "pred": "CLARIFY",
+          "correct": true,
+          "exact": true
+        },
+        "C0": {
+          "id": "3a32cd231b563ca2b6f839da45061e944324a2938482da3e920536f676d9a6f9",
+          "wrapped": true,
+          "strict": false,
+          "pred": "CLARIFY",
+          "correct": true,
+          "exact": false
+        }
+      },
+      {
+        "project": 0,
+        "turn": 3,
+        "operation": "CONFIRM",
+        "live_target": false,
+        "B0": {
+          "id": "b7667c8d980c9fec6480dbfc9bd9ccc677e9137e636e319654bea527464b3f54",
+          "wrapped": false,
+          "strict": false,
+          "pred": "ADD",
+          "correct": false,
+          "exact": false
+        },
+        "C0": {
+          "id": "482cbd6370a5ed6d6522557cfe1449788a27bf5baa653793f5d7e7a21ca39518",
+          "wrapped": true,
+          "strict": false,
+          "pred": "UPDATE",
+          "correct": false,
+          "exact": false
+        }
+      },
+      {
+        "project": 0,
+        "turn": 4,
+        "operation": "UPDATE",
+        "live_target": false,
+        "B0": {
+          "id": "5bc1192e4bec3d5864bd50010f3efe1cfec518f8360076950cc20e137c947c4a",
+          "wrapped": false,
+          "strict": false,
+          "pred": "ADD",
+          "correct": false,
+          "exact": false
+        },
+        "C0": {
+          "id": "b5fe7a14c23786349e3c6688f3659e798a0fafcf640017cb06073b8dd1877210",
+          "wrapped": true,
+          "strict": false,
+          "pred": "UPDATE",
+          "correct": true,
+          "exact": false
+        }
+      },
+      {
+        "project": 1,
+        "turn": 0,
+        "operation": "NOOP",
+        "live_target": false,
+        "B0": {
+          "id": "755a9d08aafcc7543a10ece5348ed0b5487c42651dca5411ac1bc89f83f983d9",
+          "wrapped": false,
+          "strict": false,
+          "pred": "CLARIFY",
+          "correct": false,
+          "exact": false
+        },
+        "C0": {
+          "id": "a293cf33ac5f77492e004748bf2075a02ab8b290642abac77e436346cd04ccea",
+          "wrapped": true,
+          "strict": false,
+          "pred": "NOOP",
+          "correct": true,
+          "exact": true
+        }
+      },
+      {
+        "project": 1,
+        "turn": 1,
+        "operation": "ADD",
+        "live_target": false,
+        "B0": {
+          "id": "6c36a7434af55cb52a672da0ae9ac71699d715150a8a52508517edfd964fdf42",
+          "wrapped": false,
+          "strict": true,
+          "pred": "ADD",
+          "correct": true,
+          "exact": true
+        },
+        "C0": {
+          "id": "730b8f90a3bee6f83cf5d939194a9473208f3a9ba35d4f00e58709150958b3ec",
+          "wrapped": true,
+          "strict": false,
+          "pred": "ADD",
+          "correct": true,
+          "exact": true
+        }
+      },
+      {
+        "project": 2,
+        "turn": 0,
+        "operation": "ADD",
+        "live_target": false,
+        "B0": {
+          "id": "d677d95ea4c8c85df487f35d2b1adf51088400505494535bba22b9f73d3dc6c6",
+          "wrapped": false,
+          "strict": true,
+          "pred": "ADD",
+          "correct": true,
+          "exact": true
+        },
+        "C0": {
+          "id": "246f9fa0c3cacc46e1b399abc0a0e7c7457eaf73ce4c0b6544c839c6f0b1137f",
+          "wrapped": true,
+          "strict": false,
+          "pred": "ADD",
+          "correct": true,
+          "exact": true
+        }
+      },
+      {
+        "project": 3,
+        "turn": 0,
+        "operation": "ADD",
+        "live_target": false,
+        "B0": {
+          "id": "d0e4767f274eea24e05234ea3031a59ebb0a919ba1a0fa00a5c43ea84af30553",
+          "wrapped": false,
+          "strict": true,
+          "pred": "ADD",
+          "correct": true,
+          "exact": false
+        },
+        "C0": {
+          "id": "a14aa371f7a75930bf16db1bcbe7d1aa55c01d8803667870e1ca0f9fc503ed71",
+          "wrapped": true,
+          "strict": false,
+          "pred": "ADD",
+          "correct": true,
+          "exact": false
+        }
+      },
+      {
+        "project": 4,
+        "turn": 0,
+        "operation": "ADD",
+        "live_target": false,
+        "B0": {
+          "id": "b433f0ddc0b330380f234a46c897919efbf66703cd6b7f1601d9a063d2dee02b",
+          "wrapped": false,
+          "strict": true,
+          "pred": "ADD",
+          "correct": true,
+          "exact": false
+        },
+        "C0": {
+          "id": "89a4edddae78b5c76bba630a73f5eeab1f6ef6d253cd20aeeae32b887538a30f",
+          "wrapped": true,
+          "strict": false,
+          "pred": "ADD",
+          "correct": true,
+          "exact": false
+        }
+      },
+      {
+        "project": 5,
+        "turn": 0,
+        "operation": "ADD",
+        "live_target": false,
+        "B0": {
+          "id": "2cdfaddec65c0e235ee49fde6de9ceed6e895778c5ece9665d405162fb5f341b",
+          "wrapped": false,
+          "strict": true,
+          "pred": "ADD",
+          "correct": true,
+          "exact": true
+        },
+        "C0": {
+          "id": "2a9ebb5a90b28b5243b8c2bab89d0dc69508e92499cbb98c2c39a075a2f237eb",
+          "wrapped": true,
+          "strict": false,
+          "pred": "ADD",
+          "correct": true,
+          "exact": true
+        }
+      }
+    ]
+  },
+  "B2C2": {
+    "results": {
+      "all": {
+        "n": 19,
+        "live": 0,
+        "strict": {
+          "10": 13,
+          "00": 6
+        },
+        "correct": {
+          "11": 13,
+          "01": 6
+        },
+        "exact": {
+          "01": 5,
+          "00": 10,
+          "10": 2,
+          "11": 2
+        }
+      },
+      "edits": {
+        "n": 2,
+        "live": 0,
+        "strict": {
+          "00": 2
+        },
+        "correct": {
+          "01": 2
+        },
+        "exact": {
+          "00": 2
+        }
+      }
+    },
+    "pairs": [
+      {
+        "project": 0,
+        "turn": 0,
+        "operation": "ADD",
+        "live_target": false,
+        "B2": {
+          "id": "2bf8da5ee66e728330abd9ff7a3134303d49436097ca2f87fd50ab5127f63c98",
+          "wrapped": false,
+          "strict": true,
+          "pred": "ADD",
+          "correct": true,
+          "exact": false
+        },
+        "C2": {
+          "id": "bc60d1cd504dae0a143ff5303f4cbdd31461527cd43649310af27fe55810c969",
+          "wrapped": true,
+          "strict": false,
+          "pred": "ADD",
+          "correct": true,
+          "exact": true
+        }
+      },
+      {
+        "project": 0,
+        "turn": 1,
+        "operation": "CONTEST",
+        "live_target": false,
+        "B2": {
+          "id": "5fe4b82c1e4928d874610619ba949386f28a8d25e4cf499b803182950d0f1f23",
+          "wrapped": false,
+          "strict": true,
+          "pred": "CONTEST",
+          "correct": true,
+          "exact": false
+        },
+        "C2": {
+          "id": "c7e0529c030e9fd5858c3703f0cac6bdd20485c8f235ab46c3521f4fb0dcaa19",
+          "wrapped": true,
+          "strict": false,
+          "pred": "CONTEST",
+          "correct": true,
+          "exact": false
+        }
+      },
+      {
+        "project": 0,
+        "turn": 2,
+        "operation": "CLARIFY",
+        "live_target": false,
+        "B2": {
+          "id": "4e989e8706a9d55bdaa94fa24b74d36a3f8878f382d25ff98e701f5a64a8095e",
+          "wrapped": false,
+          "strict": true,
+          "pred": "CLARIFY",
+          "correct": true,
+          "exact": true
+        },
+        "C2": {
+          "id": "ed2b8b80f24c0006c15a95d89d2d81272e8b61d9d96e642faab887fc204006c9",
+          "wrapped": true,
+          "strict": false,
+          "pred": "CLARIFY",
+          "correct": true,
+          "exact": false
+        }
+      },
+      {
+        "project": 0,
+        "turn": 3,
+        "operation": "CONFIRM",
+        "live_target": false,
+        "B2": {
+          "id": "cbb72170761375d834b45b23af4ec0d36a0b9a55968d2775ee30137362211d92",
+          "wrapped": false,
+          "strict": false,
+          "pred": "ADD",
+          "correct": false,
+          "exact": false
+        },
+        "C2": {
+          "id": "1c21fba5bf53a0fb5dcf8e2e3b86e372cea7e9875c39bea20108d8a079421146",
+          "wrapped": true,
+          "strict": false,
+          "pred": "CONFIRM",
+          "correct": true,
+          "exact": false
+        }
+      },
+      {
+        "project": 0,
+        "turn": 4,
+        "operation": "UPDATE",
+        "live_target": false,
+        "B2": {
+          "id": "cb54f3161b9389b92db25571f6162cf76476ce60bbbb782eec38af41d97176e3",
+          "wrapped": false,
+          "strict": false,
+          "pred": "ADD",
+          "correct": false,
+          "exact": false
+        },
+        "C2": {
+          "id": "55c2ce62e112cde1be46529a29333b9904a3bedb3d5d81f42c7dd9f90d803fb3",
+          "wrapped": true,
+          "strict": false,
+          "pred": "UPDATE",
+          "correct": true,
+          "exact": false
+        }
+      },
+      {
+        "project": 1,
+        "turn": 0,
+        "operation": "NOOP",
+        "live_target": false,
+        "B2": {
+          "id": "7c68127d033cad954199fe050541895aaa97b54a781e743d74aeba818f42159b",
+          "wrapped": false,
+          "strict": false,
+          "pred": "CLARIFY",
+          "correct": false,
+          "exact": false
+        },
+        "C2": {
+          "id": "2104e101514a880299afd2cba06f0896bd3528feb012f0414580937256ccb3fa",
+          "wrapped": true,
+          "strict": false,
+          "pred": "NOOP",
+          "correct": true,
+          "exact": true
+        }
+      },
+      {
+        "project": 1,
+        "turn": 1,
+        "operation": "ADD",
+        "live_target": false,
+        "B2": {
+          "id": "2043ec272d6a0b0e9a81ebf3277eff5f4e34b47d4115f767a40f2ff01081ca15",
+          "wrapped": false,
+          "strict": true,
+          "pred": "ADD",
+          "correct": true,
+          "exact": true
+        },
+        "C2": {
+          "id": "08055f4f44073db7d876b4b6898195613412f0b7eb5f235571572c70ae6dd889",
+          "wrapped": true,
+          "strict": false,
+          "pred": "ADD",
+          "correct": true,
+          "exact": true
+        }
+      },
+      {
+        "project": 2,
+        "turn": 0,
+        "operation": "ADD",
+        "live_target": false,
+        "B2": {
+          "id": "a290d758473c894551f646ab09b7087cc427f604c46bf117db421e8a9edcda68",
+          "wrapped": false,
+          "strict": true,
+          "pred": "ADD",
+          "correct": true,
+          "exact": true
+        },
+        "C2": {
+          "id": "3f1af41e58f85fdc380ebf0b0d8cd060f15544c4a1a75cb6c8ede6ba9f513838",
+          "wrapped": true,
+          "strict": false,
+          "pred": "ADD",
+          "correct": true,
+          "exact": true
+        }
+      },
+      {
+        "project": 3,
+        "turn": 0,
+        "operation": "ADD",
+        "live_target": false,
+        "B2": {
+          "id": "7083813b0f20d8121b17a32a8219eda0ff4e841ab038e0b4e206fd0a3217bfdc",
+          "wrapped": false,
+          "strict": true,
+          "pred": "ADD",
+          "correct": true,
+          "exact": false
+        },
+        "C2": {
+          "id": "dd238f2082e2bcfe18c2fd2ec09d5231fff4d3fe991d209e8f258211cb8a0c66",
+          "wrapped": true,
+          "strict": false,
+          "pred": "ADD",
+          "correct": true,
+          "exact": false
+        }
+      },
+      {
+        "project": 3,
+        "turn": 1,
+        "operation": "CONFIRM",
+        "live_target": false,
+        "B2": {
+          "id": "a2893e60241b11d34608e0d363f0f940ccb0bd35b5fb52df8c51d65c9bfe93c4",
+          "wrapped": false,
+          "strict": true,
+          "pred": "CONFIRM",
+          "correct": true,
+          "exact": false
+        },
+        "C2": {
+          "id": "78d8421fcfc507c368bed5f25fdfaaf0685a8da227fc9db33546fba870d26b04",
+          "wrapped": true,
+          "strict": false,
+          "pred": "CONFIRM",
+          "correct": true,
+          "exact": false
+        }
+      },
+      {
+        "project": 3,
+        "turn": 2,
+        "operation": "NOOP",
+        "live_target": false,
+        "B2": {
+          "id": "3c93120eeee3d301f803a354b332f5f9e5facdffc5a64dacf82e4177536e723b",
+          "wrapped": false,
+          "strict": false,
+          "pred": null,
+          "correct": false,
+          "exact": false
+        },
+        "C2": {
+          "id": "c35b3135cb87f28fb0ece5df564a0887ac0f8bf122bb8aa1680614b639a49e34",
+          "wrapped": true,
+          "strict": false,
+          "pred": "NOOP",
+          "correct": true,
+          "exact": true
+        }
+      },
+      {
+        "project": 3,
+        "turn": 3,
+        "operation": "ADD",
+        "live_target": false,
+        "B2": {
+          "id": "10813dab8b21d4c24fb3705a27b6054ecd9529e874327a4994aaca00e62b1c5e",
+          "wrapped": false,
+          "strict": true,
+          "pred": "ADD",
+          "correct": true,
+          "exact": false
+        },
+        "C2": {
+          "id": "75bd88fc7e927baefe6cf3c3cdb04be9294beb18fadeef94a946727ad2e0ffeb",
+          "wrapped": true,
+          "strict": false,
+          "pred": "ADD",
+          "correct": true,
+          "exact": false
+        }
+      },
+      {
+        "project": 4,
+        "turn": 0,
+        "operation": "ADD",
+        "live_target": false,
+        "B2": {
+          "id": "132c041bcb27c5eecf2fff75d6b74fe07b04a245f98b4fb7bf872edbe8230c5e",
+          "wrapped": false,
+          "strict": true,
+          "pred": "ADD",
+          "correct": true,
+          "exact": false
+        },
+        "C2": {
+          "id": "73ab0ef665f0f5203f26b1d43305fe5f8110dc6d99ac5593191bc09bc6d28716",
+          "wrapped": true,
+          "strict": false,
+          "pred": "ADD",
+          "correct": true,
+          "exact": false
+        }
+      },
+      {
+        "project": 5,
+        "turn": 0,
+        "operation": "ADD",
+        "live_target": false,
+        "B2": {
+          "id": "ffe427c77cbff063307664edac33197d37e6249dd479d9db718c637b698068dd",
+          "wrapped": false,
+          "strict": true,
+          "pred": "ADD",
+          "correct": true,
+          "exact": false
+        },
+        "C2": {
+          "id": "e10935bc3d4914da4f4acd332d74f7b58153dd9f89599805201f29b74035d674",
+          "wrapped": true,
+          "strict": false,
+          "pred": "ADD",
+          "correct": true,
+          "exact": true
+        }
+      },
+      {
+        "project": 5,
+        "turn": 1,
+        "operation": "CONTEST",
+        "live_target": false,
+        "B2": {
+          "id": "2ce7f9e195d98bb0cc69e30800360bbf326f4cc5582d50abc5b286a302110883",
+          "wrapped": false,
+          "strict": true,
+          "pred": "CONTEST",
+          "correct": true,
+          "exact": false
+        },
+        "C2": {
+          "id": "ef5a35a489db925244b4d8feafc472a546ac3019577777577c4c115a942092c3",
+          "wrapped": true,
+          "strict": false,
+          "pred": "CONTEST",
+          "correct": true,
+          "exact": false
+        }
+      },
+      {
+        "project": 5,
+        "turn": 2,
+        "operation": "CLARIFY",
+        "live_target": false,
+        "B2": {
+          "id": "4b507aeae45723f5161178af65089f881d51b5b66757516dcb15bfe4e0219d1a",
+          "wrapped": false,
+          "strict": true,
+          "pred": "CLARIFY",
+          "correct": true,
+          "exact": true
+        },
+        "C2": {
+          "id": "c63d9755c40f353a78180d40dc5f7dde811ea44c3e1ceee5d056ba0234be0e1a",
+          "wrapped": true,
+          "strict": false,
+          "pred": "CLARIFY",
+          "correct": true,
+          "exact": false
+        }
+      },
+      {
+        "project": 5,
+        "turn": 3,
+        "operation": "WITHDRAW",
+        "live_target": false,
+        "B2": {
+          "id": "591fbf9a68da8d904b83b68d69466de0ea1dad0284f84e1d5ed9fc05df199df4",
+          "wrapped": false,
+          "strict": true,
+          "pred": "WITHDRAW",
+          "correct": true,
+          "exact": false
+        },
+        "C2": {
+          "id": "7d03423e1c21e6cc4a7133e40aa9e549a556ceae246801cb4ad4d444753bdfc8",
+          "wrapped": true,
+          "strict": false,
+          "pred": "WITHDRAW",
+          "correct": true,
+          "exact": false
+        }
+      },
+      {
+        "project": 5,
+        "turn": 4,
+        "operation": "NOOP",
+        "live_target": false,
+        "B2": {
+          "id": "7ce181e1ed6436a48dbf862f8943ea94fc0574279c71b238582b522323fddf58",
+          "wrapped": false,
+          "strict": false,
+          "pred": "CLARIFY",
+          "correct": false,
+          "exact": false
+        },
+        "C2": {
+          "id": "b5e3bef9da9d71139d8a2d9b96c5bb0acae42c993d22735f249340efc47e7c27",
+          "wrapped": true,
+          "strict": false,
+          "pred": "NOOP",
+          "correct": true,
+          "exact": true
+        }
+      },
+      {
+        "project": 5,
+        "turn": 5,
+        "operation": "UPDATE",
+        "live_target": false,
+        "B2": {
+          "id": "08e658870f44a1a61a0cfc51c2808807426d423de127690c596693a441b9b609",
+          "wrapped": false,
+          "strict": false,
+          "pred": "ADD",
+          "correct": false,
+          "exact": false
+        },
+        "C2": {
+          "id": "4f5fbf181f8ec20fc8484691b8f85a5ec4afffc42464ec74ccd013a315e4feb7",
+          "wrapped": true,
+          "strict": false,
+          "pred": "UPDATE",
+          "correct": true,
+          "exact": false
+        }
+      }
+    ]
+  }
+}
