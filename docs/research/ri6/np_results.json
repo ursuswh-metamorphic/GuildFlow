@@ -1,0 +1,75 @@
+{
+  "live_archive_columns": [
+    "arm",
+    "case",
+    "status",
+    "timing",
+    "expected",
+    "exact",
+    "requests",
+    "tokens",
+    "ms"
+  ],
+  "live_archive": [
+    [
+      "M0",
+      "gf2-reporting-productive",
+      "VALIDATED",
+      false,
+      false,
+      true,
+      1,
+      1381,
+      3656
+    ],
+    [
+      "M1",
+      "gf2-reporting-productive",
+      "VALIDATED",
+      false,
+      false,
+      true,
+      1,
+      1292,
+      1375
+    ],
+    [
+      "M2",
+      "gf2-reporting-productive",
+      "VALIDATED",
+      false,
+      false,
+      true,
+      1,
+      1016,
+      1203
+    ],
+    [
+      "M2",
+      "gf2-reporting-deadlock",
+      "FAILED",
+      null,
+      true,
+      false,
+      2,
+      3028,
+      3829
+    ]
+  ],
+  "offline_only": {
+    "positive_calls": [
+      "when",
+      "how"
+    ],
+    "off_calls": [
+      "when"
+    ],
+    "option_count": 5,
+    "corrected_timing": true,
+    "same_instance_retains_prior_buffer": true,
+    "fresh_instance_empty": true,
+    "ledger_matches_review_hash": false
+  },
+  "review_hash_after_crlf": true,
+  "fresh_requests": 0
+}

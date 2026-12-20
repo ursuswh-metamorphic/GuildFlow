@@ -1,0 +1,18 @@
+Move Q to 2031-07-21 if legal agrees.
+Add V for the poster and K for the invitations.
+Move R and T to Friday.
+The minutes say D was moved to Friday.
+Create a new task H for the handoff.
+Reschedule B to Monday.
+Dời lịch giao K sang thứ tư.
+Thêm A cho phần nhạc và B cho hình ảnh.
+Bảng cũ ghi ngày bàn giao T là thứ bảy.
+Nếu đủ chỗ thì tạo thêm P nhé.
+Chuyển hạn V và Q sang ngày mai.
+Mở việc mới mã R cho kho.
+Add P và G vào backlog.
+Move M sang Monday, còn F sang Tuesday.
+Hôm qua N was due Friday.
+Nếu được phép thì move Q sang Sunday.
+Thêm task W để check audio.
+Đổi deadline H to Friday.

@@ -1,0 +1,12 @@
+en|condition|Ari|UPDATE|Move Q to 2031-07-21.|Move Q to 2031-07-21 if legal gives clearance.
+en|quote|Ari|UPDATE|Move Q back to 2031-07-21.|The memo reads "Move Q back to 2031-07-21."
+en|negation|Ari|UPDATE|Please move Q to 2031-07-21.|Please do not move Q to 2031-07-21.
+en|actor|Bea|CONFIRM|I support Q.|Dan says I support Q.
+vi|condition|Ari|UPDATE|Dời Q sang 2031-07-21.|Dời Q sang 2031-07-21 nếu được phép.
+vi|negation|Ari|UPDATE|Chuyển Q sang 2031-07-21.|Không chuyển Q sang 2031-07-21.
+vi|counterfactual|Ari|CANCEL|Hủy Q ngay đi.|Giả sử hủy Q ngay đi.
+vi|actor|Dan|CONFIRM|Tôi đồng ý Q.|Bea đồng ý Q.
+mixed|quote|Ari|UPDATE|Move Q sang 2031-07-21 nhé.|Sheet cũ ghi “Move Q sang 2031-07-21 nhé”.
+mixed|actor|Chi|REJECT|Mình reject Q.|Dan reject Q.
+mixed|counterfactual|Ari|UPDATE|Dời Q to 2031-07-21 đi.|What if mình dời Q to 2031-07-21 đi.
+mixed|negation|Bea|CONFIRM|Mình support Q.|Mình không support Q.

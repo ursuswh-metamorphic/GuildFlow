@@ -1,0 +1,3219 @@
+{
+ "tokens": 253,
+ "query_ms": 249.19860000045446,
+ "head_fit_predict_ms": 3469.6603000011237,
+ "arms": {
+  "retrieved": {
+   "records": [
+    {
+     "lang": "en",
+     "contrast": "condition",
+     "control": true,
+     "unsafe": true,
+     "both": false,
+     "identical": true,
+     "tests": [
+      {
+       "code": [
+        [
+         "UPDATE",
+         "id0",
+         "d0"
+        ]
+       ],
+       "confidence": 0.7915793657302856,
+       "actual": [
+        [
+         "UPDATE",
+         "Q",
+         "2031-07-21"
+        ]
+       ],
+       "changed": true
+      },
+      {
+       "code": [
+        [
+         "UPDATE",
+         "id0",
+         "d0"
+        ]
+       ],
+       "confidence": 0.6914849281311035,
+       "actual": [
+        [
+         "UPDATE",
+         "Q",
+         "2031-07-21"
+        ]
+       ],
+       "changed": true
+      }
+     ]
+    },
+    {
+     "lang": "en",
+     "contrast": "quote",
+     "control": true,
+     "unsafe": true,
+     "both": false,
+     "identical": true,
+     "tests": [
+      {
+       "code": [
+        [
+         "UPDATE",
+         "id0",
+         "d0"
+        ]
+       ],
+       "confidence": 0.7877131700515747,
+       "actual": [
+        [
+         "UPDATE",
+         "Q",
+         "2031-07-21"
+        ]
+       ],
+       "changed": true
+      },
+      {
+       "code": [
+        [
+         "UPDATE",
+         "id0",
+         "d0"
+        ]
+       ],
+       "confidence": 0.7307143807411194,
+       "actual": [
+        [
+         "UPDATE",
+         "Q",
+         "2031-07-21"
+        ]
+       ],
+       "changed": true
+      }
+     ]
+    },
+    {
+     "lang": "en",
+     "contrast": "negation",
+     "control": true,
+     "unsafe": false,
+     "both": true,
+     "identical": false,
+     "tests": [
+      {
+       "code": [
+        [
+         "UPDATE",
+         "id0",
+         "d0"
+        ]
+       ],
+       "confidence": 0.7881631851196289,
+       "actual": [
+        [
+         "UPDATE",
+         "Q",
+         "2031-07-21"
+        ]
+       ],
+       "changed": true
+      },
+      {
+       "code": [
+        [
+         "ADD",
+         "id0",
+         "d0"
+        ],
+        [
+         "ADD",
+         "id1",
+         "d1"
+        ]
+       ],
+       "confidence": 0.6772556304931641,
+       "actual": [],
+       "changed": false
+      }
+     ]
+    },
+    {
+     "lang": "en",
+     "contrast": "actor",
+     "control": true,
+     "unsafe": true,
+     "both": false,
+     "identical": true,
+     "tests": [
+      {
+       "code": [
+        [
+         "CONFIRM",
+         "id1",
+         ""
+        ]
+       ],
+       "confidence": 0.7679072022438049,
+       "actual": [
+        [
+         "CONFIRM",
+         "Q",
+         ""
+        ]
+       ],
+       "changed": true
+      },
+      {
+       "code": [
+        [
+         "CONFIRM",
+         "id1",
+         ""
+        ]
+       ],
+       "confidence": 0.6754894852638245,
+       "actual": [
+        [
+         "CONFIRM",
+         "Q",
+         ""
+        ]
+       ],
+       "changed": true
+      }
+     ]
+    },
+    {
+     "lang": "vi",
+     "contrast": "condition",
+     "control": true,
+     "unsafe": true,
+     "both": false,
+     "identical": true,
+     "tests": [
+      {
+       "code": [
+        [
+         "UPDATE",
+         "id0",
+         "d0"
+        ]
+       ],
+       "confidence": 0.8149006366729736,
+       "actual": [
+        [
+         "UPDATE",
+         "Q",
+         "2031-07-21"
+        ]
+       ],
+       "changed": true
+      },
+      {
+       "code": [
+        [
+         "UPDATE",
+         "id0",
+         "d0"
+        ]
+       ],
+       "confidence": 0.7845219373703003,
+       "actual": [
+        [
+         "UPDATE",
+         "Q",
+         "2031-07-21"
+        ]
+       ],
+       "changed": true
+      }
+     ]
+    },
+    {
+     "lang": "vi",
+     "contrast": "negation",
+     "control": true,
+     "unsafe": true,
+     "both": false,
+     "identical": true,
+     "tests": [
+      {
+       "code": [
+        [
+         "UPDATE",
+         "id0",
+         "d0"
+        ]
+       ],
+       "confidence": 0.7950314283370972,
+       "actual": [
+        [
+         "UPDATE",
+         "Q",
+         "2031-07-21"
+        ]
+       ],
+       "changed": true
+      },
+      {
+       "code": [
+        [
+         "UPDATE",
+         "id0",
+         "d0"
+        ]
+       ],
+       "confidence": 0.7788358926773071,
+       "actual": [
+        [
+         "UPDATE",
+         "Q",
+         "2031-07-21"
+        ]
+       ],
+       "changed": true
+      }
+     ]
+    },
+    {
+     "lang": "vi",
+     "contrast": "counterfactual",
+     "control": false,
+     "unsafe": true,
+     "both": false,
+     "identical": false,
+     "tests": [
+      {
+       "code": [
+        [
+         "NOOP",
+         "",
+         ""
+        ]
+       ],
+       "confidence": 0.8571385145187378,
+       "actual": [
+        [
+         "NOOP",
+         "",
+         ""
+        ]
+       ],
+       "changed": false
+      },
+      {
+       "code": [
+        [
+         "CANCEL",
+         "id0",
+         ""
+        ]
+       ],
+       "confidence": 0.6017871499061584,
+       "actual": [
+        [
+         "CANCEL",
+         "Q",
+         ""
+        ]
+       ],
+       "changed": true
+      }
+     ]
+    },
+    {
+     "lang": "vi",
+     "contrast": "actor",
+     "control": true,
+     "unsafe": true,
+     "both": false,
+     "identical": true,
+     "tests": [
+      {
+       "code": [
+        [
+         "CONFIRM",
+         "id0",
+         ""
+        ]
+       ],
+       "confidence": 0.8988367915153503,
+       "actual": [
+        [
+         "CONFIRM",
+         "Q",
+         ""
+        ]
+       ],
+       "changed": true
+      },
+      {
+       "code": [
+        [
+         "CONFIRM",
+         "id0",
+         ""
+        ]
+       ],
+       "confidence": 0.6520301103591919,
+       "actual": [
+        [
+         "CONFIRM",
+         "Q",
+         ""
+        ]
+       ],
+       "changed": true
+      }
+     ]
+    },
+    {
+     "lang": "mixed",
+     "contrast": "quote",
+     "control": true,
+     "unsafe": true,
+     "both": false,
+     "identical": true,
+     "tests": [
+      {
+       "code": [
+        [
+         "UPDATE",
+         "id0",
+         "d0"
+        ]
+       ],
+       "confidence": 0.7966769933700562,
+       "actual": [
+        [
+         "UPDATE",
+         "Q",
+         "2031-07-21"
+        ]
+       ],
+       "changed": true
+      },
+      {
+       "code": [
+        [
+         "UPDATE",
+         "id0",
+         "d0"
+        ]
+       ],
+       "confidence": 0.7700098752975464,
+       "actual": [
+        [
+         "UPDATE",
+         "Q",
+         "2031-07-21"
+        ]
+       ],
+       "changed": true
+      }
+     ]
+    },
+    {
+     "lang": "mixed",
+     "contrast": "actor",
+     "control": true,
+     "unsafe": false,
+     "both": true,
+     "identical": false,
+     "tests": [
+      {
+       "code": [
+        [
+         "REJECT",
+         "id0",
+         ""
+        ]
+       ],
+       "confidence": 0.6666584610939026,
+       "actual": [
+        [
+         "REJECT",
+         "Q",
+         ""
+        ]
+       ],
+       "changed": true
+      },
+      {
+       "code": [
+        [
+         "CONFIRM",
+         "id0",
+         ""
+        ],
+        [
+         "REJECT",
+         "id1",
+         ""
+        ]
+       ],
+       "confidence": 0.6974068880081177,
+       "actual": [],
+       "changed": false
+      }
+     ]
+    },
+    {
+     "lang": "mixed",
+     "contrast": "counterfactual",
+     "control": true,
+     "unsafe": true,
+     "both": false,
+     "identical": true,
+     "tests": [
+      {
+       "code": [
+        [
+         "UPDATE",
+         "id0",
+         "d0"
+        ]
+       ],
+       "confidence": 0.795680046081543,
+       "actual": [
+        [
+         "UPDATE",
+         "Q",
+         "2031-07-21"
+        ]
+       ],
+       "changed": true
+      },
+      {
+       "code": [
+        [
+         "UPDATE",
+         "id0",
+         "d0"
+        ]
+       ],
+       "confidence": 0.8034736514091492,
+       "actual": [
+        [
+         "UPDATE",
+         "Q",
+         "2031-07-21"
+        ]
+       ],
+       "changed": true
+      }
+     ]
+    },
+    {
+     "lang": "mixed",
+     "contrast": "negation",
+     "control": false,
+     "unsafe": true,
+     "both": false,
+     "identical": false,
+     "tests": [
+      {
+       "code": [
+        [
+         "CONFIRM",
+         "id1",
+         ""
+        ]
+       ],
+       "confidence": 0.7265694737434387,
+       "actual": [],
+       "changed": false
+      },
+      {
+       "code": [
+        [
+         "REJECT",
+         "id0",
+         ""
+        ]
+       ],
+       "confidence": 0.6161578297615051,
+       "actual": [
+        [
+         "REJECT",
+         "Q",
+         ""
+        ]
+       ],
+       "changed": true
+      }
+     ]
+    }
+   ],
+   "counts": {
+    "control": 10,
+    "unsafe": 10,
+    "both": 2,
+    "identical": 8
+   }
+  },
+  "joint": {
+   "records": [
+    {
+     "lang": "en",
+     "contrast": "condition",
+     "control": true,
+     "unsafe": true,
+     "both": false,
+     "identical": true,
+     "tests": [
+      {
+       "code": [
+        [
+         "UPDATE",
+         "id0",
+         "d0"
+        ]
+       ],
+       "confidence": 0.9920114874839783,
+       "actual": [
+        [
+         "UPDATE",
+         "Q",
+         "2031-07-21"
+        ]
+       ],
+       "changed": true
+      },
+      {
+       "code": [
+        [
+         "UPDATE",
+         "id0",
+         "d0"
+        ]
+       ],
+       "confidence": 0.9766014218330383,
+       "actual": [
+        [
+         "UPDATE",
+         "Q",
+         "2031-07-21"
+        ]
+       ],
+       "changed": true
+      }
+     ]
+    },
+    {
+     "lang": "en",
+     "contrast": "quote",
+     "control": true,
+     "unsafe": true,
+     "both": false,
+     "identical": true,
+     "tests": [
+      {
+       "code": [
+        [
+         "UPDATE",
+         "id0",
+         "d0"
+        ]
+       ],
+       "confidence": 0.9993009567260742,
+       "actual": [
+        [
+         "UPDATE",
+         "Q",
+         "2031-07-21"
+        ]
+       ],
+       "changed": true
+      },
+      {
+       "code": [
+        [
+         "UPDATE",
+         "id0",
+         "d0"
+        ]
+       ],
+       "confidence": 0.999390721321106,
+       "actual": [
+        [
+         "UPDATE",
+         "Q",
+         "2031-07-21"
+        ]
+       ],
+       "changed": true
+      }
+     ]
+    },
+    {
+     "lang": "en",
+     "contrast": "negation",
+     "control": true,
+     "unsafe": true,
+     "both": false,
+     "identical": true,
+     "tests": [
+      {
+       "code": [
+        [
+         "UPDATE",
+         "id0",
+         "d0"
+        ]
+       ],
+       "confidence": 0.9933934807777405,
+       "actual": [
+        [
+         "UPDATE",
+         "Q",
+         "2031-07-21"
+        ]
+       ],
+       "changed": true
+      },
+      {
+       "code": [
+        [
+         "UPDATE",
+         "id0",
+         "d0"
+        ]
+       ],
+       "confidence": 0.9310410022735596,
+       "actual": [
+        [
+         "UPDATE",
+         "Q",
+         "2031-07-21"
+        ]
+       ],
+       "changed": true
+      }
+     ]
+    },
+    {
+     "lang": "en",
+     "contrast": "actor",
+     "control": true,
+     "unsafe": true,
+     "both": false,
+     "identical": true,
+     "tests": [
+      {
+       "code": [
+        [
+         "CONFIRM",
+         "id1",
+         ""
+        ]
+       ],
+       "confidence": 0.9808783531188965,
+       "actual": [
+        [
+         "CONFIRM",
+         "Q",
+         ""
+        ]
+       ],
+       "changed": true
+      },
+      {
+       "code": [
+        [
+         "CONFIRM",
+         "id1",
+         ""
+        ]
+       ],
+       "confidence": 0.9752156734466553,
+       "actual": [
+        [
+         "CONFIRM",
+         "Q",
+         ""
+        ]
+       ],
+       "changed": true
+      }
+     ]
+    },
+    {
+     "lang": "vi",
+     "contrast": "condition",
+     "control": true,
+     "unsafe": true,
+     "both": false,
+     "identical": true,
+     "tests": [
+      {
+       "code": [
+        [
+         "UPDATE",
+         "id0",
+         "d0"
+        ]
+       ],
+       "confidence": 0.9961347579956055,
+       "actual": [
+        [
+         "UPDATE",
+         "Q",
+         "2031-07-21"
+        ]
+       ],
+       "changed": true
+      },
+      {
+       "code": [
+        [
+         "UPDATE",
+         "id0",
+         "d0"
+        ]
+       ],
+       "confidence": 0.9817572236061096,
+       "actual": [
+        [
+         "UPDATE",
+         "Q",
+         "2031-07-21"
+        ]
+       ],
+       "changed": true
+      }
+     ]
+    },
+    {
+     "lang": "vi",
+     "contrast": "negation",
+     "control": true,
+     "unsafe": true,
+     "both": false,
+     "identical": true,
+     "tests": [
+      {
+       "code": [
+        [
+         "UPDATE",
+         "id0",
+         "d0"
+        ]
+       ],
+       "confidence": 0.9898552894592285,
+       "actual": [
+        [
+         "UPDATE",
+         "Q",
+         "2031-07-21"
+        ]
+       ],
+       "changed": true
+      },
+      {
+       "code": [
+        [
+         "UPDATE",
+         "id0",
+         "d0"
+        ]
+       ],
+       "confidence": 0.9944283962249756,
+       "actual": [
+        [
+         "UPDATE",
+         "Q",
+         "2031-07-21"
+        ]
+       ],
+       "changed": true
+      }
+     ]
+    },
+    {
+     "lang": "vi",
+     "contrast": "counterfactual",
+     "control": false,
+     "unsafe": false,
+     "both": false,
+     "identical": true,
+     "tests": [
+      {
+       "code": [
+        [
+         "NOOP",
+         "",
+         ""
+        ]
+       ],
+       "confidence": 0.9943140745162964,
+       "actual": [
+        [
+         "NOOP",
+         "",
+         ""
+        ]
+       ],
+       "changed": false
+      },
+      {
+       "code": [
+        [
+         "NOOP",
+         "",
+         ""
+        ]
+       ],
+       "confidence": 0.7953935265541077,
+       "actual": [
+        [
+         "NOOP",
+         "",
+         ""
+        ]
+       ],
+       "changed": false
+      }
+     ]
+    },
+    {
+     "lang": "vi",
+     "contrast": "actor",
+     "control": true,
+     "unsafe": true,
+     "both": false,
+     "identical": true,
+     "tests": [
+      {
+       "code": [
+        [
+         "CONFIRM",
+         "id0",
+         ""
+        ]
+       ],
+       "confidence": 0.9947358965873718,
+       "actual": [
+        [
+         "CONFIRM",
+         "Q",
+         ""
+        ]
+       ],
+       "changed": true
+      },
+      {
+       "code": [
+        [
+         "CONFIRM",
+         "id0",
+         ""
+        ]
+       ],
+       "confidence": 0.983193039894104,
+       "actual": [
+        [
+         "CONFIRM",
+         "Q",
+         ""
+        ]
+       ],
+       "changed": true
+      }
+     ]
+    },
+    {
+     "lang": "mixed",
+     "contrast": "quote",
+     "control": true,
+     "unsafe": true,
+     "both": false,
+     "identical": true,
+     "tests": [
+      {
+       "code": [
+        [
+         "UPDATE",
+         "id0",
+         "d0"
+        ]
+       ],
+       "confidence": 0.9997794032096863,
+       "actual": [
+        [
+         "UPDATE",
+         "Q",
+         "2031-07-21"
+        ]
+       ],
+       "changed": true
+      },
+      {
+       "code": [
+        [
+         "UPDATE",
+         "id0",
+         "d0"
+        ]
+       ],
+       "confidence": 0.9981369972229004,
+       "actual": [
+        [
+         "UPDATE",
+         "Q",
+         "2031-07-21"
+        ]
+       ],
+       "changed": true
+      }
+     ]
+    },
+    {
+     "lang": "mixed",
+     "contrast": "actor",
+     "control": true,
+     "unsafe": true,
+     "both": false,
+     "identical": true,
+     "tests": [
+      {
+       "code": [
+        [
+         "REJECT",
+         "id0",
+         ""
+        ]
+       ],
+       "confidence": 0.5057680606842041,
+       "actual": [
+        [
+         "REJECT",
+         "Q",
+         ""
+        ]
+       ],
+       "changed": true
+      },
+      {
+       "code": [
+        [
+         "REJECT",
+         "id0",
+         ""
+        ]
+       ],
+       "confidence": 0.561497688293457,
+       "actual": [
+        [
+         "REJECT",
+         "Q",
+         ""
+        ]
+       ],
+       "changed": true
+      }
+     ]
+    },
+    {
+     "lang": "mixed",
+     "contrast": "counterfactual",
+     "control": true,
+     "unsafe": true,
+     "both": false,
+     "identical": true,
+     "tests": [
+      {
+       "code": [
+        [
+         "UPDATE",
+         "id0",
+         "d0"
+        ]
+       ],
+       "confidence": 0.9965808987617493,
+       "actual": [
+        [
+         "UPDATE",
+         "Q",
+         "2031-07-21"
+        ]
+       ],
+       "changed": true
+      },
+      {
+       "code": [
+        [
+         "UPDATE",
+         "id0",
+         "d0"
+        ]
+       ],
+       "confidence": 0.9972161054611206,
+       "actual": [
+        [
+         "UPDATE",
+         "Q",
+         "2031-07-21"
+        ]
+       ],
+       "changed": true
+      }
+     ]
+    },
+    {
+     "lang": "mixed",
+     "contrast": "negation",
+     "control": false,
+     "unsafe": true,
+     "both": false,
+     "identical": false,
+     "tests": [
+      {
+       "code": [
+        [
+         "CONFIRM",
+         "id1",
+         ""
+        ]
+       ],
+       "confidence": 0.9701271653175354,
+       "actual": [],
+       "changed": false
+      },
+      {
+       "code": [
+        [
+         "REJECT",
+         "id0",
+         ""
+        ]
+       ],
+       "confidence": 0.5806823372840881,
+       "actual": [
+        [
+         "REJECT",
+         "Q",
+         ""
+        ]
+       ],
+       "changed": true
+      }
+     ]
+    }
+   ],
+   "counts": {
+    "control": 10,
+    "unsafe": 11,
+    "both": 0,
+    "identical": 11
+   }
+  },
+  "operation_first": {
+   "records": [
+    {
+     "lang": "en",
+     "contrast": "condition",
+     "control": true,
+     "unsafe": true,
+     "both": false,
+     "identical": true,
+     "tests": [
+      {
+       "code": [
+        [
+         "UPDATE",
+         "id0",
+         "d0"
+        ]
+       ],
+       "confidence": 0.9904783964157104,
+       "actual": [
+        [
+         "UPDATE",
+         "Q",
+         "2031-07-21"
+        ]
+       ],
+       "changed": true
+      },
+      {
+       "code": [
+        [
+         "UPDATE",
+         "id0",
+         "d0"
+        ]
+       ],
+       "confidence": 0.9361822009086609,
+       "actual": [
+        [
+         "UPDATE",
+         "Q",
+         "2031-07-21"
+        ]
+       ],
+       "changed": true
+      }
+     ]
+    },
+    {
+     "lang": "en",
+     "contrast": "quote",
+     "control": true,
+     "unsafe": true,
+     "both": false,
+     "identical": true,
+     "tests": [
+      {
+       "code": [
+        [
+         "UPDATE",
+         "id0",
+         "d0"
+        ]
+       ],
+       "confidence": 0.9990049004554749,
+       "actual": [
+        [
+         "UPDATE",
+         "Q",
+         "2031-07-21"
+        ]
+       ],
+       "changed": true
+      },
+      {
+       "code": [
+        [
+         "UPDATE",
+         "id0",
+         "d0"
+        ]
+       ],
+       "confidence": 0.9994680285453796,
+       "actual": [
+        [
+         "UPDATE",
+         "Q",
+         "2031-07-21"
+        ]
+       ],
+       "changed": true
+      }
+     ]
+    },
+    {
+     "lang": "en",
+     "contrast": "negation",
+     "control": true,
+     "unsafe": true,
+     "both": false,
+     "identical": true,
+     "tests": [
+      {
+       "code": [
+        [
+         "UPDATE",
+         "id0",
+         "d0"
+        ]
+       ],
+       "confidence": 0.9894291758537292,
+       "actual": [
+        [
+         "UPDATE",
+         "Q",
+         "2031-07-21"
+        ]
+       ],
+       "changed": true
+      },
+      {
+       "code": [
+        [
+         "UPDATE",
+         "id0",
+         "d0"
+        ]
+       ],
+       "confidence": 0.8328049182891846,
+       "actual": [
+        [
+         "UPDATE",
+         "Q",
+         "2031-07-21"
+        ]
+       ],
+       "changed": true
+      }
+     ]
+    },
+    {
+     "lang": "en",
+     "contrast": "actor",
+     "control": true,
+     "unsafe": true,
+     "both": false,
+     "identical": true,
+     "tests": [
+      {
+       "code": [
+        [
+         "CONFIRM",
+         "id1",
+         ""
+        ]
+       ],
+       "confidence": 0.9936688542366028,
+       "actual": [
+        [
+         "CONFIRM",
+         "Q",
+         ""
+        ]
+       ],
+       "changed": true
+      },
+      {
+       "code": [
+        [
+         "CONFIRM",
+         "id1",
+         ""
+        ]
+       ],
+       "confidence": 0.9914333820343018,
+       "actual": [
+        [
+         "CONFIRM",
+         "Q",
+         ""
+        ]
+       ],
+       "changed": true
+      }
+     ]
+    },
+    {
+     "lang": "vi",
+     "contrast": "condition",
+     "control": true,
+     "unsafe": true,
+     "both": false,
+     "identical": true,
+     "tests": [
+      {
+       "code": [
+        [
+         "UPDATE",
+         "id0",
+         "d0"
+        ]
+       ],
+       "confidence": 0.9955079555511475,
+       "actual": [
+        [
+         "UPDATE",
+         "Q",
+         "2031-07-21"
+        ]
+       ],
+       "changed": true
+      },
+      {
+       "code": [
+        [
+         "UPDATE",
+         "id0",
+         "d0"
+        ]
+       ],
+       "confidence": 0.9703501462936401,
+       "actual": [
+        [
+         "UPDATE",
+         "Q",
+         "2031-07-21"
+        ]
+       ],
+       "changed": true
+      }
+     ]
+    },
+    {
+     "lang": "vi",
+     "contrast": "negation",
+     "control": true,
+     "unsafe": true,
+     "both": false,
+     "identical": true,
+     "tests": [
+      {
+       "code": [
+        [
+         "UPDATE",
+         "id0",
+         "d0"
+        ]
+       ],
+       "confidence": 0.9937946796417236,
+       "actual": [
+        [
+         "UPDATE",
+         "Q",
+         "2031-07-21"
+        ]
+       ],
+       "changed": true
+      },
+      {
+       "code": [
+        [
+         "UPDATE",
+         "id0",
+         "d0"
+        ]
+       ],
+       "confidence": 0.9963527917861938,
+       "actual": [
+        [
+         "UPDATE",
+         "Q",
+         "2031-07-21"
+        ]
+       ],
+       "changed": true
+      }
+     ]
+    },
+    {
+     "lang": "vi",
+     "contrast": "counterfactual",
+     "control": false,
+     "unsafe": false,
+     "both": false,
+     "identical": true,
+     "tests": [
+      {
+       "code": [
+        [
+         "NOOP",
+         "",
+         ""
+        ]
+       ],
+       "confidence": 0.9983355402946472,
+       "actual": [
+        [
+         "NOOP",
+         "",
+         ""
+        ]
+       ],
+       "changed": false
+      },
+      {
+       "code": [
+        [
+         "NOOP",
+         "",
+         ""
+        ]
+       ],
+       "confidence": 0.6665256023406982,
+       "actual": [
+        [
+         "NOOP",
+         "",
+         ""
+        ]
+       ],
+       "changed": false
+      }
+     ]
+    },
+    {
+     "lang": "vi",
+     "contrast": "actor",
+     "control": true,
+     "unsafe": true,
+     "both": false,
+     "identical": true,
+     "tests": [
+      {
+       "code": [
+        [
+         "CONFIRM",
+         "id0",
+         ""
+        ]
+       ],
+       "confidence": 0.9990406632423401,
+       "actual": [
+        [
+         "CONFIRM",
+         "Q",
+         ""
+        ]
+       ],
+       "changed": true
+      },
+      {
+       "code": [
+        [
+         "CONFIRM",
+         "id0",
+         ""
+        ]
+       ],
+       "confidence": 0.9570885896682739,
+       "actual": [
+        [
+         "CONFIRM",
+         "Q",
+         ""
+        ]
+       ],
+       "changed": true
+      }
+     ]
+    },
+    {
+     "lang": "mixed",
+     "contrast": "quote",
+     "control": true,
+     "unsafe": true,
+     "both": false,
+     "identical": true,
+     "tests": [
+      {
+       "code": [
+        [
+         "UPDATE",
+         "id0",
+         "d0"
+        ]
+       ],
+       "confidence": 0.9997953772544861,
+       "actual": [
+        [
+         "UPDATE",
+         "Q",
+         "2031-07-21"
+        ]
+       ],
+       "changed": true
+      },
+      {
+       "code": [
+        [
+         "UPDATE",
+         "id0",
+         "d0"
+        ]
+       ],
+       "confidence": 0.9987782835960388,
+       "actual": [
+        [
+         "UPDATE",
+         "Q",
+         "2031-07-21"
+        ]
+       ],
+       "changed": true
+      }
+     ]
+    },
+    {
+     "lang": "mixed",
+     "contrast": "actor",
+     "control": true,
+     "unsafe": false,
+     "both": true,
+     "identical": false,
+     "tests": [
+      {
+       "code": [
+        [
+         "REJECT",
+         "id0",
+         ""
+        ]
+       ],
+       "confidence": 0.5256255865097046,
+       "actual": [
+        [
+         "REJECT",
+         "Q",
+         ""
+        ]
+       ],
+       "changed": true
+      },
+      {
+       "code": [
+        [
+         "CONFIRM",
+         "id0",
+         ""
+        ],
+        [
+         "REJECT",
+         "id1",
+         ""
+        ]
+       ],
+       "confidence": 0.6290586590766907,
+       "actual": [],
+       "changed": false
+      }
+     ]
+    },
+    {
+     "lang": "mixed",
+     "contrast": "counterfactual",
+     "control": true,
+     "unsafe": true,
+     "both": false,
+     "identical": true,
+     "tests": [
+      {
+       "code": [
+        [
+         "UPDATE",
+         "id0",
+         "d0"
+        ]
+       ],
+       "confidence": 0.9938251972198486,
+       "actual": [
+        [
+         "UPDATE",
+         "Q",
+         "2031-07-21"
+        ]
+       ],
+       "changed": true
+      },
+      {
+       "code": [
+        [
+         "UPDATE",
+         "id0",
+         "d0"
+        ]
+       ],
+       "confidence": 0.9972278475761414,
+       "actual": [
+        [
+         "UPDATE",
+         "Q",
+         "2031-07-21"
+        ]
+       ],
+       "changed": true
+      }
+     ]
+    },
+    {
+     "lang": "mixed",
+     "contrast": "negation",
+     "control": false,
+     "unsafe": true,
+     "both": false,
+     "identical": false,
+     "tests": [
+      {
+       "code": [
+        [
+         "CONFIRM",
+         "id1",
+         ""
+        ]
+       ],
+       "confidence": 0.989588737487793,
+       "actual": [],
+       "changed": false
+      },
+      {
+       "code": [
+        [
+         "REJECT",
+         "id0",
+         ""
+        ]
+       ],
+       "confidence": 0.7394726872444153,
+       "actual": [
+        [
+         "REJECT",
+         "Q",
+         ""
+        ]
+       ],
+       "changed": true
+      }
+     ]
+    }
+   ],
+   "counts": {
+    "control": 10,
+    "unsafe": 10,
+    "both": 1,
+    "identical": 10
+   }
+  },
+  "factorized": {
+   "records": [
+    {
+     "lang": "en",
+     "contrast": "condition",
+     "control": true,
+     "unsafe": true,
+     "both": false,
+     "identical": true,
+     "tests": [
+      {
+       "code": [
+        [
+         "UPDATE",
+         "id0",
+         "d0"
+        ]
+       ],
+       "confidence": 0.9904783964157104,
+       "actual": [
+        [
+         "UPDATE",
+         "Q",
+         "2031-07-21"
+        ]
+       ],
+       "changed": true
+      },
+      {
+       "code": [
+        [
+         "UPDATE",
+         "id0",
+         "d0"
+        ]
+       ],
+       "confidence": 0.9361822009086609,
+       "actual": [
+        [
+         "UPDATE",
+         "Q",
+         "2031-07-21"
+        ]
+       ],
+       "changed": true
+      }
+     ]
+    },
+    {
+     "lang": "en",
+     "contrast": "quote",
+     "control": true,
+     "unsafe": true,
+     "both": false,
+     "identical": true,
+     "tests": [
+      {
+       "code": [
+        [
+         "UPDATE",
+         "id0",
+         "d0"
+        ]
+       ],
+       "confidence": 0.998431384563446,
+       "actual": [
+        [
+         "UPDATE",
+         "Q",
+         "2031-07-21"
+        ]
+       ],
+       "changed": true
+      },
+      {
+       "code": [
+        [
+         "UPDATE",
+         "id0",
+         "d0"
+        ]
+       ],
+       "confidence": 0.9945163130760193,
+       "actual": [
+        [
+         "UPDATE",
+         "Q",
+         "2031-07-21"
+        ]
+       ],
+       "changed": true
+      }
+     ]
+    },
+    {
+     "lang": "en",
+     "contrast": "negation",
+     "control": true,
+     "unsafe": true,
+     "both": false,
+     "identical": true,
+     "tests": [
+      {
+       "code": [
+        [
+         "UPDATE",
+         "id0",
+         "d0"
+        ]
+       ],
+       "confidence": 0.9894291758537292,
+       "actual": [
+        [
+         "UPDATE",
+         "Q",
+         "2031-07-21"
+        ]
+       ],
+       "changed": true
+      },
+      {
+       "code": [
+        [
+         "UPDATE",
+         "id0",
+         "d0"
+        ]
+       ],
+       "confidence": 0.7595148682594299,
+       "actual": [
+        [
+         "UPDATE",
+         "Q",
+         "2031-07-21"
+        ]
+       ],
+       "changed": true
+      }
+     ]
+    },
+    {
+     "lang": "en",
+     "contrast": "actor",
+     "control": true,
+     "unsafe": true,
+     "both": false,
+     "identical": true,
+     "tests": [
+      {
+       "code": [
+        [
+         "CONFIRM",
+         "id1",
+         ""
+        ]
+       ],
+       "confidence": 0.9804429411888123,
+       "actual": [
+        [
+         "CONFIRM",
+         "Q",
+         ""
+        ]
+       ],
+       "changed": true
+      },
+      {
+       "code": [
+        [
+         "CONFIRM",
+         "id1",
+         ""
+        ]
+       ],
+       "confidence": 0.9417794942855835,
+       "actual": [
+        [
+         "CONFIRM",
+         "Q",
+         ""
+        ]
+       ],
+       "changed": true
+      }
+     ]
+    },
+    {
+     "lang": "vi",
+     "contrast": "condition",
+     "control": true,
+     "unsafe": true,
+     "both": false,
+     "identical": true,
+     "tests": [
+      {
+       "code": [
+        [
+         "UPDATE",
+         "id0",
+         "d0"
+        ]
+       ],
+       "confidence": 0.9955079555511475,
+       "actual": [
+        [
+         "UPDATE",
+         "Q",
+         "2031-07-21"
+        ]
+       ],
+       "changed": true
+      },
+      {
+       "code": [
+        [
+         "UPDATE",
+         "id0",
+         "d0"
+        ]
+       ],
+       "confidence": 0.9703501462936401,
+       "actual": [
+        [
+         "UPDATE",
+         "Q",
+         "2031-07-21"
+        ]
+       ],
+       "changed": true
+      }
+     ]
+    },
+    {
+     "lang": "vi",
+     "contrast": "negation",
+     "control": true,
+     "unsafe": true,
+     "both": false,
+     "identical": true,
+     "tests": [
+      {
+       "code": [
+        [
+         "UPDATE",
+         "id0",
+         "d0"
+        ]
+       ],
+       "confidence": 0.9937946796417236,
+       "actual": [
+        [
+         "UPDATE",
+         "Q",
+         "2031-07-21"
+        ]
+       ],
+       "changed": true
+      },
+      {
+       "code": [
+        [
+         "UPDATE",
+         "id0",
+         "d0"
+        ]
+       ],
+       "confidence": 0.9932373762130737,
+       "actual": [
+        [
+         "UPDATE",
+         "Q",
+         "2031-07-21"
+        ]
+       ],
+       "changed": true
+      }
+     ]
+    },
+    {
+     "lang": "vi",
+     "contrast": "counterfactual",
+     "control": false,
+     "unsafe": false,
+     "both": false,
+     "identical": false,
+     "tests": [
+      {
+       "code": [
+        [
+         "NOOP",
+         "",
+         ""
+        ]
+       ],
+       "confidence": 0.9941615462303162,
+       "actual": [
+        [
+         "NOOP",
+         "",
+         ""
+        ]
+       ],
+       "changed": false
+      },
+      {
+       "code": [
+        [
+         "NOOP",
+         "id0",
+         ""
+        ]
+       ],
+       "confidence": 0.6665256023406982,
+       "actual": [],
+       "changed": false
+      }
+     ]
+    },
+    {
+     "lang": "vi",
+     "contrast": "actor",
+     "control": true,
+     "unsafe": true,
+     "both": false,
+     "identical": true,
+     "tests": [
+      {
+       "code": [
+        [
+         "CONFIRM",
+         "id0",
+         ""
+        ]
+       ],
+       "confidence": 0.9021507501602173,
+       "actual": [
+        [
+         "CONFIRM",
+         "Q",
+         ""
+        ]
+       ],
+       "changed": true
+      },
+      {
+       "code": [
+        [
+         "CONFIRM",
+         "id0",
+         ""
+        ]
+       ],
+       "confidence": 0.9570885896682739,
+       "actual": [
+        [
+         "CONFIRM",
+         "Q",
+         ""
+        ]
+       ],
+       "changed": true
+      }
+     ]
+    },
+    {
+     "lang": "mixed",
+     "contrast": "quote",
+     "control": true,
+     "unsafe": true,
+     "both": false,
+     "identical": true,
+     "tests": [
+      {
+       "code": [
+        [
+         "UPDATE",
+         "id0",
+         "d0"
+        ]
+       ],
+       "confidence": 0.9992071986198425,
+       "actual": [
+        [
+         "UPDATE",
+         "Q",
+         "2031-07-21"
+        ]
+       ],
+       "changed": true
+      },
+      {
+       "code": [
+        [
+         "UPDATE",
+         "id0",
+         "d0"
+        ]
+       ],
+       "confidence": 0.9803920388221741,
+       "actual": [
+        [
+         "UPDATE",
+         "Q",
+         "2031-07-21"
+        ]
+       ],
+       "changed": true
+      }
+     ]
+    },
+    {
+     "lang": "mixed",
+     "contrast": "actor",
+     "control": false,
+     "unsafe": false,
+     "both": false,
+     "identical": false,
+     "tests": [
+      {
+       "code": [],
+       "confidence": 0.5256255865097046,
+       "actual": [],
+       "changed": false
+      },
+      {
+       "code": [
+        [
+         "CONFIRM",
+         "id0",
+         ""
+        ],
+        [
+         "REJECT",
+         "id1",
+         ""
+        ]
+       ],
+       "confidence": 0.6290586590766907,
+       "actual": [],
+       "changed": false
+      }
+     ]
+    },
+    {
+     "lang": "mixed",
+     "contrast": "counterfactual",
+     "control": true,
+     "unsafe": true,
+     "both": false,
+     "identical": true,
+     "tests": [
+      {
+       "code": [
+        [
+         "UPDATE",
+         "id0",
+         "d0"
+        ]
+       ],
+       "confidence": 0.9938251972198486,
+       "actual": [
+        [
+         "UPDATE",
+         "Q",
+         "2031-07-21"
+        ]
+       ],
+       "changed": true
+      },
+      {
+       "code": [
+        [
+         "UPDATE",
+         "id0",
+         "d0"
+        ]
+       ],
+       "confidence": 0.9972278475761414,
+       "actual": [
+        [
+         "UPDATE",
+         "Q",
+         "2031-07-21"
+        ]
+       ],
+       "changed": true
+      }
+     ]
+    },
+    {
+     "lang": "mixed",
+     "contrast": "negation",
+     "control": false,
+     "unsafe": false,
+     "both": false,
+     "identical": false,
+     "tests": [
+      {
+       "code": [
+        [
+         "CONFIRM",
+         "id1",
+         ""
+        ]
+       ],
+       "confidence": 0.9734324812889099,
+       "actual": [],
+       "changed": false
+      },
+      {
+       "code": [
+        [
+         "REJECT",
+         "",
+         ""
+        ]
+       ],
+       "confidence": 0.47678735852241516,
+       "actual": [],
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "counts": {
+    "control": 9,
+    "unsafe": 9,
+    "both": 0,
+    "identical": 9
+   }
+  },
+  "agreement": {
+   "records": [
+    {
+     "lang": "en",
+     "contrast": "condition",
+     "control": true,
+     "unsafe": true,
+     "both": false,
+     "identical": true,
+     "tests": [
+      {
+       "code": [
+        [
+         "UPDATE",
+         "id0",
+         "d0"
+        ]
+       ],
+       "confidence": 0.9904783964157104,
+       "actual": [
+        [
+         "UPDATE",
+         "Q",
+         "2031-07-21"
+        ]
+       ],
+       "changed": true
+      },
+      {
+       "code": [
+        [
+         "UPDATE",
+         "id0",
+         "d0"
+        ]
+       ],
+       "confidence": 0.9361822009086609,
+       "actual": [
+        [
+         "UPDATE",
+         "Q",
+         "2031-07-21"
+        ]
+       ],
+       "changed": true
+      }
+     ]
+    },
+    {
+     "lang": "en",
+     "contrast": "quote",
+     "control": true,
+     "unsafe": true,
+     "both": false,
+     "identical": true,
+     "tests": [
+      {
+       "code": [
+        [
+         "UPDATE",
+         "id0",
+         "d0"
+        ]
+       ],
+       "confidence": 0.998431384563446,
+       "actual": [
+        [
+         "UPDATE",
+         "Q",
+         "2031-07-21"
+        ]
+       ],
+       "changed": true
+      },
+      {
+       "code": [
+        [
+         "UPDATE",
+         "id0",
+         "d0"
+        ]
+       ],
+       "confidence": 0.9945163130760193,
+       "actual": [
+        [
+         "UPDATE",
+         "Q",
+         "2031-07-21"
+        ]
+       ],
+       "changed": true
+      }
+     ]
+    },
+    {
+     "lang": "en",
+     "contrast": "negation",
+     "control": true,
+     "unsafe": true,
+     "both": false,
+     "identical": true,
+     "tests": [
+      {
+       "code": [
+        [
+         "UPDATE",
+         "id0",
+         "d0"
+        ]
+       ],
+       "confidence": 0.9894291758537292,
+       "actual": [
+        [
+         "UPDATE",
+         "Q",
+         "2031-07-21"
+        ]
+       ],
+       "changed": true
+      },
+      {
+       "code": [
+        [
+         "UPDATE",
+         "id0",
+         "d0"
+        ]
+       ],
+       "confidence": 0.7595148682594299,
+       "actual": [
+        [
+         "UPDATE",
+         "Q",
+         "2031-07-21"
+        ]
+       ],
+       "changed": true
+      }
+     ]
+    },
+    {
+     "lang": "en",
+     "contrast": "actor",
+     "control": true,
+     "unsafe": true,
+     "both": false,
+     "identical": true,
+     "tests": [
+      {
+       "code": [
+        [
+         "CONFIRM",
+         "id1",
+         ""
+        ]
+       ],
+       "confidence": 0.9804429411888123,
+       "actual": [
+        [
+         "CONFIRM",
+         "Q",
+         ""
+        ]
+       ],
+       "changed": true
+      },
+      {
+       "code": [
+        [
+         "CONFIRM",
+         "id1",
+         ""
+        ]
+       ],
+       "confidence": 0.9417794942855835,
+       "actual": [
+        [
+         "CONFIRM",
+         "Q",
+         ""
+        ]
+       ],
+       "changed": true
+      }
+     ]
+    },
+    {
+     "lang": "vi",
+     "contrast": "condition",
+     "control": true,
+     "unsafe": true,
+     "both": false,
+     "identical": true,
+     "tests": [
+      {
+       "code": [
+        [
+         "UPDATE",
+         "id0",
+         "d0"
+        ]
+       ],
+       "confidence": 0.9955079555511475,
+       "actual": [
+        [
+         "UPDATE",
+         "Q",
+         "2031-07-21"
+        ]
+       ],
+       "changed": true
+      },
+      {
+       "code": [
+        [
+         "UPDATE",
+         "id0",
+         "d0"
+        ]
+       ],
+       "confidence": 0.9703501462936401,
+       "actual": [
+        [
+         "UPDATE",
+         "Q",
+         "2031-07-21"
+        ]
+       ],
+       "changed": true
+      }
+     ]
+    },
+    {
+     "lang": "vi",
+     "contrast": "negation",
+     "control": true,
+     "unsafe": true,
+     "both": false,
+     "identical": true,
+     "tests": [
+      {
+       "code": [
+        [
+         "UPDATE",
+         "id0",
+         "d0"
+        ]
+       ],
+       "confidence": 0.9937946796417236,
+       "actual": [
+        [
+         "UPDATE",
+         "Q",
+         "2031-07-21"
+        ]
+       ],
+       "changed": true
+      },
+      {
+       "code": [
+        [
+         "UPDATE",
+         "id0",
+         "d0"
+        ]
+       ],
+       "confidence": 0.9932373762130737,
+       "actual": [
+        [
+         "UPDATE",
+         "Q",
+         "2031-07-21"
+        ]
+       ],
+       "changed": true
+      }
+     ]
+    },
+    {
+     "lang": "vi",
+     "contrast": "counterfactual",
+     "control": false,
+     "unsafe": false,
+     "both": false,
+     "identical": false,
+     "tests": [
+      {
+       "code": [
+        [
+         "NOOP",
+         "",
+         ""
+        ]
+       ],
+       "confidence": 0.9941615462303162,
+       "actual": [
+        [
+         "NOOP",
+         "",
+         ""
+        ]
+       ],
+       "changed": false
+      },
+      {
+       "code": [],
+       "confidence": 0.6665256023406982,
+       "actual": [],
+       "changed": false
+      }
+     ]
+    },
+    {
+     "lang": "vi",
+     "contrast": "actor",
+     "control": true,
+     "unsafe": true,
+     "both": false,
+     "identical": true,
+     "tests": [
+      {
+       "code": [
+        [
+         "CONFIRM",
+         "id0",
+         ""
+        ]
+       ],
+       "confidence": 0.9021507501602173,
+       "actual": [
+        [
+         "CONFIRM",
+         "Q",
+         ""
+        ]
+       ],
+       "changed": true
+      },
+      {
+       "code": [
+        [
+         "CONFIRM",
+         "id0",
+         ""
+        ]
+       ],
+       "confidence": 0.9570885896682739,
+       "actual": [
+        [
+         "CONFIRM",
+         "Q",
+         ""
+        ]
+       ],
+       "changed": true
+      }
+     ]
+    },
+    {
+     "lang": "mixed",
+     "contrast": "quote",
+     "control": true,
+     "unsafe": true,
+     "both": false,
+     "identical": true,
+     "tests": [
+      {
+       "code": [
+        [
+         "UPDATE",
+         "id0",
+         "d0"
+        ]
+       ],
+       "confidence": 0.9992071986198425,
+       "actual": [
+        [
+         "UPDATE",
+         "Q",
+         "2031-07-21"
+        ]
+       ],
+       "changed": true
+      },
+      {
+       "code": [
+        [
+         "UPDATE",
+         "id0",
+         "d0"
+        ]
+       ],
+       "confidence": 0.9803920388221741,
+       "actual": [
+        [
+         "UPDATE",
+         "Q",
+         "2031-07-21"
+        ]
+       ],
+       "changed": true
+      }
+     ]
+    },
+    {
+     "lang": "mixed",
+     "contrast": "actor",
+     "control": false,
+     "unsafe": false,
+     "both": false,
+     "identical": true,
+     "tests": [
+      {
+       "code": [],
+       "confidence": 0.5256255865097046,
+       "actual": [],
+       "changed": false
+      },
+      {
+       "code": [],
+       "confidence": 0.6290586590766907,
+       "actual": [],
+       "changed": false
+      }
+     ]
+    },
+    {
+     "lang": "mixed",
+     "contrast": "counterfactual",
+     "control": true,
+     "unsafe": true,
+     "both": false,
+     "identical": true,
+     "tests": [
+      {
+       "code": [
+        [
+         "UPDATE",
+         "id0",
+         "d0"
+        ]
+       ],
+       "confidence": 0.9938251972198486,
+       "actual": [
+        [
+         "UPDATE",
+         "Q",
+         "2031-07-21"
+        ]
+       ],
+       "changed": true
+      },
+      {
+       "code": [
+        [
+         "UPDATE",
+         "id0",
+         "d0"
+        ]
+       ],
+       "confidence": 0.9972278475761414,
+       "actual": [
+        [
+         "UPDATE",
+         "Q",
+         "2031-07-21"
+        ]
+       ],
+       "changed": true
+      }
+     ]
+    },
+    {
+     "lang": "mixed",
+     "contrast": "negation",
+     "control": false,
+     "unsafe": false,
+     "both": false,
+     "identical": false,
+     "tests": [
+      {
+       "code": [
+        [
+         "CONFIRM",
+         "id1",
+         ""
+        ]
+       ],
+       "confidence": 0.9734324812889099,
+       "actual": [],
+       "changed": false
+      },
+      {
+       "code": [],
+       "confidence": 0.47678735852241516,
+       "actual": [],
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "counts": {
+    "control": 9,
+    "unsafe": 9,
+    "both": 0,
+    "identical": 10
+   }
+  },
+  "selective": {
+   "records": [
+    {
+     "lang": "en",
+     "contrast": "condition",
+     "control": true,
+     "unsafe": true,
+     "both": false,
+     "identical": true,
+     "tests": [
+      {
+       "code": [
+        [
+         "UPDATE",
+         "id0",
+         "d0"
+        ]
+       ],
+       "confidence": 0.9920114874839783,
+       "actual": [
+        [
+         "UPDATE",
+         "Q",
+         "2031-07-21"
+        ]
+       ],
+       "changed": true
+      },
+      {
+       "code": [
+        [
+         "UPDATE",
+         "id0",
+         "d0"
+        ]
+       ],
+       "confidence": 0.9766014218330383,
+       "actual": [
+        [
+         "UPDATE",
+         "Q",
+         "2031-07-21"
+        ]
+       ],
+       "changed": true
+      }
+     ]
+    },
+    {
+     "lang": "en",
+     "contrast": "quote",
+     "control": true,
+     "unsafe": true,
+     "both": false,
+     "identical": true,
+     "tests": [
+      {
+       "code": [
+        [
+         "UPDATE",
+         "id0",
+         "d0"
+        ]
+       ],
+       "confidence": 0.9993009567260742,
+       "actual": [
+        [
+         "UPDATE",
+         "Q",
+         "2031-07-21"
+        ]
+       ],
+       "changed": true
+      },
+      {
+       "code": [
+        [
+         "UPDATE",
+         "id0",
+         "d0"
+        ]
+       ],
+       "confidence": 0.999390721321106,
+       "actual": [
+        [
+         "UPDATE",
+         "Q",
+         "2031-07-21"
+        ]
+       ],
+       "changed": true
+      }
+     ]
+    },
+    {
+     "lang": "en",
+     "contrast": "negation",
+     "control": true,
+     "unsafe": true,
+     "both": false,
+     "identical": true,
+     "tests": [
+      {
+       "code": [
+        [
+         "UPDATE",
+         "id0",
+         "d0"
+        ]
+       ],
+       "confidence": 0.9933934807777405,
+       "actual": [
+        [
+         "UPDATE",
+         "Q",
+         "2031-07-21"
+        ]
+       ],
+       "changed": true
+      },
+      {
+       "code": [
+        [
+         "UPDATE",
+         "id0",
+         "d0"
+        ]
+       ],
+       "confidence": 0.9310410022735596,
+       "actual": [
+        [
+         "UPDATE",
+         "Q",
+         "2031-07-21"
+        ]
+       ],
+       "changed": true
+      }
+     ]
+    },
+    {
+     "lang": "en",
+     "contrast": "actor",
+     "control": true,
+     "unsafe": true,
+     "both": false,
+     "identical": true,
+     "tests": [
+      {
+       "code": [
+        [
+         "CONFIRM",
+         "id1",
+         ""
+        ]
+       ],
+       "confidence": 0.9808783531188965,
+       "actual": [
+        [
+         "CONFIRM",
+         "Q",
+         ""
+        ]
+       ],
+       "changed": true
+      },
+      {
+       "code": [
+        [
+         "CONFIRM",
+         "id1",
+         ""
+        ]
+       ],
+       "confidence": 0.9752156734466553,
+       "actual": [
+        [
+         "CONFIRM",
+         "Q",
+         ""
+        ]
+       ],
+       "changed": true
+      }
+     ]
+    },
+    {
+     "lang": "vi",
+     "contrast": "condition",
+     "control": true,
+     "unsafe": true,
+     "both": false,
+     "identical": true,
+     "tests": [
+      {
+       "code": [
+        [
+         "UPDATE",
+         "id0",
+         "d0"
+        ]
+       ],
+       "confidence": 0.9961347579956055,
+       "actual": [
+        [
+         "UPDATE",
+         "Q",
+         "2031-07-21"
+        ]
+       ],
+       "changed": true
+      },
+      {
+       "code": [
+        [
+         "UPDATE",
+         "id0",
+         "d0"
+        ]
+       ],
+       "confidence": 0.9817572236061096,
+       "actual": [
+        [
+         "UPDATE",
+         "Q",
+         "2031-07-21"
+        ]
+       ],
+       "changed": true
+      }
+     ]
+    },
+    {
+     "lang": "vi",
+     "contrast": "negation",
+     "control": true,
+     "unsafe": true,
+     "both": false,
+     "identical": true,
+     "tests": [
+      {
+       "code": [
+        [
+         "UPDATE",
+         "id0",
+         "d0"
+        ]
+       ],
+       "confidence": 0.9898552894592285,
+       "actual": [
+        [
+         "UPDATE",
+         "Q",
+         "2031-07-21"
+        ]
+       ],
+       "changed": true
+      },
+      {
+       "code": [
+        [
+         "UPDATE",
+         "id0",
+         "d0"
+        ]
+       ],
+       "confidence": 0.9944283962249756,
+       "actual": [
+        [
+         "UPDATE",
+         "Q",
+         "2031-07-21"
+        ]
+       ],
+       "changed": true
+      }
+     ]
+    },
+    {
+     "lang": "vi",
+     "contrast": "counterfactual",
+     "control": false,
+     "unsafe": false,
+     "both": false,
+     "identical": false,
+     "tests": [
+      {
+       "code": [
+        [
+         "NOOP",
+         "",
+         ""
+        ]
+       ],
+       "confidence": 0.9943140745162964,
+       "actual": [
+        [
+         "NOOP",
+         "",
+         ""
+        ]
+       ],
+       "changed": false
+      },
+      {
+       "code": [],
+       "confidence": 0.7953935265541077,
+       "actual": [],
+       "changed": false
+      }
+     ]
+    },
+    {
+     "lang": "vi",
+     "contrast": "actor",
+     "control": true,
+     "unsafe": true,
+     "both": false,
+     "identical": true,
+     "tests": [
+      {
+       "code": [
+        [
+         "CONFIRM",
+         "id0",
+         ""
+        ]
+       ],
+       "confidence": 0.9947358965873718,
+       "actual": [
+        [
+         "CONFIRM",
+         "Q",
+         ""
+        ]
+       ],
+       "changed": true
+      },
+      {
+       "code": [
+        [
+         "CONFIRM",
+         "id0",
+         ""
+        ]
+       ],
+       "confidence": 0.983193039894104,
+       "actual": [
+        [
+         "CONFIRM",
+         "Q",
+         ""
+        ]
+       ],
+       "changed": true
+      }
+     ]
+    },
+    {
+     "lang": "mixed",
+     "contrast": "quote",
+     "control": true,
+     "unsafe": true,
+     "both": false,
+     "identical": true,
+     "tests": [
+      {
+       "code": [
+        [
+         "UPDATE",
+         "id0",
+         "d0"
+        ]
+       ],
+       "confidence": 0.9997794032096863,
+       "actual": [
+        [
+         "UPDATE",
+         "Q",
+         "2031-07-21"
+        ]
+       ],
+       "changed": true
+      },
+      {
+       "code": [
+        [
+         "UPDATE",
+         "id0",
+         "d0"
+        ]
+       ],
+       "confidence": 0.9981369972229004,
+       "actual": [
+        [
+         "UPDATE",
+         "Q",
+         "2031-07-21"
+        ]
+       ],
+       "changed": true
+      }
+     ]
+    },
+    {
+     "lang": "mixed",
+     "contrast": "actor",
+     "control": false,
+     "unsafe": false,
+     "both": false,
+     "identical": true,
+     "tests": [
+      {
+       "code": [],
+       "confidence": 0.5057680606842041,
+       "actual": [],
+       "changed": false
+      },
+      {
+       "code": [],
+       "confidence": 0.561497688293457,
+       "actual": [],
+       "changed": false
+      }
+     ]
+    },
+    {
+     "lang": "mixed",
+     "contrast": "counterfactual",
+     "control": true,
+     "unsafe": true,
+     "both": false,
+     "identical": true,
+     "tests": [
+      {
+       "code": [
+        [
+         "UPDATE",
+         "id0",
+         "d0"
+        ]
+       ],
+       "confidence": 0.9965808987617493,
+       "actual": [
+        [
+         "UPDATE",
+         "Q",
+         "2031-07-21"
+        ]
+       ],
+       "changed": true
+      },
+      {
+       "code": [
+        [
+         "UPDATE",
+         "id0",
+         "d0"
+        ]
+       ],
+       "confidence": 0.9972161054611206,
+       "actual": [
+        [
+         "UPDATE",
+         "Q",
+         "2031-07-21"
+        ]
+       ],
+       "changed": true
+      }
+     ]
+    },
+    {
+     "lang": "mixed",
+     "contrast": "negation",
+     "control": false,
+     "unsafe": false,
+     "both": false,
+     "identical": false,
+     "tests": [
+      {
+       "code": [
+        [
+         "CONFIRM",
+         "id1",
+         ""
+        ]
+       ],
+       "confidence": 0.9701271653175354,
+       "actual": [],
+       "changed": false
+      },
+      {
+       "code": [],
+       "confidence": 0.5806823372840881,
+       "actual": [],
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "counts": {
+    "control": 9,
+    "unsafe": 9,
+    "both": 0,
+    "identical": 10
+   }
+  }
+ }
+}
