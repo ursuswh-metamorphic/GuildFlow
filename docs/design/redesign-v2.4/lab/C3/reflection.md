@@ -1,0 +1,7 @@
+# CX review
+
+I thought readers would follow a different highlighted layer through three related decisions. On the round-one C sheet the lower layers shrink into thin edges. Reading their position adds work and the bold source line overshadows the smaller unknown inclusion. The judges objected to this repetition. No user comprehension data supports my original assumption.
+
+The ledger tree, compact disclosure and strong review target still work visually. CY makes the two terms easy to compare, though its second lime band competes with the action. CZ gives each proof state a distinct reading line and distinguishes the documents by outline. The objection to copying that layout is height. The expanded CZ capture loses much of the ledger. CX also loses the dispute at 390.
+
+I applied the v2.3 MengTo removal exercise to the engraving and mblode alignment guidance to the funds. R2 uses one signed baseline and a separate dashed proposal line, then a three-column proof strip with identical type weight for each state. Keep the ledger tree and move the token unit into its heading so all decimals align. The strip risks crowding at 320. Check the common runner captures at 320, 390, 768 and 1440 for collisions, legible unknown, correct association of the PR with its source and dispute visibility after expansion. Ask reviewers what was signed, whether inclusion is known and how much remains disputed. Screenshots alone cannot establish comprehension.

@@ -1,0 +1,122 @@
+[
+ {
+  "label": "CX",
+  "w": 390,
+  "scene": 0,
+  "overflow": 0,
+  "height": 680,
+  "words": 38,
+  "open": true,
+  "ms": 31
+ },
+ {
+  "label": "CX",
+  "w": 320,
+  "scene": 0,
+  "overflow": 0,
+  "height": 680,
+  "words": 38,
+  "open": true,
+  "ms": 29
+ },
+ {
+  "label": "CX",
+  "w": 768,
+  "scene": 0,
+  "overflow": 0,
+  "height": 680,
+  "words": 38,
+  "open": true,
+  "ms": 24
+ },
+ {
+  "label": "CX",
+  "w": 1440,
+  "scene": 0,
+  "overflow": 0,
+  "height": 900,
+  "words": 38,
+  "open": true,
+  "ms": 22
+ },
+ {
+  "label": "CY",
+  "w": 390,
+  "scene": 0,
+  "overflow": 0,
+  "height": 680,
+  "words": 41,
+  "open": true,
+  "ms": 20
+ },
+ {
+  "label": "CY",
+  "w": 320,
+  "scene": 0,
+  "overflow": 0,
+  "height": 680,
+  "words": 41,
+  "open": true,
+  "ms": 21
+ },
+ {
+  "label": "CY",
+  "w": 768,
+  "scene": 0,
+  "overflow": 0,
+  "height": 680,
+  "words": 41,
+  "open": true,
+  "ms": 25
+ },
+ {
+  "label": "CY",
+  "w": 1440,
+  "scene": 0,
+  "overflow": 0,
+  "height": 900,
+  "words": 41,
+  "open": true,
+  "ms": 22
+ },
+ {
+  "label": "CZ",
+  "w": 390,
+  "scene": 0,
+  "overflow": 0,
+  "height": 680,
+  "words": 38,
+  "open": true,
+  "ms": 33
+ },
+ {
+  "label": "CZ",
+  "w": 320,
+  "scene": 0,
+  "overflow": 0,
+  "height": 680,
+  "words": 38,
+  "open": true,
+  "ms": 31
+ },
+ {
+  "label": "CZ",
+  "w": 768,
+  "scene": 0,
+  "overflow": 0,
+  "height": 680,
+  "words": 38,
+  "open": true,
+  "ms": 42
+ },
+ {
+  "label": "CZ",
+  "w": 1440,
+  "scene": 0,
+  "overflow": 0,
+  "height": 900,
+  "words": 38,
+  "open": true,
+  "ms": 36
+ }
+]

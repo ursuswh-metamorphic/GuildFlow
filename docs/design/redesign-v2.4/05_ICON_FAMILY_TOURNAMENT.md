@@ -1,0 +1,5 @@
+# Icon family tournament
+
+[Three families](pilots/engines.png) on five identical labels at 20px. Phosphor's finer strokes recede in the dense label row. Lucide and Tabler remain close. The magnifier in [B1](lab/B1/1.md) suggested search. B3's pale symbols failed to carry sufficient visual weight. B2 used a contrasting labeled disclosure but its eye read as preview. [Revision](arena/r2/B-sheet.png) split reviewers over a warning triangle versus scales. Use scales for dispute navigation, hatching for the financial category, amber triangle only for a missing-data warning. Keep the words. A small model-only recognition probe, not a human icon naming study.
+
+The [five-icon pilot](pilots/pilot.jsx) and [Tabler finalist](lab/B2/3.js) use local shapes. Production ships selected paths from Tabler via Iconify and a [license](../../../apps/web/public/tabler-LICENSE.txt). Full catalog excluded. The payload difference includes the surrounding interface, so it does not isolate a family-specific speed benefit.
