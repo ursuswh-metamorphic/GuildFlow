@@ -8,6 +8,10 @@ try {
     const context = await browser.newContext({ viewport:{width,height:900}, reducedMotion:"reduce" });
     const page = await context.newPage();
     page.setDefaultTimeout(6000);
+    const capture = async (state) => {
+      if(!process.env.GF_VISUAL24) return;
+      await page.screenshot({path:"docs/design/redesign-v2.4/states/"+state+"-"+width+".png"});
+    };
     const errors = [];
     page.on("pageerror", error => errors.push(error.message));
     let release;
@@ -34,6 +38,7 @@ try {
     });
     await page.goto("http://127.0.0.1:3197",{waitUntil:"domcontentloaded"});
     await expect(page.getByRole("status")).toContainText("Checking your session");
+    await capture("loading");
     release();
     await page.getByRole("link",{name:/Sign in with email/}).click();
     await page.getByLabel("Email address").fill("lin@example.com");
@@ -43,14 +48,17 @@ try {
     await token.fill("synthetic-invalid");
     await token.press("Enter");
     await expect(page.locator("p[role=alert]")).toContainText("Synthetic token expired");
+    await capture("expired");
     await token.fill("synthetic-retry");
     await token.press("Enter");
     await expect(page.getByText("Set up your workspace")).toBeVisible();
+    await capture("empty");
     await page.locator(".project-picker select").selectOption("unavailable");
     await expect(page.locator("p[role=alert]")).toContainText("Synthetic project access denied");
     await expect(page.getByRole("button",{name:"Review acceptance"})).toHaveCount(0);
     await expect(page.locator(".balance")).toHaveCount(0);
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+    await capture("denied");
     const audit=await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();
     expect(audit.violations.map(item=>item.id)).toEqual([]);
     expect(errors).toEqual([]);

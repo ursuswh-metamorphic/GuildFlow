@@ -1,0 +1,503 @@
+{
+  "baseline": {
+    "renders": 40,
+    "words": [
+      [
+        "landing",
+        190
+      ],
+      [
+        "onboarding",
+        190
+      ],
+      [
+        "dashboard",
+        180
+      ],
+      [
+        "agreement",
+        247
+      ],
+      [
+        "change",
+        317
+      ],
+      [
+        "discussion",
+        587
+      ],
+      [
+        "evidence",
+        121
+      ],
+      [
+        "escrow",
+        278
+      ],
+      [
+        "client",
+        267
+      ],
+      [
+        "dispute",
+        323
+      ]
+    ],
+    "js": 232381,
+    "css": 14642,
+    "shift": 0.12243145468964334,
+    "fcp": [
+      492,
+      64
+    ],
+    "frames": 11,
+    "max": 97.29999999888241,
+    "overflow": 0
+  },
+  "proof": {
+    "renders": 40,
+    "words": [
+      [
+        "landing",
+        190
+      ],
+      [
+        "onboarding",
+        190
+      ],
+      [
+        "dashboard",
+        179
+      ],
+      [
+        "agreement",
+        240
+      ],
+      [
+        "change",
+        310
+      ],
+      [
+        "discussion",
+        587
+      ],
+      [
+        "evidence",
+        107
+      ],
+      [
+        "escrow",
+        270
+      ],
+      [
+        "client",
+        269
+      ],
+      [
+        "dispute",
+        318
+      ]
+    ],
+    "js": 233476,
+    "css": 15019,
+    "shift": 0.12420743098422496,
+    "fcp": [
+      600,
+      72,
+      88
+    ],
+    "frames": 8.5,
+    "max": 88.30000000004657,
+    "overflow": 0
+  },
+  "folio": {
+    "renders": 40,
+    "words": [
+      [
+        "landing",
+        190
+      ],
+      [
+        "onboarding",
+        190
+      ],
+      [
+        "dashboard",
+        180
+      ],
+      [
+        "agreement",
+        245
+      ],
+      [
+        "change",
+        304
+      ],
+      [
+        "discussion",
+        588
+      ],
+      [
+        "evidence",
+        108
+      ],
+      [
+        "escrow",
+        271
+      ],
+      [
+        "client",
+        270
+      ],
+      [
+        "dispute",
+        319
+      ]
+    ],
+    "js": 233591,
+    "css": 15212,
+    "shift": 0.1253649241255144,
+    "fcp": [
+      600,
+      72,
+      60
+    ],
+    "frames": 10.900000000372529,
+    "max": 83.1999999997206,
+    "overflow": 0
+  },
+  "print": {
+    "renders": 40,
+    "words": [
+      [
+        "landing",
+        161
+      ],
+      [
+        "onboarding",
+        161
+      ],
+      [
+        "dashboard",
+        180
+      ],
+      [
+        "agreement",
+        247
+      ],
+      [
+        "change",
+        306
+      ],
+      [
+        "discussion",
+        588
+      ],
+      [
+        "evidence",
+        108
+      ],
+      [
+        "escrow",
+        270
+      ],
+      [
+        "client",
+        270
+      ],
+      [
+        "dispute",
+        319
+      ]
+    ],
+    "js": 233468,
+    "css": 15437,
+    "shift": 0.12605942001028805,
+    "fcp": [
+      396,
+      60
+    ],
+    "frames": 9.600000000093132,
+    "max": 91.8000000002794,
+    "overflow": 0
+  },
+  "bound": {
+    "renders": 40,
+    "words": [
+      [
+        "landing",
+        171
+      ],
+      [
+        "onboarding",
+        171
+      ],
+      [
+        "dashboard",
+        180
+      ],
+      [
+        "agreement",
+        247
+      ],
+      [
+        "change",
+        309
+      ],
+      [
+        "discussion",
+        585
+      ],
+      [
+        "evidence",
+        107
+      ],
+      [
+        "escrow",
+        270
+      ],
+      [
+        "client",
+        270
+      ],
+      [
+        "dispute",
+        319
+      ]
+    ],
+    "js": 233514,
+    "css": 15559,
+    "shift": 0.12076428725003215,
+    "fcp": [
+      420,
+      60
+    ],
+    "frames": 9,
+    "max": 41.299999999813735,
+    "overflow": 0
+  },
+  "review": {
+    "renders": 40,
+    "words": [
+      [
+        "landing",
+        171
+      ],
+      [
+        "onboarding",
+        171
+      ],
+      [
+        "dashboard",
+        180
+      ],
+      [
+        "agreement",
+        247
+      ],
+      [
+        "change",
+        309
+      ],
+      [
+        "discussion",
+        585
+      ],
+      [
+        "evidence",
+        107
+      ],
+      [
+        "escrow",
+        270
+      ],
+      [
+        "client",
+        270
+      ],
+      [
+        "dispute",
+        319
+      ]
+    ],
+    "js": 233513,
+    "css": 15553,
+    "shift": 0.12605942001028805,
+    "fcp": [
+      628,
+      72,
+      60
+    ],
+    "frames": 10.199999999720603,
+    "max": 95.60000000009313,
+    "overflow": 0
+  },
+  "press": {
+    "renders": 40,
+    "words": [
+      [
+        "landing",
+        171
+      ],
+      [
+        "onboarding",
+        171
+      ],
+      [
+        "dashboard",
+        180
+      ],
+      [
+        "agreement",
+        247
+      ],
+      [
+        "change",
+        309
+      ],
+      [
+        "discussion",
+        585
+      ],
+      [
+        "evidence",
+        107
+      ],
+      [
+        "escrow",
+        270
+      ],
+      [
+        "client",
+        270
+      ],
+      [
+        "dispute",
+        319
+      ]
+    ],
+    "js": 233560,
+    "css": 15634,
+    "shift": 0.1833632644381216,
+    "fcp": [
+      476,
+      56,
+      72
+    ],
+    "frames": 9.200000000186265,
+    "max": 82.39999999990687,
+    "overflow": 0
+  },
+  "settled": {
+    "renders": 40,
+    "words": [
+      [
+        "landing",
+        171
+      ],
+      [
+        "onboarding",
+        171
+      ],
+      [
+        "dashboard",
+        180
+      ],
+      [
+        "agreement",
+        247
+      ],
+      [
+        "change",
+        309
+      ],
+      [
+        "discussion",
+        585
+      ],
+      [
+        "evidence",
+        107
+      ],
+      [
+        "escrow",
+        270
+      ],
+      [
+        "client",
+        270
+      ],
+      [
+        "dispute",
+        319
+      ]
+    ],
+    "js": 233560,
+    "css": 15667,
+    "shift": 0.04578016439471879,
+    "fcp": [
+      608,
+      60,
+      64
+    ],
+    "frames": 9,
+    "max": 85.59999999962747,
+    "overflow": 0
+  },
+  "label": {
+    "renders": 40,
+    "words": [
+      [
+        "landing",
+        171
+      ],
+      [
+        "onboarding",
+        171
+      ],
+      [
+        "dashboard",
+        180
+      ],
+      [
+        "agreement",
+        247
+      ],
+      [
+        "change",
+        309
+      ],
+      [
+        "discussion",
+        585
+      ],
+      [
+        "evidence",
+        109
+      ],
+      [
+        "escrow",
+        270
+      ],
+      [
+        "client",
+        270
+      ],
+      [
+        "dispute",
+        319
+      ]
+    ],
+    "js": 233595,
+    "css": 15680,
+    "shift": 0.04578016439471879,
+    "fcp": [
+      516,
+      64,
+      60
+    ],
+    "frames": 9.5,
+    "max": 83,
+    "overflow": 0
+  }
+}

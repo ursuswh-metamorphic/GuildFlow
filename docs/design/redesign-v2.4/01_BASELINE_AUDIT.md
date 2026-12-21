@@ -1,0 +1,7 @@
+# V2.3 baseline
+
+Git ls-remote confirmed 3f0bca7ca5214e6b7ab63b17a2725a75872c7742 on feature/ui-ux-redesign-v2.3. The existing gf-v2 worktree was branched at that revision. No operations on the parallel RI checkout. The 28 existing modifications in docs/design/qa are outside the change.
+
+Read the Modern Guild approval and provisional Shift book in DESIGN.md with the product, agreement, evidence, escrow and interface rules. Preserve the human decision, six fractional digits, chain status, independent shares and private evidence. The [earlier gate](../redesign-v2.3/09_FINAL_EVALUATION.md) missed type and consistency. Prior [history](../redesign-v2.3/07_ITERATION_LOG.md) explains why the compact header keeps direct links.
+
+Fresh [measurements](views/baseline/metrics.json) from Next 16.4.6 / React 19.3.1 production build SdG19q8xJpA_jL1_rvDEC with synthetic intercepted API. 40 renders, no overflow or tagged axe violations. [Client motion](views/baseline/CLIENT.webm) / [frames](views/baseline/CLIENT-frames.png). [Agreement](views/baseline/agreement-320.png) has little separation before the heading. The version shows two unlabeled claims before signer history. [Escrow](views/baseline/escrow-320.png) gives a routine subtotal and a missing detail the same amber tone. [Dispute](views/baseline/dispute-1440.png) separates the award from the record across excess space. [Dashboard](views/baseline/dashboard-768.png) leaves the refresh symbol unexplained. Benchmark across all subsequent captures in [summary](summary.json).

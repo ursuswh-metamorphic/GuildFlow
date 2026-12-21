@@ -1,0 +1,7 @@
+# E2 retrospective and round two
+
+My hypothesis was that one numbered layer lifting with each row would make the three decisions easy to track. Numbering and the high contrast records worked in the 390px comparison, but I treated the recovery instruction as a reward. That was a mistake. The viewer who stops halfway misses the point. The late output also resizes the illustration area on desktop. EZ keeps guidance in place throughout and separates reading from action. The compact first entry leaves more room for the records, though its tiny plate labels compete with the heading.
+
+I used the Stageshow poster and held payoff principles, the Edition evidence view and the Shift book engraving. A valid objection is that a diagram repeats the list. To justify it, show exactly which numbered layer is active, draw the connection to each row and hold the final marker. Avoid implying approval by keeping every label unchanged. Preserve separate static recovery instructions even when a user never plays the sequence. Keep the payee available on review with the warning already visible.
+
+Proof plan for lead Chrome capture. Compare the guidance at rest, midpoint, replay and end in all scenes, especially unavailable balances and refresh before acceptance. Inspect 320px for address wrapping and button reach, and check reduced motion retains the same final emphasis without animation. A sheet alone cannot verify timing or comprehension.

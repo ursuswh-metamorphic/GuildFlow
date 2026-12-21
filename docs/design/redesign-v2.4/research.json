@@ -1,0 +1,336 @@
+[
+  {
+    "repo": "antvis/Infographic",
+    "sha": "5e456896e2c9731c5f031a9a6b50c36eb856f585",
+    "lastPush": "2026-12-02T04:57:19Z",
+    "archived": false,
+    "license": "MIT",
+    "files": {
+      "LICENSE": "cacec99fa5f02241b33906689924718962f4991cd6eada3624f56c6bd4f3ff28",
+      "README.md": "2b45b00c6b91563f0e23e99d93e9c8edc3395ea92c81f63c20da5181c1dc801e",
+      "package.json": "027bbc4d5dbe11aabdb014e0cb4ba8c90aa1e5e11bbf6a223bbd27c1391b34a0",
+      "src/index.ts": "2f285079e3f869d305468433b99978b60c59c4544cb8bd81c5c5284718a52c37",
+      "site/src/pages/examples/index.tsx": "ea679c238b49e4340dd2f8657c996ddd07fcf0805a6ac7e3d9563a89351fafff",
+      "skills/infographic-creator/SKILL.md": "00d0f5da0d7f17e8d23e9e06ce67f31d187b0c190f118aed50fa7cc736dcbc8b",
+      "src/runtime/Infographic.tsx": "02bf955942a4cd1ee3bb887cd674c1d577ff0dfb18e0f8528f6d3b9de3886ce2"
+    },
+    "hooks": {},
+    "dependencies": [
+      "@antv/hierarchy",
+      "@antv/layout",
+      "culori",
+      "d3",
+      "eventemitter3",
+      "flru",
+      "linkedom",
+      "lodash-es",
+      "measury",
+      "postcss",
+      "roughjs",
+      "round-polygon",
+      "tinycolor2"
+    ]
+  },
+  {
+    "repo": "diffusionstudio/lottie",
+    "sha": "3c72912fad543897f90045ed4d355813837927fc",
+    "lastPush": "2026-07-25T07:22:58Z",
+    "archived": false,
+    "license": "MIT",
+    "files": {
+      "LICENSE": "53e75f4653f37f979bef6ae2d13fee2cba97239689a2439678c79a100e2740af",
+      "README.md": "0c1ff49abeee92581cb805fae751ac0a966ab51ae05c5909304517a554e19653",
+      "package.json": "7a25343210c811847df36324e59789e1ca4947d459d67b031e66a25b820fb8dc",
+      "src/index.tsx": "d9b96d789065aab1bf2195022b0cab80170d39da4cfe6f13796194799b3b3ddd",
+      "skills/text-to-lottie/SKILL.md": "d2e5e6151f07e8660d8458c8bbcf7ba8b0f02caa04c1d535f523352a0d8442fd",
+      "skills/text-to-lottie/references/player-contract.md": "dfc5c2eabe86817950265e29062254a86e0d72f043daf0759f4e0e56d3deb2d0"
+    },
+    "hooks": {
+      "postinstall": "node scripts/copy-canvaskit.mjs"
+    },
+    "dependencies": [
+      "@fontsource-variable/inter",
+      "@kobalte/core",
+      "@solidjs/router",
+      "canvaskit-wasm",
+      "class-variance-authority",
+      "clsx",
+      "fflate",
+      "lucide-solid",
+      "shadcn",
+      "solid-js",
+      "tailwind-merge",
+      "tw-animate-css",
+      "vite-plugin-solid-svg"
+    ]
+  },
+  {
+    "repo": "ibelick/motion-primitives",
+    "sha": "120f64f6ca60348e251f929e9c81f11ccbe45eda",
+    "lastPush": "2026-09-28T13:32:11Z",
+    "archived": false,
+    "license": "MIT",
+    "files": {
+      "README.md": "104fe086b717c6e68274965445d49e7b433b5ec5e0c13bc9056804e74e39d69a",
+      "package.json": "9918eafbf773be206b3bf7982b8cac1dc5f7111b9d1b5ee2499865869688f008",
+      "cli/src/index.ts": "8f42f53af4a3d443c1f788b3f1d2ec37039c41cbd982d5a6de4b1506fe330219",
+      "scripts/registry-examples.ts": "3715d4f55e326c21751338a17a48153dcb1be09945e97734f2795728d1d61a2e",
+      "components/core/transition-panel.tsx": "1b3c67058a09a560a034b7fe52ad1c205b589a63ed80055900e8a66830db0be2"
+    },
+    "hooks": {},
+    "dependencies": [
+      "@code-hike/mdx",
+      "@mdx-js/loader",
+      "@mdx-js/react",
+      "@next/mdx",
+      "@radix-ui/react-dropdown-menu",
+      "@radix-ui/react-label",
+      "@radix-ui/react-scroll-area",
+      "@radix-ui/react-slot",
+      "@radix-ui/react-tabs",
+      "@radix-ui/react-tooltip",
+      "@types/mdx",
+      "class-variance-authority",
+      "clsx",
+      "geist",
+      "glob",
+      "lucide-react",
+      "motion",
+      "next",
+      "next-themes",
+      "react",
+      "react-dom",
+      "react-use-measure",
+      "remark-gfm",
+      "shiki",
+      "tailwind-merge",
+      "tailwindcss-animate"
+    ]
+  },
+  {
+    "repo": "iconify/iconify",
+    "sha": "b523adf8118c5ff460b12903475da9c9007c2a48",
+    "lastPush": "2026-12-20T10:58:18Z",
+    "archived": false,
+    "license": "MIT",
+    "files": {
+      "license.txt": "a86793ac023162ce98b91899601c15f6712f44943163c4f92a0a4bf89152b3bf",
+      "README.md": "120a6a2fc015e0a013f23c21464b50af276de43692dd7bf17c2690dc6d924970",
+      "package.json": "826097f4147d38fdf5592d74f0d25fe4be4d039630649f1a10ef502342c861b7",
+      "packages/fetch/src/index.ts": "341d5e45d140bc5e7953f4cd71f9311e9ac38e02a345b80e71e46c3dc9a48cae",
+      "components-demo/react-demo/src/App.tsx": "781a35d73f003d39fb82158ac1efff6ea7684a9e8bfc9252d1ed857ee8c9b220",
+      "packages/utils/src/svg/build.ts": "4b1dd5ac6274a47b438782b80f9d9a982ddf9bc57ef9b22bfde97991ec20aeda"
+    },
+    "hooks": {},
+    "dependencies": []
+  },
+  {
+    "repo": "airbnb/lottie-web",
+    "sha": "bede03d25d232826e0c9dca1733d542d8a7754fb",
+    "lastPush": "2025-09-01T09:01:31Z",
+    "archived": false,
+    "license": "MIT",
+    "files": {
+      "LICENSE.md": "9d8d4d8b4bb99572ee8b51025a30b8493d949798cac465c6c15b1b29420bcb06",
+      "README.md": "c65c2b4ebb100e75b9145d1822019cc5d1d9679a2646b84db266a8719d7696f9",
+      "package.json": "8a5e80ee2f1919459c838fb6305c5328ca8176e67538e52ef254a21a65e3fc2c",
+      "player/js/animation/AnimationItem.js": "fc04ded923b909478a1b9bf0c6cc4ec0733bd1f16d13f193ab8e84eb0bc57ee4"
+    },
+    "hooks": {},
+    "dependencies": []
+  },
+  {
+    "repo": "lucide-icons/lucide",
+    "sha": "800d7ece06c5849706e449a2de95437cdc769bf8",
+    "lastPush": "2026-12-20T14:23:58Z",
+    "archived": false,
+    "license": "NOASSERTION",
+    "files": {
+      "LICENSE": "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57",
+      "README.md": "41aa1f8fe564b621f338a24fbbffccdd9915ecd18ee97d6f2936a37fd4f7c5b7",
+      "package.json": "845bf3c522dfc3ec947cb2522a2dc616f14ee59cfd8abb7446e938375014764a",
+      "packages/vue/src/Icon.ts": "dceb1c17a36c1043016dc113f0ee48a38b26d77b1f44067ba40484bae430a101",
+      "docs/icons/codeExamples.data.ts": "1a41e967f0b59e518fb2d4834e06f2141a2c642d0497216238f09267e7220e3c",
+      "icons/receipt.svg": "26b4af2c5ea5aef9578c765a01585d9c8726ce00928dc64175a0d7d9f7c5f0a0"
+    },
+    "hooks": {
+      "prepare": "husky",
+      "postinstall": "husky"
+    },
+    "dependencies": []
+  },
+  {
+    "repo": "motion-canvas/motion-canvas",
+    "sha": "7b91435c301d530351dcf5ebb91dd139c002e405",
+    "lastPush": "2026-07-02T20:01:32Z",
+    "archived": false,
+    "license": "MIT",
+    "files": {
+      "LICENSE": "b3f12201916c5d478263cd210cf17f3d0c007d03bd574e0b77cac6307953068e",
+      "README.md": "9895daa20be79849a312b5cb5b9ed36db2d1a6dfe9731b5e53a67b222abe9cd9",
+      "package.json": "df32afdf6b799ee90d201f2b5812809d2cfbea68260f6f05d1669861977d370b",
+      "packages/core/src/index.ts": "af46263562042aecf9234d3267ad403d185c4d51dbb89c5ff4b8ab71ee2e4957",
+      "packages/examples/src/tex.ts": "be28fb02d97467977d1e451c60656d5f61d6dc2a92a2d1ba97147796fa36f787",
+      "packages/core/src/tweening/tween.ts": "a97974e00a462c1b13996ec325b719a0e60ff3860ccc22fca7a83073b6912f58"
+    },
+    "hooks": {
+      "prepare": "husky install"
+    },
+    "dependencies": []
+  },
+  {
+    "repo": "motiondivision/motion",
+    "sha": "95c12c662dafdc03a923567d930a132b33e585f4",
+    "lastPush": "2026-12-20T12:13:33Z",
+    "archived": false,
+    "license": "MIT",
+    "files": {
+      "LICENSE.md": "1bf0dc3f7727723e5a032ed12164a47cf92c05204cb1a3485f123c24e2833ed1",
+      "README.md": "5b707041e48afae2fa9c122fbf527e6b01c18f864c529cb220bf550248aa041e",
+      "package.json": "c005522bf7492b36f813838a487cdf5898d52a23c9997d734fc1568c71b4cee8",
+      "dev/react/src/tests/svg.tsx": "bd8a86f0f587b651f1ad2b9166fba281fb652658f526984de68a959f7acb8acf",
+      ".agents/skills/fix/SKILL.md": "2af71853affa9bdf654577d8626b93e912844809f36049a113c5f7b8e88b696a",
+      "packages/motion/src/index.ts": "10171ceb5afa6f8775e84f2b2d3ac5874554ca749f200beb8fe40693e6619e35"
+    },
+    "hooks": {
+      "prepare": "turbo run build measure"
+    },
+    "dependencies": []
+  },
+  {
+    "repo": "phosphor-icons/react",
+    "sha": "81ac06f9bf4b4dedf9b8fead0a1ebd47c41d67ef",
+    "lastPush": "2026-01-06T21:38:12Z",
+    "archived": false,
+    "license": "MIT",
+    "files": {
+      "LICENSE": "6918b72504641180600cbbd4a86b0dfa9dfccf788775694325b71b9a029f6eb4",
+      "README.md": "3133cce254dcd05df85c47bc0fef135c106fa32976182992a8c6d47de320d566",
+      "package.json": "518813c8dc165e166af5fad10efa92894bd2aae7573c3045a53de13e3d956adb",
+      "src/index.ts": "e01559a736e17c01842b80b5deac1a512c15e8950b4baa206689db0cfb677992",
+      "example/App.tsx": "0ff6f34fcc7809079197b5a39cbf65e9242695fb0f46495ebb4fe722df1c4be7"
+    },
+    "hooks": {},
+    "dependencies": []
+  },
+  {
+    "repo": "pqoqubbw/icons",
+    "sha": "c7324af9a2c391b3f9e99694ba6e2b9650603e44",
+    "lastPush": "2026-12-14T18:57:24Z",
+    "archived": false,
+    "license": "MIT",
+    "files": {
+      "LICENSE": "b77c01c81935b05f8f5ec43652cd6a29675e1b1b7505ac66cd9ac1f4ef4ac3ef",
+      "README.md": "8e09887f573a40cd3b244d3d80b3b313235afa3f1bb0c5748a8f6f8e3836aeb4",
+      "package.json": "0b98ee54f812a0a8d0df474512c67f6cb216aba08d3e1e20310c599024fe5751",
+      "components/ui/icon-state.tsx": "5993cdd6b8831a36bb81fa06a86b1a43e0808c59b2247610dcefaee7fb5e814e",
+      "app/skill.md/route.ts": "fe3892df75479ec0e30e7d881291d99241d66936755f1af4455f542b89a9d252",
+      "icons/refresh-cw.tsx": "a6d4495667c8cac9b264d797b8aa228bb6bd5233cef501f61de67e4d08310102"
+    },
+    "hooks": {},
+    "dependencies": [
+      "@base-ui/react",
+      "@openpanel/nextjs",
+      "@openpanel/sdk",
+      "@tanstack/react-hotkeys",
+      "@toolwind/corner-shape",
+      "class-variance-authority",
+      "clsx",
+      "fuse.js",
+      "lucide-react",
+      "motion",
+      "next",
+      "next-themes",
+      "nuqs",
+      "react",
+      "react-dom",
+      "sonner",
+      "tailwind-merge",
+      "tw-animate-css"
+    ]
+  },
+  {
+    "repo": "recharts/recharts",
+    "sha": "58663fa91292ec4965821aad4eb8db21e294966d",
+    "lastPush": "2026-12-20T08:43:10Z",
+    "archived": false,
+    "license": "MIT",
+    "files": {
+      "LICENSE": "2d3aa48a8d1d3b93093680e8e68d3a64cfb590c3ade377ffcaefc69dac7c2ce5",
+      "README.md": "f855882c0ab7bfe083228cd0ae2b7dd73a20eb827fee21bebb5fbb4ef297b93a",
+      "package.json": "4a51362adacc19fb35ced805028719514fecbc5ba1a3c1b09efc08496a67ecb0",
+      "src/index.ts": "9199ee0f8934d0f4f17edad41e6aaa3f8cb9cf6aae3d0a648aca19adaef70608",
+      "omnidoc/readExamples.ts": "ef24af1f193ebc4bf98229dabb3450e0d3bb1bc25c7ecbcf1850a4b099ccac2d",
+      "src/cartesian/Bar.tsx": "f6e2d7c6fa2e76e63f144293eccedda3b2d02b21b387d586498ee42cc2494c73"
+    },
+    "hooks": {
+      "prepare": "husky || true",
+      "test-vr:prepare": "docker compose up -d --build"
+    },
+    "dependencies": [
+      "@reduxjs/toolkit",
+      "decimal.js-light",
+      "es-toolkit",
+      "eventemitter3",
+      "react-redux",
+      "reselect",
+      "use-sync-external-store",
+      "victory-vendor"
+    ]
+  },
+  {
+    "repo": "tabler/tabler-icons",
+    "sha": "62682a5124e8b38c14378f07d3410b9b59ecda65",
+    "lastPush": "2026-12-19T01:36:09Z",
+    "archived": false,
+    "license": "MIT",
+    "files": {
+      "LICENSE": "b740a1d46122672da62833e97f7e7c8a13fa85cbc7445b584b297cc00dde93db",
+      "README.md": "094ce1ba646a8a7a9767344a5a0723e52727e665b8b2d0339cbec6de1950cd77",
+      "package.json": "8636f179a9307ae23014639a951583c79c4e23a7aea88860006337cb6963156d",
+      "src/data/icons.js": "8fee71535b670ffad3f320e80c71115a1b1ddc21cc7eeac9827fce131822f909",
+      "icons/outline/receipt.svg": "9110d664d9a6d5aa81041e106e495ca29ea29424df2a0f9be26404fb50cb10d2"
+    },
+    "hooks": {},
+    "dependencies": []
+  },
+  {
+    "repo": "airbnb/visx",
+    "sha": "485c0359664ee8e612992defb16e1f035ed40b23",
+    "lastPush": "2026-06-22T14:25:22Z",
+    "archived": false,
+    "license": "MIT",
+    "files": {
+      "LICENSE": "8c766533b7d4200b4dfb1a1afff396e3665460d21d7b4c34d059efcb5a332c84",
+      "README.md": "9b135a0989943619d964c98f4532f051493e7b7d90337b2fa4069fadead96e55",
+      "package.json": "ab34cfba7cb357ee27bf190c04a234695bcaeaf341f788fff6a698c564a330fc",
+      "packages/visx-geo/src/index.ts": "cb619558f867d36b006f4dde4b4b4bebfe2a0277b16e648f9b35a0fd88bafe69",
+      "packages/visx-demo/next-env.d.ts": "95c5e6b31f13db907e9fe5d7cd72edd186321a0c7a8fb2d89129029fb289c276",
+      "packages/visx-shape/src/shapes/Bar.tsx": "dc6170726ce8ef1ae4c5ca198d9a952d9d8b3ad8ca3d31d802df81aed6aa1e55"
+    },
+    "hooks": {
+      "postinstall": "yarn run ts ./scripts/postInstall.ts",
+      "prepare-release": "git checkout master && git pull --rebase origin master && lerna updated"
+    },
+    "dependencies": []
+  },
+  {
+    "repo": "xyflow/xyflow",
+    "sha": "a50bf035631cc993177a5d93745363433bba71ab",
+    "lastPush": "2026-12-17T07:59:56Z",
+    "archived": false,
+    "license": "MIT",
+    "files": {
+      "LICENSE": "023119ac20fb1c8c9930abe0bcd196989a1960388529a96fc43cebf96f07c9ff",
+      "README.md": "94e0c00dbbb758e06c7bb5dcf2b779e998c37bde5ae1f53e9beb9ee611005010",
+      "package.json": "d895bc08b35b8c4de5dd0fe2f9a8087d0b65ebf8be92b72200884a0c68c4d653",
+      "packages/vue/src/index.ts": "441f5d1f104376eb44bdf64f8d5f9a3d9d0e4ed29c3e5bc4feb7faa191358d9c",
+      "examples/vue/main.ts": "485b0fe0dbd795a4063402cf501a7289be91f49e524d3b5ed44ddcc57d558046",
+      "packages/react/src/index.ts": "c58b0dcf300cbcd1ad6cc6fde0c14cf246754898f732c1fcf7b81e7ba0af3ee7"
+    },
+    "hooks": {
+      "preinstall": "npx only-allow pnpm"
+    },
+    "dependencies": []
+  }
+]

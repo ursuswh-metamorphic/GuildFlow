@@ -6,9 +6,11 @@ import { Detail, Json } from "./ui";
 
 export function ProposalReview({
   proposal,
+  rationaleInTitle = false,
   baseline,
   currency,
 }: {
+  rationaleInTitle?: boolean;
   proposal: Schema<"ProposalView">;
   baseline?: Schema<"AgreementManifest">;
   currency: string;
@@ -16,11 +18,9 @@ export function ProposalReview({
   const changes = proposal.changes;
   return (
     <section aria-label="Proposed changes and advisory decisions" style={{ overflowWrap: "anywhere" }}>
-      <p>{proposal.rationale}</p>
+      {!rationaleInTitle && <p>{proposal.rationale}</p>}
       <p>
-        Based on agreement v{proposal.baseVersion}. This proposal does not
-        activate an agreement or move funds. Every fixed party must sign a
-        matching commitment before activation.
+        This proposal for v{proposal.baseVersion} cannot activate terms or move funds. Every fixed party must sign matching terms before activation.
       </p>
       {baseline ? (
         <TermsImpact before={baseline.milestones} after={changes.milestones ?? []}

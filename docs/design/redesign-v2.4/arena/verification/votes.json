@@ -1,0 +1,102 @@
+{
+  "key": {
+    "A": "baseline",
+    "B": "settled"
+  },
+  "sections": [
+    "landing",
+    "onboarding",
+    "dashboard",
+    "agreement",
+    "discussion",
+    "evidence",
+    "change",
+    "escrow",
+    "dispute"
+  ],
+  "dimensions": [
+    "craft",
+    "brand",
+    "type and composition",
+    "consistency",
+    "semantics",
+    "communication"
+  ],
+  "panel": [
+    {
+      "judge": 1,
+      "ballot": "BBBBBBBBB",
+      "A": [
+        8.7,
+        9.1,
+        8.7,
+        8.7,
+        8.1,
+        8.4
+      ],
+      "B": [
+        9.1,
+        9.3,
+        9,
+        9.2,
+        9,
+        9.2
+      ],
+      "note": "Strong agreement and evidence hierarchy. Low confidence on sign-in. Two apparent commands inside a single record and tight Refresh."
+    },
+    {
+      "judge": 2,
+      "ballot": "BTBBBBBBB",
+      "A": [
+        8.6,
+        9,
+        8.5,
+        8.8,
+        8.3,
+        8.3
+      ],
+      "B": [
+        9.1,
+        9.2,
+        9,
+        9.1,
+        9,
+        9.2
+      ],
+      "note": "Terms, dispute and proof clarity. Shorter sign-in versus role context. Repeated uncertainty, status and small symbols."
+    },
+    {
+      "judge": 3,
+      "ballot": "BBBBBBBTB",
+      "A": [
+        8.8,
+        9.2,
+        8.8,
+        8.8,
+        8.4,
+        8.6
+      ],
+      "B": [
+        9.1,
+        9.4,
+        9.1,
+        9,
+        9,
+        9.2
+      ],
+      "note": "High confidence landing, terms, proof and change. Clear warning vs calmer ledger. Small type and header rhythm at 320."
+    }
+  ],
+  "unmaskedMotionB": [
+    9,
+    9,
+    9
+  ],
+  "verdict": [
+    "FAIL",
+    "FAIL",
+    "FAIL"
+  ],
+  "wins": 25,
+  "opportunities": 27
+}

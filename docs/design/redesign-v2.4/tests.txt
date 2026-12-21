@@ -1,0 +1,98 @@
+generated24.txt
+✨ openapi-typescript 7.13.0
+🚀 packages/shared/protocol.openapi.json → packages/shared/protocol.d.ts [31.1ms]
+
+> guildflow@0.0.0 generate:fixtures
+> node scripts/generate-fixtures.mjs && node scripts/generate-agreement-fixture.mjs
+
+
+> guildflow@0.0.0 generate:abi
+> node scripts/export-abi.mjs
+
+OpenAPI, protocol types, ABI and golden vectors are current.
+
+test-24.txt
+  duration_ms: 72.0157
+  ...
+1..69
+# tests 69
+# suites 0
+# pass 69
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1895.0191
+
+typecheck-24.txt
+> guildflow@0.0.0 typecheck
+> tsc --noEmit && npm run typecheck -w @guildflow/web
+
+
+> @guildflow/web@0.0.0 typecheck
+> next typegen && tsc --noEmit
+
+Generating route types...
+✓ Types generated successfully
+
+label-build24.log
+✓ Generating static pages using 6 workers (4/4) in 628ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ƒ /api/v1/[...path]
+└ ○ /icon.svg
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+label-visual24.log
+label 40
+
+role24-after-stress.txt
+landing []
+source 320 inline
+source 360 inline
+source 390 inline
+source 430 inline
+source 768 inline
+source 1024 inline
+source 1440 inline
+Revised suggestion blocked until manual recovery
+CLIENT []
+RESOLVER []
+
+role24-after.txt
+landing []
+CLIENT []
+RESOLVER []
+
+access24.log
+1440 session, email, retry, empty workspace, denied project passed
+1024 session, email, retry, empty workspace, denied project passed
+768 session, email, retry, empty workspace, denied project passed
+430 session, email, retry, empty workspace, denied project passed
+390 session, email, retry, empty workspace, denied project passed
+360 session, email, retry, empty workspace, denied project passed
+320 session, email, retry, empty workspace, denied project passed
+
+lead24.log
+Synthetic rejection, creation and invitation passed 7
+
+bridge24.log
+1 passed, 1 warning in 58.40s
+
+label-feedback24.log
+┌─────────┬─────────────────┬───┬─────┬─────────────┬─────┐
+│ (index) │ reducedMotion   │ i │ ms  │ translation │ y   │
+├─────────┼─────────────────┼───┼─────┼─────────────┼─────┤
+│ 0       │ 'no-preference' │ 1 │ 200 │ 260         │ 633 │
+│ 1       │ 'no-preference' │ 2 │ 200 │ 260         │ 633 │
+│ 2       │ 'no-preference' │ 0 │ 200 │ 260         │ 633 │
+│ 3       │ 'reduce'        │ 1 │ 0   │ 0           │ 633 │
+│ 4       │ 'reduce'        │ 2 │ 0   │ 0           │ 633 │
+│ 5       │ 'reduce'        │ 0 │ 0   │ 0           │ 633 │
+└─────────┴─────────────────┴───┴─────┴─────────────┴─────┘

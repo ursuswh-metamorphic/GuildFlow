@@ -1,0 +1,7 @@
+# F2 · Second reading
+
+The first hypothesis was that a shared top edge and a right-aligned numeric column would make it easier to compare the pending decision and escrow. The v2.3 Ash study informed the tabular alignment. The edition dashboard informed the dark statement. On arena/r1/F-sheet.png the lime action stands out and money rows align, but I assumed the unit would inherit paper white. The shared strong selector actually paints it green on night. A separate version beside the project also wraps to an extra line at 320.
+
+FX links outstanding to its parts with an indent. FZ keeps the currency beside the amount and puts acceptance in the evidence sequence. Both read more clearly. I adopt the adjacent currency and explicit sequence. A second objection is that another large dark field could overpower review. Keep only a short dark total strip and place the rows on paper. Pair the two terms across one row, then follow the evidence vertically. Give the version a stable heading position.
+
+The revised hypothesis is that these changes preserve the decision while keeping more of the account visible when expanded. Check the two widths together in the next sheet. Look for a distinct currency, complete address after opening, the last closed money row above the fold, and separation between acceptance and verification. The lead runs Chrome. Screenshot comparisons can support visibility, but comprehension remains untested.

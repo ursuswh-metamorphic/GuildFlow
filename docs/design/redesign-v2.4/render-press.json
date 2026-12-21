@@ -1,0 +1,200 @@
+{
+  "summary": {
+    "baseline": {
+      "fcp": 60,
+      "layout": 34.82599999999999,
+      "interactionLayout": 1.6889999999999965,
+      "frames": 5.399999999906868,
+      "shift": 0
+    },
+    "press": {
+      "fcp": 56,
+      "layout": 33.3515,
+      "interactionLayout": 5.532500000000002,
+      "frames": 6.199999999953434,
+      "shift": 0
+    }
+  },
+  "rows": [
+    {
+      "label": "baseline",
+      "i": 0,
+      "frames": 4.100000000093132,
+      "shift": 0,
+      "fcp": 388,
+      "layout": 35.437000000000005,
+      "interactionLayout": 2.837999999999994
+    },
+    {
+      "label": "press",
+      "i": 0,
+      "frames": 9.600000000093132,
+      "shift": 0,
+      "fcp": 44,
+      "layout": 30.165,
+      "interactionLayout": 7.301000000000002
+    },
+    {
+      "label": "press",
+      "i": 1,
+      "frames": 6,
+      "shift": 0,
+      "fcp": 40,
+      "layout": 30.945999999999998,
+      "interactionLayout": 7.4510000000000005
+    },
+    {
+      "label": "baseline",
+      "i": 1,
+      "frames": 7,
+      "shift": 0,
+      "fcp": 60,
+      "layout": 35.111999999999995,
+      "interactionLayout": 2.7850000000000037
+    },
+    {
+      "label": "baseline",
+      "i": 2,
+      "frames": 7.5,
+      "shift": 0,
+      "fcp": 68,
+      "layout": 35.271,
+      "interactionLayout": 1.7029999999999959
+    },
+    {
+      "label": "press",
+      "i": 2,
+      "frames": 4.399999999906868,
+      "shift": 0,
+      "fcp": 64,
+      "layout": 33.983,
+      "interactionLayout": 6.760000000000005
+    },
+    {
+      "label": "press",
+      "i": 3,
+      "frames": 4,
+      "shift": 0,
+      "fcp": 56,
+      "layout": 42.185,
+      "interactionLayout": 5.354999999999997
+    },
+    {
+      "label": "baseline",
+      "i": 3,
+      "frames": 4.699999999720603,
+      "shift": 0,
+      "fcp": 56,
+      "layout": 34.54,
+      "interactionLayout": 2.102000000000004
+    },
+    {
+      "label": "baseline",
+      "i": 4,
+      "frames": 9.799999999813735,
+      "shift": 0,
+      "fcp": 60,
+      "layout": 32.682,
+      "interactionLayout": 1.7649999999999935
+    },
+    {
+      "label": "press",
+      "i": 4,
+      "frames": 6.399999999906868,
+      "shift": 0,
+      "fcp": 60,
+      "layout": 35.87,
+      "interactionLayout": 5.554000000000002
+    },
+    {
+      "label": "press",
+      "i": 5,
+      "frames": 8.899999999906868,
+      "shift": 0,
+      "fcp": 56,
+      "layout": 31.843999999999998,
+      "interactionLayout": 6.4360000000000035
+    },
+    {
+      "label": "baseline",
+      "i": 5,
+      "frames": 3.3999999999068677,
+      "shift": 0,
+      "fcp": 60,
+      "layout": 33.966,
+      "interactionLayout": 1.6749999999999972
+    },
+    {
+      "label": "baseline",
+      "i": 6,
+      "frames": 6.399999999906868,
+      "shift": 0,
+      "fcp": 92,
+      "layout": 43.187999999999995,
+      "interactionLayout": 1.51100000000001
+    },
+    {
+      "label": "press",
+      "i": 6,
+      "frames": 4.199999999720603,
+      "shift": 0,
+      "fcp": 60,
+      "layout": 37.525,
+      "interactionLayout": 5.511000000000003
+    },
+    {
+      "label": "press",
+      "i": 7,
+      "frames": 4.7000000001862645,
+      "shift": 0,
+      "fcp": 64,
+      "layout": 32.129,
+      "interactionLayout": 4.206000000000003
+    },
+    {
+      "label": "baseline",
+      "i": 7,
+      "frames": 6.100000000093132,
+      "shift": 0,
+      "fcp": 56,
+      "layout": 32.928,
+      "interactionLayout": 1.3270000000000053
+    },
+    {
+      "label": "baseline",
+      "i": 8,
+      "frames": 4.2000000001862645,
+      "shift": 0,
+      "fcp": 64,
+      "layout": 37.971000000000004,
+      "interactionLayout": 1.2939999999999898
+    },
+    {
+      "label": "press",
+      "i": 8,
+      "frames": 9.399999999906868,
+      "shift": 0,
+      "fcp": 56,
+      "layout": 32.72,
+      "interactionLayout": 5.149999999999999
+    },
+    {
+      "label": "press",
+      "i": 9,
+      "frames": 9.900000000372529,
+      "shift": 0,
+      "fcp": 56,
+      "layout": 35.151,
+      "interactionLayout": 4.3260000000000005
+    },
+    {
+      "label": "baseline",
+      "i": 9,
+      "frames": 4,
+      "shift": 0,
+      "fcp": 48,
+      "layout": 34.397,
+      "interactionLayout": 1.5160000000000053
+    }
+  ]
+}

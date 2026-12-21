@@ -24,6 +24,7 @@ import { CaseNarratives } from "./case-narratives";
 import { Activity, History } from "./activity";
 import { IntelligenceWorkspace } from "./intelligence-workspace";
 import { CaseFields, CaseRecord } from "./case-fields";
+import { SymbolMark } from "./symbol";
 import { SignatureProgress } from "./terms-impact";
 import { tokenUnits } from "../lib/authoring";
 import { tokenLabel } from "../lib/token-display";
@@ -42,27 +43,14 @@ type Section =
   | "dispute"
   | "intelligence"
   | "settings";
-const sectionPaths: Record<Section,string> = {
-  workspace:"M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z",
-  project:"M2 6h8l2 3h10v11H2z M3 6V4h7l2 2h8v3",
-  agreement:"M5 2h10l4 4v16H5z M14 2v5h5 M8 11h8 M8 15h5",
-  intelligence:"M3 4h18v13H9l-6 4z M7 9h10 M7 13h6",
-  evidence:"M10 5h10v16H4V5h4 M8 3h8v5H8z M8 14l3 3 5-6",
-  escrow:"M3 6l14-4v4 M3 6h18v14H3z M21 11h-6v4h6",
-  dispute:"M12 3v17 M6 21h12 M2 6h20 M6 6l-4 9h8z M18 6l-4 9h8z",
-  client:"M21 11v9H3V3h12 M8 11l4 4L22 4",
-  activity:"M1 12h6l3-8 4 16 3-8h6",
-  inbox:"M3 13l3-9h12l3 9v7H3z M3 13h5l2 3h4l2-3h5",
-  settings:"M2 7h5m4 0h11 M2 17h11m4 0h5 M7 4h4v6H7z M13 14h4v6h-4z"
-};
 const guidance: Partial<Record<Section,string>> = {
-  agreement:"Compare the active version with proposed changes. Votes are advisory. Each party signs the exact terms.",
-  project:"Assign the work and track delivery. Completing a task does not release funds.",
-  evidence:"Source verification checks provenance. Inspect inclusion and acceptance separately.",
-  escrow:"Follow each share under its funding version. A wallet request is not a confirmed settlement.",
+  agreement:"Votes are advisory. Each party signs the exact terms.",
+  project:"Completing a task does not release funds.",
+  evidence:"Check source, inclusion and acceptance separately.",
+  escrow:"A wallet request is not a confirmed settlement.",
   client:"Match the submission to its funded criteria before reviewing acceptance.",
-  dispute:"Compare each party’s statement with the submitted records. Only the disputed share is at issue.",
-  intelligence:"Trace suggestions back to the conversation. A human review records feedback without amending signed terms.",
+  dispute:"Check both statements. Only the disputed share is at issue.",
+  intelligence:"Review AI suggestions against the conversation. Feedback cannot amend signed terms.",
   settings:"Bind a wallet, join or create a guild, then open the guild to start a project.",
   activity:"Follow an update back to its original record.",
   inbox:"Your private updates across projects. Marking a message read does not approve it."
@@ -286,7 +274,7 @@ export default function Workspace() {
       (w) => w.address === address && w.chainId === project?.chainId,
     );
   function navigate(s: Section) {
-    if(location.hash.startsWith("#activity/") || ["#review-data","#discussion-log","#ai-review","#obligations","#signin"].includes(location.hash))history.replaceState(null,"",location.pathname+location.search);
+    if(location.hash.startsWith("#activity/") || ["#allocations","#review-data","#discussion-log","#ai-review","#obligations","#signin"].includes(location.hash))history.replaceState(null,"",location.pathname+location.search);
     setRecordKey("");setThread("");
     setSection(s);
     setMenu(false);
@@ -500,14 +488,14 @@ export default function Workspace() {
           <section className="landing">
             <div className="print-lead"><div className="kicker"><span>Testnet · No real money</span></div>
             <h1>From signed <br/>scope to <br/><em>paid work.</em></h1>
-            <p>A new request arrives mid-project. Trace it to the conversation, agree on what changes and protect each contributor’s share.</p>
+            <p>Trace a change to its source. Agree on new terms and protect each contributor’s share.</p>
             <a className="primary" href="#signin">Sign in with email ↗</a>
             </div>
             <PrintDemo />
           </section>
           <section className="role-guide" aria-label="Find your role">
             <h2>What are you here to do?</h2>
-            <p>Your invitation determines your role. Explore the work each person can do.</p>
+            <p>Your invitation sets your role.</p>
             {[
               ["Start a team","Bind a test wallet, choose or create a guild and create a project. Invite the client, contributors and resolver."],
               ["Hire a team","Join as the client. Agree on milestone prices, fund the signed work and review each delivery."],
@@ -525,15 +513,15 @@ export default function Workspace() {
             {[
               [
                 "Clarify the change",
-                "AI can flag unclear requests. Compare the original words with signed terms before anyone signs a revision.",
+                "AI can flag unclear requests. Compare them with the signed terms before revising.",
               ],
               [
                 "Show the work",
-                "Link a delivery to the signed criteria. Check its source and decide separately whether the work meets them.",
+                "Link delivery to the signed criteria. Verify the source, then judge the work separately.",
               ],
               [
                 "Settle each share",
-                "Escrow tracks each recipient separately. A disputed share can stay on hold while another is paid.",
+                "Escrow tracks each share. A dispute can hold one payment while others settle.",
               ],
             ].map(([t, p], i) => (
               <section key={t}>
@@ -589,6 +577,11 @@ export default function Workspace() {
       items.push(["settings","Set up your workspace","Choose a project above. Open settings to connect a test wallet, accept an invitation or create your team."]);
     } else {
       const ledger = resources.settlement;
+      // Wait for the share state before choosing a client or resolver action.
+      // The navigation remains available while the snapshot loads.
+      if ((client || resolver) && !("settlement" in resources) && !("settlement" in errors)) {
+        return <p className="loading-ledger" role="status">Reading settlement…</p>;
+      }
       const shares = ledger?.milestones.flatMap(m=>m.tranches) || [];
       const open = shares.filter(t=>t.state==="DISPUTED");
       if(open.length)items.push(["dispute",resolver?"Review assigned disputes":"Inspect disputed shares",open.length+" disputed · deadlines and statements"]);
@@ -815,15 +808,18 @@ export default function Workspace() {
             {records("agreements", (p) => (
               <>
                 {p.items.map((a) => (
-                  <article key={a.id} className="agreement">
+                  <article key={a.id} className="agreement version-file" data-version-state={a.status}>
                     <div className="section-title">
                       <h3>
                         {a.manifest.title} · v{a.version}
                       </h3>
                       <Status text={a.status}/>
                     </div>
-                    <p>{a.manifest.scope}</p>
-                    <p>{a.manifest.acceptanceCriteria}</p>
+                    <SignatureProgress agreement={a}/>
+                    <dl className="version-facts">
+                      <dt>Scope</dt><dd>{a.manifest.scope}</dd>
+                      <dt>Acceptance criteria</dt><dd>{a.manifest.acceptanceCriteria}</dd>
+                    </dl>
                     {a.manifest.milestones.map((m) => (
                       <Detail
                         key={m.milestoneId}
@@ -855,7 +851,6 @@ export default function Workspace() {
                       {a.signatures.length} {a.signatures.length===1?"signature":"signatures"} in this record. Every fixed
                       party, including client and resolver, must sign.
                     </p>
-                    <SignatureProgress agreement={a}/>
                     <Detail title="Complete manifest and signature domain">
                       <Json value={a.manifest} />
                       <Json value={a.typedData} />
@@ -954,6 +949,7 @@ export default function Workspace() {
                 <Detail key={v.id} title={v.type + " · " + v.status + (p.items.length>1?" · "+v.rationale+" · "+v.id.slice(0,8):"")}>
                   <ProposalReview
                     proposal={v}
+                    rationaleInTitle={p.items.length>1}
                     baseline={resources.agreements?.items.find(
                       (a) => a.version === v.baseVersion && a.status === "ACTIVE",
                     )?.manifest}
@@ -1106,7 +1102,7 @@ export default function Workspace() {
   function evidenceScreen() {
     return (
       <div className="read-grid">
-        <Panel title="Delivery records"><p>Open a delivery to inspect its source and batch proof.</p>
+        <Panel title="Delivery records">
           <label className="field">
             Provenance filter
             <select value={filter} onChange={(e) => setFilter(e.target.value)}>
@@ -1132,10 +1128,12 @@ export default function Workspace() {
                       <strong className="proof-name">{e.record.summary || e.record.sourceId}</strong>
                       <small className="proof-status">
                         {resources.tasks?.items.find(t=>t.id===e.record.taskId)?.title || e.record.sourceType.replaceAll("_"," ")} · <b>{e.record.verificationLevel.replaceAll("_"," ")}</b><br/>
-                        {e.record.milestoneId ? "Milestone "+ e.record.milestoneId : "No milestone linked"}<br/>Inclusion · Inspect proof ↗<br/>Acceptance · Check funded share
+                        {e.record.milestoneId ? "Milestone "+ e.record.milestoneId : "No milestone linked"}
+                        <span className="proof-step"><SymbolMark name="verify"/>Inclusion · Merkle proof</span>
+                        <span className="proof-step"><SymbolMark name="decision"/>Acceptance · Funded share</span>
                       </small>
+                      <span className="open-record">Open record <span aria-hidden="true">↗</span></span>
                     </span>
-                    <b>↗</b>
                   </button>
                 ))}
               {!p.items.length ? <p>No evidence collected yet.</p> : filter!=="ALL" && !p.items.some(e=>e.record.verificationLevel===filter) && <p>No matches on loaded pages. Change the filter or load more records.</p>}
@@ -1347,7 +1345,7 @@ export default function Workspace() {
       .find(({m,t})=>t.state==="SUBMITTED" && !reviewDeadline(m,t)) : undefined;
     return (
       <div className="read-grid ledger-spread">
-        <Panel
+        <div id="allocations" tabIndex={-1}><Panel
           title={
             section === "client"
               ? "Review by recipient"
@@ -1449,10 +1447,11 @@ export default function Workspace() {
               )}
             </>
           ))}
-        </Panel>
+        </Panel></div>
         <div>
           <Panel title="Reconciled funds" className="reconciled">
-            {firstMissing && <a className="review-warning" href="#review-data">Missing review details · Check allocation ↓</a>}
+            {!firstMissing && resources.settlement?.milestones.length ? <a className="allocation-link" href="#allocations"><SymbolMark name="decision"/> View allocations ↓</a> : null}
+            {firstMissing && <a className="review-warning" href="#review-data"><SymbolMark name="warning"/> Missing review data · View share</a>}
             {settlementSummary()}
           </Panel>
           {resources.settlement && !errors.settlement && (
@@ -1930,6 +1929,12 @@ export default function Workspace() {
       </section>
     );
   }
+  const refreshControl = (
+    <button className="reload-project" aria-label="Refresh" title="Refresh workspace" onClick={refresh} disabled={loading || busy}>
+      <SymbolMark name="refresh"/>
+      <span>Refresh</span>
+    </button>
+  );
   if (authLoading)
     return (
       <main>
@@ -1951,13 +1956,14 @@ export default function Workspace() {
             <a href="/" className="brand">
               <Mark/><span>GuildFlow<small className="network-caption">Testnet · No real value</small></span>
             </a>
+            {refreshControl}
             <button
               className="menutoggle"
               aria-expanded={menu}
               aria-controls="navigation"
               onClick={() => setMenu(!menu)}
             >
-              Menu ☰
+              Menu <span className="menu-glyph" aria-hidden="true">☰</span>
             </button>
             <div className={"navbody" + (menu ? " open" : "")} id="navigation">
               <div className="guild">
@@ -1973,7 +1979,7 @@ export default function Workspace() {
                     data-section={s} aria-current={section === s ? "page" : undefined}
                     onClick={() => navigate(s)}
                   >
-                    <svg className="section-icon" aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round"><path d={sectionPaths[s]}/></svg>{s === "workspace" ? "Workspace" : labels[s]}
+                    <SymbolMark name={s}/>{s === "workspace" ? "Workspace" : labels[s]}
                   </button>
                 ))}
               </nav>
@@ -2029,10 +2035,7 @@ export default function Workspace() {
                     Load more projects
                   </button>
                 )}
-                <button className="reload-project" aria-label="Refresh" title="Refresh" onClick={refresh} disabled={loading || busy}>
-                  <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M20 10a8 8 0 1 0-.6 6M20 4v6h-6"/></svg>
-                  <span>Refresh</span>
-                </button>
+                {refreshControl}
               </div>
               {project && <ProjectName key={project.id} name={project.name} picker={picker}/>}
               {roles()}
@@ -2058,7 +2061,7 @@ export default function Workspace() {
               {project && <div className="journey" data-resolver={resolver} role="group" aria-label="Project shortcuts">
                 {journey.filter(s=>nav.includes(s)).map(s=><button type="button" key={s}
                   data-destination={s} title={s==="workspace"?"Workspace":labels[s]}
-                  aria-current={section===s?"page":undefined} onClick={()=>navigate(s)}>{short[s]}</button>)}
+                  aria-current={section===s?"page":undefined} onClick={()=>navigate(s)}><SymbolMark name={s}/>{short[s]}</button>)}
               </div>}
               <header className="page-head">
                 {section!=="workspace" && <Plates compact selected={section==="evidence" || section==="project"?1:["escrow","dispute","client"].includes(section)?2:0}/>}

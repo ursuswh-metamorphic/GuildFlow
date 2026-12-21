@@ -1,7 +1,7 @@
 import { chromium, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import {mkdirSync,writeFileSync} from 'node:fs';
-const root=process.env.GF_VISUAL23 ? "docs/design/redesign-v2.3/regression" : "docs/design/redesign-v2.2";
+const root=process.env.GF_VISUAL24 ? "docs/design/redesign-v2.4/regression" : process.env.GF_VISUAL23 ? "docs/design/redesign-v2.3/regression" : "docs/design/redesign-v2.2";
 const phase=process.argv[2] || "ci";
 if(!/^[a-z0-9-]+$/.test(phase)) throw Error("Invalid capture folder");
 const stress=phase.includes("stress");

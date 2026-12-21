@@ -1,0 +1,9 @@
+# Decision — hold design freeze
+
+The integrated V2.4 label build is a review candidate. All three [closing judgments](19_INDEPENDENT_FINAL_AUDIT.md) are FAIL for freeze. Identity and motion meet the thresholds. Craft, typography and composition, consistency, semantic icons and visual communication do not. The 85.2% simulated preference clears 70% but does not compensate for those misses. No critical visual issue was reported. [Scripted task checks](18_REGRESSION_TEST_REPORT.md) and [word counts](04_TEXT_DENSITY_AUDIT.md) support specific improvements. Human comprehension remains unmeasured. See [performance](17_ACCESSIBILITY_AND_PERFORMANCE.md) and the exact revision’s GitHub checks for engineering status.
+
+## Why end this comparison here
+
+Three tournament rounds and successive integration trials exposed specific defects. Corrections restored the provenance explanation, made the share warning explicit, stabilized workspace loading, kept the project name visible and replaced two misleading instructions in one button with one action. The [previous panel](arena/verification/votes.json) favored settled more often. The current candidate keeps the single action because it reflects the underlying interaction and all three new reviewers preferred the evidence surface over baseline.
+
+Craft stayed at 9.1 on both late panels. Shrinking labels to buy space, hiding project context and emphasizing every disputed amount were already tested or challenged. A second warning competes with missing review data. Icon-only actions would remove useful text at the narrowest width. More score-seeking repetitions with the same fixture are unlikely to distinguish those tradeoffs. The next useful evidence would be observed first clicks on the proof and disputed-share tasks at 320 and 390, including enlarged text. Keep the [owner checklist](20_OWNER_REVIEW_CHECKLIST.md) open. No automatic freeze, merge or deployment.

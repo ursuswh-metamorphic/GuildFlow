@@ -76,7 +76,9 @@ function Award({amount,currency,share,milestone}:{amount:string;currency:string;
   },[value]);
   return <>
     <h4>4 · Preview the split</h4>
+    <div className="split-context">
     <p className="split-source">{milestone.milestoneId} · v{milestone.version} · <Exact value={amount}/> {currency} disputed<br/>Payee <code className="payee-address">{share.payee.slice(0,2)}{share.payee.slice(2).match(/.{1,4}/g)?.map((chunk,i)=><span key={i}>{chunk}</span>)}</code>{end ? <><time dateTime={end}>{end.slice(0,10)} {end.slice(11,19)} UTC</time>Resolver deadline · signed fallback from this time.</> : "Deadline unavailable. Refresh chain data."}</p>
+    <div>
     <label className="field">Payee award ({currency})
       <input ref={input} required name="award" inputMode="decimal" value={value}
         aria-invalid={!!error} aria-describedby={id} onChange={e=>setValue(e.target.value)}/>
@@ -84,6 +86,7 @@ function Award({amount,currency,share,milestone}:{amount:string;currency:string;
     <div id={id} ref={preview} className="split-preview" role="status" aria-atomic="true">
       {error || split || "Enter the payee amount from zero to "+units(amount)+" "+currency+"."}
     </div>
+    </div></div>
     {!split && <p>Draft only. Recording the rationale does not execute a payment.</p>}
   </>;
 }
