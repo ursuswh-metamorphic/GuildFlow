@@ -1,6 +1,6 @@
 # Research utilization
 
-Reviewed all 60 private registry entries and refreshed the 14 new evidence fields in place. Revisions link to upstream trees. [Manifest](research.json) records source hashes, dependency names, activity snapshot and installation hooks. Each of the fourteen was unarchived at inspection. The activity date is a push, not a support guarantee. Compare [V2.3](views/baseline/dashboard-768.png), [controlled pilots](pilots/engines.png), [recording](pilots/engines.webm) and [integrated dashboard](views/print/dashboard-768.png). The effects are observations on synthetic examples. Team identifiers denote the application area. The lead ran the shared tooling experiments.
+Reviewed all 60 private registry entries and refreshed the 14 new evidence fields in place. Revisions link to upstream trees. [Manifest](research.json) records source hashes, dependency names, activity snapshot and installation hooks. Each of the fourteen was unarchived at inspection. The activity date is a push, not a support guarantee. Compare [V2.3](views/baseline/dashboard-768.png), [controlled pilots](pilots/engines.png), [recording](pilots/engines.webm) and [integrated dashboard](views/label/dashboard-768.png). The effects are observations on synthetic examples. Team identifiers denote the application area. The lead ran the shared tooling experiments.
 
 | Source | Owner | License metadata and last push | Capability tested, effect, boundary and decision |
 |---|---|---|---|

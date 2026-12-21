@@ -32,8 +32,8 @@ export function Allocation({ledger,currency}:{ledger:Ledger;currency:string}){
   const total=BigInt(budget);
   const held=ledger.milestones.flatMap(m=>m.tranches).filter(t=>t.state==="DISPUTED")
     .reduce((sum,t)=>sum+BigInt(t.amount),0n);
-  if(!total)return <p>No funded balance in this snapshot.</p>;
-  if(held>BigInt(outstanding)||BigInt(paid)+BigInt(refunded)+BigInt(outstanding)!==total)
+  if(!total && !held && !BigInt(outstanding) && !BigInt(refunded) && !BigInt(paid))return <p>No funded balance in this snapshot.</p>;
+  if(total<=0n || BigInt(paid)<0n || BigInt(refunded)<0n || held<0n || held>BigInt(outstanding)||BigInt(paid)+BigInt(refunded)+BigInt(outstanding)!==total)
     return <p role="alert">Allocation breakdown unavailable. Refresh to reconcile.</p>;
   const slices=[BigInt(paid),BigInt(outstanding)-held,held,BigInt(refunded)];
   return <>
@@ -44,7 +44,7 @@ export function Allocation({ledger,currency}:{ledger:Ledger;currency:string}){
           <strong style={{display:"block",fontVariantNumeric:"tabular-nums"}}><Exact value={String(slices[i])}/> {currency}</strong>
         </span>)}
     </div>
-    {held>0n && <div className="notice">Outstanding includes <strong><Exact value={String(held)}/> {currency}</strong> in dispute.</div>}
+    {held>0n && <div className="subtotal-note">Outstanding includes <strong><Exact value={String(held)}/> {currency}</strong> disputed.</div>}
   </>;
 }
 export function Recent({id,revision}:{id:string;revision:number}){

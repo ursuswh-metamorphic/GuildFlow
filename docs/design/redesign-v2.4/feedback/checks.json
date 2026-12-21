@@ -1,0 +1,44 @@
+[
+  {
+    "reducedMotion": "no-preference",
+    "i": 1,
+    "ms": 200,
+    "translation": 260,
+    "y": 633
+  },
+  {
+    "reducedMotion": "no-preference",
+    "i": 2,
+    "ms": 200,
+    "translation": 260,
+    "y": 633
+  },
+  {
+    "reducedMotion": "no-preference",
+    "i": 0,
+    "ms": 200,
+    "translation": 260,
+    "y": 633
+  },
+  {
+    "reducedMotion": "reduce",
+    "i": 1,
+    "ms": 0,
+    "translation": 0,
+    "y": 633
+  },
+  {
+    "reducedMotion": "reduce",
+    "i": 2,
+    "ms": 0,
+    "translation": 0,
+    "y": 633
+  },
+  {
+    "reducedMotion": "reduce",
+    "i": 0,
+    "ms": 0,
+    "translation": 0,
+    "y": 633
+  }
+]

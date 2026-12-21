@@ -1,0 +1,118 @@
+/* Reading order, evidence checks and controls shared by every project role. */
+.shell .section-icon {flex:none;vertical-align:middle}
+.shell .journey button {display:flex;align-items:center;justify-content:center;gap:6px}
+.shell .journey .section-icon {width:17px}
+.shell .allocation-link,.shell .reconciled .review-warning {
+  display:flex;align-items:center;gap:8px;min-height:44px;margin:0 0 12px;
+  line-height:1.4;font-size:14px;font-weight:700;text-underline-offset:3px
+}
+#allocations {min-width:0;scroll-margin-top:18px}
+.shell .strata {gap:0;overflow:hidden}
+.shell .strata i {flex-basis:0}
+.shell .balance>span,.shell .funded-total,.shell .record .proof-status b {font-size:14px}
+.shell .proof-step {display:flex;align-items:center;gap:8px;margin-top:7px;line-height:1.4;font-size:14px}
+.shell .proof-step .section-icon {width:17px}
+.shell .proof-status {display:block;line-height:1.55}
+.shell .record .proof-name {font-size:18px}
+.shell .page-head p {max-width:62ch}
+.shell .record-state span,.shell .role-line,.shell .sync-state {font-size:14px}
+.shell .legend.keyline {row-gap:12px}
+@media(max-width:850px){
+  body[data-edition] .shell main .page-head {margin-block:22px 18px}
+  .shell .journey button {min-height:46px;box-shadow:inset 0 -1px var(--border)}
+  .shell .journey button+button {border-left:1px solid var(--border)}
+  .shell .journey button:nth-child(5) {border-left:none}
+  .shell .sync-state,.shell .role-line {font-size:13px}
+  .shell .journey {margin-top:10px}
+  .shell .record small {font-size:14px}
+}
+@media(max-width:510px){
+  .shell .journey .section-icon {display:none}
+  .shell .reconciled .review-warning {font-size:14px;padding:8px 10px}
+  .shell .page-head p {line-height:1.45}
+}
+@media(min-width:1100px){
+  .shell main .read-grid {column-gap:clamp(32px,4vw,72px)}
+  .shell .page-head h1 {line-height:1.12}
+  .shell .page-head {padding-bottom:20px}
+  .shell .legend.keyline>span {font-size:15px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .print-stage .plates>g[data-selected] {transition:translate 260ms var(--ease-out)}
+  .print-stage .plates>g[data-selected=true] {translate:10px 0}
+  .print-stage .plates>g[data-selected=true] text {font-weight:bold}
+  .reload-project:disabled .section-icon {animation:scan-index 400ms ease-out 1}
+  @keyframes scan-index {from{transform:rotate(-50deg)}to{transform:none}}
+}
+
+.shell .version-file {padding-inline-start:16px;border-inline-start:2px solid var(--border)}
+.shell .version-file[data-version-state=ACTIVE] {border-inline-start:4px solid var(--accent);padding-inline-start:14px}
+.version-facts {display:grid;grid-template-columns:minmax(0,max-content) minmax(45%,1fr);gap:8px 16px;line-height:1.5}
+.version-facts dt {font-weight:650}
+.version-facts dd {margin:0;min-width:0;overflow-wrap:anywhere}
+.shell .subtotal-note {margin:8px 0 12px;padding:9px 0;border-block-start:1px solid currentColor;font-size:14px;font-weight:600}
+@media(max-width:460px){
+  .version-facts {grid-template-columns:auto;gap:2px}
+  .version-facts dd+dt {margin-top:6px}
+}
+@media(min-width:390px) and (max-width:850px){
+  body .shell .project-picker .reload-project {width:auto;display:flex;align-items:center;justify-content:center;gap:5px;padding-inline:9px}
+  body .shell .reload-project span {display:inline}
+}
+
+.shell .version-file [role=note] {font-size:14px;border-left:3px solid #996222;padding:8px 12px;background:#fff0d1;color:#583511}
+.shell .split-context {container-type:inline-size}
+.shell .split-context>div {min-width:0}
+.shell .split-context .split-source {margin-block:8px 16px}
+.shell .balance small,.shell .paper .split-preview small {font-size:14px}
+.shell .legend.keyline strong {font-size:15px;line-height:1.55}
+.shell .reconciled .review-warning {text-wrap:balance}
+.shell .record .proof-step {margin-top:9px;gap:6px}
+.shell .record .proof-step+.proof-step {margin-top:2px}
+body .landing .layer-switch button {font-size:14px;min-height:44px}
+body .landing .print-stage text {font-size:24px}
+@media(min-width:851px){
+  .print-lead .kicker:has(span:only-child) {display:none}
+  .shell .version-file .section-title {align-items:baseline}
+}
+@container (min-width:540px){
+  .shell .split-context>div {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:center;gap:20px}
+}
+@media(max-width:380px){
+  .shell .legend.keyline strong {font-size:14px}
+  .shell .version-file .section-title {gap:6px}
+}
+
+.shell .subtotal-note strong {font-size:inherit;font-weight:800}
+.shell .decision-item blockquote cite {font-size:14px}
+.shell .negotiation .citation-row button {min-height:44px}
+.shell .negotiation .decision-item>strong {font-size:15px}
+.shell .record .proof-status {font-size:14px}
+.shell .reconciled .review-warning {font-size:14px}
+.shell .record .open-record {display:block;font-size:14px;font-weight:700;text-decoration:underline;margin-top:10px}
+.shell .record:has(.proof-name) {cursor:pointer}
+@media(min-width:1200px){
+  .shell main[data-section=dispute] .read-grid:has(.split-context) {grid-template-columns:minmax(0,1fr) minmax(0,1.36fr)}
+  .shell main[data-section=dispute] .split-context .split-source {padding-block:6px}
+}
+.shell .navside>.reload-project {display:none}
+.shell main[data-section=workspace] {min-height:calc(100svh - 72px)}
+@media(min-width:851px){
+  .shell .navside .navbody {display:flex;flex-direction:column;min-height:calc(100svh - 90px)}
+  .shell .navside .navfoot {margin-top:auto}
+}
+@media(max-width:389px){
+  body .shell .project-picker .reload-project {display:none}
+  body .shell .navside {padding-inline:9px;gap:7px;flex-wrap:wrap}
+  body .shell .navside .brand {margin-right:auto}
+  body .shell .navside .menutoggle {padding-inline:9px;font:600 14px/1.1 var(--display)}
+  body .shell .navside>.reload-project {
+    display:grid;place-items:center;gap:1px;height:44px;
+    color:white;background:transparent;border:1px solid #b9cbc2;
+    border-radius:4px;padding:5px 6px
+  }
+  body .shell .navside>.reload-project span {display:block;font:600 14px/1.05 var(--display)}
+  body .shell .navside>.reload-project svg,body .shell .navside .menu-glyph {display:none}
+  body .shell .project-picker select {font-size:15px}
+  body .shell .reconciled .review-warning {font-size:13px;gap:5px}
+}

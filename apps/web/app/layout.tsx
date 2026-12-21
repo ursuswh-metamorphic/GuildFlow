@@ -6,6 +6,7 @@ import "./dispatch.css";
 import "./shift.css";
 import "./print.css";
 import "./motion.css";
+import "./reading.css";
 export const metadata = {
   title: "GuildFlow — independent teams",
   description:

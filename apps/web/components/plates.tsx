@@ -27,12 +27,12 @@ export function Plates({ selected = 0, compact = false }: { selected?: number; c
       <path d="M-168 0v14L0 99l168-85V0" fill="currentColor"/>
       <path d="M-168 0 0-85 168 0 0 85Z" strokeWidth="2" fill={selected===n?"var(--signal)":"var(--surface)"}/>
       <path d="M-168 0 0-85 168 0 0 85Z M-112 0 0-57 112 0 0 57Z" fillRule="evenodd" fill={`url(#${id})`}/>
-      {n===0?<path d="M-77 0 0-39 77 0 0 39Z M-55 0 0 27 55 0 0-27Z" fillRule="evenodd" fill="currentColor"/>:
+      {n===0?<path d="M-84 0 0-43 84 0 0 43Z M-58 0 0 29 58 0 0-29Z M-32 0 0-16 32 0 0 16Z" fillRule="evenodd" fill="currentColor"/>:
         <path d="M-112 0 0 57 112 0 M-90 0 0 46 90 0 M-68 0 0 35 68 0" strokeWidth="2"/>}
       {!compact&&<g>
         <path d="M138 16h56l17-17h14" strokeWidth="1.6"/>
         <circle cx="138" cy="16" r="4" fill="currentColor"/>
-        <text x="234" y="4" stroke="none" fill="currentColor" fontFamily="monospace" fontSize="19">0{n+1}</text>
+        <text x="238" y="4" stroke="none" fill="currentColor" fontFamily="monospace" fontSize="24">0{n+1}</text>
       </g>}
     </g>)}
   </svg>;
@@ -47,7 +47,7 @@ export function PrintDemo(){
         {layers.map(([name],i)=><button type="button" key={name} aria-pressed={i===index}
           onClick={()=>setIndex(i)}>0{i+1} {name}</button>)}
       </div>
-      <p aria-live="polite"><strong>Example</strong> · {layers[index][1]}</p>
+      <p aria-live="polite"><strong>Example {index+1} / 3</strong> · {layers[index][1]}</p>
     </figcaption>
   </figure>;
 }

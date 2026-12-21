@@ -1,0 +1,14 @@
+@media(max-width:389px){
+ body .shell .navside {padding-inline:7px;gap:5px;flex-wrap:wrap}
+ body .shell .navside .brand {margin-right:auto}
+ body .shell .navside .menutoggle {padding-inline:6px;font-size:14px}
+ body .shell .navside .reload-project {
+   display:grid;place-items:center;gap:1px;
+   color:white;background:transparent;border:1px solid #b9cbc2;
+   border-radius:4px;padding:5px 6px;min-height:44px;height:44px;
+ }
+ body .shell .navside .reload-project span {display:block;font:600 14px/1.05 var(--display)}
+ body .shell .navside .reload-project svg {display:block;height:16px}
+ body .shell .project-picker {margin-inline:0}
+ body .shell .project-picker select {font-size:15px}
+}

@@ -1,0 +1,122 @@
+{
+  "key": {
+    "A": "baseline",
+    "B": "label"
+  },
+  "sections": [
+    "landing",
+    "onboarding",
+    "dashboard",
+    "agreement",
+    "discussion",
+    "evidence",
+    "change",
+    "escrow",
+    "dispute"
+  ],
+  "dimensions": [
+    "craft",
+    "brand",
+    "type and composition",
+    "consistency",
+    "semantics",
+    "communication"
+  ],
+  "panel": [
+    {
+      "judge": 1,
+      "ballot": "BTBBBBBBB",
+      "A": [
+        8.5,
+        9,
+        8.5,
+        8.6,
+        7.8,
+        8.2
+      ],
+      "B": [
+        9.1,
+        9.2,
+        9,
+        9,
+        8.8,
+        9.1
+      ],
+      "native": [
+        "evidence-320",
+        "escrow-320",
+        "agreement-390",
+        "change-390"
+      ],
+      "note": "Clear signer caveat, single action and missing-data warning. Narrow dispute win, sparse wide layouts, tight small phone navigation."
+    },
+    {
+      "judge": 2,
+      "ballot": "BTABBBBBB",
+      "A": [
+        8.6,
+        9.1,
+        8.6,
+        8.7,
+        8,
+        8.3
+      ],
+      "B": [
+        9.1,
+        9.3,
+        9,
+        9,
+        8.9,
+        9.1
+      ],
+      "native": [
+        "dispute-1440",
+        "discussion-390",
+        "evidence-390",
+        "escrow-320"
+      ],
+      "note": "One amber dispute message on dashboard easier to spot in A. B improves terms, proof and resolver composition. Small metadata and unexplained R1."
+    },
+    {
+      "judge": 3,
+      "ballot": "BTBBBBBBB",
+      "A": [
+        8.6,
+        9,
+        8.5,
+        8.6,
+        7.8,
+        8.2
+      ],
+      "B": [
+        9.1,
+        9.3,
+        9,
+        9,
+        8.8,
+        9.1
+      ],
+      "native": [
+        "dashboard-768",
+        "evidence-320",
+        "landing-390",
+        "onboarding-390"
+      ],
+      "note": "Shorter context offsets recipient explanation. High preference confidence, medium on scores. Long addresses, small symbols and moving Refresh."
+    }
+  ],
+  "wins": 23,
+  "ties": 3,
+  "losses": 1,
+  "opportunities": 27,
+  "unmaskedMotionB": [
+    9,
+    9,
+    9
+  ],
+  "verdict": [
+    "FAIL",
+    "FAIL",
+    "FAIL"
+  ]
+}

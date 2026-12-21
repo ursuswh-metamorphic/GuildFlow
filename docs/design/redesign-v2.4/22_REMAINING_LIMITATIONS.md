@@ -1,0 +1,7 @@
+# Boundaries and residual risk
+
+Simulated reviews share model tendencies and are sensitive to crops. No claim about people, clinical reading ability or task time. Synthetic API interception exercises product UI. It cannot attest to a live provider, public funding, authorship, settlement or signature validity. Exact amount labels remain necessary because tiny positive fractions below a pixel or one part per million are not perceptible on the bar.
+
+Chrome viewport changes are not physical tablet, phone, Safari, localization or screen-reader certification. Axe tags cover only a subset of accessibility. Data-heavy and error flows have separate screenshot and regression coverage. The masked preference denominator covers the nine matched product sections. It excludes a separate blinded vote on every loading, empty, denial and long-content state. No real-user CLS or INP was measured.
+
+The multi-engine pilot is a shared scratch bundle. It measures rendering feasibility, not separately isolated library payloads. Two icon interactions were adapted from source, not installed. Installed player dependencies in the isolated scratch experiment reported four moderate vulnerabilities. Neither the editor nor the player ships. The static official player build allowed visual inspection without the editor server. The prior V2.3 QA folder still has 28 older tracked image modifications outside this work. No AI research, backend or contract files changed.

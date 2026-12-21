@@ -1,0 +1,121 @@
+[
+  {
+    "goal": "Record and check decision",
+    "width": 320,
+    "count": 7,
+    "completed": true,
+    "ms": 253,
+    "peak": 2528,
+    "latency": [
+      21,
+      36,
+      19,
+      16,
+      25,
+      91,
+      58
+    ]
+  },
+  {
+    "goal": "Record and check decision",
+    "width": 360,
+    "count": 7,
+    "completed": true,
+    "ms": 222,
+    "peak": 2416,
+    "latency": [
+      20,
+      31,
+      19,
+      16,
+      11,
+      63,
+      64
+    ]
+  },
+  {
+    "goal": "Record and check decision",
+    "width": 390,
+    "count": 7,
+    "completed": true,
+    "ms": 224,
+    "peak": 2362,
+    "latency": [
+      17,
+      30,
+      19,
+      22,
+      11,
+      71,
+      55
+    ]
+  },
+  {
+    "goal": "Record and check decision",
+    "width": 430,
+    "count": 7,
+    "completed": true,
+    "ms": 211,
+    "peak": 2164,
+    "latency": [
+      22,
+      30,
+      19,
+      12,
+      45,
+      63,
+      54
+    ]
+  },
+  {
+    "goal": "Record and check decision",
+    "width": 768,
+    "count": 7,
+    "completed": true,
+    "ms": 211,
+    "peak": 1808,
+    "latency": [
+      16,
+      30,
+      19,
+      17,
+      11,
+      61,
+      59
+    ]
+  },
+  {
+    "goal": "Record and check decision",
+    "width": 1024,
+    "count": 7,
+    "completed": true,
+    "ms": 234,
+    "peak": 1275,
+    "latency": [
+      26,
+      33,
+      24,
+      18,
+      14,
+      63,
+      63
+    ]
+  },
+  {
+    "goal": "Record and check decision",
+    "width": 1440,
+    "count": 7,
+    "completed": true,
+    "ms": 250,
+    "peak": 916,
+    "latency": [
+      20,
+      37,
+      17,
+      18,
+      14,
+      70,
+      73
+    ]
+  }
+]
